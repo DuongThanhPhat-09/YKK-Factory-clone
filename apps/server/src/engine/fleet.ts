@@ -1688,5 +1688,6 @@ export class Fleet {
     const next = v.steps.find((x) => x.t0 > now);
     if (v.trip && !this.due(v, 'UNLOAD') && this.transport(v).held) return set('WAITING', 'Destination full');
     if (!next && !step && v.waited > JAM_MIN) return set('BLOCKED', NO_WAY);
+    if (!step && next?.kind === 'lift') return set('WAITING', 'Waiting for the lift');
   }
 }
