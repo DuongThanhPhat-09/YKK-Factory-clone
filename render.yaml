@@ -1,0 +1,29 @@
+# Render Blueprint: one web service that serves the app, the API and the live feed.
+# Dashboard > New > Blueprint > choose this repository. See "Deploying to Render" in README.md.
+services:
+  - type: web
+    name: ykk-factory
+    runtime: node
+    # Leaving this out would pick a paid plan.
+    plan: free
+    region: singapore
+    branch: main
+    # The database and its day of history are made here, where there is more computing power than at run time.
+    buildCommand: npm ci --include=dev && npm run setup && npm run build
+    # The heap limit keeps the Simulation Lab within the 512 MB of the small plans.
+    startCommand: node --max-old-space-size=256 --import tsx apps/server/src/index.ts
+    # No healthCheckPath on purpose. The Simulation Lab and a reset keep the server busy for longer than Render waits for
+    # an HTTP health check, which would restart it half-way. The default check only needs the port to be open.
+    envVars:
+      - key: NODE_VERSION
+        value: 24.19.0
+      - key: LISTEN_HOST
+        value: 0.0.0.0
+    # To keep the data between restarts: choose a paid plan, start startCommand with "npm run db:migrate && ",
+    # and uncomment the following.
+    #   - key: DATABASE_URL
+    #     value: file:/var/data/twin.db
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
