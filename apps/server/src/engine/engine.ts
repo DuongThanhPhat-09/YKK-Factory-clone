@@ -1057,5 +1057,6 @@ export class SimulationEngine {
       default:
         throw new SimulationError(`Unknown scenario ${id}`, 404);
     }
+    s.scenario = { id, name, endsAt: until };
   }
 }
