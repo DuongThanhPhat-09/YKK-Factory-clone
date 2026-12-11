@@ -80,3 +80,9 @@ export interface DepartmentDef {
   source: 'reference' | 'assumption';
   description: string;
 }
+
+export interface LineDef {
+  id: string;
+  name: string;
+  departmentId: string;
+}
