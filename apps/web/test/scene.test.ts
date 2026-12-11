@@ -116,4 +116,5 @@ describe('machine animation', () => {
     for (let i = 0; i < seconds * 60; i++) advanceDrive(d, ID, 1 / 60);
     return d.time - before;
   };
+  beforeEach(() => set('RUNNING'));
 });
