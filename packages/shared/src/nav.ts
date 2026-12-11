@@ -1170,5 +1170,6 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
       narrow: [],
       lift: { buildingId: b.id, from, to },
     });
+    start = cur;
   };
 }
