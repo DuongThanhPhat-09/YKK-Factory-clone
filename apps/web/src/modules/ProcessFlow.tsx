@@ -200,3 +200,8 @@ function Diagram({ route }: { route: ProductRouteDto }) {
     </svg>
   );
 }
+
+interface Draft {
+  streams: { name: string; steps: string[] }[];
+  tail: string[];
+}
