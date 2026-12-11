@@ -202,4 +202,47 @@ function Bottlenecks() {
     .slice(0, 8)
     .map((b, i) => ({ b, rank: i + 1, m: machineById.get(b.machineId)! }))
     .filter(({ m }) => !floorId || m.floorId === floorId);
+  return (
+    <>
+      {shown.map(({ b, rank, m }) => {
+        const [bx, bz] = buildingById.get(m.buildingId)!.position;
+        const p = placements[m.id] ?? m;
+        const { footprint, height } = PROFILES[m.type];
+        const y = floorY(m.buildingId, m.floorId);
+        const color = CAUSE[b.cause].color;
+        return (
+          <group key={b.stageId} position={[bx + p.x, y, bz + p.z]}>
+            <mesh
+              rotation={[-Math.PI / 2, 0, (p.rotation * Math.PI) / -180]}
+              position={[0, 0.06, 0]}
+              renderOrder={19}
+              raycast={noRaycast}
+            >
+              <planeGeometry args={[footprint[0] + 0.8, footprint[1] + 0.8]} />
+              <meshBasicMaterial
+                color={color}
+                transparent
+                opacity={0.4}
+                depthWrite={false}
+                toneMapped={false}
+              />
+            </mesh>
+            <Label position={[0, height + 1.2, 0]} z={35}>
+              <button
+                onClick={() => select(m.id)}
+                title={b.evidence}
+                className="whitespace-nowrap rounded-md border-2 px-2 py-1 text-left text-[11px] text-ink shadow-lg"
+                style={{ background: 'rgba(9,15,26,.94)', borderColor: color }}
+              >
+                <b>
+                  {rank}. {b.stage}
+                </b>
+                <div className="text-ink-2">{CAUSE[b.cause].label}</div>
+              </button>
+            </Label>
+          </group>
+        );
+      })}
+    </>
+  );
 }
