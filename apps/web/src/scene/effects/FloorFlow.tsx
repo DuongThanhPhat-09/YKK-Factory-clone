@@ -78,4 +78,7 @@ function Ribbons({ links, color }: { links: Link[]; color: string | null }) {
   const geometry = useMemo(() => ribbonGeometry(links, (l) => color ?? l.color), [links, color]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const timer = useRef(0);
+  useEffect(() => {
+    timer.current = 0;
+  }, [geometry]);
 }
