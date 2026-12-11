@@ -670,5 +670,12 @@ export class SimulationEngine {
     else if (before !== 'RUNNING' && before !== 'WARNING') this.flow.log('MACHINE_RECOVERED', note);
 
     const open = s.downtime[def.id];
+    if (open) {
+      open.endMinute = s.t;
+      // Sub-minute starvation blips are noise, not downtime events.
+      const isIdle = open.category === 'Material shortage' || open.category === 'Blocked downstream';
+      if (!isIdle || s.t - open.startMinute >= 1) this.events.downtime.set(open.id, { ...open });
+      delete s.downtime[def.id];
+    }
   }
 }
