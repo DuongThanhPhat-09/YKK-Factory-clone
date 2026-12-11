@@ -75,4 +75,18 @@ export const SECTIONS: SectionDef[] = [
       { id: 'bottlenecks', label: 'Bottlenecks', icon: TriangleAlert },
     ],
   },
+  {
+    id: 'more',
+    label: 'More',
+    icon: Ellipsis,
+    pages: [
+      { id: 'alarms', label: 'Alarms', icon: Bell },
+      { id: 'maintenance', label: 'Maintenance', icon: Wrench },
+      { id: 'insights', label: 'Insights', icon: Lightbulb },
+      { id: 'lab', label: 'Simulation Lab', icon: FlaskConical },
+      { id: 'layout', label: 'Layout Editor', icon: PencilRuler },
+      { id: 'settings', label: 'Settings', icon: Settings2 },
+      { id: 'about', label: 'About', icon: Info },
+    ],
+  },
 ];
