@@ -444,4 +444,5 @@ export function transportsLive(e: SimulationEngine): TransportLive[] {
 
 export function flowLive(e: SimulationEngine): FlowLive {
   const { f } = e.flow;
+  const deps = dependencies(e);
 }
