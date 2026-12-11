@@ -174,5 +174,12 @@ export class Builder {
     const g = new THREE.PlaneGeometry(w, h);
     const uv = g.attributes['uv'] as THREE.BufferAttribute;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h);
+    return this.add(
+      'mesh',
+      color,
+      g,
+      pos,
+      normal === 'z' ? [0, 0, 0] : normal === 'x' ? [0, Math.PI / 2, 0] : [-Math.PI / 2, 0, 0],
+    );
   }
 }
