@@ -35,4 +35,5 @@ import { Choices, IconButton, Popover, STATUS, StatusIcon, Tip, title } from './
 function Location({ explorer, setExplorer }: { explorer: boolean; setExplorer: (on: boolean) => void }) {
   const { building, entered, floorId, departmentId, machineId, overview, selectBuilding, leave } = useUi();
   const { setFloor, enter, selectDepartment, clearMachine } = useUi();
+  const b = building ? buildingById.get(building)! : null;
 }
