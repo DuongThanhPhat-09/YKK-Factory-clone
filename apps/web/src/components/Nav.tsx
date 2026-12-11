@@ -12,4 +12,5 @@ function More({ section, on }: { section: SectionDef; on: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const module = useUi((s) => s.module);
   const setModule = useUi((s) => s.setModule);
+  const alarms = useLive((s) => s.live?.alarms.filter((a) => a.status === 'ACTIVE').length ?? 0);
 }
