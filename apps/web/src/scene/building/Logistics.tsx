@@ -190,4 +190,8 @@ function gateParts(front: readonly [number, number]): Part[] {
   const at = front[0] !== 0;
   for (const y of [0.15, 0.6, 1.1])
     b.box('paint', '#c9302c', at ? [0.06, 0.08, h * 2] : [h * 2, 0.08, 0.06], [0, y, 0]);
+  for (const i of range(6)) {
+    const k = -h + ((i + 0.5) * h * 2) / 6;
+    b.box('paint', '#eef2f5', [0.05, 0.95, 0.05], at ? [0, 0.62, k] : [k, 0.62, 0]);
+  }
 }
