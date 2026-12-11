@@ -84,4 +84,5 @@ function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
     g.setAttribute('aScroll', attr(1));
     return g;
   }, [n]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
 }
