@@ -392,4 +392,11 @@ export class SimulationEngine {
     m.idleKind = starved ? 'starved' : 'blocked';
     this.setStatus(def, 'IDLE', reason);
   }
+
+  // ---------------------------------------------------------------- warehouse
+
+  private addDemand(dt: number): void {
+    const rate = BASE_DEMAND * this.demandFactor();
+    for (const p of PRODUCTS) this.state.owed[p.id]! += rate * p.mix * dt;
+  }
 }
