@@ -33,4 +33,5 @@ export function blocked(
   o: Obstacle,
 ): number {
   const N = 24;
+  let hits = 0;
 }
