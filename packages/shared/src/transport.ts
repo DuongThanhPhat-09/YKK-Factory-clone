@@ -21,3 +21,7 @@ export function stopPlace(id: string, side: 'in' | 'out', places?: PlacementMap)
   const [x, z] = stopSpot(id, side, places);
   return { floorId: machineById.get(id)!.floorId, x, z };
 }
+
+/** Floor-local point where material is handed over, in front of a machine. */
+export const handover = (id: string, side: 'in' | 'out', places?: PlacementMap): Point2 =>
+  standSpot(id, side === 'out' ? 0 : 1, places);
