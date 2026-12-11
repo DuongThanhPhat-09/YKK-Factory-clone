@@ -134,4 +134,15 @@ describe('automatic doors', () => {
     const cycled = states.filter((s) => ['OPENING', 'OPEN', 'CLOSING', 'CLOSED'].every((x) => s.has(x)));
     expect(cycled.length).toBeGreaterThanOrEqual(3);
   });
+
+  it('hold still while transport is stopped, with every vehicle', () => {
+    const e = fresh();
+    for (let i = 0; i < 4; i++) e.step();
+    e.applyScenario('transport-interruption', 'x', { ratePct: 0, durationMin: 30 });
+    const open = doors(e).map((d) => d.open);
+    const where = e.state.flow.vehicles.map((v) => [...v.pos]);
+    e.runFor(10);
+    expect(doors(e).map((d) => d.open)).toEqual(open);
+    expect(e.state.flow.vehicles.map((v) => [...v.pos])).toEqual(where);
+  });
 });
