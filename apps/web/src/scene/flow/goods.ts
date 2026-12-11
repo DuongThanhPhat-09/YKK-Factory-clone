@@ -125,4 +125,10 @@ export function goodsModel(kind: GoodsKind): Part[] {
   const custom = GOODS_OVERRIDES[kind];
   if (custom) return custom;
   let parts = cache.get(kind);
+  if (!parts) {
+    const b = new Builder();
+    MODELS[kind](b);
+    parts = b.build();
+    cache.set(kind, parts);
+  }
 }
