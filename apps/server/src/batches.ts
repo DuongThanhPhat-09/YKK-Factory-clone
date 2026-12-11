@@ -157,4 +157,10 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
   for (const [x, n] of back.levels) level.set(x, -n);
   for (const [x, n] of forward.levels) if (!level.has(x)) level.set(x, n);
   const rows = await db.materialBatch.findMany({ where: { id: { in: [...level.keys()] } } });
+  const nodes: TraceNode[] = rows
+    .filter((r) => r.id !== key)
+    .map((r) => {
+      const active = engine.state.flow.batches[r.id];
+      return { batch: active ? batchDto(active) : fromRow(r), level: level.get(r.id)! };
+    });
 }
