@@ -22,3 +22,4 @@ export type ModuleId =
   | 'settings'
   | 'about';
 export type CameraPreset = 'overview' | 'iso' | 'top' | 'F1' | 'F2' | 'F3' | 'free';
+export type Quality = 'LOW' | 'MEDIUM' | 'HIGH';
