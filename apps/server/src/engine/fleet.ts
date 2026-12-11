@@ -621,5 +621,6 @@ export class Fleet {
       place = task.to;
     }
     this.doorways(poses, start);
+    const reach = { pose: 0 };
   }
 }
