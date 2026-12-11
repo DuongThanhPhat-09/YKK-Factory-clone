@@ -60,3 +60,7 @@ async function call<T>(
   expect(res.statusCode, `${method} ${path}: ${res.body.slice(0, 200)}`).toBe(status);
   return res.json() as T;
 }
+const advance = async (minutes: number) => {
+  runtime.engine.runFor(minutes);
+  await runtime.commit();
+};
