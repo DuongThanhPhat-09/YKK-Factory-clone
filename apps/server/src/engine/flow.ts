@@ -411,5 +411,7 @@ export class FlowLedger {
     job.qf = 0.4 + 1.2 * nextRandom(hashString(job.id, this.s.seed)).value;
     this.f.jobs[def.id] = job;
     delete this.f.waiting[def.id];
+
+    const key = `${stage.id}:${pick}`;
   }
 }
