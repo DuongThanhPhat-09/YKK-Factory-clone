@@ -363,4 +363,5 @@ export const PROCESS_NODES: ProcessNode[] = [
   { id: 'sld-assy', label: 'Slider Assembly', departmentId: 'SLD', stageId: 'sld-assy' },
   { id: 'finishing', label: 'Final Assembly', departmentId: 'PCK', stageId: 'pck-finish' },
   { id: 'inspection', label: 'Inspect & Sort', departmentId: 'PCK', stageId: 'pck-sort' },
+  { id: 'packing', label: 'Packing', departmentId: 'PCK', stageId: 'pck-pack' },
 ];
