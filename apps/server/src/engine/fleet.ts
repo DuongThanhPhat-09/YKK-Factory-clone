@@ -1109,6 +1109,7 @@ export class Fleet {
           sense: Math.min(sense, enter),
           enter,
           leave: after <= s1 ? timesAt(knots, after)[0] : step.t1,
+          gone: beyond <= s1 ? timesAt(knots, beyond)[0] : step.t1,
           clear,
         });
       }
