@@ -590,5 +590,6 @@ class Heap {
         i = m;
       }
     }
+    return top.id;
   }
 }
