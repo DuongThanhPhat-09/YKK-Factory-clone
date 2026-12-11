@@ -260,3 +260,8 @@ describe('door faults, interlock and sensors', () => {
             }
           }
         }
+    expect(inside).toBeGreaterThan(0);
+  }, 120_000);
+
+  it('the sensors see each vehicle come up, go through and drive away, and the door is open while one is in it', () => {
+    const e = fresh();
