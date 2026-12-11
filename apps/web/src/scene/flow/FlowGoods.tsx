@@ -195,5 +195,6 @@ class GoodsField {
   vehicle(type: VehicleType, m: Shown): THREE.Matrix4 {
     pose(m.x, m.y, m.z, -m.heading, m.pitch);
     this.bodies.get(type)!.put(obj.matrix, null);
+    const { wheels, radius } = vehicleModel(type);
   }
 }
