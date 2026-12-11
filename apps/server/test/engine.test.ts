@@ -6,3 +6,10 @@ import { compareScenario } from '../src/engine/lab';
 import { createWarmEngine } from '../src/runtime';
 
 let warm: SimulationEngine;
+beforeAll(() => {
+  warm = createWarmEngine();
+  // Settle every machine so tests start from a clean plant.
+  for (const m of MACHINES)
+    if (!['RUNNING', 'IDLE'].includes(warm.machine(m.id).status)) warm.recoverMachine(m.id);
+  warm.drainEvents();
+});
