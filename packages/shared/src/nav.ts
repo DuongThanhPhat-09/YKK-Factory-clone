@@ -1049,4 +1049,5 @@ export function planRoute(a: Place, b: Place, places?: PlacementMap, options: Ro
     if (routes.size > 4000) routes.clear();
     routes.set(key, route);
   }
+  if (route instanceof RouteError) throw route;
 }
