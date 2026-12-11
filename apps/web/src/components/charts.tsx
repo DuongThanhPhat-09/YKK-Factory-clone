@@ -59,3 +59,7 @@ function TooltipBox({
     </div>
   );
 }
+
+function Legend({ series }: { series: SeriesDef[] }) {
+  if (series.length < 2) return null;
+}
