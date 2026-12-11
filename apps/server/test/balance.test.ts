@@ -5,3 +5,8 @@ import { SimulationEngine } from '../src/engine/engine';
 import { dependencies, flowLive } from '../src/engine/flow-view';
 
 let warm: SimulationEngine;
+beforeAll(() => {
+  warm = SimulationEngine.create(7);
+  warm.runFor(90);
+  warm.drainEvents();
+});
