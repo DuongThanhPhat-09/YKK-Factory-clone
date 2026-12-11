@@ -85,4 +85,5 @@ export function yardParts(): Part[] {
       b.box('metal', '#8e99a6', [0.12, 0.14, 4.6], [x, LANE_ROOF, LANE_Z]);
     b.box('glow', '#fff0d6', [len - 2, 0.03, 0.1], [cx, LANE_ROOF - 0.2, LANE_Z]);
   }
+  return b.build();
 }
