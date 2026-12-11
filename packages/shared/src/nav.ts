@@ -386,4 +386,5 @@ function zonesOn(floorId: string): Zone[] {
   const lift = liftOf(b.id);
   if (!lift) return bays;
   const [dx, dz] = [Math.sign(lift.gate[0] - lift.x), Math.sign(lift.gate[1] - lift.z)];
+  const front: Point2 = [lift.x + dx * (LIFT_HALF + 1.3), lift.z + dz * (LIFT_HALF + 1.3)];
 }
