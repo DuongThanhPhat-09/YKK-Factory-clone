@@ -3,6 +3,7 @@ import {
   type BuildingDef,
   DOOR_HOLE_HALF,
   DOOR_HOLE_TOP,
+  DOOR_WIDTH,
 import { type BuildingDef, DOOR_WIDTH, type DoorDef, DOORS, type FloorDef } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
