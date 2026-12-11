@@ -96,5 +96,12 @@ export class Runtime {
     await seedStructure(this.db);
     const saved = await loadSnapshot(this.db);
     const restored = saved ? this.tryRestore(saved) : null;
+    if (restored) {
+      this.engine = restored;
+      restored.setLayout(await this.db.factoryLayout.findMany());
+      await reconcile(this.db, restored);
+      this.flush();
+      await this.writes;
+    } else await this.reset();
   }
 }
