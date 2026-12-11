@@ -8,3 +8,6 @@ import {
   MACHINES,
   PROFILES,
 } from '@twin/shared';
+
+/** Camera position, then the point it looks at. */
+export type View = [number, number, number, number, number, number];
