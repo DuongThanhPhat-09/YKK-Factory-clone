@@ -44,3 +44,7 @@ function RackMap({
     </div>
   );
 }
+
+export default function Warehouse() {
+  const [id, setId] = useState<string>('WH1');
+}
