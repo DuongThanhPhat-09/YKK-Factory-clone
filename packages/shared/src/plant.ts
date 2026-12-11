@@ -82,4 +82,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     description:
       'Conceptual slider line: preparation, forming, surface processing, assembly, inspection, sorting.',
   },
+  {
+    id: 'WH1',
+    name: 'Automated Warehouse',
+    short: 'Warehouse 1',
+    buildingId: 'F1',
+    floorId: 'F1-1',
+    color: '#9887ef',
+    zone: { x0: 12.5, z0: -18, x1: 27, z1: 17 },
+    unit: 'loc',
+    outputStage: null,
+    source: 'reference',
+    description: 'Automated storage for raw materials and finished sliders.',
+  },
 ];
