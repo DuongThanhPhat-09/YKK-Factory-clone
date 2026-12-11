@@ -46,6 +46,24 @@ function spans(half: number, gaps: readonly [number, number][]): [number, number
     from = Math.max(from, b);
   }
   if (from < half) out.push([from, half]);
+  return out;
+}
+
+/** Box run along x (`axis` x) or z, at `cross` on the other axis, skipping the gaps. */
+function run(
+  k: Builder,
+  surface: 'paint' | 'dark',
+  color: string,
+  axis: 'x' | 'z',
+  half: number,
+  gaps: readonly [number, number][],
+  y: number,
+  hh: number,
+  t: number,
+  cross: number,
+): void {
+  for (const [a, b] of spans(half, gaps)) {
+    const [len, mid] = [b - a, (a + b) / 2];
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
