@@ -139,4 +139,22 @@ function Plan({ marked }: { marked: ReadonlySet<string> | null }) {
       .map((m) => m.id)
       .join(),
   );
+  useLayoutEffect(() => {
+    const down = new Set(faults.split(','));
+    MACHINES.forEach((m, i) => {
+      const b = BUILDINGS.find((x) => x.id === m.buildingId)!;
+      const p = placements[m.id] ?? m;
+      const { footprint, height } = PROFILES[m.type];
+      const lit = !marked || onRoute(marked, m.departmentId);
+      obj.position.set(b.position[0] + p.x, floorY(b.id, m.floorId) + height / 2, b.position[1] + p.z);
+      obj.rotation.set(0, (-p.rotation * Math.PI) / 180, 0);
+      obj.scale.set(footprint[0] * 0.8, height, footprint[1] * 0.8);
+      obj.updateMatrix();
+      ref.current!.setMatrixAt(i, obj.matrix);
+      ref.current!.setColorAt(i, color.set(down.has(m.id) ? '#ef4444' : lit ? '#7f8d9b' : '#465260'));
+    });
+    obj.rotation.set(0, 0, 0);
+    ref.current!.instanceMatrix.needsUpdate = true;
+    if (ref.current!.instanceColor) ref.current!.instanceColor.needsUpdate = true;
+  }, [placements, faults, marked]);
 }
