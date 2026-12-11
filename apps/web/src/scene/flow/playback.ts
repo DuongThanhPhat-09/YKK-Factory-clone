@@ -118,3 +118,13 @@ export function loadsBetween(
   if (second) out.push({ ...second, unloading: false, aboard: first && !gone ? 0 : aboard });
   return out;
 }
+
+/**
+ * Shows what the server reports, a moment later. All vehicles are played on one clock, so whatever kept apart on the
+ * server keeps apart on screen. Each is drawn with the same functions the server moves it with, on the part of its way
+ * it was sent, so it never cuts a corner; and nothing is predicted, so a vehicle never leaves its way. Goods that stand still are
+ * taken from the last message that was played to its end: that is the moment the vehicles have reached.
+ */
+export class Playback {
+  readonly vehicles = new Map<string, Shown>();
+}
