@@ -80,4 +80,6 @@ function groundTexture(): THREE.CanvasTexture {
 
 function surroundings() {
   const b = new Builder();
+  // perimeter wall, gate, guard house
+  const post = (x: number, z: number) => b.box('paint', '#6c7783', [0.5, 2.4, 0.5], [x, 1.2, z]);
 }
