@@ -1664,4 +1664,10 @@ export class Fleet {
     lift.phase = 'CALLED';
     lift.y += Math.sign(gap) * Math.min(Math.abs(gap), (rise * dt) / LIFT_MIN);
   }
+
+  // ---------------------------------------------------------------- read
+
+  private describe(v: VehicleRt, dt: number, pace: number): void {
+    this.waitingAt.delete(v.id);
+  }
 }
