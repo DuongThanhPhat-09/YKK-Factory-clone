@@ -221,3 +221,5 @@ describe('door faults, interlock and sensors', () => {
         // Leaves only move to open: a failed door never closes on anybody.
         expect(door().open).toBeGreaterThanOrEqual(was);
         if (kind !== 'SENSOR_FAILURE' && !door().release?.length) expect(door().open).toBe(was);
+        was = door().open;
+      }
