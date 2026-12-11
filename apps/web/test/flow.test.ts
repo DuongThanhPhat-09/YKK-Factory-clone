@@ -536,4 +536,21 @@ describe('playback', () => {
     run(up, 0, 0.3);
     expect(up.vehicles.get(id)!.pitch).toBe(0);
   });
+
+  it('has every container in one place while a load is picked up', () => {
+    const at = { position: [0, 8.25, 0] as [number, number, number] };
+    const p = begin(vehicle({ ...at, transportId: 'T' }));
+    // Half the load in this message.
+    p.receive(message(0, 0.125, 4, vehicle({ ...at, ...load, aboard: 2, cargo: [0, 0, 0.125, 2] })), 0);
+    expect(p.handled().get('T')).toBe(4);
+    run(p, 0, 0.28);
+    const [l] = p.vehicles.get(id)!.loads;
+    expect(l).toMatchObject({ containers: 4, unloading: false, before: 0 });
+    expect(l!.aboard).toBeGreaterThan(0.3);
+    expect(l!.aboard).toBeLessThan(1.9);
+    run(p, 0.28, 1);
+    // The other half is drawn with the vehicle from now on, and not on the stand.
+    expect(p.handled().get('T')).toBe(2);
+    expect(p.vehicles.get(id)!.loads).toMatchObject([{ aboard: 2, before: 2 }]);
+  });
 });
