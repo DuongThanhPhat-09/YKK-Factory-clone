@@ -408,3 +408,28 @@ export function MachineDetails({ id }: { id: string }) {
     </>
   );
 }
+
+// ------------------------------------------------------------------ KPI panels
+
+function KpiGrid({ k }: { k: KpiSet }) {
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <Stat label="Output / h" value={`${num(k.output)} ${k.unit}`} sub={`of ${num(k.target)}`} />
+      <Stat
+        label="Achievement"
+        value={pct(k.achievement)}
+        tone={k.achievement >= 0.9 ? 'ok' : k.achievement >= 0.75 ? 'warn' : 'crit'}
+      />
+      <Stat
+        label="OEE"
+        value={pct(k.oee)}
+        tone={oeeTone(k.oee)}
+        sub={`A ${Math.round(k.availability * 100)} · P ${Math.round(k.performance * 100)} · Q ${Math.round(k.quality * 100)}`}
+      />
+      <Stat label="Rate" value={rate(k.rate, k.unit)} />
+      <Stat label="Downtime" value={duration(k.downtimeMin)} tone={k.downtimeMin > 20 ? 'warn' : undefined} />
+      <Stat label="Defect rate" value={pct(k.defectRate, 2)} />
+      <Stat label="Energy / h" value={`${num(k.energyKwh)} kWh`} />
+    </div>
+  );
+}
