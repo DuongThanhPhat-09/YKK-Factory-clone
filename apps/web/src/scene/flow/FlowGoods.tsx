@@ -63,4 +63,11 @@ function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[
   if (known) return known;
   const same = parts.filter((p) => surfaces.includes(p.surface));
   let out = [...parts];
+  if (same.length > 1) {
+    const geometry = mergeGeometries(
+      same.map((p) => p.geometry),
+      false,
+    );
+    out = [...parts.filter((p) => !same.includes(p)), { surface: 'paint', geometry }];
+  }
 }
