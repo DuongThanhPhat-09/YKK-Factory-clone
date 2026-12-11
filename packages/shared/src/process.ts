@@ -10,3 +10,6 @@ export const PRODUCTS: { id: ProductId; name: string; color: string; mix: number
   { id: 'vislon', name: 'Vislon Zipper', color: '#00a888', mix: 0.28 },
   { id: 'metal', name: 'Metal Zipper', color: '#e76624', mix: 0.22 },
 ];
+
+/** Base customer demand, zippers per simulated minute. */
+export const BASE_DEMAND = 280;
