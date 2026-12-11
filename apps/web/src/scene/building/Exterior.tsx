@@ -255,4 +255,5 @@ export function Exterior({ b }: { b: BuildingDef }) {
     () => new THREE.EdgesGeometry(new THREE.BoxGeometry(b.width + 1.6, height, b.depth + 1.6)),
     [b, height],
   );
+  useEffect(() => () => edges.dispose(), [edges]);
 }
