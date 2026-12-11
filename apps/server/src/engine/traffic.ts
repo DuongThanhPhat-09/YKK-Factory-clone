@@ -291,4 +291,5 @@ export function schedule(
       arrive[i] = leave[i]!;
       leave[i - 1] = arrive[i]! - poses[i - 1]!.next;
     }
+  return { arrive, leave };
 }
