@@ -394,4 +394,14 @@ describe('simulation control', () => {
     expect(data.trend.length).toBeGreaterThan(100);
     ws.terminate();
   });
+
+  it('survives a restart with the same state', async () => {
+    runtime.engine.failMachine('CFM-01');
+    await runtime.commit();
+    await runtime.stop();
+    const again = new Runtime(db);
+    await again.init();
+    expect(JSON.stringify(again.engine.state)).toBe(JSON.stringify(runtime.engine.state));
+    expect(again.engine.machine('CFM-01').status).toBe('FAULT');
+  });
 });
