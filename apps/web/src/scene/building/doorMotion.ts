@@ -17,3 +17,11 @@ export interface Pose2 {
   /** Out of the building, and up from the floor, of the bottom edge of the part. */
   x: number;
   y: number;
+  /** Turn about the wall's axis, inwards from upright. */
+  tilt: number;
+}
+
+// ----------------------------------------------------------------- rolling shutter
+
+/** Height of one slat of a rolling shutter. */
+export const SLAT = 0.2;
