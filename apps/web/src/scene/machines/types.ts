@@ -74,3 +74,4 @@ export const PAINT = {
   yellow: '#dba91b',
 };
 export const STEEL = '#c3ccd5';
+export const IRON = '#59636f';
