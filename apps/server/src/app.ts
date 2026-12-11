@@ -306,4 +306,22 @@ export async function buildApp(
   // ------------------------------------------------------------ material flow
   app.get('/api/flow', async () => flowLive(runtime.engine));
   app.get('/api/materials', async () => ({ materials: MATERIALS, billOfMaterials: BOM }));
+  app.get<{ Querystring: { range?: number } }>(
+    '/api/flow/history',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: { range: { type: 'number', minimum: 30, maximum: 2880 } },
+        },
+      },
+    },
+    async (req): Promise<FlowSample[]> => {
+      const rows = await db.flowSample.findMany({
+        where: { simMinute: { gt: runtime.engine.state.t - (req.query.range ?? 240) } },
+        orderBy: { simMinute: 'asc' },
+      });
+      return rows.map((r) => JSON.parse(r.data) as FlowSample);
+    },
+  );
 }
