@@ -179,4 +179,5 @@ function Table({ data }: { data: FlowSample[] }) {
 /** Material flow figures of the whole factory. All of them come from the simulation server. */
 export default function FlowDashboard() {
   const [range, setRange] = useState(240);
+  const [table, setTable] = useState(false);
 }
