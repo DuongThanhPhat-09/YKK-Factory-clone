@@ -1302,6 +1302,8 @@ export class Fleet {
         // The safety interlock: never a vehicle that cannot stop against leaves that do not clear it. The door opens for
         // it first, and holds. Counted in the log, and shown on the door.
         (door.release ??= []).push(v.id);
+        log.released++;
+      }
       // only replaced by one that is free. No new one goes through the door until it is back in service.
     }
     this.plotCrossings();
