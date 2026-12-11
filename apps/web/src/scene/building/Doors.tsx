@@ -196,7 +196,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
   b.cable('#20262e', 0.015, [
     [x, 1.66, along],
     [x, H + 0.05, along],
-    [FACE - 0.1, top + 0.3, W / 2 + 0.2],
+    [x, H + 0.3, W / 2 + 0.2],
   ]);
   if (d.kind === 'SLIDING') {
     // top rail over the opening and the wall on either side, with the drive at one end
