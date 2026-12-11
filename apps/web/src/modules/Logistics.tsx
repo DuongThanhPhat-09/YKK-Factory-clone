@@ -56,3 +56,5 @@ const LEVELS = [
   { label: 'Busy', color: '#FACC15' },
   { label: 'Congested', color: '#F97316' },
 ] as const;
+/** How held up traffic is, from the share of vehicles that wait. */
+const levelOf = (share: number) => LEVELS[share < 0.3 ? 0 : share < 0.55 ? 1 : 2];
