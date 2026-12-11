@@ -1237,6 +1237,7 @@ export class Fleet {
       const log = {
         door: id,
         fault,
+        passed: 0,
       const pending = new Map<VehicleRt, Start>();
       for (const v of this.all) {
         const ahead = v.steps.some((step) =>
