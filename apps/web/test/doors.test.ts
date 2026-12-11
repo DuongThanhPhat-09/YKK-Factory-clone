@@ -160,3 +160,5 @@ describe('door leaves', () => {
       expect(poses[0]!.y).toBeCloseTo(t * H, 9);
       for (let i = 1; i < n; i++) {
         const [a, b] = [poses[i - 1]!, poses[i]!];
+        // Next slats stay a slat apart, joined: the curtain neither stretches nor shrinks.
+        expect(Math.hypot(b.x - a.x, b.y - a.y)).toBeLessThanOrEqual(SLAT + 1e-9);
