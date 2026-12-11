@@ -330,3 +330,13 @@ export const WAREHOUSES: WarehouseDef[] = [
 
 export const warehouseById: ReadonlyMap<string, WarehouseDef> = new Map(WAREHOUSES.map((x) => [x.id, x]));
 export const slotCount = (x: WarehouseDef): number => x.bays * x.levels * 2;
+
+export interface ProcessNode {
+  id: string;
+  label: string;
+  /** Department shown when the node is opened in 3D. */
+  departmentId: string;
+  /** Stage whose machines represent the node, if any. */
+  stageId?: string;
+  bufferId?: string;
+}
