@@ -477,5 +477,7 @@ export class FlowLedger {
     });
     this.log('MATERIAL_PRODUCED', { machineId: def.id, batch: out });
     this.saveJob(def, stage, job, 'COMPLETED', good);
+
+    const time = (this.f.jobMin[def.departmentId] ??= [0, 0]);
   }
 }
