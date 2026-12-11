@@ -83,5 +83,9 @@ export class Builder {
     const p = g.attributes['position']!;
     const colors = new Float32Array(p.count * 3);
     const shade = this.grounded && surface !== 'glow' && surface !== 'window';
+    for (let i = 0; i < p.count; i++) {
+      const k = shade ? 0.6 + 0.4 * Math.min(1, Math.max(0, p.getY(i) / 0.8)) : 1;
+      colors.set([c.r * k, c.g * k, c.b * k], i * 3);
+    }
   }
 }
