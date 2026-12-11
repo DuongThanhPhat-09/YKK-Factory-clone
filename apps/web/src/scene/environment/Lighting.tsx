@@ -64,4 +64,5 @@ export function Lighting() {
       }),
     [],
   );
+  const fog = useMemo(() => new THREE.Fog('#ffffff', 260, 760), []);
 }
