@@ -275,3 +275,8 @@ const grow = (r: Rect, m: number): Rect => ({ x0: r.x0 - m, z0: r.z0 - m, x1: r.
 const EPS = 1e-6;
 const holds = (r: Rect, x: number, z: number) =>
   x > r.x0 + EPS && x < r.x1 - EPS && z > r.z0 + EPS && z < r.z1 - EPS;
+
+/** Everything solid on a floor. */
+export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] {
+  const b = buildingAt(floorId);
+}
