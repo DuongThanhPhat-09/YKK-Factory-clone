@@ -41,4 +41,5 @@ export default function LayoutEditor() {
     () => validateLayout(Object.values(all).filter((p) => machineById.has(p.machineId))),
     [all],
   );
+  const bad = new Set(issues.map((i) => i.machineId));
 }
