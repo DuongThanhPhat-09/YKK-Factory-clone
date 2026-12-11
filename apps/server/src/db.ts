@@ -285,4 +285,5 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
 export async function saveSnapshot(db: Db, engine: SimulationEngine): Promise<void> {
   const s = engine.state;
   const data = { kind: 'LIVE', seed: s.seed, simMinute: s.t, snapshot: JSON.stringify(s) };
+  await db.simulationRun.upsert({ where: { id: LIVE_RUN }, create: { id: LIVE_RUN, ...data }, update: data });
 }
