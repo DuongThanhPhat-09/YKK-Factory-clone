@@ -240,3 +240,4 @@ function LightPools() {
 /** Ground, lawn and foliage. They darken when an interior is seen at night under its own lights. */
 const groundMaterial = new THREE.MeshStandardMaterial({ roughness: 1 });
 const lawnMaterial = new THREE.MeshStandardMaterial({ color: LAWN, roughness: 1 });
+const crownMaterial = new THREE.MeshStandardMaterial({ roughness: 1, envMapIntensity: 0.25 });
