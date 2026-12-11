@@ -260,4 +260,8 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
   for (const c of chunks([...new Set(list.map((x) => x.childId))]))
     await tx.batchLink.deleteMany({ where: { childId: { in: c } } });
   for (const c of chunks(list)) await tx.batchLink.createMany({ data: c });
+  for (const c of chunks([...e.jobs.values()])) {
+    await tx.productionJob.deleteMany({ where: { id: ids(c, (x) => x.id) } });
+    await tx.productionJob.createMany({ data: c });
+  }
 }
