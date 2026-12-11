@@ -1840,5 +1840,6 @@ export class Fleet {
       const expected = t1 > t0 ? a0 + ((a1 - a0) * (t - t0)) / (t1 - t0) : a1;
       if (Math.abs(expected - a) < 0.005 && Math.sign(a1 - a0) === Math.sign(a - a1)) list.splice(-2);
     }
+    list.push(round4(t), a);
   }
 }
