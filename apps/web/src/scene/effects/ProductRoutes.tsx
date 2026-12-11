@@ -43,3 +43,12 @@ function colorFor(products: readonly ProductId[], chosen: ProductId | null): str
 }
 
 const isStore = (id: string) => departmentById.get(id)!.outputStage === null;
+/** Pairs of departments with goods on their way between them. */
+const underWay = (): Set<string> =>
+  new Set(
+    useLive
+      .getState()
+      .live?.flow.transports.flatMap((t) =>
+        t.pace > 0 ? [`${machineById.get(t.from)?.departmentId}>${machineById.get(t.to)?.departmentId}`] : [],
+      ),
+  );
