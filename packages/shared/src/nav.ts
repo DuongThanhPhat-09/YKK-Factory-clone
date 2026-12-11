@@ -1277,4 +1277,6 @@ export function checkPoint([x, y, z]: Point3, places?: PlacementMap): string | n
   if (!over) return Math.abs(y - groundY(x, z)) > 0.02 ? 'off the ground' : null;
   const [lx, lz] = [x - over.position[0], z - over.position[1]];
   const lift = liftOf(over.id);
+  // On the platform, at any height between the floors.
+  if (lift && Math.abs(lx - lift.x) <= LIFT_HALF && Math.abs(lz - lift.z) <= LIFT_HALF) return null;
 }
