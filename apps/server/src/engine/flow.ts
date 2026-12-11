@@ -482,5 +482,10 @@ export class FlowLedger {
     time[0] += this.s.t - job.started;
     time[1]++;
     if (INSPECTION_STAGES.includes(stage.id)) this.inspect(def, stage, job, out, rejected);
+
+    if (good <= EPS) {
+      this.retire(out, 'REJECTED');
+      return;
+    }
   }
 }
