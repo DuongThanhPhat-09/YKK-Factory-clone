@@ -54,3 +54,5 @@ import { FlowLedger, newFlow } from './flow';
 import { flowLive, takeSample } from './flow-view';
 
 const AMBIENT = 27;
+/** Lines normally run slightly below ideal speed. */
+const LINE_SPEED = 0.92;
