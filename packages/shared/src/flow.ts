@@ -292,3 +292,6 @@ export function stagesAfter(buffer: string): string[] {
   }
   return out;
 }
+
+export const stageOf = (machineId: string): StageDef | undefined =>
+  STAGES.find((s) => s.id === machineById.get(machineId)?.stageId);
