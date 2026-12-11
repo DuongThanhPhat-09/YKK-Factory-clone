@@ -49,3 +49,8 @@ const nextOf = new Map(
     ),
   ),
 );
+const storedFrom = new Map(
+  WAREHOUSES.flatMap((w) =>
+    w.items.flatMap((i) => (i.source.kind === 'buffer' ? [[i.source.buffer, { w, item: i }] as const] : [])),
+  ),
+);
