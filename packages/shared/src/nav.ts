@@ -429,4 +429,13 @@ function lineUp(
     if (far(x, lanes, LANE_PITCH - 1e-6)) lanes.push({ at: round(x), dir: 0, cost: 1 });
   lanes.sort((p, q) => p.at - q.at);
   const fixed = new Set(given.map((g) => g.at));
+  lanes.forEach((l, i) => {
+    if (fixed.has(l.at)) return;
+    const before = lanes[i - 1];
+    const next = lanes[i + 1];
+    // One way in turn. Lanes too close to pass each other run the same way.
+    if (before) l.dir = l.at - before.at < LANE_PITCH - 0.02 ? before.dir : (-before.dir as 1 | -1);
+    else l.dir = next && fixed.has(next.at) ? (-next.dir as 1 | -1) : 1;
+    if (next && fixed.has(next.at) && next.at - l.at < LANE_PITCH - 0.02) l.dir = next.dir;
+  });
 }
