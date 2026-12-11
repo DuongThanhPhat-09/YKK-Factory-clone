@@ -15,3 +15,7 @@ import {
   STEEL,
   stepped,
 } from './types';
+
+/* Conceptual equipment for the three fastener chains. See the note in weaving.ts. */
+
+const BRASS = '#cf9a4c';
