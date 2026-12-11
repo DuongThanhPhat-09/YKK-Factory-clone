@@ -170,3 +170,4 @@ describe('door leaves', () => {
         if (p.tilt === 0) expect(p.x).toBeCloseTo(FACE, 9);
         else {
           expect(Math.hypot(p.x - cx, p.y - cy)).toBeLessThanOrEqual(drumReach(H));
+          expect(Math.abs(p.x - box.x)).toBeLessThanOrEqual(box.size / 2);
