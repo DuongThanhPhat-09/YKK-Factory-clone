@@ -3,3 +3,5 @@ import { quantityOf } from '../components/batch';
 import { Card, duration, Empty, Meter, num, Page } from '../components/ui';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+const head = 'px-2 py-1.5 text-left font-medium';
