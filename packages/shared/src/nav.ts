@@ -36,3 +36,4 @@ export const placeOf = (id: string, places?: PlacementMap): MachinePlacement => 
   if (!m) throw new Error(`Unknown machine ${id}`);
   return places?.[id] ?? { machineId: id, x: m.x, z: m.z, rotation: m.rotation };
 };
+const isStore = (id: string) => machineById.get(id)!.type === 'asrs';
