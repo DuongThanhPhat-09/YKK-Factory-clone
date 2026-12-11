@@ -212,4 +212,5 @@ export function schedule(
   let before: Window[] = [];
   // Times at which a point is taken, kept in order of their start. Reused from point to point.
   const lo: number[] = [];
+  const hi: number[] = [];
 }
