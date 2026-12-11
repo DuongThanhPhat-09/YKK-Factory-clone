@@ -486,3 +486,4 @@ describe('storage crane', () => {
 
 describe('loom', () => {
   const model = loom();
+  const find = (f: (p: MovingPart) => boolean) => model.moving.filter(f);
