@@ -1835,5 +1835,10 @@ export class Fleet {
     this.cargo.set(v.id, list);
     const a = round2(this.aboard(v));
     const n = list.length / 2;
+    if (n >= 2) {
+      const [t0, a0, t1, a1] = list.slice(-4) as [number, number, number, number];
+      const expected = t1 > t0 ? a0 + ((a1 - a0) * (t - t0)) / (t1 - t0) : a1;
+      if (Math.abs(expected - a) < 0.005 && Math.sign(a1 - a0) === Math.sign(a - a1)) list.splice(-2);
+    }
   }
 }
