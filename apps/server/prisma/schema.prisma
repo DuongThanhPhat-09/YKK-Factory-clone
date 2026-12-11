@@ -322,3 +322,17 @@ model ProductionJob {
   @@index([machineId, startMinute])
   @@index([startMinute])
 }
+
+model MaterialMovement {
+  id          String @id
+  batchId     String
+  quantity    Float
+  fromId      String
+  toId        String
+  mode        String
+  startMinute Float
+  endMinute   Float?
+
+  @@index([batchId])
+  @@index([startMinute])
+}
