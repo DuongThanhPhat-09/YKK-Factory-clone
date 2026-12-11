@@ -397,4 +397,17 @@ describe('material flow', () => {
       'Metal',
     ]);
   });
+
+  it('a product shows its route; in the live display it filters', () => {
+    click(button('Vislon', panel()!));
+    expect(ui()).toMatchObject({ flowMode: 'route', route: 'vislon' });
+    expect([pressed('Display'), pressed('Product')]).toEqual([['Route'], ['Vislon']]);
+    click(button('All', panel()!));
+    expect(ui()).toMatchObject({ flowMode: 'overview', route: null });
+    click(button('Live', panel()!));
+    click(button('Metal', panel()!));
+    expect(ui().flowMode).toBe('live');
+    expect(ui().flowFilter.product).toBe('metal');
+    expect(pressed('Product')).toEqual(['Metal']);
+  });
 });
