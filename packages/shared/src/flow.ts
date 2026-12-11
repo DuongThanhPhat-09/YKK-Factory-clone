@@ -419,4 +419,5 @@ export interface VehicleLive {
   cargo: number[];
   goal: 'SOURCE' | 'DEST' | 'HOME' | null;
   from: string | null;
+  to: string | null;
 }
