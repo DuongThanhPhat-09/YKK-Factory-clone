@@ -279,7 +279,9 @@ describe('selection', () => {
     ]);
     click(button('Door jammed', panel()));
     await settle();
-    expect(sent).toEqual([{ path: '/api/doors/F2-E/actions', body: { action: 'fault' } }]);
+    expect(sent).toEqual([
+      { path: '/api/doors/F2-E/actions', body: { action: 'fault', fault: 'DOOR_JAMMED' } },
+    ]);
     engine.setDoorFault('F2-E', true);
     publish();
     expect(panel().textContent).toContain('Fault');
