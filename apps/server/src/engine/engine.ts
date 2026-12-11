@@ -431,5 +431,7 @@ export class SimulationEngine {
     rt.queue = candidates.length;
     m.load = 0;
     if (m.status === 'FAULT' || m.status === 'MAINTENANCE' || m.status === 'OFFLINE') return;
+
+    let slow = m.status === 'WARNING' ? 1.4 : 1;
   }
 }
