@@ -294,4 +294,5 @@ export interface FlowRt {
   /** Job durations since the last sample, per department: total minutes, count. */
   jobMin: Record<string, [number, number]>;
   lead: number[];
+  rejects: { id: string; until: number }[];
 }
