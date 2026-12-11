@@ -2,3 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { type SectionDef, sectionOf, SECTIONS } from '../nav';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+const item = (on: boolean) =>
+  `relative flex w-full flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors duration-150 md:flex-none md:py-2.5 ${on ? 'bg-accent/12 text-accent' : 'text-ink-3 hover:bg-white/5 hover:text-ink'}`;
