@@ -437,5 +437,17 @@ export class FlowLedger {
     good: number,
   ): void {
     if (!this.record || this.s.t < this.logFrom) return;
+    this.events().jobs.set(job.id, {
+      id: job.id,
+      machineId: def.id,
+      stageId: stage.id,
+      batchId: job.out,
+      status,
+      quantity: job.qty,
+      good,
+      rejected: job.qty - good,
+      startMinute: job.started,
+      endMinute: status === 'COMPLETED' ? this.s.t : null,
+    });
   }
 }
