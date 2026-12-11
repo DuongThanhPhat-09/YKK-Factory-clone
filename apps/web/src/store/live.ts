@@ -49,3 +49,18 @@ export const simSpeed = (): number => useLive.getState().live?.speed ?? 1;
 
 const POINTS = 180;
 let known: Set<string> | null = null;
+
+function announce(alarms: AlarmDto[]): void {
+  if (known) {
+    for (const a of alarms) {
+      if (known.has(a.id) || a.severity !== 'CRITICAL') continue;
+      useToasts.getState().push({
+        kind: 'critical',
+        title: a.description,
+        ...(a.machineId
+          ? { action: { label: 'Locate', run: () => useUi.getState().selectMachine(a.machineId!) } }
+          : {}),
+      });
+    }
+  }
+}
