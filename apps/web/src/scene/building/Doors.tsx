@@ -122,6 +122,15 @@ function guideRails(b: Builder, d: DoorDef): void {
       const [x0, y0] = trackAt(H + (Math.PI / 2) * TRACK_R, H);
       const [x1] = trackAt(len, H);
       b.box('metal', '#7c8794', [x0 - x1, 0.07, 0.08], [(x0 + x1) / 2, y0, z]);
+      // hung from the structure above
+      b.rod('metal', '#59636f', 0.03, [x1, y0, z], [x1, H + 1.1, z]);
+    }
+  }
+}
+
+/** Drives: the motor of a sliding door, the drum housing of a shutter, the spring shaft and opener of a sectional one. */
+function motorHousing(b: Builder, d: DoorDef): void {
+  const H = d.height;
     // photo eyes, inside and out, and their brackets
     for (const x of [0.32, -0.42]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
