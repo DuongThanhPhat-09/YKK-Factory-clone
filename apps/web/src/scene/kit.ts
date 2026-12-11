@@ -487,5 +487,6 @@ export class Builder {
         axis === 'x' ? [0.4 * k, 0.05 * k, 0.3 * k] : [0.3 * k, 0.05 * k, 0.4 * k],
         [x, y - 0.2 * k, z],
       );
+    return this;
   }
 }
