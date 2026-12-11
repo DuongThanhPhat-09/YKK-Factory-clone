@@ -151,3 +151,49 @@ function waitingFor(e: SimulationEngine, buffer: string): string[] {
     );
   });
 }
+
+export function dependencies(e: SimulationEngine): DependencyLive[] {
+  return BUFFERS.map((b) => {
+    const { inRate, outRate, minutes } = rates(e, b.id);
+    const level = e.flow.level(b.id);
+    const inTransit = e.flow.inTransit(b.id);
+    // What will still arrive: from the stage before, or out of storage.
+    let stock = level + inTransit;
+    let supply: number | null = inRate;
+    const fromStore = storedItem.get(b.id);
+    if (fromStore) {
+      const { w, item } = fromStore;
+      const rt = e.state.warehouses[w.id]!;
+      stock += sumBy(rt.slots, (x) => (x?.item === item.id ? x.qty : 0));
+      if (item.source.kind === 'supplier') {
+        const cut = e.state.mods.some((m) => m.kind === 'noSupply' && m.itemId === item.id);
+        supply = cut ? 0 : null; // Orders are placed as needed.
+      } else {
+        const feed = item.source.buffer;
+        stock += e.flow.level(feed) + e.flow.inTransit(feed);
+        supply = rates(e, feed).inRate;
+      }
+      if (isDown(e.machine(w.machineId).status)) {
+        stock = level + inTransit;
+        supply = 0;
+      }
+    }
+    const waiting = waitingFor(e, b.id);
+    const net = supply === null ? 0 : outRate - supply;
+    const known =
+      minutes >= 10 && outRate > 0 && net > outRate * 0.2 && net * minutes > lotOf.get(b.id)! * 1.5;
+    return {
+      buffer: b.id,
+      name: b.name,
+      unit: b.unit,
+      level,
+      capacity: b.capacity,
+      inTransit,
+      inRate,
+      outRate,
+      shortageMin: waiting.length > 0 ? 0 : known ? stock / net : null,
+      waiting,
+      affected: affectedBy.get(b.id)!,
+    };
+  });
+}
