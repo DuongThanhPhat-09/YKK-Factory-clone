@@ -295,4 +295,5 @@ export interface FlowRt {
   jobMin: Record<string, [number, number]>;
   lead: number[];
   rejects: { id: string; until: number }[];
+  recent: FlowEventDto[];
 }
