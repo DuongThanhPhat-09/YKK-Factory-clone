@@ -422,4 +422,16 @@ describe('quality', () => {
       expect(q.defectRate).toBeCloseTo(q.rejected / q.inspected);
     }
   });
+
+  it('gets worse on a machine in poor condition', () => {
+    const rate = (health: number) => {
+      const e = steady();
+      e.machine('WIN-01').health = health;
+      e.drainEvents();
+      e.runFor(200);
+      const q = e.drainEvents().quality.filter((x) => x.machineId === 'WIN-01');
+      return q.reduce((n, x) => n + x.defectRate, 0) / q.length;
+    };
+    expect(rate(30)).toBeGreaterThan(rate(100) * 1.2);
+  });
 });
