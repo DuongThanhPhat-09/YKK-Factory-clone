@@ -125,4 +125,78 @@ function Diagram({ route }: { route: ProductRouteDto }) {
   const mergeX = xOf(longest - 1) + W + 34;
   const width = Math.max(mergeX + 60, xOf(route.tail.length - 1) + W + 40);
   const height = tailY + H + 24;
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="w-full"
+      style={{ maxHeight: '62vh' }}
+      role="img"
+      aria-label={`${route.name} conceptual process route`}
+    >
+      <defs>
+        <marker
+          id="arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto"
+        >
+          <path d="M0 0L10 5L0 10z" fill={route.color} />
+        </marker>
+      </defs>
+      {route.streams.map((s, r) => {
+        const y = yOf(r) + H / 2;
+        const endX = xOf(s.steps.length - 1) + W;
+        return (
+          <g key={s.name}>
+            <text x={80} y={y + 4} textAnchor="end" fill="#9fb0c8" fontSize={12} fontWeight={600}>
+              {s.name}
+            </text>
+            {s.steps.slice(1).map((_, i) => (
+              <FlowPath
+                key={i}
+                d={`M${xOf(i) + W} ${y}H${xOf(i + 1) - 2}`}
+                color={route.color}
+                active={running}
+              />
+            ))}
+            <path d={`M${endX} ${y}H${mergeX}V${tailY - 24}`} fill="none" stroke="#2b3a55" strokeWidth={3} />
+            {running && (
+              <path
+                d={`M${endX} ${y}H${mergeX}V${tailY - 24}`}
+                fill="none"
+                stroke={route.color}
+                strokeWidth={2.5}
+                className="flow-line"
+              />
+            )}
+            {s.steps.map((id, i) => (
+              <Node key={id} id={id} x={xOf(i)} y={yOf(r)} active color={route.color} />
+            ))}
+          </g>
+        );
+      })}
+      <FlowPath
+        d={`M${mergeX} ${tailY - 24}H${xOf(0) + W / 2}V${tailY - 2}`}
+        color={route.color}
+        active={running}
+      />
+      <text x={xOf(0) + W + 16} y={tailY - 32} fill="#7486a2" fontSize={11}>
+        Assembly
+      </text>
+      {route.tail.slice(1).map((_, i) => (
+        <FlowPath
+          key={i}
+          d={`M${xOf(i) + W} ${tailY + H / 2}H${xOf(i + 1) - 2}`}
+          color={route.color}
+          active={running}
+        />
+      ))}
+      {route.tail.map((id, i) => (
+        <Node key={id} id={id} x={xOf(i)} y={tailY} active color={route.color} />
+      ))}
+    </svg>
+  );
 }
