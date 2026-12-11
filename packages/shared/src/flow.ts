@@ -584,4 +584,9 @@ export interface BalanceLive {
   outputRate: number;
   /** Output per minute of its machines in working order, at their ideal rate. */
   capacity: number;
+  /**
+   * What the departments it feeds could use per minute at their own capacity (customer demand for packing). Null
+   * where that does not apply.
+   */
+  demand: number | null;
 }
