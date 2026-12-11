@@ -93,4 +93,6 @@ export function floorPath(a: Rect, b: Rect, others: readonly Rect[] = []): [numb
 /** Links between machines on a floor. They follow the simulated process graph, so they survive layout changes. */
 export function buildLinks(floorId: string, place: Record<string, MachinePlacement>): Link[] {
   const here = MACHINES.filter((m) => m.floorId === floorId);
+  const at = (m: MachineDef): MachinePlacement =>
+    place[m.id] ?? { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation };
 }
