@@ -576,3 +576,13 @@ describe('loom', () => {
     });
     model.moving.forEach((p, i) => {
       poseMotion(m, p.at[0]!, p.motion, at, 0, 0);
+      expect(m.equals(still[i]!)).toBe(true);
+    });
+  });
+});
+
+describe('webs and the rollers that carry them', () => {
+  const surface = (type: ModelType, variant: string, y: number, r: number) => {
+    const part = machineModel(type, variant).moving.find(
+      (p) => p.motion.kind === 'spin' && p.at.some((a) => Math.abs(a[1] - y) < 1e-6),
+    )!;
