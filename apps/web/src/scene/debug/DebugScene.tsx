@@ -8,6 +8,7 @@ import {
   DOOR_JAMB,
   DOOR_LEAF_PLANE,
   DOOR_ROTATION,
+  DOOR_SENSE_M,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
