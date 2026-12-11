@@ -37,4 +37,11 @@ const fresh = () => warm.clone();
 const steady = () => {
   const e = fresh();
   const run = e.step.bind(e);
+  e.step = () => {
+    run();
+    for (const m of MACHINES) {
+      const rt = e.machine(m.id);
+      if (rt.until !== null && (rt.status === 'FAULT' || rt.status === 'WARNING')) e.recoverMachine(m.id);
+    }
+  };
 };
