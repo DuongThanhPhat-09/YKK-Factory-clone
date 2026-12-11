@@ -42,3 +42,12 @@ import { type Runtime, SPEEDS } from './runtime';
 const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 type Params = { id: string };
 const str = { type: 'string', minLength: 1, maxLength: 200 } as const;
+
+const taskProps = {
+  title: str,
+  type: { type: 'string', enum: ['PREVENTIVE', 'CORRECTIVE', 'INSPECTION'] },
+  dueMinute: { type: 'number' },
+  durationMin: { type: 'number', minimum: 1, maximum: 1440 },
+  autoStart: { type: 'boolean' },
+  notes: { type: 'string', maxLength: 2000 },
+} as const;
