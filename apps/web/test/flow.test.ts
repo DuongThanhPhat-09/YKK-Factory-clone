@@ -194,4 +194,16 @@ describe('where goods stand', () => {
     expect(out.find((s) => s.batchId === 'R')!.kind).toBe('REJECT');
     expect(out.find((s) => s.batchId === 'D')!.floorId).toBeNull();
   });
+
+  it('filters by product, material, status, department and id', () => {
+    const b = batch('BATCH-2026-000777', { product: 'coil' });
+    expect(matches(b, NO_FILTER)).toBe(true);
+    expect(matches(b, { ...NO_FILTER, product: 'metal' })).toBe(false);
+    expect(matches(batch('X'), { ...NO_FILTER, product: 'metal' })).toBe(true);
+    expect(matches(b, { ...NO_FILTER, material: 'SLIDER' })).toBe(false);
+    expect(matches(b, { ...NO_FILTER, status: 'REJECTED' })).toBe(false);
+    expect(matches(b, { ...NO_FILTER, departmentId: 'PCK' })).toBe(false);
+    expect(matches(b, { ...NO_FILTER, search: ' 777 ' })).toBe(true);
+    expect(matches(b, { ...NO_FILTER, search: '778' })).toBe(false);
+  });
 });
