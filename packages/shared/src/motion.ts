@@ -98,3 +98,10 @@ function beyond(path: readonly Point3[], s: number, out: Spot): Spot {
 }
 
 const front: Spot = newSpot();
+/**
+ * Where a vehicle is when it has driven `s` metres along a path: both its axles, `axle` metres from its middle, are on
+ * the path. So it turns through corners without swinging out.
+ */
+export function pose(path: readonly Point3[], s: number, axle: number, out: Spot): Spot {
+  const y = along(path, s, out).y;
+}
