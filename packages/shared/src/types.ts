@@ -227,4 +227,5 @@ export interface DowntimeDto {
 
 export interface WarehouseLive {
   id: string;
+  machineId: string;
 }
