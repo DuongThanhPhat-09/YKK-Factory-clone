@@ -904,4 +904,9 @@ export class Fleet {
       }
     }
   }
+
+  /** A vehicle that cannot go on drives home, so that it is in nobody's way. */
+  private clear(v: VehicleRt): void {
+    if (v.steps.some((x) => x.t1 > this.clock) || this.atHome(v)) return;
+  }
 }
