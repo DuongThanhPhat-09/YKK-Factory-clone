@@ -3,6 +3,7 @@ import {
   buildingById,
   departmentById,
   doorById,
+  doorClearance,
   DOORS,
   machineById,
   materialById,
