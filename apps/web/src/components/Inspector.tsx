@@ -498,4 +498,5 @@ export function ScopeDetails({
 }) {
   const openDashboard = useUi((s) => s.openDashboard);
   const dept = departmentId ? departmentById.get(departmentId)! : null;
+  const b = buildingById.get(building)!;
 }
