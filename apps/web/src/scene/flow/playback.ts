@@ -114,4 +114,5 @@ export function loadsBetween(
   const out: Load[] = [];
   const done = first !== null && (second !== null || after.transportId !== first.transportId);
   const gone = done && emptied(cargo, t);
+  if (first) out.push({ ...first, before: whole(before.aboard), aboard: gone ? 0 : aboard });
 }
