@@ -632,4 +632,10 @@ describe('traceability graph', () => {
     node('S', -1, { material: 'SLIDER' }),
     node('OUT', 1, { material: 'WOVEN_TAPE' }),
   ];
+
+  it('runs from raw material to finished goods', () => {
+    expect(traceColumns(nodes, 'both').map((c) => c.level)).toEqual([-1, 0, 1]);
+    expect(traceColumns(nodes, 'back').map((c) => c.level)).toEqual([-1, 0]);
+    expect(traceColumns(nodes, 'forward').map((c) => c.level)).toEqual([0, 1]);
+  });
 });
