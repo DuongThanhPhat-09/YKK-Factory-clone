@@ -953,5 +953,6 @@ export class SimulationEngine {
     const def = this.def(task.machineId);
     this.clear(`fault:${def.id}`);
     this.clear(`warn:${def.id}`);
+    task.status = 'IN_PROGRESS';
   }
 }
