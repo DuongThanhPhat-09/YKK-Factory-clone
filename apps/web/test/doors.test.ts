@@ -11,3 +11,4 @@ import {
   DOOR_ROTATION,
   DOOR_WIDTH,
   doorToScene,
+  doorTravel,
