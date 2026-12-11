@@ -37,4 +37,35 @@ export function validateLayout(placements: readonly MachinePlacement[]): LayoutI
     if (!m) throw new Error(`Unknown machine ${p.machineId}`);
     return { m, rect: footprintRect(p) };
   });
+  items.forEach(({ m, rect }, i) => {
+    const b = BUILDINGS.find((x) => x.id === m.buildingId)!;
+    const hw = b.width / 2 - 0.5;
+    const hd = b.depth / 2 - 0.5;
+    if (rect.x0 < -hw || rect.x1 > hw || rect.z0 < -hd || rect.z1 > hd) {
+      issues.push({
+        machineId: m.id,
+        kind: 'BOUNDARY',
+        message: `${m.name} is outside the ${b.name} floor boundary`,
+      });
+    }
+    for (const area of RESTRICTED_AREAS[m.floorId] ?? []) {
+      if (rectsOverlap(rect, area.rect)) {
+        issues.push({
+          machineId: m.id,
+          kind: 'RESTRICTED',
+          message: `${m.name} is inside a restricted area (${area.name})`,
+        });
+      }
+    }
+    for (let j = i + 1; j < items.length; j++) {
+      const o = items[j]!;
+      if (o.m.floorId === m.floorId && rectsOverlap(rect, o.rect)) {
+        const message = `${m.name} overlaps ${o.m.name}`;
+        issues.push(
+          { machineId: m.id, kind: 'OVERLAP', message },
+          { machineId: o.m.id, kind: 'OVERLAP', message },
+        );
+      }
+    }
+  });
 }
