@@ -1268,4 +1268,5 @@ export function checkPath(path: readonly Point3[], places?: PlacementMap): Groun
       if (problem) issues.push({ at: spot, problem });
     }
   }
+  return issues;
 }
