@@ -87,4 +87,41 @@ function Kpis() {
     (s) => s.live?.alarms.some((a) => a.severity === 'CRITICAL' && a.status === 'ACTIVE') ?? false,
   );
   const site = () => openDashboard('site', 'site');
+  return (
+    <div role="group" aria-label="Key figures" className="flex items-center">
+      <Kpi
+        label="Production"
+        hint="Zippers packed in the last hour"
+        value={compact(output)}
+        unit="pcs/h"
+        icon={Package}
+        onClick={site}
+      />
+      <Kpi
+        label="OEE"
+        hint="Overall equipment effectiveness, last hour"
+        value={`${oee}%`}
+        icon={Gauge}
+        tone={oee >= 80 ? 'text-emerald-400' : oee >= 60 ? 'text-amber-400' : 'text-red-400'}
+        onClick={site}
+      />
+      <Kpi
+        label="Running"
+        hint="Machines running now"
+        value={num(running)}
+        unit={`/ ${MACHINES.length}`}
+        icon={CircleCheck}
+        tone="text-emerald-400"
+        onClick={() => setModule('machines')}
+      />
+      <Kpi
+        label="Alarms"
+        hint={critical ? 'Critical alarms are active' : 'Active alarms'}
+        value={num(alarms)}
+        icon={Bell}
+        tone={critical ? 'text-red-400' : alarms > 0 ? 'text-amber-400' : 'text-ink-3'}
+        onClick={() => setModule('alarms')}
+      />
+    </div>
+  );
 }
