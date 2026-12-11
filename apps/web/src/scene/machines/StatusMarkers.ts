@@ -98,5 +98,10 @@ export class StatusMarkers {
     this.strips.renderOrder = 2;
     for (let i = 0; i < n; i++) this.lenses.setColorAt(i, c);
     for (let i = 0; i < n * 4; i++) this.strips.setColorAt(i, c);
+    for (const o of [...this.stacks, ...this.posts, this.lenses, this.strips, this.shadows]) {
+      o.raycast = noRaycast;
+      o.frustumCulled = false;
+      this.group.add(o);
+    }
   }
 }
