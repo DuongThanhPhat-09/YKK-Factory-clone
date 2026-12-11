@@ -102,3 +102,4 @@ export const DOOR_FAULTS: Record<
 > = {
   MOTOR_FAILURE: {
     label: 'Motor failure',
+    leaves: 'STOP',
