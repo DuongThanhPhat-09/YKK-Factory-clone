@@ -1161,5 +1161,14 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     ];
     cur = { floorId: to, x: lift.gate[0], z: lift.gate[1] };
     facing = Math.atan2(gz - z, gx - x);
+    legs.push({
+      kind: 'lift',
+      path,
+      length: lengthOf(path),
+      start,
+      end: cur,
+      narrow: [],
+      lift: { buildingId: b.id, from, to },
+    });
   };
 }
