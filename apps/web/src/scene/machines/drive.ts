@@ -18,3 +18,6 @@ export const STOPPED: ReadonlySet<MachineStatus> = new Set<MachineStatus>([
   'MAINTENANCE',
   'OFFLINE',
 ]);
+
+/** Simulation speed is softened for motion so that 5x stays readable. */
+export const visualSpeed = () => (simRunning() ? Math.sqrt(simSpeed()) : 0);
