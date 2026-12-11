@@ -4,6 +4,7 @@ import {
   checkPoint,
   clearanceFor,
   DOOR_HOLE_HALF,
+  DOOR_HOLE_TOP,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
