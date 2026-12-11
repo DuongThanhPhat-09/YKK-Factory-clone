@@ -25,3 +25,6 @@ export interface Pose2 {
 
 /** Height of one slat of a rolling shutter. */
 export const SLAT = 0.2;
+/** The drum the curtain winds onto, inside the housing over the opening: how far above the top of the opening the
+ * curtain meets it, its radius empty, and how much the radius grows with each turn (a slat's thickness). */
+export const DRUM_RISE = 0.3;
