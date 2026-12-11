@@ -638,5 +638,6 @@ export class Fleet {
   private join({ steps, rolling }: Start, then: StepRt[]): StepRt[] {
     const a = steps.at(-1);
     const b = then[0];
+    if (!rolling || a?.kind !== 'drive' || b?.kind !== 'drive') return [...steps, ...then];
   }
 }
