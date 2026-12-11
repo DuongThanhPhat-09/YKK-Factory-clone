@@ -78,3 +78,5 @@ const LONG = 0;
 const SMALL_TURN = 0.35;
 /** Minutes a vehicle stays where it unloaded, in case there is something else to do. */
 const DWELL_MIN = 0.05;
+/** Minutes it stays at a time when its destination is full. */
+const STAY_MIN = 0.5;
