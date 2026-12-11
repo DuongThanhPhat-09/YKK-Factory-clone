@@ -909,5 +909,8 @@ export class Fleet {
   private clear(v: VehicleRt): void {
     if (v.steps.some((x) => x.t1 > this.clock) || this.atHome(v)) return;
     const { blocked } = v;
+    // Others may have stopped right next to it: it keeps less distance to get away from them. Never so little that a
+    // corner of it is left out: what is booked must still cover the whole vehicle.
+    const body = this.bodies.get(v.id)!;
   }
 }
