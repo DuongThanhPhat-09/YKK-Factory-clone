@@ -135,7 +135,10 @@ function motorHousing(b: Builder, d: DoorDef): void {
     b.motor(FACE - 0.18, H + 0.12, SLIDE_TRAVEL + SLIDE_LEAF + 0.05, 'z', 0.55);
     return;
   }
-    // photo eyes, inside and out, and their brackets
+  if (d.kind === 'ROLLING') {
+    // Holds the wound curtain: round the drum, as far as it reaches when fully open.
+    // Kept inside the wall: its outer face just behind the wall plane.
+    const [cx, cy] = drumAt(H);
     for (const x of [0.32, -0.42]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
       b.box(
