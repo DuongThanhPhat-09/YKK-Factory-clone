@@ -5,4 +5,5 @@ import { type Layer, LAYERS, useDebug } from './store';
 /** What the fleet reports as wrong, and what the ground check finds. */
 function Diagnostics() {
   const vehicles = useLive((s) => s.live?.flow.vehicles) ?? [];
+  const placements = useLive((s) => s.placements);
 }
