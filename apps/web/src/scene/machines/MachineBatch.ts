@@ -159,5 +159,13 @@ export class MachineBatch {
   /** Puts every machine where the layout says. */
   place(placements: Record<string, MachinePlacement>): void {
     const box = new THREE.Box3();
+    this.defs.forEach((d, i) => {
+      const p = placements[d.id] ?? d;
+      const m = this.base[i]!;
+      m.makeRotationY((-p.rotation * Math.PI) / 180).setPosition(p.x, 0, p.z);
+      for (const mesh of this.fixed) mesh.setMatrixAt(i, m);
+      box.expandByPoint(new THREE.Vector3(p.x, 0, p.z));
+      this.stale[i] = true;
+    });
   }
 }
