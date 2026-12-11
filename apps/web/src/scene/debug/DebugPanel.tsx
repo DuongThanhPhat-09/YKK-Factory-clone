@@ -27,6 +27,9 @@ function Diagnostics() {
   );
 }
 
+/** Each door as drawn, and a way to hold one at an opening to look at it. Drawing only: nothing is sent. */
+function DoorRows() {
+  const live = useLive((s) => s.live?.flow.doors) ?? [];
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
