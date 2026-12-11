@@ -297,3 +297,7 @@ export interface FlowRt {
   rejects: { id: string; until: number }[];
   recent: FlowEventDto[];
 }
+
+export interface EngineState {
+  version: 1;
+}
