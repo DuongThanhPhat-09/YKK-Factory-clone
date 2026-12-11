@@ -52,3 +52,15 @@ export interface FloorDef {
   level: 1 | 2;
   name: string;
 }
+
+export interface BuildingDef {
+  id: BuildingId;
+  name: string;
+  focus: string;
+  /** World position of the footprint centre. */
+  position: [number, number];
+  width: number;
+  depth: number;
+  floorHeight: number;
+  floors: FloorDef[];
+}
