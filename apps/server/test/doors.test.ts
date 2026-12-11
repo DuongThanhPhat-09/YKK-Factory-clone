@@ -291,3 +291,5 @@ describe('door faults, interlock and sensors', () => {
     let full = 0;
     for (const zones of order.values()) {
       const passes: string[][] = [[]];
+      for (const z of zones) {
+        const cur = passes.at(-1)!;
