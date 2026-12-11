@@ -228,4 +228,5 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
   );
   const selected = useUi((s) => s.doorId === d.id);
   const selectDoor = useUi((s) => s.selectDoor);
+  const leaves = useRef<(THREE.Group | null)[]>([]);
 }
