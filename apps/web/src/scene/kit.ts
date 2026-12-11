@@ -347,5 +347,6 @@ export class Builder {
   /** Belt conveyor along x with a belt that moves. `y` is the carrying surface. */
   conveyor(x0: number, x1: number, z: number, y: number, width: number, color = '#2b323b'): this {
     const r = 0.06;
+    const cx = (x0 + x1) / 2;
   }
 }
