@@ -18,4 +18,62 @@ const LAWN = '#3f5231';
 /** Grounds in one texture: asphalt, lawns, roads, markings, parking bays. */
 function groundTexture(): THREE.CanvasTexture {
   const S = 2048 / SITE.w;
+  return canvasTexture(2048, Math.round(SITE.d * S), (c) => {
+    const X = (x: number) => (x + SITE.w / 2) * S;
+    const Z = (z: number) => (z + SITE.d / 2) * S;
+    const rect = (x0: number, z0: number, x1: number, z1: number, color: string) => {
+      c.fillStyle = color;
+      c.fillRect(X(x0), Z(z0), (x1 - x0) * S, (z1 - z0) * S);
+    };
+    c.fillStyle = LAWN;
+    c.fillRect(0, 0, 2048, SITE.d * S);
+    speckle(c, 2048, SITE.d * S, 40000, 0.12, 11);
+    // paved yard, ring road, entrance
+    rect(-116, -44, 120, 52, '#70767a');
+    rect(-104, -30, 108, 28, '#7d8387');
+    rect(-116, 34, 120, 46, '#53585d');
+    rect(-4, 46, 8, 95, '#53585d');
+    rect(-116, -44, -106, 46, '#53585d');
+    rect(110, -44, 120, 46, '#53585d');
+    rect(-116, -44, 120, -34, '#53585d');
+    rect(-145, 78, 145, 92, '#53585d');
+    speckle(c, 2048, SITE.d * S, 30000, 0.08, 5);
+    // concrete aprons in front of each building
+    for (const b of buildingById.values())
+      rect(
+        b.position[0] - b.width / 2 - 1.5,
+        -b.depth / 2 - 1.5,
+        b.position[0] + b.width / 2 + 1.5,
+        b.depth / 2 + 8,
+        '#959a9c',
+      );
+    c.strokeStyle = 'rgba(225,232,240,.6)';
+    c.lineWidth = 0.22 * S;
+    c.setLineDash([3 * S, 3 * S]);
+    for (const [x0, z0, x1, z1] of [
+      [-110, 40, 116, 40],
+      [2, 48, 2, 78],
+      [-145, 85, 145, 85],
+      [-111, -40, -111, 40],
+      [115, -40, 115, 40],
+      [-111, -39, 115, -39],
+    ] as const) {
+      c.beginPath();
+      c.moveTo(X(x0), Z(z0));
+      c.lineTo(X(x1), Z(z1));
+      c.stroke();
+    }
+    c.setLineDash([]);
+    // parking
+    rect(20, 50, 74, 72, '#5d6368');
+    rect(-74, 50, -20, 72, '#5d6368');
+    c.strokeStyle = 'rgba(225,232,240,.45)';
+    for (const x0 of [-72, 22])
+      for (let i = 0; i <= 16; i++) for (const z of [51, 65]) c.strokeRect(X(x0 + i * 3.1), Z(z), 0, 5.5 * S);
+    // truck bays and pedestrian crossing
+    c.strokeStyle = 'rgba(227,178,31,.7)';
+    for (const x of [44, 49.5, 55, 60.5]) c.strokeRect(X(x - 2.2), Z(21), 4.4 * S, 10 * S);
+    c.fillStyle = 'rgba(235,240,246,.55)';
+    for (let i = 0; i < 7; i++) c.fillRect(X(-3 + i * 1.6), Z(47), 0.8 * S, 3 * S);
+  });
 }
