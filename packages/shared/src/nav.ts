@@ -102,3 +102,23 @@ export const RAMP_LENGTH = 2.6;
 
 /** How a door opens. Conceptual designs, not any particular product. */
 export type DoorKind = 'SLIDING' | 'ROLLING' | 'SECTIONAL';
+
+export interface DoorDef {
+  id: string;
+  name: string;
+  buildingId: BuildingId;
+  side: 'west' | 'east' | 'south';
+  /** Middle of the doorway in the wall, scene coordinates. */
+  x: number;
+  z: number;
+  kind: DoorKind;
+  /** Clear height of the opening, metres. */
+  height: number;
+  /** Simulated minutes to open fully, and to close fully. */
+  openMin: number;
+  closeMin: number;
+  /** Minutes it stays open after the last vehicle has left the doorway. */
+  holdMin: number;
+  /** What lies on the other side. */
+  connects: string;
+}
