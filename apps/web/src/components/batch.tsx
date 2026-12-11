@@ -122,4 +122,47 @@ export function FlowFilters({ search = true }: { search?: boolean }) {
       ))}
     </select>
   );
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {search && (
+        <input
+          aria-label="Batch ID"
+          placeholder="Batch ID"
+          className={`${select} w-28`}
+          value={f.search}
+          onChange={(e) => set({ search: e.target.value })}
+        />
+      )}
+      {pick(
+        'product',
+        'Product',
+        PRODUCTS.map((p) => [p.id, p.name]),
+      )}
+      {pick(
+        'departmentId',
+        'Department',
+        DEPARTMENTS.map((d) => [d.id, d.name]),
+      )}
+      {pick(
+        'material',
+        'Material',
+        MATERIALS.map((m) => [m.id, m.name]),
+      )}
+      {pick(
+        'status',
+        'Status',
+        (Object.keys(BATCH_STATUS) as BatchStatus[])
+          .filter((s) => s !== 'COMPLETED')
+          .map((s) => [s, BATCH_STATUS[s].label]),
+      )}
+      {Object.values(f).some(Boolean) && (
+        <button
+          className="text-[11px] text-accent"
+          onClick={() => set({ product: null, departmentId: null, material: null, status: null, search: '' })}
+        >
+          Clear
+        </button>
+      )}
+    </div>
+  );
 }
