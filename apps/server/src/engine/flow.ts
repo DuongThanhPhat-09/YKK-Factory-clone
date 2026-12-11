@@ -38,3 +38,26 @@ const LEAD_SAMPLES = 20;
 const RECENT_EVENTS = 24;
 
 export { TRUCK_PALLETS };
+
+export const newFlow = (): FlowRt => ({
+  seq: { batch: 1, job: 1, transport: 1, event: 1 },
+  batches: {},
+  lots: Object.fromEntries(BUFFERS.map((b) => [b.id, []])),
+  jobs: {},
+  transports: [],
+  vehicles: newFleet(),
+  lifts: newLifts(),
+  doors: newDoors(),
+  clock: 0,
+  jam: {},
+  dock: {},
+  truck: { loaded: [], left: null },
+  waiting: {},
+  made: {},
+  io: Object.fromEntries(BUFFERS.map((b) => [b.id, { cur: [0, 0], win: [] }])),
+  inspected: { cur: [0, 0], win: [] },
+  jobMin: {},
+  lead: [],
+  rejects: [],
+  recent: [],
+});
