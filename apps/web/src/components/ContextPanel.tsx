@@ -280,3 +280,7 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
     />
   );
 }
+
+function BatchCard({ id }: { id: string }) {
+  const traced = useTrace((s) => (s.detail?.batch.id === id ? s.detail.batch : null));
+}
