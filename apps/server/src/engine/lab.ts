@@ -63,4 +63,13 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
   engine.drainEvents();
 
   const delta = (id: string, key: keyof Counters) => engine.machine(id).tot[key] - start[id]![key];
+  const oee = aggregateOee(
+    MACHINES.filter((m) => m.stageId !== 'wh').map((m) => ({
+      plannedMin: delta(m.id, 'planned'),
+      operatingMin: delta(m.id, 'operating'),
+      idealCycleMin: 1 / m.idealRate,
+      totalCount: delta(m.id, 'total'),
+      goodCount: delta(m.id, 'good'),
+    })),
+  );
 }
