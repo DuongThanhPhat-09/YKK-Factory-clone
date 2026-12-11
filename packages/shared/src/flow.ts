@@ -608,3 +608,25 @@ export interface BalanceLive {
 }
 
 export type BottleneckCause = 'FAILURE' | 'QUEUE' | 'SHORTAGE' | 'FULL_BUFFER' | 'TRANSPORT';
+
+export interface BottleneckLive {
+  stageId: string;
+  stage: string;
+  /** Machine to look at first. */
+  machineId: string;
+  machineIds: string[];
+  departmentId: string;
+  cause: BottleneckCause;
+  /** 0..1 */
+  score: number;
+  queue: number;
+  queueCapacity: number;
+  utilization: number;
+  throughput: number;
+  capacity: number;
+  unit: string;
+  /** How long the machine has stood still; where work is queueing, how long the queue takes to clear. */
+  waitMin: number;
+  downstream: string[];
+  evidence: string;
+}
