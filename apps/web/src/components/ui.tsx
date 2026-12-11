@@ -29,3 +29,4 @@ export function num(v: number, digits = 0): string {
 export function compact(v: number): string {
   return Math.abs(v) >= 10_000 ? `${(v / 1000).toFixed(1)}K` : num(v);
 }
+export const rate = (v: number, unit: string) => `${num(v, v < 10 ? 2 : v < 100 ? 1 : 0)} ${unit}/min`;
