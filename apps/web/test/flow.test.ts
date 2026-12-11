@@ -254,3 +254,23 @@ describe('goods lifts in 3D', () => {
     expect(Math.min(...hoist.map((p) => p[1]))).toBeGreaterThan(2.5);
   });
 });
+
+describe('vehicles in 3D', () => {
+  it('are exactly as large as the shared definitions say, and stand on the floor', () => {
+    for (const type of VEHICLE_TYPE_IDS) {
+      const { body, wheel, wheels, radius } = vehicleModel(type);
+      const [l, w, h] = VEHICLES[type].size;
+      const box = bounds(body);
+      const size = box.getSize(new THREE.Vector3());
+      expect(size.x, type).toBeCloseTo(l, 1);
+      expect(size.z, type).toBeLessThanOrEqual(w + 0.02);
+      expect(size.z, type).toBeGreaterThan(w - 0.15);
+      expect(box.max.y, type).toBeLessThanOrEqual(h + 0.1);
+      expect(box.min.y, type).toBeGreaterThan(0);
+      const rim = bounds(wheel);
+      expect(rim.max.y).toBeCloseTo(radius, 2);
+      expect(rim.min.y).toBeCloseTo(-radius, 2);
+      expect(wheels).toHaveLength(4);
+    }
+  });
+});
