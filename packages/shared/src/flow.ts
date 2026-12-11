@@ -360,4 +360,6 @@ export interface BatchDto {
   /** Stage that made it. */
   stage: string | null;
   destination: string | null;
+  /** Stock the batch belongs to or is heading for. */
+  buffer: string | null;
 }
