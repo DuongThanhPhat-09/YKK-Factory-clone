@@ -58,3 +58,5 @@ export function doorClearance(d: DoorDef, open: number): Clearance {
     // Each leaf clears the middle by its travel, less the overlap of the closed leaves.
     return {
       width: Math.min(DOOR_WIDTH, 2 * Math.max(0, t * SLIDE_TRAVEL - SLIDE_OVERLAP)),
+      height: d.height,
+    };
