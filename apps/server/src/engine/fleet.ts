@@ -860,5 +860,8 @@ export class Fleet {
     for (const v of this.all)
       if (v.blocked && !v.trip && this.s.t >= v.blocked.retry && v.steps.length === 0 && this.atHome(v))
         delete v.blocked;
+    const lost = this.all.filter((v) =>
+      v.trip ? !this.due(v, 'UNLOAD') : v.steps.length === 0 && !this.atHome(v),
+    );
   }
 }
