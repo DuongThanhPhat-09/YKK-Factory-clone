@@ -113,4 +113,16 @@ export class Builder {
       AXIS_ROTATION[axis],
     );
   }
+  cone(
+    surface: Surface,
+    color: string,
+    rTop: number,
+    rBottom: number,
+    h: number,
+    pos: V3,
+    seg = 24,
+    rot?: V3,
+  ): this {
+    return this.add(surface, color, new THREE.CylinderGeometry(rTop, rBottom, h, this.seg(seg)), pos, rot);
+  }
 }
