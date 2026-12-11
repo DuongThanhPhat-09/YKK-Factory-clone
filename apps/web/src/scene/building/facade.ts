@@ -292,4 +292,27 @@ export function roofParts(b: BuildingDef): Part[] {
       'paint',
     );
   }
+  if (b.id === 'F3') {
+    for (const x of [-20, 0]) hvac(x, -13);
+    // rooftop solar (illustrative)
+    for (const r of range(4))
+      for (const c of range(9)) {
+        const x = -24 + c * 5.6;
+        const z = -5 + r * 4.4;
+        k.box('window', '#0f1826', [5, 0.08, 2.6], [x, 1.1, z], [0.26, 0, 0]);
+        k.fine(() => {
+          for (const i of range(6))
+            k.box('metal', '#a9b7c8', [0.03, 0.09, 2.6], [x - 2.5 + i, 1.105, z], [0.26, 0, 0]);
+          for (const i of range(3))
+            k.box(
+              'metal',
+              '#a9b7c8',
+              [5, 0.09, 0.03],
+              [x, 1.105 - (i - 1) * 0.33 * 0.97, z + (i - 1) * 1.27],
+              [0.26, 0, 0],
+            );
+        });
+        for (const dx of [-2, 2]) k.box('metal', '#8e99a6', [0.06, 0.8, 0.06], [x + dx, 0.8, z - 0.9]);
+      }
+  }
 }
