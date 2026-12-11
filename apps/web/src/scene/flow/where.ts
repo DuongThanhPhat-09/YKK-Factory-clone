@@ -279,4 +279,5 @@ export function pathOf(
     pathsFor = places;
   }
   const key = `${t.from}>${t.to}`;
+  let hit = paths.get(key);
 }
