@@ -16,4 +16,5 @@ import { noRaycast, Parts } from './Parts';
 
 function DepartmentLabel({ id }: { id: string }) {
   const d = departmentById.get(id)!;
+  const selected = useUi((s) => s.departmentId === id);
 }
