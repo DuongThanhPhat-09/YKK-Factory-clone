@@ -79,4 +79,5 @@ export function useResource<T>(path: string | null, refreshMs = 0) {
     error: null,
   });
   const latest = useRef(path);
+  latest.current = path;
 }
