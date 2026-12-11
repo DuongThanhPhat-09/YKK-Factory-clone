@@ -132,6 +132,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
       map,
       wall,
       sign,
+      signMat,
     return { map, wall, sign, signMat, parts, set: fadeSet(parts, [wall, signMat]) };
   }, [b, level, lod]);
   useEffect(
