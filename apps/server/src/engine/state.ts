@@ -281,4 +281,6 @@ export interface FlowRt {
   clock: number;
   /** Share of vehicles held up lately, by floor. */
   jam: Record<string, number>;
+  /** Delivered raw material waiting to be put away, per warehouse item. */
+  dock: Record<string, string[]>;
 }
