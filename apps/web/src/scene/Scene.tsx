@@ -20,3 +20,8 @@ import { driveOf } from './machines/drive';
 
 const Effects = lazy(() => import('./effects/PostProcessing'));
 const DebugScene = import.meta.env.DEV ? lazy(() => import('./debug/DebugScene')) : null;
+
+/** Exposes renderer counters, for measuring rather than guessing. */
+function RendererProbe() {
+  const gl = useThree((s) => s.gl);
+}
