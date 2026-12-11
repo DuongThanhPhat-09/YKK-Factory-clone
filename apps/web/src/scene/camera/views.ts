@@ -103,4 +103,11 @@ export interface ViewState {
 /** Camera pose for the current selection, in scene coordinates. `null` leaves the camera alone. */
 export function viewFor(s: ViewState, placements: Placements): View | null {
   const id = s.machineId ?? s.focusId;
+  if (id) {
+    const m = machineById.get(id)!;
+    const [bx, bz] = buildingById.get(m.buildingId)!.position;
+    const y = floorY(m.buildingId, m.floorId);
+    const v = machineView(id, placements, s.closeUp);
+    return [v[0] + bx, v[1] + y, v[2] + bz, v[3] + bx, v[4] + y, v[5] + bz];
+  }
 }
