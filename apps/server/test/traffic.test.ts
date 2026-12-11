@@ -344,3 +344,14 @@ describe('jams', () => {
     }
   });
 });
+
+describe('stops', () => {
+  const working = (e: SimulationEngine) =>
+    flow(e).vehicles.flatMap((v) => {
+      const step = v.steps.find(
+        (x): x is Extract<StepRt, { kind: 'work' }> =>
+          x.kind === 'work' && x.what !== 'STAY' && x.t0 <= flow(e).clock && x.t1 > flow(e).clock,
+      );
+      return step ? [{ v, step }] : [];
+    });
+});
