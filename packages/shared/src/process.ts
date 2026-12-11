@@ -55,4 +55,5 @@ export const BUFFERS: BufferDef[] = [
   // slider
   buf('sld-feed', 'Prepared slider alloy', 'kg', 16),
   buf('sld-parts', 'Slider components', 'pcs', 5400),
+  buf('sld-surfaced', 'Surface-processed components', 'pcs', 5400),
 ];
