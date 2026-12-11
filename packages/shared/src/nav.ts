@@ -577,5 +577,18 @@ class Heap {
     const a = this.items;
     const top = a[0]!;
     const last = a.pop()!;
+    if (a.length > 0) {
+      a[0] = last;
+      for (let i = 0; ;) {
+        const l = i * 2 + 1;
+        const r = l + 1;
+        let m = i;
+        if (l < a.length && a[l]!.cost < a[m]!.cost) m = l;
+        if (r < a.length && a[r]!.cost < a[m]!.cost) m = r;
+        if (m === i) break;
+        [a[m], a[i]] = [a[i]!, a[m]!];
+        i = m;
+      }
+    }
   }
 }
