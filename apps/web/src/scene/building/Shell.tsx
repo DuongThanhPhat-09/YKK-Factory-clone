@@ -229,4 +229,18 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     },
     [res],
   );
+  const mats = useMemo(() => {
+    const map = panelTexture().clone();
+    map.repeat.set(w / 4, 1);
+    map.needsUpdate = true;
+    // Rendering only back faces hides whichever walls stand between the camera and the machines.
+    const wall = new THREE.MeshStandardMaterial({
+      color: '#aeb6bc',
+      map,
+      roughness: 0.62,
+      metalness: 0.1,
+      side: THREE.BackSide,
+    });
+    return { map, wall, list: [wall, wall, hidden, hidden, wall, wall] };
+  }, [w]);
 }
