@@ -1152,5 +1152,12 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     const [gx, gz] = worldOf(to, lift.gate);
     const [x, z] = worldOf(to, [lift.x, lift.z]);
     const [y0, y1] = [floorHeightOf(from), floorHeightOf(to)];
+    const path: Point3[] = [
+      [qx, y0, qz],
+      [gx, y0, gz],
+      [x, y0, z],
+      [x, y1, z],
+      [gx, y1, gz],
+    ];
   };
 }
