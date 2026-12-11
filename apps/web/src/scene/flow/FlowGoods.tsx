@@ -1,0 +1,37 @@
+import { type ThreeEvent, useFrame } from '@react-three/fiber';
+import {
+  cargoSpot,
+  dockSpot,
+  machineById,
+  MACHINES,
+  type PlacementMap,
+  type ProductId,
+  standCount,
+  VEHICLE_TYPE_IDS,
+  VEHICLES,
+  type VehicleType,
+} from '@twin/shared';
+import { useEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { simRunning, useLive } from '../../store/live';
+import { useUi } from '../../store/ui';
+import { floorY } from '../camera/views';
+import type { Part, Surface } from '../kit';
+import { castsShadow, MATERIALS } from '../materials/surfaces';
+import { noRaycast } from '../Parts';
+import { type GoodsKind, goodsModel, tintOf } from './goods';
+import { type Load, Playback, type Shown } from './playback';
+import { onBoard, vehicleModel } from './vehicles';
+import {
+  categoryColor,
+  handlingSpot,
+  inTheOpen,
+  matches,
+  NO_FILTER,
+  onFloor,
+  onStand,
+  type Standing,
+  standing,
+  type Stands,
+} from './where';
