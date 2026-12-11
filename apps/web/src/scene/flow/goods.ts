@@ -142,3 +142,5 @@ function hash(id: string): number {
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
   return Math.abs(h);
 }
+
+const PRODUCT_TINT: Record<string, string> = { coil: '#5aa2ee', vislon: '#38bd9f', metal: '#e58a52' };
