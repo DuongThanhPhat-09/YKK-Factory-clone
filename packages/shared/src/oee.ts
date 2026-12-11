@@ -1,0 +1,21 @@
+/**
+ * OEE maths. Time is in minutes, counts are in machine output units, cycle time is minutes/unit.
+ *
+ *   Availability = Operating Time / Planned Production Time
+ *   Performance  = Ideal Cycle Time x Total Count / Operating Time
+ *   Quality      = Good Count / Total Count
+ *   OEE          = Availability x Performance x Quality
+ *
+ * Aggregation: departments make different units (metres, pieces, kilograms), so counts are never summed
+ * directly. Each machine's counts are first converted to "ideal minutes" (count x ideal cycle time), which
+ * is unit-free, and the three factors are computed on the summed minutes. The product then collapses to
+ *   OEE = sum(ideal minutes of good output) / sum(planned minutes)
+ * i.e. a planned-time-weighted average of machine OEE.
+ */
+export interface OeeInput {
+  plannedMin: number;
+  operatingMin: number;
+  idealCycleMin: number;
+  totalCount: number;
+  goodCount: number;
+}
