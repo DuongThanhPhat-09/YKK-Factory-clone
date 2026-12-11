@@ -66,3 +66,20 @@ export const BUILDINGS: BuildingDef[] = [
     ],
   },
 ];
+
+export const DEPARTMENTS: DepartmentDef[] = [
+  {
+    id: 'SLD',
+    name: 'Slider Manufacturing',
+    short: 'Slider',
+    buildingId: 'F1',
+    floorId: 'F1-1',
+    color: '#338ced',
+    zone: { x0: -27, z0: -18, x1: 10, z1: 13.5 },
+    unit: 'pcs',
+    outputStage: 'sld-sort',
+    source: 'reference',
+    description:
+      'Conceptual slider line: preparation, forming, surface processing, assembly, inspection, sorting.',
+  },
+];
