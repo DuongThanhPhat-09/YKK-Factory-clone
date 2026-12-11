@@ -127,4 +127,43 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
     setBusy(false);
   };
   const healthy = live.status === 'RUNNING' || live.status === 'IDLE';
+  return (
+    <div role="group" aria-label="Simulate" className="grid grid-cols-4 gap-1.5 border-t border-line p-2.5">
+      <Button
+        variant="danger"
+        className="!px-1"
+        title="Simulate a failure"
+        disabled={busy || live.status === 'FAULT' || live.status === 'MAINTENANCE'}
+        onClick={() => void act('fail', `${id} failed`)}
+      >
+        <Flame size={14} aria-hidden /> Fail
+      </Button>
+      <Button
+        variant="warn"
+        className="!px-1"
+        title="Simulate a warning"
+        disabled={busy || !healthy}
+        onClick={() => void act('warn', `${id} warning`)}
+      >
+        <TriangleAlert size={14} aria-hidden /> Warn
+      </Button>
+      <Button
+        className="!px-1"
+        title="Service in 5 minutes"
+        disabled={busy || live.status === 'MAINTENANCE'}
+        onClick={() => void schedule()}
+      >
+        <CalendarClock size={14} aria-hidden /> Service
+      </Button>
+      <Button
+        variant="ok"
+        className="!px-1"
+        title="Recover the machine"
+        disabled={busy || healthy}
+        onClick={() => void act('recover', `${id} recovered`)}
+      >
+        <RotateCw size={14} aria-hidden /> Recover
+      </Button>
+    </div>
+  );
 }
