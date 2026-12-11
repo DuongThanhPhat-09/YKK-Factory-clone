@@ -266,4 +266,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('PRESS-F1', 'Mechanical', 'Forming press ram fault'), f('PRESS-F2', 'Jam / blockage', 'Component feed jam at forming press')],
     warning: w('PRESS-W', 'vibration', 'Forming press vibration high'),
   },
+  surfaceLine: {
+    label: 'Surface Processing Line', size: [7.2, 3.2, 3.6], temp: [54, 70], vib: [1.4, 3.5], power: [5, 26], rel: [2000, 18], defect: 0.005,
+    faults: [f('SURF-F1', 'Mechanical', 'Surface line transfer hoist stopped'), f('SURF-F2', 'Process', 'Surface process parameter out of band')],
+    warning: w('SURF-W', 'temperature', 'Surface process temperature drifting'),
+  },
 };
