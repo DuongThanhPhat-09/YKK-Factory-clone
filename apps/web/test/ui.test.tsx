@@ -191,3 +191,10 @@ describe('key figures', () => {
     expect(shown()[2]).toBe(`Running${running.length}/ ${MACHINES.length}`);
   });
 });
+
+describe('selection', () => {
+  it('nothing covers the 3D view until something is selected', () => {
+    expect(region('Selection')).toBeNull();
+    expect(region('Material flow')?.tagName).not.toBe('SECTION');
+  });
+});
