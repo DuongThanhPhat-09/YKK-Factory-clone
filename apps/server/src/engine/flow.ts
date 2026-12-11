@@ -689,5 +689,6 @@ export class FlowLedger {
       this.f.lead.push(this.s.t - pallet.born);
       if (this.f.lead.length > LEAD_SAMPLES) this.f.lead.shift();
     }
+    return pallet.id;
   }
 }
