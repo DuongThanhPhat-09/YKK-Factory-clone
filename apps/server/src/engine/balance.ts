@@ -244,3 +244,17 @@ type Figures = Pick<
   BalanceLive,
   'unit' | 'outputRate' | 'capacity' | 'demand' | 'inventory' | 'bufferUse' | 'inputs'
 >;
+
+/** Machine waiting, shortages, flags and the sentence that sums them up. */
+function finish(
+  e: SimulationEngine,
+  departmentId: string,
+  all: readonly (typeof MACHINES)[number][],
+  f: Figures,
+): BalanceLive {
+  const idle = (kind: 'starved' | 'blocked') =>
+    all.filter((m) => {
+      const rt = e.machine(m.id);
+      return rt.status === 'IDLE' && rt.idleKind === kind && e.state.t - rt.statusSince >= IDLE_MIN;
+    });
+}
