@@ -9,3 +9,4 @@ import { floorY, viewFor } from './views';
 
 /** Width covered by the details of what is selected, in CSS pixels. */
 const DETAILS = 370;
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
