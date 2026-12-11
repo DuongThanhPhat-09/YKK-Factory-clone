@@ -355,4 +355,6 @@ export interface BatchDto {
   /** Machine or storage crane the batch is at, or was last seen at. */
   machineId: string | null;
   departmentId: string | null;
+  /** Readable position, e.g. "Weaving Machine 02". */
+  location: string;
 }
