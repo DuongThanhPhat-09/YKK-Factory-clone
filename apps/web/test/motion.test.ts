@@ -509,3 +509,5 @@ describe('loom', () => {
 
   it('keeps every warp end in the eye of its heddle, from the lease rod to the fell, as the shed opens and closes', () => {
     expect(back && front).toBeTruthy();
+    for (const t of times)
+      for (const k of [0, 1]) {
