@@ -204,17 +204,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
 export function staticParts(d: DoorDef): Part[] {
   const b = new Builder();
   structuralFrame(b, d);
-          const a = (i / 6) * (Math.PI / 2);
-          return [FACE - TRACK_R * (1 - Math.cos(a)), top + TRACK_R * Math.sin(a), z];
-        });
-        b.pipe('#7c8794', 0.035, pts);
-        b.box('metal', '#7c8794', [H, 0.07, 0.08], [FACE - TRACK_R - H / 2, top + TRACK_R, z]);
-        b.rod(
-          'metal',
-          '#59636f',
-          0.03,
-          [FACE - TRACK_R - H, top + TRACK_R, z],
-          [FACE - TRACK_R - H, top + 1.1, z],
+  guideRails(b, d);
         );
       }
       b.cyl('metal', '#9aa5b1', 0.035, W + 0.3, [FACE - 0.08, top + 0.28, 0], 'z', 10);
