@@ -306,5 +306,6 @@ export class SimulationEngine {
       if (hazard < pFault) this.fault(def, detail, t + p.mttrMin * (0.5 + detail));
       else if (hazard < pFault + pWarn) this.warn(def, t + 8 + detail * 14);
     }
+    if (m.status === 'RUNNING' || m.status === 'WARNING') m.health = Math.max(20, m.health - 0.006 * dt);
   }
 }
