@@ -64,6 +64,7 @@ function run(
 ): void {
   for (const [a, b] of spans(half, gaps)) {
     const [len, mid] = [b - a, (a + b) / 2];
+    if (axis === 'x') k.box(surface, color, [len, hh, t], [mid, y, cross]);
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
