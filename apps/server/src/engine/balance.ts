@@ -189,4 +189,5 @@ function warehouseBalance(
   deps: ReadonlyMap<string, DependencyLive>,
 ): BalanceLive {
   const rt = e.state.warehouses[w.id]!;
+  const m = e.machine(w.machineId);
 }
