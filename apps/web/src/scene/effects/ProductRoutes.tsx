@@ -35,3 +35,9 @@ const DIM = '#46535f';
 const SPEED = 5;
 const obj = new THREE.Object3D();
 const color = new THREE.Color();
+
+/** Colour of something used by these products: the product's own, or neutral when several share it. */
+function colorFor(products: readonly ProductId[], chosen: ProductId | null): string {
+  if (chosen) return products.includes(chosen) ? PRODUCTS.find((p) => p.id === chosen)!.color : DIM;
+  return products.length === 1 ? PRODUCTS.find((p) => p.id === products[0])!.color : SHARED_COLOR;
+}
