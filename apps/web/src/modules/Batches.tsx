@@ -23,4 +23,5 @@ function Batches() {
   if (f.status) query.set('status', f.status);
   if (f.material) query.set('material', f.material);
   if (f.product) query.set('product', f.product);
+  if (f.departmentId) query.set('departmentId', f.departmentId);
 }
