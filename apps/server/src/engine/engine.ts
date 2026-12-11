@@ -389,5 +389,6 @@ export class SimulationEngine {
       const ready = stage.recipes.find((r) => this.flow.inputLimit(r) >= BATCH_QTY[stage.id]! * MIN_BATCH)!;
       reason = `Blocked: ${bufferById.get(ready.output)!.name} is full`;
     }
+    m.idleKind = starved ? 'starved' : 'blocked';
   }
 }
