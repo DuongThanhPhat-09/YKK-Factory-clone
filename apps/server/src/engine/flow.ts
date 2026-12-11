@@ -326,5 +326,6 @@ export class FlowLedger {
       const b = this.f.batches[t.batch]!;
       if (b.buf === buffer) add(t.to, b.qty);
     }
+    const down = (id: string) => ['FAULT', 'MAINTENANCE', 'OFFLINE'].includes(this.s.machines[id]!.status);
   }
 }
