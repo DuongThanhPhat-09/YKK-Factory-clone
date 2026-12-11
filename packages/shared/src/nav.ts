@@ -655,4 +655,6 @@ function search(
     }
     grid = special;
   }
+
+  const { cols, rows, node, zone, open, openZone } = grid;
 }
