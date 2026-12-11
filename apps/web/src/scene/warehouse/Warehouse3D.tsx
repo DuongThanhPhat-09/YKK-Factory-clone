@@ -191,4 +191,5 @@ function Storage({ w }: { w: WarehouseDef }) {
         .forEach((p) => p.geometry.dispose()),
     [parts],
   );
+  const loads = useRef<THREE.InstancedMesh>(null);
 }
