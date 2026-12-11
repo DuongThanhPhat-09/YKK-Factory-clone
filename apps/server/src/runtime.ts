@@ -137,4 +137,8 @@ export class Runtime {
     });
     this.broadcast('snapshot');
   }
+
+  start(): void {
+    this.timer ??= setInterval(() => this.loop(), LOOP_MS);
+  }
 }
