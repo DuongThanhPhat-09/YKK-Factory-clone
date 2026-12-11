@@ -570,4 +570,16 @@ describe('playback', () => {
     }
     expect([...seen]).toEqual(['B', 'C']);
   });
+
+  it('follows a load through a whole delivery', () => {
+    const p = begin(vehicle({ ...load, unloading: true, aboard: 4 }));
+    expect(p.vehicles.get(id)!.loads).toMatchObject([{ aboard: 4, before: 4, unloading: true }]);
+    expect(p.handled().size).toBe(0);
+    p.receive(message(0, 0.25, 8, vehicle({ cargo: [0, 4, 0.25, 0] })), 0);
+    run(p, 0, 0.4);
+    // Still shown by the vehicle: the goods at the machine are those of the last message.
+    expect(p.vehicles.get(id)!.loads).toMatchObject([{ before: 4, unloading: true }]);
+    run(p, 0.4, 1);
+    expect(p.vehicles.get(id)!.loads).toEqual([]);
+  });
 });
