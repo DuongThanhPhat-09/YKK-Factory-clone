@@ -41,4 +41,13 @@ class Lines {
       this.seg(a, b, color);
     }
   }
+  /** Box from `min` to `max` in the space of `m`. */
+  box(min: V3, max: V3, m: THREE.Matrix4, color: string): void {
+    const v = (i: number): V3 =>
+      new THREE.Vector3(i & 1 ? max[0] : min[0], i & 2 ? max[1] : min[1], i & 4 ? max[2] : min[2])
+        .applyMatrix4(m)
+        .toArray();
+    for (let i = 0; i < 8; i++)
+      for (const bit of [1, 2, 4]) if (!(i & bit)) this.seg(v(i), v(i | bit), color);
+  }
 }
