@@ -81,4 +81,5 @@ export function createWarmEngine(seed?: number, layout: readonly MachinePlacemen
 export class Runtime {
   engine: SimulationEngine = SimulationEngine.create();
   running = true;
+  speed = 1;
 }
