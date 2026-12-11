@@ -329,5 +329,6 @@ export class FlowLedger {
     const down = (id: string) => ['FAULT', 'MAINTENANCE', 'OFFLINE'].includes(this.s.machines[id]!.status);
     const able = users.filter((id) => !down(id));
     const floor = machineById.get(from)!.floorId;
+    const cost = (id: string) => queued.get(id)! + (machineById.get(id)!.floorId === floor ? 0 : qty * 1.5);
   }
 }
