@@ -21,3 +21,4 @@ import { compact, num } from './ui';
 /** Categorical order validated for colour-vision deficiency on the #111827 panel surface. */
 export const SERIES = ['#338ced', '#e76624', '#00a888'] as const;
 const GRID = '#1f2b42';
+const AXIS = { stroke: '#7486a2', fontSize: 11, tickLine: false, axisLine: { stroke: GRID } } as const;
