@@ -1801,5 +1801,19 @@ export class Fleet {
     if (this.samples >= SUBSTEPS * 40) this.clearTrails();
     const now = this.clock;
     if (this.pieces.size === 0) this.begin(this.lastSample);
+    for (const v of this.all) {
+      const list = this.pieces.get(v.id)!;
+      const step = this.current(v);
+      const last = list.at(-1)!;
+      const still = step === null && last.step === null && v.pos.every((x, i) => x === last.at[i]);
+      if (step !== last.step && !still)
+        list.push({
+          from: Math.max(this.lastSample, step?.t0 ?? this.lastSample),
+          step,
+          at: v.pos,
+          heading: v.heading,
+        });
+      if (v.trip || this.cargo.has(v.id)) this.note(v, now);
+    }
   }
 }
