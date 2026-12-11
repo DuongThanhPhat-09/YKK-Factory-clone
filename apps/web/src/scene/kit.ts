@@ -29,3 +29,10 @@ export function withLod<T>(lod: Lod, f: () => T): T {
   }
 }
 export const lod = (): Lod => currentLod;
+
+/** Points on an arc in the plane perpendicular to x, as [x, y, z]. Angles in radians from +z toward +y. */
+export const arcX = (x: number, cy: number, cz: number, r: number, a0: number, a1: number, n = 6): V3[] =>
+  range(n + 1).map((i) => {
+    const a = a0 + ((a1 - a0) * i) / n;
+    return [x, cy + Math.sin(a) * r, cz + Math.cos(a) * r];
+  });
