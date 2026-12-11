@@ -28,3 +28,5 @@ vi.hoisted(() => {
 });
 // There is no WebGL here. What the 3D view does is tested in the other files.
 vi.mock('../src/scene/Scene', () => ({ default: () => <div data-testid="scene" /> }));
+
+const { App } = await import('../src/App');
