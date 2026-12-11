@@ -54,3 +54,10 @@ export function standSpot(id: string, k: number, places?: PlacementMap): Point2 
   const z = r.z1 + 0.95 + STAND.depth / 2;
   return k <= 0 ? [cx + 2.35 - k * STAND.pitch, z] : [cx - 2.9 + (k - 1) * STAND.pitch, z];
 }
+
+/** Where a vehicle stops to load (`out`) or unload (`in`), floor-local. */
+export function stopSpot(id: string, side: 'in' | 'out', places?: PlacementMap): Point2 {
+  const k = side === 'out' ? 0 : Math.min(2, standCount(id) - 1);
+  const [x, z] = standSpot(id, k, places);
+  return [x, z + STAND.depth / 2 + CLEARANCE + 0.05];
+}
