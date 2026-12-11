@@ -71,4 +71,18 @@ function Strokes({ strokes, width, opacity }: { strokes: Stroke[]; width: number
 function ActivePaths() {
   const placements = useLive((s) => s.placements);
   const filter = useUi((s) => s.flowFilter);
+  const routes = useLive((s) => {
+    const seen = new Set<string>();
+    for (const t of s.live?.flow.transports ?? []) {
+      const status = t.held ? 'BLOCKED' : 'IN_TRANSIT';
+      const departmentId = filter.departmentId
+        ? ([t.from, t.to]
+            .map((m) => machineById.get(m)?.departmentId ?? null)
+            .find((d) => d === filter.departmentId) ?? null)
+        : null;
+      if (matches({ id: t.batchId, material: t.material, product: t.product, status, departmentId }, filter))
+        seen.add(`${t.from}>${t.to}>${categoryColor(t.material, status)}`);
+    }
+    return [...seen].sort().join();
+  });
 }
