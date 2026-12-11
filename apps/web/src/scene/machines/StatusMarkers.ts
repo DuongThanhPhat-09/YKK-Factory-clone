@@ -60,3 +60,6 @@ const WIDTH: Record<MachineStatus, number> = {
   WARNING: 0.15,
   FAULT: 0.2,
 };
+const COLORS = Object.fromEntries(
+  Object.entries(STATUS_COLORS).map(([s, c]) => [s, new THREE.Color(c)]),
+) as Record<MachineStatus, THREE.Color>;
