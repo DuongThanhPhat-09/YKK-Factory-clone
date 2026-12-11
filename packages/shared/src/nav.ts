@@ -694,4 +694,7 @@ function search(
     };
     return out.filter(clear).slice(0, 12);
   };
+
+  // A state is a place and the direction it was reached in, so that turns can cost something.
+  const n = nx * rows.length;
 }
