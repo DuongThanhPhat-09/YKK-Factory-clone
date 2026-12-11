@@ -117,4 +117,6 @@ export function shaftParts(front: readonly [number, number], above: number | nul
   const height = above ?? CAGE + 1.4;
   const h = LIFT_HALF + 0.1;
   const [fx, fz] = front;
+  // the pit, seen when the platform is on another floor
+  b.box('dark', '#0c0f13', [LIFT_HALF * 2, 0.006, LIFT_HALF * 2], [0, 0.004, 0]);
 }
