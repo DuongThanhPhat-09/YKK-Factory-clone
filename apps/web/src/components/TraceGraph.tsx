@@ -67,4 +67,7 @@ export function TraceGraph({ detail }: { detail: BatchDetailDto }) {
   const id = detail.batch.id;
   // Brings the batch itself into view.
   const x = at.get(id)?.x ?? 0;
+  useEffect(() => {
+    if (box.current) box.current.scrollLeft = x - box.current.clientWidth / 2 + W / 2;
+  }, [id, direction, x]);
 }
