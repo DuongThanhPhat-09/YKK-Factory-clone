@@ -12,6 +12,7 @@ import {
   DOOR_WIDTH,
   DOORS,
   doorClearance,
+  doorTravel,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
