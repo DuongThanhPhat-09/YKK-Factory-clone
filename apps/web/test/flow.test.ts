@@ -331,4 +331,12 @@ describe('playback', () => {
     return { position: [x, y, z], heading };
   };
   const start = (v: VehicleLive) => vehicle(end(v, 0));
+  const load = {
+    batchId: 'B',
+    material: 'YARN' as const,
+    transportId: 'T',
+    from: 'YRN-01',
+    to: 'WVG-01',
+    containers: 4,
+  };
 });
