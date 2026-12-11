@@ -88,3 +88,7 @@ export interface LiftDef {
 }
 /** Half the size of a lift platform. */
 export const LIFT_HALF = 1.4;
+export const LIFTS: LiftDef[] = [
+  { buildingId: 'F2', x: -21.6, z: 3.7, queue: [-16.5, 4.5], gate: [-19, 3.7] },
+  { buildingId: 'F3', x: -3, z: 5, queue: [-0.3, 8.7], gate: [-3, 7.7] },
+];
