@@ -103,4 +103,5 @@ export async function buildApp(
     live: runtime.engine.live(runtime, 1).kpis,
   }));
   app.get('/api/buildings', async () => BUILDINGS);
+  app.get('/api/floors', async () => BUILDINGS.flatMap((b) => b.floors));
 }
