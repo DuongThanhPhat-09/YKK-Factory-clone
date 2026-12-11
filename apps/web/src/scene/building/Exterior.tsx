@@ -152,7 +152,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
     <group position={[0, STOREY_BASE + (level - 1) * h, 0]}>
       <Fade key={lod} show={show} ghost={ghost} set={res.set} seconds={1.1}>
         <mesh
-          position={[0, h / 2, 0]}
+          geometry={res.shell}
           material={res.wall}
           userData={{ casts: true }}
           receiveShadow
