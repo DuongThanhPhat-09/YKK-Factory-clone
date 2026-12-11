@@ -83,4 +83,13 @@ describe('machine models', () => {
       expect(total(m, 0), m.type).toBeLessThan(total(m, 1));
     }
   });
+
+  it('draws each model with a few shared surfaces, however much detail it has', () => {
+    // One draw call per surface and moving part: detail adds triangles, not draw calls.
+    for (const m of models) {
+      const model = machineModel(m.type as ModelType, variantOf(m), 2);
+      expect(model.fixed.length, m.type).toBeLessThanOrEqual(9);
+      for (const x of model.moving) expect(x.parts.length, m.type).toBeLessThanOrEqual(6);
+    }
+  });
 });
