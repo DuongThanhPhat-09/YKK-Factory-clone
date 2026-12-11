@@ -111,3 +111,5 @@ export function storeyShell(b: BuildingDef, level: number): THREE.BufferGeometry
   });
   const merged = mergeGeometries(faces, false)!;
   faces.forEach((g) => g.dispose());
+  return merged;
+}
