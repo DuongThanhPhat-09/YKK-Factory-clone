@@ -64,3 +64,30 @@ There are 50 machines. All of the following are fictional:
 - Failure rates, repair times, fault descriptions and alarm codes.
 
 The values are in [plant.ts](packages/shared/src/plant.ts). They were adjusted until the demonstration behaved plausibly and were not measured anywhere.
+
+## 4. Simulated metrics
+
+Every number on screen is calculated by the simulation. None is measured.
+
+| Metric | Where it comes from |
+|---|---|
+| Output, rate, rejects | The engine's material flow, with random variation |
+| OEE | Standard formulas, applied to simulated counts and times |
+| Temperature, vibration, power | Generated from machine status and load |
+| Machine health | An invented wear model |
+| Alarms, downtime | Random failures, or your own actions |
+| Stock and shipments | Simulated storage and demand |
+| Energy | Simulated power over time. Not a carbon or cost figure |
+| Batch numbers | Counted up by the simulation. They match no real lot number |
+| Work in progress, transfers, waiting | Counted from the simulated batches |
+| Lead time | Age of the material in pallets that recently reached the shipping warehouse |
+| Time to shortage | A stock, and what is on its way to it, divided by how fast it falls. Shown only while it clearly falls |
+| Bottlenecks | Fixed rules: stopped machines, missing input, full output, late transport, long queues |
+| Department balance | From the same simulated counts: output over the last hour, capacity as the slowest of the department's stages at their ideal rates without the machines that are stopped, what the next department could use at its own capacity (shared between departments that feed the same one), stock, how full its buffers are, how long its machines have waited for input, and the time to a shortage above. Flags use fixed thresholds |
+| Traceability | Which simulated batch went into which. It is not a record of real goods |
+| Scenario results | Two simulation runs with identical random events, compared |
+| Insights | Fixed rules applied to the figures above |
+
+Some values were chosen to make a better demonstration. Failures occur 1.4 times, and defects 1.7 times, as often as the machine settings alone would give. Production targets are 85% of ideal capacity.
+
+The 24 hours of history created during setup are simulated as well.
