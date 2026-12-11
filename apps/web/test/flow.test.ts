@@ -232,3 +232,25 @@ describe('transport in 3D', () => {
       expect(onFloor({ x, y, z }, 'F3-1')).toBe(true);
   });
 });
+
+describe('goods lifts in 3D', () => {
+  const extent = (above: number | null) =>
+    shaftParts([0, 1], above).flatMap(({ geometry }) => {
+      const p = geometry.attributes['position']!;
+      return Array.from({ length: p.count }, (_, i) => [p.getX(i), p.getY(i), p.getZ(i)] as const);
+    });
+  const inWay = (points: readonly (readonly [number, number, number])[]) =>
+    points.filter(([x, y, z]) => y > 0.05 && Math.abs(x) < 1.3 && Math.abs(z) < 1.3);
+
+  it('leaves the shaft free where the platform passes, up to where it is last seen', () => {
+    const points = extent(7.6);
+    expect(inWay(points)).toEqual([]);
+    expect(Math.max(...points.map((p) => p[1]))).toBeGreaterThanOrEqual(7.5);
+  });
+
+  it('has its hoist over the last floor, clear of a loaded vehicle', () => {
+    const hoist = inWay(extent(null));
+    expect(hoist.length).toBeGreaterThan(0);
+    expect(Math.min(...hoist.map((p) => p[1]))).toBeGreaterThan(2.5);
+  });
+});
