@@ -648,5 +648,6 @@ export class SimulationEngine {
 
   private setStatus(def: MachineDef, status: MachineStatus, reason: string | null): void {
     const m = this.machine(def.id);
+    if (m.status === status && m.reason === reason) return;
   }
 }
