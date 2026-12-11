@@ -279,4 +279,5 @@ const WOODS = (() => {
 
 function Woodland() {
   const ref = useRef<THREE.InstancedMesh>(null);
+  const crown = useMemo(() => crownGeometry(1, 3), []);
 }
