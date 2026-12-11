@@ -31,3 +31,9 @@ beforeAll(() => {
 const fresh = () => warm.clone();
 const flow = (e: SimulationEngine) => e.state.flow;
 const specOf = (v: VehicleRt) => VEHICLES[fleetById.get(v.id)!.type];
+function until(e: SimulationEngine, done: () => boolean): void {
+  for (let i = 0; !done(); i++) {
+    if (i > 2880) throw new Error('It did not happen within half a simulated day');
+    e.step();
+  }
+}
