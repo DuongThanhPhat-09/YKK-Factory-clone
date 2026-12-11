@@ -737,4 +737,15 @@ export class Builder {
     }
     return this;
   }
+
+  build(): Part[] {
+    return [...this.parts].map(([surface, list]) => {
+      const geometry = mergeGeometries(list, false);
+      if (!geometry) throw new Error('geometry merge failed');
+      list.forEach((g) => g.dispose());
+      geometry.computeBoundingBox();
+      geometry.computeBoundingSphere();
+      return { surface, geometry };
+    });
+  }
 }
