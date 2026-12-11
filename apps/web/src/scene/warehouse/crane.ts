@@ -8,3 +8,4 @@ export const BED_Y = 0.8;
 export const LIFT = 0.12;
 /** Position of a pallet on its roller bed, from the end of the racks: at the crane, and at the far end. */
 const AT_CRANE = 0.85;
+const AT_END = 2.05;
