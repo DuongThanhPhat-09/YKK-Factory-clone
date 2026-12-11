@@ -1315,4 +1315,11 @@ export class Fleet {
       passes: door.passes.length,
     }));
   }
+
+  // ---------------------------------------------------------------- who carries what
+
+  /** Roughly how far it is to a place, in metres. A change of floor counts as some more. */
+  private far(from: Point3, [x, y, z]: Point3): number {
+    return Math.abs(from[0] - x) + Math.abs(from[2] - z) + (Math.abs(from[1] - y) > 1 ? 40 : 0);
+  }
 }
