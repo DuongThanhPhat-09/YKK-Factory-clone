@@ -19,3 +19,12 @@ interface Entry {
   z: number;
   interactive: boolean;
 }
+
+/** Where a label's anchor fell on screen in the last frame. */
+interface Spot {
+  x: number;
+  y: number;
+  /** Depth in normalised device coordinates: smaller is nearer. */
+  depth: number;
+  inView: boolean;
+}
