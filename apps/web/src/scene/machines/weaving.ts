@@ -219,7 +219,9 @@ export function loom(): MachineModel {
         },
         { stagger: PI },
       ),
-      // reed, beating up the weft
+      // the warp ends from the lease rods to the heddle eyes, and on to the fell: they open the shed with the heddles.
+      // Even ends go with the first frames, odd ends with the others, half a shed cycle apart.
+      ...shedEnds(lanes, ends, endX, spacing),
       moving([0, 0.95, 0.1], { kind: 'swing', axis: 'x', amp: 0.09, hz: 3 }, (b) => {
         for (const s of [-1, 1]) b.box('metal', IRON, [0.06, 0.6, 0.08], [s * 1.86, 0.3, 0]);
         b.box('metal', CHROME, [3.78, 0.06, 0.05], [0, 0.74, 0]);
