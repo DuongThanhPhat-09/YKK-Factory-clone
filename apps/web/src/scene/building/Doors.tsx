@@ -349,6 +349,8 @@ function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
     lamp.emissive.set(on ? light!.color : '#000000');
     lamp.emissiveIntensity = on ? 1.2 : 0;
   });
+  return <mesh geometry={geometry} material={lamp} raycast={noRaycast} />;
+}
 
   const pick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
