@@ -354,4 +354,30 @@ describe('stops', () => {
       );
       return step ? [{ v, step }] : [];
     });
+
+  it('serve one vehicle at a time, which stands right there', () => {
+    const e = fresh();
+    let seen = 0;
+    for (let i = 0; i < 300; i++) {
+      e.step();
+      const places = new Set<string>();
+      for (const { v, step } of working(e)) {
+        const tr = flow(e).transports.find((t) => t.id === step.tr)!;
+        const [machine, side] = step.what === 'LOAD' ? [tr.from, 'out' as const] : [tr.to, 'in' as const];
+        const at = toWorld(stopPlace(machine, side, e.state.layout));
+        expect(Math.hypot(v.pos[0] - at[0], v.pos[2] - at[2])).toBeLessThan(0.05);
+        expect(step.t1 - step.t0).toBeCloseTo(HANDLING_MIN);
+        expect(v.speed).toBe(0);
+        expect(places.has(`${machine}:${side}`)).toBe(false);
+        places.add(`${machine}:${side}`);
+        seen++;
+      }
+      for (const s of e.flow.fleet.stations()) {
+        expect(s.queue).not.toContain(s.vehicleId);
+        expect(machineById.has(s.machineId) || s.machineId === 'DOCK').toBe(true);
+        for (const id of s.queue) expect(s.expected).toContain(id);
+      }
+    }
+    expect(seen).toBeGreaterThan(100);
+  });
 });
