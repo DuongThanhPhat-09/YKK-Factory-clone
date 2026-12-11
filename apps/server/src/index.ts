@@ -15,3 +15,8 @@ try {
   console.error('Could not open the database. Run "npm run setup" first.\n', error);
   process.exit(1);
 }
+
+const app = await buildApp(runtime, {
+  logger: true,
+  webDist: fileURLToPath(new URL('../../web/dist', import.meta.url)),
+});
