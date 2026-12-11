@@ -210,3 +210,8 @@ function Deliveries() {
     </Card>
   );
 }
+
+/** How transport is doing as a whole. */
+export default function Logistics() {
+  const l = useLive((s) => s.live?.flow.logistics);
+}
