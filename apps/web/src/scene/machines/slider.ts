@@ -104,4 +104,122 @@ export function formingPress(): MachineModel {
   /** Top of the strip on the lower die, where the stroke ends, and the underside of the crown. */
   const strip = 1.276;
   const crown = 2.925;
+  return {
+    beacon: [1.15, 4.1, 0.75],
+    cycles: 8,
+    fixed: build((b) => {
+      b.body(PAINT.navy, [2.6, 0.85, 2.3], [0.1, 0.45, 0], 0.06);
+      // columns, crown and tie rods
+      for (const x of [-0.75, 1.05])
+        for (const z of [-0.65, 0.55]) {
+          b.body(PAINT.white, [0.42, 2.2, 0.5], [x, 1.95, z], 0.06);
+          b.cyl('metal', IRON, 0.1, 0.18, [x, 3.95, z], 'y', 6);
+        }
+      b.body(PAINT.white, [2.35, 0.95, 1.8], [0.15, 3.4, -0.05], 0.1);
+      b.body(PAINT.blue, [2.39, 0.14, 1.84], [0.15, 3.1, -0.05], 0.03);
+      b.plate([0.15, 3.5, 0.86], 0.5);
+      // bolster, die set and pillars
+      b.box('metal', STEEL, [1.3, 0.14, 1.5], [0.15, 0.95, -0.05]);
+      b.body('#5f7486', [0.9, 0.24, 0.8], [cx, 1.14, cz], 0.02, 'metal');
+      for (const x of [-0.5, 0.5])
+        for (const z of [-0.42, 0.42])
+          b.cyl('metal', CHROME, 0.045, crown - 0.98, [cx + x, (crown + 0.98) / 2, cz + z], 'y', 12);
+      // gibs between ram and columns
+      for (const x of [-0.632, 0.632])
+        for (const z of [-0.65, 0.55]) b.box('metal', IRON, [0.11, 1.3, 0.2], [cx + x, 2.3, z]);
+      b.fine(() => {
+        for (const s of [-1, 1]) b.box('glow', '#dff3ff', [0.04, 0.6, 0.04], [0.15 + s * 0.65, 2.0, 0.6]);
+        b.bolts([0.15, 1.02, -0.05], 0.6, 8, 'y', 0.035);
+      });
+      // strip running through, with straightener
+      b.box('metal', '#c8cfd6', [1.92, 0.014, 0.3], [-0.3, strip - 0.007, cz]);
+      b.body(PAINT.slate, [0.46, 0.26, 0.62], [-1.12, 0.98, cz], 0.03);
+      for (const dz of [-0.28, 0.28]) b.body(PAINT.slate, [0.46, 0.5, 0.06], [-1.12, 1.28, cz + dz], 0.02);
+      for (const x of [-0.16, 0, 0.16])
+        b.cyl('metal', CHROME, 0.06, 0.52, [-1.12 + x, strip + 0.06, cz], 'z', 12);
+      for (const x of [-0.08, 0.08])
+        b.cyl('metal', CHROME, 0.06, 0.52, [-1.12 + x, strip - 0.074, cz], 'z', 12);
+      // decoiler above the straightener: the strip leaves it at the back and comes round into the rollers
+      b.body(PAINT.slate, [0.2, 2.4, 0.2], [-1.3, 1.2, cz - 0.5], 0.03);
+      b.ribbon(
+        'metal',
+        '#c8cfd6',
+        [
+          [-1.7, 2.2, cz],
+          [-1.72, 1.75, cz],
+          [-1.66, 1.45, cz],
+          [-1.5, strip + 0.03, cz],
+          [-1.26, strip, cz],
+        ],
+        0.28,
+        'z',
+      );
+      b.hazard([1.8, 0.12, 0.02], [0.15, 0.82, 1.16]);
+      // front guard and light curtain
+      b.box('glass', '#b9dfee', [1.3, 1.5, 0.012], [0.15, 1.85, 0.82]);
+      for (const x of [-0.5, 0.8]) b.box('metal', STEEL, [0.05, 1.55, 0.05], [x, 1.85, 0.82]);
+      for (const x of [-0.82, 1.12]) b.body(PAINT.yellow, [0.1, 1.4, 0.1], [x, 1.8, 0.95], 0.02);
+      b.conveyor(0.5, 1.62, 1.35, 0.6, 0.36);
+      b.box('metal', STEEL, [0.4, 0.03, 0.6], [0.6, 0.9, 1.12], [0.6, 0, 0]);
+      b.cabinet(1.2, -1.25, 0.75, 1.9, 0.45);
+      b.panel(-1.3, 1.25, 0);
+      // main motor on the crown, belted to the flywheel
+      b.motor(0.95, 4.1, -0.62, 'z', 0.85);
+      b.cyl('metal', IRON, 0.1, 0.12, [0.95, 4.1, -1.12], 'z', 16);
+      // belt: over the top of the flywheel, and back up from its far side
+      b.rod('dark', '#20262e', 0.025, [0.95, 4.2, -1.12], [0.25, 4.02, -1.12]);
+      b.rod('dark', '#20262e', 0.025, [1.04, 4.06, -1.12], [0.74, 3.22, -1.12]);
+      // overload protection and lubrication unit behind the bed, piped up to the ram
+      b.hydraulicUnit(-0.5, -1.38, 0.8, 0.32, 0.45);
+      b.cable('#20262e', 0.022, [
+        [-0.2, 0.62, -1.38],
+        [-0.1, 1.1, -1.25],
+        [-0.3, 2.9, -1.0],
+        [-0.3, 3.1, -0.9],
+      ]);
+      // clutch and brake valves on the left column, cabling from the cabinet
+      b.valveTerminal([-0.75, 2.6, 0.82], 4);
+      b.cableTray(
+        [
+          [1.2, 1.95, -1.5],
+          [1.2, 2.95, -1.5],
+          [0.2, 2.95, -1.5],
+        ],
+        0.16,
+      );
+      // two-hand control
+      b.body('#39424d', [0.7, 0.1, 0.2], [-0.35, 0.95, 1.25], 0.03);
+      for (const x of [-0.6, -0.1]) b.cyl('paint', '#2f9e6b', 0.05, 0.06, [x, 1.02, 1.25], 'y', 14);
+    }),
+    moving: [
+      press([cx, strip, cz], { axis: 'y', stroke: -0.45, guide: crown }, (b) => {
+        b.box('metal', '#5f7486', [0.82, 0.2, 0.72], [0, 0.1, 0]);
+        b.body(PAINT.orange, [1.15, 0.6, 1.0], [0, 0.5, 0], 0.05);
+        b.hazard([1.1, 0.06, 0.01], [0, 0.26, 0.5]);
+        // connecting rod, and bushes on the guide pillars
+        b.cyl('metal', STEEL, 0.17, 1.1, [0, 1.32, 0], 'y', 20);
+        for (const x of [-0.5, 0.5])
+          for (const z of [-0.42, 0.42]) b.cyl('metal', IRON, 0.085, 0.14, [x, 0.84, z], 'y', 14);
+      }),
+      moving([0.15, 3.4, -1.12], { kind: 'spin', axis: 'z', speed: 6.28 }, (b) => {
+        b.cyl('metal', IRON, 0.62, 0.2, [0, 0, 0], 'z', 32);
+        b.ring('paint', PAINT.yellow, 0.48, 0.035, [0, 0, -0.11]);
+        for (const k of range(4)) b.box('metal', ALLOY, [1.0, 0.1, 0.22], [0, 0, 0], [0, 0, (k * PI) / 4]);
+      }),
+      moving([-1.3, 2.2, cz], { kind: 'spin', axis: 'z', speed: 0.8 }, (b) => {
+        b.reel('#c8cfd6', 0.4, 0.28, [0, 0, 0], 'z', '#5f6b79');
+        b.cyl('metal', IRON, 0.05, 0.7, [0, 0, -0.25], 'z', 12);
+      }),
+    ],
+    flows: [
+      stepped(
+        [
+          [0.55, 0.626, 1.35],
+          [1.6, 0.626, 1.35],
+        ],
+        6,
+        (b) => sliderPiece(b, ALLOY),
+      ),
+    ],
+  };
 }
