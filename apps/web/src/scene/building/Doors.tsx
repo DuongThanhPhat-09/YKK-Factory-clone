@@ -167,7 +167,9 @@ function safetySensors(b: Builder, d: DoorDef): void {
         [x + Math.sign(x) * 0.041, 0.35, z - s * 0.14],
       );
     }
-    // bollards outside and inside the opening
+    // bollards: beside the ramp outside they stand on the yard, inside on the floor
+    for (const [x, g] of [
+      [1.0, -FLOOR_Y],
     for (const x of [1.0, -1.1]) {
       b.cyl('paint', '#e0b021', 0.09, 1.0, [x, 0.5, z + s * 0.25], 'y', 14);
       b.box('dark', '#20262e', [0.19, 0.1, 0.19], [x, 0.78, z + s * 0.25]);
