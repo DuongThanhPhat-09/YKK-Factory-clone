@@ -489,4 +489,5 @@ export function flowLive(e: SimulationEngine): FlowLive {
 /** One point for the charts. Starts a new period for the job durations. */
 export function takeSample(e: SimulationEngine): FlowSample {
   const { f } = e.flow;
+  const deps = dependencies(e);
 }
