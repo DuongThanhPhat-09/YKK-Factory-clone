@@ -717,5 +717,6 @@ export class Builder {
   /** Pneumatic valve terminal on a face looking toward +z, with its air tubes. */
   valveTerminal(pos: V3, n = 6): this {
     const w = n * 0.05 + 0.08;
+    this.body('#59636f', [w, 0.1, 0.08], pos, 0.01, 'metal');
   }
 }
