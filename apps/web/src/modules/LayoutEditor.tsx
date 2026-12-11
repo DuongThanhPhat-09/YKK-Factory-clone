@@ -70,5 +70,6 @@ export default function LayoutEditor() {
         ),
       'Layout saved',
     );
+    setEdits({});
   };
 }
