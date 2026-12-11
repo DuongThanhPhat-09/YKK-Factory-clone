@@ -48,4 +48,11 @@ export const SCENARIOS: ScenarioDef[] = [
     description: 'One or more weaving machines stop for a period.',
     params: [num('count', 'Failed weaving machines', 1, 6, 1, 'machines', 3), duration(180), horizon],
   },
+  {
+    id: 'dyeing-downtime',
+    name: 'Dyeing Equipment Downtime',
+    departmentId: 'DYE',
+    description: 'Dyeing machines are unavailable, so woven tape backs up.',
+    params: [num('count', 'Failed dyeing machines', 1, 4, 1, 'machines', 3), duration(180), horizon],
+  },
 ];
