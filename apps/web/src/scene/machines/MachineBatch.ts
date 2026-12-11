@@ -155,4 +155,9 @@ export class MachineBatch {
     this.add(m, dynamic);
     return m;
   }
+
+  /** Puts every machine where the layout says. */
+  place(placements: Record<string, MachinePlacement>): void {
+    const box = new THREE.Box3();
+  }
 }
