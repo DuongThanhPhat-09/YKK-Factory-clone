@@ -101,4 +101,14 @@ describe('machine models', () => {
 
 describe('machine animation', () => {
   const ID = 'WVG-01';
+  const set = (status: MachineStatus, running = true, state = 'PROCESSING') =>
+    useLive.setState({
+      connection: 'open',
+      live: {
+        running,
+        speed: 1,
+        machines: { [ID]: { status } },
+        flow: { machines: { [ID]: { state } } },
+      } as never,
+    });
 });
