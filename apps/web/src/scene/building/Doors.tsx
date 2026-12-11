@@ -207,3 +207,5 @@ function Copies({
     </>
   );
 }
+
+const pose = new THREE.Object3D();
