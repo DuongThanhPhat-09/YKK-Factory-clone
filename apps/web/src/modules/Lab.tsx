@@ -158,4 +158,97 @@ export default function Lab() {
     )
       selectDepartment(def.departmentId);
   };
+
+  return (
+    <Page title="Simulation Lab">
+      {active && (
+        <div className="mb-4 flex items-center gap-3 rounded-lg border border-warn/40 bg-warn/10 px-4 py-2.5 text-sm">
+          <span className="flex-1">
+            <b>{active.name}</b> · {duration(Math.max(0, active.endsAt - now))} left
+          </span>
+          <Button
+            variant="warn"
+            onClick={() =>
+              void command(() => api('/scenarios/active', { method: 'DELETE' }), 'Scenario cleared')
+            }
+          >
+            <Square size={13} aria-hidden /> Stop
+          </Button>
+        </div>
+      )}
+      <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
+        <ul className="space-y-1.5">
+          {SCENARIOS.map((s) => (
+            <li key={s.id}>
+              <button
+                aria-pressed={id === s.id}
+                title={s.description}
+                onClick={() => setId(s.id)}
+                className={`w-full rounded-lg border p-3 text-left ${id === s.id ? 'border-accent bg-accent/10' : 'border-line bg-panel hover:border-ink-3'}`}
+              >
+                <div className="text-sm font-semibold">{s.name}</div>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="space-y-4">
+          <Card title={def.name} hint={def.description}>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {def.params.map((x) =>
+                x.kind === 'select' ? (
+                  <label key={x.key} className="text-xs text-ink-2">
+                    {x.label}
+                    <select
+                      className="field mt-1.5 block w-full"
+                      value={String(p[x.key])}
+                      onChange={(e) => set(x.key, e.target.value)}
+                    >
+                      {x.options!.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : (
+                  <label key={x.key} className="text-xs text-ink-2">
+                    <span className="flex justify-between">
+                      <span>{x.label}</span>
+                      <b className="tnum text-ink">
+                        {p[x.key]} {x.unit}
+                      </b>
+                    </span>
+                    <input
+                      type="range"
+                      className="mt-2 w-full accent-[#00d4ff]"
+                      min={x.min}
+                      max={x.max}
+                      step={x.step}
+                      value={Number(p[x.key])}
+                      onChange={(e) => set(x.key, e.target.valueAsNumber)}
+                    />
+                  </label>
+                ),
+              )}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button variant="primary" disabled={busy} onClick={() => void compare()}>
+                <GitCompareArrows size={14} /> {busy ? 'Simulating…' : 'Compare'}
+              </Button>
+              <Button variant="warn" onClick={() => void apply()}>
+                <Box size={14} aria-hidden /> Run live
+              </Button>
+            </div>
+          </Card>
+          {results[id] ? (
+            <Results r={results[id]} />
+          ) : (
+            <Card>
+              <p className="py-8 text-center text-sm text-ink-3">No result yet</p>
+            </Card>
+          )}
+        </div>
+      </div>
+    </Page>
+  );
 }
