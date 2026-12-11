@@ -600,4 +600,6 @@ export interface BalanceLive {
   blocked: number;
   /** Longest a machine of it has stood waiting so far, minutes. */
   waitingMin: number;
+  /** Earliest an input runs out at present rates: 0 when one has. Null when none is running out. */
+  shortageMin: number | null;
 }
