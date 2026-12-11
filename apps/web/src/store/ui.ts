@@ -61,4 +61,5 @@ interface UiStore {
   batchId: string | null;
   /** Machine the camera looks at without opening its details. */
   focusId: string | null;
+  dashboardScope: { type: string; id: string };
 }
