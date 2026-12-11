@@ -160,3 +160,15 @@ export class Stands {
   }
   dock = 0;
 }
+
+/** Where a vehicle's containers come from or go to. */
+export function handlingSpot(
+  stands: Stands,
+  side: 'LOAD' | 'UNLOAD',
+  machineId: string,
+  material: MaterialType,
+  j: number,
+): Point3 {
+  if (machineId === 'DOCK') return onDock(stands.dock, j);
+  return stands.spot(machineId, side === 'LOAD' ? [0] : inputStands(machineId, material), j);
+}
