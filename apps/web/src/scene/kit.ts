@@ -248,5 +248,6 @@ export class Builder {
       at[2] - dx * s + dz * c,
     ];
     const r: V3 = [0, facing, 0];
+    this.body('#d3dae1', [0.6, 0.48, 0.14], p(0, 0, 0), 0.03, 'paint', r);
   }
 }
