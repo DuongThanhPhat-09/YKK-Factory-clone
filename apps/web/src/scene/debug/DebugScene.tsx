@@ -217,6 +217,7 @@ function Doors() {
       l.seg(at([0, 0.02, 0]), at([0, 0.02, 1.2]), '#4dabf7');
       // the door, and the hole in the wall
       l.box([-0.7, 0, -DOOR_JAMB - 0.11], [0.3, H + 0.65, DOOR_JAMB + 0.11], m, '#adb5bd');
+      l.box([-0.001, 0, -DOOR_HOLE_HALF], [0.001, DOOR_HOLE_TOP, DOOR_HOLE_HALF], m, '#f783ac');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
