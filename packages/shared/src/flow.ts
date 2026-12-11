@@ -498,6 +498,12 @@ export interface DoorZone {
   sense: number;
   enter: number;
   leave: number;
+  gone: number;
+}
+
+/** What the sensors of a door see at time `t`, from its passes and who stands in its doorway. */
+export function sensorsAt(zones: readonly DoorZone[], standing: string | null, t: number): DoorSensors {
+  const out: DoorSensors = { approach: [], threshold: [], exit: [] };
 }
 
 /** How transport is doing as a whole. */
