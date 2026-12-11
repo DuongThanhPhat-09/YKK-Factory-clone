@@ -23,3 +23,5 @@ export interface Slot {
   from: number;
   to: number;
 }
+
+export const EVER = 1e9;
