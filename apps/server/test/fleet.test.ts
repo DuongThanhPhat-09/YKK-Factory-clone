@@ -90,4 +90,30 @@ describe('movement', () => {
       }
     }
   });
+
+  it('faces the way it drives', () => {
+    const e = fresh();
+    samples(e);
+    let seen = 0;
+    for (let i = 0; i < 300; i++) {
+      e.step();
+      const got = samples(e);
+      for (const v of flow(e).vehicles) {
+        if (inLift(v, flow(e).clock)) continue;
+        const list = got.get(v.id)!;
+        for (let k = 1; k < list.length; k++) {
+          const [dx, dz] = [list[k]![0]! - list[k - 1]![0]!, list[k]![2]! - list[k - 1]![2]!];
+          const len = Math.hypot(dx, dz);
+          if (len < 0.3) continue;
+          seen++;
+          const mid =
+            list[k - 1]![3]! +
+            Math.atan2(Math.sin(list[k]![3]! - list[k - 1]![3]!), Math.cos(list[k]![3]! - list[k - 1]![3]!)) /
+              2;
+          expect((dx * Math.cos(mid) + dz * Math.sin(mid)) / len, v.id).toBeGreaterThan(0.7);
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(500);
+  });
 });
