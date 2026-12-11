@@ -794,5 +794,8 @@ export class Fleet {
       const [n, held] = floors.get(id) ?? [0, 0];
       floors.set(id, [n + 1, held + (v.status === 'WAITING' || v.status === 'BLOCKED' ? 1 : 0)]);
     }
+    // One vehicle that waits among two says little.
+    for (const [id, [n, held]] of floors)
+      f.jam[id] = (f.jam[id] ?? 0) + (held / Math.max(4, n) - (f.jam[id] ?? 0)) * k;
   }
 }
