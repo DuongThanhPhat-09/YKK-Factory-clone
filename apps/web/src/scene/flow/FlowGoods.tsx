@@ -368,4 +368,5 @@ export function Goods() {
     },
     [field],
   );
+  const built = useRef<unknown[]>([]);
 }
