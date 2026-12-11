@@ -25,4 +25,6 @@ export function compareScenario(
   if (!def) throw new SimulationError(`Unknown scenario ${scenarioId}`, 404);
   const params = normalizeParams(def, input);
   const horizonMin = Math.round(Number(params['horizonMin']) / BUCKET_MIN) * BUCKET_MIN;
+
+  const baselineEngine = live.clone(false);
 }
