@@ -194,4 +194,11 @@ function warehouseBalance(
   const up = !isDown(m.status);
   // What it hands out: line-side buffers it keeps stocked. Finished goods go to shipping instead.
   const lines = w.items.flatMap((i) => (i.sink.kind === 'buffer' ? [i.sink.buffer] : []));
+  // Out of stock: nothing stored for a line that already wants more.
+  const out = w.items.filter(
+    (i) =>
+      i.sink.kind === 'buffer' &&
+      !rt.slots.some((x) => x?.item === i.id) &&
+      e.flow.level(i.sink.buffer) + e.flow.inTransit(i.sink.buffer) < i.sink.reorderPoint,
+  );
 }
