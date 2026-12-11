@@ -51,3 +51,4 @@ const settle = () => act(async () => void (await new Promise((r) => setTimeout(r
 
 /** A visible control by its name, as a screen reader would give it. */
 const nameOf = (e: Element) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim();
+const buttons = (within: ParentNode = host) => [...within.querySelectorAll('button')];
