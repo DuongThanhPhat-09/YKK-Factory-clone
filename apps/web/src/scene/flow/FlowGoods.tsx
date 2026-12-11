@@ -176,4 +176,8 @@ class GoodsField {
     }
     for (const p of [...this.bodies.values(), ...this.wheels.values()]) this.group.add(...p.meshes);
   }
+
+  private pools(): Pool[] {
+    return [...this.goods.values(), ...this.bodies.values(), ...this.wheels.values()];
+  }
 }
