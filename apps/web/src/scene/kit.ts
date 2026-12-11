@@ -276,4 +276,13 @@ export class Builder {
       );
     return this;
   }
+  /** Terminal hanging from a swing arm: foot of the arm, elbow height, then reach toward +x/-x and +z. */
+  pendant(x: number, z: number, top: number, reach: number, facing = 0): this {
+    const r = Math.sign(reach) || 1;
+    this.rod('metal', '#aeb9c4', 0.035, [x, top - 1.2, z], [x, top, z]);
+    this.rod('metal', '#aeb9c4', 0.035, [x, top, z], [x + reach, top, z]);
+    this.rod('metal', '#aeb9c4', 0.03, [x + reach, top, z], [x + reach, top - 0.3, z]);
+    this.cyl('dark', '#39424d', 0.06, 0.12, [x + reach * 0.5 * r * r, top, z], 'y', 12);
+    return this.screenUnit([x + reach, top - 0.52, z + 0.02], facing);
+  }
 }
