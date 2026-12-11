@@ -240,4 +240,23 @@ describe('what cannot be done', () => {
     const [x, z] = stopSpot('WVG-01', 'out');
     e.setLayout([{ machineId: 'WVG-04', x, z: z + 1, rotation: 0 }]);
   };
+
+  it('blocks a transport with no way, says why, and goes on when there is one', () => {
+    const e = fresh();
+    inTheWay(e);
+    const blocked = () => flow(e).transports.find((t) => t.from === 'WVG-01' && t.note);
+    until(e, () => blocked() !== undefined);
+    const tr = blocked()!;
+    expect(tr.note).toMatch(/Weaving Machine 04 stands where a vehicle has to stop/);
+    expect(flow(e).batches[tr.batch]!.status).toBe('BLOCKED');
+    expect(flowLive(e).transports.find((t) => t.id === tr.id)!.note).toBe(tr.note);
+    e.runFor(10);
+    expect(flow(e).transports).toContain(tr);
+    const events = e
+      .drainEvents()
+      .flow.filter((x) => x.type === 'TRANSPORT_BLOCKED' && x.batchId === tr.batch);
+    expect(events).toHaveLength(1);
+    e.setLayout([]);
+    until(e, () => !flow(e).transports.includes(tr));
+  });
 });
