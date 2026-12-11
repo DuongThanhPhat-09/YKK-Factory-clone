@@ -328,4 +328,17 @@ describe('cycle and job on the server', () => {
     run(1);
     expect(d.work).toBeCloseTo(0, 9);
   });
+
+  it('keeps up through rapid changes of speed', () => {
+    let progress = 0.2;
+    for (const speed of [1, 5, 2, 5, 1, 5, 1]) {
+      progress += 0.02 * speed;
+      set(progress, { speed });
+      run(0.5);
+      expect(d.work).toBeLessThanOrEqual(progress + 1e-9);
+      expect(progress - d.work).toBeLessThan(0.02);
+    }
+    run(1);
+    expect(d.work).toBeCloseTo(progress, 9);
+  });
 });
