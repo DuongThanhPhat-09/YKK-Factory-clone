@@ -487,3 +487,4 @@ describe('storage crane', () => {
 describe('loom', () => {
   const model = loom();
   const find = (f: (p: MovingPart) => boolean) => model.moving.filter(f);
+  const heddles = find((p) => p.motion.kind === 'slide' && p.motion.axis === 'y')[0]!;
