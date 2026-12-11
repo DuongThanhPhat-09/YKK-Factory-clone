@@ -1317,6 +1317,7 @@ export class Fleet {
   /** Whether a vehicle is in a doorway now, as planned or as it stands. */
   private passing(v: VehicleRt, d: number): boolean {
     const now = this.clock;
+    if (this.standing_.get(d) === v.id) return true;
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
