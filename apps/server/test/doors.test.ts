@@ -189,4 +189,13 @@ describe('automatic doors', () => {
     e.setDoorFault('F1-E', true);
     expect(() => e.setDoorFault('F1-E', true)).toThrow('already');
   });
+
+  it('run the same way every time', () => {
+    const run = () => {
+      const e = fresh();
+      e.runFor(20);
+      return JSON.stringify(doors(e));
+    };
+    expect(run()).toBe(run());
+  });
 });
