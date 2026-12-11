@@ -853,4 +853,12 @@ export class Fleet {
       }
     delete v.next;
   }
+
+  /** Vehicles whose timetable does not get them where they have to go, such as after machines were moved. */
+  private resume(): void {
+    // One that got home while it had no way anywhere is free again: nothing holds it there, and it may take loads.
+    for (const v of this.all)
+      if (v.blocked && !v.trip && this.s.t >= v.blocked.retry && v.steps.length === 0 && this.atHome(v))
+        delete v.blocked;
+  }
 }
