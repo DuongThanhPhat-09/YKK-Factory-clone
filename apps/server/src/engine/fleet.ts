@@ -93,3 +93,5 @@ const HURRY_TRIES = 1;
 /** Minutes stuck before a vehicle moves a little way straight on, and how far it tries. */
 const NUDGE_MIN = 3;
 const NUDGE_M = [3.5, 2.5, 1.5];
+/** Minutes before a vehicle that has no time to collect something is asked again. */
+const RETRY_MIN = 1;
