@@ -97,3 +97,4 @@ const NUDGE_M = [3.5, 2.5, 1.5];
 const RETRY_MIN = 1;
 /** Minutes of delay for which another way is looked for, and of standing after which that is reported. */
 const DETOUR_MIN = 1.5;
+const JAM_MIN = 10;
