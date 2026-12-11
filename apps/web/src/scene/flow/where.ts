@@ -127,3 +127,8 @@ export function inputStands(machineId: string, material: MaterialType): number[]
 }
 /** The stand for rejects is the last one. */
 const rejectStand = (machineId: string) => standCount(machineId) - 1;
+
+/** Hands out places on stands. Nothing is drawn that does not fit. */
+export class Stands {
+  private used = new Map<string, number>();
+}
