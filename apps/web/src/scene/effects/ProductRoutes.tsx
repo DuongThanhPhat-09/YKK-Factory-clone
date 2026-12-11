@@ -157,4 +157,58 @@ function Plan({ marked }: { marked: ReadonlySet<string> | null }) {
     ref.current!.instanceMatrix.needsUpdate = true;
     if (ref.current!.instanceColor) ref.current!.instanceColor.needsUpdate = true;
   }, [placements, faults, marked]);
+  return (
+    <>
+      {BUILDINGS.flatMap((b) =>
+        b.floors.map((f) => (
+          <mesh
+            key={f.id}
+            position={[b.position[0], floorY(b.id, f.id) - 0.06, b.position[1]]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            renderOrder={f.level * 3}
+            raycast={noRaycast}
+          >
+            <planeGeometry args={[b.width, b.depth]} />
+            <meshBasicMaterial
+              color="#18222e"
+              transparent
+              opacity={f.level === 1 ? 0.8 : 0.15}
+              depthWrite={false}
+            />
+          </mesh>
+        )),
+      )}
+      {DEPARTMENTS.map((d) => {
+        const [x, y, z] = departmentPoint(d.id);
+        const lit = !marked || onRoute(marked, d.id);
+        return (
+          <mesh
+            key={d.id}
+            position={[x, y + 0.04, z]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            renderOrder={Number(d.floorId.slice(-1)) * 3 + 1}
+            raycast={noRaycast}
+          >
+            <planeGeometry args={[d.zone.x1 - d.zone.x0, d.zone.z1 - d.zone.z0]} />
+            <meshBasicMaterial
+              color={d.color}
+              transparent
+              opacity={lit ? (d.floorId.endsWith('1') ? 0.5 : 0.2) : 0.05}
+              depthWrite={false}
+            />
+          </mesh>
+        );
+      })}
+      <instancedMesh
+        ref={ref}
+        args={[undefined, undefined, MACHINES.length]}
+        renderOrder={8}
+        frustumCulled={false}
+        raycast={noRaycast}
+      >
+        <boxGeometry />
+        <meshStandardMaterial roughness={0.8} transparent opacity={0.5} depthWrite={false} />
+      </instancedMesh>
+    </>
+  );
 }
