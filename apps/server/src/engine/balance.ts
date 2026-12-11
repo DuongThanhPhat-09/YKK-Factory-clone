@@ -214,4 +214,13 @@ function warehouseBalance(
     };
   });
   const stored = rt.slots.filter((x) => x !== null).length;
+  const b = finish(e, w.id, all, {
+    unit: 'mov',
+    outputRate: safeDiv(e.window(w.machineId).good, windowMinutes(e, w.machineId)),
+    capacity: up ? 1 / w.cycleMin : 0,
+    demand: null,
+    inventory: stored,
+    bufferUse: safeDiv(stored, slotCount(w)),
+    inputs,
+  });
 }
