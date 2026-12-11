@@ -45,3 +45,24 @@ vi.hoisted(() => {
     setItem: (k: string, v: string) => kept.set(k, v),
   });
 });
+
+const batch = (id: string, p: Partial<BatchDto> = {}): BatchDto => ({
+  id,
+  material: 'YARN',
+  product: null,
+  quantity: 10,
+  initialQuantity: 10,
+  unit: 'kg',
+  status: 'WAITING',
+  machineId: 'WVG-01',
+  departmentId: 'WVG',
+  location: '',
+  stage: null,
+  destination: null,
+  buffer: null,
+  slot: null,
+  createdAt: 0,
+  updatedAt: 0,
+  rejected: 0,
+  ...p,
+});
