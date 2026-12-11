@@ -40,4 +40,5 @@ interface UiStore {
   /** Door whose card is open. */
   doorId: string | null;
   selectDoor: (id: string | null) => void;
+  preset: CameraPreset;
 }
