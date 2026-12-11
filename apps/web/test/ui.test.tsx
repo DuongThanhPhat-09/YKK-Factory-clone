@@ -4,3 +4,25 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SimulationEngine } from '../../server/src/engine/engine';
+
+/** Set before anything is imported: the stores read them as they load. */
+vi.hoisted(() => {
+  const g = globalThis as unknown as Record<string, unknown>;
+  g.IS_REACT_ACT_ENVIRONMENT = true;
+  g.matchMedia = (query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  });
+  g.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  g.WebSocket = class {
+    close() {}
+  };
+});
