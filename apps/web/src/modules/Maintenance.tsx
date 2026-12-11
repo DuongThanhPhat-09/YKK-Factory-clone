@@ -16,3 +16,14 @@ interface Form {
   autoStart: boolean;
   notes: string;
 }
+
+const emptyForm: Form = {
+  id: null,
+  machineId: MACHINES[0]!.id,
+  title: '',
+  type: 'PREVENTIVE',
+  inMin: 60,
+  durationMin: 20,
+  autoStart: true,
+  notes: '',
+};
