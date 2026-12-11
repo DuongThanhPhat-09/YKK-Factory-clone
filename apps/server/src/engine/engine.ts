@@ -1002,5 +1002,12 @@ export class SimulationEngine {
     this.clearScenario();
     const s = this.state;
     const until = s.t + Number(params['durationMin']);
+    const breakMachines = (stageId: string) =>
+      (machinesByStage.get(stageId) ?? []).slice(0, Number(params['count'])).forEach((def) => {
+        const st = this.machine(def.id).status;
+        if (st === 'MAINTENANCE') return;
+        if (st === 'FAULT') this.restore(def);
+        this.fault(def, 0, until, true);
+      });
   }
 }
