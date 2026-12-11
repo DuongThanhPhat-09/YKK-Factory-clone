@@ -264,4 +264,8 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
     await tx.productionJob.deleteMany({ where: { id: ids(c, (x) => x.id) } });
     await tx.productionJob.createMany({ data: c });
   }
+  for (const c of chunks([...e.transports.values()])) {
+    await tx.materialMovement.deleteMany({ where: { id: ids(c, (x) => x.id) } });
+    await tx.materialMovement.createMany({ data: c });
+  }
 }
