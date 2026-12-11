@@ -109,3 +109,4 @@ export function sectionalPoses(travel: number, height: number): Pose2[] {
       if (Math.hypot(mx - x, my - y) < ph) lo = mid;
       else hi = mid;
     }
+    const q = (lo + hi) / 2;
