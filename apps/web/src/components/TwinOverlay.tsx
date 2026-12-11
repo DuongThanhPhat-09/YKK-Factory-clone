@@ -251,4 +251,58 @@ export function TwinOverlay() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, []);
+
+  return (
+    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-2 p-2.5">
+      <div className="flex min-h-0 flex-1 items-start justify-between gap-2">
+        <div className="flex max-h-full min-h-0 flex-col gap-2">
+          <div className="flex">
+            <Location explorer={explorer} setExplorer={setExplorer} />
+          </div>
+          <AnimatePresence>
+            {explorer && (
+              <motion.div
+                key="explorer"
+                className="flex min-h-0"
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.16 }}
+              >
+                <Explorer />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        {/* A drawer from below where there is no room beside the scene. */}
+        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex max-h-[60%] md:contents">
+          <ContextPanel />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 items-end gap-2 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="flex">
+          <Legend />
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <AnimatePresence>
+            {showFlow && (
+              <motion.div
+                key="flow"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.16 }}
+              >
+                <MaterialFlow />
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <Toolbar />
+        </div>
+        <div className="flex justify-center lg:justify-end">
+          <span className="rounded-md bg-black/45 px-2 py-0.5 text-[10px] text-white/80">{DISCLAIMER}</span>
+        </div>
+      </div>
+    </div>
+  );
 }
