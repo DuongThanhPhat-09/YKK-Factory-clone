@@ -14,3 +14,9 @@ import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 
 type Filter = 'OPEN' | 'ACTIVE' | 'ACKNOWLEDGED' | 'RESOLVED';
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'OPEN', label: 'Open' },
+  { id: 'ACTIVE', label: 'Active' },
+  { id: 'ACKNOWLEDGED', label: 'Acknowledged' },
+  { id: 'RESOLVED', label: 'Resolved' },
+];
