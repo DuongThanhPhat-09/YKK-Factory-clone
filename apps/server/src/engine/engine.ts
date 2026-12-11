@@ -855,7 +855,7 @@ export class SimulationEngine {
    * Simulated door fault, or its recovery. Only the simulated factory is affected: vehicles stop in front of the door
    * and look for another way, and transports that have none wait.
    */
-  setDoorFault(id: string, fault: boolean): DoorLive {
+  setDoorFault(id: string, fault: DoorFault | null): DoorLive {
     const door = this.state.flow.doors?.find((d) => d.id === id);
     if (!doorById.has(id)) throw new SimulationError('Unknown door', 404);
     if (fault && door?.fault) throw new SimulationError('Door is already out of service', 409);
