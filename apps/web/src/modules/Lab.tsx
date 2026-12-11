@@ -133,4 +133,5 @@ export default function Lab() {
   const [busy, setBusy] = useState(false);
   const active = useLive((s) => s.live?.scenario ?? null);
   const now = useLive((s) => s.live?.t ?? 0);
+  const selectDepartment = useUi((s) => s.selectDepartment);
 }
