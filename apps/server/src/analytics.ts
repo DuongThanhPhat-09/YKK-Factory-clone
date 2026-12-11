@@ -17,3 +17,10 @@ import type { Db } from './db';
 import { HEADLINE_DEPARTMENT, SimulationError } from './engine/engine';
 import { BUCKET_MIN } from './engine/state';
 import type { Runtime } from './runtime';
+
+interface Scope {
+  name: string;
+  machines: MachineDef[];
+  /** Machines whose good count is the headline output. */
+  outputs: MachineDef[];
+}
