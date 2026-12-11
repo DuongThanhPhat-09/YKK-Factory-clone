@@ -4,7 +4,7 @@
  */
 import type { Point3 } from './nav';
 import type { VehicleLive } from './flow';
-import { LIFT_BOARD_MIN, LIFT_DOOR_MIN, LIFT_MIN } from './transport';
+import { LIFT_ACCEL_MIN, LIFT_DOOR_MIN, LIFT_TOTAL_MIN, LIFT_TRAVEL_MIN, LIFT_TURN_MIN } from './transport';
 import { VEHICLES, type VehicleType } from './vehicles';
 
 export type Knot = [t: number, s: number];
