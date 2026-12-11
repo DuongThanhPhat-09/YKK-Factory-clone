@@ -215,3 +215,6 @@ function Plan({ marked }: { marked: ReadonlySet<string> | null }) {
 
 const BOX = 'whitespace-nowrap rounded-md border px-2 py-1 text-[11px] text-ink shadow-lg';
 const boxStyle = (border: string) => ({ background: 'rgba(9,15,26,.92)', borderColor: border });
+
+/** How far toward the viewer a label stands, as a share of the zone's depth. Set where neighbours would collide. */
+const LABEL_FRONT: Record<string, number> = { WH3: 0.55, PCK: 0.06, VIS: -0.25 };
