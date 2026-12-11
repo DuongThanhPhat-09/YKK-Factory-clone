@@ -425,4 +425,6 @@ function lineUp(
   const round = (x: number) => Math.round(x * 1000) / 1000;
   for (const x of stops)
     if (x >= lo && x <= hi && far(x, lanes, 0.02)) lanes.push({ at: x, dir: 0, cost: 1 });
+  for (let x = lo + 0.1; x <= hi; x += 0.1)
+    if (far(x, lanes, LANE_PITCH - 1e-6)) lanes.push({ at: round(x), dir: 0, cost: 1 });
 }
