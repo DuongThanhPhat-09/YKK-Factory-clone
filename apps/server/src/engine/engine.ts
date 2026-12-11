@@ -1157,4 +1157,14 @@ export class SimulationEngine {
       ).length,
     };
   }
+
+  /** Warehouse item of a stored pallet, or of one on the crane. */
+  itemOfBatch(id: string): WarehouseItemDef | undefined {
+    for (const w of WAREHOUSES) {
+      const rt = this.state.warehouses[w.id]!;
+      const item = rt.current?.batch === id ? rt.current.itemId : rt.slots.find((x) => x?.batch === id)?.item;
+      if (item) return w.items.find((i) => i.id === item);
+    }
+    return undefined;
+  }
 }
