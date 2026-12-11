@@ -39,4 +39,5 @@ interface UiStore {
   machineId: string | null;
   /** Door whose card is open. */
   doorId: string | null;
+  selectDoor: (id: string | null) => void;
 }
