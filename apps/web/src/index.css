@@ -103,3 +103,8 @@ textarea {
   opacity: 1;
   transition-delay: 0.3s;
 }
+.tip-top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+}
