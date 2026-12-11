@@ -57,4 +57,5 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   const profile = PROFILES[m.type];
   const [w, d] = profile.footprint;
   const h = profile.height;
+  const asrs = m.type === 'asrs';
 }
