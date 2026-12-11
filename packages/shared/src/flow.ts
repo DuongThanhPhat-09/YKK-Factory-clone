@@ -68,3 +68,8 @@ export const MATERIALS: MaterialDef[] = [
   mat('PACKAGED_ZIPPER', 'Packaged zippers', 'pcs', 'finished'),
 ];
 export const materialById: ReadonlyMap<string, MaterialDef> = new Map(MATERIALS.map((m) => [m.id, m]));
+
+/** First match wins. */
+const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
+  ['yarn-', 'YARN'],
+];
