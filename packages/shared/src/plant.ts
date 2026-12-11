@@ -231,3 +231,5 @@ export const LINES: LineDef[] = [
   { id: 'L-COL-2', name: 'Coil Line 2', departmentId: 'COL2' },
   { id: 'L-VIS-1', name: 'Vislon Line 1', departmentId: 'VIS' },
 ];
+
+const f = (code: string, category: FaultCategory, text: string): FaultMode => ({ code, category, text });
