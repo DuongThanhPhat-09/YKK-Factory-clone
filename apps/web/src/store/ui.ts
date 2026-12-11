@@ -23,3 +23,5 @@ export type ModuleId =
   | 'about';
 export type CameraPreset = 'overview' | 'iso' | 'top' | 'F1' | 'F2' | 'F3' | 'free';
 export type Quality = 'LOW' | 'MEDIUM' | 'HIGH';
+/** Material flow view: the whole network, one product's route, or the actual batches. */
+export type FlowMode = 'overview' | 'route' | 'live';
