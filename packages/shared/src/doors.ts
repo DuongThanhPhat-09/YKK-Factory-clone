@@ -125,3 +125,5 @@ export type WallSide = 'north' | 'south' | 'east' | 'west';
 /** A hole for a door in a wall: where its middle is along the wall, in scene coordinates, how wide and how high. */
 export interface Hole {
   door: string;
+  /** Scene x for a north or south wall, scene z for an east or west one. */
+  at: number;
