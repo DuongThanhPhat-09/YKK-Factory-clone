@@ -315,4 +315,6 @@ export function roofParts(b: BuildingDef): Part[] {
         for (const dx of [-2, 2]) k.box('metal', '#8e99a6', [0.06, 0.8, 0.06], [x + dx, 0.8, z - 0.9]);
       }
   }
+  // structure under the deck
+  const bays = Math.max(3, Math.round(w / 8));
 }
