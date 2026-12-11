@@ -92,3 +92,4 @@ const HURRY_MIN = 0.25;
 const HURRY_TRIES = 1;
 /** Minutes stuck before a vehicle moves a little way straight on, and how far it tries. */
 const NUDGE_MIN = 3;
+const NUDGE_M = [3.5, 2.5, 1.5];
