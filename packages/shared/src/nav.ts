@@ -1052,3 +1052,8 @@ export function planRoute(a: Place, b: Place, places?: PlacementMap, options: Ro
   if (route instanceof RouteError) throw route;
   return route;
 }
+
+/** A stretch that is driven, in scene coordinates. `floorId` is a floor upstairs, or null at ground level. */
+function driveLeg(line: Point2[], start: Place, end: Place, places?: PlacementMap): RouteLeg {
+  const upstairs = end.floorId !== YARD && levelOf(end.floorId) > 1 ? end.floorId : null;
+}
