@@ -84,4 +84,5 @@ export class Runtime {
   speed = 1;
   private timer: NodeJS.Timeout | null = null;
   private loops = 0;
+  private writes: Promise<void> = Promise.resolve();
 }
