@@ -35,6 +35,7 @@ export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
   const ends = 10;
   const spacing = 0.22 / (ends - 1);
+  const endX = (k: number) => -0.11 + k * spacing;
   return {
     beacon: [2.12, 2.95, -1.05],
     fixed: build((b) => {
