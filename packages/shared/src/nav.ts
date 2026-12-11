@@ -1112,4 +1112,11 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     if (options.closed?.includes(d.id)) throw new RouteError(`${d.name} is out of service`);
     return d;
   };
+
+  const walk = (to: Point2) => {
+    const path = findPath(cur.floorId, [cur.x, cur.z], to, places, {
+      heading: facing,
+      avoid: localRounds(cur.floorId, options.avoid),
+    });
+  };
 }
