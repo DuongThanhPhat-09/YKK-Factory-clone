@@ -1683,5 +1683,6 @@ export class Fleet {
       if (step.what !== 'STAY') return set(step.what === 'LOAD' ? 'LOADING' : 'UNLOADING');
       return v.trip ? set('WAITING', 'Destination full') : set('IDLE');
     }
+    if (step?.kind === 'lift') return set('MOVING', 'In the lift');
   }
 }
