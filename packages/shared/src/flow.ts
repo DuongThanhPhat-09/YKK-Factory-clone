@@ -352,4 +352,6 @@ export interface BatchDto {
   initialQuantity: number;
   unit: string;
   status: BatchStatus;
+  /** Machine or storage crane the batch is at, or was last seen at. */
+  machineId: string | null;
 }
