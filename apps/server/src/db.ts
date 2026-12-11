@@ -246,4 +246,8 @@ export async function persistEvents(db: Db, e: EngineEvents): Promise<void> {
 /** Replacing rows by id makes it safe to write the same event twice. */
 async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promise<void> {
   const ids = <T>(list: T[], id: (x: T) => string) => ({ in: list.map(id) });
+  for (const c of chunks([...e.batches.values()])) {
+    await tx.materialBatch.deleteMany({ where: { id: ids(c, (x) => x.id) } });
+    await tx.materialBatch.createMany({ data: c.map(batchRow) });
+  }
 }
