@@ -147,4 +147,9 @@ describe('navigation', () => {
       }
     }
   }, 60_000);
+
+  it('does not have the things left out on purpose: vehicle tracking and replay', () => {
+    const all = SECTIONS.flatMap((s) => s.pages.map((p) => p.label)).join(' ');
+    expect(all).not.toMatch(/vehicle|track|replay|timeline|rewind/i);
+  });
 });
