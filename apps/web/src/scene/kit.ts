@@ -158,4 +158,10 @@ export class Builder {
     for (let i = 1; i < points.length; i++) this.rod('fabric', color, r, points[i - 1]!, points[i]!, 3);
     return this;
   }
+  pipe(color: string, r: number, points: V3[], surface: Surface = 'metal'): this {
+    for (const p of points.slice(1, -1))
+      this.add(surface, color, new THREE.SphereGeometry(r * 1.12, this.seg(12), this.seg(8)), p);
+    for (let i = 1; i < points.length; i++) this.rod(surface, color, r, points[i - 1]!, points[i]!, 14);
+    return this;
+  }
 }
