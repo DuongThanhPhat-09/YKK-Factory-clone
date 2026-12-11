@@ -59,4 +59,5 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
       b.cyl('dark', '#a08a66', 0.02, 0.05, [x, 0.31, z], 'y', 6);
     }
   },
+  WOVEN_TAPE: (b) => rolls(b, '#8a6a44', '#eee6d2'),
 };
