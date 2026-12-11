@@ -86,3 +86,20 @@ export interface LineDef {
   name: string;
   departmentId: string;
 }
+
+export interface MachineDef {
+  id: string;
+  name: string;
+  type: MachineType;
+  stageId: string;
+  buildingId: BuildingId;
+  floorId: string;
+  departmentId: string;
+  lineId: string;
+  idealRate: number;
+  targetRate: number;
+  unit: string;
+  x: number;
+  z: number;
+  rotation: number;
+}
