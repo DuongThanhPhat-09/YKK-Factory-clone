@@ -73,6 +73,7 @@ function DoorRows() {
         Hold
         <select
           aria-label="Door to hold"
+          value={doorHold?.id ?? ''}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
