@@ -54,4 +54,10 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
   const series: { t: number; packed: number }[] = [];
   const packed0 = packedNow();
   let last = packed0;
+  for (let min = SERIES_STEP; min <= horizonMin; min += SERIES_STEP) {
+    engine.runFor(SERIES_STEP);
+    const now = packedNow();
+    series.push({ t: min, packed: (now - last) / SERIES_STEP });
+    last = now;
+  }
 }
