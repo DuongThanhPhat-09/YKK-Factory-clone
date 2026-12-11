@@ -55,3 +55,10 @@ function until(e: SimulationEngine, done: () => boolean): void {
 }
 const flow = (e: SimulationEngine) => e.state.flow;
 const batches = (e: SimulationEngine) => Object.values(flow(e).batches);
+
+/** Everything the plant holds of one material: available, reserved by jobs, or being made. */
+function held(e: SimulationEngine, mat: MaterialType): number {
+  return batches(e)
+    .filter((b) => b.mat === mat)
+    .reduce((n, b) => n + b.qty + b.held, 0);
+}
