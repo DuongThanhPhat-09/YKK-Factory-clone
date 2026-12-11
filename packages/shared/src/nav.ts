@@ -718,4 +718,5 @@ function search(
       }
     }
   let found = -1;
+  let least = Infinity;
 }
