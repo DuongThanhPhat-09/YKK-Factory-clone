@@ -17,3 +17,5 @@ import { DAY_MIN, type EngineState, newEvents } from './engine/state';
 const LOOP_MS = 500;
 const SNAPSHOT_EVERY = 20;
 const PRUNE_EVERY = 600;
+/** Simulated history generated on first start and on reset. */
+export const HISTORY_MIN = DAY_MIN;
