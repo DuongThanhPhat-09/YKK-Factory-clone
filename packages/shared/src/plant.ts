@@ -379,3 +379,17 @@ export const PROFILES = Object.fromEntries(
     },
   ]),
 ) as Record<MachineType, MachineProfile>;
+
+type Row = [
+  id: string,
+  name: string,
+  type: MachineType,
+  stage: string,
+  dept: string,
+  line: string,
+  rate: number,
+  unit: string,
+  x: number,
+  z: number,
+  rot?: number,
+];
