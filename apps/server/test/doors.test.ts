@@ -276,3 +276,4 @@ describe('door faults, interlock and sensors', () => {
         for (const zone of ['approach', 'threshold', 'exit'] as const)
           for (const id of door.sensors[zone]) {
             expect(ids.has(id)).toBe(true);
+            seen[zone]++;
