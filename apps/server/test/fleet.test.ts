@@ -116,4 +116,27 @@ describe('movement', () => {
     }
     expect(seen).toBeGreaterThan(500);
   });
+
+  it('rides the lift on its platform, one vehicle at a time', () => {
+    const e = fresh();
+    let rides = 0;
+    for (let i = 0; i < 1200; i++) {
+      e.step();
+      for (const lift of flow(e).lifts) {
+        const def = liftOf(lift.buildingId)!;
+        const [bx, bz] = BUILDINGS.find((b) => b.id === lift.buildingId)!.position;
+        const on = flow(e).vehicles.filter(
+          (v) =>
+            Math.abs(v.pos[0] - bx - def.x) < LIFT_HALF - 0.4 &&
+            Math.abs(v.pos[2] - bz - def.z) < LIFT_HALF - 0.4,
+        );
+        expect(on.length).toBeLessThanOrEqual(1);
+        if (on.length === 0) continue;
+        expect(on[0]!.id).toBe(lift.vehicle);
+        expect(on[0]!.pos[1]).toBeCloseTo(lift.y);
+        rides++;
+      }
+    }
+    expect(rides).toBeGreaterThan(10);
+  });
 });
