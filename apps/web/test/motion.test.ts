@@ -62,4 +62,9 @@ describe('press cycle', () => {
     expect(pressStroke(1)).toBe(0);
     expect(pressStroke((PRESS.bottom + PRESS.lift) / 2)).toBe(1);
   });
+
+  it('moves without jumps', () => {
+    for (let i = 1; i < steps.length; i++)
+      expect(Math.abs(pressStroke(steps[i]!) - pressStroke(steps[i - 1]!))).toBeLessThan(0.02);
+  });
 });
