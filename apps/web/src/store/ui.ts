@@ -1,3 +1,23 @@
 import { buildingById, type BuildingId, departmentById, machineById, type ProductId } from '@twin/shared';
 import { create } from 'zustand';
 import { type FlowFilter, NO_FILTER } from '../scene/flow/where';
+
+export type ModuleId =
+  | 'twin'
+  | 'process'
+  | 'machines'
+  | 'batches'
+  | 'stock'
+  | 'events'
+  | 'logistics'
+  | 'warehouse'
+  | 'dashboard'
+  | 'flowstats'
+  | 'bottlenecks'
+  | 'alarms'
+  | 'maintenance'
+  | 'insights'
+  | 'lab'
+  | 'layout'
+  | 'settings'
+  | 'about';
