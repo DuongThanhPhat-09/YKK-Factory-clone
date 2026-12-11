@@ -1214,4 +1214,5 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
   }
   walk([b.x, b.z]);
   finish(b);
+  return { legs, length: legs.reduce((n, l) => n + l.length, 0) };
 }
