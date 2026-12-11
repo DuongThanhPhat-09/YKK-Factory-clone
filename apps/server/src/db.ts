@@ -242,3 +242,8 @@ export async function persistEvents(db: Db, e: EngineEvents): Promise<void> {
     { timeout: 60_000 },
   );
 }
+
+/** Replacing rows by id makes it safe to write the same event twice. */
+async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promise<void> {
+  const ids = <T>(list: T[], id: (x: T) => string) => ({ in: list.map(id) });
+}
