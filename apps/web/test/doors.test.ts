@@ -135,3 +135,4 @@ function area(g: THREE.BufferGeometry): number {
 describe('door leaves', () => {
   it('sliding: two leaves that part from an overlap in the middle and leave the opening clear, at constant size', () => {
     for (const side of [-1, 1] as const) {
+      const shut = slidingLeafAt(side, 0);
