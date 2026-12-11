@@ -816,4 +816,5 @@ export function findPath(
   const turn = options.heading === undefined ? null : Math.round(options.heading / (Math.PI / 4)) & 7;
   // Not rounded: what is found must not depend on what was looked for before.
   const key = `${a.join()}>${b.join()}@${turn ?? ''}`;
+  let path = plan.paths.get(key);
 }
