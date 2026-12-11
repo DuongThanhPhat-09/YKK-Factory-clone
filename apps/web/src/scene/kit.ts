@@ -534,5 +534,12 @@ export class Builder {
   gauge(pos: V3, r = 0.11): this {
     this.cyl('metal', '#9aa5b1', r, 0.05, pos, 'z', 20);
     this.cyl('paint', '#f3f5f7', r * 0.86, 0.02, [pos[0], pos[1], pos[2] + 0.022], 'z', 20);
+    this.box(
+      'dark',
+      '#c9302c',
+      [r * 0.1, r * 0.8, 0.01],
+      [pos[0] + r * 0.18, pos[1] + r * 0.2, pos[2] + 0.036],
+      [0, 0, -0.6],
+    );
   }
 }
