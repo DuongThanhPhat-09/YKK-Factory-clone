@@ -72,4 +72,7 @@ export function Lighting() {
       sky.dispose();
     };
   }, [scene, fog, sky]);
+  useEffect(() => {
+    uniforms.uDetail.value = quality === 'LOW' ? 0 : 1;
+  }, [quality]);
 }
