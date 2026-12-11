@@ -251,4 +251,11 @@ export function FlowFocus() {
   const batchId = useUi((s) => s.batchId);
   const live = useUi((s) => s.showFlow && s.flowMode === 'live');
   const showBottlenecks = useUi((s) => s.showBottlenecks);
+  return (
+    <>
+      {live && !batchId && <ActivePaths />}
+      {batchId && <BatchFocus key={batchId} id={batchId} />}
+      {showBottlenecks && <Bottlenecks />}
+    </>
+  );
 }
