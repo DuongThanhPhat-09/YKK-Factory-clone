@@ -32,3 +32,8 @@ function Chips({ title, list }: { title: string; list: BatchDto[] }) {
     </div>
   );
 }
+
+/** Everything about one batch: what it is, where it is, where it came from and where it went. */
+export function BatchBody({ id }: { id: string }) {
+  const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
+}
