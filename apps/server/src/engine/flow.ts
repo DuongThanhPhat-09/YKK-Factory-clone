@@ -85,4 +85,8 @@ export class FlowLedger {
   ) {
     this.fleet = new Fleet(s, this, record);
   }
+
+  get f(): FlowRt {
+    return this.s.flow;
+  }
 }
