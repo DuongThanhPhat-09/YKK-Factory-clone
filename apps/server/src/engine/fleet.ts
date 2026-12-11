@@ -1483,6 +1483,7 @@ export class Fleet {
       motion: this.doorTrail.get(d) ?? [],
       passes: door.passes.length,
       fault: door.fault,
+      release: door.release ?? [],
     }));
   }
 
