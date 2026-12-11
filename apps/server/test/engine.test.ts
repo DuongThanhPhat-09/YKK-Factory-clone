@@ -76,3 +76,21 @@ describe('material flow', () => {
     // Two days of traffic planned vehicle by vehicle take a while, more so next to the other test files.
   }, 180_000);
 });
+
+describe('failure and recovery', () => {
+  it('stops output, raises a critical alarm and records downtime', () => {
+    const e = fresh();
+    const before = e.machine('WVG-01').tot.total;
+    e.failMachine('WVG-01');
+    e.runFor(20);
+    const m = e.machine('WVG-01');
+    expect(m.status).toBe('FAULT');
+    expect(m.tot.total).toBe(before);
+    expect(m.vibration).toBeLessThan(0.1);
+    expect(alarmsFor(e, 'WVG-01').some((a) => a.severity === 'CRITICAL' && a.status === 'ACTIVE')).toBe(true);
+    const ev = e.drainEvents();
+    expect([...ev.downtime.values()].some((d) => d.machineId === 'WVG-01' && d.endMinute === null)).toBe(
+      true,
+    );
+  });
+});
