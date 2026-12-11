@@ -75,3 +75,27 @@ describe('production balance', () => {
     expect(dyeing.flags.some((f) => f === 'BOTTLENECK' || f === 'UNDER_CAPACITY')).toBe(true);
   });
 });
+
+describe('tape and chain storage', () => {
+  it('stores and hands out whole pallets, and holds what came in less what went out', () => {
+    const e = fresh();
+    const w = WAREHOUSES.find((x) => x.id === 'WH2')!;
+    const count = (id: string) => e.state.warehouses.WH2!.slots.filter((x) => x?.item === id).length;
+    const start = Object.fromEntries(w.items.map((i) => [i.id, count(i.id)]));
+    const moved: Record<string, number> = {};
+    for (let i = 0; i < 12; i++) {
+      e.runFor(30);
+      for (const m of e.drainEvents().movements) {
+        if (m.warehouseId !== 'WH2') continue;
+        moved[m.itemId] = (moved[m.itemId] ?? 0) + (m.direction === 'INBOUND' ? 1 : -1);
+        expect(m.quantity).toBe(w.items.find((x) => x.id === m.itemId)!.palletQty);
+      }
+    }
+    const crane = e.state.warehouses.WH2!.current;
+    for (const item of w.items) {
+      // A pallet on the crane is out of its slot, but not yet counted as gone.
+      const lifted = crane?.itemId === item.id && crane.direction === 'OUTBOUND' ? 1 : 0;
+      expect(count(item.id) + lifted, item.id).toBe(start[item.id]! + (moved[item.id] ?? 0));
+    }
+  });
+});
