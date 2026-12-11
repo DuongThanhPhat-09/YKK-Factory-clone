@@ -252,5 +252,7 @@ export class SimulationEngine {
     s.shippedToday += shipped;
     s.shippedTotal += shipped;
     this.flow.updateJobStatus();
+
+    for (const def of MACHINES) this.updateMeters(def, dt, good[def.id] ?? 0, noise[def.id] ?? 0);
   }
 }
