@@ -558,5 +558,6 @@ export class SimulationEngine {
       slot: task.slot,
       simMinute: s.t,
     };
+    this.events.movements.push(move);
   }
 }
