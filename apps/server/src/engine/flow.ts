@@ -489,4 +489,8 @@ export class FlowLedger {
     }
     this.send(out, def.id, this.consumer(out.buf!, def.id, good));
   }
+
+  private inspect(def: MachineDef, stage: StageDef, job: JobRt, out: BatchRt, rejected: number): void {
+    this.f.inspected.cur[0] += 1;
+  }
 }
