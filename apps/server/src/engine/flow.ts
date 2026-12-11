@@ -396,5 +396,16 @@ export class FlowLedger {
       { ...this.kindOf(r.output), qty, status: 'PROCESSING', at: def.id, stage: stage.id, born },
       inputs,
     );
+    const job: JobRt = {
+      id: `JOB-${String(this.f.seq.job++).padStart(6, '0')}`,
+      recipe: pick,
+      qty,
+      done: 0,
+      rejected: 0,
+      qf: 0,
+      out: out.id,
+      inputs,
+      started: this.s.t,
+    };
   }
 }
