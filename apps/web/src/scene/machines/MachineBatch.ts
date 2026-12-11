@@ -197,5 +197,6 @@ export class MachineBatch {
       if (this.hasWeb) this.scroll.needsUpdate = true;
     }
     this.gaugeTimer -= dt;
+    if (this.gauge && (changed || this.gaugeTimer <= 0)) this.updateGauge();
   }
 }
