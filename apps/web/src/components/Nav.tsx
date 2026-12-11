@@ -21,4 +21,55 @@ function More({ section, on }: { section: SectionDef; on: boolean }) {
     document.addEventListener('pointerdown', away);
     return () => document.removeEventListener('pointerdown', away);
   }, [open]);
+  return (
+    <div
+      ref={root}
+      className="relative flex flex-1 md:flex-none"
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !open) return;
+        e.stopPropagation();
+        setOpen(false);
+        root.current?.querySelector('button')?.focus();
+      }}
+    >
+      <button
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-current={on ? 'page' : undefined}
+        onClick={() => setOpen(!open)}
+        className={item(on || open)}
+      >
+        <section.icon size={20} aria-hidden /> {section.label}
+        {alarms > 0 && (
+          <i aria-hidden className="absolute top-1.5 right-4 size-2 rounded-full bg-crit md:right-3.5" />
+        )}
+      </button>
+      {open && (
+        <ul
+          aria-label="More"
+          className="pop absolute right-0 bottom-full z-50 mb-2 w-48 rounded-xl p-1 md:right-auto md:bottom-0 md:left-full md:mb-0 md:ml-2"
+        >
+          {section.pages.map((p) => (
+            <li key={p.id}>
+              <button
+                aria-current={module === p.id ? 'page' : undefined}
+                onClick={() => {
+                  setModule(p.id);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs ${module === p.id ? 'bg-accent/15 font-semibold text-accent' : 'text-ink-2 hover:bg-white/8 hover:text-ink'}`}
+              >
+                <p.icon size={16} aria-hidden /> {p.label}
+                {p.id === 'alarms' && alarms > 0 && (
+                  <span className="tnum ml-auto rounded-full bg-crit px-1.5 text-[10px] font-bold text-white">
+                    {alarms}
+                  </span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
