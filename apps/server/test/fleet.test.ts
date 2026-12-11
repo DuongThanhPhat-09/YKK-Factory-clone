@@ -29,3 +29,4 @@ beforeAll(() => {
   warm.drainEvents();
 });
 const fresh = () => warm.clone();
+const flow = (e: SimulationEngine) => e.state.flow;
