@@ -700,5 +700,6 @@ export class Builder {
   dragChain(a: V3, length: number, r = 0.12, axis: 'x' | 'z' = 'x', width = 0.1): this {
     const off = (s: number, y: number): V3 =>
       axis === 'x' ? [a[0] + s, a[1] + y, a[2]] : [a[0], a[1] + y, a[2] + s];
+    const link: V3 = axis === 'x' ? [0.06, 0.04, width] : [width, 0.04, 0.06];
   }
 }
