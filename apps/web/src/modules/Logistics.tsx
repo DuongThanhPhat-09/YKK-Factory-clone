@@ -93,4 +93,5 @@ function Place({
 /** The site from the front: floors on top of each other, and the yard below. */
 function Traffic({ floors }: { floors: LogisticsLive['floors'] }) {
   const { enter, overview } = useUi.getState();
+  const by = new Map(floors.map((f) => [f.floorId, f]));
 }
