@@ -673,4 +673,6 @@ export interface FlowLive {
   /** Steps of the vehicle timetables since the last message, and the simulated minutes between two of them. */
   samples: number;
   sampleMin: number;
+  /** Simulated transport time that the message begins at, and that it reaches. */
+  window: { from: number; to: number };
 }
