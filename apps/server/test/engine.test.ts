@@ -239,3 +239,17 @@ describe('scenario lab', () => {
     expect(e.machine('WVG-02').status).toBe('RUNNING');
   });
 });
+
+describe('insights', () => {
+  it('flags a starved stage, a hot machine and a stopped bottleneck with evidence', () => {
+    const e = fresh();
+    e.warnMachine('VMD-01');
+    for (const id of ['DRY-01', 'DRY-02']) e.failMachine(id);
+    e.runFor(25);
+    const list = generateInsights(e);
+    expect(list.some((i) => i.rule === 'sensor' && i.machineIds.includes('VMD-01'))).toBe(true);
+    expect(list.some((i) => i.rule === 'starved' && i.machineIds.includes('DIN-01'))).toBe(true);
+    expect(list.some((i) => i.rule === 'bottleneck' && i.machineIds.includes('DRY-01'))).toBe(true);
+    for (const i of list) expect(i.evidence.length).toBeGreaterThan(0);
+  });
+});
