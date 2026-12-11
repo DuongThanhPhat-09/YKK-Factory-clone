@@ -252,4 +252,14 @@ class GoodsField {
     }
     for (const p of this.pools()) p.rewind();
   }
+  finish(marks: boolean): void {
+    for (const p of this.pools()) p.finish();
+    this.picks.count = this.n;
+    this.picks.instanceMatrix.needsUpdate = true;
+    this.marks.count = this.n;
+    this.marks.visible = marks && this.n > 0;
+    if (!this.marks.visible) return;
+    this.marks.instanceMatrix.needsUpdate = true;
+    if (this.marks.instanceColor) this.marks.instanceColor.needsUpdate = true;
+  }
 }
