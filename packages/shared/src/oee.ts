@@ -30,3 +30,5 @@ export interface OeeResult {
 export function safeDiv(a: number, b: number): number {
   return b > 1e-9 && Number.isFinite(a) ? a / b : 0;
 }
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
