@@ -148,3 +148,26 @@ async function seedFlow(tx: Prisma.TransactionClient): Promise<void> {
   await tx.transportRoute.deleteMany();
   await tx.transportRoute.createMany({ data: transportRoutes() });
 }
+
+/** Clears simulated data only. Layouts, routes and structure stay. */
+export async function clearSimulation(db: Db): Promise<void> {
+  await db.$transaction([
+    db.machineState.deleteMany(),
+    db.sensorReading.deleteMany(),
+    db.productionRecord.deleteMany(),
+    db.downtimeEvent.deleteMany(),
+    db.alarm.deleteMany(),
+    db.maintenanceTask.deleteMany(),
+    db.inventoryItem.deleteMany(),
+    db.warehouseMovement.deleteMany(),
+    db.materialBatch.deleteMany(),
+    db.batchLink.deleteMany(),
+    db.productionJob.deleteMany(),
+    db.materialMovement.deleteMany(),
+    db.productionEvent.deleteMany(),
+    db.qualityResult.deleteMany(),
+    db.materialInventory.deleteMany(),
+    db.flowSample.deleteMany(),
+    db.simulationRun.deleteMany(),
+  ]);
+}
