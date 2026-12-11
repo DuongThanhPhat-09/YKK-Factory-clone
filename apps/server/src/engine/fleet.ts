@@ -43,6 +43,7 @@ import {
   clears,
   DOOR_FAULTS,
   type DoorFault,
+  DOORWAY_R,
 } from '@twin/shared';
 import type { FlowLedger } from './flow';
 import type { DoorRt, EngineState, Goal, LiftRt, StepRt, TransportRt, TripRt, VehicleRt } from './state';
