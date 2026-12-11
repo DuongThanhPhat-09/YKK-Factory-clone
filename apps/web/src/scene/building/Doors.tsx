@@ -164,3 +164,14 @@ function leafParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] } 
   section.box('glass', '#9fd8f0', [0.055, ph * 0.35, W * 0.7], [0, ph * 0.55, 0]);
   return { leaf: leaf.build(), slat: slat.build(), section: section.build() };
 }
+
+/** Where a section of a sectional door is, `p` metres along its track from the floor. */
+function onTrack(p: number, H: number): { x: number; y: number; tilt: number } {
+  if (p <= H) return { x: FACE, y: BASE + p, tilt: 0 };
+  const arc = (Math.PI / 2) * TRACK_R;
+  if (p <= H + arc) {
+    const a = (p - H) / TRACK_R;
+    return { x: FACE - TRACK_R * (1 - Math.cos(a)), y: BASE + H + TRACK_R * Math.sin(a), tilt: a };
+  }
+  return { x: FACE - TRACK_R - (p - H - arc), y: BASE + H + TRACK_R, tilt: Math.PI / 2 };
+}
