@@ -115,3 +115,6 @@ export interface FleetEntry {
 }
 
 const PREFIX: Record<VehicleType, string> = { CART: 'CART', TUGGER: 'SHTL', FORKLIFT: 'FORK' };
+
+/** Width of a parking bay. */
+export const BAY_PITCH = { CART: 1.9, OTHER: 2.4 } as const;
