@@ -643,5 +643,6 @@ export class Fleet {
     const s1 = a.knots.at(-1)![1];
     const path = [...stretch(a.path, s0, s1), ...b.path.slice(1)];
     const shift = lengthOf(path) - lengthOf(b.path);
+    const before = a.knots.map(([t, s]): Knot => [t, s - s0]);
   }
 }
