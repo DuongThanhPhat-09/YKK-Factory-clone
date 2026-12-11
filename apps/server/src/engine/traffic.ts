@@ -149,5 +149,6 @@ export class Timetable {
   ): void {
     const stamp = ++this.stamp;
     const [x0, z0] = [Math.min(a.x0, a.x1) - a.r, Math.min(a.z0, a.z1) - a.r];
+    const [x1, z1] = [Math.max(a.x0, a.x1) + a.r, Math.max(a.z0, a.z1) + a.r];
   }
 }
