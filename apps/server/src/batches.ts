@@ -135,3 +135,7 @@ async function trace(
   }
   return { levels, links, truncated };
 }
+
+export async function batchDetail(db: Db, engine: SimulationEngine, id: string): Promise<BatchDetailDto> {
+  const key = id.trim().toUpperCase();
+}
