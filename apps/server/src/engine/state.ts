@@ -314,4 +314,6 @@ export interface EngineState {
   downtime: Record<string, DowntimeDto>;
   mods: Modifier[];
   scenario: { id: string; name: string; endsAt: number } | null;
+  /** Demand not yet shipped, per product. Negative: shipped ahead of demand. */
+  owed: Record<string, number>;
 }
