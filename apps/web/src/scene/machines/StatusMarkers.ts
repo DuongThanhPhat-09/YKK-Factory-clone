@@ -184,3 +184,14 @@ export class StatusMarkers {
     for (const o of this.group.children) (o as THREE.InstancedMesh).dispose();
   }
 }
+
+/** Rectangle with a soft edge, used as alpha. */
+function softRect(): THREE.Texture {
+  const t = canvasTexture(128, 128, (g) => {
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, 128, 128);
+    g.filter = 'blur(9px)';
+    g.fillStyle = '#fff';
+    g.fillRect(18, 18, 92, 92);
+  });
+}
