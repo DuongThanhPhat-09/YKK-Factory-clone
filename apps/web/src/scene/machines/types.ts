@@ -86,3 +86,8 @@ export const build = (f: (b: Builder) => unknown): Part[] => {
   f(b);
   return b.build();
 };
+const loose = (f: (b: Builder) => unknown): Part[] => {
+  const b = new Builder();
+  f(b);
+  return b.build();
+};
