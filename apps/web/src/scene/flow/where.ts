@@ -125,3 +125,5 @@ export function inputStands(machineId: string, material: MaterialType): number[]
   for (let k = list.length + 1; k <= n - (inspects ? 1 : 0); k++) if (k !== own) spare.push(k);
   return [own, ...spare];
 }
+/** The stand for rejects is the last one. */
+const rejectStand = (machineId: string) => standCount(machineId) - 1;
