@@ -169,3 +169,11 @@ CREATE TABLE "ProductRoute" (
     "isCustom" BOOLEAN NOT NULL DEFAULT false,
     "definition" TEXT NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "SimulationScenario" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "definition" TEXT NOT NULL
+);
