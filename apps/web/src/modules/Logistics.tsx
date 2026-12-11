@@ -50,3 +50,9 @@ function Figure({
     </div>
   );
 }
+
+const LEVELS = [
+  { label: 'Clear', color: '#10B981' },
+  { label: 'Busy', color: '#FACC15' },
+  { label: 'Congested', color: '#F97316' },
+] as const;
