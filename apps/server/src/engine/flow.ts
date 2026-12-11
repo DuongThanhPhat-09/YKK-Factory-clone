@@ -61,3 +61,5 @@ export const newFlow = (): FlowRt => ({
   rejects: [],
   recent: [],
 });
+
+type NewBatch = Pick<BatchRt, 'mat' | 'prod' | 'unit' | 'qty' | 'status'> & Partial<BatchRt>;
