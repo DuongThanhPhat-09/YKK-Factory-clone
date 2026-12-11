@@ -91,4 +91,5 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
     d.job = job?.id ?? null;
     d.rate = Math.max(0, d.target - d.work) / STEP;
   }
+  if (d.work >= d.target || !simRunning() || STOPPED.has(statusOf(id))) return false;
 }
