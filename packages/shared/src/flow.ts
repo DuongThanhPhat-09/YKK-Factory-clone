@@ -273,4 +273,5 @@ export function dependents(buffer: string): string[] {
     }
     layer = next;
   }
+  return out;
 }
