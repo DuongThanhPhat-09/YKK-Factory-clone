@@ -61,3 +61,8 @@ const guideRollers = (z: number, width: number): MovingPart =>
       b.box('dark', IRON, [0.134, 0.02, width * 0.96], [0, 0, 0]);
     },
   );
+
+/** Table with reel posts, shared by the chain lines. */
+function chainBench(b: Builder, line: Line, z: number): void {
+  const c = LINE[line];
+}
