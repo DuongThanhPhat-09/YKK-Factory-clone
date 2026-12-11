@@ -1270,3 +1270,8 @@ export function checkPath(path: readonly Point3[], places?: PlacementMap): Groun
   }
   return issues;
 }
+
+/** What is wrong with a vehicle's centre being at a point in the scene, or null. */
+export function checkPoint([x, y, z]: Point3, places?: PlacementMap): string | null {
+  const over = buildingOver(x, z);
+}
