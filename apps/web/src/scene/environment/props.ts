@@ -62,4 +62,6 @@ function bench(b: Builder, x: number, z: number): void {
   for (const dx of [-1, 1])
     for (const dz of [-0.35, 0.35]) b.box('paint', '#5f6b79', [0.07, 0.88, 0.07], [x + dx, 0.44, z + dz]);
   b.body('#2a5f9c', [0.6, 0.5, 0.7], [x + 0.7, 0.6, z], 0.02);
+  for (const k of range(3))
+    b.box('metal', '#aeb9c4', [0.4, 0.03, 0.03], [x + 0.7, 0.46 + k * 0.15, z + 0.36]);
 }
