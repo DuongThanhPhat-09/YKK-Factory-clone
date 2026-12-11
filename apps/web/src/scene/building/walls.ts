@@ -25,3 +25,4 @@ export function wallGeometry(
 ): THREE.BufferGeometry {
   const half = len / 2;
   const shape = new THREE.Shape();
+  shape.moveTo(-half, 0);
