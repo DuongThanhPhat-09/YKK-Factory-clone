@@ -178,3 +178,33 @@ describe('doors', () => {
     await call('POST', '/api/doors/F1-E/actions', { action: 'open' }, 400);
   });
 });
+
+describe('maintenance', () => {
+  it('creates, edits, starts and completes a task', async () => {
+    const task = await call<{ id: string }>(
+      'POST',
+      '/api/maintenance',
+      {
+        machineId: 'DRY-01',
+        title: 'Check',
+        type: 'INSPECTION',
+        dueMinute: runtime.engine.state.t + 600,
+        durationMin: 10,
+      },
+      201,
+    );
+    expect(await call('PATCH', `/api/maintenance/${task.id}`, { notes: 'bring tools' })).toMatchObject({
+      notes: 'bring tools',
+    });
+    await call('POST', `/api/maintenance/${task.id}/start`);
+    expect(runtime.engine.machine('DRY-01').status).toBe('MAINTENANCE');
+    expect(await call('POST', `/api/maintenance/${task.id}/complete`)).toMatchObject({ status: 'COMPLETED' });
+    expect(runtime.engine.machine('DRY-01').status).toBe('RUNNING');
+    await call(
+      'POST',
+      '/api/maintenance',
+      { machineId: 'NOPE', title: 'x', type: 'INSPECTION', dueMinute: 1, durationMin: 1 },
+      404,
+    );
+  });
+});
