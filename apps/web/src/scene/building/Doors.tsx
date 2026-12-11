@@ -80,4 +80,6 @@ function frameParts(d: DoorDef): Part[] {
       [0, 0, Math.sign(x) * -0.5],
     );
   }
+  // control box with a push button and a key switch, inside, beside the opening
+  b.body('#c3ccd6', [0.16, 0.42, 0.32], [FACE - 0.1, 1.45, W / 2 + 0.6], 0.02);
 }
