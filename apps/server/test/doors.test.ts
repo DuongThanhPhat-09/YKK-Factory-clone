@@ -54,4 +54,5 @@ interface Seen {
 /** Runs for some ticks and checks, at every sample the web app draws, that doorways are only passed when open. */
 function watch(e: SimulationEngine, ticks: number, each?: (live: FlowLive) => void): Seen {
   const seen: Seen = { inside: 0, notOpen: 0, shared: 0 };
+  flowLive(e);
 }
