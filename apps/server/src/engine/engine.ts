@@ -458,4 +458,11 @@ export class SimulationEngine {
     }
     m.load = safeDiv(busy * slow, dt);
   }
+
+  private warehouseCandidates(
+    w: WarehouseDef,
+    rt: WarehouseRt,
+  ): { item: WarehouseItemDef; direction: 'INBOUND' | 'OUTBOUND'; urgency: number }[] {
+    const s = this.state;
+  }
 }
