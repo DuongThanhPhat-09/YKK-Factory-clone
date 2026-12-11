@@ -1084,5 +1084,6 @@ export class Fleet {
         });
       }
     }
+    return out;
   }
 }
