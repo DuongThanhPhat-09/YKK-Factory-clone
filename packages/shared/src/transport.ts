@@ -14,3 +14,10 @@ import {
 } from './nav';
 import { machineById } from './plant';
 import { driveMinutes, HANDLING_MIN, VEHICLES, type VehicleType } from './vehicles';
+
+/** Where a vehicle stops to collect from a machine or to deliver to one. DOCK is the shipping dock. */
+export function stopPlace(id: string, side: 'in' | 'out', places?: PlacementMap): Place {
+  if (id === 'DOCK') return { floorId: YARD, x: DOCK[0], z: DOCK[2] };
+  const [x, z] = stopSpot(id, side, places);
+  return { floorId: machineById.get(id)!.floorId, x, z };
+}
