@@ -230,4 +230,13 @@ describe('selection', () => {
     expect(ui().machineId).toBeNull();
     expect(ui().entered, 'stays in the building').toBe('F2');
   });
+
+  it('details stay open from one machine to the next, but not out to a place', () => {
+    act(() => ui().selectMachine('WVG-03'));
+    act(() => ui().setDetails(true));
+    act(() => ui().selectMachine('WVG-04'));
+    expect(ui().details).toBe(true);
+    act(() => ui().selectDepartment('WVG'));
+    expect(ui().details).toBe(false);
+  });
 });
