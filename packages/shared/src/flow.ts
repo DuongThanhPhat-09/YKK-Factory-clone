@@ -582,4 +582,6 @@ export interface BalanceLive {
   unit: string;
   /** Good output per minute over the last hour. */
   outputRate: number;
+  /** Output per minute of its machines in working order, at their ideal rate. */
+  capacity: number;
 }
