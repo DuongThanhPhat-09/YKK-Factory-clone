@@ -236,4 +236,12 @@ function overlap(a: [string, number[]], b: [string, number[]]): boolean {
   const [p, q] = [box(a), box(b)];
   const ext = (o: typeof p, ux: number, uz: number) =>
     o.l * Math.abs(o.c * ux + o.s * uz) + o.w * Math.abs(o.c * uz - o.s * ux);
+  return [
+    [p.c, p.s],
+    [-p.s, p.c],
+    [q.c, q.s],
+    [-q.s, q.c],
+  ].every(
+    ([ux, uz]) => Math.abs((q.x - p.x) * ux! + (q.z - p.z) * uz!) < ext(p, ux!, uz!) + ext(q, ux!, uz!),
+  );
 }
