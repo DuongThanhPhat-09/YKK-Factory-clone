@@ -337,3 +337,14 @@ export interface JobRow {
   startMinute: number;
   endMinute: number | null;
 }
+
+export interface TransportRow {
+  id: string;
+  batchId: string;
+  quantity: number;
+  fromId: string;
+  toId: string;
+  mode: string;
+  startMinute: number;
+  endMinute: number | null;
+}
