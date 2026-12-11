@@ -48,3 +48,8 @@ export function traceColumns(nodes: readonly TraceNode[], direction: Direction):
 
 const tip = (b: BatchDto) =>
   `${b.id}\n${materialById.get(b.material)!.name}, ${quantityOf(b.initialQuantity, b.unit)}\n${b.location}\nCreated ${formatSimTime(b.createdAt)}`;
+
+/** What a batch was made from, on the left, and what was made from it, on the right. */
+export function TraceGraph({ detail }: { detail: BatchDetailDto }) {
+  const select = useUi((s) => s.selectBatch);
+}
