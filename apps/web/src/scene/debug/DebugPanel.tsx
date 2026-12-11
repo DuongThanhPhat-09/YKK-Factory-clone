@@ -38,6 +38,7 @@ function DoorRows() {
   }, []);
   return (
     <div className="mt-2 border-t border-line pt-2 text-[11px] text-ink-2">
+      <table className="w-full whitespace-nowrap">
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
