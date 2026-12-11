@@ -29,3 +29,46 @@ const departmentOutputs = (id: string) => {
   const d = departmentById.get(id)!;
   return MACHINES.filter((m) => m.departmentId === id && m.stageId === d.outputStage);
 };
+
+export function resolveScope(type: string, id: string): Scope {
+  switch (type) {
+    case 'site':
+      return {
+        name: 'Entire factory',
+        machines: MACHINES,
+        outputs: departmentOutputs(HEADLINE_DEPARTMENT['site']!),
+      };
+    case 'building': {
+      const b = buildingById.get(id);
+      if (!b) break;
+      return {
+        name: b.name,
+        machines: MACHINES.filter((m) => m.buildingId === id),
+        outputs: departmentOutputs(HEADLINE_DEPARTMENT[id]!),
+      };
+    }
+    case 'department': {
+      const d = departmentById.get(id);
+      if (!d) break;
+      const machines = MACHINES.filter((m) => m.departmentId === id);
+      return { name: d.name, machines, outputs: d.outputStage ? departmentOutputs(id) : machines };
+    }
+    case 'line': {
+      const l = LINES.find((x) => x.id === id);
+      if (!l) break;
+      const machines = MACHINES.filter((m) => m.lineId === id);
+      // STAGES runs downstream -> upstream, so the first match is the line's last stage.
+      const lastStage = STAGES.find((s) => machines.some((m) => m.stageId === s.id))?.id;
+      return {
+        name: l.name,
+        machines,
+        outputs: lastStage ? machines.filter((m) => m.stageId === lastStage) : machines,
+      };
+    }
+    case 'machine': {
+      const m = machineById.get(id);
+      if (!m) break;
+      return { name: m.name, machines: [m], outputs: [m] };
+    }
+  }
+}
