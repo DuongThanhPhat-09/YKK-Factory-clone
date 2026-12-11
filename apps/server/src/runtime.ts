@@ -35,4 +35,15 @@ function seedMaintenance(engine: SimulationEngine): void {
     ['MEL-01', 'Punch tool replacement', 'CORRECTIVE', 60, 25, 'Raised after recent vibration warnings.'],
     ['DRY-01', 'Fan belt tension check', 'PREVENTIVE', 2880, 20, ''],
   ];
+  for (const [machineId, title, type, offset, durationMin, notes] of plan) {
+    engine.createTask({
+      machineId,
+      title,
+      type,
+      dueMinute: t + offset,
+      durationMin,
+      autoStart: false,
+      notes,
+    });
+  }
 }
