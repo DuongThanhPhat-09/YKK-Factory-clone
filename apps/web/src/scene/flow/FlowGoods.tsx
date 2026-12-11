@@ -198,5 +198,9 @@ class GoodsField {
     const { wheels, radius } = vehicleModel(type);
     const pool = this.wheels.get(type)!;
     const turn = -(m.odo / radius) % (Math.PI * 2);
+    for (const w of wheels) {
+      local.makeRotationZ(turn).setPosition(w.x, radius, w.z);
+      pool.put(child.multiplyMatrices(obj.matrix, local), null);
+    }
   }
 }
