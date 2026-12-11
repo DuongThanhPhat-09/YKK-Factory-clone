@@ -28,3 +28,16 @@ export const BUCKET_MIN = 5;
 /** Live KPIs use a rolling window of this many closed buckets (60 minutes) plus the open one. */
 export const WINDOW_BUCKETS = 12;
 export const DAY_MIN = 1440;
+
+export interface Counters {
+  /** Planned production time: excludes MAINTENANCE and OFFLINE. */
+  planned: number;
+  operating: number;
+  /** Unplanned stops (FAULT). */
+  downtime: number;
+  /** Starved or blocked. */
+  idle: number;
+  total: number;
+  good: number;
+  energy: number;
+}
