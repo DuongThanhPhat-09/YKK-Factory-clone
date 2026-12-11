@@ -441,3 +441,7 @@ export function Meter({
     </div>
   );
 }
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <p className="py-6 text-center text-xs text-ink-3">{children}</p>;
+}
