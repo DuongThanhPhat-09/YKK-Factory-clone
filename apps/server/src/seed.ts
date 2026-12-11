@@ -20,3 +20,4 @@ const [machines, records, alarms, movements] = await Promise.all([
 console.log(
   `Seeded ${HISTORY_MIN / 60} h of simulated history: ${machines} machines, ${records} production records, ${alarms} alarms, ${movements} warehouse movements.`,
 );
+await db.$disconnect();
