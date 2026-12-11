@@ -124,4 +124,5 @@ export function FloorFlow({ floor }: { floor: FloorDef }) {
     const depts = new Set(routeDepartments(r));
     return links.filter((l) => onRoute(depts, l.from.departmentId) && onRoute(depts, l.to.departmentId));
   }, [links, data, product]);
+  const color = PRODUCTS.find((p) => p.id === product)?.color ?? null;
 }
