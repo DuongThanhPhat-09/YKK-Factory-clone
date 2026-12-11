@@ -500,3 +500,8 @@ describe('loom', () => {
   };
   const angle = (part: MovingPart, t: number) => {
     poseMotion(m, part.at[0]!, part.motion, t, 0, 0);
+    return new THREE.Euler().setFromRotationMatrix(
+      m,
+      'axis' in part.motion && part.motion.axis === 'y' ? 'YXZ' : 'XYZ',
+    );
+  };
