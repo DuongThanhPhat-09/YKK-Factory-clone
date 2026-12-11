@@ -57,6 +57,7 @@ function DoorRows() {
               <tr key={d.id} title={l?.fault ? DOOR_FAULTS[l.fault].label : undefined}>
                 <td>{d.id}</td>
                 <td className={l?.fault ? 'text-red-400' : undefined}>{playback.doorState(i) ?? l?.state}</td>
+                <td className="tnum text-right">{Math.round(open * 100)}%</td>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
