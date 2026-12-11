@@ -286,3 +286,13 @@ describe('warehouse', () => {
     }
   });
 });
+
+describe('lighting', () => {
+  it('lights windows only at night', () => {
+    for (const inside of [true, false]) {
+      expect(setupFor('NIGHT', inside).night).toBe(1);
+      expect(setupFor('DAY', inside).night).toBe(0);
+      expect(setupFor('INSPECTION', inside).night).toBe(0);
+    }
+  });
+});
