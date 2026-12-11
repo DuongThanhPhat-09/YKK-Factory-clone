@@ -473,5 +473,6 @@ export class Builder {
         this.cyl('paint', color, 0.205 * k, 0.018 * k, off((-0.17 + i * 0.068) * k), axis, 20);
     });
     this.cyl('dark', '#2a313a', 0.19 * k, 0.1 * k, off(-0.27 * k), axis, 20);
+    this.cyl('metal', '#aeb9c4', 0.045 * k, 0.3 * k, off(0.32 * k), axis, 12);
   }
 }
