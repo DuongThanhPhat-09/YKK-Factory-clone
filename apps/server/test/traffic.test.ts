@@ -61,4 +61,5 @@ function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
     throw new Error();
   };
   let min = Infinity;
+  const end = Math.max(a[1].arrive.at(-1)!, b[1].arrive.at(-1)!);
 }
