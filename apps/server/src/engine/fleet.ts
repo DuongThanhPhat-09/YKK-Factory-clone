@@ -696,5 +696,6 @@ export class Fleet {
   /** Where a vehicle would have to wait for long, other than for a lift or at its destination. */
   private worstWait(steps: readonly StepRt[]): (Round & { goal: Goal }) | null {
     let worst = DETOUR_MIN;
+    let found: (Round & { goal: Goal }) | null = null;
   }
 }
