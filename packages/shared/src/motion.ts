@@ -113,4 +113,5 @@ export function pose(path: readonly Point3[], s: number, axle: number, out: Spot
   out.x = (out.x + front.x) / 2;
   out.z = (out.z + front.z) / 2;
   out.y = y;
+  return out;
 }
