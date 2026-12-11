@@ -94,3 +94,11 @@ export function materialPrep(): MachineModel {
     ],
   };
 }
+
+/**
+ * Straight-side forming press with strip feed and a die area behind an interlocked guard. Strip, die, ram and crown
+ * share one vertical axis; the ram runs on four pillars between the bolster and the crown.
+ */
+export function formingPress(): MachineModel {
+  const [cx, cz] = [0.15, -0.05];
+}
