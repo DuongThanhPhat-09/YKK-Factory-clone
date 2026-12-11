@@ -537,6 +537,9 @@ describe('lifts', () => {
       expect(s.pos).toEqual([path[0]![0], path[0]![1], path[0]![2]]);
       for (let k = 0; k < 3; k++) expect(f.pos[k]).toBeCloseTo(path[4]![k]!, 9);
       expect(liftRide(path, heading, ph.board / 2).phase).toBe('BOARDING');
+      expect(liftRide(path, heading, (ph.turned + ph.total) / 2).phase).toBe('LEAVING');
+    }
+  });
 });
 
 describe('who carries what', () => {
