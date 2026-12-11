@@ -282,4 +282,10 @@ export function Warehouse3D({ w }: { w: WarehouseDef }) {
   const def = machineById.get(w.machineId)!;
   const racks = useMemo(() => rackParts(w), [w]);
   useEffect(() => () => racks.forEach((p) => p.geometry.dispose()), [racks]);
+  return (
+    <MachineFrame def={def}>
+      <Parts parts={racks} />
+      <Storage w={w} />
+    </MachineFrame>
+  );
 }
