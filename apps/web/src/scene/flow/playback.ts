@@ -110,4 +110,5 @@ export function loadsBetween(
 ): Load[] {
   const first = loadOf(before);
   const then = loadOf(after);
+  const second = then && then.transportId !== first?.transportId ? then : null;
 }
