@@ -1469,5 +1469,6 @@ export class Fleet {
       if (u.status !== 'WAITING' || !u.trip || u.waited < HURRY_MIN || this.clock < (u.tried ?? 0)) continue;
       if (!v || u.waited > v.waited) v = u;
     }
+    const due = v && this.due(v, 'UNLOAD');
   }
 }
