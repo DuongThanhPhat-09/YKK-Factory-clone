@@ -168,5 +168,6 @@ export class MachineBatch {
       this.stale[i] = true;
     });
     for (const mesh of this.fixed) mesh.instanceMatrix.needsUpdate = true;
+    box.expandByScalar(6).getBoundingSphere(this.sphere);
   }
 }
