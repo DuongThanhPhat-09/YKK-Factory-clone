@@ -181,3 +181,16 @@ export const newTrips = (
     vehicle: null,
     state: 'WAITING',
   }));
+
+/** What the timetable needs to know about a vehicle. */
+interface Body {
+  i: number;
+  half: number;
+  axle: number;
+  /** Half the width, with some air. */
+  r: number;
+  /** Radius it needs to turn on the spot. */
+  turn: number;
+  top: number;
+  ramp: number;
+}
