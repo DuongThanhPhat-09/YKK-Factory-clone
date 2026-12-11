@@ -86,5 +86,6 @@ export class StatusMarkers {
 
   constructor(private readonly items: Marked[]) {
     const n = items.length;
+    this.base = items.map(() => new THREE.Matrix4());
   }
 }
