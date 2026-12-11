@@ -246,3 +246,7 @@ function Bottlenecks() {
     </>
   );
 }
+
+export function FlowFocus() {
+  const batchId = useUi((s) => s.batchId);
+}
