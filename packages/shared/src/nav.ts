@@ -824,3 +824,14 @@ export function findPath(
   }
   return path;
 }
+
+/** Way to the nearest place on a lane that suits, for a vehicle that has to make room. Floor-local. */
+export function findRefuge(
+  floorId: string,
+  a: Point2,
+  suits: (x: number, z: number) => boolean,
+  places: PlacementMap | undefined,
+  options: PathOptions,
+): Point2[] | null {
+  return search(planOf(floorId, places), a, suits, options);
+}
