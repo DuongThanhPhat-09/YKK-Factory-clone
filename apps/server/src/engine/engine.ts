@@ -1281,3 +1281,9 @@ export class SimulationEngine {
     };
   }
 }
+
+function palletCount(rt: WarehouseRt, itemId: string): number {
+  let n = 0;
+  for (const x of rt.slots) if (x?.item === itemId) n++;
+  return n;
+}
