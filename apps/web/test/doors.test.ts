@@ -92,3 +92,5 @@ describe('door walls', () => {
                 `${d.id} ${sx} ${sy}`,
               ).toBe(false);
           }
+        return true;
+      });
