@@ -168,3 +168,14 @@ model MaintenanceTask {
 
   @@index([machineId])
 }
+
+model InventoryItem {
+  id          String @id
+  warehouseId String
+  name        String
+  unit        String
+  quantity    Float
+  pallets     Int
+  maxPallets  Int
+  simMinute   Float
+}
