@@ -278,4 +278,5 @@ export function schedule(
   if (k < 0) return null;
   const count = poses.length;
   const arrive = new Array<number>(count);
+  const leave = new Array<number>(count);
 }
