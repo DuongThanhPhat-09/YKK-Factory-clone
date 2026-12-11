@@ -288,4 +288,5 @@ export interface FlowRt {
   waiting: Record<string, number>;
   /** Output so far per stage and product, to share capacity between products. */
   made: Record<string, number>;
+  io: Record<string, { cur: Io; win: Io[] }>;
 }
