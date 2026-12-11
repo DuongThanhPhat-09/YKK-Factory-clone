@@ -36,4 +36,5 @@ interface UiStore {
   entered: BuildingId | null;
   floorId: string | null;
   departmentId: string | null;
+  machineId: string | null;
 }
