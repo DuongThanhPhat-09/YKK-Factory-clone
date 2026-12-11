@@ -72,4 +72,5 @@ export function driveOf(id: string): Drive {
 export function followJob(d: Drive, id: string, dt: number, now = performance.now()): boolean {
   const live = useLive.getState().live;
   const fresh = now - d.at > STALE_MS;
+  d.at = now;
 }
