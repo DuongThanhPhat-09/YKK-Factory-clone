@@ -70,3 +70,4 @@ export const DOOR_MARGIN = { side: 0.2, top: 0.25 } as const;
 /** Opening a vehicle needs, with its load stacked as high as it goes and the margins. */
 export function clearanceFor(type: VehicleType): Clearance {
   const spec = VEHICLES[type];
+  const loaded = DECK_Y + spec.slots[2] * CONTAINER.height;
