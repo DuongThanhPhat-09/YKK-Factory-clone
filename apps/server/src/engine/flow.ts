@@ -679,5 +679,11 @@ export class FlowLedger {
       this.touch(batch);
       this.retireIfEmpty(batch);
     }
+    this.log('TRANSPORT_STARTED', {
+      machineId,
+      batch: pallet,
+      related: taken.map((x) => x.batch.id),
+      note: 'to storage',
+    });
   }
 }
