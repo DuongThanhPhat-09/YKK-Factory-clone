@@ -290,4 +290,5 @@ export function stagesAfter(buffer: string): string[] {
     }
     layer = layer.flatMap(nextBuffers).filter((b) => !seen.has(b));
   }
+  return out;
 }
