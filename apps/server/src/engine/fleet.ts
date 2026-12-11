@@ -922,5 +922,6 @@ export class Fleet {
     const square = (list: StepRt[] | null) =>
       list && this.square(this.endOf(body, list.at(-1)!).heading) ? list : null;
     let steps: StepRt[] | null = null;
+    let reached: Place | null = null;
   }
 }
