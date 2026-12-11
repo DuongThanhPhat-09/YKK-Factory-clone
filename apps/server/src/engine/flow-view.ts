@@ -137,3 +137,17 @@ const lotOf = new Map(
     return [b.id, Math.max(0, ...lots, ...pallets)] as const;
   }),
 );
+
+/** Machines that stand still for want of this buffer. */
+function waitingFor(e: SimulationEngine, buffer: string): string[] {
+  return bufferUsers.get(buffer)!.filter((id) => {
+    const m = e.machine(id);
+    if (m.status !== 'IDLE' || m.idleKind !== 'starved') return false;
+    const stage = STAGES.find((s) => s.id === machineById.get(id)!.stageId);
+    return stage?.recipes.some((r) =>
+      r.inputs.some(
+        (i) => i.buffer === buffer && e.flow.level(buffer) / i.perUnit < BATCH_QTY[stage.id]! * MIN_BATCH,
+      ),
+    );
+  });
+}
