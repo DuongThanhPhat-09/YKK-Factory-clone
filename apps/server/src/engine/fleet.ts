@@ -1724,4 +1724,15 @@ export class Fleet {
     };
     return tr.trips.reduce((n, t) => n + part(t) * t.n, 0) / tr.trips.reduce((n, t) => n + t.n, 0);
   }
+
+  /** Containers on a vehicle. While one is being handed over, the number is not whole. */
+  private aboard(v: VehicleRt): number {
+    if (!v.trip) return 0;
+    const { n, state } = this.trip(v);
+    const part = (what: 'LOAD' | 'UNLOAD') => {
+      const s = this.due(v, what);
+      return s ? clamp01((this.clock - s.t0) / (s.t1 - s.t0)) : 0;
+    };
+    return n * (state === 'LOADED' ? 1 - part('UNLOAD') : part('LOAD'));
+  }
 }
