@@ -130,6 +130,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
     const parts = withLod(lod, () => storeyParts(b, level));
     return {
       map,
+      wall,
     return { map, wall, sign, signMat, parts, set: fadeSet(parts, [wall, signMat]) };
   }, [b, level, lod]);
   useEffect(
