@@ -263,4 +263,15 @@ export function pointAlong(
   out: { set: (x: number, y: number, z: number) => void },
 ): void {
   let left = distance;
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1]!;
+    const b = path[i]!;
+    const step = dist(a, b);
+    if (left <= step || i === path.length - 1) {
+      const t = Math.min(1, left / step);
+      out.set(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
+      return;
+    }
+    left -= step;
+  }
 }
