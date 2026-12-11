@@ -263,6 +263,9 @@ function DoorCard({ id }: { id: string }) {
                   setChoosing(false);
                   act(
                     { action: 'fault', fault: f },
+                    `${def.name}: simulated ${DOOR_FAULTS[f].label.toLowerCase()}`,
+                  );
+                }}
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
