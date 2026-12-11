@@ -1611,5 +1611,6 @@ export class Fleet {
     const k = v.steps.findLastIndex((x) => x.t0 <= now);
     const step = v.steps[k];
     if (!step) return;
+    const b = this.bodies.get(v.id)!;
   }
 }
