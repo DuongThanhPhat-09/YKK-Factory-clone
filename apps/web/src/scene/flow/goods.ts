@@ -103,4 +103,12 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     crate(b, '#c0332e');
     heap(b, '#b9a9a6');
   },
+  STAND: (b) => {
+    b.box('metal', '#8b96a3', [STAND.width - 0.02, 0.04, STAND.depth], [0, DECK_Y - 0.02, 0]);
+    b.box('dark', '#39424d', [STAND.width - 0.1, 0.05, STAND.depth - 0.1], [0, DECK_Y - 0.06, 0]);
+    for (const x of [-0.5, 0.5])
+      for (const z of [-0.4, 0.4])
+        b.box('dark', '#39424d', [0.06, DECK_Y - 0.04, 0.06], [x, (DECK_Y - 0.04) / 2, z]);
+    b.box('paint', '#dba91b', [STAND.width - 0.02, 0.05, 0.012], [0, DECK_Y - 0.03, STAND.depth / 2]);
+  },
 };
