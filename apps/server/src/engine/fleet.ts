@@ -509,5 +509,6 @@ export class Fleet {
       if (poses.length > 0) poses.at(-1)!.next = minutes;
       return poses.push({ ...p, next: 0 }) - 1;
     };
+    push(0, { areas: [{ ...here(), ...(start.rolling && { after: 0.02 }) }] });
   }
 }
