@@ -137,3 +137,5 @@ export const SCENARIOS: ScenarioDef[] = [
     params: [num('demandPct', 'Extra demand', 5, 60, 5, '%', 25), duration(480), horizon],
   },
 ];
+
+export const scenarioById: ReadonlyMap<string, ScenarioDef> = new Map(SCENARIOS.map((s) => [s.id, s]));
