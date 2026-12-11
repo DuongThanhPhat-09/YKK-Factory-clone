@@ -1,5 +1,6 @@
 import {
   cargoAt,
+  clears,
   DOOR_WIDTH,
   type DoorDef,
   DOORS,
