@@ -99,3 +99,14 @@ function emptied(cargo: readonly number[], t: number): boolean {
   for (let i = 0; i < cargo.length && cargo[i]! <= t; i += 2) if (cargo[i + 1]! <= 0) return true;
   return false;
 }
+
+/** What a vehicle carries, or is handling, between two messages. */
+export function loadsBetween(
+  before: VehicleLive,
+  after: VehicleLive,
+  t: number,
+  aboard: number,
+  cargo: readonly number[] = after.cargo,
+): Load[] {
+  const first = loadOf(before);
+}
