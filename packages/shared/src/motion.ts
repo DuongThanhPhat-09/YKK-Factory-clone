@@ -157,6 +157,7 @@ export interface LiftPhases {
   /** Arrived above, gate open, turned round to drive off. */
   up: number;
   open: number;
+  turned: number;
 /**
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
