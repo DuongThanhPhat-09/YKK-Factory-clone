@@ -226,4 +226,9 @@ describe('scenario lab', () => {
     const severe = compareScenario(fresh(), 'packing-congestion', { ratePct: 10, durationMin: 240 });
     expect(severe.scenario.packed).toBeLessThan(mild.scenario.packed);
   });
+  it('higher demand raises output and backlog', () => {
+    const r = compareScenario(fresh(), 'demand-increase', { demandPct: 60, durationMin: 480 });
+    expect(r.scenario.packed).toBeGreaterThan(r.baseline.packed);
+    expect(r.scenario.backlog).toBeGreaterThan(r.baseline.backlog);
+  });
 });
