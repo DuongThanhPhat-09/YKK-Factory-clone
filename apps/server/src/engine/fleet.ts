@@ -1060,5 +1060,6 @@ export class Fleet {
     const marks = marksOf(step.path, b.axle);
     const bits = this.doorBitsOf(step.path, b);
     const { knots } = step;
+    const [s0, s1] = [knots[0]![1], knots.at(-1)![1]];
   }
 }
