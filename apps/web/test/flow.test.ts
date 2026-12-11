@@ -626,4 +626,10 @@ describe('traceability graph', () => {
     batch: batch(id, p),
     level,
   });
+  const nodes = [
+    node('ME', 0),
+    ...Array.from({ length: 30 }, (_, i) => node(`Y${i}`, -1)),
+    node('S', -1, { material: 'SLIDER' }),
+    node('OUT', 1, { material: 'WOVEN_TAPE' }),
+  ];
 });
