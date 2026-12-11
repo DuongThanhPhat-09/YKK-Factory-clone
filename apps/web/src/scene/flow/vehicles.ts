@@ -47,4 +47,22 @@ const BODIES: Record<VehicleType, { radius: number; wheels: WheelDef[]; build: (
       for (const z of [-0.43, 0.43]) b.box('glow', '#39b6d4', [0.7, 0.025, 0.01], [0, 0.25, z]);
     },
   },
+  TUGGER: {
+    radius: 0.16,
+    wheels: four(-0.72, 0.82, 0.4),
+    build: (b) => {
+      b.box('metal', '#9aa5b1', [1.84, 0.04, 0.96], [-0.2, DECK_Y - 0.02, 0]);
+      b.body('#39424d', [2.1, 0.12, 0.6], [-0.05, 0.24, 0], 0.04, 'dark');
+      // driving unit with its console
+      b.body('#2f7fd0', [0.38, 0.5, 0.94], [0.93, 0.5, 0], 0.08);
+      b.body('#39424d', [0.06, 0.14, 0.98], [1.12, 0.25, 0], 0.02, 'dark');
+      b.box('dark', '#20262e', [0.08, 0.34, 0.1], [0.92, 0.9, 0]);
+      b.box('dark', '#20262e', [0.16, 0.06, 0.5], [0.9, 1.07, 0]);
+      b.box('glow', '#2aa7c9', [0.02, 0.1, 0.24], [0.76, 0.68, 0], [0, 0, 0.3]);
+      for (const z of [-0.32, 0.32]) b.box('glow', '#e8f4ff', [0.01, 0.08, 0.14], [1.122, 0.55, z]);
+      b.cyl('glow', '#e0892a', 0.04, 0.07, [1.0, 0.78, 0.34], 'y', 10);
+      // kerbs that keep the load on the deck
+      for (const z of [-0.47, 0.47]) b.box('paint', '#dba91b', [1.8, 0.06, 0.02], [-0.2, DECK_Y + 0.01, z]);
+    },
+  },
 };
