@@ -636,5 +636,6 @@ export class SimulationEngine {
       if (m.win.length > WINDOW_BUCKETS) m.win.shift();
       m.cur = newCounters();
     }
+    this.flow.closeBucket();
   }
 }
