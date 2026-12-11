@@ -107,4 +107,20 @@ interface RawHop {
 /** Movements between departments. A movement shared by several products is listed once. */
 function collect(routes: readonly ProductRouteDto[]): Map<string, RawHop> {
   const out = new Map<string, RawHop>();
+  for (const id of PRODUCT_IDS) {
+    const r = routes.find((x) => x.id === id);
+    if (!r) continue;
+    const chains = [...r.streams.map((s) => [...s.steps, ...joinsAt(r, s.steps)]), r.tail];
+    for (const steps of chains)
+      for (let i = 1; i < steps.length; i++) {
+        const from = processNodeById.get(steps[i - 1]!)!.departmentId;
+        const to = processNodeById.get(steps[i]!)!.departmentId;
+        if (from === to) continue;
+        const material = materialOf(steps[i - 1]!);
+        const key = `${from}>${to}>${material}`;
+        const hop = out.get(key) ?? { from, to, material, products: new Set<ProductId>() };
+        hop.products.add(id);
+        out.set(key, hop);
+      }
+  }
 }
