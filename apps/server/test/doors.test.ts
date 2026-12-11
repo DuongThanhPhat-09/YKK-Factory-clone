@@ -279,3 +279,5 @@ describe('door faults, interlock and sensors', () => {
             seen[zone]++;
             const key = `${DOORS[d]!.id} ${id}`;
             const was = order.get(key) ?? [];
+            if (was.at(-1) !== zone) order.set(key, [...was, zone]);
+          }
