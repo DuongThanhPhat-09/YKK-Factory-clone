@@ -685,5 +685,9 @@ export class FlowLedger {
       related: taken.map((x) => x.batch.id),
       note: 'to storage',
     });
+    if (item.sink.kind === 'shipping') {
+      this.f.lead.push(this.s.t - pallet.born);
+      if (this.f.lead.length > LEAD_SAMPLES) this.f.lead.shift();
+    }
   }
 }
