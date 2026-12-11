@@ -26,4 +26,5 @@ export default function Alarms() {
   const [filter, setFilter] = useState<Filter>('OPEN');
   const [severity, setSeverity] = useState<Severity | 'ALL'>('ALL');
   const open = useLive((s) => s.live?.alarms ?? []);
+  const now = useLive((s) => s.live?.t ?? 0);
 }
