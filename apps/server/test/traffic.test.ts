@@ -277,3 +277,9 @@ const lost = (e: SimulationEngine) =>
   flow(e).vehicles.filter(
     (v) => v.trip && !v.steps.some((x) => x.kind === 'work' && x.what === 'UNLOAD' && !x.done),
   );
+
+describe('collisions', () => {
+  it('never happen', () => {
+    expect(watch(fresh(), 480)).toBe(0);
+  });
+});
