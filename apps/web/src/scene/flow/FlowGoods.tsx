@@ -232,4 +232,10 @@ class GoodsField {
     this.marks.setColorAt(this.n, tint.set(color ?? '#000000'));
     this.n++;
   }
+
+  clear(): void {
+    drawnAt.clear();
+    this.n = this.fixed = 0;
+    for (const p of this.pools()) p.clear();
+  }
 }
