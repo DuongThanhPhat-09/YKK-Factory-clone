@@ -297,4 +297,22 @@ describe('cycle and job on the server', () => {
     });
     for (const v of at) expect(v).toBeCloseTo(at[0]!, 1);
   });
+
+  it('holds on a pause and on a fault, and goes on from there', () => {
+    for (const stop of [{ running: false }, { status: 'FAULT' }, { status: 'MAINTENANCE' }]) {
+      now = 0;
+      d = newDrive();
+      set(0.2);
+      run(0.1);
+      set(0.4);
+      run(0.2);
+      set(0.4, stop);
+      const held = d.work;
+      run(5);
+      expect(d.work).toBe(held);
+      set(0.4);
+      run(2);
+      expect(d.work).toBeCloseTo(0.4, 9);
+    }
+  });
 });
