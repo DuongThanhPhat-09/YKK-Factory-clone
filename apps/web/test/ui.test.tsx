@@ -282,7 +282,7 @@ describe('selection', () => {
     expect(sent).toEqual([
       { path: '/api/doors/F2-E/actions', body: { action: 'fault', fault: 'DOOR_JAMMED' } },
     ]);
-    engine.setDoorFault('F2-E', true);
+    engine.setDoorFault('F2-E', 'DOOR_JAMMED');
     publish();
     expect(panel().textContent).toContain('Fault');
     click(button('Recover', panel()));
