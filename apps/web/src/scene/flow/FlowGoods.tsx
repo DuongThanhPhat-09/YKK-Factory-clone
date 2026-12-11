@@ -174,5 +174,6 @@ class GoodsField {
       this.bodies.set(type, new Pool(simplified(m.body, SMALL_VEHICLE), 64, false));
       this.wheels.set(type, new Pool(simplified(m.wheel, SMALL_VEHICLE), 256, false, false));
     }
+    for (const p of [...this.bodies.values(), ...this.wheels.values()]) this.group.add(...p.meshes);
   }
 }
