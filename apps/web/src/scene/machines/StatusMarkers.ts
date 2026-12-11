@@ -169,5 +169,14 @@ export class StatusMarkers {
     const t = WIDTH[status] + (def.departmentId === this.highlight ? 0.06 : 0);
     const [w, d] = PROFILES[def.type].footprint;
     const [hw, hd] = [w / 2 + 0.12, d / 2 + 0.12];
+    for (let k = 0; k < 4; k++) {
+      const alongX = k < 2;
+      const s = k % 2 ? 1 : -1;
+      m.makeScale(alongX ? hw * 2 + t * 2 : t, 1, alongX ? t : hd * 2)
+        .setPosition(alongX ? 0 : s * (hw + t / 2), 0.045, alongX ? s * (hd + t / 2) : 0)
+        .premultiply(base);
+      this.strips.setMatrixAt(i * 4 + k, m);
+      this.strips.setColorAt(i * 4 + k, COLORS[status]);
+    }
   }
 }
