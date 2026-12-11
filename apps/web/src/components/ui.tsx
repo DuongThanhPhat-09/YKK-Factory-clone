@@ -109,4 +109,13 @@ export const DOOR_STATUS: Record<DoorState, { label: string; icon: LucideIcon; c
 
 export function DoorBadge({ state }: { state: DoorState }) {
   const { label, icon: Icon, color } = DOOR_STATUS[state];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink transition-colors duration-300"
+      style={{ background: `${color}26` }}
+    >
+      <Icon size={12} aria-hidden style={{ color }} />
+      {label}
+    </span>
+  );
 }
