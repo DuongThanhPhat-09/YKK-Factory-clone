@@ -594,5 +594,6 @@ export class FlowLedger {
   /** Whether the destination has room for the batch. If not, the batch is held outside. */
   accepts(tr: TransportRt): boolean {
     if (tr.to === 'DOCK') return true;
+    const batch = this.get(tr.batch);
   }
 }
