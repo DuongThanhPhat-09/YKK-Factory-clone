@@ -744,5 +744,6 @@ export class SimulationEngine {
     const p = PROFILES[def.type];
     const mode = p.faults[Math.min(p.faults.length - 1, Math.floor(Math.abs(pick) * p.faults.length))]!;
     m.fault = mode;
+    m.until = until;
   }
 }
