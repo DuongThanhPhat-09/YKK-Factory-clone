@@ -86,4 +86,5 @@ export class MachineBatch {
   private readonly base: THREE.Matrix4[];
   private readonly drives: Drive[];
   private readonly stale: boolean[];
+  private readonly fixed: THREE.InstancedMesh[];
 }
