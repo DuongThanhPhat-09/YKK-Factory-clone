@@ -149,7 +149,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
   );
   const h = b.floorHeight;
   return (
-    <group position={[0, 0.2 + (level - 1) * h, 0]}>
+    <group position={[0, STOREY_BASE + (level - 1) * h, 0]}>
       <Fade key={lod} show={show} ghost={ghost} set={res.set} seconds={1.1}>
         <mesh
           position={[0, h / 2, 0]}
