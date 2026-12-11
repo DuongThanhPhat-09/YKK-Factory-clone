@@ -657,4 +657,5 @@ function search(
   }
 
   const { cols, rows, node, zone, open, openZone } = grid;
+  const nx = cols.length;
 }
