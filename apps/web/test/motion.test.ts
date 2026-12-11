@@ -76,4 +76,8 @@ describe('press cycle', () => {
       else expect(v[i]!).toBeLessThanOrEqual(v[i - 1]!);
     }
   });
+
+  it('feeds material only while the tool is clear', () => {
+    for (const p of steps) if (feedStep(p) > 0 && p < 1) expect(pressStroke(p)).toBe(0);
+  });
 });
