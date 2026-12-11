@@ -92,4 +92,5 @@ export function touches(a: Omit<Slot, 'from' | 'to'>, b: Omit<Slot, 'from' | 'to
  */
 export class Timetable {
   private readonly cells: Held[][] = [];
+  private readonly held = new Map<number, Held[]>();
 }
