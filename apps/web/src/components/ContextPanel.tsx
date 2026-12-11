@@ -120,4 +120,5 @@ function MachineCard({ id }: { id: string }) {
   const alarm = useLive((s) => s.live?.alarms.find((a) => a.machineId === id) ?? null);
   const clear = useUi((s) => s.clearMachine);
   if (!live) return null;
+  const broken = live.status === 'FAULT' || live.status === 'WARNING' || live.status === 'OFFLINE';
 }
