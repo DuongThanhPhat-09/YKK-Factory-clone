@@ -32,3 +32,7 @@ export function transportMode(from: string, to: string): TransportMode {
   const b = machineById.get(to)!;
   return a.buildingId !== b.buildingId ? 'YARD' : a.floorId !== b.floorId ? 'LIFT' : 'CART';
 }
+
+/** Kind of vehicle that makes a movement. */
+export const vehicleFor = (mode: TransportMode): VehicleType =>
+  mode === 'YARD' ? 'TUGGER' : mode === 'DOCK' ? 'FORKLIFT' : 'CART';
