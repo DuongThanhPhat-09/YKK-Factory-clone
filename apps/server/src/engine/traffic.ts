@@ -27,3 +27,5 @@ export interface Slot {
 export const EVER = 1e9;
 /** Size of the squares in which areas are looked up. An area is noted in every square it reaches into. */
 const CELL = 2.5;
+/** The squares lie in rows of so many, that begin at -NZ / 2. */
+const NX = 100;
