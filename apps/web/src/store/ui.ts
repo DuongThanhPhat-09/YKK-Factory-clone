@@ -73,4 +73,6 @@ interface UiStore {
   selectMachine: (id: string) => void;
   /** Selects a machine and moves in close. */
   focusMachine: (id: string) => void;
+  /** Returns the camera to the standard view of whatever is selected. */
+  resetView: () => void;
 }
