@@ -263,4 +263,5 @@ describe('cycle and job on the server', () => {
         },
       } as never,
     });
+  let now = 0;
 });
