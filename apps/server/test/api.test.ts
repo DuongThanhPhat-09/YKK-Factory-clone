@@ -49,3 +49,14 @@ afterAll(async () => {
   await db?.$disconnect();
   rmSync(dir, { recursive: true, force: true });
 });
+
+async function call<T>(
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
+  path: string,
+  body?: object,
+  status = 200,
+): Promise<T> {
+  const res = await app.inject({ method, url: path, ...(body ? { payload: body } : {}) });
+  expect(res.statusCode, `${method} ${path}: ${res.body.slice(0, 200)}`).toBe(status);
+  return res.json() as T;
+}
