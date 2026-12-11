@@ -34,3 +34,5 @@ const IDLE_MIN = 3;
 const FULL = 0.85;
 /** Capacity below this share of what follows could use is too little. */
 const SHORT = 0.9;
+/** Running at this share of capacity or more is running flat out. */
+const FLAT_OUT = 0.8;
