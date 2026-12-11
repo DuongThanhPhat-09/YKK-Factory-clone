@@ -134,3 +134,13 @@ export function distanceAt(knots: readonly Knot[], t: number): number {
   const b = knots[lo]!;
   return b[0] > a[0] ? a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]) : b[1];
 }
+
+/** The same, averaged over some time before and after: it gets up to speed and brakes, instead of jumping. */
+export function smoothDistance(knots: readonly Knot[], t: number, w: number): number {
+  const n = knots.length;
+  if (t + w <= knots[0]![0]) return knots[0]![1];
+  if (t - w >= knots[n - 1]![0]) return knots[n - 1]![1];
+  let sum = 0;
+  for (let k = 0; k < 6; k++) sum += distanceAt(knots, t + w * ((2 * k - 5) / 6));
+  return sum / 6;
+}
