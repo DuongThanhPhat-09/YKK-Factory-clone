@@ -43,4 +43,5 @@ export default function Alarms() {
         ? b.simMinute - a.simMinute
         : SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || b.simMinute - a.simMinute,
     );
+  const n = (f: (a: AlarmDto) => boolean) => open.filter(f).length;
 }
