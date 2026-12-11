@@ -270,6 +270,7 @@ describe('selection', () => {
     expect(panel().textContent!.length).toBeLessThan(200);
     click(button('Simulate fault', panel()));
     expect(sent).toEqual([]);
+    const kinds = panel().querySelector('[role=group][aria-label="Simulated fault"]')!;
     await settle();
     expect(sent).toEqual([{ path: '/api/doors/F2-E/actions', body: { action: 'fault' } }]);
     engine.setDoorFault('F2-E', true);
