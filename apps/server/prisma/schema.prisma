@@ -122,3 +122,15 @@ model ProductionRecord {
   @@index([simMinute])
   @@index([machineId, simMinute])
 }
+
+model DowntimeEvent {
+  id          String  @id
+  machineId   String
+  category    String
+  reason      String
+  startMinute Float
+  endMinute   Float?
+  machine     Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([startMinute])
+}
