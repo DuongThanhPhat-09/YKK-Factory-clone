@@ -75,4 +75,5 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['zinc-', 'METAL_MATERIAL'],
   ['sld-feed', 'METAL_MATERIAL'],
   ['mono-', 'PLASTIC_MATERIAL'],
+  ['pom-', 'PLASTIC_MATERIAL'],
 ];
