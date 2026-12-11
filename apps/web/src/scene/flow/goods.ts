@@ -124,4 +124,5 @@ const cache = new Map<GoodsKind, Part[]>();
 export function goodsModel(kind: GoodsKind): Part[] {
   const custom = GOODS_OVERRIDES[kind];
   if (custom) return custom;
+  let parts = cache.get(kind);
 }
