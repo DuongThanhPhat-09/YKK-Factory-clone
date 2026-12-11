@@ -490,6 +490,11 @@ export interface DoorLive {
 export interface DoorSensors {
   approach: string[];
   threshold: string[];
+  exit: string[];
+}
+
+export interface DoorZone {
+  v: string;
 }
 
 /** How transport is doing as a whole. */
