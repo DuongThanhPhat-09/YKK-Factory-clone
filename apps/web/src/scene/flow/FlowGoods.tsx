@@ -220,5 +220,6 @@ class GoodsField {
     at.set(x, y, z);
     if (this.n >= MARKS) return;
     pose(x, y, z, angle, 0);
+    obj.scale.set(...size);
   }
 }
