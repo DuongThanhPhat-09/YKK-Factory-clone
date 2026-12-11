@@ -253,3 +253,6 @@ describe('door clearance', () => {
 describe('door faults', () => {
   it('are of four kinds, and only a failed sensor leaves the door open', () => {
     expect(DOOR_FAULT_IDS).toEqual(['MOTOR_FAILURE', 'POWER_FAILURE', 'DOOR_JAMMED', 'SENSOR_FAILURE']);
+    expect(DOOR_FAULT_IDS.filter((f) => DOOR_FAULTS[f].leaves === 'OPEN')).toEqual(['SENSOR_FAILURE']);
+  });
+});
