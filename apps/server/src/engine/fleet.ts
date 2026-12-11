@@ -1711,6 +1711,7 @@ export class Fleet {
   private progress(tr: TransportRt): number {
     const part = (trip: TripRt): number => {
       if (trip.state === 'WAITING') return 0;
+      if (trip.state === 'DONE') return 1;
     };
   }
 }
