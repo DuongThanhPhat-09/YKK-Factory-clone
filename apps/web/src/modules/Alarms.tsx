@@ -21,3 +21,7 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'RESOLVED', label: 'Resolved' },
 ];
 const SEVERITY_ORDER: Record<Severity, number> = { CRITICAL: 0, WARNING: 1, INFO: 2 };
+
+export default function Alarms() {
+  const [filter, setFilter] = useState<Filter>('OPEN');
+}
