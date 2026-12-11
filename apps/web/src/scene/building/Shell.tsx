@@ -132,4 +132,5 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
 /** Roof structure and lights, seen when the camera is down among the machines. */
 function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
   const s = new Builder();
+  const bays = Math.max(3, Math.round(w / 8));
 }
