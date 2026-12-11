@@ -106,3 +106,18 @@ CREATE TABLE "DowntimeEvent" (
     "endMinute" REAL,
     CONSTRAINT "DowntimeEvent_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "Alarm" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "code" TEXT NOT NULL,
+    "machineId" TEXT,
+    "buildingId" TEXT NOT NULL,
+    "departmentId" TEXT NOT NULL,
+    "severity" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
+    "simMinute" REAL NOT NULL,
+    "acknowledgedAt" REAL,
+    "resolvedAt" REAL
+);
