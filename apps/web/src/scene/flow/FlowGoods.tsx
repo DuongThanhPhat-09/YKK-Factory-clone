@@ -100,4 +100,13 @@ class Pool {
       return mesh;
     });
   }
+  put(matrix: THREE.Matrix4, color: THREE.Color | null): void {
+    if (this.n >= this.capacity) return;
+    for (const m of this.meshes) {
+      m.setMatrixAt(this.n, matrix);
+      if (color && m.userData['tinted']) m.setColorAt(this.n, color);
+    }
+    this.n++;
+    this.dirty = true;
+  }
 }
