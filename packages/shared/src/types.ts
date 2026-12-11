@@ -110,3 +110,5 @@ export interface MachinePlacement {
   z: number;
   rotation: number;
 }
+
+export type FaultCategory = 'Mechanical' | 'Electrical' | 'Process' | 'Thermal' | 'Jam / blockage';
