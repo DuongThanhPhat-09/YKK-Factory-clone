@@ -53,4 +53,5 @@ const tip = (b: BatchDto) =>
 export function TraceGraph({ detail }: { detail: BatchDetailDto }) {
   const select = useUi((s) => s.selectBatch);
   const [direction, setDirection] = useState<Direction>('both');
+  const box = useRef<HTMLDivElement>(null);
 }
