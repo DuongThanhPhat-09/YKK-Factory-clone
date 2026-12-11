@@ -1359,5 +1359,31 @@ export class Fleet {
     const open = this.s.flow.transports.filter(
       (tr) => (tr.retry === null || t >= tr.retry) && tr.trips.some((x) => x.state === 'WAITING'),
     );
+    if (open.length > 0) {
+      const idle: Candidate[] = this.all.flatMap((v) => {
+        const start = this.startOfTrip(v);
+        return start ? [{ v, start, floorId: placeAt(start.at).floorId }] : [];
+      });
+      const cost = (tr: TransportRt): number => {
+        const source = stopPlace(tr.from, 'out', this.s.layout);
+        const at = toWorld(source);
+        let least = EVER;
+        for (const c of idle)
+          if (this.serves(c.v, tr, source, c.floorId)) least = Math.min(least, this.approach(c, at));
+        return least - AGE_M * (t - tr.started) - (tr.urgent ? URGENT_M : 0);
+      };
+      while (open.length > 0 && idle.length > 0) {
+        let next = 0;
+        let least = EVER;
+        open.forEach((tr, i) => {
+          const c = cost(tr);
+          if (c >= least) return;
+          least = c;
+          next = i;
+        });
+        if (least > EVER / 2) break;
+        this.send(open.splice(next, 1)[0]!, idle);
+      }
+    }
   }
 }
