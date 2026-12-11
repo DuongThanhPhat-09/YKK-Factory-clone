@@ -94,3 +94,9 @@ export function onStand(machineId: string, k: number, i: number, places: Placeme
   const [dx, dy, dz] = stackSpot(i, STACK);
   return [bx + x + dx, floorY(m.buildingId, m.floorId) + DECK_Y + dy, bz + z + dz];
 }
+/** Place `i` of pallet `n` on the dock. */
+export function onDock(n: number, i: number): Point3 {
+  const [x, z] = dockSpot(n);
+  const [dx, dy, dz] = stackSpot(i, STACK);
+  return [x + dx, 0.14 + dy, z + dz];
+}
