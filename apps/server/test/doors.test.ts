@@ -285,3 +285,4 @@ describe('door faults, interlock and sensors', () => {
         if (door.sensors.threshold.length > 0 && door.state === 'OPEN') expect(door.open).toBe(1);
       });
     }
+    expect(Math.min(seen.approach, seen.threshold, seen.exit)).toBeGreaterThan(0);
