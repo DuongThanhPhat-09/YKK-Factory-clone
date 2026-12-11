@@ -313,3 +313,15 @@ export interface ScenarioResult {
   baseline: ScenarioResultSide;
   scenario: ScenarioResultSide;
 }
+
+export interface AnalyticsPoint {
+  t: number;
+  output: number;
+  target: number;
+  oee: number;
+  availability: number;
+  performance: number;
+  quality: number;
+  energy: number;
+  defectRate: number;
+}
