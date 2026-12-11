@@ -322,3 +322,8 @@ describe('door faults, interlock and sensors', () => {
       });
       prev = live.doors.map((d) => d.state);
     }
+    expect(reopened).toBeGreaterThan(0);
+  });
+
+  it('send what the sensors see over the whole message, so that it is shown with the door as drawn', () => {
+    const e = fresh();
