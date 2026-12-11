@@ -90,3 +90,5 @@ const BODIES: Record<VehicleType, { radius: number; wheels: WheelDef[]; build: (
     },
   },
 };
+
+const models = new Map<VehicleType, VehicleModel>();
