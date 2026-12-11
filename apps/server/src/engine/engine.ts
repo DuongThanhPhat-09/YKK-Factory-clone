@@ -259,4 +259,14 @@ export class SimulationEngine {
 
     if (Math.abs(s.t % BUCKET_MIN) < 1e-9) this.closeBucket();
   }
+
+  private startDay(): void {
+    const s = this.state;
+    for (const m of Object.values(s.machines)) m.day = newCounters();
+    for (const w of Object.values(s.warehouses)) {
+      w.inboundToday = 0;
+      w.outboundToday = 0;
+    }
+    s.shippedToday = 0;
+  }
 }
