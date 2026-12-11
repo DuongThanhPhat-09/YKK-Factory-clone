@@ -142,4 +142,5 @@ const bays = (
       });
       x += pitch;
     }
+  return out;
 };
