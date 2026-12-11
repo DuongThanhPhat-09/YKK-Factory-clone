@@ -284,4 +284,17 @@ describe('cycle and job on the server', () => {
     run(3);
     expect(d.work).toBeCloseTo(0.3, 9);
   });
+
+  it('does not depend on the frame rate', () => {
+    const at = [15, 60, 144].map((fps) => {
+      now = 0;
+      d = newDrive();
+      set(0.2);
+      run(0.1, fps);
+      set(0.3);
+      run(0.4, fps);
+      return d.work;
+    });
+    for (const v of at) expect(v).toBeCloseTo(at[0]!, 1);
+  });
 });
