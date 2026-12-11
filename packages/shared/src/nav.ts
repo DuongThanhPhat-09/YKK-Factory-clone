@@ -1031,4 +1031,5 @@ function layoutKeys(places?: PlacementMap): string {
 /** The way from one place to another. Throws a RouteError that says what is wrong if there is none. */
 export function planRoute(a: Place, b: Place, places?: PlacementMap, options: RouteOptions = {}): Route {
   if (options.avoid?.length) return buildRoute(a, b, places, options);
+  const closed = options.closed?.length ? [...options.closed].sort().join(',') : '';
 }
