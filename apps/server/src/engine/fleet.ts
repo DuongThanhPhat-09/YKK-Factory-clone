@@ -1718,6 +1718,7 @@ export class Fleet {
       const at = (s: StepRt | undefined) => (s ? clamp01((this.clock - s.t0) / (s.t1 - s.t0)) : 0);
       if (trip.state === 'ASSIGNED') return 0.1 * at(find('LOAD'));
       const unload = find('UNLOAD');
+      if (!unload) return 0.1;
     };
   }
 }
