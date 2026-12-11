@@ -353,3 +353,17 @@ model ProductionEvent {
   @@index([batchId])
   @@index([type, simMinute])
 }
+
+model QualityResult {
+  batchId    String @id
+  machineId  String
+  simMinute  Float
+  inspected  Float
+  good       Float
+  rejected   Float
+  defectRate Float
+
+  @@index([simMinute])
+}
+
+/// Present stock per buffer. Updated with each snapshot.
