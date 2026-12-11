@@ -238,4 +238,8 @@ export class Builder {
     this.screenUnit(at(0, 1.38, 0.02), facing);
     return this;
   }
+  /** Touch screen with buttons, at any position. */
+  screenUnit(at: V3, facing = 0): this {
+    const s = Math.sin(facing);
+  }
 }
