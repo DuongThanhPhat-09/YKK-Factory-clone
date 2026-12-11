@@ -63,3 +63,7 @@ export const newFlow = (): FlowRt => ({
 });
 
 type NewBatch = Pick<BatchRt, 'mat' | 'prod' | 'unit' | 'qty' | 'status'> & Partial<BatchRt>;
+interface Taken {
+  batch: BatchRt;
+  qty: number;
+}
