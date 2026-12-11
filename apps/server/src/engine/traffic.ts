@@ -209,4 +209,5 @@ export function schedule(
   reach?: { pose: number },
 ): { arrive: number[]; leave: number[] } | null {
   const windows: Window[][] = [];
+  let before: Window[] = [];
 }
