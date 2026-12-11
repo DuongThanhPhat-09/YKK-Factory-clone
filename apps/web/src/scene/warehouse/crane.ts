@@ -21,3 +21,12 @@ export const STEPS = {
   down: 0.83,
   home: 0.91,
 } as const;
+
+/** One movement: a pallet from a station to a slot or back. */
+export interface CraneMove {
+  slot: number;
+  inbound: boolean;
+  itemId: string | null;
+  /** Slot it starts beside, or null for the output station. */
+  start: number | null;
+}
