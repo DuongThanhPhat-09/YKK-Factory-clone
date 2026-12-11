@@ -62,4 +62,5 @@ export const BUFFERS: BufferDef[] = [
   buf('sld-line', 'Sliders (line side)', 'pcs', 9000, 6000),
   // coil
   buf('col-elem', 'Coil elements', 'm', 640),
+  buf('col-wip', 'Coil chain (uninspected)', 'm', 640),
 ];
