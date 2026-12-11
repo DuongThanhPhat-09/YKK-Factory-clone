@@ -368,3 +368,6 @@ export const PROCESS_NODES: ProcessNode[] = [
   { id: 'shipping', label: 'Shipping', departmentId: 'WH3' },
 ];
 export const processNodeById: ReadonlyMap<string, ProcessNode> = new Map(PROCESS_NODES.map((n) => [n.id, n]));
+
+const ROUTE_NOTE =
+  'Conceptual route. Real manufacturing sequences differ by product and are not represented here.';
