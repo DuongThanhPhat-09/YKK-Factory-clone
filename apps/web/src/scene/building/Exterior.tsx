@@ -96,3 +96,20 @@ function Fade({
   });
   return <group ref={ref}>{children}</group>;
 }
+
+function FadeParts({ parts, set }: { parts: Part[]; set: FadeSet }) {
+  return (
+    <>
+      {parts.map((p, i) => (
+        <mesh
+          key={p.surface}
+          geometry={p.geometry}
+          material={set.surfaces[i]!}
+          userData={{ casts: castsShadow(p.surface) }}
+          receiveShadow
+          raycast={noRaycast}
+        />
+      ))}
+    </>
+  );
+}
