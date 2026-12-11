@@ -60,4 +60,18 @@ class Lines {
 
 function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
   const [routes, setRoutes] = useState<{ id: string; path: Point3[] }[]>([]);
+  useEffect(() => {
+    if (!active) return;
+    let live = true;
+    const load = () =>
+      api<{ routes: { id: string; path: Point3[] }[] }>('/vehicles')
+        .then((r) => live && setRoutes(r.routes))
+        .catch(() => undefined);
+    void load();
+    const timer = setInterval(() => void load(), 1000);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+  }, [active]);
 }
