@@ -699,4 +699,5 @@ export interface FlowSample {
   finishedPcs: number;
   activeTransfers: number;
   waiting: number;
+  processing: number;
 }
