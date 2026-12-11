@@ -831,5 +831,6 @@ export class SimulationEngine {
         else if (n >= 5) this.clear(key);
       }
     }
+    if (s.t < 60) return;
   }
 }
