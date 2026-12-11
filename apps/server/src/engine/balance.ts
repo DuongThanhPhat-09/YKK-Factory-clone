@@ -276,4 +276,9 @@ function finish(
     const can = `an make ${fmtRate(f.capacity)} ${f.unit}/min now; what follows could use ${fmtRate(f.demand!)}.`;
     note = down.length > 0 ? `${down.length} of ${all.length} machines stopped. It c${can}` : `C${can}`;
   }
+  if (all.length > 0 && starved.length >= all.length * IDLE_SHARE) {
+    flags.push('STARVED');
+    const scarce = [...f.inputs].sort((a, b) => (a.shortageMin ?? Infinity) - (b.shortageMin ?? Infinity))[0];
+    note = `${starved.length} of ${all.length} machines wait for material${scarce ? ` (${scarce.name})` : ''}.`;
+  }
 }
