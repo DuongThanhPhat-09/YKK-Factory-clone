@@ -144,3 +144,13 @@ const crosses = (h: RawHop) =>
   departmentById.get(h.from)!.buildingId !== departmentById.get(h.to)!.buildingId;
 
 const GROUND = FLOOR_Y + ABOVE;
+/** From a department to the level at which it leaves its floor, by lift if that is another one. */
+function toGround(dept: string, [x, y, z]: Point, level: number): Point[] {
+  const start: Point = [x, y, z];
+  const id = departmentById.get(dept)!.buildingId as BuildingId;
+  const lift = liftOf(id);
+  const to = Math.abs(y - level) < 0.01 ? y : level;
+  if (!lift || to === y) return [start];
+  const [bx, bz] = buildingById.get(id)!.position;
+  return [start, [lift.x + bx, y, z], [lift.x + bx, y, lift.z + bz], [lift.x + bx, to, lift.z + bz]];
+}
