@@ -164,4 +164,12 @@ export class Playback {
     else if (end) end.flow = flow;
     else this.shown = flow;
   }
+
+  private snap(flow: FlowLive): void {
+    this.shown = flow;
+    this.queue = [];
+    this.at = 0;
+    this.vehicles.clear();
+    this.pose(0);
+  }
 }
