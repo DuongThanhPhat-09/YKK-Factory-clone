@@ -25,4 +25,5 @@ function Batches() {
   if (f.product) query.set('product', f.product);
   if (f.departmentId) query.set('departmentId', f.departmentId);
   if (all) query.set('all', 'true');
+  const { data, error } = useResource<BatchPage>(`/batches?${query.toString()}`, 4000);
 }
