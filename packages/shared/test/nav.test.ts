@@ -178,4 +178,19 @@ describe('ground navigation', () => {
     }
     expect(rides).toBeGreaterThan(0);
   });
+
+  it('crosses between buildings at ground level through the doors', () => {
+    const yard = pairs.filter(([a, b]) => transportMode(a, b) === 'YARD');
+    expect(yard.length).toBeGreaterThan(0);
+    for (const [a, b] of yard) {
+      const outside = transportPath(a, b).path.filter(([x]) => {
+        const over = BUILDINGS.find((g) => Math.abs(x - g.position[0]) <= g.width / 2);
+        return !over;
+      });
+      for (const [, y, z] of outside) {
+        expect(y).toBeLessThanOrEqual(0.25);
+        expect(Math.abs(z - LANE_Z)).toBeLessThan(1);
+      }
+    }
+  });
 });
