@@ -103,3 +103,13 @@ export function cargoSpot(type: VehicleType, i: number): [number, number, number
   const [x, y, z] = stackSpot(i, slots);
   return [deck.x + x, deck.y + y, z];
 }
+
+export interface FleetEntry {
+  id: string;
+  type: VehicleType;
+  buildingId: BuildingId;
+  floorId: string;
+  /** Parking bay, floor-local. */
+  x: number;
+  z: number;
+}
