@@ -316,4 +316,5 @@ export function packer(): MachineModel {
   const gx = -0.18;
   const [bagZ, boxZ] = [-0.85, 0.55];
   const across = boxZ - bagZ;
+  const [bagY, boxY] = [1.052, 0.752];
 }
