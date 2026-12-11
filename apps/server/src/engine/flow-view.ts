@@ -41,4 +41,19 @@ type BatchFields = Omit<BatchRt, 'born'>;
 
 export function locationOf(b: Pick<BatchFields, 'status' | 'at' | 'dest' | 'slot'>): string {
   const at = nameOf(b.at);
+  switch (b.status) {
+    case 'IN_STORAGE':
+      return `${at}, location ${(b.slot ?? 0) + 1}`;
+    case 'IN_TRANSIT':
+      return b.dest ? `${at} to ${nameOf(b.dest)}` : `On ${at}`;
+    case 'WAITING':
+      return b.dest === 'DOCK' ? 'Shipping dock' : `Waiting at ${at}`;
+    case 'PROCESSING':
+    case 'BLOCKED':
+      return b.dest ? `Held before ${nameOf(b.dest)}` : at;
+    case 'REJECTED':
+      return `Rejected at ${at}`;
+    case 'COMPLETED':
+      return `Last seen at ${at}`;
+  }
 }
