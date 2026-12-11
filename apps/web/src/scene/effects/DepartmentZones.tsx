@@ -14,4 +14,5 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
   const { data } = useResource<ProductRouteDto[]>('/routes');
+  const route = showFlow && product ? data?.find((r) => r.id === product) : undefined;
 }
