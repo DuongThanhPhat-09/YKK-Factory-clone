@@ -71,4 +71,6 @@ interface UiStore {
   setFloor: (floorId: string) => void;
   selectDepartment: (id: string) => void;
   selectMachine: (id: string) => void;
+  /** Selects a machine and moves in close. */
+  focusMachine: (id: string) => void;
 }
