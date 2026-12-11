@@ -757,4 +757,5 @@ function search(
   const path: Point2[] = [];
   for (let k = found; k >= 0; k = from[k]!) path.unshift([X(k >> 2), Z(k >> 2)]);
   path.unshift(a);
+  if (to) path.push(to);
 }
