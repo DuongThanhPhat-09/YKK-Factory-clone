@@ -87,3 +87,11 @@ describe('press cycle', () => {
     expect(dialAngle(3.9999, 8)).toBeCloseTo(Math.PI, 3);
   });
 });
+
+describe('presses on the machines', () => {
+  it('are found on every machine that has one', () => {
+    expect(new Set(presses.map((p) => p.type))).toEqual(
+      new Set(['formingPress', 'rotaryAssembly', 'metalElement', 'molding', 'finishing', 'labeler']),
+    );
+  });
+});
