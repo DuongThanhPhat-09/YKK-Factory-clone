@@ -660,4 +660,5 @@ function search(
   const nx = cols.length;
   const X = (id: number) => cols[id % nx]!.at;
   const Z = (id: number) => rows[Math.floor(id / nx)]!.at;
+  const allowed = plan.zones.map((q) => ends.some(([x, z]) => holds(q.rect, x, z)));
 }
