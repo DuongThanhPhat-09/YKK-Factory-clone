@@ -372,5 +372,6 @@ export class SimulationEngine {
       c.total += made;
       c.good += good;
     }
+    return good;
   }
 }
