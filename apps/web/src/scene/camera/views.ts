@@ -20,3 +20,5 @@ interface Obstacle {
   z1: number;
   h: number;
 }
+
+const levelOf = (floorId: string) => Number(floorId.slice(-1));
