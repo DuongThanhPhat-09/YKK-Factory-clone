@@ -582,4 +582,12 @@ describe('time', () => {
     e.runFor(20);
     expect(flow(e).clock).toBeGreaterThan(clock + 10);
   });
+
+  it('passes the same way at any speed', () => {
+    const [a, b] = [fresh(), fresh()];
+    for (let i = 0; i < 100; i++) a.step();
+    for (let i = 0; i < 20; i++) for (let k = 0; k < 5; k++) b.step();
+    expect(picture(b)).toBe(picture(a));
+    expect(flow(a).clock - flow(warm).clock).toBeCloseTo(100 * TICK_MIN, 1);
+  });
 });
