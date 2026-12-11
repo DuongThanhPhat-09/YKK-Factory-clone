@@ -348,3 +348,12 @@ export interface TransportRow {
   startMinute: number;
   endMinute: number | null;
 }
+
+export interface BucketRow {
+  machineId: string;
+  simMinute: number;
+  counters: Counters;
+  temperature: number;
+  vibration: number;
+  power: number;
+}
