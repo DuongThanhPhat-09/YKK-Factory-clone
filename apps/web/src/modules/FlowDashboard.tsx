@@ -18,4 +18,21 @@ const MAKERS = DEPARTMENTS.filter((d) => d.outputStage !== null);
 function Tiles() {
   const s = useLive((x) => x.live?.flow.stats);
   if (!s) return null;
+  return (
+    <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+      <Stat label="Raw" value={`${compact(s.rawKg)} kg`} />
+      <Stat label="In progress" value={num(s.wipBatches)} sub="batches" />
+      <Stat label="Finished" value={`${compact(s.finishedPcs)} pcs`} />
+      <Stat label="In transit" value={num(s.activeTransfers)} sub="batches" />
+      <Stat
+        label="Blocked"
+        value={num(s.blockedMachines)}
+        sub="machines"
+        tone={s.blockedMachines > 0 ? 'warn' : undefined}
+      />
+      <Stat label="Shortages" value={num(s.shortages)} tone={s.shortages > 0 ? 'crit' : undefined} />
+      <Stat label="Throughput" value={num(s.throughput)} sub="pcs/min" />
+      <Stat label="Lead time" value={s.leadTimeMin === null ? '–' : duration(s.leadTimeMin)} />
+    </div>
+  );
 }
