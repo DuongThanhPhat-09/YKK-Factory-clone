@@ -136,3 +136,4 @@ interface Crossing {
 }
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
+const round4 = (n: number) => Math.round(n * 10000) / 10000;
