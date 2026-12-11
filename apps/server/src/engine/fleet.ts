@@ -649,4 +649,9 @@ export class Fleet {
     );
     return [...steps.slice(0, -1), { ...b, path, knots: thin(knots), t0: a.t0 }, ...then.slice(1)];
   }
+
+  /** Times at which a vehicle cannot set off with a lift. */
+  private liftTaken(v: VehicleRt, id: string, y0: number, y1: number, now: number): [number, number][] {
+    const lift = this.s.flow.lifts.find((l) => l.buildingId === id)!;
+  }
 }
