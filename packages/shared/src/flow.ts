@@ -386,4 +386,6 @@ export interface TransportLive {
   pace: number;
   /** Waiting because the destination is full. */
   held: boolean;
+  /** Containers the batch fills; how many still stand at the source, and how many have arrived. */
+  containers: number;
 }
