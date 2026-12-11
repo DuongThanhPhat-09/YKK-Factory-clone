@@ -12,4 +12,5 @@ function Bottleneck({ b, rank }: { b: BottleneckLive; rank: number }) {
     selectMachine(b.machineId);
     useUi.setState({ showBottlenecks: true });
   };
+  const cause = CAUSE[b.cause];
 }
