@@ -1211,8 +1211,9 @@ export class Fleet {
   }
 
   /**
-   * Simulates a door going out of service, or coming back. Vehicles that can still stop in front of it do, and look
-   * for another way; one that cannot passes first. Nothing here reaches any real equipment.
+   * Simulates a door going out of service with a fault, or coming back (null). Vehicles that can still stop in front of
+   * it do, and look for another way. One that cannot stop any more goes through only if the opening clears it;
+   * otherwise it is stopped as close as it can be (see emergencyStop). Nothing here reaches any real equipment.
    */
   setDoorFault(id: string, fault: boolean): boolean {
     const d = this.doors.findIndex((x) => x.id === id);
