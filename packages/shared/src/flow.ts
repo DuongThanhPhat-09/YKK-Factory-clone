@@ -547,3 +547,21 @@ export interface DependencyLive {
   /** Departments that depend on it, nearest first. */
   affected: string[];
 }
+
+/**
+ * How a department keeps up with what it is given and with what is asked of it. Every figure comes from the
+ * simulation: machine counters over the last hour, buffer levels and their in and out rates, stored pallets.
+ */
+export type BalanceFlag =
+  /** Runs near its capacity, and the departments after it could use more. */
+  | 'BOTTLENECK'
+  /** Could not keep up even at full speed: its capacity is below what follows can use. */
+  | 'UNDER_CAPACITY'
+  /** A third or more of its machines wait for material. */
+  | 'STARVED'
+  /** A third or more of its machines cannot put their output down. */
+  | 'BLOCKED'
+  /** Its output piles up: the buffers it fills are nearly full. */
+  | 'EXCESS_WIP'
+  /** An input runs out soon, or already has. */
+  | 'SHORTAGE';
