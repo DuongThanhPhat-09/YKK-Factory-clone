@@ -505,6 +505,9 @@ describe('lifts', () => {
             seen.set(`${fleetById.get(v.id)!.type} ${x.path.flat().join()}`, {
               type: fleetById.get(v.id)!.type,
               path: x.path,
+              heading: x.heading,
+            });
+    }
 });
 
 describe('who carries what', () => {
