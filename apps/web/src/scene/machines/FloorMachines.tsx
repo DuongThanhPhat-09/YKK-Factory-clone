@@ -21,3 +21,4 @@ import { type Marked, StatusMarkers } from './StatusMarkers';
 export const LOD: Record<Quality, Lod> = { LOW: 0, MEDIUM: 1, HIGH: 2 };
 
 const frustum = new THREE.Frustum();
+const projection = new THREE.Matrix4();
