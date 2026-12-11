@@ -1258,7 +1258,8 @@ export class Fleet {
           last?.kind === 'drive' &&
           this.crossingsOf(v, last).some((c) => c.door === d && c.enter <= cut.time + 1e-9);
         if (close) log.close.push(round3(door.open));
-        )
+        if (close && this.mayPass(v, d)) {
+          log.passed++;
           continue;
         pending.set(v, cut);
       }
