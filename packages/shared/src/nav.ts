@@ -893,3 +893,8 @@ const worldOf = (floorId: string, [x, z]: Point2): Point2 => {
   const [bx, bz] = buildingAt(floorId).position;
   return [x + bx, z + bz];
 };
+export function toWorld(p: Place): Point3 {
+  if (p.floorId === YARD) return [p.x, groundY(p.x, p.z), p.z];
+  const [x, z] = worldOf(p.floorId, [p.x, p.z]);
+  return [x, floorHeightOf(p.floorId), z];
+}
