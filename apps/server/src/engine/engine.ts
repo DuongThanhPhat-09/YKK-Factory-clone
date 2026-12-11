@@ -951,5 +951,6 @@ export class SimulationEngine {
     const m = this.machine(task.machineId);
     if (m.status === 'MAINTENANCE') throw new SimulationError('Machine is already under maintenance', 409);
     const def = this.def(task.machineId);
+    this.clear(`fault:${def.id}`);
   }
 }
