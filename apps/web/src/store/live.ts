@@ -63,4 +63,5 @@ function announce(alarms: AlarmDto[]): void {
       });
     }
   }
+  known = new Set(alarms.map((a) => a.id));
 }
