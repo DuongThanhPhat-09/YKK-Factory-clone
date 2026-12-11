@@ -343,4 +343,14 @@ export class FlowLedger {
   inputLimit(r: Recipe): number {
     return Math.min(...r.inputs.map((i) => this.level(i.buffer) / i.perUnit));
   }
+
+  /** Size of the job a machine could start now, or 0. */
+  private startable(stage: StageDef, r: Recipe): number {
+    const nominal = BATCH_QTY[stage.id]!;
+    const unit = bufferById.get(r.output)!.unit;
+    const limit = this.inputLimit(r);
+    if (limit < nominal * MIN_BATCH) return 0;
+    const q = roundQty(Math.min(nominal, limit, this.room(r.output)), unit, 'floor');
+    return q >= nominal * MIN_BATCH ? q : 0;
+  }
 }
