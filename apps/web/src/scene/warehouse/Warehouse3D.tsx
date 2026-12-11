@@ -102,4 +102,5 @@ function rackParts(w: WarehouseDef) {
 
 const mastParts = (h: number) => {
   const b = new Builder();
+  const yellow = '#d9a528';
 };
