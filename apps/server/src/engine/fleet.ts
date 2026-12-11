@@ -1006,5 +1006,15 @@ export class Fleet {
     const marks = marksOf(path, b.axle);
     const bits = this.doorBitsOf(path, b);
     const speed = new Float64Array(marks.length).fill(b.top);
+    for (let k = 0; k < marks.length; k++) {
+      if (!bits[k] || (k > 0 && bits[k - 1] === bits[k])) continue;
+      const d = Math.log2(bits[k]! & -bits[k]!);
+      const limit = Math.min(b.top, DOOR_SENSE_M / DOORS[d]!.openMin);
+      const clear = marks[Math.max(0, k - 1)]!.s;
+      let out = k;
+      while (out + 1 < marks.length && bits[out + 1]) out++;
+      for (let j = 1; j <= out; j++)
+        if (marks[j]!.s > clear - DOOR_SENSE_M) speed[j] = Math.min(speed[j]!, limit);
+    }
   }
 }
