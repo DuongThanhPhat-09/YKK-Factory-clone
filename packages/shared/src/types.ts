@@ -230,4 +230,5 @@ export interface WarehouseLive {
   machineId: string;
   /** Item index per slot, -1 when empty. */
   slots: number[];
+  total: number;
 }
