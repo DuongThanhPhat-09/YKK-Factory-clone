@@ -90,4 +90,5 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['col-', 'ZIPPER_CHAIN'],
   ['vis-', 'ZIPPER_CHAIN'],
   ['met-', 'ZIPPER_CHAIN'],
+  ['zip-', 'ASSEMBLED_ZIPPER'],
 ];
