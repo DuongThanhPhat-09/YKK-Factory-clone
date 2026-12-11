@@ -171,4 +171,11 @@ function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
     return { parts, set: fadeSet(parts, []) };
   }, [b, lod]);
   useEffect(() => () => res.set.dispose(), [res]);
+  return (
+    <group position={[0, 0.2 + b.floors.length * b.floorHeight, 0]}>
+      <Fade key={lod} show={show} set={res.set} lift={16} seconds={1.5}>
+        <FadeParts parts={res.parts} set={res.set} />
+      </Fade>
+    </group>
+  );
 }
