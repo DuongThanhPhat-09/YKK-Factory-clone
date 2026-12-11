@@ -547,5 +547,6 @@ export class SimulationEngine {
       rt.outboundToday++;
     }
     rt.lastSlot = task.slot;
+    rt.atStation = task.direction === 'OUTBOUND';
   }
 }
