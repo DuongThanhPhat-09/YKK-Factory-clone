@@ -275,6 +275,8 @@ describe('selection', () => {
       'Motor failure',
       'Power failure',
       'Door jammed',
+      'Sensor failure',
+    ]);
     await settle();
     expect(sent).toEqual([{ path: '/api/doors/F2-E/actions', body: { action: 'fault' } }]);
     engine.setDoorFault('F2-E', true);
