@@ -319,3 +319,7 @@ function Surroundings() {
     </mesh>
   );
 }
+
+function Trees() {
+  const trunks = useRef<THREE.InstancedMesh>(null);
+}
