@@ -241,3 +241,12 @@ export interface VehicleRt {
   /** Time on the clock of the fleet before which it is not asked again to collect something. */
   tried?: number;
 }
+
+export interface LiftRt {
+  buildingId: BuildingId;
+  y: number;
+  vehicle: string | null;
+  phase: LiftPhase;
+  /** Share of the time it was in use lately. */
+  use: number;
+}
