@@ -120,3 +120,7 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
 export const GOODS_OVERRIDES: Partial<Record<GoodsKind, Part[]>> = {};
 
 const cache = new Map<GoodsKind, Part[]>();
+/** Shared geometry. It lives as long as the page. */
+export function goodsModel(kind: GoodsKind): Part[] {
+  const custom = GOODS_OVERRIDES[kind];
+}
