@@ -1583,4 +1583,9 @@ export class Fleet {
       else this.hold(v);
     }
   }
+
+  /** Whether the timetable of a vehicle meets that of another one. */
+  private clashes(v: VehicleRt): boolean {
+    const i = this.bodies.get(v.id)!.i;
+  }
 }
