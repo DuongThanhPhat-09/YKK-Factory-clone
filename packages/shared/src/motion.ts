@@ -234,6 +234,7 @@ export function liftRide(
     const k = smoothStep(clamp01((t - ph.open) / LIFT_TURN_MIN));
     return {
       pos: [p3[0], p3[1], p3[2]],
+      heading: wrapAngle(inward + Math.PI * k),
     return { pos: [p2[0], y, p2[2]], heading: wrapAngle(inward + Math.PI * k), y, phase: 'MOVING' };
   }
   const k = smoothStep(clamp01((t - out) / LIFT_BOARD_MIN));
