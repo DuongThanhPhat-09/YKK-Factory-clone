@@ -214,4 +214,5 @@ export function schedule(
   const lo: number[] = [];
   const hi: number[] = [];
   let n = 0;
+  let early = 0;
 }
