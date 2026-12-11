@@ -94,4 +94,5 @@ function Place({
 function Traffic({ floors }: { floors: LogisticsLive['floors'] }) {
   const { enter, overview } = useUi.getState();
   const by = new Map(floors.map((f) => [f.floorId, f]));
+  const yard = by.get('YARD');
 }
