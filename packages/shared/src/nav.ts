@@ -563,4 +563,14 @@ class Heap {
   get size(): number {
     return this.items.length;
   }
+  push(cost: number, id: number): void {
+    const a = this.items;
+    let i = a.push({ cost, id }) - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (a[p]!.cost <= a[i]!.cost) break;
+      [a[p], a[i]] = [a[i]!, a[p]!];
+      i = p;
+    }
+  }
 }
