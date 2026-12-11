@@ -102,3 +102,191 @@ const savedQuality = (): Quality => {
 const LIGHTING_KEY = 'twin.lighting';
 const savedLighting = (): LightingPreset =>
   LIGHTING_PRESETS.find((l) => l === localStorage.getItem(LIGHTING_KEY)) ?? 'DAY';
+
+export const useUi = create<UiStore>((set) => {
+  /** Applies a navigation change and moves the camera. */
+  const go = (patch: Partial<UiStore>) =>
+    set((s) => ({
+      module: 'twin',
+      closeUp: false,
+      focusId: null,
+      // Details follow from one machine to the next, but not out to a place.
+      details: s.details && !!patch.machineId,
+      // A batch stays selected while looking around, until something else is.
+      batchId: patch.machineId || patch.departmentId ? null : s.batchId,
+      doorId: null,
+      ...patch,
+      cameraTick: s.cameraTick + 1,
+    }));
+  return {
+    module: 'twin',
+    building: null,
+    entered: null,
+    floorId: null,
+    departmentId: null,
+    machineId: null,
+    doorId: null,
+    selectDoor: (doorId) => set({ doorId, details: false, batchId: null, machineId: null }),
+    preset: 'overview',
+    cameraTick: 0,
+    quality: savedQuality(),
+    showLabels: true,
+    showFlow: false,
+    showShell: false,
+    lighting: savedLighting(),
+    closeUp: false,
+    route: null,
+    flowMode: 'overview',
+    flowFilter: NO_FILTER,
+    showBottlenecks: false,
+    details: false,
+    batchId: null,
+    focusId: null,
+    dashboardScope: { type: 'site', id: 'site' },
+
+    setModule: (module) => set({ module }),
+    setPreset: (preset) => {
+      if (preset === 'free') set({ preset });
+      else if (preset === 'F1' || preset === 'F2' || preset === 'F3') {
+        go({ preset, building: preset, entered: null, floorId: null, departmentId: null, machineId: null });
+      } else
+        go({ preset, building: null, entered: null, floorId: null, departmentId: null, machineId: null });
+    },
+    selectBuilding: (id) =>
+      go({ preset: id, building: id, entered: null, floorId: null, departmentId: null, machineId: null }),
+    enter: (id, floorId) =>
+      go({
+        preset: id,
+        building: id,
+        entered: id,
+        floorId: floorId ?? buildingById.get(id)!.floors[0]!.id,
+        departmentId: null,
+        machineId: null,
+      }),
+    leave: () =>
+      set((s) => ({
+        entered: null,
+        floorId: null,
+        departmentId: null,
+        machineId: null,
+        focusId: null,
+        details: false,
+        preset: s.building ?? 'overview',
+        cameraTick: s.cameraTick + 1,
+      })),
+    setFloor: (floorId) => go({ floorId, departmentId: null, machineId: null }),
+    selectDepartment: (id) => {
+      const d = departmentById.get(id);
+      if (d)
+        go({
+          preset: d.buildingId,
+          building: d.buildingId,
+          entered: d.buildingId,
+          floorId: d.floorId,
+          departmentId: id,
+          machineId: null,
+        });
+    },
+    selectMachine: (id) => {
+      const m = machineById.get(id);
+      if (m)
+        go({
+          preset: m.buildingId,
+          building: m.buildingId,
+          entered: m.buildingId,
+          floorId: m.floorId,
+          departmentId: m.departmentId,
+          machineId: id,
+        });
+    },
+    focusMachine: (id) => {
+      useUi.getState().selectMachine(id);
+      set({ closeUp: true });
+    },
+    resetView: () =>
+      set((s) => ({
+        closeUp: false,
+        preset: s.preset === 'free' ? (s.building ?? 'overview') : s.preset,
+        cameraTick: s.cameraTick + 1,
+      })),
+    clearMachine: () =>
+      set((s) => ({
+        machineId: null,
+        departmentId: null,
+        focusId: null,
+        closeUp: false,
+        details: false,
+        cameraTick: s.cameraTick + 1,
+      })),
+    overview: () =>
+      go({
+        preset: 'overview',
+        building: null,
+        entered: null,
+        floorId: null,
+        departmentId: null,
+        machineId: null,
+      }),
+    setQuality: (quality) => {
+      localStorage.setItem(QUALITY_KEY, quality);
+      set({ quality });
+    },
+    setLighting: (lighting) => {
+      localStorage.setItem(LIGHTING_KEY, lighting);
+      set({ lighting });
+    },
+    toggle: (key) => set((s) => ({ ...s, [key]: !s[key] })),
+    // Choosing a product implies wanting to see its route.
+    setRoute: (route) =>
+      set((s) => ({
+        route,
+        showFlow: route !== null || s.showFlow,
+        flowMode: route !== null ? 'route' : s.flowMode === 'route' ? 'overview' : s.flowMode,
+      })),
+    setFlowMode: (flowMode) =>
+      set((s) => ({
+        flowMode,
+        showFlow: true,
+        route: flowMode === 'route' ? (s.route ?? 'coil') : null,
+      })),
+    setFlowFilter: (f) => set((s) => ({ flowFilter: { ...s.flowFilter, ...f } })),
+    setDetails: (details) => set({ details }),
+    back: () => {
+      const s = useUi.getState();
+      if (s.details) set({ details: false });
+      else if (s.doorId) set({ doorId: null });
+      else if (s.batchId) s.selectBatch(null);
+      else if (s.machineId) s.clearMachine();
+      else return false;
+      return true;
+    },
+    selectBatch: (batchId) => set((s) => ({ batchId, details: batchId !== null && s.details })),
+    showBatch: (id, at) => {
+      const m = at ? machineById.get(at) : undefined;
+      if (m)
+        go({
+          preset: m.buildingId,
+          building: m.buildingId,
+          entered: m.buildingId,
+          floorId: m.floorId,
+          departmentId: m.departmentId,
+          machineId: null,
+          focusId: m.id,
+          batchId: id,
+        });
+      else {
+        go({
+          preset: 'overview',
+          building: null,
+          entered: null,
+          floorId: null,
+          departmentId: null,
+          machineId: null,
+          batchId: id,
+        });
+        set({ showFlow: true, flowMode: 'live', route: null, flowFilter: NO_FILTER });
+      }
+    },
+    openDashboard: (type, id) => set({ module: 'dashboard', dashboardScope: { type, id } }),
+  };
+});
