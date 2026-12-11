@@ -264,4 +264,86 @@ export function Exterior({ b }: { b: BuildingDef }) {
       document.body.style.cursor = '';
     };
   }, [hover]);
+
+  return (
+    <group position={[b.position[0], 0, b.position[1]]}>
+      {b.floors.map((f) => (
+        <Storey
+          key={f.id}
+          b={b}
+          level={f.level}
+          show={!xray && (!entered || f.level < level)}
+          ghost={xray ? XRAY : entered && showShell && f.level === level ? GHOST : 0}
+        />
+      ))}
+      <Roof b={b} show={!entered && !xray} />
+      {b.id === 'F2' && !entered && !xray && <Steam y={b.floors.length * b.floorHeight + 0.2} />}
+      {!entered && (
+        <mesh
+          position={[0, height / 2, 0]}
+          material={hitMaterial}
+          onClick={(e: ThreeEvent<MouseEvent>) => {
+            e.stopPropagation();
+            if (e.delta < 6) select(b.id);
+          }}
+          onDoubleClick={(e: ThreeEvent<MouseEvent>) => {
+            e.stopPropagation();
+            enter(b.id);
+          }}
+          onPointerOver={(e: ThreeEvent<PointerEvent>) => {
+            e.stopPropagation();
+            setHover(true);
+          }}
+          onPointerOut={() => setHover(false)}
+        >
+          <boxGeometry args={[b.width, height, b.depth]} />
+        </mesh>
+      )}
+      {!entered && (hover || selected) && (
+        <lineSegments
+          geometry={edges}
+          material={outlineMaterial}
+          position={[0, height / 2 + 0.2, 0]}
+          raycast={noRaycast}
+        />
+      )}
+      {!insideAny && showLabels && (
+        <Label position={xray ? [0, 1, b.depth / 2 + 9] : [0, height + 5, 0]} z={selected ? 30 : 10}>
+          <div className="flex flex-col items-center">
+            <div
+              className="whitespace-nowrap rounded-lg border px-3 py-2 text-left shadow-xl"
+              style={{
+                background: 'rgba(9,15,26,.9)',
+                borderColor: selected ? '#00d4ff' : 'rgba(90,112,150,.45)',
+              }}
+            >
+              <button className="block text-left" onClick={() => select(b.id)}>
+                <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                  {b.name}
+                  {alarms > 0 && (
+                    <span
+                      className="tnum flex items-center gap-1 rounded bg-crit/20 px-1.5 text-[11px] text-red-300"
+                      aria-label={`${alarms} active alarm${alarms > 1 ? 's' : ''}`}
+                    >
+                      <Bell size={11} aria-hidden /> {alarms}
+                    </span>
+                  )}
+                </span>
+                {!xray && <span className="tnum block text-[11px] text-ink-2">OEE {oee}%</span>}
+              </button>
+              {selected && (
+                <button
+                  onClick={() => enter(b.id)}
+                  className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-md bg-accent px-2 py-1.5 text-xs font-semibold text-slate-950 hover:brightness-110"
+                >
+                  <DoorOpen size={14} aria-hidden /> Enter
+                </button>
+              )}
+            </div>
+            {!xray && <div className="h-5 w-px bg-accent/50" />}
+          </div>
+        </Label>
+      )}
+    </group>
+  );
 }
