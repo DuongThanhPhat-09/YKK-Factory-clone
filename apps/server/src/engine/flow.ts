@@ -28,3 +28,5 @@ import { Fleet, newFleet, newDoors, newLifts, newTrips } from './fleet';
 import type { BatchRt, EngineEvents, EngineState, FlowRt, JobRt, TransportRt } from './state';
 
 const EPS = 1e-6;
+/** Rejected goods stay visible this long before they are cleared away. */
+const REJECT_SHOWN_MIN = 20;
