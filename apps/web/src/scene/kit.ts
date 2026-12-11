@@ -520,5 +520,13 @@ export class Builder {
     this.cyl('paint', '#4b5765', r * 1.25, r * 2, pos, axis, 14);
     const top: V3 = [pos[0], pos[1] + r * 3, pos[2]];
     this.rod('metal', '#aeb9c4', r * 0.25, pos, top, 8);
+    if (actuated) {
+      this.body('#d9a520', [r * 4.2, r * 2, r * 2], top, 0.03);
+      this.cyl('dark', '#20262e', r * 0.5, r * 0.6, [top[0], top[1] + r * 1.2, top[2]], 'y', 10);
+    } else {
+      this.ring('paint', '#b8352f', r * 1.5, r * 0.22, top, [Math.PI / 2, 0, 0]);
+      for (const a of [0, Math.PI / 2])
+        this.box('paint', '#b8352f', [r * 3, r * 0.2, r * 0.25], top, [0, a, 0]);
+    }
   }
 }
