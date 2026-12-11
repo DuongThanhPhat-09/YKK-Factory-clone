@@ -596,4 +596,5 @@ export interface BalanceLive {
   /** Material it takes in from other departments. */
   inputs: BalanceInput[];
   machines: number;
+  starved: number;
 }
