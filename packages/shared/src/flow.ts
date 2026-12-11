@@ -703,4 +703,5 @@ export interface FlowSample {
   blockedMachines: number;
   shortages: number;
   throughput: number;
+  leadTimeMin: number | null;
 }
