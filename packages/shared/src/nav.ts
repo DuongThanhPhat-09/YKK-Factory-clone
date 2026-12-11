@@ -30,3 +30,9 @@ export const YARD = 'YARD';
 
 /** Front to back and side to side size of a stand, and how far apart the stands are. */
 export const STAND = { depth: 0.9, width: 1.12, pitch: 1.2 } as const;
+
+export const placeOf = (id: string, places?: PlacementMap): MachinePlacement => {
+  const m = machineById.get(id);
+  if (!m) throw new Error(`Unknown machine ${id}`);
+  return places?.[id] ?? { machineId: id, x: m.x, z: m.z, rotation: m.rotation };
+};
