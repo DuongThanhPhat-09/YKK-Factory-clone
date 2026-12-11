@@ -491,4 +491,5 @@ export function takeSample(e: SimulationEngine): FlowSample {
   const { f } = e.flow;
   const deps = dependencies(e);
   const s = flowStats(e, deps);
+  const trend = e.state.trend.slice(-BUCKET_MIN);
 }
