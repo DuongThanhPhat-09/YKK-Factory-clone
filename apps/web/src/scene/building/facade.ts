@@ -228,7 +228,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
         k.cyl('paint', '#dba91b', 0.13, 1.1, [x + s * 2.35, 0.55, z + 1.3], 'y', 14);
         k.cyl('dark', '#20262e', 0.135, 0.16, [x + s * 2.35, 0.8, z + 1.3], 'y', 14);
       }
-      k.body('#1b2129', [4.0, 0.45, 0.7], [x, 3.95, z + 0.36], 0.1, 'dark');
+      if (!open) k.body('#1b2129', [4.0, 0.45, 0.7], [x, 3.95, z + 0.36], 0.1, 'dark');
       if (!open) k.hazard([3.0, 0.22, 0.12], [x, 0.16, z + 0.5]);
       k.box('paint', accent, [0.8, 0.8, 0.05], [x, 4.75, z + 0.1]);
       for (const i of range(n + 1))
