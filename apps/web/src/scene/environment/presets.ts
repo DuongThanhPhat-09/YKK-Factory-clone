@@ -22,3 +22,14 @@ const SKY: Record<LightingPreset, LightSetup['sky']> = {
   NIGHT: ['#04070e', '#14223a', '#0a111c'],
   INSPECTION: ['#8f98a1', '#bcc3c9', '#8f969c'],
 };
+
+const OUTSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
+  DAY: {
+    hemi: ['#c4d9ef', '#6f6d60', 0.95],
+    sun: ['#fff0d6', 2.7],
+    fill: ['#a8c8ea', 0.35],
+    env: 0.5,
+    shadow: 0.9,
+    night: 0,
+  },
+};
