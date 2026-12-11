@@ -1786,4 +1786,11 @@ export class Fleet {
       };
     });
   }
+
+  /** The step a vehicle is at, or null if it has none. */
+  private current(v: VehicleRt): StepRt | null {
+    const now = this.clock;
+    for (let k = v.steps.length - 1; k >= 0; k--) if (v.steps[k]!.t0 <= now) return v.steps[k]!;
+    return null;
+  }
 }
