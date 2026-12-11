@@ -83,4 +83,7 @@ function chainCapacity(e: SimulationEngine, departmentId: string, stageId: strin
   const stage = stageById.get(stageId)!;
   const weights = sumBy(stage.recipes, (r) => r.weight);
   const perUnit = new Map<string, number>();
+  for (const r of stage.recipes)
+    for (const i of r.inputs)
+      perUnit.set(i.buffer, (perUnit.get(i.buffer) ?? 0) + (i.perUnit * r.weight) / weights);
 }
