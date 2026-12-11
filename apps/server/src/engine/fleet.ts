@@ -1689,5 +1689,15 @@ export class Fleet {
     if (v.trip && !this.due(v, 'UNLOAD') && this.transport(v).held) return set('WAITING', 'Destination full');
     if (!next && !step && v.waited > JAM_MIN) return set('BLOCKED', NO_WAY);
     if (!step && next?.kind === 'lift') return set('WAITING', 'Waiting for the lift');
+    if (step?.kind === 'drive') {
+      const here = distanceAt(step.knots, now);
+      const door = this.crossingsOf(v, step).find(
+        (c) => c.enter > now && c.clear - here < 6 && c.clear >= here - 0.5,
+      );
+      if (door) {
+        this.waitingAt.set(v.id, door.door);
+        return set('WAITING', 'Waiting for the door');
+      }
+    }
   }
 }
