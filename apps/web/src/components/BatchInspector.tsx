@@ -143,4 +143,16 @@ export function BatchBody({ id }: { id: string }) {
 
 export function BatchDetails({ id }: { id: string }) {
   const setModule = useUi((s) => s.setModule);
+  return (
+    <>
+      <div className="min-h-0 flex-1 overflow-y-auto p-3">
+        <BatchBody id={id} />
+      </div>
+      <div className="border-t border-line p-2.5">
+        <Button className="w-full" onClick={() => setModule('batches')}>
+          <GitBranch size={14} aria-hidden /> Trace
+        </Button>
+      </div>
+    </>
+  );
 }
