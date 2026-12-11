@@ -184,4 +184,5 @@ export function standing(
   const goods: Standing[] = [];
   const stands = new Stands(places);
   const byId = new Map(flow.batches.map((b) => [b.id, b]));
+  const reserved = new Map<string, number>();
 }
