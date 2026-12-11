@@ -4,6 +4,7 @@ import {
   departmentById,
   doorById,
   doorClearance,
+  DOOR_FAULT_IDS,
   DOORS,
   machineById,
   materialById,
