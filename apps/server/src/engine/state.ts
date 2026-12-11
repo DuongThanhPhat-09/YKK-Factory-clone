@@ -317,4 +317,5 @@ export interface EngineState {
   /** Demand not yet shipped, per product. Negative: shipped ahead of demand. */
   owed: Record<string, number>;
   shippedToday: number;
+  shippedTotal: number;
 }
