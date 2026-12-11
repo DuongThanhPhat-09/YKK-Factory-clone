@@ -315,4 +315,9 @@ export function surfaceLine(): MachineModel {
  */
 export function rotaryAssembly(): MachineModel {
   const stations = range(4).map((i): V3 => [Math.cos((i * PI) / 2) * 0.85, 0, Math.sin((i * PI) / 2) * 0.85]);
+  const bowls: V3[] = [
+    [-1.3, 1.3, -1.3],
+    [1.3, 1.3, -1.3],
+    [-1.3, 1.3, 1.1],
+  ];
 }
