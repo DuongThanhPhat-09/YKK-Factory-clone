@@ -121,4 +121,12 @@ function surroundings() {
     b.cyl('paint', '#c9d1d9', 2, 4, [x, 2, -27], 'y', 30);
     b.cyl('dark', '#1b2129', 1.8, 0.1, [x, 4.05, -27], 'y', 30);
   }
+  // street lights
+  for (let x = -100; x <= 110; x += 21)
+    for (const z of [33, 48]) {
+      if (z === 48 && Math.abs(x) < 8) continue;
+      b.cyl('metal', '#59636f', 0.1, 7, [x, 3.5, z], 'y', 8);
+      b.box('metal', '#59636f', [0.1, 0.1, 1.6], [x, 7, z + (z < 40 ? 0.7 : -0.7)]);
+      b.box('glow', '#ffe0b0', [0.3, 0.06, 0.8], [x, 6.94, z + (z < 40 ? 1.2 : -1.2)]);
+    }
 }
