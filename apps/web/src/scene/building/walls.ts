@@ -76,3 +76,6 @@ export function storeyFaces(
 ): {
   geometry: THREE.BufferGeometry;
   position: [number, number, number];
+  rotation: [number, number, number];
+}[] {
+  const h = b.floorHeight;
