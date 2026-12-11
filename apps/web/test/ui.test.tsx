@@ -197,4 +197,15 @@ describe('selection', () => {
     expect(region('Selection')).toBeNull();
     expect(region('Material flow')?.tagName).not.toBe('SECTION');
   });
+
+  it('a machine shows the essentials only', () => {
+    act(() => ui().selectMachine('WVG-03'));
+    const panel = region('Selection')!;
+    const live = useLive.getState().live!.machines['WVG-03']!;
+    expect(panel.querySelector('h2')!.textContent).toBe('WVG-03');
+    expect(panel.textContent).toContain(STATUS[live.status].label);
+    expect([...panel.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['OEE', 'Rate']);
+    expect(panel.textContent!.length).toBeLessThan(140);
+    expect(panel.querySelector('[role=tab]')).toBeNull();
+  });
 });
