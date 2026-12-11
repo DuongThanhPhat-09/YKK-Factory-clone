@@ -670,4 +670,13 @@ export class Fleet {
   private find(v: VehicleRt, start: Start, tasks: readonly Task[]): StepRt[] | null {
     return this.better(v, start, tasks, this.draft(v, start, tasks));
   }
+
+  private better(
+    v: VehicleRt,
+    start: Start,
+    tasks: readonly Task[],
+    steps: StepRt[] | null,
+  ): StepRt[] | null {
+    if (steps && this.past) return steps;
+  }
 }
