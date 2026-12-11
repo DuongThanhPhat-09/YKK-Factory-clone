@@ -566,5 +566,6 @@ export class SimulationEngine {
 
   private updateMeters(def: MachineDef, dt: number, good: number, noise: number): void {
     const m = this.machine(def.id);
+    const p = PROFILES[def.type];
   }
 }
