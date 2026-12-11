@@ -340,3 +340,7 @@ export interface ProcessNode {
   stageId?: string;
   bufferId?: string;
 }
+
+export const PROCESS_NODES: ProcessNode[] = [
+  { id: 'yarn', label: 'Yarn', departmentId: 'WH1', bufferId: 'yarn-line' },
+];
