@@ -448,4 +448,12 @@ export async function buildApp(
     });
     return parseRoute(row);
   });
+
+  // ------------------------------------------------------------ layout
+  /** Vehicles have to drive around machines where they stand now. */
+  const applyLayout = async () => {
+    const rows = await db.factoryLayout.findMany();
+    runtime.engine.setLayout(rows);
+    return rows;
+  };
 }
