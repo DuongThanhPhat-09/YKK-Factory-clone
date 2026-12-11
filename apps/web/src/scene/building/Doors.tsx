@@ -79,6 +79,7 @@ function structuralFrame(b: Builder, d: DoorDef): void {
   const mid = (FRAME_OUT + FRAME_IN) / 2;
   for (const s of [-1, 1]) {
     const z = s * DOOR_JAMB;
+    b.box('paint', '#dba91b', [depth, H + 0.3, 0.22], [mid, (H + 0.3) / 2, z]);
     const z = s * (W / 2 + 0.12);
     b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
     for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
