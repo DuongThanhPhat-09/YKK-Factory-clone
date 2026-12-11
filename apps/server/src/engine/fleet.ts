@@ -981,4 +981,9 @@ export class Fleet {
   closedDoors(): string[] {
     return this.doors.flatMap((d) => (d.fault ? [d.id] : []));
   }
+
+  /** Doors each point of a way, as a vehicle sees it, reaches into. */
+  private doorBitsOf(path: readonly Point3[], b: Body): Uint8Array {
+    let byAxle = this.doorBits.get(path);
+  }
 }
