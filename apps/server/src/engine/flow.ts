@@ -353,4 +353,8 @@ export class FlowLedger {
     const q = roundQty(Math.min(nominal, limit, this.room(r.output)), unit, 'floor');
     return q >= nominal * MIN_BATCH ? q : 0;
   }
+
+  starved(stage: StageDef): boolean {
+    return stage.recipes.every((r) => this.inputLimit(r) < BATCH_QTY[stage.id]! * MIN_BATCH);
+  }
 }
