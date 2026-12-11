@@ -1005,5 +1005,6 @@ export class Fleet {
   private doorSpeeds(path: readonly Point3[], b: Body): Float64Array {
     const marks = marksOf(path, b.axle);
     const bits = this.doorBitsOf(path, b);
+    const speed = new Float64Array(marks.length).fill(b.top);
   }
 }
