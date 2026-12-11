@@ -51,3 +51,13 @@ const taskProps = {
   autoStart: { type: 'boolean' },
   notes: { type: 'string', maxLength: 2000 },
 } as const;
+
+interface TaskBody {
+  machineId: string;
+  title: string;
+  type: 'PREVENTIVE' | 'CORRECTIVE' | 'INSPECTION';
+  dueMinute: number;
+  durationMin: number;
+  autoStart?: boolean;
+  notes?: string;
+}
