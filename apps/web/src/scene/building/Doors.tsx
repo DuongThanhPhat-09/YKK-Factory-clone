@@ -131,6 +131,8 @@ function guideRails(b: Builder, d: DoorDef): void {
 /** Drives: the motor of a sliding door, the drum housing of a shutter, the spring shaft and opener of a sectional one. */
 function motorHousing(b: Builder, d: DoorDef): void {
   const H = d.height;
+  if (d.kind === 'SLIDING') {
+    b.motor(FACE - 0.18, H + 0.12, SLIDE_TRAVEL + SLIDE_LEAF + 0.05, 'z', 0.55);
     // photo eyes, inside and out, and their brackets
     for (const x of [0.32, -0.42]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
