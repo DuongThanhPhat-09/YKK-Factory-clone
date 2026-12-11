@@ -4,3 +4,4 @@ import { HISTORY_MIN, Runtime } from './runtime';
 
 process.env['DATABASE_URL'] ??= 'file:./twin.db';
 const db = createDb();
+let failed = false;
