@@ -5,3 +5,14 @@ import { api, command, useResource } from '../api';
 import { Button, Card, duration, Empty, Meter, num, Page, Stat } from '../components/ui';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+interface Form {
+  id: string | null;
+  machineId: string;
+  title: string;
+  type: MaintenanceTaskDto['type'];
+  inMin: number;
+  durationMin: number;
+  autoStart: boolean;
+  notes: string;
+}
