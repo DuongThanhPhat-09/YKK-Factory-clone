@@ -210,3 +210,4 @@ describe('door faults, interlock and sensors', () => {
   it('a failed sensor opens the door fully and keeps it so; the other faults leave the leaves where they are', () => {
     for (const kind of DOOR_FAULT_IDS) {
       const e = fresh();
+      for (let i = 0; i < 7; i++) e.step();
