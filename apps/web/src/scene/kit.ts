@@ -512,5 +512,6 @@ export class Builder {
         axis,
         16,
       );
+    return this;
   }
 }
