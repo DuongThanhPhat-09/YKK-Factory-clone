@@ -81,3 +81,18 @@ export function feeds(from: string, to: string): boolean {
         made.add(i.sink.buffer);
   return recipes(to).some((r) => r.inputs.some((i) => made.has(i.buffer)));
 }
+
+/**
+ * Where a stream goes when it ends. A route draws all streams as joining at final assembly, but the simulation
+ * may use one earlier: dyed tape becomes part of the chain.
+ */
+function joinsAt(r: ProductRouteDto, stream: string[]): string[] {
+  const dept = (step: string) => processNodeById.get(step)!.departmentId;
+  const last = stream.at(-1);
+  if (!last || (r.tail[0] && feeds(dept(last), dept(r.tail[0])))) return r.tail.slice(0, 1);
+  const other = r.streams
+    .filter((s) => s.steps !== stream)
+    .flatMap((s) => s.steps)
+    .find((x) => feeds(dept(last), dept(x)));
+  return other ? [other] : r.tail.slice(0, 1);
+}
