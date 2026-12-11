@@ -35,3 +35,9 @@ export const shaftAngle = (time: number, speed: number): number => (time * speed
 /** Dial with `steps` places that turns one place per cycle. */
 export const dialAngle = (cycles: number, steps: number): number =>
   (((Math.floor(cycles) % steps) + feedStep(phaseOf(cycles))) * Math.PI * 2) / steps;
+
+/** Point on a path of several axes: where to be, and when. Times run from 0 to 1. */
+export interface Key {
+  t: number;
+  at: V3;
+}
