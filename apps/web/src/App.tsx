@@ -76,4 +76,6 @@ const TOAST = {
 
 function Toasts() {
   const { list, dismiss } = useToasts();
+  // Never over the page's own controls: those are at the top of a page and at the bottom of the 3D view.
+  const place = useUi((s) => (s.module === 'twin' ? 'top-14' : 'bottom-20 md:bottom-4'));
 }
