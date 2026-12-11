@@ -147,3 +147,16 @@ const bay = (id: string): Place => {
   const { floorId, x, z } = fleetById.get(id)!;
   return { floorId, x, z };
 };
+
+export const newFleet = (): VehicleRt[] =>
+  FLEET.map((f) => ({
+    id: f.id,
+    pos: toWorld(f),
+    heading: -Math.PI / 2,
+    speed: 0,
+    steps: [],
+    trip: null,
+    status: 'IDLE',
+    note: null,
+    waited: 0,
+  }));
