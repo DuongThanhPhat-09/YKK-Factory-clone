@@ -65,4 +65,31 @@ export function Interior({ floor }: { floor: FloorDef }) {
     [floor, width, depth, quality],
   );
   useEffect(() => () => props.forEach((p) => p.geometry.dispose()), [props]);
+
+  return (
+    <group position={[b.position[0], y + 0.25, b.position[1]]}>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        material={floorMaterial}
+        receiveShadow
+        raycast={noRaycast}
+        renderOrder={-3}
+      >
+        <planeGeometry args={[width, depth]} />
+      </mesh>
+      <mesh position={[0, -0.21, 0]} receiveShadow raycast={noRaycast}>
+        <boxGeometry args={[width + 0.6, 0.4, depth + 0.6]} />
+        <meshStandardMaterial color="#59616a" roughness={0.8} />
+      </mesh>
+      <Shell b={b} floor={floor} />
+      <Parts parts={props} />
+      <DepartmentZones floor={floor} />
+      <FloorMachines floor={floor} />
+      <FloorFlow floor={floor} />
+      <Bays floorId={floor.id} />
+      {showLabels &&
+        !machineOpen &&
+        departmentsOnFloor(floor.id).map((d) => <DepartmentLabel key={d.id} id={d.id} />)}
+    </group>
+  );
 }
