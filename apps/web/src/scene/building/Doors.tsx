@@ -31,3 +31,4 @@ const BASE = FLOOR_Y;
 const FACE = -0.34;
 const SLAT = 0.2;
 const SECTIONS = 5;
+const TRACK_R = 0.42;
