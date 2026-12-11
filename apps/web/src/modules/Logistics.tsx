@@ -129,4 +129,29 @@ function Lift({ l }: { l: LiftLive }) {
   const b = buildingById.get(l.buildingId)!;
   const [low, high] = [floorHeightOf(b.floors[0]!.id), floorHeightOf(b.floors.at(-1)!.id)];
   const at = (l.y - low) / (high - low);
+  return (
+    <div className="flex gap-3">
+      <div aria-hidden className="relative w-7 shrink-0 rounded-md border border-line bg-[#0b1220]">
+        <i
+          className={`absolute inset-x-0.5 h-5 rounded transition-[bottom] duration-500 ${l.vehicleId ? 'bg-accent' : 'bg-line'}`}
+          style={{ bottom: `calc(${at} * (100% - 24px) + 2px)` }}
+        />
+      </div>
+      <div className="min-w-0 flex-1 text-xs">
+        <div className="flex justify-between">
+          <b className="font-medium">{b.name}</b>
+          <span className="text-ink-2">{PHASE[l.phase]}</span>
+        </div>
+        <div className="mt-2 mb-1 flex justify-between text-[11px] text-ink-3">
+          <span>In use</span>
+          <span className="tnum text-ink">{pct(l.use, 0)}</span>
+        </div>
+        <Meter value={l.use} label={`${b.name} lift in use`} />
+        <div className="mt-2 flex justify-between text-[11px] text-ink-3">
+          <span>Queue</span>
+          <span className="tnum text-ink">{l.queue}</span>
+        </div>
+      </div>
+    </div>
+  );
 }
