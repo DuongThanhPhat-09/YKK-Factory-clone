@@ -175,3 +175,8 @@ const color = new THREE.Color();
 const CARDBOARD = new THREE.Color('#b99b6f');
 /** Item colour toned down, so that full racks read as goods rather than as signage. */
 const loadColor = (hex: string) => color.set(hex).lerp(CARDBOARD, 0.4);
+
+/** Pallets and stacker crane, straight from what the server says is in the slots and what the crane is doing. */
+function Storage({ w }: { w: WarehouseDef }) {
+  const n = slotCount(w);
+}
