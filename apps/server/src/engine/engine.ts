@@ -616,5 +616,6 @@ export class SimulationEngine {
       s.trendAcc[d.id] = (s.trendAcc[d.id] ?? 0) + q;
     }
     if (Math.abs(s.t % 1) > 1e-9) return;
+    s.trend.push({ t: s.t, packed: s.trendAcc['PCK'] ?? 0, dept: s.trendAcc });
   }
 }
