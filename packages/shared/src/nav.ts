@@ -1245,3 +1245,10 @@ export function pointAlong(path: readonly Point3[], d: number): { point: Point3;
   }
   return { point: path[0]!, dir: [1, 0, 0] };
 }
+
+// ------------------------------------------------------------------ checks
+
+export interface GroundIssue {
+  at: Point3;
+  problem: string;
+}
