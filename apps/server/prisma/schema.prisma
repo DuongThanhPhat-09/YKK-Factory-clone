@@ -208,3 +208,14 @@ model SimulationScenario {
 }
 
 /// kind LIVE: the persisted live run (with engine snapshot). kind SCENARIO: a lab comparison result.
+model SimulationRun {
+  id         String   @id
+  kind       String
+  scenarioId String?
+  seed       Int
+  simMinute  Float
+  snapshot   String?
+  result     String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
