@@ -43,6 +43,7 @@ function DoorRows() {
           <tr>
             <th className="text-left">Door</th>
             <th className="text-left">State</th>
+            <th className="text-right">Open</th>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
