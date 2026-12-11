@@ -64,4 +64,5 @@ export function Interior({ floor }: { floor: FloorDef }) {
     () => withLod(LOD[quality], () => floorProps(floor, width, depth)),
     [floor, width, depth, quality],
   );
+  useEffect(() => () => props.forEach((p) => p.geometry.dispose()), [props]);
 }
