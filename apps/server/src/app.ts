@@ -196,6 +196,7 @@ export async function buildApp(
       },
     },
     async (req) => {
+      const kind = req.body.action === 'fault' ? (req.body.fault ?? 'MOTOR_FAILURE') : null;
       const door = runtime.engine.setDoorFault(req.params.id, req.body.action === 'fault');
       await runtime.commit();
       return door;
