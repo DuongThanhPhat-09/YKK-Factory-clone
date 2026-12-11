@@ -73,3 +73,16 @@ export function standsRect(id: string, places?: PlacementMap): Rect {
     z1: z + STAND.depth / 2,
   };
 }
+
+// ------------------------------------------------------------------ lifts, doors, ramps
+
+export interface LiftDef {
+  buildingId: BuildingId;
+  /** Middle of the platform, floor-local. */
+  x: number;
+  z: number;
+  /** Where a vehicle waits its turn, beside the way out. */
+  queue: Point2;
+  /** Where a vehicle comes out. */
+  gate: Point2;
+}
