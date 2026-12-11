@@ -165,3 +165,6 @@ describe('door leaves', () => {
         expect(Math.hypot(b.x - a.x, b.y - a.y)).toBeGreaterThan(SLAT * 0.85);
       }
       const box = rollingHousing(H);
+      for (const p of poses) {
+        // In the guides at the leaf plane, or wound inside the housing, which is inside the wall.
+        if (p.tilt === 0) expect(p.x).toBeCloseTo(FACE, 9);
