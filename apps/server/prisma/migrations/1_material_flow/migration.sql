@@ -155,3 +155,6 @@ CREATE INDEX "BatchLink_simMinute_idx" ON "BatchLink"("simMinute");
 
 -- CreateIndex
 CREATE INDEX "ProductionJob_machineId_startMinute_idx" ON "ProductionJob"("machineId", "startMinute");
+
+-- CreateIndex
+CREATE INDEX "ProductionJob_startMinute_idx" ON "ProductionJob"("startMinute");
