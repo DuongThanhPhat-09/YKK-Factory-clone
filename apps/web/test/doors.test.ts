@@ -164,3 +164,4 @@ describe('door leaves', () => {
         expect(Math.hypot(b.x - a.x, b.y - a.y)).toBeLessThanOrEqual(SLAT + 1e-9);
         expect(Math.hypot(b.x - a.x, b.y - a.y)).toBeGreaterThan(SLAT * 0.85);
       }
+      const box = rollingHousing(H);
