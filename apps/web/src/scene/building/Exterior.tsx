@@ -163,3 +163,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
     </group>
   );
 }
+
+function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
+  const lod = useLod();
+}
