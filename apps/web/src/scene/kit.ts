@@ -315,5 +315,26 @@ export class Builder {
       pos[2] + (axis === 'z' ? o : 0),
     ];
     this.cyl('fabric', color, r, width, pos, axis, 26);
+    for (const o of [-width / 2, width / 2]) {
+      this.cyl('metal', flange, r * 1.15, 0.025, off(o), axis, 26);
+      const face = o + Math.sign(o) * 0.016;
+      this.cyl('dark', '#39424d', r * 0.24, 0.02, off(face), axis, 12);
+      for (const k of this.lod === 0 ? [0] : [0, 1, 2]) {
+        const a = (k * Math.PI) / 3;
+        const s: V3 =
+          axis === 'x'
+            ? [0.012, r * 2.1, r * 0.12]
+            : axis === 'y'
+              ? [r * 2.1, 0.012, r * 0.12]
+              : [r * 2.1, r * 0.12, 0.012];
+        this.box(
+          'dark',
+          '#59636f',
+          s,
+          off(face),
+          axis === 'x' ? [a, 0, 0] : axis === 'y' ? [0, a, 0] : [0, 0, a],
+        );
+      }
+    }
   }
 }
