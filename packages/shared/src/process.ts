@@ -154,4 +154,13 @@ export const STAGES: StageDef[] = [
     ],
     'col-wip',
   ),
+  one(
+    'vis-mold',
+    'Element Molding',
+    [
+      ['pom-ready', 0.02],
+      ['tape-line', 2],
+    ],
+    'vis-wip1',
+  ),
 ];
