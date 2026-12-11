@@ -129,6 +129,8 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
   const bays = Math.round(w / 8);
 
   for (const s of [-1, 1]) {
+    // Doorways in the faces along x (south, north) and along z (east, west), and a little room around them.
+    const xGaps = gapsOf(b, level, s > 0 ? 'south' : 'north', 0.05);
     windows(k, 'x', w * 0.84, h * 0.66, hd, s, level + (s > 0 ? 0 : 2));
     windows(k, 'z', d * 0.78, h * 0.66, hw, s, level + (s > 0 ? 1 : 3));
     // floor band
