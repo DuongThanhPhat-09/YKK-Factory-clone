@@ -194,4 +194,5 @@ const batchRow = (b: BatchRt) => ({
 export async function persistEvents(db: Db, e: EngineEvents): Promise<void> {
   const alarms = [...e.alarms.values()];
   const downtime = [...e.downtime.values()];
+  const tasks = [...e.tasks.values()];
 }
