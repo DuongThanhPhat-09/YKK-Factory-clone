@@ -191,3 +191,5 @@ describe('door leaves', () => {
           const b = poses[i + 1]!;
           expect(Math.hypot(top[0]! - b.x, top[1]! - b.y)).toBeLessThan(1e-3);
         }
+        // On the track or inside it, never out of the building.
+        expect(a.x).toBeLessThanOrEqual(FACE + 1e-9);
