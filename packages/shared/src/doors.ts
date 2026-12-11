@@ -31,3 +31,5 @@ export const DOOR_LEAF_PLANE = -0.14;
 export const DOOR_LEAF_THICKNESS = 0.06;
 /** Middle of each jamb, out from the middle of the opening. */
 export const DOOR_JAMB = DOOR_WIDTH / 2 + 0.12;
+/** The hole in the wall: to the middle of each jamb, and up to the middle of the lintel. */
+export const DOOR_HOLE_HALF = DOOR_JAMB;
