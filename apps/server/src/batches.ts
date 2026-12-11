@@ -139,4 +139,5 @@ async function trace(
 export async function batchDetail(db: Db, engine: SimulationEngine, id: string): Promise<BatchDetailDto> {
   const key = id.trim().toUpperCase();
   if (!/^BATCH-\d{4}-\d{6,}$/.test(key)) throw new SimulationError('Not a valid batch id', 400);
+  const row = await db.materialBatch.findUnique({ where: { id: key } });
 }
