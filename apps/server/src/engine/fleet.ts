@@ -283,4 +283,7 @@ export class Fleet {
   private get all(): VehicleRt[] {
     return this.s.flow.vehicles;
   }
+  private get clock(): number {
+    return this.s.flow.clock;
+  }
 }
