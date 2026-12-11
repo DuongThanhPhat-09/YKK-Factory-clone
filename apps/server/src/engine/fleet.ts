@@ -342,5 +342,6 @@ export class Fleet {
   /** Everything a vehicle holds, according to its timetable. */
   private slots(v: VehicleRt): Slot[] {
     const b = this.bodies.get(v.id)!;
+    const out: Slot[] = [];
   }
 }
