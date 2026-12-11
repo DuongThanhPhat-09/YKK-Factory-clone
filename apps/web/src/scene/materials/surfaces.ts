@@ -96,3 +96,7 @@ const worn = (key: string, scale: number, tint: number, rough: number, brushed =
 
 const std = (o: THREE.MeshStandardMaterialParameters) =>
   new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
+
+const WEB_VERTEX = {
+  vertexHead: 'attribute float aScroll; varying vec2 vWeb;',
+};
