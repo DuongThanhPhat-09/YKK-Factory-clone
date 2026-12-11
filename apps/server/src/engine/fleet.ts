@@ -1237,5 +1237,6 @@ export class Fleet {
         break;
       out.push(start);
     }
+    return out;
   }
 }
