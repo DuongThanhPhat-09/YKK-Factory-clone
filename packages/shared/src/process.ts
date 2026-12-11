@@ -115,3 +115,5 @@ const perProduct = (
   name,
   recipes: PRODUCTS.map((p) => ({ productId: p.id, weight: p.mix, ...make(p.id) })),
 });
+
+const CHAIN_BUFFER: Record<ProductId, string> = { coil: 'col-line', vislon: 'vis-line', metal: 'met-line' };
