@@ -200,6 +200,9 @@ function useDrawnDoor(i: number, live: Pick<DoorLive, 'state' | 'open' | 'sensor
     sensors: playback.doorSensors(i) ?? live?.sensors ?? { approach: [], threshold: [], exit: [] },
   });
   const [drawn, setDrawn] = useState(read);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const next = read();
 /** An automatic door: what it is doing, and where it leads. Its fault is simulated, and affects nothing real. */
 function DoorCard({ id }: { id: string }) {
   const def = doorById.get(id)!;
