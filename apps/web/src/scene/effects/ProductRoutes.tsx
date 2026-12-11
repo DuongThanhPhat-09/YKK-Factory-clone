@@ -307,4 +307,5 @@ export function ProductRoutes() {
   }, [data, chosen]);
   const marked = useMemo(() => (chosen ? new Set(order) : null), [chosen, order]);
   if (!net) return null;
+  const border = chosen ? colorFor([chosen], chosen) : 'rgba(90,112,150,.6)';
 }
