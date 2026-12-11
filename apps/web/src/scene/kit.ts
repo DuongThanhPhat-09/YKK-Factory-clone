@@ -541,5 +541,6 @@ export class Builder {
       [pos[0] + r * 0.18, pos[1] + r * 0.2, pos[2] + 0.036],
       [0, 0, -0.6],
     );
+    return this;
   }
 }
