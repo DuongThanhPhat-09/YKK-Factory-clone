@@ -169,7 +169,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
     // panel joints, broken by the doorways
     k.fine(() => {
       for (const y of [h * 0.33, h * 0.9]) {
-        k.box('dark', '#8a949d', [w, 0.03, 0.02], [0, y, s * (hd + 0.012)]);
+        run(k, 'dark', '#8a949d', 'x', hw, xGaps, y, 0.03, 0.02, s * (hd + 0.012));
         k.box('dark', '#8a949d', [0.02, 0.03, d], [s * (hw + 0.012), y, 0]);
       }
     });
