@@ -18,3 +18,13 @@ const AXIS_ROTATION: Record<Axis, V3> = { x: [0, 0, Math.PI / 2], y: [0, 0, 0], 
 export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 let currentLod: Lod = 1;
+/** Level of detail for geometry built inside `f`. */
+export function withLod<T>(lod: Lod, f: () => T): T {
+  const before = currentLod;
+  currentLod = lod;
+  try {
+    return f();
+  } finally {
+    currentLod = before;
+  }
+}
