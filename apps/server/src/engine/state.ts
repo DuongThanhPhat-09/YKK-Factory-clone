@@ -320,4 +320,6 @@ export interface EngineState {
   shippedTotal: number;
   trend: TrendPoint[];
   trendAcc: Record<string, number>;
+  /** Machines that were moved from where they stand by default. */
+  layout?: PlacementMap;
 }
