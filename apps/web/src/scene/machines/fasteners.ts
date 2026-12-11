@@ -49,3 +49,15 @@ const reels = (z: number, color: string, width: number): MovingPart =>
     },
     { jitter: 0.06 },
   );
+const guideRollers = (z: number, width: number): MovingPart =>
+  moving(
+    [
+      [-1.5, 1.17, z],
+      [1.5, 1.17, z],
+    ],
+    { kind: 'spin', axis: 'z', speed: 4.2 },
+    (b) => {
+      b.cyl('metal', CHROME, 0.066, width, [0, 0, 0], 'z', 14);
+      b.box('dark', IRON, [0.134, 0.02, width * 0.96], [0, 0, 0]);
+    },
+  );
