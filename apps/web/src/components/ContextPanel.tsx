@@ -113,3 +113,7 @@ function Frame({
     </motion.aside>
   );
 }
+
+function MachineCard({ id }: { id: string }) {
+  const def = machineById.get(id)!;
+}
