@@ -244,4 +244,12 @@ class GoodsField {
     this.fixedIds = [...drawnAt.keys()];
     for (const p of this.pools()) p.markFixed();
   }
+  rewind(): void {
+    this.n = this.fixed;
+    if (drawnAt.size > this.fixedIds.length) {
+      const keep = new Set(this.fixedIds);
+      for (const id of drawnAt.keys()) if (!keep.has(id)) drawnAt.delete(id);
+    }
+    for (const p of this.pools()) p.rewind();
+  }
 }
