@@ -643,5 +643,6 @@ export class Builder {
     this.body('#3c4a5a', [w, h, d], [x, h / 2, z], 0.03);
     this.box('dark', '#1d232b', [w + 0.04, 0.05, d + 0.04], [x, 0.025, z]);
     this.motor(x - w * 0.18, h + 0.19, z, 'x', 0.8, '#2c5f93');
+    this.cyl('paint', '#6f7c89', 0.09, 0.2, [x + w * 0.12, h + 0.15, z], 'x', 14); // pump
   }
 }
