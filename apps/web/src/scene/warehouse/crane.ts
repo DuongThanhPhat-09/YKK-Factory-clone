@@ -137,5 +137,6 @@ export class CraneClock {
     if (running && this.at < this.target) this.at = Math.min(this.target, this.at + this.rate * dt);
     const n = Math.floor(this.at);
     this.p = this.at - n;
+    this.move = moveNumber(live, n);
   }
 }
