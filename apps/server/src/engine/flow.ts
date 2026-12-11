@@ -520,4 +520,10 @@ export class FlowLedger {
     this.f.rejects.push({ id: bad.id, until: this.s.t + REJECT_SHOWN_MIN });
     this.log('QUALITY_REJECTED', { machineId: def.id, batch: bad, related: [out.id] });
   }
+
+  // ---------------------------------------------------------------- transport
+
+  private send(batch: BatchRt, from: string, to: string): TransportRt {
+    const { mode, minutes } = transportPlan(from, to);
+  }
 }
