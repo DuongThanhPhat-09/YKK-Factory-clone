@@ -672,4 +672,5 @@ export interface FlowLive {
   vehicles: VehicleLive[];
   /** Steps of the vehicle timetables since the last message, and the simulated minutes between two of them. */
   samples: number;
+  sampleMin: number;
 }
