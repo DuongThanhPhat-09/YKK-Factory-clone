@@ -149,3 +149,14 @@ CREATE TABLE "InventoryItem" (
     "maxPallets" INTEGER NOT NULL,
     "simMinute" REAL NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "WarehouseMovement" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "warehouseId" TEXT NOT NULL,
+    "itemId" TEXT NOT NULL,
+    "direction" TEXT NOT NULL,
+    "quantity" REAL NOT NULL,
+    "slot" INTEGER NOT NULL,
+    "simMinute" REAL NOT NULL
+);
