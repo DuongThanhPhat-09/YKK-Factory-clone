@@ -292,8 +292,7 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
     if (d.kind === 'SLIDING') {
       ([-1, 1] as const).forEach((s, i) => {
         const leaf = leaves.current[i];
-        const leaf = g[i];
-        if (leaf) leaf.position.z = s * (W / 4 + 0.02 + open * (W / 2 + 0.06));
+        if (leaf) leaf.position.z = slidingLeafAt(s, travel);
       });
     else {
       const count = d.kind === 'ROLLING' ? slats : SECTIONS;
