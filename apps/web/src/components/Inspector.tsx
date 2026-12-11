@@ -107,5 +107,6 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
   };
   const schedule = async () => {
     setBusy(true);
+    const t = useLive.getState().live?.t ?? 0;
   };
 }
