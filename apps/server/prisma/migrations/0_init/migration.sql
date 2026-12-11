@@ -208,3 +208,6 @@ CREATE INDEX "SensorReading_machineId_simMinute_idx" ON "SensorReading"("machine
 
 -- CreateIndex
 CREATE INDEX "SensorReading_simMinute_idx" ON "SensorReading"("simMinute");
+
+-- CreateIndex
+CREATE INDEX "ProductionRecord_simMinute_idx" ON "ProductionRecord"("simMinute");
