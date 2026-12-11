@@ -957,5 +957,6 @@ export class SimulationEngine {
     task.startedAt = this.state.t;
     m.taskId = id;
     m.until = this.state.t + task.durationMin;
+    this.setStatus(def, 'MAINTENANCE', task.title);
   }
 }
