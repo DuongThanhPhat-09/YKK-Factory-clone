@@ -3,6 +3,7 @@ import {
   buildingById,
   checkPoint,
   clearanceFor,
+  DOOR_HOLE_HALF,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
