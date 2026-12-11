@@ -511,3 +511,5 @@ describe('loom', () => {
     expect(back && front).toBeTruthy();
     for (const t of times)
       for (const k of [0, 1]) {
+        // The eye of the first frame of each group, at the warp's height at rest.
+        const eye = place(heddles, k, t, [0, 0.07, 0]).y;
