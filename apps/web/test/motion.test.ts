@@ -369,4 +369,15 @@ describe('storage crane', () => {
     ),
   );
   const end = (w.bays * BAY) / 2;
+
+  it('stays on its rail and between the lowest and highest level', () => {
+    for (const m of moves)
+      for (const p of steps) {
+        const c = craneAt(w, m, p, newPose());
+        expect(Math.abs(c.z)).toBeLessThanOrEqual(end + 0.86);
+        expect(c.y).toBeGreaterThanOrEqual(BASE - 1e-9);
+        expect(c.y).toBeLessThanOrEqual(slotPosition(w, slotCount(w) - 1).y + LIFT + 1e-9);
+        expect(Math.abs(c.x)).toBeLessThanOrEqual(RACK_X + 1e-9);
+      }
+  });
 });
