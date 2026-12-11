@@ -291,4 +291,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('YARN-F1', 'Process', 'Yarn tension lost at supply creel')],
     warning: w('YARN-W', 'vibration', 'Creel spindle vibration high'),
   },
+  loom: {
+    label: 'Weaving Machine', size: [5, 3.8, 3], temp: [42, 58], vib: [3, 5.4], power: [2, 11], rel: [1150, 13], defect: 0.008,
+    faults: [f('WVG-F1', 'Process', 'Weaving machine stopped: yarn break detected'), f('WVG-F2', 'Mechanical', 'Weaving machine stopped: drive fault')],
+    warning: w('WVG-W', 'vibration', 'Weaving machine vibration high'),
+  },
 };
