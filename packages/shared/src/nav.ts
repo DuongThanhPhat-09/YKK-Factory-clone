@@ -1231,4 +1231,16 @@ export function placeAt([x, y, z]: Point3): Place {
 /** Point `d` metres along a path, and the direction there. */
 export function pointAlong(path: readonly Point3[], d: number): { point: Point3; dir: Point3 } {
   let left = Math.max(0, d);
+  for (let i = 1; i < path.length; i++) {
+    const [a, b] = [path[i - 1]!, path[i]!];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (left <= len || i === path.length - 1) {
+      const t = len > 0 ? Math.min(1, left / len) : 0;
+      return {
+        point: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t],
+        dir: [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+      };
+    }
+    left -= len;
+  }
 }
