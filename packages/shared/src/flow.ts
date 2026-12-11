@@ -349,4 +349,5 @@ export interface BatchDto {
   product: ProductId | null;
   /** Quantity still there. 0 once everything has been used. */
   quantity: number;
+  initialQuantity: number;
 }
