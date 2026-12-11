@@ -78,3 +78,12 @@ function bench(b: Builder, x: number, z: number): void {
   b.cyl('dark', '#39424d', 0.2, 0.06, [x - 0.2, 0.62, z + 0.85], 'y', 18);
   b.cyl('metal', '#8e99a6', 0.03, 0.6, [x - 0.2, 0.3, z + 0.85], 'y', 8);
 }
+
+/** Cones and chain around equipment under service. */
+function bollards(b: Builder, points: [number, number][]): void {
+  for (const [x, z] of points) {
+    b.cyl('paint', '#dba91b', 0.08, 1.0, [x, 0.5, z], 'y', 14);
+    b.cyl('dark', '#20262e', 0.083, 0.14, [x, 0.75, z], 'y', 14);
+    b.cyl('dark', '#39424d', 0.14, 0.03, [x, 0.015, z], 'y', 14);
+  }
+}
