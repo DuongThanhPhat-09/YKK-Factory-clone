@@ -162,4 +162,5 @@ function leafParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] } 
   section.body('#d4dbe2', [0.05, ph - 0.02, W + 0.06], [0, ph / 2, 0], 0.008, 'metal');
   for (const z of [-W / 3, 0, W / 3]) section.box('metal', '#9aa5b1', [0.06, 0.03, 0.06], [0, ph - 0.03, z]);
   section.box('glass', '#9fd8f0', [0.055, ph * 0.35, W * 0.7], [0, ph * 0.55, 0]);
+  return { leaf: leaf.build(), slat: slat.build(), section: section.build() };
 }
