@@ -221,3 +221,5 @@ function queueOf(
     coverMin: safeDiv(units, speed),
   };
 }
+
+const outputs = (stage: StageDef) => [...new Set(stage.recipes.flatMap((r) => affectedBy.get(r.output)!))];
