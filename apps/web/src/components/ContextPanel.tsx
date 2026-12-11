@@ -288,6 +288,8 @@ function DoorCard({ id }: { id: string }) {
           <Fact label="Stays open" value={`${Math.round(def.holdMin * 60)} s`} />
           <Fact label="Through, last hour" value={live.passes} />
           <Fact label="Waiting" value={live.queue} tone={live.queue > 0 ? 'warn' : undefined} />
+          <Fact
+            label="Sensors"
           <Fact label="Vehicle" value={live.vehicleId ?? '–'} />
           <p className="col-span-2 text-[11px] text-ink-3">
             Simulated door. A fault stops it where it is: vehicles stop short and wait or take another way,
