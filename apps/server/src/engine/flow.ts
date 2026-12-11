@@ -36,3 +36,5 @@ const IO_BUCKETS = 4;
 const QUALITY_BUCKETS = 12;
 const LEAD_SAMPLES = 20;
 const RECENT_EVENTS = 24;
+
+export { TRUCK_PALLETS };
