@@ -142,4 +142,5 @@ export default function Maintenance() {
   const now = useLive((s) => s.live?.t ?? 0);
   const machines = useLive((s) => s.live?.machines);
   const selectMachine = useUi((s) => s.selectMachine);
+  const [form, setForm] = useState<Form | null>(null);
 }
