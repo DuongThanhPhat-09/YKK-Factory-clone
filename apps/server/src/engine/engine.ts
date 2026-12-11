@@ -1112,5 +1112,6 @@ export class SimulationEngine {
       ? (machinesByDept.get(dept.id) ?? []).filter((m) => m.stageId === dept.outputStage)
       : producing;
     let output = 0;
+    let target = 0;
   }
 }
