@@ -125,4 +125,5 @@ export function FloorFlow({ floor }: { floor: FloorDef }) {
     return links.filter((l) => onRoute(depts, l.from.departmentId) && onRoute(depts, l.to.departmentId));
   }, [links, data, product]);
   const color = PRODUCTS.find((p) => p.id === product)?.color ?? null;
+  return <>{showFlow && shown.length > 0 && <Ribbons links={shown} color={color} />}</>;
 }
