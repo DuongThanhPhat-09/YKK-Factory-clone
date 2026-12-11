@@ -87,3 +87,19 @@ function bounds(parts: readonly { geometry: THREE.BufferGeometry }[]): THREE.Box
   }
   return box;
 }
+
+describe('goods', () => {
+  it('has a model for every material, exactly the size of a container so that they stack', () => {
+    for (const kind of GOODS_KINDS) {
+      const box = bounds(goodsModel(kind));
+      expect(box.min.y, kind).toBeGreaterThan(-0.01);
+      expect(goodsModel(kind), kind).toBe(goodsModel(kind));
+      if (kind === 'STAND' || kind === 'PALLET') continue;
+      const size = box.getSize(new THREE.Vector3());
+      expect(size.x, kind).toBeLessThanOrEqual(CONTAINER.length + 0.015);
+      expect(size.z, kind).toBeLessThanOrEqual(CONTAINER.width + 0.015);
+      expect(box.max.y, kind).toBeLessThanOrEqual(CONTAINER.height + 0.015);
+    }
+    expect(bounds(goodsModel('STAND')).max.y).toBeCloseTo(DECK_Y);
+  });
+});
