@@ -66,3 +66,8 @@ const COLORS = Object.fromEntries(
 
 const m = new THREE.Matrix4();
 const c = new THREE.Color();
+
+export interface Marked {
+  def: MachineDef;
+  beacon: V3;
+}
