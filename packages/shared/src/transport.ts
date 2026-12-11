@@ -40,3 +40,12 @@ export const vehicleFor = (mode: TransportMode): VehicleType =>
 /** The way a loaded vehicle takes. Throws a RouteError if there is none. */
 export const transportRoute = (from: string, to: string, places?: PlacementMap): Route =>
   planRoute(stopPlace(from, 'out', places), stopPlace(to, 'in', places), places);
+
+/** The same as one line in scene coordinates. Empty if there is no way. */
+export function transportPath(
+  from: string,
+  to: string,
+  places?: PlacementMap,
+): { path: Point3[]; mode: TransportMode } {
+  const mode = transportMode(from, to);
+}
