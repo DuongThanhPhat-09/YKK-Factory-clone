@@ -71,3 +71,8 @@ export interface Marked {
   def: MachineDef;
   beacon: V3;
 }
+
+/** Status lights, floor outlines and contact shadows for every machine on a floor, in a handful of draw calls. */
+export class StatusMarkers {
+  readonly group = new THREE.Group();
+}
