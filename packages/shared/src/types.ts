@@ -232,4 +232,5 @@ export interface WarehouseLive {
   slots: number[];
   total: number;
   occupied: number;
+  queue: number;
 }
