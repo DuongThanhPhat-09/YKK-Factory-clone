@@ -19,3 +19,9 @@ export const during = (p: number, a: number, b: number): number => ease((p - a) 
 
 /** When things happen in a press cycle: the tool goes down, stays, goes up; only then does the work move on. */
 export const PRESS = { start: 0.1, bottom: 0.36, lift: 0.48, top: 0.74, feed: 0.76 } as const;
+
+/** Linear actuator of a press: 0 at the upper limit, 1 at the lower one. Never outside. */
+export function pressStroke(p: number): number {
+  if (p < PRESS.lift) return during(p, PRESS.start, PRESS.bottom);
+  return 1 - during(p, PRESS.lift, PRESS.top);
+}
