@@ -1378,6 +1378,7 @@ export class Fleet {
   /** Vehicles whose timetable meets that of this one. */
   private clashing(v: VehicleRt, byIndex: Map<number, VehicleRt>): VehicleRt[] {
     const i = this.bodies.get(v.id)!.i;
+    const out = new Set<VehicleRt>();
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
