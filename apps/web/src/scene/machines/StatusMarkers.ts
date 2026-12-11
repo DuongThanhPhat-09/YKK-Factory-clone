@@ -36,3 +36,9 @@ const stripMaterial = new THREE.MeshBasicMaterial({
   depthWrite: false,
   toneMapped: false,
 });
+const shadowMaterial = new THREE.MeshBasicMaterial({
+  color: '#000000',
+  transparent: true,
+  opacity: 0.55,
+  depthWrite: false,
+});
