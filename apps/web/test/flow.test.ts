@@ -586,4 +586,5 @@ describe('playback', () => {
 
 describe('batch selection', () => {
   const ui = () => useUi.getState();
+  beforeEach(() => ui().overview());
 });
