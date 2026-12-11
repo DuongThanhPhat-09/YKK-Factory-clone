@@ -13,4 +13,14 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
   let res: Response;
+  try {
+    res = await fetch(`/api${path}`, {
+      method: init?.method ?? 'GET',
+      ...(init?.body !== undefined
+        ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(init.body) }
+        : {}),
+    });
+  } catch {
+    throw new ApiError('The simulation server is not reachable', 0, null);
+  }
 }
