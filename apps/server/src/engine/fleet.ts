@@ -1159,5 +1159,55 @@ export class Fleet {
     door.fault = fault;
     // The timetable is built on first use: plans are made again below, against it.
     void this.floor;
+    if (!fault) {
+      // What the door held up is tried again at once, and no longer said to wait for it.
+      const said = `${doorById.get(id)!.name} is out of service`;
+      for (const tr of this.s.flow.transports) {
+        tr.retry = null;
+        if (tr.note === said) this.flow.blockTransport(tr, null);
+      }
+      for (const v of this.all)
+        if (v.blocked?.note === said) delete v.blocked;
+        else if (v.blocked) v.blocked.retry = 0;
+    } else {
+      const pending = new Map<VehicleRt, Start>();
+      for (const v of this.all) {
+        const ahead = v.steps.some((step) =>
+          this.crossingsOf(v, step).some((c) => c.door === d && c.enter > this.clock + 1e-9),
+        );
+        if (!ahead) continue;
+        const cut = this.startFor(v, true);
+        const last = cut.steps.at(-1);
+        // Too close to stop: its plan stands, and the door lets it through.
+        if (
+          last?.kind === 'drive' &&
+          this.crossingsOf(v, last).some((c) => c.door === d && c.enter <= cut.time + 1e-9)
+        )
+          continue;
+        pending.set(v, cut);
+      }
+      // One that finds no plan may find one once others, still booked to pass where it would stop, have a new one.
+      for (let changed = true; changed && pending.size > 0;) {
+        changed = false;
+        for (const [v, cut] of pending)
+          if (this.stopShort(v, cut)) {
+            pending.delete(v);
+            changed = true;
+          }
+      }
+      // Where it would stop, somebody else may be about to pass: coming towards it, say, as planned, with no way to
+      // back up. Further on, but before the door, that one has passed. It stops there, if anywhere.
+      for (let changed = true; changed && pending.size > 0;) {
+        changed = false;
+        for (const v of pending.keys())
+          if (this.later(v, d).some((start) => this.stopShort(v, start))) {
+            pending.delete(v);
+            changed = true;
+          }
+      }
+      // Any others go through first, as planned, and the door finishes opening for them (see runDoors). Vehicles cannot
+      // back up: one that stopped where another was to pass would block it for good. A plan is never cut short, but
+      // only replaced by one that is free. No new one goes through the door until it is back in service.
+    }
   }
 }
