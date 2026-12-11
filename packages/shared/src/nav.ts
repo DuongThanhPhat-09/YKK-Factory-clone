@@ -1033,4 +1033,8 @@ export function planRoute(a: Place, b: Place, places?: PlacementMap, options: Ro
   if (options.avoid?.length) return buildRoute(a, b, places, options);
   const closed = options.closed?.length ? [...options.closed].sort().join(',') : '';
   const id = (p: Place) => `${p.floorId}:${p.x}:${p.z}`;
+  const heading =
+    options.heading === undefined
+      ? undefined
+      : (Math.round(options.heading / (Math.PI / 4)) & 7) * (Math.PI / 4);
 }
