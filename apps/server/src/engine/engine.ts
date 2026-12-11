@@ -790,5 +790,6 @@ export class SimulationEngine {
     m.until = null;
     m.scenarioFault = false;
     this.clear(`fault:${def.id}`);
+    this.clear(`warn:${def.id}`);
   }
 }
