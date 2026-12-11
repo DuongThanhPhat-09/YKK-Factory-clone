@@ -191,3 +191,8 @@ function BatchFocus({ id }: { id: string }) {
     </>
   );
 }
+
+/** Stages that hold up production, marked where they are. */
+function Bottlenecks() {
+  const floorId = useUi((s) => (s.entered ? s.floorId : null));
+}
