@@ -231,4 +231,5 @@ export interface WarehouseLive {
   /** Item index per slot, -1 when empty. */
   slots: number[];
   total: number;
+  occupied: number;
 }
