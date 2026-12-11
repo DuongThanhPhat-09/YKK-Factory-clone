@@ -564,3 +564,10 @@ describe('who carries what', () => {
     expect(ahead).toBeGreaterThan(20);
   });
 });
+
+describe('time', () => {
+  const picture = (e: SimulationEngine) =>
+    JSON.stringify(
+      flow(e).vehicles.map((v: VehicleRt) => [v.id, v.pos, v.heading, v.status, v.steps, v.trip, v.next]),
+    );
+});
