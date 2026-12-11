@@ -86,4 +86,13 @@ export function StatusIcon({ status, size = 14 }: { status: MachineStatus; size?
 export function StatusBadge({ status }: { status: MachineStatus }) {
   const { label, icon: Icon } = STATUS[status];
   const c = STATUS_COLORS[status];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink transition-colors duration-300"
+      style={{ background: `${c}26` }}
+    >
+      <Icon size={12} aria-hidden style={{ color: c }} />
+      {label}
+    </span>
+  );
 }
