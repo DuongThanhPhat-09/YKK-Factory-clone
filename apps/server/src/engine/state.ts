@@ -279,4 +279,6 @@ export interface FlowRt {
   doors: DoorRt[];
   /** Minutes of transport so far: stands still while transport is interrupted. */
   clock: number;
+  /** Share of vehicles held up lately, by floor. */
+  jam: Record<string, number>;
 }
