@@ -149,3 +149,6 @@ CREATE INDEX "MaterialBatch_createdMinute_idx" ON "MaterialBatch"("createdMinute
 
 -- CreateIndex
 CREATE INDEX "BatchLink_childId_idx" ON "BatchLink"("childId");
+
+-- CreateIndex
+CREATE INDEX "BatchLink_simMinute_idx" ON "BatchLink"("simMinute");
