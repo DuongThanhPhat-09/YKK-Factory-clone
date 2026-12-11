@@ -844,5 +844,6 @@ export class Fleet {
   private giveUp(v: VehicleRt): void {
     if (!v.next) return;
     const trip = this.s.flow.transports.find((t) => t.id === v.next!.tr)!.trips[v.next.n]!;
+    trip.state = 'WAITING';
   }
 }
