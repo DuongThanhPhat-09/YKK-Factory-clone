@@ -73,4 +73,43 @@ function Frame({
   const setDetails = useUi((s) => s.setDetails);
   const icon =
     'grid size-7 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-white/8 hover:text-ink';
+  return (
+    <motion.aside
+      aria-label="Selection"
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0, width: open ? 360 : 264 }}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
+      data-occluder
+      className={`glass pointer-events-auto flex max-h-full max-w-full shrink-0 flex-col overflow-hidden rounded-xl max-md:!w-full ${open ? 'min-h-0 md:h-full' : ''}`}
+    >
+      <header className="flex items-start gap-1 p-3 pr-2 pb-2">
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-sm font-semibold" title={name}>
+            {id ?? name}
+          </h2>
+          {id && <p className="truncate text-[11px] text-ink-2">{name}</p>}
+        </div>
+        {badge}
+        {open && (
+          <button className={icon} aria-label="Less" title="Less" onClick={() => setDetails(false)}>
+            <ChevronRight size={16} aria-hidden />
+          </button>
+        )}
+        <button className={icon} aria-label="Close" title="Close" onClick={onClose}>
+          <X size={16} aria-hidden />
+        </button>
+      </header>
+      {facts}
+      {open ? (
+        <div className="flex min-h-0 flex-1 flex-col border-t border-line/60">{details}</div>
+      ) : (
+        <footer className="flex gap-1.5 px-3 pt-1 pb-3">
+          {actions}
+          <Button className="flex-1" onClick={() => setDetails(true)}>
+            <ChevronLeft size={14} aria-hidden /> Details
+          </Button>
+        </footer>
+      )}
+    </motion.aside>
+  );
 }
