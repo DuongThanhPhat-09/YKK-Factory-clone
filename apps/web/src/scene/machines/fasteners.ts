@@ -35,3 +35,17 @@ const webPath = (z: number, reelX = 2.05, reelY = 1.8, r = 0.46): V3[] => [
   ...arcZ(z, reelX, reelY, r, PI, PI * 0.5, 5),
 ];
 const DECK = 1.1;
+
+const reels = (z: number, color: string, width: number): MovingPart =>
+  moving(
+    [
+      [-2.05, 1.8, z],
+      [2.05, 1.8, z],
+    ],
+    { kind: 'spin', axis: 'z', speed: -0.66 },
+    (b) => {
+      b.reel(color, 0.45, width, [0, 0, 0], 'z', '#7d8996');
+      b.cyl('metal', IRON, 0.05, width + 0.5, [0, 0, -0.2], 'z', 12);
+    },
+    { jitter: 0.06 },
+  );
