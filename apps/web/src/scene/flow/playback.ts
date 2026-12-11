@@ -199,4 +199,9 @@ export class Playback {
     if (d) return cargoAt(d.motion, t, d.open);
     return this.shown?.doors?.[i]?.open ?? 0;
   }
+
+  /** What a door is doing at the time shown, as its opening goes. */
+  doorState(i: number): DoorState | null {
+    const told = (this.queue[0]?.flow ?? this.shown)?.doors?.[i];
+  }
 }
