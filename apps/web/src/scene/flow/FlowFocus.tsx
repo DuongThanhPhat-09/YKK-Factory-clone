@@ -51,4 +51,18 @@ function Strokes({ strokes, width, opacity }: { strokes: Stroke[]; width: number
     return { points, colors };
   }, [strokes, floorId]);
   if (points.length === 0) return null;
+  return (
+    <Line
+      points={points}
+      vertexColors={colors}
+      segments
+      lineWidth={width}
+      transparent
+      opacity={opacity}
+      depthTest={false}
+      toneMapped={false}
+      renderOrder={20}
+      raycast={noRaycast}
+    />
+  );
 }
