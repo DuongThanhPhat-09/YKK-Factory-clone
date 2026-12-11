@@ -223,6 +223,8 @@ function Doors() {
       if (d.kind === 'SLIDING')
         for (const s of [-1, 1]) l.seg(at([x, H / 2, s * 0.3]), at([x, H / 2, s * 1.3]), '#ffd43b');
       else l.seg(at([x, 0.6, 0]), at([x, 1.6, 0]), '#ffd43b');
+      // the opening now, and what the widest and tallest vehicle needs
+      const open = openOf(i, d.id);
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
