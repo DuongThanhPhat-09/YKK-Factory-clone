@@ -1222,5 +1222,6 @@ export class Fleet {
     for (const step of v.steps)
       for (const c of this.crossingsOf(v, step))
         if (c.door === d && c.enter > this.clock) enter = Math.min(enter, c.enter);
+    const out: Start[] = [];
   }
 }
