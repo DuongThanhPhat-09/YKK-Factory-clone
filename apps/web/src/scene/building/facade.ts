@@ -78,6 +78,7 @@ function bayBehind(k: Builder, b: BuildingDef, d: DoorDef): void {
   const depth = d.kind === 'SECTIONAL' ? 5.4 : 3.3;
   // Open, a sliding leaf runs out to SLIDE_TRAVEL + SLIDE_LEAF from the middle.
   const half = d.kind === 'SLIDING' ? SLIDE_TRAVEL + SLIDE_LEAF + 0.3 : DOOR_HOLE_HALF + 0.05;
+  const ceil = 4.7;
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
