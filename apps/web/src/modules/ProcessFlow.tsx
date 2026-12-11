@@ -283,4 +283,11 @@ export default function ProcessFlow() {
   const shown: ProductRouteDto | undefined = route && draft ? { ...route, ...draft } : route;
   const used = new Set(draft ? [...draft.streams.flatMap((s) => s.steps), ...draft.tail] : []);
   const unused = PROCESS_NODES.map((n) => n.id).filter((x) => !used.has(x));
+
+  const save = async () => {
+    if (draft && (await command(() => api(`/routes/${id}`, { method: 'PUT', body: draft }), 'Route saved'))) {
+      setDraft(null);
+      await reload();
+    }
+  };
 }
