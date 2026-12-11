@@ -149,4 +149,5 @@ export async function analytics(
     MachineStatus,
     number
   >;
+  for (const m of scope.machines) statusCounts[engine.machine(m.id).status]++;
 }
