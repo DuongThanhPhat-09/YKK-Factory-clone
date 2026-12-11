@@ -14,3 +14,5 @@ export type PlacementMap = Readonly<Record<string, MachinePlacement | undefined>
 
 /** Free space a vehicle's centre keeps from anything solid. */
 export const CLEARANCE = 0.65;
+/** Distance between lanes in opposite directions: wide enough for any two vehicles to pass each other. */
+export const LANE_PITCH = 1.2;
