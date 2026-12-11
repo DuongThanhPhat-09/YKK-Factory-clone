@@ -67,3 +67,12 @@ textarea {
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
   animation: rise 0.14s ease-out;
 }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* A word or two on hover, and on keyboard focus. */
