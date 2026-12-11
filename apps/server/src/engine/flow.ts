@@ -468,5 +468,6 @@ export class FlowLedger {
     }
     out.qty = good;
     out.qty0 = good;
+    out.rejected = rejected;
   }
 }
