@@ -516,6 +516,7 @@ export class Fleet {
       const [x, y, z] = at;
       const from = heading;
       const i = push(b.ramp, { areas: this.pivot(b, at, from, to) });
+      const minutes = Math.max(0.03, diff / PIVOT);
     };
   }
 }
