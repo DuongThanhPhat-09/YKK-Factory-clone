@@ -228,4 +228,6 @@ export interface DowntimeDto {
 export interface WarehouseLive {
   id: string;
   machineId: string;
+  /** Item index per slot, -1 when empty. */
+  slots: number[];
 }
