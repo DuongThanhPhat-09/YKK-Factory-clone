@@ -163,4 +163,13 @@ export async function analytics(
   for (const e of Object.values(engine.state.downtime)) if (ids.has(e.machineId)) events.set(e.id, e);
   const openIds = new Set(Object.values(engine.state.downtime).map((e) => e.id));
   const pareto = new Map<string, { minutes: number; events: number }>();
+  for (const e of events.values()) {
+    if (e.endMinute === null && !openIds.has(e.id)) continue;
+    const minutes = Math.min(e.endMinute ?? now, now) - Math.max(e.startMinute, from);
+    if (minutes <= 0) continue;
+    const p = pareto.get(e.category) ?? { minutes: 0, events: 0 };
+    p.minutes += minutes;
+    p.events += 1;
+    pareto.set(e.category, p);
+  }
 }
