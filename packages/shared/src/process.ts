@@ -45,4 +45,5 @@ export const BUFFERS: BufferDef[] = [
   buf('wire-line', 'Metal wire (line side)', 'kg', 150, 90),
   // weaving / dyeing
   buf('yarn-ready', 'Prepared yarn', 'kg', 60),
+  buf('greige', 'Woven tape', 'm', 2600),
 ];
