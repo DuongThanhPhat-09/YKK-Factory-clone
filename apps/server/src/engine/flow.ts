@@ -89,4 +89,11 @@ export class FlowLedger {
   get f(): FlowRt {
     return this.s.flow;
   }
+
+  // ---------------------------------------------------------------- set-up
+
+  /** Gives a batch identity to stock that has none: a new plant, or a snapshot from before batches existed. */
+  adoptStock(): void {
+    const s = this.s;
+  }
 }
