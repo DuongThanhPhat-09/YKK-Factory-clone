@@ -301,4 +301,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('TAPE-F1', 'Mechanical', 'Collection roller drive fault')],
     warning: w('TAPE-W', 'vibration', 'Collection roller vibration high'),
   },
+  dyeing: {
+    label: 'Dyeing Machine', size: [5.4, 4.2, 4], temp: [84, 102], vib: [1.6, 3.8], power: [8, 46], rel: [1500, 20], defect: 0.007,
+    faults: [f('DYE-F1', 'Thermal', 'Dyeing machine overheating: safety stop'), f('DYE-F2', 'Mechanical', 'Dyeing machine circulation pump fault')],
+    warning: w('DYE-W', 'temperature', 'Dyeing machine temperature high'),
+  },
 };
