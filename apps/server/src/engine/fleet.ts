@@ -747,4 +747,10 @@ export class Fleet {
   private homeTasks(v: VehicleRt): Task[] {
     return [{ kind: 'go', to: bay(v.id), goal: 'HOME' }];
   }
+
+  // ---------------------------------------------------------------- step
+
+  step(dt: number, pace: number): void {
+    const f = this.s.flow;
+  }
 }
