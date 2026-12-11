@@ -73,4 +73,5 @@ export const BUFFERS: BufferDef[] = [
   buf('vis-line', 'Vislon chain (line side)', 'm', 700, 500),
   // metal
   buf('met-elem', 'Metal elements', 'm', 360),
+  buf('met-wip', 'Metal chain (uninspected)', 'm', 360),
 ];
