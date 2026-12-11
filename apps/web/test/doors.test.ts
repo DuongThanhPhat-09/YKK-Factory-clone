@@ -174,3 +174,9 @@ describe('door leaves', () => {
           expect(Math.abs(p.y - box.y)).toBeLessThanOrEqual(box.size / 2);
         }
       }
+      expect(box.x + box.size / 2).toBeLessThan(0);
+    }
+  });
+
+  it('sectional: rigid sections stay hinged to each other on the track, up and round into the building', () => {
+    const ph = H / SECTIONS;
