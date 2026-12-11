@@ -355,3 +355,7 @@ export async function reconcile(db: Db, engine: SimulationEngine): Promise<void>
   // Batches that changed after the snapshot go back to what the engine knows.
   engine.flow.saveAll();
 }
+
+export async function pruneHistory(db: Db, t: number): Promise<void> {
+  const lt = { lt: t - RETAIN_MIN - BUCKET_MIN };
+}
