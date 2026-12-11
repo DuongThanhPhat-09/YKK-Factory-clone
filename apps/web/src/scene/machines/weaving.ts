@@ -286,6 +286,7 @@ export const EYE_LAP = 0.02;
 
 function shedEnds(lanes: number[], ends: number, endX: (k: number) => number, spacing: number) {
   const back = WARP.eye - WARP.lease;
+  const front = WARP.fell - WARP.eye;
 /** Spool rack that feeds prepared yarn to the looms. */
 export function yarnCreel(): MachineModel {
   const spools = range(9).flatMap((c) => [0.62, 1.4, 2.18, 2.9].map((y): V3 => [0, y, -3.8 + c * 0.85]));
