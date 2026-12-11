@@ -6,3 +6,5 @@ import { useUi } from '../store/ui';
 
 const head = 'px-2 py-1.5 text-left font-medium';
 const cell = 'px-2 py-1.5';
+
+const order = (d: DependencyLive) => (d.shortageMin === null ? 1e6 + d.level / d.capacity : d.shortageMin);
