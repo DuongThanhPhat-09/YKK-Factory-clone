@@ -332,4 +332,15 @@ describe('jams', () => {
     expect(stuck.map((v) => v.id)).toEqual([]);
     expect(lost(e).length).toBeLessThan(5);
   });
+
+  it('hold nobody up for good', () => {
+    const e = fresh();
+    for (let i = 0; i < 720; i++) {
+      e.step();
+      for (const v of flow(e).vehicles) {
+        expect(v.status, `${v.id}: ${v.note}`).not.toBe('BLOCKED');
+        expect(v.waited, v.id).toBeLessThan(25);
+      }
+    }
+  });
 });
