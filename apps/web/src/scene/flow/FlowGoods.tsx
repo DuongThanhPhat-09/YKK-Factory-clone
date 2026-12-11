@@ -148,4 +148,5 @@ class GoodsField {
   private marks: THREE.InstancedMesh;
   readonly picks: THREE.InstancedMesh;
   readonly ids: string[] = [];
+  private n = 0;
 }
