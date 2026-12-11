@@ -235,4 +235,40 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
   const H = d.height;
   const slats = Math.ceil(H / SLAT);
   const ph = H / SECTIONS;
+
+  useFrame(({ clock }) => {
+    const open = smoothStep(Math.min(1, Math.max(0, playback.doorOpen(index))));
+    const g = leaves.current;
+    if (d.kind === 'SLIDING')
+      [-1, 1].forEach((s, i) => {
+        const leaf = g[i];
+        if (leaf) leaf.position.z = s * (W / 4 + 0.02 + open * (W / 2 + 0.06));
+      });
+    else {
+      const count = d.kind === 'ROLLING' ? slats : SECTIONS;
+      for (let i = 0; i < count; i++) {
+        if (d.kind === 'ROLLING') {
+          const y = i * SLAT + open * H;
+          pose.position.set(FACE, BASE + y, 0);
+          pose.rotation.set(0, 0, 0);
+          // Rolled up into the drum.
+          pose.scale.setScalar(y + SLAT <= H + 0.02 ? 1 : 0);
+        } else {
+          const at = onTrack(i * ph + open * (H + 0.2), H);
+          pose.position.set(at.x, at.y, 0);
+          pose.rotation.set(0, 0, at.tilt);
+          pose.scale.setScalar(1);
+        }
+        pose.updateMatrix();
+        for (const m of copies.current) m.setMatrixAt(i, pose.matrix);
+      }
+      for (const m of copies.current) m.instanceMatrix.needsUpdate = true;
+    }
+    const state = playback.doorState(index);
+    const light = state ? LIGHT[state] : null;
+    const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
+    lamp.color.set(light ? light.color : '#2a3139');
+    lamp.emissive.set(on ? light!.color : '#000000');
+    lamp.emissiveIntensity = on ? 1.2 : 0;
+  });
 }
