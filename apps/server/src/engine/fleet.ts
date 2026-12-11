@@ -1948,4 +1948,11 @@ export class Fleet {
       };
     });
   }
+
+  /** Containers on board over the time since the last broadcast, if the number changed. */
+  private cargoOf(v: VehicleRt): number[] {
+    const list = this.cargo.get(v.id) ?? [];
+    for (let i = 3; i < list.length; i += 2) if (list[i] !== list[1]) return list;
+    return [];
+  }
 }
