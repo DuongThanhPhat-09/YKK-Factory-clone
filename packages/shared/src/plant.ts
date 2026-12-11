@@ -450,4 +450,5 @@ const ROWS: Row[] = [
   ['VMD-01', 'Element Molding 01', 'molding', 'vis-mold', 'VIS', 'L-VIS-1', 12.2, 'm', 12.5, -10],
   ['VMD-02', 'Element Molding 02', 'molding', 'vis-mold', 'VIS', 'L-VIS-1', 12.2, 'm', 12.5, -3],
   ['VCH-01', 'Vislon Chain Processing 01', 'chainAssembly', 'vis-chain', 'VIS', 'L-VIS-1', 24.6, 'm', 22.5, -6.5],
+  ['VIN-01', 'Vislon Chain Inspection 01', 'inspection', 'vis-insp', 'VIS', 'L-VIS-1', 25, 'm', 22.5, 2],
 ];
