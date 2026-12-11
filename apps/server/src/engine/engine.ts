@@ -64,3 +64,6 @@ const TREND_POINTS = 180;
 const CHANGEOVER_MIN = 1;
 /** Machines slow down, but not below this share, as their output stock fills up. */
 const MIN_THROTTLE = 0.35;
+
+/** Department whose output represents a building (and the site). */
+const HEADLINE_DEPARTMENT: Record<string, string> = { F1: 'SLD', F2: 'DYE', F3: 'PCK', site: 'PCK' };
