@@ -539,3 +539,4 @@ describe('loom', () => {
   it('beats up when the heddles cross, and lays the weft across the open shed with the reed back', () => {
     for (let n = 0; n < 6; n++) {
       const beat = n / PICK_HZ;
+      expect(place(heddles, 0, beat, [0, 0, 0]).y).toBeCloseTo(WARP.y - 0.07, 6);
