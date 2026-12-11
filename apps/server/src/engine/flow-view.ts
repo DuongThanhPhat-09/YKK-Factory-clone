@@ -38,3 +38,7 @@ export const isDown = (status: string) =>
 const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
 
 type BatchFields = Omit<BatchRt, 'born'>;
+
+export function locationOf(b: Pick<BatchFields, 'status' | 'at' | 'dest' | 'slot'>): string {
+  const at = nameOf(b.at);
+}
