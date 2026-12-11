@@ -73,3 +73,7 @@ const TOAST = {
   warn: 'border-warn/60',
   critical: 'border-crit/70',
 } as const;
+
+function Toasts() {
+  const { list, dismiss } = useToasts();
+}
