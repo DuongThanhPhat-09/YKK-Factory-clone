@@ -64,4 +64,5 @@ function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.Buff
       len += step;
     }
   });
+  const g = new THREE.BufferGeometry();
 }
