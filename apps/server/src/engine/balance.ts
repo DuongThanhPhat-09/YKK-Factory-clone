@@ -281,4 +281,8 @@ function finish(
     const scarce = [...f.inputs].sort((a, b) => (a.shortageMin ?? Infinity) - (b.shortageMin ?? Infinity))[0];
     note = `${starved.length} of ${all.length} machines wait for material${scarce ? ` (${scarce.name})` : ''}.`;
   }
+  if (all.length > 0 && blocked.length >= all.length * IDLE_SHARE) {
+    flags.push('BLOCKED');
+    note = `${blocked.length} of ${all.length} machines cannot put their output down.`;
+  }
 }
