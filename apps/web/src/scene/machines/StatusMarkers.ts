@@ -96,5 +96,6 @@ export class StatusMarkers {
     this.shadows = new THREE.InstancedMesh(stripGeometry, shadowMaterial, n);
     this.shadows.renderOrder = -2;
     this.strips.renderOrder = 2;
+    for (let i = 0; i < n; i++) this.lenses.setColorAt(i, c);
   }
 }
