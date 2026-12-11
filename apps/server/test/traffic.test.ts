@@ -518,6 +518,7 @@ describe('lifts', () => {
       for (let t = 0; t + dt <= ph.total; t += dt) {
         const [a, b] = [liftRide(path, heading, t), liftRide(path, heading, t + dt)];
         const flat = Math.hypot(b.pos[0] - a.pos[0], b.pos[2] - a.pos[2]) / dt;
+        top = Math.max(top, flat);
 });
 
 describe('who carries what', () => {
