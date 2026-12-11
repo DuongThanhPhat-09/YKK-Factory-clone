@@ -995,3 +995,5 @@ function onGround(line: Point2[]): Point3[] {
   });
   return out;
 }
+
+const ORDER: BuildingId[] = ['F1', 'F2', 'F3'];
