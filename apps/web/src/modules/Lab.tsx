@@ -132,4 +132,5 @@ export default function Lab() {
   const [results, setResults] = useState<Record<string, ScenarioResult>>({});
   const [busy, setBusy] = useState(false);
   const active = useLive((s) => s.live?.scenario ?? null);
+  const now = useLive((s) => s.live?.t ?? 0);
 }
