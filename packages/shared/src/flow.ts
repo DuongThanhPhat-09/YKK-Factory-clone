@@ -395,3 +395,7 @@ export interface TransportLive {
   /** Why it cannot go on, if it cannot. */
   note: string | null;
 }
+
+export interface VehicleLive {
+  id: string;
+}
