@@ -263,4 +263,11 @@ export class Playback {
 function follows(last: FlowLive, flow: FlowLive): boolean {
   if (last.vehicles.length !== flow.vehicles.length) return false;
   if (Math.abs(flow.window.from - last.window.to) > 1e-3) return false;
+  return flow.vehicles.every((v, i) => {
+    const from = last.vehicles[i]!;
+    const [x, y, z] = v.motion.length > 0 ? vehicleAt(v, flow.window.from, spot) : v.position;
+    return (
+      v.id === from.id && Math.hypot(x - from.position[0], y - from.position[1], z - from.position[2]) <= JUMP
+    );
+  });
 }
