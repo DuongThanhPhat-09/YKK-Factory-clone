@@ -184,4 +184,5 @@ function crownGeometry(detail: number, count = 5): THREE.BufferGeometry {
       g.computeVertexNormals();
       return g.translate(x!, y!, z!);
     });
+  const merged = mergeGeometries(lobes)!;
 }
