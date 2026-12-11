@@ -153,6 +153,7 @@ export type RidePhase = 'BOARDING' | 'MOVING' | 'LEAVING';
 export interface LiftPhases {
   /** On the platform, then the gate is shut. */
   board: number;
+  shut: number;
 /**
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
