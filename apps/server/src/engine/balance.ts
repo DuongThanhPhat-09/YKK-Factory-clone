@@ -73,3 +73,11 @@ function ownCapacity(e: SimulationEngine, departmentId: string, stageId: string)
     (m) => m.idealRate,
   );
 }
+
+/**
+ * What a department can make of a stage's output, given its own stages before it: no more than the slowest of them
+ * lets through, counted in units of this stage's output.
+ */
+function chainCapacity(e: SimulationEngine, departmentId: string, stageId: string, depth = 0): number {
+  let cap = ownCapacity(e, departmentId, stageId);
+}
