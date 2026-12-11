@@ -67,4 +67,12 @@ describe('material flow', () => {
     }
     for (const w of WAREHOUSES) expect(most.get(w.id)).toBeGreaterThan(0);
   });
+  it('stays productive over two simulated days', () => {
+    const e = fresh();
+    e.runFor(2880);
+    const k = e.live({ running: true, speed: 1 }, 1).kpis.site;
+    expect(k.achievement).toBeGreaterThan(0.6);
+    expect(k.oee).toBeGreaterThan(0.6);
+    // Two days of traffic planned vehicle by vehicle take a while, more so next to the other test files.
+  }, 180_000);
 });
