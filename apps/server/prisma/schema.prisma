@@ -336,3 +336,20 @@ model MaterialMovement {
   @@index([batchId])
   @@index([startMinute])
 }
+
+model ProductionEvent {
+  id        String  @id
+  simMinute Float
+  type      String
+  machineId String?
+  batchId   String?
+  quantity  Float?
+  unit      String?
+  /// Other batches involved, comma-separated.
+  related   String  @default("")
+  note      String?
+
+  @@index([simMinute])
+  @@index([batchId])
+  @@index([type, simMinute])
+}
