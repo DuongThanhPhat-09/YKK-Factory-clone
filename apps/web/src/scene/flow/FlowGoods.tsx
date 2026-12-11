@@ -123,5 +123,15 @@ class Pool {
   finish(): void {
     if (!this.dirty) return;
     this.dirty = false;
+    for (const m of this.meshes) {
+      m.count = this.n;
+      m.visible = this.n > 0;
+      for (const a of [m.instanceMatrix, m.instanceColor]) {
+        if (!m.visible || !a) continue;
+        a.clearUpdateRanges();
+        a.addUpdateRange(0, this.n * a.itemSize);
+        a.needsUpdate = true;
+      }
+    }
   }
 }
