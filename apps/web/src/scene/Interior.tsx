@@ -60,4 +60,8 @@ export function Interior({ floor }: { floor: FloorDef }) {
     },
     [floorMaterial],
   );
+  const props = useMemo(
+    () => withLod(LOD[quality], () => floorProps(floor, width, depth)),
+    [floor, width, depth, quality],
+  );
 }
