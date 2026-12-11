@@ -79,3 +79,8 @@ function ScopeSelect() {
     </select>
   );
 }
+
+/** Machine status as one segmented bar plus a labelled legend: never colour alone. */
+function StatusDistribution({ counts }: { counts: AnalyticsDto['statusCounts'] }) {
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+}
