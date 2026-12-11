@@ -718,5 +718,22 @@ export class Builder {
   valveTerminal(pos: V3, n = 6): this {
     const w = n * 0.05 + 0.08;
     this.body('#59636f', [w, 0.1, 0.08], pos, 0.01, 'metal');
+    for (const i of range(n)) {
+      const x = pos[0] - w / 2 + 0.065 + i * 0.05;
+      this.body('#2a5f9c', [0.04, 0.12, 0.07], [x, pos[1] + 0.1, pos[2]], 0.008);
+      this.fine(() => {
+        this.box(
+          'glow',
+          i % 3 === 0 ? '#ffb020' : '#46e08a',
+          [0.012, 0.012, 0.004],
+          [x, pos[1] + 0.13, pos[2] + 0.037],
+        );
+        this.cable('#2f7fd0', 0.006, [
+          [x, pos[1] + 0.17, pos[2]],
+          [x, pos[1] + 0.26, pos[2] + 0.04],
+          [x + 0.02, pos[1] + 0.34, pos[2] - 0.02],
+        ]);
+      });
+    }
   }
 }
