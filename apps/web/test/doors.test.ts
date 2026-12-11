@@ -30,3 +30,4 @@ import {
   rollingSlat,
   sectionalPoses,
   SECTIONS,
+  SLAT,
