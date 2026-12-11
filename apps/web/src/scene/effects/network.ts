@@ -178,4 +178,8 @@ export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
     reserve(h.from, outPort(key, h));
     reserve(h.to, `in:${key}`);
   }
+  const portX = (dept: string, port: string) => {
+    const list = ports.get(dept)!;
+    return round(departmentPoint(dept)[0] + (list.indexOf(port) - (list.length - 1) / 2) * 1.6);
+  };
 }
