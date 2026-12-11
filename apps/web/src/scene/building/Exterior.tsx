@@ -118,4 +118,14 @@ const useLod = () => LOD[useUi((s) => s.quality)];
 
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
+  const res = useMemo(() => {
+    const map = claddingTexture.clone();
+    map.repeat.set(b.width / 8, 1);
+    map.needsUpdate = true;
+    const wall = new THREE.MeshStandardMaterial({ color: '#c6cdd3', map, roughness: 0.55, metalness: 0.2 });
+    const sign = signTexture(b.name.toUpperCase(), b.focus);
+    const signMat = new THREE.MeshBasicMaterial({ map: sign, transparent: true, toneMapped: false });
+    const parts = withLod(lod, () => storeyParts(b, level));
+    return { map, wall, sign, signMat, parts, set: fadeSet(parts, [wall, signMat]) };
+  }, [b, level, lod]);
 }
