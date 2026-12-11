@@ -102,5 +102,6 @@ export class MachineBatch {
   ) {
     const n = defs.length;
     this.group.name = defs[0]!.type;
+    this.base = defs.map(() => new THREE.Matrix4());
   }
 }
