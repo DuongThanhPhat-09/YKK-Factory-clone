@@ -435,4 +435,11 @@ export function Goods() {
     }
     field.finish(showFlow);
   });
+
+  const pick = (e: ThreeEvent<MouseEvent>) => {
+    const id = e.object === field.picks && e.instanceId !== undefined ? field.ids[e.instanceId] : undefined;
+    if (!id || e.delta > 4) return;
+    e.stopPropagation();
+    useUi.getState().selectBatch(id);
+  };
 }
