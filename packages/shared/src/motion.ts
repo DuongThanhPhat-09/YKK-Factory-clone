@@ -249,3 +249,8 @@ export function motionAt(
   const piece = pieceAt(pieces, t);
   return piece ? stepPose(piece.step, t, body, out) : null;
 }
+
+/** Containers on board at a time, from points [t, n, t, n, ...] between which the number changes evenly. */
+export function cargoAt(cargo: readonly number[], t: number, otherwise: number): number {
+  const n = cargo.length / 2;
+}
