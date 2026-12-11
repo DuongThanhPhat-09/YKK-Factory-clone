@@ -153,3 +153,7 @@ const door = (
   holdMin: 0.08,
   connects,
 });
+const wallX = (id: BuildingId, s: -1 | 1) => {
+  const b = buildingById.get(id)!;
+  return b.position[0] + (s * b.width) / 2;
+};
