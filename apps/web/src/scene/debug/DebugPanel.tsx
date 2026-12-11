@@ -48,6 +48,9 @@ function DoorRows() {
             <th className="text-left pl-1">Vehicle</th>
           </tr>
         </thead>
+        <tbody>
+          {DOORS.map((d, i) => {
+            const open = openOf(i, d.id);
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
