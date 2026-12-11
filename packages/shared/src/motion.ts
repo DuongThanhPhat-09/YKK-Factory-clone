@@ -224,9 +224,9 @@ export function liftRide(
     const h = wrapAngle(turn + wrapAngle(inward - turn) * clamp01(u * 3 - 1.4));
     return { pos: [p.x, p0[1], p.z], heading: h, y: p0[1], phase: 'BOARDING' };
   }
-  if (t < out) {
-    // Starts and stops gently, and turns the vehicle so that it can drive out.
-    const k = smoothStep(clamp01((t - shut) / LIFT_MIN));
+  if (t < ph.open) {
+    // Gate shuts, the platform travels with the vehicle standing on it, the gate opens.
+    const k = smoothStep(clamp01((t - ph.shut) / LIFT_TRAVEL_MIN));
     const y = p2[1] + (p3[1] - p2[1]) * k;
     return { pos: [p2[0], y, p2[2]], heading: wrapAngle(inward + Math.PI * k), y, phase: 'MOVING' };
   }
