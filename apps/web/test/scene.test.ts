@@ -245,4 +245,17 @@ describe('material flow', () => {
       p.toArray().forEach((v, i) => expect(v).toBeCloseTo(h.path.at(-1)![i]!));
     }
   });
+
+  it('routes around a machine that stands in the way', () => {
+    const a = { x0: 0, x1: 2, z0: 0, z1: 2 };
+    const b = { x0: 20, x1: 22, z0: 10, z1: 12 };
+    const wall = { x0: 10, x1: 12, z0: -2, z1: 8 };
+    const path = floorPath(a, b, [wall]);
+    for (let i = 1; i < path.length; i++)
+      for (let t = 0; t <= 1; t += 0.05) {
+        const x = path[i - 1]![0] + (path[i]![0] - path[i - 1]![0]) * t;
+        const z = path[i - 1]![1] + (path[i]![1] - path[i - 1]![1]) * t;
+        expect(x > wall.x0 && x < wall.x1 && z > wall.z0 && z < wall.z1).toBe(false);
+      }
+  });
 });
