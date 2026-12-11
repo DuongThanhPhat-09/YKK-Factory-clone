@@ -40,3 +40,17 @@ describe('determinism', () => {
     expect(JSON.stringify(a.state)).toBe(JSON.stringify(b.state));
   });
 });
+
+describe('material flow', () => {
+  it('keeps buffers within capacity and never negative', () => {
+    const e = fresh();
+    for (let i = 0; i < 2000; i++) {
+      e.step();
+      for (const b of BUFFERS) {
+        const v = e.state.buffers[b.id]!;
+        expect(v).toBeGreaterThanOrEqual(-1e-6);
+        expect(v).toBeLessThanOrEqual(bufferById.get(b.id)!.capacity + 1e-6);
+      }
+    }
+  });
+});
