@@ -997,4 +997,12 @@ export class Fleet {
     }
     return bits;
   }
+
+  /**
+   * Top speed on each stretch of a way, from the point before. Slower once it is close to a door: it is detected
+   * there, and the door has to be open before it gets to the doorway. A vehicle slows down where doors are anyway.
+   */
+  private doorSpeeds(path: readonly Point3[], b: Body): Float64Array {
+    const marks = marksOf(path, b.axle);
+  }
 }
