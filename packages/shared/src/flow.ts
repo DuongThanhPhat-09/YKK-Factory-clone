@@ -95,3 +95,12 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['pck-', 'PACKAGED_ZIPPER'],
   ['fg-', 'PACKAGED_ZIPPER'],
 ];
+
+/** The material type stocked in each buffer. */
+export const bufferMaterial: ReadonlyMap<string, MaterialType> = new Map(
+  BUFFERS.map((b) => {
+    const hit = BUFFER_MATERIAL.find(([prefix]) => b.id.startsWith(prefix));
+    if (!hit) throw new Error(`Buffer ${b.id} has no material type`);
+    return [b.id, hit[1]];
+  }),
+);
