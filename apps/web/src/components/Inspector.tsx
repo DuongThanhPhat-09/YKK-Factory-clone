@@ -105,4 +105,7 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
     await command(() => api(`/machines/${id}/actions`, { method: 'POST', body: { action } }), message);
     setBusy(false);
   };
+  const schedule = async () => {
+    setBusy(true);
+  };
 }
