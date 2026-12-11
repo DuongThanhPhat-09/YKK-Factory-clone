@@ -81,4 +81,20 @@ describe('timetables', () => {
     expect(waits(tb)).toBeGreaterThan(0);
     expect(closest([a, ta], [b, tb])).toBeGreaterThanOrEqual(2 * R - 0.01);
   });
+
+  it('keep a distance between vehicles that follow each other', () => {
+    const table = new Timetable();
+    const a = way(...line(0, 0, 12, 0));
+    const b = way(...line(-2, 0, 10, 0));
+    const ta = book(table, 0, a);
+    // The one in front is slower.
+    const slow = a.map((p) => ({ ...p, next: p.next * 2 }));
+    const ts = schedule(new Timetable(), 0, slow, 0, 0)!;
+    table.set(0, slots(slow, ts));
+    const tb = book(table, 1, b);
+    expect(ta.arrive.at(-1)).toBeLessThan(ts.arrive.at(-1)!);
+    expect(closest([slow, ts], [b, tb])).toBeGreaterThanOrEqual(2 * R - 0.01);
+    // It is held up, but only as much as needed.
+    expect(tb.arrive.at(-1)).toBeLessThan(ts.arrive.at(-1)! + 0.5);
+  });
 });
