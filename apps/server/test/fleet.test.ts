@@ -233,3 +233,11 @@ describe('cargo', () => {
     }
   });
 });
+
+describe('what cannot be done', () => {
+  /** In front of a loom, where vehicles stop to collect. */
+  const inTheWay = (e: SimulationEngine) => {
+    const [x, z] = stopSpot('WVG-01', 'out');
+    e.setLayout([{ machineId: 'WVG-04', x, z: z + 1, rotation: 0 }]);
+  };
+});
