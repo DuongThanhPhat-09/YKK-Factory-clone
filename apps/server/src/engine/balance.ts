@@ -123,4 +123,5 @@ function useOf(e: SimulationEngine, buffer: string): number {
       for (const i of r.inputs)
         if (i.buffer === buffer) use += stageCapacity(e, s.id) * safeDiv(r.weight, weights) * i.perUnit;
   }
+  return use;
 }
