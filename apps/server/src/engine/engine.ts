@@ -637,5 +637,6 @@ export class SimulationEngine {
       m.cur = newCounters();
     }
     this.flow.closeBucket();
+    this.sample();
   }
 }
