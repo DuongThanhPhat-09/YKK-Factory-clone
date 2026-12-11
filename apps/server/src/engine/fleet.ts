@@ -480,4 +480,11 @@ export class Fleet {
   private square(heading: number): boolean {
     return Math.abs(wrap(heading * 2) - Math.round(wrap(heading * 2) / Math.PI) * Math.PI) < 0.02;
   }
+
+  private straight(path: readonly Point3[], s: number, axle: number): boolean {
+    const p = along(path, s, this.spot);
+    const [x, z, heading] = [p.x, p.z, p.heading];
+    const q = pose(path, s, axle, this.spot);
+    return Math.abs(wrap(q.heading - heading)) < 0.01 && Math.hypot(q.x - x, q.z - z) < 0.01;
+  }
 }
