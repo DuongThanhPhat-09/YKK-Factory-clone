@@ -48,3 +48,14 @@ export const eventDto = (e: ProductionEvent): FlowEventDto => ({
   type: e.type as FlowEventDto['type'],
   related: e.related ? e.related.split(',') : [],
 });
+
+export interface BatchQuery {
+  search?: string;
+  status?: string;
+  material?: string;
+  product?: string;
+  departmentId?: string;
+  /** Include batches that are used up, shipped or scrapped. */
+  all?: boolean;
+  limit?: number;
+}
