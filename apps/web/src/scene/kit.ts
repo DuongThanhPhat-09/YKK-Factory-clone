@@ -81,5 +81,6 @@ export class Builder {
     g.clearGroups();
     const c = new THREE.Color(color);
     const p = g.attributes['position']!;
+    const colors = new Float32Array(p.count * 3);
   }
 }
