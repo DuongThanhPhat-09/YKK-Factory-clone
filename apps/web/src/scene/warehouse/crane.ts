@@ -125,4 +125,14 @@ export class CraneClock {
   private target = 0;
   private rate = 0;
   private seen: unknown = null;
+
+  advance(live: WarehouseLive, dt: number, running: boolean): void {
+    if (live !== this.seen) {
+      this.seen = live;
+      this.target = live.crane.move + (live.crane.busy ? Math.min(0.999, live.crane.progress) : 0);
+      // First message, a new day, or too far behind.
+      if (!(this.at <= this.target && this.target - this.at < 4)) this.at = this.target;
+      this.rate = (this.target - this.at) / STEP;
+    }
+  }
 }
