@@ -65,3 +65,11 @@ function inputsOf(departmentId: string): string[] {
   return [...new Set(used)].filter((b) => !made.has(b));
 }
 const inputsByDept = new Map(DEPARTMENTS.map((d) => [d.id, inputsOf(d.id)]));
+
+/** Output per minute of the machines in working order that a department has at a stage. */
+function ownCapacity(e: SimulationEngine, departmentId: string, stageId: string): number {
+  return sumBy(
+    machinesOf.get(departmentId)!.filter((m) => m.stageId === stageId && !isDown(e.machine(m.id).status)),
+    (m) => m.idealRate,
+  );
+}
