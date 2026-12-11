@@ -234,4 +234,5 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
   useEffect(() => () => lamp.dispose(), [lamp]);
   const H = d.height;
   const slats = Math.ceil(H / SLAT);
+  const ph = H / SECTIONS;
 }
