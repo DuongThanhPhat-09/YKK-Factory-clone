@@ -83,4 +83,7 @@ function Kpis() {
     (s) => Object.values(s.live?.machines ?? {}).filter((m) => m.status === 'RUNNING').length,
   );
   const alarms = useLive((s) => s.live?.alarms.filter((a) => a.status === 'ACTIVE').length ?? 0);
+  const critical = useLive(
+    (s) => s.live?.alarms.some((a) => a.severity === 'CRITICAL' && a.status === 'ACTIVE') ?? false,
+  );
 }
