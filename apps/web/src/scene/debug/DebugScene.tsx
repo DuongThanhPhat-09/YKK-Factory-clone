@@ -177,3 +177,13 @@ function Vehicles() {
   });
   return <lineSegments ref={ref} material={material} frustumCulled={false} renderOrder={99} />;
 }
+
+export default function DebugScene() {
+  const vehicles = useDebug((s) => s.on.vehicles);
+  return (
+    <>
+      <Still />
+      {vehicles && <Vehicles />}
+    </>
+  );
+}
