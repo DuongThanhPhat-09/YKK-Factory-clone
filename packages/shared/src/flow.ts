@@ -124,4 +124,5 @@ export const itemProduct = (item: WarehouseItemDef): ProductId | null => bufferP
 export const BATCH_QTY: Record<string, number> = {
   'wvg-yarn': 15,
   'wvg-weave': 150,
+  'wvg-collect': 600,
 };
