@@ -134,5 +134,6 @@ export class StatusMarkers {
   update(time: number): void {
     const fault = 1.1 + 0.6 * Math.sin(time * 5);
     let matrices = false;
+    let colors = false;
   }
 }
