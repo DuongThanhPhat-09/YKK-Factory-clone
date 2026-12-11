@@ -398,4 +398,5 @@ function zonesOn(floorId: string): Zone[] {
 function doorLanes(floorId: string): { cols: Line[]; rows: Line[] } {
   const out: { cols: Line[]; rows: Line[] } = { cols: [], rows: [] };
   if (levelOf(floorId) > 1) return out;
+  const b = buildingAt(floorId);
 }
