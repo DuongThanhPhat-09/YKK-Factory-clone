@@ -79,4 +79,5 @@ export class StatusMarkers {
   private readonly posts: THREE.InstancedMesh[];
   private readonly lenses: THREE.InstancedMesh;
   private readonly strips: THREE.InstancedMesh;
+  private readonly shadows: THREE.InstancedMesh;
 }
