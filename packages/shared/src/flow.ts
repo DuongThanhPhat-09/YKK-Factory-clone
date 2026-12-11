@@ -36,3 +36,10 @@ export const MATERIAL_TYPES = [
 ] as const;
 export type MaterialType = (typeof MATERIAL_TYPES)[number];
 export type Unit = 'kg' | 'm' | 'pcs';
+
+export interface MaterialDef {
+  id: MaterialType;
+  name: string;
+  unit: Unit;
+  kind: 'raw' | 'intermediate' | 'finished';
+}
