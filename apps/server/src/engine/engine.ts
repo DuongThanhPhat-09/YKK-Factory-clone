@@ -456,5 +456,6 @@ export class SimulationEngine {
         }
       }
     }
+    m.load = safeDiv(busy * slow, dt);
   }
 }
