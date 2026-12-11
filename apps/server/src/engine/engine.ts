@@ -758,4 +758,13 @@ export class SimulationEngine {
       `${mode.text} (${def.id})`,
     );
   }
+
+  private warn(def: MachineDef, until: number | null): void {
+    const m = this.machine(def.id);
+    const w = PROFILES[def.type].warning;
+    m.fault = w;
+    m.until = until;
+    this.setStatus(def, 'WARNING', w.text);
+    this.raise(`warn:${def.id}`, w.code, def.id, def.departmentId, 'WARNING', `${w.text} (${def.id})`);
+  }
 }
