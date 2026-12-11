@@ -76,4 +76,5 @@ function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.Buff
 /** Direction arrows on the floor. They move only while goods are on their way along the link. */
 function Ribbons({ links, color }: { links: Link[]; color: string | null }) {
   const geometry = useMemo(() => ribbonGeometry(links, (l) => color ?? l.color), [links, color]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
 }
