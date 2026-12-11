@@ -48,4 +48,9 @@ export function Interior({ floor }: { floor: FloorDef }) {
   const machineOpen = useUi((s) => s.machineId !== null);
   const placements = useLive((s) => s.placements);
   const { width, depth } = b;
+
+  const floorMaterial = useMemo(() => {
+    const map = floorTexture(floor, width, depth, placements, quality === 'LOW' ? 1536 : 3072);
+    return new THREE.MeshStandardMaterial({ map, roughness: 0.5, metalness: 0.05, envMapIntensity: 0.7 });
+  }, [floor, width, depth, placements, quality]);
 }
