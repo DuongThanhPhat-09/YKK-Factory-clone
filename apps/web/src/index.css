@@ -44,3 +44,8 @@ input,
 textarea {
   color-scheme: dark;
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3a55 transparent;
+}
