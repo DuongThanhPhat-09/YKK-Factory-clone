@@ -315,3 +315,8 @@ describe('door faults, interlock and sensors', () => {
         reopened++;
         // Somebody came up to it during the tick: a quick one may even have gone through and on by its end.
         const { from, to } = live.window;
+        expect(
+          door.zones.some((z) => z.sense <= to && z.leave >= from),
+          DOORS[d]!.id,
+        ).toBe(true);
+      });
