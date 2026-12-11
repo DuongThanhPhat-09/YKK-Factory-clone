@@ -217,5 +217,7 @@ export class MachineBatch {
     const t = this.drives[i]!.time;
     const cycle = this.drives[i]!.work * (this.model.cycles ?? 1);
     const step = feedStep(phaseOf(cycle));
+    // Wrapped to keep shader precision on long runs.
+    this.scroll.array[i] = t % 900;
   }
 }
