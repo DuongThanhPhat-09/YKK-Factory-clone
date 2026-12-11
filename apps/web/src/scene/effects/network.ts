@@ -75,4 +75,8 @@ export function feeds(from: string, to: string): boolean {
     return STAGES.filter((s) => stages.has(s.id)).flatMap((s) => s.recipes);
   };
   const made = new Set(recipes(from).map((r) => r.output));
+  for (const w of WAREHOUSES)
+    for (const i of w.items)
+      if (i.source.kind === 'buffer' && i.sink.kind === 'buffer' && made.has(i.source.buffer))
+        made.add(i.sink.buffer);
 }
