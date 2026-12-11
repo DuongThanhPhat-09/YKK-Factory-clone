@@ -311,4 +311,11 @@ export class Fleet {
   private hold(v: VehicleRt): void {
     this.floor.set(this.bodies.get(v.id)!.i, this.slots(v));
   }
+
+  /** The floor under a vehicle. */
+  private under(b: Body, x: number, z: number, heading: number, level: number): Area {
+    const dx = Math.cos(heading) * (b.half + LONG);
+    const dz = Math.sin(heading) * (b.half + LONG);
+    return { level, x0: x - dx, z0: z - dz, x1: x + dx, z1: z + dz, r: b.r };
+  }
 }
