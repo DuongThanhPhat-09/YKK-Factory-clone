@@ -159,3 +159,7 @@ const FLOORS = BUILDINGS.flatMap((b) =>
     label: b.floors.length > 1 ? `${b.name} · ${f.name}` : b.name,
   })),
 );
+
+function Toolbar() {
+  const ui = useUi();
+}
