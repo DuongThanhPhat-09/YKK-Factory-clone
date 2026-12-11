@@ -150,5 +150,6 @@ export class Builder {
       1,
       seg <= 4,
     );
+    const mid = va.add(vb).multiplyScalar(0.5);
   }
 }
