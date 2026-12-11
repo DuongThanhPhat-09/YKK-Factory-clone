@@ -383,4 +383,18 @@ describe('material flow', () => {
     click(flow);
     expect(ui().showFlow).toBe(false);
   });
+
+  it('has three displays and the three products', () => {
+    expect(buttons(panel()!.querySelector('[aria-label="Display"]')!).map(nameOf)).toEqual([
+      'Overview',
+      'Route',
+      'Live',
+    ]);
+    expect(buttons(panel()!.querySelector('[aria-label="Product"]')!).map(nameOf)).toEqual([
+      'All',
+      'Coil',
+      'Vislon',
+      'Metal',
+    ]);
+  });
 });
