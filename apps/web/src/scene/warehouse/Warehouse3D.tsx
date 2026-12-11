@@ -81,4 +81,13 @@ function rackParts(w: WarehouseDef) {
     b.body('#b8352f', [0.3, 0.4, 0.3], [0, 0.35, z], 0.04); // end stops
     b.box('paint', BLUE, [0.12, h + 0.5, 0.12], [0, h / 2, z + Math.sign(z) * 0.3]);
   }
+  // transfer stations: roller beds, side guides, photo eyes
+  for (const s of [-1, 1]) {
+    b.rollerBed(s * RACK_X, len / 2 + 0.15, len / 2 + 2.75, 0.8, 1.35);
+    for (const e of [-1, 1])
+      b.box('paint', '#dba91b', [0.05, 0.1, 2.6], [s * RACK_X + e * 0.72, 0.9, len / 2 + 1.45]);
+    b.box('dark', '#20262e', [0.08, 0.2, 0.08], [s * RACK_X + 0.76, 1.0, len / 2 + 2.5]);
+    b.motor(s * RACK_X + 0.2, 0.4, len / 2 + 1.5, 'x', 0.8);
+    b.hazard([1.35, 0.08, 0.02], [s * RACK_X, 0.55, len / 2 + 2.78]);
+  }
 }
