@@ -100,3 +100,5 @@ export function onDock(n: number, i: number): Point3 {
   const [dx, dy, dz] = stackSpot(i, STACK);
   return [x + dx, 0.14 + dy, z + dz];
 }
+
+const inputs = new Map<string, MaterialType[]>();
