@@ -312,3 +312,4 @@ describe('door faults, interlock and sensors', () => {
       e.flow.fleet.clearTrails();
       live.doors.forEach((door, d) => {
         if (prev[d] !== 'CLOSING' || door.state === 'CLOSING' || door.state === 'CLOSED') return;
+        reopened++;
