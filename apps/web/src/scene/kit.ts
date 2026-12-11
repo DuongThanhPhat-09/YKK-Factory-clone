@@ -79,5 +79,6 @@ export class Builder {
     for (const name of Object.keys(g.attributes))
       if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name);
     g.clearGroups();
+    const c = new THREE.Color(color);
   }
 }
