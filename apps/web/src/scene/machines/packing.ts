@@ -35,3 +35,8 @@ const openCarton = (b: Builder, filled: boolean) => {
   }
   if (filled) b.body('#c7d6e2', [0.28, 0.07, 0.34], [0, 0.075, 0], 0.03);
 };
+
+/** Web inspection: tape or chain crosses a lit table under a scanning camera. */
+export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: string): MachineModel {
+  const lanes = [-0.36, 0, 0.36];
+}
