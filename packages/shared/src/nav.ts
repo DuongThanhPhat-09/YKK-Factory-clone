@@ -1149,5 +1149,6 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     walk(lift.queue);
     finish(cur);
     const [qx, qz] = worldOf(to, lift.queue);
+    const [gx, gz] = worldOf(to, lift.gate);
   };
 }
