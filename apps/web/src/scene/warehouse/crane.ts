@@ -123,4 +123,5 @@ export class CraneClock {
   move: CraneMove | null = null;
   p = 1;
   private target = 0;
+  private rate = 0;
 }
