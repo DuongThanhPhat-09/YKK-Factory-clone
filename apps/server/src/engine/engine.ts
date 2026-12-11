@@ -1075,4 +1075,15 @@ export class SimulationEngine {
     s.mods = s.mods.filter((m) => m.until > s.t);
     if (s.scenario && s.scenario.endsAt <= s.t) s.scenario = null;
   }
+
+  // ---------------------------------------------------------------- read models
+
+  /** Rolling-window counters (last 60 simulated minutes). */
+  window(id: string, buckets = WINDOW_BUCKETS): Counters {
+    const m = this.machine(id);
+    const c = newCounters();
+    for (const b of m.win.slice(-buckets)) addCounters(c, b);
+    addCounters(c, m.cur);
+    return c;
+  }
 }
