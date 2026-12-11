@@ -90,3 +90,5 @@ export const URGENT_M = 40;
 /** Minutes of waiting after which a better timetable is looked for. */
 const HURRY_MIN = 0.25;
 const HURRY_TRIES = 1;
+/** Minutes stuck before a vehicle moves a little way straight on, and how far it tries. */
+const NUDGE_MIN = 3;
