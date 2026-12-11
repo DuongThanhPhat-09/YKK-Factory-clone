@@ -778,5 +778,6 @@ export class Fleet {
         this.sample();
       }
     }
+    for (const v of this.all) this.describe(v, dt, pace);
   }
 }
