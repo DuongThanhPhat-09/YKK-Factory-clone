@@ -1256,6 +1256,7 @@ export class Fleet {
         // Too close to stop: its plan stands, if the door leaves it room.
         const close =
           last?.kind === 'drive' &&
+          this.crossingsOf(v, last).some((c) => c.door === d && c.enter <= cut.time + 1e-9);
           this.crossingsOf(v, last).some((c) => c.door === d && c.enter <= cut.time + 1e-9)
         )
           continue;
