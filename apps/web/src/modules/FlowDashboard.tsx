@@ -126,3 +126,52 @@ function FlowRate({ data }: { data: FlowSample[] }) {
     </Card>
   );
 }
+
+function Table({ data }: { data: FlowSample[] }) {
+  return (
+    <Card title="Samples">
+      <div className="max-h-96 overflow-auto">
+        <table className="tnum w-full text-right text-xs">
+          <thead className="sticky top-0 bg-panel text-ink-3">
+            <tr>
+              {[
+                'Time',
+                'Raw kg',
+                'WIP',
+                'Finished pcs',
+                'Transfers',
+                'Processing',
+                'Waiting',
+                'Blocked',
+                'Shortages',
+                'Pcs/min',
+                'Bottleneck',
+              ].map((h) => (
+                <th key={h} className="py-1.5 pl-3 font-medium first:pl-0 first:text-left">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {[...data].reverse().map((s) => (
+              <tr key={s.t} className="border-t border-line/60">
+                <td className="py-1 text-left">{formatSimTime(s.t)}</td>
+                <td>{num(s.rawKg)}</td>
+                <td>{s.wipBatches}</td>
+                <td>{num(s.finishedPcs)}</td>
+                <td>{s.activeTransfers}</td>
+                <td>{s.processing}</td>
+                <td>{s.waiting}</td>
+                <td>{s.blockedMachines}</td>
+                <td>{s.shortages}</td>
+                <td>{num(s.throughput)}</td>
+                <td className="pl-3">{s.bottleneck?.stage ?? 'None'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
+  );
+}
