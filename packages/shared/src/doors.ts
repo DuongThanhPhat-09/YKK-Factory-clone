@@ -60,3 +60,4 @@ export function doorClearance(d: DoorDef, open: number): Clearance {
       width: Math.min(DOOR_WIDTH, 2 * Math.max(0, t * SLIDE_TRAVEL - SLIDE_OVERLAP)),
       height: d.height,
     };
+  if (d.kind === 'ROLLING') return { width: DOOR_WIDTH, height: t * d.height };
