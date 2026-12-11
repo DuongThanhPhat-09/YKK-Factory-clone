@@ -72,4 +72,13 @@ export const STATUS: Record<MachineStatus, { label: string; icon: LucideIcon }> 
 
 export function StatusIcon({ status, size = 14 }: { status: MachineStatus; size?: number }) {
   const { label, icon: Icon } = STATUS[status];
+  return (
+    <Icon
+      size={size}
+      role="img"
+      aria-label={label}
+      className="shrink-0 transition-colors duration-300"
+      style={{ color: STATUS_COLORS[status] }}
+    />
+  );
 }
