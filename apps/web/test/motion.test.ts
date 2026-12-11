@@ -519,3 +519,5 @@ describe('loom', () => {
           [place(back!, k, t, [0, 0, 0]), place(back!, k, t, [0, 0, WARP.eye - WARP.lease + EYE_LAP])],
           [place(front!, k, t, [0, 0, 0]), place(front!, k, t, [0, 0, WARP.eye - WARP.fell - EYE_LAP])],
         ] as const;
+        for (const [a, b] of segs) {
+          const p = new THREE.Vector3();
