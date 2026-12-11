@@ -12,3 +12,4 @@ import {
   DOOR_WIDTH,
   doorToScene,
   doorTravel,
+  DOORS,
