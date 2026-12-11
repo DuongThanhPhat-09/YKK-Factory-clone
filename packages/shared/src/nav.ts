@@ -1093,3 +1093,10 @@ export function planRefuge(
     places,
   );
 }
+
+const localRounds = (floorId: string, list: RouteOptions['avoid'] = []): Round[] => {
+  const b = buildingAt(floorId);
+  return list
+    .filter((o) => o.level === levelOf(floorId))
+    .map((o) => ({ x: o.x - b.position[0], z: o.z - b.position[1], r: o.r }));
+};
