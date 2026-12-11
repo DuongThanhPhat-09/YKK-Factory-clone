@@ -147,6 +147,7 @@ const round3 = (n: number) => Math.round(n * 1000) / 1000;
 const zoneOf = (c: Crossing, v: string): DoorZone => ({
   v,
   sense: round4(c.sense),
+  enter: round4(c.enter),
 const round4 = (n: number) => Math.round(n * 10000) / 10000;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
