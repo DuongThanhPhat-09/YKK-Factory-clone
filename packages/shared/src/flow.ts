@@ -676,4 +676,5 @@ export interface FlowLive {
   /** Simulated transport time that the message begins at, and that it reaches. */
   window: { from: number; to: number };
   lifts: LiftLive[];
+  doors: DoorLive[];
 }
