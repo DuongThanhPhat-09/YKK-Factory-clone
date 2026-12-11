@@ -415,4 +415,6 @@ export interface VehicleLive {
    * timetables, so that it is drawn right on its way at any time. Empty if it stood still all the time.
    */
   motion: MotionPiece[];
+  /** Containers on board over that time: t, n, t, n, ... between which the number changes evenly. Empty if it did not change. */
+  cargo: number[];
 }
