@@ -96,3 +96,5 @@ function beyond(path: readonly Point3[], s: number, out: Spot): Spot {
   out.z = 2 * end[2] - out.z;
   return out;
 }
+
+const front: Spot = newSpot();
