@@ -6,8 +6,6 @@ import {
   fleetById,
   floorHeightOf,
   HANDLING_MIN,
-  LIFT_BOARD_MIN,
-  LIFT_DOOR_MIN,
   LIFT_MIN,
   LIFT_TOTAL_MIN,
   LIFTS,
