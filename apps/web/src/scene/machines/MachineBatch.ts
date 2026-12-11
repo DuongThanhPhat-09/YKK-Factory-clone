@@ -149,5 +149,6 @@ export class MachineBatch {
       this.hasWeb = true;
     }
     const m = new THREE.InstancedMesh(geometry, MATERIALS[p.surface], count);
+    m.castShadow = castsShadow(p.surface);
   }
 }
