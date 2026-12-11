@@ -70,3 +70,8 @@ describe('door walls', () => {
     for (const d of DOORS) {
       const b = buildingById.get(d.buildingId)!;
       const faces = storeyFaces(b, 1);
+      // The face on the door's side: its geometry has a gap in its foot where the door is.
+      const hit = faces.slice(0, 4).filter(({ geometry, position, rotation }) => {
+        const m = new THREE.Matrix4()
+          .makeRotationY(rotation[1])
+          .setPosition(position[0] + b.position[0], 0, position[2] + b.position[1]);
