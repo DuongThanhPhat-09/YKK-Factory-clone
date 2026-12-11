@@ -92,6 +92,7 @@ function DoorRows() {
           min={0}
           max={100}
           step={25}
+          disabled={!doorHold}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
