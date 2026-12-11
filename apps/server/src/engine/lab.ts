@@ -47,4 +47,5 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
   const start: Record<string, Counters> = {};
   for (const m of MACHINES) start[m.id] = { ...engine.machine(m.id).tot };
   const shipped0 = s.shippedTotal;
+  const alarms0 = s.alarmsRaised;
 }
