@@ -44,3 +44,13 @@ export function standCount(id: string): number {
   const w = PROFILES[machineById.get(id)!.type].footprint[0];
   return Math.min(6, Math.max(4, Math.floor((w + 1.4) / STAND.pitch)));
 }
+
+/** Middle of a stand, floor-local. 0 is for output, the next ones for input; -1 for rejects. */
+export function standSpot(id: string, k: number, places?: PlacementMap): Point2 {
+  const r = footprintRect(placeOf(id, places));
+  if (!isStore(id)) return [r.x1 - 0.6 - k * STAND.pitch, r.z1 + 0.1 + STAND.depth / 2];
+  // Beyond the roller beds at the end of the racks: in on the left, out on the right.
+  const cx = (r.x0 + r.x1) / 2;
+  const z = r.z1 + 0.95 + STAND.depth / 2;
+  return k <= 0 ? [cx + 2.35 - k * STAND.pitch, z] : [cx - 2.9 + (k - 1) * STAND.pitch, z];
+}
