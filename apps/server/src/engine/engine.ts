@@ -204,5 +204,6 @@ export class SimulationEngine {
     for (const { machineId, x, z, rotation } of moved.sort((a, b) => (a.machineId < b.machineId ? -1 : 1)))
       next[machineId] = { machineId, x, z, rotation };
     if (JSON.stringify(next) === JSON.stringify(this.state.layout ?? {})) return;
+    this.state.layout = next;
   }
 }
