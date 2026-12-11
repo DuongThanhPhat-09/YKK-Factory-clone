@@ -518,4 +518,10 @@ export async function buildApp(
     );
     return applyLayout();
   });
+
+  // ------------------------------------------------------------ vehicles
+  app.get('/api/vehicles', async () => ({
+    vehicles: runtime.engine.flow.fleet.live(),
+    routes: runtime.engine.flow.fleet.routes(),
+  }));
 }
