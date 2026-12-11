@@ -116,3 +116,7 @@ const TEETH = `
   float lane = smoothstep(.36, .40, vWeb.y) * (1. - smoothstep(.60, .64, vWeb.y));
   float tooth = lane * mix(.75, step(.42, fract(vWeb.x / .05)), clamp(1.4 - fw * 2.5 / .05, 0., 1.));
   diffuseColor.rgb *= 1. - .22 * ${band(0.4, 0, 0.06)} * (1. - lane);`;
+
+export const MATERIALS: Record<Surface, THREE.Material> = {
+  paint: patch(std({ roughness: 0.46, metalness: 0.08 }), worn('paint', 1.7, 0.1, 0.26)),
+};
