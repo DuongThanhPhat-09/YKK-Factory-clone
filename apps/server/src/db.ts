@@ -37,3 +37,74 @@ function chunks<T>(list: T[]): T[][] {
   for (let i = 0; i < list.length; i += CHUNK) out.push(list.slice(i, i + CHUNK));
   return out;
 }
+
+/** Static plant structure. Idempotent, keeps user-edited layouts and routes. */
+export async function seedStructure(db: Db): Promise<void> {
+  await db.$transaction(
+    async (tx) => {
+      await tx.factory.upsert({
+        where: { id: 'YNT' },
+        create: {
+          id: 'YNT',
+          name: 'YKK Nhon Trach (conceptual)',
+          location: 'Nhon Trach, Dong Nai, Vietnam',
+          disclaimer: DISCLAIMER,
+        },
+        update: {},
+      });
+      for (const b of BUILDINGS) {
+        await tx.building.upsert({
+          where: { id: b.id },
+          create: { id: b.id, factoryId: 'YNT', name: b.name, focus: b.focus },
+          update: { focus: b.focus },
+        });
+        for (const f of b.floors) {
+          await tx.floor.upsert({
+            where: { id: f.id },
+            create: { id: f.id, buildingId: b.id, level: f.level, name: f.name },
+            update: {},
+          });
+        }
+      }
+      for (const d of DEPARTMENTS) {
+        const data = { floorId: d.floorId, name: d.name, unit: d.unit, source: d.source };
+        await tx.department.upsert({ where: { id: d.id }, create: { id: d.id, ...data }, update: data });
+      }
+      for (const l of LINES) await tx.productionLine.upsert({ where: { id: l.id }, create: l, update: l });
+      for (const m of MACHINES) {
+        const { x, z, rotation, ...data } = m;
+        await tx.machine.upsert({ where: { id: m.id }, create: data, update: data });
+        await tx.factoryLayout.upsert({
+          where: { machineId: m.id },
+          create: { machineId: m.id, x, z, rotation },
+          update: {},
+        });
+      }
+      // Default coordinates may change between releases; only user-edited ones are kept.
+      for (const m of MACHINES) {
+        await tx.factoryLayout.updateMany({
+          where: { machineId: m.id, isCustom: false },
+          data: { x: m.x, z: m.z, rotation: m.rotation },
+        });
+      }
+      for (const r of DEFAULT_ROUTES) {
+        const data = {
+          name: r.name,
+          disclaimer: r.disclaimer,
+          definition: JSON.stringify({ streams: r.streams, tail: r.tail, color: r.color }),
+        };
+        await tx.productRoute.upsert({ where: { id: r.id }, create: { id: r.id, ...data }, update: {} });
+      }
+      for (const s of SCENARIOS) {
+        const data = { name: s.name, description: s.description, definition: JSON.stringify(s) };
+        await tx.simulationScenario.upsert({
+          where: { id: s.id },
+          create: { id: s.id, ...data },
+          update: data,
+        });
+      }
+      await seedFlow(tx);
+    },
+    { timeout: 60_000 },
+  );
+}
