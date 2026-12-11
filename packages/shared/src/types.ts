@@ -303,3 +303,13 @@ export interface ScenarioResultSide {
   departments: Record<string, number>;
   series: { t: number; packed: number }[];
 }
+
+export interface ScenarioResult {
+  id: string;
+  scenarioId: string;
+  params: Record<string, number | string>;
+  horizonMin: number;
+  startMinute: number;
+  baseline: ScenarioResultSide;
+  scenario: ScenarioResultSide;
+}
