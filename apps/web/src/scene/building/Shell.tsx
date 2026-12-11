@@ -128,3 +128,8 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
     b.box('metal', '#7f8a96', [0.04, 1.2, 0.05], [-h + 1.4 + (i * step) / 2, TRUSS_Y - 0.65, 0.72]);
   return b.build();
 }
+
+/** Roof structure and lights, seen when the camera is down among the machines. */
+function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
+  const s = new Builder();
+}
