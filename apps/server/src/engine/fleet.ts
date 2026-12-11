@@ -416,7 +416,7 @@ export class Fleet {
         // Held for as long as the vehicle is on that part of the way: on until the gate is shut, off from when it opens.
         const ph = liftPhases(step.path);
         for (const a of this.liftWay(b, step.path, 'BOARD')) add(a, step.t0, step.t0 + ph.shut);
-        for (const a of this.liftWay(b, step.path, 'LEAVE')) add(a, step.t1 - on, step.t1);
+        for (const a of this.liftWay(b, step.path, 'LEAVE')) add(a, step.t0 + ph.open, step.t1);
         rest(end.at, end.heading, step.t1 - on, until);
       } else rest(end.at, end.heading, step.t0, until);
     });
