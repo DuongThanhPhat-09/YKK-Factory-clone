@@ -430,5 +430,6 @@ export class SimulationEngine {
     const candidates = this.warehouseCandidates(w, rt);
     rt.queue = candidates.length;
     m.load = 0;
+    if (m.status === 'FAULT' || m.status === 'MAINTENANCE' || m.status === 'OFFLINE') return;
   }
 }
