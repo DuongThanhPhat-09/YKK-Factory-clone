@@ -13,3 +13,10 @@ export interface VehicleModel {
   radius: number;
   wheels: WheelDef[];
 }
+
+const four = (x0: number, x1: number, z: number): WheelDef[] => [
+  { x: x0, z },
+  { x: x0, z: -z },
+  { x: x1, z },
+  { x: x1, z: -z },
+];
