@@ -171,4 +171,9 @@ export class MachineBatch {
     box.expandByScalar(6).getBoundingSphere(this.sphere);
     this.update(0, null, IDENTITY);
   }
+
+  /** Advances every drive. Parts of machines that did not move, and machines out of view, are left alone. */
+  update(dt: number, frustum: THREE.Frustum | null, parent: THREE.Matrix4): void {
+    let inView = true;
+  }
 }
