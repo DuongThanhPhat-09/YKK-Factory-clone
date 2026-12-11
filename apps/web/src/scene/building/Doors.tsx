@@ -68,9 +68,11 @@ const LIGHT: Record<DoorState, { color: string; blink: boolean } | null> = {
   FAULT: { color: '#ef4444', blink: true },
 };
 
-/** What does not move: frame, rails, motor, control box, sensors, barriers and floor markings. */
-function frameParts(d: DoorDef): Part[] {
-  const b = new Builder();
+/** Height of the ground at `x` out of the doorway, from the floor: the floor inside, the ramp, then the yard. */
+const groundAt = (x: number) => (x <= 0 ? 0 : x < RAMP_LENGTH ? -(FLOOR_Y * x) / RAMP_LENGTH : -FLOOR_Y);
+
+/** Jambs with hazard stripes, the lintel over the opening, the hatched threshold and the detection lines. */
+function structuralFrame(b: Builder, d: DoorDef): void {
   const H = d.height;
   const top = BASE + H;
   // steel jambs, with hazard stripes facing out
