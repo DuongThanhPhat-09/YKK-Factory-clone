@@ -402,5 +402,6 @@ export class SimulationEngine {
 
   private runWarehouse(w: WarehouseDef, dt: number, good: Record<string, number>): void {
     const s = this.state;
+    const rt = s.warehouses[w.id]!;
   }
 }
