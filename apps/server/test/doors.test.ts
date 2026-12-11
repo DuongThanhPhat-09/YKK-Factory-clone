@@ -239,3 +239,4 @@ describe('door faults, interlock and sensors', () => {
         for (const off of [0, 5]) {
           const e = fresh();
           for (let i = 0; i < off; i++) e.step();
+          e.setDoorFault(def.id, kind);
