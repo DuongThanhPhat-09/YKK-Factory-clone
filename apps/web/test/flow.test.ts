@@ -638,4 +638,11 @@ describe('traceability graph', () => {
     expect(traceColumns(nodes, 'back').map((c) => c.level)).toEqual([-1, 0]);
     expect(traceColumns(nodes, 'forward').map((c) => c.level)).toEqual([0, 1]);
   });
+
+  it('says how many batches it leaves out, and keeps every material', () => {
+    const [before] = traceColumns(nodes, 'both');
+    expect(before!.shown.length + before!.more).toBe(31);
+    expect(before!.more).toBeGreaterThan(0);
+    expect(before!.shown.some((n) => n.batch.material === 'SLIDER')).toBe(true);
+  });
 });
