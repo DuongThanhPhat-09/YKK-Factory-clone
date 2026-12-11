@@ -144,4 +144,11 @@ export function shaftParts(front: readonly [number, number], above: number | nul
     b.body('#39424d', [1.5, 0.5, 0.9], [0, CAGE + 1.55, 0], 0.08, 'dark');
     b.motor(0, CAGE + 1.5, 0.6, 'x', 1);
   }
+  for (const s of [-1, 1])
+    b.box(
+      'metal',
+      '#aeb9c4',
+      [0.08, height - 0.2, 0.08],
+      [-fx * (h - 0.03) + fz * s * 0.9, (height - 0.2) / 2, -fz * (h - 0.03) + fx * s * 0.9],
+    );
 }
