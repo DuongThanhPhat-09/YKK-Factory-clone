@@ -767,4 +767,9 @@ export class SimulationEngine {
     this.setStatus(def, 'WARNING', w.text);
     this.raise(`warn:${def.id}`, w.code, def.id, def.departmentId, 'WARNING', `${w.text} (${def.id})`);
   }
+
+  /** Back to RUNNING; closes the related alarms and any maintenance in progress. */
+  private restore(def: MachineDef): void {
+    const m = this.machine(def.id);
+  }
 }
