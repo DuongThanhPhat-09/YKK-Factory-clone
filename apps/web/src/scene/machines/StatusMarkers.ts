@@ -163,5 +163,6 @@ export class StatusMarkers {
     m.makeScale(off, off, off)
       .setPosition(beacon[0], beacon[1] + 0.08 + LENS[status] * 0.13, beacon[2])
       .premultiply(base);
+    this.lenses.setMatrixAt(i, m);
   }
 }
