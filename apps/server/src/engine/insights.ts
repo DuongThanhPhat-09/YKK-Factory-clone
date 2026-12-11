@@ -13,3 +13,5 @@ import {
 } from '@twin/shared';
 import type { SimulationEngine } from './engine';
 import { addCounters, type Counters, newCounters } from './state';
+
+const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
