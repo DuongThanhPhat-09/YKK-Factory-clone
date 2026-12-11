@@ -220,4 +220,8 @@ export class Playback {
     const { from, to } = part.window;
     return from + ((to - from) * Math.min(this.at, part.samples)) / part.samples;
   }
+
+  private pose(dt: number): void {
+    const part = this.queue[0];
+  }
 }
