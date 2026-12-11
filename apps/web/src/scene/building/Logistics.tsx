@@ -21,3 +21,5 @@ import { motions, playback } from '../flow/FlowGoods';
 import { onFloor } from '../flow/where';
 import { Builder, type Part, range } from '../kit';
 import { Parts } from '../Parts';
+
+export const LANE_ROOF = 4.6;
