@@ -219,5 +219,6 @@ class GoodsField {
     if (!at) drawnAt.set(batchId, (at = new THREE.Vector3()));
     at.set(x, y, z);
     if (this.n >= MARKS) return;
+    pose(x, y, z, angle, 0);
   }
 }
