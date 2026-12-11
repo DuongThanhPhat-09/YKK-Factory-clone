@@ -297,4 +297,8 @@ export function ProductRoutes() {
   const chosen = useUi((s) => s.route);
   const { data } = useResource<ProductRouteDto[]>('/routes');
   const net = useMemo(() => (data ? buildNetwork(data) : null), [data]);
+  const lit = useMemo(
+    () => net?.hops.filter((h) => !chosen || h.products.includes(chosen)) ?? [],
+    [net, chosen],
+  );
 }
