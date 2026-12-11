@@ -914,5 +914,6 @@ export class Fleet {
     const body = this.bodies.get(v.id)!;
     const r = body.r - PAD + 0.02;
     const side = body.r - PAD;
+    const close = { ...body, half: body.half - Math.sqrt(r * r - side * side), r, turn: body.turn - 0.02 };
   }
 }
