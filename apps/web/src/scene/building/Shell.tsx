@@ -20,4 +20,15 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
   const h = len / 2;
   const clear = (x: number, half: number) =>
     door === null || Math.abs(x - door) > DOOR_WIDTH / 2 + 0.3 + half;
+  /** Runs along the wall, except across the doorway. */
+  const run = (color: string, y: number, z: number, hh: number, t: number) => {
+    const spans: [number, number][] =
+      door === null
+        ? [[-h, h]]
+        : [
+            [-h, door - DOOR_WIDTH / 2 - 0.2],
+            [door + DOOR_WIDTH / 2 + 0.2, h],
+          ];
+    for (const [x0, x1] of spans) b.box('paint', color, [x1 - x0, hh, t], [(x0 + x1) / 2, y, z]);
+  };
 }
