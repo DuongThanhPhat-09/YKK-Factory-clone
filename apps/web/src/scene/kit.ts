@@ -561,4 +561,16 @@ export class Builder {
     );
     return this;
   }
+  /** Ladder standing at `pos`, climbing to `top`, rungs along x. */
+  ladder(pos: V3, top: number, width = 0.5): this {
+    for (const s of [-1, 1])
+      this.rod(
+        'paint',
+        '#e0ad1e',
+        0.025,
+        [pos[0] + (s * width) / 2, pos[1], pos[2]],
+        [pos[0] + (s * width) / 2, top, pos[2]],
+        8,
+      );
+  }
 }
