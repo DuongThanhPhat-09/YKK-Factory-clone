@@ -17,3 +17,5 @@ export const AISLE: Record<string, { z: number; x0: number; x1: number }> = {
   'F3-1': { z: 11, x0: -27, x1: 16 },
   'F3-2': { z: 12, x0: -20, x1: 27 },
 };
+
+const FONT = '"Inter Variable", Arial, sans-serif';
