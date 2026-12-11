@@ -514,6 +514,7 @@ describe('lifts', () => {
       expect(ph.total).toBeCloseTo(LIFT_TOTAL_MIN, 9);
       expect(liftTopSpeed(path)).toBeLessThanOrEqual(VEHICLES[type].speed);
       const dt = 0.0005;
+      let top = 0;
 });
 
 describe('who carries what', () => {
