@@ -28,3 +28,6 @@ export function pressStroke(p: number): number {
 
 /** Conveyors and dials advance one place while the tool is clear. */
 export const feedStep = (p: number): number => during(p, PRESS.feed, 1);
+
+/** Rotating shaft. */
+export const shaftAngle = (time: number, speed: number): number => (time * speed) % (Math.PI * 2);
