@@ -1295,3 +1295,5 @@ function pickFreeSlot(rt: WarehouseRt): number {
   rt.rng = r.state;
   return free[Math.floor(r.value * free.length)]!;
 }
+
+export { HEADLINE_DEPARTMENT };
