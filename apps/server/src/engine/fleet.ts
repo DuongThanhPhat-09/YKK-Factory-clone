@@ -678,5 +678,6 @@ export class Fleet {
     steps: StepRt[] | null,
   ): StepRt[] | null {
     if (steps && this.past) return steps;
+    const spot = steps && this.worstWait(steps);
   }
 }
