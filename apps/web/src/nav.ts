@@ -56,4 +56,13 @@ export const SECTIONS: SectionDef[] = [
       { id: 'events', label: 'Events', icon: List },
     ],
   },
+  {
+    id: 'logistics',
+    label: 'Logistics',
+    icon: Truck,
+    pages: [
+      { id: 'logistics', label: 'Fleet', icon: Route },
+      { id: 'warehouse', label: 'Storage', icon: Warehouse },
+    ],
+  },
 ];
