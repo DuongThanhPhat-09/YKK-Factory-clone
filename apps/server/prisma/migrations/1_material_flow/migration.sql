@@ -58,3 +58,13 @@ CREATE TABLE "MaterialBatch" (
     "createdMinute" REAL NOT NULL,
     "updatedMinute" REAL NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "BatchLink" (
+    "parentId" TEXT NOT NULL,
+    "childId" TEXT NOT NULL,
+    "quantity" REAL NOT NULL,
+    "simMinute" REAL NOT NULL,
+
+    PRIMARY KEY ("parentId", "childId")
+);
