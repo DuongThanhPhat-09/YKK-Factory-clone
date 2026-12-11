@@ -317,3 +317,8 @@ export async function saveSnapshot(db: Db, engine: SimulationEngine): Promise<vo
     db.materialInventory.createMany({ data: stock }),
   ]);
 }
+
+export async function loadSnapshot(db: Db): Promise<string | null> {
+  const run = await db.simulationRun.findUnique({ where: { id: LIVE_RUN } });
+  return run?.snapshot ?? null;
+}
