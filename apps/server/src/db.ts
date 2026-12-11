@@ -196,4 +196,49 @@ export async function persistEvents(db: Db, e: EngineEvents): Promise<void> {
   const downtime = [...e.downtime.values()];
   const tasks = [...e.tasks.values()];
   const cycle = new Map(MACHINES.map((m) => [m.id, 1 / m.idealRate]));
+  await db.$transaction(
+    async (tx) => {
+      for (const c of chunks(e.buckets)) {
+        await tx.productionRecord.createMany({
+          data: c.map((b) => ({
+            machineId: b.machineId,
+            simMinute: b.simMinute,
+            plannedMin: b.counters.planned,
+            operatingMin: b.counters.operating,
+            downtimeMin: b.counters.downtime,
+            idleMin: b.counters.idle,
+            idealCycleMin: cycle.get(b.machineId)!,
+            totalCount: b.counters.total,
+            goodCount: b.counters.good,
+            energyKwh: b.counters.energy,
+          })),
+        });
+        await tx.sensorReading.createMany({
+          data: c.map((b) => ({
+            machineId: b.machineId,
+            simMinute: b.simMinute,
+            temperature: b.temperature,
+            vibration: b.vibration,
+            power: b.power,
+          })),
+        });
+      }
+      for (const c of chunks(e.states)) await tx.machineState.createMany({ data: c });
+      for (const c of chunks(e.movements)) await tx.warehouseMovement.createMany({ data: c });
+      for (const c of chunks(alarms)) {
+        await tx.alarm.deleteMany({ where: { id: { in: c.map((x) => x.id) } } });
+        await tx.alarm.createMany({ data: c });
+      }
+      for (const c of chunks(downtime)) {
+        await tx.downtimeEvent.deleteMany({ where: { id: { in: c.map((x) => x.id) } } });
+        await tx.downtimeEvent.createMany({ data: c });
+      }
+      for (const c of chunks(tasks)) {
+        await tx.maintenanceTask.deleteMany({ where: { id: { in: c.map((x) => x.id) } } });
+        await tx.maintenanceTask.createMany({ data: c });
+      }
+      await persistFlow(tx, e);
+    },
+    { timeout: 60_000 },
+  );
 }
