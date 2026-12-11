@@ -545,3 +545,9 @@ describe('loom', () => {
       expect(Math.abs(place(heddles, 0, open, [0, 0, 0]).y - (WARP.y - 0.07))).toBeCloseTo(SHED_AMP, 6);
       expect(angle(reed, open).x).toBeCloseTo(-(reed.motion as { amp: number }).amp, 6);
       expect(angle(needle, open).y).toBeCloseTo(-(needle.motion as { amp: number }).amp, 6);
+      expect(angle(needle, beat).y).toBeCloseTo((needle.motion as { amp: number }).amp, 6);
+    }
+  });
+
+  it('turns its rollers with the web they carry, without slipping', () => {
+    const spins = model.moving.filter((p) => p.motion.kind === 'spin');
