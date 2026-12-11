@@ -25,3 +25,6 @@ import { BUCKET_MIN, WINDOW_BUCKETS } from './state';
 
 const fmtRate = (n: number) => (n < 10 ? n.toFixed(1) : Math.round(n).toString());
 const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
+
+/** Share of a department's machines that must wait before it counts as starved or blocked. */
+const IDLE_SHARE = 1 / 3;
