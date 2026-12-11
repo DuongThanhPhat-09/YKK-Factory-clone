@@ -301,4 +301,5 @@ export async function buildApp(
       take: 100,
     }),
   );
+  app.get('/api/warehouses', async () => WAREHOUSES);
 }
