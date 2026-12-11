@@ -812,5 +812,24 @@ export class SimulationEngine {
       } else if (m.status !== 'IDLE') this.clear(key);
     }
     if (Math.abs(s.t % 1) > 1e-9) return;
+    for (const w of WAREHOUSES) {
+      for (const item of w.items) {
+        if (item.source.kind !== 'supplier') continue;
+        const n = palletCount(s.warehouses[w.id]!, item.id);
+        const key = `stock:${item.id}`;
+        if (n <= 2 && !s.alarms[key])
+          this.flow.log('INVENTORY_SHORTAGE', { machineId: w.machineId, note: `Low stock: ${item.name}` });
+        if (n <= 2)
+          this.raise(
+            key,
+            'STOCK-LOW',
+            w.machineId,
+            w.id,
+            n === 0 ? 'CRITICAL' : 'WARNING',
+            `Low stock: ${item.name} (${n} pallets left)`,
+          );
+        else if (n >= 5) this.clear(key);
+      }
+    }
   }
 }
