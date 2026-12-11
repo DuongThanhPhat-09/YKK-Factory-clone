@@ -325,3 +325,20 @@ export interface AnalyticsPoint {
   energy: number;
   defectRate: number;
 }
+
+export interface AnalyticsDto {
+  scope: { type: string; id: string; name: string };
+  rangeMin: number;
+  kpis: KpiSet;
+  series: AnalyticsPoint[];
+  downtime: { category: string; minutes: number; events: number }[];
+  statusCounts: Record<MachineStatus, number>;
+  byDepartment: {
+    id: string;
+    name: string;
+    unit: string;
+    output: number;
+    target: number;
+    achievement: number;
+  }[];
+}
