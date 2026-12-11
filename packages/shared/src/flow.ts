@@ -34,3 +34,4 @@ export const MATERIAL_TYPES = [
   'INSPECTED_ZIPPER',
   'PACKAGED_ZIPPER',
 ] as const;
+export type MaterialType = (typeof MATERIAL_TYPES)[number];
