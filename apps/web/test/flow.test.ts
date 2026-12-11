@@ -340,4 +340,10 @@ describe('playback', () => {
     containers: 4,
   };
   const id = 'CART-F2-2-1';
+  /** Drives 3 m, round a sharp corner and 1 m on, in a quarter of a minute: what the server sends. */
+  const way: Point3[] = [
+    [1, 8.25, 0],
+    [4, 8.25, 0],
+    [4, 8.25, 3],
+  ];
 });
