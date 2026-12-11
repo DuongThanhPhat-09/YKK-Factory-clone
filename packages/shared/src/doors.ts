@@ -135,3 +135,5 @@ export interface Hole {
 /** Holes in one wall of a building, on one storey. Doors are on the ground floor only. */
 export function holesIn(buildingId: BuildingId, level: number, side: WallSide): Hole[] {
   if (level !== 1) return [];
+  return DOORS.filter((d) => d.buildingId === buildingId && d.side === side).map((d) => ({
+    door: d.id,
