@@ -91,3 +91,13 @@ const loose = (f: (b: Builder) => unknown): Part[] => {
   f(b);
   return b.build();
 };
+
+export function moving(
+  at: V3 | V3[],
+  motion: Motion,
+  f: (b: Builder) => unknown,
+  { stagger = 0, jitter = 0 } = {},
+): MovingPart {
+  const pivots = (Array.isArray(at[0]) ? at : [at]) as V3[];
+  return { at: pivots, motion, parts: loose(f), stagger, jitter };
+}
