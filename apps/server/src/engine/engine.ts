@@ -572,5 +572,6 @@ export class SimulationEngine {
     const wear = (100 - m.health) / 100;
 
     let tempTarget = AMBIENT + (p.nominalTemp - AMBIENT) * (active ? 0.45 + 0.55 * load : 0.2);
+    let vibTarget = active ? p.nominalVib * (0.4 + 0.6 * load) * (1 + wear * 0.6) : 0;
   }
 }
