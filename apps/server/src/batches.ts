@@ -85,3 +85,12 @@ export async function findBatches(db: Db, q: BatchQuery): Promise<BatchPage> {
   ]);
   return { total, batches: rows.map(fromRow) };
 }
+
+/** Everything that went into a batch, or everything made from it. */
+async function trace(
+  db: Db,
+  id: string,
+  direction: 'back' | 'forward',
+): Promise<{ levels: Map<string, number>; links: TraceLink[]; truncated: boolean }> {
+  const levels = new Map<string, number>();
+}
