@@ -139,6 +139,7 @@ function motorHousing(b: Builder, d: DoorDef): void {
     // Holds the wound curtain: round the drum, as far as it reaches when fully open.
     // Kept inside the wall: its outer face just behind the wall plane.
     const [cx, cy] = drumAt(H);
+    const box = rollingHousing(H);
     for (const x of [0.32, -0.42]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
       b.box(
