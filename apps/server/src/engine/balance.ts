@@ -54,3 +54,13 @@ const storedFrom = new Map(
     w.items.flatMap((i) => (i.source.kind === 'buffer' ? [[i.source.buffer, { w, item: i }] as const] : [])),
   ),
 );
+
+/** Buffers a department takes from others: inputs of its stages that none of its stages make. */
+function inputsOf(departmentId: string): string[] {
+  const stages = new Set(machinesOf.get(departmentId)!.map((m) => m.stageId));
+  const made = new Set(STAGES.filter((s) => stages.has(s.id)).flatMap((s) => s.recipes.map((r) => r.output)));
+  const used = STAGES.filter((s) => stages.has(s.id)).flatMap((s) =>
+    s.recipes.flatMap((r) => r.inputs.map((i) => i.buffer)),
+  );
+  return [...new Set(used)].filter((b) => !made.has(b));
+}
