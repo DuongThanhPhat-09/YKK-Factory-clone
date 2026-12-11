@@ -195,3 +195,7 @@ describe('camera', () => {
     expect(viewFor({ ...s, entered: null, preset: 'free' }, {})).toBeNull();
   });
 });
+
+describe('material flow', () => {
+  const net = buildNetwork(DEFAULT_ROUTES);
+});
