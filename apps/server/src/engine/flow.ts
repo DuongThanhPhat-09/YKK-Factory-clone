@@ -595,5 +595,6 @@ export class FlowLedger {
   accepts(tr: TransportRt): boolean {
     if (tr.to === 'DOCK') return true;
     const batch = this.get(tr.batch);
+    const buffer = batch.buf!;
   }
 }
