@@ -1699,5 +1699,10 @@ export class Fleet {
         return set('WAITING', 'Waiting for the door');
       }
     }
+    if (step?.kind === 'drive') {
+      const left = step.knots.at(-1)![1] - distanceAt(step.knots, now);
+      if (left < 12 && next?.kind === 'work') return set('WAITING', 'Queueing');
+      if (left < 12 && next?.kind === 'lift') return set('WAITING', 'Waiting for the lift');
+    }
   }
 }
