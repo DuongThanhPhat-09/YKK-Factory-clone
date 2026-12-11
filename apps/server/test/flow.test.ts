@@ -566,4 +566,15 @@ describe('repeatability', () => {
     for (let i = 0; i < 100; i++) for (let k = 0; k < 5; k++) b.step();
     expect(JSON.stringify(a.state)).toBe(JSON.stringify(b.state));
   });
+
+  it('a what-if copy reaches the same state without recording events', () => {
+    const a = fresh();
+    const b = warm.clone(false);
+    a.runFor(60);
+    b.runFor(60);
+    expect(JSON.stringify(a.state)).toBe(JSON.stringify(b.state));
+    const ev = b.drainEvents();
+    expect(ev.flow).toEqual([]);
+    expect(ev.batches.size).toBe(0);
+  });
 });
