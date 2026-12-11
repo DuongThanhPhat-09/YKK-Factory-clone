@@ -92,3 +92,13 @@ function through(e: SimulationEngine, k: number): Map<string, number> {
         if (c.door === k && c.leave > e.state.flow.clock) out.set(`${v.id} ${c.enter}`, c.leave);
   return out;
 }
+
+describe('automatic doors', () => {
+  it('are open before a vehicle reaches the doorway, stay open while it passes, and let one through at a time', () => {
+    const e = fresh();
+    const seen = watch(e, 240);
+    expect(seen.inside).toBeGreaterThan(200);
+    expect(seen.notOpen).toBe(0);
+    expect(seen.shared).toBe(0);
+  });
+});
