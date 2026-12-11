@@ -324,3 +324,16 @@ export interface EngineState {
   layout?: PlacementMap;
   flow: FlowRt;
 }
+
+export interface JobRow {
+  id: string;
+  machineId: string;
+  stageId: string;
+  batchId: string;
+  status: 'PROCESSING' | 'COMPLETED';
+  quantity: number;
+  good: number;
+  rejected: number;
+  startMinute: number;
+  endMinute: number | null;
+}
