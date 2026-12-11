@@ -230,3 +230,6 @@ describe('door clearance', () => {
         if (d.kind === 'SLIDING') {
           const gap = 2 * (Math.abs(slidingLeafAt(1, t)) - SLIDE_LEAF / 2);
           expect(c.width).toBeLessThanOrEqual(Math.max(0, gap) + 1e-9);
+          expect(c.height).toBe(d.height);
+        } else if (d.kind === 'ROLLING') {
+          expect(c.height).toBeCloseTo(rollingSlat(0, t, d.height).y, 9);
