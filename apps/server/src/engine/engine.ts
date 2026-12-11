@@ -651,5 +651,6 @@ export class SimulationEngine {
     if (m.status === status && m.reason === reason) return;
     const s = this.state;
     const changed = m.status !== status;
+    const before = m.status;
   }
 }
