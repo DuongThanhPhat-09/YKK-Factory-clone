@@ -726,5 +726,6 @@ export class SimulationEngine {
     };
     s.alarms[key] = alarm;
     s.alarmsRaised++;
+    this.events.alarms.set(alarm.id, { ...alarm });
   }
 }
