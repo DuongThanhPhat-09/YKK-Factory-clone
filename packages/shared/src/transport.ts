@@ -25,3 +25,10 @@ export function stopPlace(id: string, side: 'in' | 'out', places?: PlacementMap)
 /** Floor-local point where material is handed over, in front of a machine. */
 export const handover = (id: string, side: 'in' | 'out', places?: PlacementMap): Point2 =>
   standSpot(id, side === 'out' ? 0 : 1, places);
+
+export function transportMode(from: string, to: string): TransportMode {
+  if (to === 'DOCK') return 'DOCK';
+  const a = machineById.get(from)!;
+  const b = machineById.get(to)!;
+  return a.buildingId !== b.buildingId ? 'YARD' : a.floorId !== b.floorId ? 'LIFT' : 'CART';
+}
