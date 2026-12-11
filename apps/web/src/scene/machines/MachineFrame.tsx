@@ -10,3 +10,5 @@ import type { Part } from '../kit';
 import { Label } from '../Label';
 import { MODEL_OVERRIDES } from './index';
 import { BoxOutline, Outline } from './Outline';
+
+const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
