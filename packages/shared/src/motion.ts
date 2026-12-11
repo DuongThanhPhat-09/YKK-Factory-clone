@@ -149,6 +149,10 @@ export function smoothDistance(knots: readonly Knot[], t: number, w: number): nu
 
 export type RidePhase = 'BOARDING' | 'MOVING' | 'LEAVING';
 
+/** When each part of a ride ends, in minutes from its start, and how far the vehicle drives on and off. */
+export interface LiftPhases {
+  /** On the platform, then the gate is shut. */
+  board: number;
 /**
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
