@@ -601,5 +601,6 @@ export class FlowLedger {
       tr.held = full;
       this.move(batch, full || tr.note ? 'BLOCKED' : 'IN_TRANSIT');
     }
+    return !full;
   }
 }
