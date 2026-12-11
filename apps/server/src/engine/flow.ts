@@ -166,5 +166,6 @@ export class FlowLedger {
 
   private create(x: NewBatch, parents: { batch: string; qty: number }[] = []): BatchRt {
     const t = this.s.t;
+    const year = simTimeToIso(t).slice(0, 4);
   }
 }
