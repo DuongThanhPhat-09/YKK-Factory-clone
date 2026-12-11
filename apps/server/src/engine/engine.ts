@@ -687,5 +687,17 @@ export class SimulationEngine {
               ? 'Blocked downstream'
               : 'Material shortage'
             : null;
+    if (category) {
+      const ev = {
+        id: `DT-${s.seq++}`,
+        machineId: def.id,
+        category,
+        reason: reason ?? category,
+        startMinute: s.t,
+        endMinute: null,
+      };
+      s.downtime[def.id] = ev;
+      if (status !== 'IDLE') this.events.downtime.set(ev.id, { ...ev });
+    }
   }
 }
