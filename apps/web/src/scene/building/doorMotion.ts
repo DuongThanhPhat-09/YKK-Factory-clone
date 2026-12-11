@@ -99,3 +99,4 @@ export function sectionalPoses(travel: number, height: number): Pose2[] {
   const ph = height / SECTIONS;
   const out: Pose2[] = [];
   let p = travel * (height + SECTIONAL_OVERTRAVEL);
+  let [x, y] = trackAt(p, height);
