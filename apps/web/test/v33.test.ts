@@ -90,4 +90,15 @@ describe('doors as shown', () => {
     }
     expect(seen).toEqual(['OPENING', 'OPEN', 'CLOSING', 'CLOSED']);
   });
+
+  it('hold still while the simulation is paused, and show a fault as a fault', () => {
+    const pb = new Playback();
+    pb.receive(message(0, 0.25, [door('CLOSED', [], 0)]), 0);
+    pb.receive(message(0.25, 0.5, [door('FAULT', [0.25, 0.4, 0.5, 0.4], 0.4)]), 0);
+    pb.tick(0, 0.1, true);
+    const open = pb.doorOpen(0);
+    for (let k = 0; k < 20; k++) pb.tick(0, 0.1, false);
+    expect(pb.doorOpen(0)).toBe(open);
+    expect(pb.doorState(0)).toBe('FAULT');
+  });
 });
