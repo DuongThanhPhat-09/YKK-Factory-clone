@@ -105,3 +105,13 @@ const one = (id: string, name: string, inputs: [string, number][], output: strin
   name,
   recipes: [{ weight: 1, inputs: inputs.map(([buffer, perUnit]) => ({ buffer, perUnit })), output }],
 });
+
+const perProduct = (
+  id: string,
+  name: string,
+  make: (p: ProductId) => Omit<Recipe, 'weight' | 'productId'>,
+): StageDef => ({
+  id,
+  name,
+  recipes: PRODUCTS.map((p) => ({ productId: p.id, weight: p.mix, ...make(p.id) })),
+});
