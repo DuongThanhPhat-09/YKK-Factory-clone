@@ -659,5 +659,10 @@ export class SimulationEngine {
     m.statusSince = s.t;
     this.events.states.push({ machineId: def.id, simMinute: s.t, status, reason });
     const job = this.flow.job(def.id);
+    const note = {
+      machineId: def.id,
+      batch: job ? this.flow.get(job.out) : null,
+      ...(reason ? { note: reason } : {}),
+    };
   }
 }
