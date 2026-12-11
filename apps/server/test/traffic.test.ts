@@ -282,4 +282,8 @@ describe('collisions', () => {
   it('never happen', () => {
     expect(watch(fresh(), 480)).toBe(0);
   });
+
+  it('never happen at five times the speed', () => {
+    expect(watch(fresh(), 240, 5)).toBe(0);
+  });
 });
