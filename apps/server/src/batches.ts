@@ -94,4 +94,5 @@ async function trace(
 ): Promise<{ levels: Map<string, number>; links: TraceLink[]; truncated: boolean }> {
   const levels = new Map<string, number>();
   const links: TraceLink[] = [];
+  let layer = [id];
 }
