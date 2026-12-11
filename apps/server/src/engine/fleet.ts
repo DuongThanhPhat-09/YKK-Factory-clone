@@ -1687,5 +1687,6 @@ export class Fleet {
     if (step?.kind === 'turn' || v.speed > 0.1) return set('MOVING');
     const next = v.steps.find((x) => x.t0 > now);
     if (v.trip && !this.due(v, 'UNLOAD') && this.transport(v).held) return set('WAITING', 'Destination full');
+    if (!next && !step && v.waited > JAM_MIN) return set('BLOCKED', NO_WAY);
   }
 }
