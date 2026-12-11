@@ -240,3 +240,4 @@ describe('door faults, interlock and sensors', () => {
           const e = fresh();
           for (let i = 0; i < off; i++) e.step();
           e.setDoorFault(def.id, kind);
+          flowLive(e);
