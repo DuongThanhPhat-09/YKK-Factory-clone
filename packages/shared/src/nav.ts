@@ -997,3 +997,12 @@ function onGround(line: Point2[]): Point3[] {
 }
 
 const ORDER: BuildingId[] = ['F1', 'F2', 'F3'];
+
+/** The door through which to leave the yard. */
+function doorFrom(a: Place, target: BuildingId): DoorDef {
+  const dock = doorOf('F3', 'south');
+  if (a.z > dock.z - 1) return dock;
+  // Between two buildings: into the one on the way.
+  const east = ORDER.findIndex((b) => buildingById.get(b)!.position[0] > a.x);
+  return ORDER.indexOf(target) >= east ? doorOf(ORDER[east]!, 'west') : doorOf(ORDER[east - 1]!, 'east');
+}
