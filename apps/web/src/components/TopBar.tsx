@@ -148,3 +148,7 @@ function Reset({ disabled }: { disabled: boolean }) {
     </Popover>
   );
 }
+
+export function TopBar() {
+  const connection = useLive((s) => s.connection);
+}
