@@ -204,3 +204,8 @@ interface Start {
   /** It need not stop there. */
   rolling?: boolean;
 }
+
+type Task =
+  | { kind: 'go'; to: Place; goal: Goal }
+  | { kind: 'work'; what: 'LOAD' | 'UNLOAD'; tr: string; goal: Goal }
+  | { kind: 'stay'; min: number; goal: Goal };
