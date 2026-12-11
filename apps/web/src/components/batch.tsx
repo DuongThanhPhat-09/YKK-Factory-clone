@@ -107,4 +107,19 @@ const select = 'field py-1 text-xs';
 export function FlowFilters({ search = true }: { search?: boolean }) {
   const f = useUi((s) => s.flowFilter);
   const set = useUi((s) => s.setFlowFilter);
+  const pick = <K extends keyof FlowFilter>(key: K, label: string, options: [string, string][]) => (
+    <select
+      aria-label={label}
+      className={select}
+      value={f[key] ?? ''}
+      onChange={(e) => set({ [key]: e.target.value || null })}
+    >
+      <option value="">{label}</option>
+      {options.map(([v, name]) => (
+        <option key={v} value={v}>
+          {name}
+        </option>
+      ))}
+    </select>
+  );
 }
