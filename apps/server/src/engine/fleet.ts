@@ -1156,5 +1156,6 @@ export class Fleet {
     const d = this.doors.findIndex((x) => x.id === id);
     if (d < 0) return false;
     const door = this.doors[d]!;
+    door.fault = fault;
   }
 }
