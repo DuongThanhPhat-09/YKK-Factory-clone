@@ -503,5 +503,6 @@ export class SimulationEngine {
         }
       }
     }
+    return out.sort((a, b) => b.urgency - a.urgency || a.item.id.localeCompare(b.item.id));
   }
 }
