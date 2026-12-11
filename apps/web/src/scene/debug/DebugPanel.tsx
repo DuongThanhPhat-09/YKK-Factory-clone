@@ -34,6 +34,8 @@ function DoorRows() {
   const [, tick] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => tick((n) => n + 1), 250);
+    return () => clearInterval(timer);
+  }, []);
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
