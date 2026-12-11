@@ -211,4 +211,8 @@ function queueOf(
   const most = sumBy(stage.recipes, (r) =>
     Math.min(...r.inputs.map((i) => bufferById.get(i.buffer)!.capacity / i.perUnit)),
   );
+  const speed = sumBy(
+    MACHINES.filter((m) => m.stageId === stage.id),
+    (m) => (isDown(e.machine(m.id).status) ? 0 : m.idealRate),
+  );
 }
