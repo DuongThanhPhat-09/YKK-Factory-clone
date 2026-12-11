@@ -203,16 +203,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
 /** Everything of a door that does not move. */
 export function staticParts(d: DoorDef): Part[] {
   const b = new Builder();
-      b.box('metal', '#7c8794', [0.12, H, 0.08], [FACE, BASE + H / 2, s * (W / 2 + 0.02)]);
-    if (d.kind === 'ROLLING') {
-      // drum housing with the motor on its end
-      b.body('#59636f', [0.62, 0.62, W + 0.5], [FACE - 0.18, top + 0.34, 0], 0.08);
-      b.motor(FACE - 0.18, top + 0.34, W / 2 + 0.45, 'z', 0.6);
-    } else {
-      // curved and horizontal tracks under the ceiling, a torsion spring shaft and the opener
-      for (const s of [-1, 1]) {
-        const z = s * (W / 2 + 0.02);
-        const pts = range(7).map((i): [number, number, number] => {
+  structuralFrame(b, d);
           const a = (i / 6) * (Math.PI / 2);
           return [FACE - TRACK_R * (1 - Math.cos(a)), top + TRACK_R * Math.sin(a), z];
         });
