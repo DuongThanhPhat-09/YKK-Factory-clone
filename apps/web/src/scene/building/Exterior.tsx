@@ -181,3 +181,18 @@ function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
 }
 
 const steamGeometry = new THREE.PlaneGeometry(2.6, 2.6);
+const steamMaterial = new THREE.MeshBasicMaterial({
+  color: '#dfe6ec',
+  transparent: true,
+  opacity: 0.16,
+  depthWrite: false,
+  map: canvasTexture(64, 64, (c) => {
+    c.clearRect(0, 0, 64, 64);
+    const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.5, 'rgba(255,255,255,.45)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 64, 64);
+  }),
+});
