@@ -73,3 +73,25 @@ beforeAll(() => {
   warm.runFor(30);
   warm.drainEvents();
 });
+
+beforeEach(async () => {
+  engine = warm.clone();
+  sent.length = 0;
+  vi.stubGlobal('fetch', (path: string, init?: { method?: string; body?: string }) => {
+    if (init?.method !== 'POST') return new Promise(() => undefined);
+    const body = JSON.parse(init.body ?? '{}') as Record<string, unknown>;
+    sent.push({ path, body });
+    const id = /machines\/([^/]+)\/actions/.exec(path)?.[1];
+    if (id && body.action === 'recover') engine.recoverMachine(id);
+    if (id && body.action === 'fail') engine.failMachine(id);
+    return Promise.resolve(new Response('{}', { status: 200 }));
+  });
+  localStorage.clear();
+  useUi.setState(pristine, true);
+  useToasts.setState({ list: [] });
+  host = document.createElement('div');
+  document.body.append(host);
+  root = createRoot(host);
+  publish();
+  await act(async () => root.render(<App />));
+});
