@@ -643,4 +643,10 @@ export class SimulationEngine {
   private sample(): void {
     this.events.samples.push(takeSample(this));
   }
+
+  // ---------------------------------------------------------------- status & alarms
+
+  private setStatus(def: MachineDef, status: MachineStatus, reason: string | null): void {
+    const m = this.machine(def.id);
+  }
 }
