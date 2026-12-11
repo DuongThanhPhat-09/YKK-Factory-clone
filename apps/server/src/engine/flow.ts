@@ -321,5 +321,6 @@ export class FlowLedger {
     const add = (id: string | null, q: number) => {
       if (id && queued.has(id)) queued.set(id, queued.get(id)! + q);
     };
+    for (const id of this.f.lots[buffer]!) add(this.f.batches[id]!.at, this.f.batches[id]!.qty);
   }
 }
