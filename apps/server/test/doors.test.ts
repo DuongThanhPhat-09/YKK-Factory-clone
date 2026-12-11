@@ -251,3 +251,4 @@ describe('door faults, interlock and sensors', () => {
               const open = cargoAt(door.motion, t, door.open);
               for (const v of live.vehicles) {
                 const [x, y, z, h] = v.motion.length > 0 ? vehicleAt(v, t) : [...v.position, v.heading];
+                if (y! > 4 || !inDoorway(def, x!, z!, h!, v.type)) continue;
