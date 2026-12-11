@@ -370,4 +370,69 @@ export function Goods() {
   );
   const built = useRef<unknown[]>([]);
   const places = useRef<Stands | null>(null);
+
+  useFrame(({ clock }, rawDt) => {
+    const { live, placements } = useLive.getState();
+    const { entered, floorId, showFlow, flowMode, flowFilter, route } = useUi.getState();
+    if (!live) return;
+    const now = clock.elapsedTime;
+    playback.receive(live.flow, now);
+    playback.tick(now, Math.min(rawDt, 0.1), simRunning());
+    const flow = playback.shown!;
+    const live3d = showFlow && flowMode === 'live';
+    const inside = entered !== null && floorId !== null;
+    // The product route highlights; the live view filters.
+    const filter = !showFlow
+      ? NO_FILTER
+      : flowMode === 'live'
+        ? flowFilter
+        : { ...NO_FILTER, product: route };
+    const far = !inside && showFlow;
+    const key = [flow, playback.playing, placements, floorId, inside, showFlow, flowMode, flowFilter, route];
+    const same = key.every((v, i) => v === built.current[i]);
+
+    if (!same) {
+      built.current = key;
+      field.clear();
+      const { goods, stands } = standing(flow, placements, (b) => matches(b, filter), playback.handled());
+      places.current = stands;
+      for (const s of goods) {
+        const visible = s.floorId === null || (inside ? s.floorId === floorId : live3d);
+        // From afar, what stands inside a building is only marked.
+        if (visible) putStanding(field, s, inside || s.floorId === null, far);
+      }
+      putFurniture(field, inside ? floorId : null, placements, stands);
+      field.markFixed();
+    } else field.rewind();
+
+    for (const v of live.flow.vehicles) {
+      const m = motions.get(v.id);
+      if (!m) continue;
+      // Out of doors, on the open floor, or inside a building that is shown as a plan.
+      const visible = inTheOpen(m) || (inside ? onFloor(m, floorId) : live3d);
+      if (visible) vehicleMatrix.copy(field.vehicle(v.type, m));
+      for (const c of m.loads) {
+        const batch = {
+          id: c.batchId,
+          material: c.material,
+          product: c.product,
+          status: 'IN_TRANSIT' as const,
+          departmentId: null,
+        };
+        const shown =
+          matches(batch, { ...filter, departmentId: null }) &&
+          (!filter.departmentId || [c.from, c.to].some((id) => departmentOf(id) === filter.departmentId));
+        if (!shown) continue;
+        const at = floorIdOf(c.unloading ? c.to : c.from);
+        const stand = at === null || (inside ? at === floorId : live3d);
+        putCargo(field, v.type, m, c, places.current!, vehicleMatrix, { vehicle: visible, stand });
+        if (!visible || c.aboard === 0) continue;
+        const k = far ? FAR_SCALE : 1;
+        const [l, w] = VEHICLES[v.type].size;
+        const color = categoryColor(c.material, v.status === 'BLOCKED' ? 'BLOCKED' : 'IN_TRANSIT');
+        field.mark(c.batchId, m.x, m.y, m.z, -m.heading, [l * k, 1.1, w * k], color);
+      }
+    }
+    field.finish(showFlow);
+  });
 }
