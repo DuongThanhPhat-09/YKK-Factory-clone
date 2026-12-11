@@ -245,4 +245,11 @@ const lawnColor = new THREE.Color(LAWN);
 
 function GroundTone() {
   const k = useRef(1);
+  useFrame((_, dt) => {
+    const dark = useUi.getState().entered !== null ? uniforms.uNight.value : 0;
+    k.current += (1 - dark * 0.8 - k.current) * Math.min(1, dt * 4);
+    groundMaterial.color.setScalar(k.current);
+    crownMaterial.color.setScalar(k.current);
+    lawnMaterial.color.copy(lawnColor).multiplyScalar(k.current);
+  });
 }
