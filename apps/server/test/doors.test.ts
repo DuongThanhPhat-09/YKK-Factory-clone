@@ -278,3 +278,4 @@ describe('door faults, interlock and sensors', () => {
             expect(ids.has(id)).toBe(true);
             seen[zone]++;
             const key = `${DOORS[d]!.id} ${id}`;
+            const was = order.get(key) ?? [];
