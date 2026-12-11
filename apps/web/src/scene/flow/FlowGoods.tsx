@@ -357,3 +357,8 @@ function putCargo(
 
 const floorIdOf = (id: string | null) => (id ? (machineById.get(id)?.floorId ?? null) : null);
 const departmentOf = (id: string | null) => (id ? machineById.get(id)?.departmentId : undefined);
+
+/** Every visible batch and vehicle, drawn from what the server reports. Nothing here moves by itself. */
+export function Goods() {
+  const field = useMemo(() => new GoodsField(), []);
+}
