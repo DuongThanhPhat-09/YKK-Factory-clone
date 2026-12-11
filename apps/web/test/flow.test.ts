@@ -69,3 +69,11 @@ const batch = (id: string, p: Partial<BatchDto> = {}): BatchDto => ({
 const flowOf = (batches: BatchDto[], machines: FlowLive['machines']) =>
   ({ batches, machines, transports: [], vehicles: [] }) as unknown as FlowLive;
 const standing = (...args: Parameters<typeof place>) => place(...args).goods;
+const queue = (waiting: string[], job: FlowLive['machines'][string]['job'] = null) => ({
+  state: 'PROCESSING' as const,
+  job,
+  waiting,
+  capacity: 10,
+  length: waiting.length,
+  coverMin: 0,
+});
