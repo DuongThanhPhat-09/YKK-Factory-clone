@@ -169,3 +169,15 @@ export const newLifts = (): LiftRt[] =>
     phase: 'IDLE',
     use: 0,
   }));
+
+/** Splits a batch into loads that fit the vehicle. */
+export const newTrips = (
+  tr: Pick<TransportRt, 'mode'>,
+  mat: Parameters<typeof containersFor>[0],
+  qty: number,
+) =>
+  splitLoad(Math.max(1, containersFor(mat, qty)), capacityOf(vehicleFor(tr.mode))).map((n): TripRt => ({
+    n,
+    vehicle: null,
+    state: 'WAITING',
+  }));
