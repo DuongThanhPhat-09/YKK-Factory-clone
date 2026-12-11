@@ -7,6 +7,7 @@ import {
   type DoorDef,
   DOORS,
   type FloorDef,
+  SLIDE_LEAF,
 import { type BuildingDef, DOOR_WIDTH, type DoorDef, DOORS, type FloorDef } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
