@@ -79,5 +79,8 @@ export default function LayoutEditor() {
         setPlacements(await api<MachinePlacement[]>(`/layout?floorId=${floorId}`, { method: 'DELETE' })),
       'Floor reset',
     );
+    setEdits((x) =>
+      Object.fromEntries(Object.entries(x).filter(([id]) => machineById.get(id)!.floorId !== floorId)),
+    );
   };
 }
