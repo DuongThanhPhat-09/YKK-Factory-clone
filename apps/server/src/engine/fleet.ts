@@ -254,4 +254,6 @@ export class Fleet {
   private readonly crossed = new WeakMap<StepRt, Crossing[]>();
   /** Crossings of all vehicles that are not over, worked out when timetables change. */
   private crossings: (Crossing & { v: VehicleRt })[] = [];
+  /** Vehicles that stand in a doorway, by door. */
+  private standing_ = new Map<number, string>();
 }
