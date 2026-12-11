@@ -591,4 +591,15 @@ export async function buildApp(
       return result;
     },
   );
+  app.post<{ Params: Params; Body: { params?: Record<string, unknown> } }>(
+    '/api/scenarios/:id/apply',
+    async (req) => {
+      const def = scenarioById.get(req.params.id);
+      if (!def) throw new SimulationError('Unknown scenario', 404);
+      runtime.engine.applyScenario(def.id, def.name, normalizeParams(def, req.body?.params ?? {}));
+      runtime.running = true;
+      await runtime.commit();
+      return { scenario: runtime.engine.state.scenario, department: departmentById.get(def.departmentId) };
+    },
+  );
 }
