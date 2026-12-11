@@ -995,4 +995,10 @@ export class SimulationEngine {
       }
     }
   }
+
+  // ---------------------------------------------------------------- scenarios
+
+  applyScenario(id: string, name: string, params: Record<string, number | string>): void {
+    this.clearScenario();
+  }
 }
