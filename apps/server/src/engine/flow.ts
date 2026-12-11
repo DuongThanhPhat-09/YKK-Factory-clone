@@ -518,5 +518,6 @@ export class FlowLedger {
       job.inputs.map((i) => ({ batch: i.batch, qty: (i.qty * rejected) / job.qty })),
     );
     this.f.rejects.push({ id: bad.id, until: this.s.t + REJECT_SHOWN_MIN });
+    this.log('QUALITY_REJECTED', { machineId: def.id, batch: bad, related: [out.id] });
   }
 }
