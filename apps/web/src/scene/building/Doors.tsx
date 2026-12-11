@@ -316,6 +316,7 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
             ref={(x) => {
               leaves.current[i] = x;
             }}
+            position={[FACE, 0, slidingLeafAt(s, 0)]}
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
     const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
