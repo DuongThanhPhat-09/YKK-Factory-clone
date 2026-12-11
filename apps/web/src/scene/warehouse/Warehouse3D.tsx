@@ -194,4 +194,5 @@ function Storage({ w }: { w: WarehouseDef }) {
   const loads = useRef<THREE.InstancedMesh>(null);
   const pallets = useRef<THREE.InstancedMesh>(null);
   const mast = useRef<THREE.Group>(null);
+  const carriage = useRef<THREE.Group>(null);
 }
