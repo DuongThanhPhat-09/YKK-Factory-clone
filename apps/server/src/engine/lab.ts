@@ -29,4 +29,5 @@ export function compareScenario(
   const baselineEngine = live.clone(false);
   baselineEngine.clearScenario();
   const scenarioEngine = baselineEngine.clone(false);
+  scenarioEngine.applyScenario(def.id, def.name, params);
 }
