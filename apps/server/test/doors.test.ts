@@ -191,7 +191,7 @@ describe('automatic doors', () => {
     expect(() => e.setDoorFault('NOPE', 'MOTOR_FAILURE')).toThrow('Unknown door');
     expect(() => e.setDoorFault('F1-E', null)).toThrow('in service');
     e.setDoorFault('F1-E', 'MOTOR_FAILURE');
-    expect(() => e.setDoorFault('F1-E', true)).toThrow('already');
+    expect(() => e.setDoorFault('F1-E', 'MOTOR_FAILURE')).toThrow('already');
   });
 
   it('run the same way every time', () => {
