@@ -577,5 +577,8 @@ export class SimulationEngine {
       if (p.warning.sensor === 'temperature') tempTarget = p.warnTemp * 1.06;
       else vibTarget = p.warnVib * 1.12;
     }
+    if (m.status === 'FAULT' && m.fault?.category === 'Thermal' && this.state.t - m.statusSince < 6) {
+      tempTarget = p.warnTemp * 1.12;
+    }
   }
 }
