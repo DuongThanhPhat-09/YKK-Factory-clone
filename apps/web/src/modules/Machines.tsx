@@ -38,4 +38,41 @@ export default function Machines() {
     d,
     list: MACHINES.filter((m) => m.departmentId === d.id && (only === 'ALL' || status.get(m.id) === only)),
   })).filter((g) => g.list.length > 0);
+  return (
+    <Page
+      title="Machines"
+      right={
+        <Segments<MachineStatus | 'ALL'>
+          label="Status"
+          value={only}
+          options={[
+            { id: 'ALL', label: 'All', badge: MACHINES.length },
+            ...MACHINE_STATUSES.map((s) => ({
+              id: s,
+              label: STATUS[s].label,
+              icon: STATUS[s].icon,
+              badge: count(s),
+            })),
+          ]}
+          onPick={setOnly}
+        />
+      }
+    >
+      <div className="grid gap-4 lg:grid-cols-2">
+        {groups.map(({ d, list }) => (
+          <section key={d.id} aria-label={d.name}>
+            <h3 className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-ink-2">
+              <i className="h-3 w-1 rounded-full" style={{ background: d.color }} /> {d.name}
+            </h3>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(168px,1fr))] gap-2">
+              {list.map((m) => (
+                <Tile key={m.id} m={m} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      {groups.length === 0 && <Empty>None</Empty>}
+    </Page>
+  );
 }
