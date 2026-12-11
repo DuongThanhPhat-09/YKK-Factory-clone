@@ -398,4 +398,5 @@ export function coilFormer(): MachineModel {
  */
 export function metalElement(): MachineModel {
   const tz = 0.45;
+  const px = 0.35;
 }
