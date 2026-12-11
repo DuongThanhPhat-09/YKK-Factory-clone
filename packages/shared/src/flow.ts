@@ -307,3 +307,4 @@ export const BATCH_STATUSES = [
   'REJECTED',
   'BLOCKED',
 ] as const;
+export type BatchStatus = (typeof BATCH_STATUSES)[number];
