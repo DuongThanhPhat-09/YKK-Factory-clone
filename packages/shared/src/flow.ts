@@ -454,3 +454,18 @@ export type LiftPhase = 'IDLE' | 'CALLED' | 'BOARDING' | 'MOVING' | 'LEAVING';
  * from the door card; it stays where it is, and no vehicle is sent through it.
  */
 export type DoorState = 'CLOSED' | 'OPENING' | 'OPEN' | 'CLOSING' | 'BLOCKED' | 'FAULT';
+
+export interface DoorLive {
+  id: string;
+  state: DoorState;
+  /** How far open, 0..1. */
+  open: number;
+  /** Vehicle passing or about to pass. */
+  vehicleId: string | null;
+  /** Vehicles waiting in front of it. */
+  queue: number;
+  /** Opening over the time of the message: t, open, t, open, ... between which it changes evenly. */
+  motion: number[];
+  /** Vehicles through it over the last hour. */
+  passes: number;
+}
