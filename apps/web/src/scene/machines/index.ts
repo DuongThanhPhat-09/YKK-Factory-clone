@@ -62,3 +62,9 @@ export function machineModel(type: ModelType, variant = '', lod: Lod = 1): Machi
   }
   return m;
 }
+
+/**
+ * Optional GLB/GLTF replacements, e.g. { loom: '/models/loom.glb' }. Put the file in apps/web/public/models.
+ * A listed type is loaded instead of its procedural model; node animations inside the file are not driven.
+ */
+export const MODEL_OVERRIDES: Partial<Record<MachineType, string>> = {};
