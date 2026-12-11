@@ -30,4 +30,5 @@ export default function LayoutEditor() {
   const [floorId, setFloorId] = useState('F2-2');
   const [edits, setEdits] = useState<Placements>({});
   const [selected, setSelected] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
 }
