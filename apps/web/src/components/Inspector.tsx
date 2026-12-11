@@ -124,5 +124,6 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
         }),
       'Service in 5 min',
     );
+    setBusy(false);
   };
 }
