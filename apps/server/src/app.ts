@@ -524,4 +524,12 @@ export async function buildApp(
     vehicles: runtime.engine.flow.fleet.live(),
     routes: runtime.engine.flow.fleet.routes(),
   }));
+
+  // ------------------------------------------------------------ simulation control & lab
+  app.get('/api/simulation', async () => ({
+    running: runtime.running,
+    speed: runtime.speed,
+    simMinute: runtime.engine.state.t,
+    scenario: runtime.engine.state.scenario,
+  }));
 }
