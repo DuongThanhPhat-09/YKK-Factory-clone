@@ -1120,5 +1120,6 @@ export class SimulationEngine {
       rate += this.machine(m.id).rate;
     }
     let downtimeMin = 0;
+    let energyKwh = 0;
   }
 }
