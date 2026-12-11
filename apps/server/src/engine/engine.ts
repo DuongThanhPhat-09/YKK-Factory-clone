@@ -309,4 +309,13 @@ export class SimulationEngine {
     if (m.status === 'RUNNING' || m.status === 'WARNING') m.health = Math.max(20, m.health - 0.006 * dt);
     return noise * 2 - 1;
   }
+
+  private rateFactor(def: MachineDef): number {
+    let f = this.lineSpeed();
+    for (const mod of this.state.mods) {
+      if (mod.kind === 'stageRate' && mod.stageIds.includes(def.stageId)) f *= mod.factor;
+    }
+    if (this.machine(def.id).status === 'WARNING') f *= 0.7;
+    return f * (1 + 0.015 * Math.sin(this.state.t / 23 + (hashString(def.id) % 100)));
+  }
 }
