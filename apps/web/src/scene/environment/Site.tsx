@@ -458,4 +458,5 @@ export function Site() {
   }, []);
   const parts = useMemo(surroundings, []);
   const yard = useMemo(yardParts, []);
+  const trucks = useMemo(() => [truckParts('#2f7fd0'), truckParts('#d0782f'), truckParts('#1fa39a')], []);
 }
