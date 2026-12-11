@@ -94,4 +94,7 @@ export function connectLive(): () => void {
       .then(useLive.getState().setPlacements)
       .catch(() => undefined);
   };
+  const open = () => {
+    const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
+  };
 }
