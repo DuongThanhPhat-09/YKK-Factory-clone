@@ -239,3 +239,8 @@ function warehouseBalance(
   }
   return b;
 }
+
+type Figures = Pick<
+  BalanceLive,
+  'unit' | 'outputRate' | 'capacity' | 'demand' | 'inventory' | 'bufferUse' | 'inputs'
+>;
