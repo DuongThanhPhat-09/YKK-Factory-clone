@@ -364,4 +364,5 @@ export interface BatchDto {
   buffer: string | null;
   slot: number | null;
   createdAt: number;
+  updatedAt: number;
 }
