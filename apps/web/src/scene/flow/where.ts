@@ -310,3 +310,12 @@ export const inTheOpen = (p: { x: number; z: number }): boolean =>
     (b) =>
       Math.abs(p.x - b.position[0]) > b.width / 2 - 0.5 || Math.abs(p.z - b.position[1]) > b.depth / 2 - 0.5,
   );
+
+/** Why a stage holds up production. Red for what has stopped, amber for what slows down. */
+export const CAUSE: Record<BottleneckCause, { label: string; color: string }> = {
+  FAILURE: { label: 'Fault', color: '#ef4444' },
+  SHORTAGE: { label: 'No material', color: '#f59e0b' },
+  FULL_BUFFER: { label: 'Output full', color: '#f59e0b' },
+  TRANSPORT: { label: 'Late deliveries', color: '#f59e0b' },
+  QUEUE: { label: 'Queue', color: '#f59e0b' },
+};
