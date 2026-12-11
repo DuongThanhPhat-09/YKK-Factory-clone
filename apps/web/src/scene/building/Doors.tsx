@@ -195,7 +195,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
   b.cyl('metal', '#9aa5b1', 0.025, 0.02, [x - 0.09, 1.33, along], 'x', 10);
   b.cable('#20262e', 0.015, [
     [x, 1.66, along],
-    [FACE - 0.1, top + 0.05, W / 2 + 0.6],
+    [x, H + 0.05, along],
     [FACE - 0.1, top + 0.3, W / 2 + 0.2],
   ]);
   if (d.kind === 'SLIDING') {
