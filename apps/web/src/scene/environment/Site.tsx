@@ -254,3 +254,25 @@ function GroundTone() {
   });
   return null;
 }
+
+/** Woodland around the site: simple crowns in clumps, so the grounds do not end in an empty plane. */
+const WOODS = (() => {
+  const r = seeded(21);
+  const out: [number, number, number][] = [];
+  const put = (x: number, z: number) => out.push([x, z, 1.5 + r() * 1.1]);
+  // a belt behind the site, then scattered clumps
+  for (let i = 0; i < 260; i++) put((r() - 0.5) * 380, -70 - r() * r() * 70);
+  while (out.length < 640) {
+    const cx = (r() - 0.5) * 800;
+    const cz = (r() - 0.5) * 700;
+    const n = 14 + r() * 18;
+    for (let i = 0; i < n; i++) {
+      const x = cx + (r() - 0.5) * (r() * 50);
+      const z = cz + (r() - 0.5) * (r() * 50);
+      // The side the site is viewed from stays clear.
+      if (z > -66) continue;
+      put(x, z);
+    }
+  }
+  return out;
+})();
