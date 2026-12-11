@@ -164,4 +164,8 @@ function Toolbar() {
   const ui = useUi();
   const { preset, entered, building, floorId, showShell, showFlow, showBottlenecks, showLabels } = ui;
   const { setPreset, resetView, toggle, enter, setLighting, setQuality, lighting, quality } = ui;
+  const cutaway = () => {
+    if (entered) toggle('showShell');
+    else if (building) enter(building);
+  };
 }
