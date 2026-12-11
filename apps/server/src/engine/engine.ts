@@ -1089,5 +1089,6 @@ export class SimulationEngine {
 
   private departmentAchievement(departmentId: string, buckets: number): number {
     const d = departmentById.get(departmentId)!;
+    let output = 0;
   }
 }
