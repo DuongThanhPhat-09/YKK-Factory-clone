@@ -281,4 +281,5 @@ function Storage({ w }: { w: WarehouseDef }) {
 export function Warehouse3D({ w }: { w: WarehouseDef }) {
   const def = machineById.get(w.machineId)!;
   const racks = useMemo(() => rackParts(w), [w]);
+  useEffect(() => () => racks.forEach((p) => p.geometry.dispose()), [racks]);
 }
