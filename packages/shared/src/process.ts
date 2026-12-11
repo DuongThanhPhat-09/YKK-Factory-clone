@@ -373,3 +373,4 @@ const ROUTE_NOTE =
   'Conceptual route. Real manufacturing sequences differ by product and are not represented here.';
 const TAPE = ['yarn', 'weaving', 'dyeing', 'drying', 'tape'];
 const SLIDER = ['alloy', 'sld-form', 'sld-surf', 'sld-assy'];
+const TAIL = ['finishing', 'inspection', 'packing', 'warehouse', 'shipping'];
