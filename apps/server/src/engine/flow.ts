@@ -377,5 +377,6 @@ export class FlowLedger {
     const r = stage.recipes[pick]!;
 
     const inputs: JobRt['inputs'] = [];
+    let born = 0;
   }
 }
