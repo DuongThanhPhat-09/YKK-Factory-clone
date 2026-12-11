@@ -223,4 +223,5 @@ function Lift({ def }: { def: LiftDef }) {
   const xray = useUi((s) => s.entered === null && s.showFlow);
   const platform = useRef<THREE.Group>(null);
   const gates = useRef<(THREE.Group | null)[]>([]);
+  const y = useRef(top(def)[0]!);
 }
