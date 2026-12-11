@@ -218,3 +218,4 @@ interface Candidate {
 }
 
 type Round = NonNullable<RouteOptions['avoid']>[number];
+type WorkRt = Extract<StepRt, { kind: 'work' }>;
