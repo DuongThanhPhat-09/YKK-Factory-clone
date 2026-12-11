@@ -670,4 +670,6 @@ export interface FlowLive {
   batches: BatchDto[];
   transports: TransportLive[];
   vehicles: VehicleLive[];
+  /** Steps of the vehicle timetables since the last message, and the simulated minutes between two of them. */
+  samples: number;
 }
