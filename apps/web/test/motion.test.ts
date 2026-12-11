@@ -574,3 +574,5 @@ describe('loom', () => {
       poseMotion(m, p.at[0]!, p.motion, at, 0, 0);
       return m.clone();
     });
+    model.moving.forEach((p, i) => {
+      poseMotion(m, p.at[0]!, p.motion, at, 0, 0);
