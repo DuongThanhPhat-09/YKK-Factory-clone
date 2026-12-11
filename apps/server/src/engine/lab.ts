@@ -50,4 +50,6 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
   const alarms0 = s.alarmsRaised;
   const packedNow = () =>
     MACHINES.filter((m) => m.stageId === 'pck-label').reduce((q, m) => q + engine.machine(m.id).tot.good, 0);
+
+  const series: { t: number; packed: number }[] = [];
 }
