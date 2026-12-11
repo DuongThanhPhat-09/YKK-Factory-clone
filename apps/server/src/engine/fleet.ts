@@ -1560,5 +1560,6 @@ export class Fleet {
       }
       return true;
     });
+    if (stuck.length > 0) this.stopAll();
   }
 }
