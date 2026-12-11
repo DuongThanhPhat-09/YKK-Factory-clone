@@ -987,5 +987,13 @@ export class Fleet {
     let byAxle = this.doorBits.get(path);
     if (!byAxle) this.doorBits.set(path, (byAxle = new Map()));
     let bits = byAxle.get(b.axle);
+    if (!bits) {
+      const level = levelOf(path[0]![1]);
+      const marks = marksOf(path, b.axle);
+      bits = new Uint8Array(marks.length);
+      if (level === 1)
+        marks.forEach((m, k) => (bits![k] = doorsIn(this.under(b, m.spot.x, m.spot.z, m.spot.heading, 1))));
+      byAxle.set(b.axle, bits);
+    }
   }
 }
