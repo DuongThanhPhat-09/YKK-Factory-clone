@@ -105,3 +105,5 @@ export function bayParts(floorId: string): Part[] {
 // ------------------------------------------------------------------ goods lifts
 
 const CAGE = 3.4;
+/** How far a gate is raised to let a vehicle in. */
+const GATE_LIFT = 2.2;
