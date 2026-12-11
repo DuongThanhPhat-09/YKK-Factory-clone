@@ -36,3 +36,5 @@ const nameOf = (id: string | null) =>
 export const isDown = (status: string) =>
   status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE';
 const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
+
+type BatchFields = Omit<BatchRt, 'born'>;
