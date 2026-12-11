@@ -274,4 +274,14 @@ describe('cycle and job on the server', () => {
     set(0.2);
     run(0.1);
   });
+
+  it('starts from what the server says and follows it without running ahead', () => {
+    expect(d.work).toBe(0.2);
+    set(0.3);
+    run(0.25);
+    expect(d.work).toBeGreaterThan(0.22);
+    expect(d.work).toBeLessThan(0.3);
+    run(3);
+    expect(d.work).toBeCloseTo(0.3, 9);
+  });
 });
