@@ -228,3 +228,26 @@ describe('layout', () => {
     expect(await get('WVG-06')).toBe(6);
   });
 });
+
+describe('routes', () => {
+  it('validates and resets custom product routes', async () => {
+    const r = await call<{ isCustom: boolean }>('PUT', '/api/routes/coil', {
+      streams: [{ name: 'Tape', steps: ['yarn', 'weaving'] }],
+      tail: ['packing'],
+    });
+    expect(r.isCustom).toBe(true);
+    await call(
+      'PUT',
+      '/api/routes/coil',
+      { streams: [{ name: 'T', steps: ['nope'] }], tail: ['packing'] },
+      400,
+    );
+    await call(
+      'PUT',
+      '/api/routes/coil',
+      { streams: [{ name: 'T', steps: ['packing'] }], tail: ['packing'] },
+      400,
+    );
+    expect((await call<{ isCustom: boolean }>('DELETE', '/api/routes/coil')).isCustom).toBe(false);
+  });
+});
