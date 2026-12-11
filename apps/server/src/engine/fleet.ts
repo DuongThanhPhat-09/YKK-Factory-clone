@@ -2031,5 +2031,6 @@ export class Fleet {
     f.jam = {};
     const trips = new Map(f.vehicles.map((v) => [v.id, v.trip]));
     f.vehicles = newFleet();
+    for (const v of f.vehicles) v.trip = trips.get(v.id) ?? null;
   }
 }
