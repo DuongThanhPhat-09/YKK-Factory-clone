@@ -19,3 +19,10 @@ export interface OeeInput {
   totalCount: number;
   goodCount: number;
 }
+
+export interface OeeResult {
+  availability: number;
+  performance: number;
+  quality: number;
+  oee: number;
+}
