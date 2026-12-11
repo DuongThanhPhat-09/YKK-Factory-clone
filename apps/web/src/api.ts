@@ -41,3 +41,5 @@ export interface Toast {
   text?: string;
   action?: { label: string; run: () => void };
 }
+
+let nextToast = 1;
