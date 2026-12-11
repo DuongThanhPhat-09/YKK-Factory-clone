@@ -1361,6 +1361,9 @@ export class Fleet {
       }
     }
     if (ok) ok = undo.every(([x]) => !this.clashes(x));
+    if (!ok) {
+      for (const [x, steps] of undo.reverse()) {
+        x.steps = steps;
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
