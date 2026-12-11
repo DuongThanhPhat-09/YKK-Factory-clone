@@ -1091,5 +1091,6 @@ export class Fleet {
   private plotCrossings(): void {
     const now = this.clock;
     this.crossings = [];
+    this.standing_.clear();
   }
 }
