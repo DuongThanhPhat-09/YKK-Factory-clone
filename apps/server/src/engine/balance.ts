@@ -134,4 +134,5 @@ function productionBalance(
 ): BalanceLive {
   const all = machinesOf.get(departmentId)!;
   const making = all.filter((m) => m.stageId === outputStage);
+  const stage = stageById.get(outputStage)!;
 }
