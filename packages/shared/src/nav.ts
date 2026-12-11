@@ -186,3 +186,6 @@ export const dockSpot = (i: number): Point2 => [DOCK[0] + 2.1 + (i % 6) * 1.25, 
 
 const levelOf = (floorId: string) => Number(floorId.slice(-1));
 const buildingAt = (floorId: string) => buildingById.get(floorId.slice(0, 2) as BuildingId)!;
+/** Height of a floor in the scene. */
+export const floorHeightOf = (floorId: string): number =>
+  floorId === YARD ? 0 : (levelOf(floorId) - 1) * buildingAt(floorId).floorHeight + FLOOR_Y;
