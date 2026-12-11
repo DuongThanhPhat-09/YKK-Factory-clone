@@ -272,3 +272,27 @@ model TransportRoute {
   mode    String
   minutes Float
 }
+
+model MaterialBatch {
+  id              String  @id
+  material        String
+  product         String?
+  unit            String
+  quantity        Float
+  initialQuantity Float
+  rejected        Float   @default(0)
+  status          String
+  machineId       String?
+  destination     String?
+  buffer          String?
+  slot            Int?
+  stage           String?
+  createdMinute   Float
+  updatedMinute   Float
+
+  @@index([status, updatedMinute])
+  @@index([material])
+  @@index([createdMinute])
+}
+
+/// Genealogy: part of the parent went into the child.
