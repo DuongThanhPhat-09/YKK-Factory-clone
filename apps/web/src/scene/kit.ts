@@ -641,5 +641,6 @@ export class Builder {
    */
   hydraulicUnit(x: number, z: number, w = 1.1, d = 0.42, h = 0.55): this {
     this.body('#3c4a5a', [w, h, d], [x, h / 2, z], 0.03);
+    this.box('dark', '#1d232b', [w + 0.04, 0.05, d + 0.04], [x, 0.025, z]);
   }
 }
