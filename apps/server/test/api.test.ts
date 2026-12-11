@@ -347,4 +347,27 @@ describe('simulation control', () => {
     await runtime.stop();
     expect(JSON.stringify(runtime.engine.state)).not.toBe(before);
   });
+
+  it('gives a client that connects again the full present state', async () => {
+    await app.ready();
+    const connect = async () => {
+      let resolve!: (m: ServerMessage) => void;
+      const first = new Promise<ServerMessage>((r) => (resolve = r));
+      const ws = await app.injectWS(
+        '/ws',
+        {},
+        { onInit: (s) => s.on('message', (d: Buffer) => resolve(JSON.parse(d.toString()) as ServerMessage)) },
+      );
+      const message = await first;
+      ws.terminate();
+      return message;
+    };
+    const a = await connect();
+    await advance(5);
+    const b = await connect();
+    expect(b.type).toBe('snapshot');
+    expect(b.data.t).toBe(a.data.t + 5);
+    expect(b.data.flow.batches.length).toBeGreaterThan(50);
+    expect(b.data.flow.transports.every((t) => t.progress >= 0 && t.progress <= 1)).toBe(true);
+  });
 });
