@@ -17,4 +17,6 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
   }
   b.cyl('metal', '#c9d1d8', r, h, [x, 0.7 + h / 2, z], 'y', 30);
   b.dome('metal', '#c9d1d8', r, [x, 0.7 + h, z], undefined, 0.45);
+  for (const k of [0.1, 0.5, 0.9])
+    b.ring('metal', '#8e99a6', r + 0.005, 0.03, [x, 0.7 + h * k, z], [Math.PI / 2, 0, 0]);
 }
