@@ -219,3 +219,8 @@ interface Candidate {
 
 type Round = NonNullable<RouteOptions['avoid']>[number];
 type WorkRt = Extract<StepRt, { kind: 'work' }>;
+
+interface Ride {
+  v: VehicleRt;
+  step: Extract<StepRt, { kind: 'lift' }>;
+}
