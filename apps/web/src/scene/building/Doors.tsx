@@ -337,4 +337,6 @@ export function Doors() {
   // Not under the floor that is open upstairs.
   const hidden = (d: DoorDef) => entered === d.buildingId && floorId !== `${d.buildingId}-1`;
   const key = DOORS.map((d) => (hidden(d) ? 0 : 1)).join('');
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` names the doors shown
+  const shown = useMemo(() => DOORS.filter((d) => !hidden(d)), [key]);
 }
