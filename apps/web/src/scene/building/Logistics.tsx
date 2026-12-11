@@ -139,4 +139,9 @@ export function shaftParts(front: readonly [number, number], above: number | nul
     b.box('paint', '#dba91b', across ? [0.06, 0.08, h * 2] : [h * 2, 0.08, 0.06], [x * h, 1.1, z * h]);
     b.box('paint', '#59636f', across ? [0.06, 0.08, h * 2] : [h * 2, 0.08, 0.06], [x * h, CAGE, z * h]);
   }
+  // hoist above, guide rails behind
+  if (above === null) {
+    b.body('#39424d', [1.5, 0.5, 0.9], [0, CAGE + 1.55, 0], 0.08, 'dark');
+    b.motor(0, CAGE + 1.5, 0.6, 'x', 1);
+  }
 }
