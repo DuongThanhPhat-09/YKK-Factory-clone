@@ -76,4 +76,11 @@ export const BUFFERS: BufferDef[] = [
   buf('met-wip', 'Metal chain (uninspected)', 'm', 360),
   buf('met-out', 'Metal chain (to storage)', 'm', 600, 100),
   buf('met-line', 'Metal chain (line side)', 'm', 700, 500),
+  // packing
+  ...PRODUCTS.flatMap((p) => [
+    buf(`zip-${p.id}`, `${p.name}s`, 'pcs', 6400 * p.mix),
+    buf(`srt-${p.id}`, `Sorted ${p.name.toLowerCase()}s`, 'pcs', 6400 * p.mix),
+    buf(`pck-${p.id}`, `Packed ${p.name.toLowerCase()}s`, 'pcs', 6400 * p.mix),
+    buf(`fg-${p.id}`, `${p.name}s (to shipping)`, 'pcs', 3600, 300),
+  ]),
 ];
