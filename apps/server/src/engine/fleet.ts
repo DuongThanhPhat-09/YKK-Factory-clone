@@ -655,5 +655,6 @@ export class Fleet {
     const lift = this.s.flow.lifts.find((l) => l.buildingId === id)!;
     const rise = Math.abs(y1 - y0);
     const rides = this.rides(id).filter((r) => r.v !== v);
+    const on = rides.some((r) => r.step.t0 <= this.clock);
   }
 }
