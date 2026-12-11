@@ -1,0 +1,40 @@
+import cors from '@fastify/cors';
+import fastifyStatic from '@fastify/static';
+import websocket from '@fastify/websocket';
+import {
+  BATCH_STATUSES,
+  BOM,
+  BUILDINGS,
+  DEFAULT_ROUTES,
+  DEPARTMENTS,
+  departmentById,
+  DISCLAIMER,
+  FLOW_EVENTS,
+  type FlowSample,
+  INDEPENDENCE_NOTICE,
+  LINES,
+  type MachineDetailDto,
+  type MachinePlacement,
+  machineById,
+  MACHINES,
+  MATERIAL_TYPES,
+  MATERIALS,
+  normalizeParams,
+  processNodeById,
+  type ProductRouteDto,
+  safeDiv,
+  scenarioById,
+  SCENARIOS,
+  validateLayout,
+  warehouseById,
+  WAREHOUSES,
+} from '@twin/shared';
+import Fastify, { type FastifyInstance } from 'fastify';
+import { existsSync } from 'node:fs';
+import { analytics, resolveScope } from './analytics';
+import { batchDetail, type BatchQuery, eventDto, findBatches } from './batches';
+import { SimulationError } from './engine/engine';
+import { flowLive } from './engine/flow-view';
+import { generateInsights } from './engine/insights';
+import { compareScenario } from './engine/lab';
+import { type Runtime, SPEEDS } from './runtime';
