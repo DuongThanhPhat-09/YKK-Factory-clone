@@ -175,3 +175,5 @@ function onTrack(p: number, H: number): { x: number; y: number; tilt: number } {
   }
   return { x: FACE - TRACK_R - (p - H - arc), y: BASE + H + TRACK_R, tilt: Math.PI / 2 };
 }
+
+const ROTATION: Record<DoorDef['side'], number> = { east: 0, west: Math.PI, south: -Math.PI / 2 };
