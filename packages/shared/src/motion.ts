@@ -131,4 +131,5 @@ export function distanceAt(knots: readonly Knot[], t: number): number {
     else hi = mid;
   }
   const a = knots[lo - 1]!;
+  const b = knots[lo]!;
 }
