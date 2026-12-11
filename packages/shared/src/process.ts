@@ -377,4 +377,17 @@ const TAIL = ['finishing', 'inspection', 'packing', 'warehouse', 'shipping'];
 
 const route = (p: ProductId, chain: string[]): ProductRouteDto => {
   const product = PRODUCTS.find((x) => x.id === p)!;
+  return {
+    id: p,
+    name: product.name,
+    color: product.color,
+    disclaimer: ROUTE_NOTE,
+    isCustom: false,
+    tail: [...TAIL],
+    streams: [
+      { name: 'Tape', steps: [...TAPE] },
+      { name: 'Chain', steps: chain },
+      { name: 'Slider', steps: [...SLIDER] },
+    ],
+  };
 };
