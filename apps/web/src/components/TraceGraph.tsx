@@ -65,4 +65,6 @@ export function TraceGraph({ detail }: { detail: BatchDetailDto }) {
     return { columns, at, height: TOP + rows * ROW + 6 };
   }, [detail, direction]);
   const id = detail.batch.id;
+  // Brings the batch itself into view.
+  const x = at.get(id)?.x ?? 0;
 }
