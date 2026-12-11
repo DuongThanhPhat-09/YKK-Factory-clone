@@ -213,4 +213,9 @@ export class SimulationEngine {
     if (!m) throw new SimulationError(`Unknown machine ${id}`, 404);
     return m;
   }
+
+  runFor(minutes: number): void {
+    const steps = Math.round(minutes / TICK_MIN);
+    for (let i = 0; i < steps; i++) this.step();
+  }
 }
