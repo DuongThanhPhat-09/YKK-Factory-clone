@@ -357,3 +357,25 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     warning: w('ASRS-W', 'vibration', 'Storage crane vibration high'),
   },
 };
+
+export const PROFILES = Object.fromEntries(
+  Object.entries(PROFILE_ROWS).map(([type, r]): [string, MachineProfile] => [
+    type,
+    {
+      label: r.label,
+      footprint: [r.size[0], r.size[1]],
+      height: r.size[2],
+      nominalTemp: r.temp[0],
+      warnTemp: r.temp[1],
+      nominalVib: r.vib[0],
+      warnVib: r.vib[1],
+      powerIdle: r.power[0],
+      powerRun: r.power[1],
+      mtbfMin: r.rel[0],
+      mttrMin: r.rel[1],
+      defectRate: r.defect,
+      faults: r.faults,
+      warning: r.warning,
+    },
+  ]),
+) as Record<MachineType, MachineProfile>;
