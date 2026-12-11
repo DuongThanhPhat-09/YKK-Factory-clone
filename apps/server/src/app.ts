@@ -564,4 +564,12 @@ export async function buildApp(
   );
 
   app.get('/api/scenarios', async () => SCENARIOS);
+  app.get('/api/scenarios/runs', async () => {
+    const runs = await db.simulationRun.findMany({
+      where: { kind: 'SCENARIO' },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+    });
+    return runs.map((r) => JSON.parse(r.result ?? '{}') as unknown);
+  });
 }
