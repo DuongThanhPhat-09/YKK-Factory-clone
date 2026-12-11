@@ -63,3 +63,5 @@ const WIDTH: Record<MachineStatus, number> = {
 const COLORS = Object.fromEntries(
   Object.entries(STATUS_COLORS).map(([s, c]) => [s, new THREE.Color(c)]),
 ) as Record<MachineStatus, THREE.Color>;
+
+const m = new THREE.Matrix4();
