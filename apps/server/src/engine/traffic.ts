@@ -30,3 +30,4 @@ const CELL = 2.5;
 /** The squares lie in rows of so many, that begin at -NZ / 2. */
 const NX = 100;
 const NZ = 40;
+const key = (level: number, ix: number, iz: number) => ((level - 1) * NX + ix + NX / 2) * NZ + iz + NZ / 2;
