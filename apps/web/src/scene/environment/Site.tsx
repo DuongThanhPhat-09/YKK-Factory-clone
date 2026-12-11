@@ -389,4 +389,16 @@ function Cars() {
     cabin.current!.instanceMatrix.needsUpdate = true;
     if (body.current!.instanceColor) body.current!.instanceColor.needsUpdate = true;
   }, [cars]);
+  return (
+    <>
+      <instancedMesh ref={body} args={[undefined, undefined, cars.length]} castShadow raycast={noRaycast}>
+        <boxGeometry args={[1.8, 0.7, 4.2]} />
+        <meshStandardMaterial roughness={0.3} metalness={0.5} />
+      </instancedMesh>
+      <instancedMesh ref={cabin} args={[undefined, undefined, cars.length]} raycast={noRaycast}>
+        <boxGeometry args={[1.6, 0.55, 2.2]} />
+        <meshStandardMaterial color="#121820" roughness={0.1} metalness={0.4} />
+      </instancedMesh>
+    </>
+  );
 }
