@@ -99,5 +99,6 @@ export class SimulationEngine {
     const adopt = !(state as Partial<EngineState>).flow;
     if (adopt) state.flow = newFlow();
     this.flow = new FlowLedger(state, () => this.events, record);
+    if (adopt) this.flow.adoptStock();
   }
 }
