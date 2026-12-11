@@ -1251,4 +1251,16 @@ export class Fleet {
     plan?.make();
     return plan !== null;
   }
+
+  /** The same, found but not yet made: what makes it, or null. Only the timetable is used to find it. */
+  private stopPlan(v: VehicleRt, start: Start): { steps: StepRt[]; make: () => void } | null {
+    const attempt = (tasks: readonly Task[]): StepRt[] | null | RouteError => {
+      try {
+        return this.find(v, start, tasks);
+      } catch (error) {
+        if (!(error instanceof RouteError)) throw error;
+        return error;
+      }
+    };
+  }
 }
