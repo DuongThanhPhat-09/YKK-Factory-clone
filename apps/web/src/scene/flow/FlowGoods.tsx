@@ -122,5 +122,6 @@ class Pool {
   }
   finish(): void {
     if (!this.dirty) return;
+    this.dirty = false;
   }
 }
