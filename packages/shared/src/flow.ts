@@ -374,4 +374,5 @@ export interface TransportLive {
   batchId: string;
   material: MaterialType;
   product: ProductId | null;
+  quantity: number;
 }
