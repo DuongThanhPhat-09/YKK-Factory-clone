@@ -321,3 +321,28 @@ describe('what cannot be done', () => {
     expect(count()).toBeLessThanOrEqual(before);
   });
 });
+
+describe('old snapshots', () => {
+  it('get a fleet, and what was under way waits for a vehicle', () => {
+    const e = fresh();
+    until(e, () => flow(e).transports.length > 5);
+    const state = structuredClone(e.state);
+    const raw = state.flow as unknown as Record<string, unknown>;
+    delete raw['vehicles'];
+    delete raw['lifts'];
+    for (const t of state.flow.transports as unknown as Record<string, unknown>[]) {
+      delete t['trips'];
+      delete t['note'];
+      delete t['retry'];
+      t['mode'] = t['mode'] === 'YARD' ? 'BRIDGE' : t['mode'];
+    }
+    const old = SimulationEngine.fromState(JSON.parse(JSON.stringify(state)) as EngineState);
+    expect(flow(old).vehicles).toHaveLength(FLEET.length);
+    expect(flow(old).batches).toEqual(JSON.parse(JSON.stringify(state.flow.batches)));
+    const ids = flow(old).transports.map((t) => t.id);
+    expect(flow(old).transports.every((t) => t.trips.length > 0 && t.mode !== ('BRIDGE' as string))).toBe(
+      true,
+    );
+    until(old, () => ids.every((id) => !flow(old).transports.some((t) => t.id === id)));
+  });
+});
