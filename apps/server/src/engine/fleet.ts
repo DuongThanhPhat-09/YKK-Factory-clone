@@ -1334,6 +1334,7 @@ export class Fleet {
   private emergencyStop(v: VehicleRt, d: number): boolean {
     const plan = v.steps;
     v.steps = this.startFor(v, true).steps;
+    this.hold(v);
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
