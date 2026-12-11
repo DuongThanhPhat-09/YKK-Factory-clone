@@ -63,4 +63,5 @@ export default function Scene({ active }: { active: boolean }) {
   const floorId = useUi((s) => s.floorId);
   const floor = entered ? buildingById.get(entered)!.floors.find((f) => f.id === floorId) : undefined;
   const post = quality === 'HIGH';
+  const [generation, setGeneration] = useState(0);
 }
