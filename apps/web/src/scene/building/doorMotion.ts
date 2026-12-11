@@ -71,3 +71,9 @@ export function rollingHousing(height: number): { x: number; y: number; size: nu
 // ----------------------------------------------------------------- sectional door
 
 export const SECTIONS = 5;
+/** Radius of the bend of the tracks from upright to level, at the top of the opening. */
+export const TRACK_R = 0.6;
+
+/** A point of the track, `p` metres along it from the floor: up at the leaf plane, round the bend, then level inwards. */
+export function trackAt(p: number, height: number): [number, number] {
+  if (p <= height) return [FACE, p];
