@@ -49,3 +49,4 @@ describe('door frame', () => {
       const z = new THREE.Vector3(0, 0, 1).applyMatrix4(m);
       const along = doorToScene(d, 0, 0, 1);
       expect(z.x).toBeCloseTo(along[0] - d.x, 9);
+      expect(z.z).toBeCloseTo(along[2] - d.z, 9);
