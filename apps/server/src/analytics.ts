@@ -71,4 +71,5 @@ export function resolveScope(type: string, id: string): Scope {
       return { name: m.name, machines: [m], outputs: [m] };
     }
   }
+  throw new SimulationError(`Unknown scope ${type}/${id}`, 404);
 }
