@@ -30,3 +30,6 @@ body,
 
 button:not(:disabled),
 [role='button'],
+select {
+  cursor: pointer;
+}
