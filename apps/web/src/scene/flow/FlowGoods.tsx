@@ -281,3 +281,8 @@ function pose(x: number, y: number, z: number, yaw: number, pitch: number): void
 }
 
 const floorOf = (floorId: string | null) => (floorId ? floorY(floorId.slice(0, 2) as 'F1', floorId) : 0);
+
+/** The containers of one batch on its stand. */
+function putStanding(field: GoodsField, s: Standing, models: boolean, far: boolean): void {
+  let [cx, cz, top] = [0, 0, 0];
+}
