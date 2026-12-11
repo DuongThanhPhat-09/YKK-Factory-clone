@@ -24,3 +24,4 @@ const dir = mkdtempSync(join(tmpdir(), 'twin-'));
 const url = `file:${join(dir, 'test.db').replaceAll('\\', '/')}`;
 let db: Db;
 let runtime: Runtime;
+let app: FastifyInstance;
