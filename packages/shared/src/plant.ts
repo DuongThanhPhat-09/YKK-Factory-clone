@@ -331,4 +331,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('MLD-F1', 'Thermal', 'Molding machine heater zone fault'), f('MLD-F2', 'Mechanical', 'Molding machine clamp fault')],
     warning: w('MLD-W', 'temperature', 'Molding zone temperature high'),
   },
+  metalElement: {
+    label: 'Metal Element Machine', size: [3.8, 2.8, 3], temp: [50, 68], vib: [3.6, 6.2], power: [2, 14], rel: [1300, 14], defect: 0.007,
+    faults: [f('MEL-F1', 'Mechanical', 'Element punch fault'), f('MEL-F2', 'Jam / blockage', 'Wire feed jam')],
+    warning: w('MEL-W', 'vibration', 'Element machine vibration high'),
+  },
 };
