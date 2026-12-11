@@ -134,3 +134,5 @@ interface Crossing {
   /** Metres along its way of the last point before the doorway. */
   clear: number;
 }
+
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
