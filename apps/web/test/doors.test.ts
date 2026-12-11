@@ -61,3 +61,11 @@ describe('door frame', () => {
 
   it('runs the leaves inside the doorway that traffic reserves', () => {
     expect(Math.abs(DOOR_LEAF_PLANE) + 0.06 / 2).toBeLessThan(DOORWAY_R);
+    expect(FACE).toBe(DOOR_LEAF_PLANE);
+  });
+});
+
+describe('door walls', () => {
+  it('cut a hole in the storey wall exactly where each door is, wider than its frame', () => {
+    for (const d of DOORS) {
+      const b = buildingById.get(d.buildingId)!;
