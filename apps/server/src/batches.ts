@@ -42,3 +42,9 @@ const fromRow = (r: MaterialBatch): BatchDto =>
     created: r.createdMinute,
     updated: r.updatedMinute,
   });
+
+export const eventDto = (e: ProductionEvent): FlowEventDto => ({
+  ...e,
+  type: e.type as FlowEventDto['type'],
+  related: e.related ? e.related.split(',') : [],
+});
