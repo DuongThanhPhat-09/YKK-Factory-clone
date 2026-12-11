@@ -415,3 +415,29 @@ export function Stat({
     </div>
   );
 }
+
+export function Meter({
+  value,
+  color = '#338ced',
+  label,
+}: {
+  value: number;
+  color?: string;
+  label?: string;
+}) {
+  return (
+    <div
+      className="h-1.5 w-full overflow-hidden rounded-full bg-[#1d2940]"
+      role="meter"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(value * 100)}
+    >
+      <div
+        className="h-full rounded-full transition-[width] duration-500"
+        style={{ width: `${Math.min(100, Math.max(0, value * 100))}%`, background: color }}
+      />
+    </div>
+  );
+}
