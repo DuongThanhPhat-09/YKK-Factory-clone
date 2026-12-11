@@ -294,25 +294,7 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
         const leaf = leaves.current[i];
         if (leaf) leaf.position.z = slidingLeafAt(s, travel);
       });
-    else {
-      const count = d.kind === 'ROLLING' ? slats : SECTIONS;
-      for (let i = 0; i < count; i++) {
-        if (d.kind === 'ROLLING') {
-          const y = i * SLAT + open * H;
-          pose.position.set(FACE, BASE + y, 0);
-          pose.rotation.set(0, 0, 0);
-          // Rolled up into the drum.
-          pose.scale.setScalar(y + SLAT <= H + 0.02 ? 1 : 0);
-        } else {
-          const at = onTrack(i * ph + open * (H + 0.2), H);
-          pose.position.set(at.x, at.y, 0);
-          pose.rotation.set(0, 0, at.tilt);
-          pose.scale.setScalar(1);
-        }
-        pose.updateMatrix();
-        for (const m of copies.current) m.setMatrixAt(i, pose.matrix);
-      }
-      for (const m of copies.current) m.instanceMatrix.needsUpdate = true;
+      return;
     }
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
