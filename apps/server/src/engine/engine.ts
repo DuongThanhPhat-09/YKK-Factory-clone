@@ -367,5 +367,6 @@ export class SimulationEngine {
       const since = (this.flow.f.waiting[def.id] ??= this.state.t);
       if (m.status !== 'WARNING' && this.state.t - since >= CHANGEOVER_MIN) this.explainIdle(def, stage);
     }
+    m.load = safeDiv(made, def.idealRate * dt);
   }
 }
