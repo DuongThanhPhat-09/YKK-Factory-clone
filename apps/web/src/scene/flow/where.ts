@@ -158,4 +158,5 @@ export class Stands {
     const at = this.next(machineId, stands) ?? { k: stands[0]!, i: STAND_CAPACITY - 1 };
     return onStand(machineId, at.k, Math.min(STAND_CAPACITY - 1, at.i + j), this.places);
   }
+  dock = 0;
 }
