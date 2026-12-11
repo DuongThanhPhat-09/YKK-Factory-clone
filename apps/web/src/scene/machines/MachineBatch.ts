@@ -107,5 +107,13 @@ export class MachineBatch {
     this.stale = defs.map(() => true);
     this.scroll = new THREE.InstancedBufferAttribute(new Float32Array(n), 1).setUsage(THREE.DynamicDrawUsage);
     this.fixed = model.fixed.map((p) => this.mesh(p, n, false));
+    this.moving = model.moving.map((part) => ({
+      part,
+      meshes: part.parts.map((p) => {
+        const mesh = this.mesh(p, n * part.at.length, true);
+        mesh.name = part.motion.kind;
+        return mesh;
+      }),
+    }));
   }
 }
