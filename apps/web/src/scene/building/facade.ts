@@ -254,4 +254,42 @@ export function roofParts(b: BuildingDef): Part[] {
       k.cone('metal', '#9aa5b1', 0.2, 0.6, 0.35, [x, 5.5, 9], 20);
     }
   }
+  if (b.id === 'F2') {
+    for (const x of [-16, -2]) hvac(x, -8);
+    for (const x of [8, 11, 14]) {
+      k.cyl('metal', '#aeb9c4', 0.55, 7, [x, 3.8, -12], 'y', 22);
+      for (const y of [2, 4.4]) k.ring('metal', '#8e99a6', 0.57, 0.05, [x, y, -12], [Math.PI / 2, 0, 0]);
+      k.ring('paint', '#b8352f', 0.57, 0.08, [x, 6.6, -12], [Math.PI / 2, 0, 0]);
+    }
+    for (const x of [-14, -7]) {
+      k.cone('paint', '#c3ccd5', 2.1, 2.7, 3.2, [x, 2.2, 8], 30);
+      k.cyl('dark', '#1b2129', 1.9, 0.1, [x, 3.82, 8], 'y', 30);
+      for (const y of [1.2, 2.6])
+        k.ring('paint', '#9aa5b1', 2.6 - y * 0.18, 0.04, [x, y, 8], [Math.PI / 2, 0, 0]);
+    }
+    for (const i of range(3)) skylight(6 + i * 5, 4, 8);
+    k.pipe(
+      '#2f74a8',
+      0.22,
+      [
+        [-14, 0.9, 8],
+        [-14, 0.9, 1],
+        [4, 0.9, 1],
+        [4, 0.9, -12],
+        [8, 0.9, -12],
+      ],
+      'paint',
+    );
+    k.pipe(
+      '#b8503f',
+      0.16,
+      [
+        [-7, 0.9, 8],
+        [-7, 0.9, 2],
+        [5, 0.9, 2],
+        [5, 0.9, -11],
+      ],
+      'paint',
+    );
+  }
 }
