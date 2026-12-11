@@ -391,4 +391,12 @@ describe('storage crane', () => {
       }
     }
   });
+
+  it('keeps the pallet on the forks while it carries it', () => {
+    for (const m of moves)
+      for (const p of steps) {
+        const c = craneAt(w, m, p, newPose());
+        if (c.carrying) expect(c.load).toEqual([c.x, c.y, c.z]);
+      }
+  });
 });
