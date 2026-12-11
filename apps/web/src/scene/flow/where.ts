@@ -143,4 +143,14 @@ export class Stands {
       if (this.count(machineId, k) < STAND_CAPACITY) return { k, i: this.count(machineId, k) };
     return null;
   }
+  take(machineId: string, stands: number[], n: number): Point3[] {
+    const out: Point3[] = [];
+    for (let j = 0; j < n; j++) {
+      const at = this.next(machineId, stands);
+      if (!at) break;
+      this.used.set(`${machineId}:${at.k}`, at.i + 1);
+      out.push(onStand(machineId, at.k, at.i, this.places));
+    }
+    return out;
+  }
 }
