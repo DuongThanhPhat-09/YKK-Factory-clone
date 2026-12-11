@@ -44,3 +44,8 @@ export function blocked(
   }
   return hits / N;
 }
+
+/** Approach directions, preferred first: angle from the machine's front, then elevation. */
+const APPROACHES = [0.55, -0.55, 0.2, -0.2, 0.95, -0.95, 1.35, -1.35].flatMap((a) =>
+  [0.5, 0.66, 0.85].map((e) => [a, e] as const),
+);
