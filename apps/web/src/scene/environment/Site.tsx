@@ -222,4 +222,7 @@ function LightPools() {
     });
     ref.current!.instanceMatrix.needsUpdate = true;
   }, []);
+  useFrame(() => {
+    if (ref.current) ref.current.visible = uniforms.uNight.value > 0.02;
+  });
 }
