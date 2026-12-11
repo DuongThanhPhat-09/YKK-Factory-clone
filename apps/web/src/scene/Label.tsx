@@ -51,4 +51,9 @@ export function Label({
 }) {
   const id = useId();
   const anchor = useRef<THREE.Group>(null);
+
+  // Runs after every render, because the content is new each time.
+  useLayoutEffect(() => {
+    useLabels.setState((s) => ({ labels: { ...s.labels, [id]: { node: children, z, interactive } } }));
+  });
 }
