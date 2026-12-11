@@ -47,4 +47,5 @@ function RackMap({
 
 export default function Warehouse() {
   const [id, setId] = useState<string>('WH1');
+  const w = useLive((s) => s.live?.warehouses.find((x) => x.id === id));
 }
