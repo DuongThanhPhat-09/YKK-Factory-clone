@@ -846,5 +846,10 @@ export class Fleet {
     const trip = this.s.flow.transports.find((t) => t.id === v.next!.tr)!.trips[v.next.n]!;
     trip.state = 'WAITING';
     trip.vehicle = null;
+    for (const step of v.steps)
+      if (step.kind === 'work' && step.tr === v.next.tr && !step.done) {
+        step.what = 'STAY';
+        delete step.tr;
+      }
   }
 }
