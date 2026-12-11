@@ -215,3 +215,7 @@ const BEACONS = (H: number) =>
     [0.4, -0.5].map((x) => new THREE.SphereGeometry(0.09, 12, 8).translate(x, BASE + H + 0.42, W / 2 + 0.1)),
     false,
   )!;
+
+function Door({ d, index }: { d: DoorDef; index: number }) {
+  const parts = useMemo(() => leafParts(d), [d]);
+}
