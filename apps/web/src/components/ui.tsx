@@ -96,3 +96,13 @@ export function StatusBadge({ status }: { status: MachineStatus }) {
     </span>
   );
 }
+
+/** Automatic doors: icon and word, never colour alone. */
+export const DOOR_STATUS: Record<DoorState, { label: string; icon: LucideIcon; color: string }> = {
+  CLOSED: { label: 'Closed', icon: DoorClosed, color: '#94a3b8' },
+  OPENING: { label: 'Opening', icon: ArrowUpFromLine, color: '#f2a516' },
+  OPEN: { label: 'Open', icon: DoorOpen, color: '#22c55e' },
+  CLOSING: { label: 'Closing', icon: ArrowDownToLine, color: '#f2a516' },
+  BLOCKED: { label: 'Held open', icon: Hand, color: '#f2a516' },
+  FAULT: { label: 'Fault', icon: OctagonAlert, color: '#ef4444' },
+};
