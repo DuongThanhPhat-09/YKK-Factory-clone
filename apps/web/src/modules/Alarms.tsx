@@ -25,4 +25,5 @@ const SEVERITY_ORDER: Record<Severity, number> = { CRITICAL: 0, WARNING: 1, INFO
 export default function Alarms() {
   const [filter, setFilter] = useState<Filter>('OPEN');
   const [severity, setSeverity] = useState<Severity | 'ALL'>('ALL');
+  const open = useLive((s) => s.live?.alarms ?? []);
 }
