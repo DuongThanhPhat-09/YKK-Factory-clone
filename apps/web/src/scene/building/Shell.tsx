@@ -219,7 +219,6 @@ function doorAt(b: BuildingDef, floor: FloorDef, side: DoorDef['side']): Doorway
   return { at, kind: d.kind };
 }
 
-const hidden = new THREE.MeshBasicMaterial({ visible: false });
 const eye = new THREE.Vector3();
 
 /** Inner shell of an open floor. Anything between the camera and the machines is hidden. */
