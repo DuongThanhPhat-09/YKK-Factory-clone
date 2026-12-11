@@ -414,4 +414,5 @@ const ROWS: Row[] = [
   ['WVG-04', 'Weaving Machine 04', 'loom', 'wvg-weave', 'WVG', 'L-WVG-B', 29, 'm', -11, -2],
   ['WVG-05', 'Weaving Machine 05', 'loom', 'wvg-weave', 'WVG', 'L-WVG-B', 29, 'm', -2.5, -2],
   ['WVG-06', 'Weaving Machine 06', 'loom', 'wvg-weave', 'WVG', 'L-WVG-B', 29, 'm', 6, -2],
+  ['TCL-01', 'Tape Collection 01', 'tapeCollector', 'wvg-collect', 'WVG', 'L-WVG-C', 182, 'm', 17, -7],
 ];
