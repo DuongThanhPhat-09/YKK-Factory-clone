@@ -191,3 +191,16 @@ function Stations({ s }: { s: LogisticsLive['stations'] }) {
     </Card>
   );
 }
+
+/** Deliveries under way, by where they go. */
+function Deliveries() {
+  const rows = useLive((s) => {
+    const n = new Map<string, number>();
+    for (const t of s.live?.flow.transports ?? []) {
+      const id = machineById.get(t.to)?.departmentId;
+      const name = id ? departmentById.get(id)!.short : 'Dock';
+      n.set(name, (n.get(name) ?? 0) + 1);
+    }
+    return JSON.stringify([...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8));
+  });
+}
