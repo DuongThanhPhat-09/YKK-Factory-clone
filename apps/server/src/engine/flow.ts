@@ -719,4 +719,17 @@ export class FlowLedger {
     batch.qty = 0;
     this.retire(batch);
   }
+
+  // ---------------------------------------------------------------- book-keeping
+
+  /** Marks the output of stopped machines as blocked, and back. */
+  updateJobStatus(): void {
+    for (const [id, job] of Object.entries(this.f.jobs)) {
+      const status = this.s.machines[id]!.status;
+      const stopped = status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE';
+      const out = this.f.batches[job.out]!;
+      const want = stopped ? 'BLOCKED' : 'PROCESSING';
+      if (out.status !== want) this.move(out, want);
+    }
+  }
 }
