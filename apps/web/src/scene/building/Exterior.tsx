@@ -23,4 +23,23 @@ function fadeSet(parts: Part[], extra: THREE.Material[]) {
   const surfaces = parts.map((p) => cloneSurface(p.surface));
   const all = [...surfaces, ...extra];
   const base = all.map((m) => ({ opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
+  return {
+    surfaces,
+    setOpacity(o: number) {
+      all.forEach((m, i) => {
+        const b = base[i]!;
+        m.opacity = b.opacity * o;
+        m.depthWrite = b.depthWrite && o > 0.5;
+        const transparent = b.transparent || o < 1;
+        if (m.transparent !== transparent) {
+          m.transparent = transparent;
+          m.needsUpdate = true;
+        }
+      });
+    },
+    dispose() {
+      all.forEach((m) => m.dispose());
+      parts.forEach((p) => p.geometry.dispose());
+    },
+  };
 }
