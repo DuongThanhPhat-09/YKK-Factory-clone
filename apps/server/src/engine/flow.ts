@@ -455,5 +455,6 @@ export class FlowLedger {
   finishJob(def: MachineDef, stage: StageDef): void {
     const job = this.f.jobs[def.id];
     if (!job) throw new Error(`${def.id} has no job`);
+    delete this.f.jobs[def.id];
   }
 }
