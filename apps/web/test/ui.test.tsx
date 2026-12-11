@@ -52,3 +52,8 @@ const settle = () => act(async () => void (await new Promise((r) => setTimeout(r
 /** A visible control by its name, as a screen reader would give it. */
 const nameOf = (e: Element) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim();
 const buttons = (within: ParentNode = host) => [...within.querySelectorAll('button')];
+function button(name: string, within: ParentNode = host): HTMLButtonElement {
+  const found = buttons(within).find((b) => nameOf(b) === name);
+  if (!found) throw new Error(`No button "${name}". There are: ${buttons(within).map(nameOf).join(', ')}`);
+  return found;
+}
