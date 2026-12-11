@@ -79,4 +79,5 @@ export function Label({
     spot.y = ((1 - v.y) / 2) * size.height;
     spot.depth = v.z;
   });
+  return <group ref={anchor} position={position} />;
 }
