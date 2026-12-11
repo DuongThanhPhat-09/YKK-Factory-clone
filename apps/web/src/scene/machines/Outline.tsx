@@ -73,3 +73,10 @@ export function Outline({ parts, kind }: { parts: Part[]; kind: keyof typeof MAT
     </>
   );
 }
+
+/** Outline of a plain box, for equipment without a machine model. */
+export function BoxOutline({ size, kind }: { size: [number, number, number]; kind: keyof typeof MATERIALS }) {
+  const geometry = useMemo(() => new THREE.BoxGeometry(...size).translate(0, size[1] / 2, 0), [size]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return <Outline parts={[{ surface: 'paint', geometry }]} kind={kind} />;
+}
