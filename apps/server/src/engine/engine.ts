@@ -796,5 +796,20 @@ export class SimulationEngine {
 
   private updateProcessAlarms(): void {
     const s = this.state;
+    for (const def of MACHINES) {
+      const m = s.machines[def.id]!;
+      const key = `starve:${def.id}`;
+      if (m.status === 'IDLE' && s.t - m.statusSince >= 5) {
+        const shortage = m.idleKind === 'starved';
+        this.raise(
+          key,
+          shortage ? 'MAT-SHORT' : 'LINE-BLOCK',
+          def.id,
+          def.departmentId,
+          'WARNING',
+          `${m.reason ?? 'Stopped'} (${def.id})`,
+        );
+      } else if (m.status !== 'IDLE') this.clear(key);
+    }
   }
 }
