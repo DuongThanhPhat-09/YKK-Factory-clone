@@ -179,4 +179,5 @@ const loadColor = (hex: string) => color.set(hex).lerp(CARDBOARD, 0.4);
 /** Pallets and stacker crane, straight from what the server says is in the slots and what the crane is doing. */
 function Storage({ w }: { w: WarehouseDef }) {
   const n = slotCount(w);
+  const h = BASE + w.levels * LEVEL;
 }
