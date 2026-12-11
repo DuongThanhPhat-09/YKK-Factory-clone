@@ -40,3 +40,18 @@ export interface Load {
   /** Containers on board, as shown. Not whole while one changes hands. */
   aboard: number;
 }
+
+/** A vehicle as shown. */
+export interface Shown {
+  x: number;
+  y: number;
+  z: number;
+  /** Angle from +x towards +z. */
+  heading: number;
+  /** Slope of the ground under it. */
+  pitch: number;
+  /** Metres driven. Turns the wheels. */
+  odo: number;
+  /** At most two: one put down and the next picked up. */
+  loads: Load[];
+}
