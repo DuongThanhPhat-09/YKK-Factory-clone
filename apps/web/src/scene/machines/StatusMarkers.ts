@@ -104,4 +104,22 @@ export class StatusMarkers {
       this.group.add(o);
     }
   }
+
+  place(placements: Record<string, MachinePlacement>): void {
+    this.items.forEach(({ def, beacon }, i) => {
+      const p = placements[def.id] ?? def;
+      const base = this.base[i]!;
+      base.makeRotationY((-p.rotation * Math.PI) / 180).setPosition(p.x, 0, p.z);
+      m.makeTranslation(...beacon).premultiply(base);
+      for (const s of this.stacks) s.setMatrixAt(i, m);
+      m.makeScale(1, beacon[1], 1).setPosition(beacon[0], 0, beacon[2]).premultiply(base);
+      for (const s of this.posts) s.setMatrixAt(i, m);
+      const [w, d] = PROFILES[def.type].footprint;
+      m.makeScale(w * 1.16 + 0.5, 1, d * 1.16 + 0.5)
+        .setPosition(0, 0.015, 0)
+        .premultiply(base);
+      this.shadows.setMatrixAt(i, m);
+      this.shown[i] = '';
+    });
+  }
 }
