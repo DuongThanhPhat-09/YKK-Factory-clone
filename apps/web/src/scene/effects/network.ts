@@ -205,4 +205,5 @@ export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
     const length = path.slice(1).reduce((n, p, i) => n + dist(p, path[i]!), 0);
     return { key, from: h.from, to: h.to, material: h.material, products: [...h.products], path, length };
   });
+  return { hops, segments: mergeSegments(hops) };
 }
