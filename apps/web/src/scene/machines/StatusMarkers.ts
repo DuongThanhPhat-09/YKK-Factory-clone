@@ -12,3 +12,12 @@ import { MATERIALS } from '../materials/surfaces';
 import { canvasTexture } from '../materials/textures';
 
 const noRaycast = () => null;
+
+/** Stack light: post with three dark lenses. The lit lens is drawn on top. */
+const stackParts = (() => {
+  const b = new Builder();
+  for (const [i, c] of ['#17402b', '#4d3a10', '#4a1614'].entries())
+    b.cyl('dark', c, 0.08, 0.12, [0, 0.08 + i * 0.13, 0], 'y', 14);
+  b.cyl('dark', '#20262e', 0.085, 0.04, [0, 0.43, 0], 'y', 14);
+  return b.build();
+})();
