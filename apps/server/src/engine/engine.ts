@@ -915,5 +915,18 @@ export class SimulationEngine {
     >,
   ): MaintenanceTaskDto {
     this.def(input.machineId);
+    const task: MaintenanceTaskDto = {
+      machineId: input.machineId,
+      title: input.title,
+      type: input.type,
+      dueMinute: input.dueMinute,
+      durationMin: input.durationMin,
+      autoStart: input.autoStart,
+      notes: input.notes,
+      id: `MT-${String(this.state.seq++).padStart(5, '0')}`,
+      status: 'SCHEDULED',
+      startedAt: null,
+      completedAt: null,
+    };
   }
 }
