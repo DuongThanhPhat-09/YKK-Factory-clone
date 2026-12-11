@@ -255,5 +255,6 @@ export class SimulationEngine {
 
     for (const def of MACHINES) this.updateMeters(def, dt, good[def.id] ?? 0, noise[def.id] ?? 0);
     this.updateTrend(good);
+    this.updateProcessAlarms();
   }
 }
