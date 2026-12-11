@@ -65,3 +65,4 @@ const COLORS = Object.fromEntries(
 ) as Record<MachineStatus, THREE.Color>;
 
 const m = new THREE.Matrix4();
+const c = new THREE.Color();
