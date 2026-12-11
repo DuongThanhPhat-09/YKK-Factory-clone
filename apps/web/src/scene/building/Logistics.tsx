@@ -124,4 +124,19 @@ export function shaftParts(front: readonly [number, number], above: number | nul
       b.box('paint', '#dba91b', [0.14, height, 0.14], [x, height / 2, z]);
       b.box('dark', '#20262e', [0.2, 0.05, 0.2], [x, 0.025, z]);
     }
+  for (const [x, z] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ] as const) {
+    const open = x === fx && z === fz;
+    const across = x !== 0;
+    for (const y of above ? [CAGE + 1.3, above - 0.1] : [CAGE + 1.3])
+      b.box('paint', '#59636f', across ? [0.1, 0.18, h * 2] : [h * 2, 0.18, 0.1], [x * h, y, z * h]);
+    if (open) continue;
+    b.screen('#8f9aa6', h * 2, CAGE, [x * h, CAGE / 2, z * h], across ? 'x' : 'z');
+    b.box('paint', '#dba91b', across ? [0.06, 0.08, h * 2] : [h * 2, 0.08, 0.06], [x * h, 1.1, z * h]);
+    b.box('paint', '#59636f', across ? [0.06, 0.08, h * 2] : [h * 2, 0.08, 0.06], [x * h, CAGE, z * h]);
+  }
 }
