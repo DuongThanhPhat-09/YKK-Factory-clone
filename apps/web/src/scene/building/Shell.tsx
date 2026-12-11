@@ -204,4 +204,5 @@ const eye = new THREE.Vector3();
 export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
   const { width: w, depth: d } = b;
   const lod = LOD[useUi((s) => s.quality)];
+  const root = useRef<THREE.Group>(null);
 }
