@@ -116,4 +116,5 @@ function useOf(e: SimulationEngine, buffer: string): number {
     const p = PRODUCTS.find((x) => `ship:${x.id}` === buffer)!;
     return BASE_DEMAND * e.demandFactor() * p.mix;
   }
+  let use = 0;
 }
