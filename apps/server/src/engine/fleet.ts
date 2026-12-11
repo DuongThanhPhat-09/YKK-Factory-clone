@@ -415,4 +415,13 @@ export class Fleet {
     if (step.kind === 'lift') return { at: step.path[0]!, heading: step.heading };
     return { at: step.at, heading: step.heading };
   }
+
+  private endOf(b: Body, step: StepRt): { at: Point3; heading: number } {
+    if (step.kind === 'drive') {
+      const p = pose(step.path, step.knots.at(-1)![1], b.axle, this.spot);
+      return { at: [p.x, p.y, p.z], heading: p.heading };
+    }
+    if (step.kind === 'lift') return { at: step.path[4]!, heading: this.outward(step.path) };
+    return { at: step.at, heading: step.kind === 'turn' ? step.to : step.heading };
+  }
 }
