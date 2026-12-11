@@ -134,4 +134,11 @@ export const STAGES: StageDef[] = [
     inputs: [{ buffer: `zip-${p}`, perUnit: 1 }],
     output: `srt-${p}`,
   })),
+  perProduct('pck-finish', 'Final Assembly & Finishing', (p) => ({
+    inputs: [
+      { buffer: CHAIN_BUFFER[p], perUnit: CHAIN_PER_ZIPPER },
+      { buffer: 'sld-line', perUnit: 1 },
+    ],
+    output: `zip-${p}`,
+  })),
 ];
