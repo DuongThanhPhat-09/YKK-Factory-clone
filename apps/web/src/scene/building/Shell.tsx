@@ -261,7 +261,8 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
   );
   const mats = useMemo(() => {
     const map = panelTexture().clone();
-    map.repeat.set(w / 4, 1);
+    // The faces repeat it every 4 m along themselves.
+    map.repeat.set(1, 1);
     map.needsUpdate = true;
     // Rendering only back faces hides whichever walls stand between the camera and the machines.
     const wall = new THREE.MeshStandardMaterial({
