@@ -65,4 +65,44 @@ export default function Scene({ active }: { active: boolean }) {
   const post = quality === 'HIGH';
   const [generation, setGeneration] = useState(0);
   const restart = useCallback(() => setGeneration((n) => n + 1), []);
+  return (
+    <>
+      <Canvas
+        key={generation}
+        frameloop={active ? 'always' : 'never'}
+        shadows={quality === 'LOW' ? false : 'soft'}
+        dpr={DPR[quality]!}
+        gl={{
+          antialias: true,
+          stencil: true,
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.05,
+        }}
+        camera={{ fov: 38, near: 0.5, far: 900, position: [-94, 144, 258] }}
+      >
+        <PerformanceMonitor>
+          <AdaptiveDpr />
+        </PerformanceMonitor>
+        <Lighting />
+        <CameraRig />
+        <RendererProbe />
+        <ContextGuard onRestored={restart} />
+        <Suspense fallback={null}>
+          <Site />
+          {BUILDINGS.map((b) => (
+            <Exterior key={b.id} b={b} />
+          ))}
+          {floor && <Interior key={floor.id} floor={floor} />}
+          <Goods />
+          <Lifts />
+          <Doors />
+          <FlowFocus />
+          {DebugScene && DEBUG && <DebugScene />}
+          {post && <Effects />}
+        </Suspense>
+      </Canvas>
+      <LabelLayer />
+    </>
+  );
 }
