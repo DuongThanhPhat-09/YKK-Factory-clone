@@ -95,3 +95,20 @@ The interface works from 1366 x 768 up. On narrower screens the navigation moves
 | Quality | Vitest, ESLint, Prettier |
 
 No cloud service, paid API or downloaded 3D asset is used. Fonts are bundled, and machine models and textures are generated in code.
+
+## Database
+
+SQLite, in one file: `apps/server/prisma/twin.db`. The location is set by `DATABASE_URL` in `apps/server/.env`.
+
+| Command | Purpose |
+|---|---|
+| `npm run db:generate` | Generate the database client |
+| `npm run db:migrate` | Create the tables, or bring an existing database up to date without losing data |
+| `npm run db:seed` | Fill in the factory structure and 24 hours of simulated history |
+| `npm run setup` | All of the above |
+
+Changes to the tables are in [migrations](apps/server/prisma/migrations). Databases made before migrations existed are recognised and upgraded.
+
+To start over, press the reset button in the top bar. To rebuild from nothing, stop the server, delete `twin.db` and run `npm run setup`.
+
+The schema is in [schema.prisma](apps/server/prisma/schema.prisma). The simulation state is saved regularly, so it continues where it stopped after a restart.
