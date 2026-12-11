@@ -126,4 +126,8 @@ export const STAGES: StageDef[] = [
     inputs: [{ buffer: `pck-${p}`, perUnit: 1 }],
     output: `fg-${p}`,
   })),
+  perProduct('pck-pack', 'Packing', (p) => ({
+    inputs: [{ buffer: `srt-${p}`, perUnit: 1 }],
+    output: `pck-${p}`,
+  })),
 ];
