@@ -45,3 +45,6 @@ export function traceColumns(nodes: readonly TraceNode[], direction: Direction):
     return { level, shown: all.filter((n) => picked.has(n)), more: all.length - picked.size };
   });
 }
+
+const tip = (b: BatchDto) =>
+  `${b.id}\n${materialById.get(b.material)!.name}, ${quantityOf(b.initialQuantity, b.unit)}\n${b.location}\nCreated ${formatSimTime(b.createdAt)}`;
