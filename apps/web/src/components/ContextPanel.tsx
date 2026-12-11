@@ -50,3 +50,24 @@ function Fact({
 const Facts = ({ children }: { children: ReactNode }) => (
   <dl className="grid grid-cols-3 gap-2 px-3 pb-2">{children}</dl>
 );
+
+/** The frame all selections share: what it is, the essentials, and the rest on request. */
+function Frame({
+  id,
+  name,
+  badge,
+  facts,
+  actions,
+  details,
+  onClose,
+}: {
+  id?: string;
+  name: string;
+  badge?: ReactNode;
+  facts: ReactNode;
+  actions?: ReactNode;
+  details: ReactNode;
+  onClose: () => void;
+}) {
+  const open = useUi((s) => s.details);
+}
