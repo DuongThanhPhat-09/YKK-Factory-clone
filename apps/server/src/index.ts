@@ -4,3 +4,4 @@ import { createDb } from './db';
 import { Runtime } from './runtime';
 
 process.env['DATABASE_URL'] ??= 'file:./twin.db';
+const port = Number(process.env['PORT'] ?? 4000);
