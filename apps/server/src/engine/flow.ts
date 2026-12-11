@@ -711,4 +711,12 @@ export class FlowLedger {
       this.send(batch, machineId, this.consumer(item.sink.buffer, machineId, batch.qty));
     } else this.send(batch, machineId, 'DOCK');
   }
+
+  /** Stock taken away by a scenario. */
+  remove(id: string): void {
+    const batch = this.f.batches[id];
+    if (!batch) return;
+    batch.qty = 0;
+    this.retire(batch);
+  }
 }
