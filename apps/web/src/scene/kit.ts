@@ -632,4 +632,14 @@ export class Builder {
         );
     });
   }
+
+  // ---- ancillaries that every industrial machine has somewhere: power, hydraulics, pneumatics, cabling
+
+  /**
+   * Hydraulic power unit standing on the floor: tank with sight glass and filler, motor and pump on the lid, return
+   * filter, accumulator and valve manifold. `x`, `z` is the middle of the tank, which is `w` long along x.
+   */
+  hydraulicUnit(x: number, z: number, w = 1.1, d = 0.42, h = 0.55): this {
+    this.body('#3c4a5a', [w, h, d], [x, h / 2, z], 0.03);
+  }
 }
