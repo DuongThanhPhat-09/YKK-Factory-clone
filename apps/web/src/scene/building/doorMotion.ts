@@ -110,3 +110,4 @@ export function sectionalPoses(travel: number, height: number): Pose2[] {
       else hi = mid;
     }
     const q = (lo + hi) / 2;
+    const [nx, ny] = trackAt(q, height);
