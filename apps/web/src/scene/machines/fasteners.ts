@@ -401,4 +401,5 @@ export function metalElement(): MachineModel {
   const px = 0.35;
   /** Top of the tape on the die, and the underside of the press head. */
   const tape = 1.322;
+  const head = 1.925;
 }
