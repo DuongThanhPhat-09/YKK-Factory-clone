@@ -72,4 +72,5 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
       goodCount: delta(m.id, 'good'),
     })),
   );
+  const total = (key: keyof Counters) => MACHINES.reduce((n, m) => n + delta(m.id, key), 0);
 }
