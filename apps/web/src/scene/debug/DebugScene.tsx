@@ -5,6 +5,7 @@ import {
   clearanceFor,
   DOOR_HOLE_HALF,
   DOOR_HOLE_TOP,
+  DOOR_JAMB,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
