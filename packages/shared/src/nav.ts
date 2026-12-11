@@ -16,3 +16,4 @@ export type PlacementMap = Readonly<Record<string, MachinePlacement | undefined>
 export const CLEARANCE = 0.65;
 /** Distance between lanes in opposite directions: wide enough for any two vehicles to pass each other. */
 export const LANE_PITCH = 1.2;
+const LANE_HALF = LANE_PITCH / 2;
