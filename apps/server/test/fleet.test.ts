@@ -370,4 +370,16 @@ describe('old snapshots', () => {
       expect(Math.abs(v.pos[0] - toWorld(fleetById.get(v.id)!)[0])).toBeLessThan(0.01);
     until(old, () => ids.every((id) => !flow(old).transports.some((t) => t.id === id)));
   });
+
+  it('restore vehicles where they were', () => {
+    const a = fresh();
+    a.runFor(7);
+    const b = SimulationEngine.fromState(JSON.parse(JSON.stringify(a.state)) as EngineState);
+    a.runFor(20);
+    b.runFor(20);
+    expect(JSON.stringify(b.state.flow.vehicles.map((v) => v.pos))).toBe(
+      JSON.stringify(a.state.flow.vehicles.map((v) => v.pos)),
+    );
+    expect(floorHeightOf('F1-1')).toBe(0.25);
+  });
 });
