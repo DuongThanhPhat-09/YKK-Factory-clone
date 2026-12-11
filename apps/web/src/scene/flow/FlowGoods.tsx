@@ -151,4 +151,12 @@ class GoodsField {
   private n = 0;
   private fixed = 0;
   private fixedIds: string[] = [];
+
+  constructor() {
+    this.marks = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshBasicMaterial({ toneMapped: false }),
+      MARKS,
+    );
+  }
 }
