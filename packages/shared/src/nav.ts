@@ -937,4 +937,5 @@ function rounded(line: Point2[], free: (p: Point2) => boolean): Point2[] {
       ]);
     }
   }
+  out.push(line.at(-1)!);
 }
