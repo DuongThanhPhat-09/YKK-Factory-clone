@@ -32,3 +32,12 @@ const FACE = -0.34;
 const SLAT = 0.2;
 const SECTIONS = 5;
 const TRACK_R = 0.42;
+
+const LIGHT: Record<DoorState, { color: string; blink: boolean } | null> = {
+  CLOSED: null,
+  OPENING: { color: '#f2a516', blink: true },
+  CLOSING: { color: '#f2a516', blink: true },
+  BLOCKED: { color: '#f2a516', blink: false },
+  OPEN: { color: '#22c55e', blink: false },
+  FAULT: { color: '#ef4444', blink: true },
+};
