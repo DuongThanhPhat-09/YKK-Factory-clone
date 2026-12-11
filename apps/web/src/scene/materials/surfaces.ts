@@ -93,3 +93,6 @@ const worn = (key: string, scale: number, tint: number, rough: number, brushed =
     diffuseColor.rgb *= 1. + (tn - .5) * ${tint.toFixed(2)};`,
   rough: `roughnessFactor = clamp(roughnessFactor + (tn - .5) * ${rough.toFixed(2)}, .06, 1.);`,
 });
+
+const std = (o: THREE.MeshStandardMaterialParameters) =>
+  new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
