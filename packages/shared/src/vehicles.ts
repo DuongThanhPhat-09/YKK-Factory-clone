@@ -25,3 +25,27 @@ export interface VehicleSpec {
 
 /** Height of the deck of every vehicle, and of the stands it loads from, so that containers only slide sideways. */
 export const DECK_Y = 0.34;
+
+export const VEHICLES: Record<VehicleType, VehicleSpec> = {
+  CART: {
+    label: 'Cart',
+    size: [1.3, 0.94, 0.34],
+    deck: { y: DECK_Y, x: 0, length: 1.2, width: 0.9 },
+    slots: [2, 2, 2],
+    speed: 26,
+  },
+  TUGGER: {
+    label: 'Yard shuttle',
+    size: [2.3, 0.98, 1.1],
+    deck: { y: DECK_Y, x: -0.2, length: 1.8, width: 0.92 },
+    slots: [3, 2, 2],
+    speed: 40,
+  },
+  FORKLIFT: {
+    label: 'Forklift',
+    size: [2.7, 1.1, 2.15],
+    deck: { y: DECK_Y, x: 0.72, length: 1.2, width: 0.9 },
+    slots: [2, 2, 3],
+    speed: 22,
+  },
+};
