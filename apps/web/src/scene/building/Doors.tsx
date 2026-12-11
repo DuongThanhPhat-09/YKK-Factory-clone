@@ -304,6 +304,13 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
       pose.updateMatrix();
       for (const m of copies.current) m.setMatrixAt(i, pose.matrix);
     });
+    for (const m of copies.current) m.instanceMatrix.needsUpdate = true;
+  });
+
+  if (d.kind === 'SLIDING')
+    return (
+      <>
+        {([-1, 1] as const).map((s, i) => (
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
     const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
