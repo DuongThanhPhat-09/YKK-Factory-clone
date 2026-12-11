@@ -318,4 +318,9 @@ export class SimulationEngine {
     if (this.machine(def.id).status === 'WARNING') f *= 0.7;
     return f * (1 + 0.015 * Math.sin(this.state.t / 23 + (hashString(def.id) % 100)));
   }
+
+  /** Higher demand pushes lines toward ideal speed. */
+  private lineSpeed(): number {
+    return Math.min(1, LINE_SPEED * (1 + 0.5 * (this.demandFactor() - 1)));
+  }
 }
