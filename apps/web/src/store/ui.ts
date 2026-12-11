@@ -87,4 +87,6 @@ interface UiStore {
   back: () => boolean;
   /** Opens the details of a batch. */
   selectBatch: (id: string | null) => void;
+  /** Also moves the camera: to the machine the batch is at, or out to the whole complex. */
+  showBatch: (id: string, at: string | null) => void;
 }
