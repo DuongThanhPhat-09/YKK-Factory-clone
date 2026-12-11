@@ -185,4 +185,26 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       suggestion: 'Trace the material upstream in the Process Flow view.',
     });
   }
+
+  // 5. Abnormal sensor readings.
+  for (const def of MACHINES) {
+    const m = engine.machine(def.id);
+    const p = PROFILES[def.type];
+    const hot = m.temperature > p.warnTemp * 0.97;
+    const shaking = m.vibration > p.warnVib * 0.97;
+    if (hot || shaking) {
+      add({
+        rule: 'sensor',
+        title: `Abnormal ${hot ? 'temperature' : 'vibration'} on ${def.name}`,
+        severity: 'WARNING',
+        machineIds: [def.id],
+        departmentId: def.departmentId,
+        evidence: hot
+          ? [`Temperature ${m.temperature.toFixed(1)} °C`, `Warning limit ${p.warnTemp} °C`]
+          : [`Vibration ${m.vibration.toFixed(2)} mm/s`, `Warning limit ${p.warnVib} mm/s`],
+        possibleCause: p.warning.text + '.',
+        suggestion: 'Schedule an inspection before the condition becomes a fault.',
+      });
+    }
+  }
 }
