@@ -13,3 +13,11 @@ export const PRODUCTS: { id: ProductId; name: string; color: string; mix: number
 
 /** Base customer demand, zippers per simulated minute. */
 export const BASE_DEMAND = 280;
+
+export interface BufferDef {
+  id: string;
+  name: string;
+  unit: string;
+  capacity: number;
+  initial: number;
+}
