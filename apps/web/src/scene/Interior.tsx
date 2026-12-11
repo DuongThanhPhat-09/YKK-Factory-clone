@@ -13,3 +13,7 @@ import { withLod } from './kit';
 import { Label } from './Label';
 import { FloorMachines, LOD } from './machines/FloorMachines';
 import { noRaycast, Parts } from './Parts';
+
+function DepartmentLabel({ id }: { id: string }) {
+  const d = departmentById.get(id)!;
+}
