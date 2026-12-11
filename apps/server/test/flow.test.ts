@@ -204,4 +204,22 @@ describe('inventory', () => {
       .reduce((n, b) => n + b.qty, 0);
     expect(held(e, 'WOVEN_TAPE') - wip(e) - (before - wip(start))).toBeCloseTo(change - rejectsCleared, 3);
   });
+
+  it('finished batches weigh no more than their inputs allow', () => {
+    const e = fresh();
+    e.drainEvents();
+    e.runFor(120);
+    const ev = e.drainEvents();
+    const inputs = new Map<string, number>();
+    for (const l of ev.links) inputs.set(l.childId, (inputs.get(l.childId) ?? 0) + l.quantity);
+    for (const j of ev.jobs.values()) {
+      if (j.status !== 'COMPLETED' || !inputs.has(j.batchId)) continue;
+      const stage = stageById.get(j.stageId)!;
+      const buffer = ev.batches.get(j.batchId)!.buf;
+      const r = stage.recipes.find((x) => x.output === buffer) ?? stage.recipes[0]!;
+      const perUnit = r.inputs.reduce((n, i) => n + i.perUnit, 0);
+      expect(inputs.get(j.batchId)!).toBeCloseTo(j.quantity * perUnit, 3);
+      expect(j.good + j.rejected).toBeCloseTo(j.quantity, 6);
+    }
+  });
 });
