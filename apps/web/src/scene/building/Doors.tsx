@@ -164,7 +164,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
         'glow',
         s > 0 ? '#ff4d4d' : '#3fa9f5',
         [0.01, 0.03, 0.03],
-        [x + Math.sign(x) * 0.041, BASE + 0.35, z - s * 0.14],
+        [x + Math.sign(x) * 0.041, 0.35, z - s * 0.14],
       );
     }
     // bollards outside and inside the opening
