@@ -99,3 +99,8 @@ export interface ViewState {
   preset: string;
   closeUp: boolean;
 }
+
+/** Camera pose for the current selection, in scene coordinates. `null` leaves the camera alone. */
+export function viewFor(s: ViewState, placements: Placements): View | null {
+  const id = s.machineId ?? s.focusId;
+}
