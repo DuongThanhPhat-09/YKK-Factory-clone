@@ -459,4 +459,35 @@ export function Site() {
   const parts = useMemo(surroundings, []);
   const yard = useMemo(yardParts, []);
   const trucks = useMemo(() => [truckParts('#2f7fd0'), truckParts('#d0782f'), truckParts('#1fa39a')], []);
+  return (
+    <group>
+      <Surroundings />
+      <Woodland />
+      <GroundTone />
+      <LightPools />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} material={groundMaterial} receiveShadow raycast={noRaycast}>
+        <planeGeometry args={[SITE.w, SITE.d]} />
+      </mesh>
+      <Parts parts={parts} />
+      <Parts parts={yard} />
+      <Trees />
+      <Cars />
+      <DeliveryTruck />
+      {(
+        [
+          [44, 0],
+          [55, 1],
+          [60.5, 2],
+          [-54, 0],
+          [-44, 1],
+          [-16, 2],
+        ] as const
+      ).map(([x, i]) => (
+        <group key={x} position={[x, 0, 27.5]} rotation={[0, Math.PI, 0]}>
+          <Parts parts={trucks[i]!} />
+        </group>
+      ))}
+      {showFlow && !inside && <ProductRoutes />}
+    </group>
+  );
 }
