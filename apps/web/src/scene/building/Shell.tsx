@@ -47,7 +47,7 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
       door === null
         ? [[-h, h]]
         : [
-            [-h, door - DOOR_WIDTH / 2 - 0.2],
+            [-h, door - reach + 0.1],
             [door + DOOR_WIDTH / 2 + 0.2, h],
           ];
     for (const [x0, x1] of spans) b.box('paint', color, [x1 - x0, hh, t], [(x0 + x1) / 2, y, z]);
