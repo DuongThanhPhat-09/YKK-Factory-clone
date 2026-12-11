@@ -27,4 +27,42 @@ export const LANE_ROOF = 4.6;
 /** Ramps and the covered lane between the buildings. Conceptual: no real site is laid out like this. */
 export function yardParts(): Part[] {
   const b = new Builder();
+  for (const d of DOORS) {
+    const [ox, oz] = OUTWARD[d.side];
+    const along = oz === 0;
+    /** `out` from the wall, `side` along it. */
+    const at = (out: number, y: number, side: number): [number, number, number] =>
+      along ? [d.x + ox * out, y, d.z + side] : [d.x + side, y, d.z + oz * out];
+    const size = (out: number, y: number, side: number): [number, number, number] =>
+      along ? [out, y, side] : [side, y, out];
+    // The door itself, its frame and its drive: see Doors.
+    // ramp from the floor down to the yard
+    const ramp = new THREE.BufferGeometry();
+    const w = DOOR_WIDTH / 2;
+    const p = [at(0, 0.25, -w), at(0, 0.25, w), at(RAMP_LENGTH, 0.002, -w), at(RAMP_LENGTH, 0.002, w)];
+    const foot = [at(0, 0, -w), at(0, 0, w)];
+    const faces = [
+      [p[0], p[2], p[1], p[1], p[2], p[3]],
+      [p[0], foot[0], p[2]],
+      [p[1], p[3], foot[1]],
+    ].flat() as [number, number, number][];
+    const pos = faces.flat();
+    ramp.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    ramp.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+    ramp.computeVertexNormals();
+    // Seen from above whichever way its corners run.
+    const n = ramp.attributes['normal'] as THREE.BufferAttribute;
+    if (n.getY(0) < 0) {
+      const a = ramp.attributes['position'] as THREE.BufferAttribute;
+      for (let i = 0; i < a.count; i += 3) {
+        const [x, y, z] = [a.getX(i + 1), a.getY(i + 1), a.getZ(i + 1)];
+        a.setXYZ(i + 1, a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2));
+        a.setXYZ(i + 2, x, y, z);
+      }
+      ramp.computeVertexNormals();
+    }
+    b.add('paint', '#8b9298', ramp);
+    for (const s of [-1, 1])
+      b.box('paint', '#dba91b', size(RAMP_LENGTH, 0.3, 0.08), at(RAMP_LENGTH / 2, 0.15, s * (w + 0.04)));
+  }
 }
