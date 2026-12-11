@@ -286,4 +286,6 @@ export interface FlowRt {
   truck: { loaded: string[]; left: number | null };
   /** Minute since which a machine has had nothing to do. */
   waiting: Record<string, number>;
+  /** Output so far per stage and product, to share capacity between products. */
+  made: Record<string, number>;
 }
