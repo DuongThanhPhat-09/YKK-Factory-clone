@@ -77,4 +77,8 @@ function rackParts(w: WarehouseDef) {
   b.box('dark', '#39424d', [0.4, 0.03, len + 4], [0, 0.015, 0.2]);
   b.box('metal', '#8e99a6', [0.14, 0.16, len + 4], [0, h + 0.5, 0.2]);
   b.box('paint', '#dba91b', [0.05, 0.1, len + 2], [RACK_X - RACK_D / 2 - 0.12, 0.35, 0]);
+  for (const z of [-len / 2 - 1.2, len / 2 + 2.3]) {
+    b.body('#b8352f', [0.3, 0.4, 0.3], [0, 0.35, z], 0.04); // end stops
+    b.box('paint', BLUE, [0.12, h + 0.5, 0.12], [0, h / 2, z + Math.sign(z) * 0.3]);
+  }
 }
