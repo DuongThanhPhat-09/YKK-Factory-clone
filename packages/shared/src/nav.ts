@@ -1129,5 +1129,6 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
       );
     }
     line.push(...path.map((p) => worldOf(cur.floorId, p)));
+    cur = { ...cur, x: to[0], z: to[1] };
   };
 }
