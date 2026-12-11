@@ -98,4 +98,11 @@ export const SCENARIOS: ScenarioDef[] = [
       horizon,
     ],
   },
+  {
+    id: 'transport-interruption',
+    name: 'Transport Interruption',
+    departmentId: 'COL1',
+    description: 'Carts, lifts and yard shuttles slow down or stop, so goods arrive late.',
+    params: [num('ratePct', 'Transport speed', 0, 90, 10, '% of normal', 20), duration(120), horizon],
+  },
 ];
