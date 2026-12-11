@@ -141,3 +141,4 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const ease = (u: number) => u * u * (3 - 2 * u);
 const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
+const placeNow = (v: VehicleRt) => placeAt(v.pos);
