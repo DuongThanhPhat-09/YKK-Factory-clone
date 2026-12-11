@@ -36,3 +36,7 @@ export function transportMode(from: string, to: string): TransportMode {
 /** Kind of vehicle that makes a movement. */
 export const vehicleFor = (mode: TransportMode): VehicleType =>
   mode === 'YARD' ? 'TUGGER' : mode === 'DOCK' ? 'FORKLIFT' : 'CART';
+
+/** The way a loaded vehicle takes. Throws a RouteError if there is none. */
+export const transportRoute = (from: string, to: string, places?: PlacementMap): Route =>
+  planRoute(stopPlace(from, 'out', places), stopPlace(to, 'in', places), places);
