@@ -1,5 +1,6 @@
 import { arcZ, type Builder, range, type V3 } from '../kit';
 import { sliderPiece } from './slider';
+import { type Key, rollerSpeed } from './motion';
 import type { Key } from './motion';
 import {
   build,
