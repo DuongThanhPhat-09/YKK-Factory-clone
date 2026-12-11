@@ -781,4 +781,12 @@ function tidy(path: Point2[]): Point2[] {
 export function splitAtReversals(line: Point2[]): Point2[][] {
   const out: Point2[][] = [];
   let from = 0;
+  for (let i = 1; i < line.length - 1; i++) {
+    const [a, p, b] = [line[i - 1]!, line[i]!, line[i + 1]!];
+    const [ux, uz, vx, vz] = [p[0] - a[0], p[1] - a[1], b[0] - p[0], b[1] - p[1]];
+    if (ux * vx + uz * vz < -0.5 * Math.hypot(ux, uz) * Math.hypot(vx, vz)) {
+      out.push(line.slice(from, i + 1));
+      from = i;
+    }
+  }
 }
