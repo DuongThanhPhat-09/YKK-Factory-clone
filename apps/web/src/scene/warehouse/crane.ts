@@ -30,3 +30,17 @@ export interface CraneMove {
   /** Slot it starts beside, or null for the output station. */
   start: number | null;
 }
+
+export interface CranePose {
+  /** Along the aisle; the mast never leaves its rail. */
+  z: number;
+  /** Height of the fork tops. */
+  y: number;
+  /** Reach of the forks across the aisle. */
+  x: number;
+  load: [number, number, number];
+  /** The pallet is on the forks. */
+  carrying: boolean;
+  /** The pallet has been put down where it was going. */
+  placed: boolean;
+}
