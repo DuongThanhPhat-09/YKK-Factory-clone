@@ -44,3 +44,11 @@ function inside(p: [number, number], q: [number, number], r: Rect): number {
   const z1 = Math.min(Math.max(p[1], q[1]), r.z1);
   return x1 < x0 || z1 < z0 ? 0 : x1 - x0 + (z1 - z0);
 }
+
+/**
+ * Right-angled floor path between two machines. Of the simple paths that leave and enter across a gap, it takes
+ * the one that crosses the fewest other machines.
+ */
+export function floorPath(a: Rect, b: Rect, others: readonly Rect[] = []): [number, number][] {
+  const M = 0.3;
+}
