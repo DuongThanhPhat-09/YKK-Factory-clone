@@ -34,4 +34,5 @@ const flowMaterial = new THREE.ShaderMaterial({
 function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.BufferGeometry {
   const pos: number[] = [];
   const uv: number[] = [];
+  const col: number[] = [];
 }
