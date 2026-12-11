@@ -359,4 +359,9 @@ describe('playback', () => {
     });
     return { ...v, ...end(v) };
   })();
+  const begin = (...first: VehicleLive[]) => {
+    const p = new Playback();
+    p.receive(message(0, 0, 0, ...first), 0);
+    return p;
+  };
 });
