@@ -15,3 +15,20 @@ import { useUi } from '../store/ui';
 
 type Params = Record<string, number | string>;
 const defaults = (s: ScenarioDef): Params => Object.fromEntries(s.params.map((p) => [p.key, p.default]));
+
+const ROWS: {
+  label: string;
+  get: (s: ScenarioResultSide) => number;
+  format: (v: number) => string;
+  better: 'up' | 'down';
+}[] = [
+  { label: 'Packed', get: (s) => s.packed, format: (v) => num(v), better: 'up' },
+  { label: 'Shipped', get: (s) => s.shipped, format: (v) => num(v), better: 'up' },
+  { label: 'Backlog', get: (s) => s.backlog, format: (v) => num(v), better: 'down' },
+  { label: 'OEE', get: (s) => s.oee, format: (v) => pct(v), better: 'up' },
+  { label: 'Availability', get: (s) => s.availability, format: (v) => pct(v), better: 'up' },
+  { label: 'Quality', get: (s) => s.quality, format: (v) => pct(v, 2), better: 'up' },
+  { label: 'Fault time', get: (s) => s.downtimeMin, format: duration, better: 'down' },
+  { label: 'Energy', get: (s) => s.energyKwh, format: (v) => `${num(v)} kWh`, better: 'down' },
+  { label: 'Alarms', get: (s) => s.alarms, format: (v) => num(v), better: 'down' },
+];
