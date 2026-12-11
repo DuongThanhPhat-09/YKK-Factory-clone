@@ -1050,4 +1050,5 @@ export function planRoute(a: Place, b: Place, places?: PlacementMap, options: Ro
     routes.set(key, route);
   }
   if (route instanceof RouteError) throw route;
+  return route;
 }
