@@ -112,3 +112,23 @@ Changes to the tables are in [migrations](apps/server/prisma/migrations). Databa
 To start over, press the reset button in the top bar. To rebuild from nothing, stop the server, delete `twin.db` and run `npm run setup`.
 
 The schema is in [schema.prisma](apps/server/prisma/schema.prisma). The simulation state is saved regularly, so it continues where it stopped after a restart.
+
+## Architecture
+
+```
+packages/shared     Factory definition, process graph, OEE maths and types, used by both sides
+apps/server         Simulation engine, REST API, WebSocket feed, database
+apps/web            React interface and 3D scene
+```
+
+```
+ engine (pure, deterministic)  ->  runtime (500 ms loop)  ->  WebSocket  ->  browser
+                                        |
+                                        +->  SQLite  ->  REST  ->  charts and history
+```
+
+- **The server owns every number.** The browser displays what it receives and never generates a production metric.
+- **The engine is pure and seeded.** It does no input or output, so it can be tested directly and copied. The Sim Lab uses this: it runs two copies forward with identical random events, so any difference comes from the scenario.
+- **Material really flows.** Stages pull from finite buffers. A stopped loom starves dyeing only once the buffers between them run out.
+- **Nothing moves by itself in 3D.** The server drives every vehicle, lift, crane and job. The browser only fills in between two messages, and stops when the simulation does.
+- **Connection loss is visible.** The app keeps the last state, stops all motion, shows a banner and reconnects by itself.
