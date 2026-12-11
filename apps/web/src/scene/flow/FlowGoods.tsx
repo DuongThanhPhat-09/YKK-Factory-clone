@@ -222,5 +222,6 @@ class GoodsField {
     pose(x, y, z, angle, 0);
     obj.scale.set(...size);
     obj.updateMatrix();
+    this.picks.setMatrixAt(this.n, obj.matrix);
   }
 }
