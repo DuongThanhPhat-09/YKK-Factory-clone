@@ -207,3 +207,28 @@ describe('where goods stand', () => {
     expect(matches(b, { ...NO_FILTER, search: '778' })).toBe(false);
   });
 });
+
+describe('transport in 3D', () => {
+  const routes = [
+    ['ASRS-01', 'YRN-01'],
+    ['WIN-01', 'DYE-01'],
+    ['ASRS-02', 'CCH-01'],
+    ['SLD-SORT-01', 'ASRS-01'],
+    ['FIN-01', 'PSR-01'],
+    ['ASRS-03', 'DOCK'],
+  ] as const;
+
+  it.each(routes)('%s to %s runs along the way the server plans', (from, to) => {
+    const p = pathOf({ from, to }, {});
+    expect(p.path).toEqual(transportPath(from, to, {}).path);
+    expect(checkPath(p.path)).toEqual([]);
+  });
+
+  it('is out of doors between buildings, and on one floor within a department', () => {
+    const open = pathOf({ from: 'ASRS-01', to: 'YRN-01' }, {}).path.map(([x, , z]) => inTheOpen({ x, z }));
+    expect(open.some(Boolean)).toBe(true);
+    expect(open[0]).toBe(false);
+    for (const [x, y, z] of pathOf({ from: 'FIN-01', to: 'PSR-01' }, {}).path)
+      expect(onFloor({ x, y, z }, 'F3-1')).toBe(true);
+  });
+});
