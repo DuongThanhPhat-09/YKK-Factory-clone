@@ -79,3 +79,10 @@ function watch(e: SimulationEngine, ticks: number, each?: (live: FlowLive) => vo
   }
   return seen;
 }
+
+/** Times at which vehicles are planned to leave the doorway of a door, one for each time one goes through. */
+function through(e: SimulationEngine, k: number): Map<string, number> {
+  const fleet = e.flow.fleet as unknown as {
+    crossingsOf(v: unknown, step: unknown): { door: number; enter: number; leave: number }[];
+  };
+}
