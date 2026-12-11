@@ -285,3 +285,10 @@ export function vehicleAt(
   const aboard = cargoAt(v.cargo, t, v.aboard);
   return at ? [at.x, at.y, at.z, at.heading, aboard] : [...v.position, v.heading, aboard];
 }
+
+/** Times of the samples of a message: evenly spread over the time it covers, the first one after its beginning. */
+export const sampleTimes = (flow: { samples: number; window: { from: number; to: number } }): number[] =>
+  Array.from(
+    { length: flow.samples },
+    (_, k) => flow.window.from + ((flow.window.to - flow.window.from) * (k + 1)) / flow.samples,
+  );
