@@ -23,3 +23,9 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import type { ModuleId } from './store/ui';
+
+export interface PageDef {
+  id: ModuleId;
+  label: string;
+  icon: LucideIcon;
+}
