@@ -120,4 +120,7 @@ class Pool {
     if (this.n !== this.fixed) this.dirty = true;
     this.n = this.fixed;
   }
+  finish(): void {
+    if (!this.dirty) return;
+  }
 }
