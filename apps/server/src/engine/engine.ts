@@ -282,5 +282,6 @@ export class SimulationEngine {
   /** Failures, warnings and repairs. Returns a noise value in [-1, 1]. Always draws three numbers. */
   private updateCondition(def: MachineDef, dt: number): number {
     const m = this.machine(def.id);
+    const p = PROFILES[def.type];
   }
 }
