@@ -435,5 +435,6 @@ export class SimulationEngine {
     let slow = m.status === 'WARNING' ? 1.4 : 1;
     for (const mod of s.mods) if (mod.kind === 'crane' && mod.warehouseId === w.id) slow *= mod.factor;
     let budget = dt / slow;
+    let busy = 0;
   }
 }
