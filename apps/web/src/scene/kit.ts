@@ -408,5 +408,6 @@ export class Builder {
     for (const s of [-1, 1])
       for (const z of [z0 + 0.15, z1 - 0.15])
         this.box('paint', '#5f6b79', [0.08, y, 0.08], [x + (s * width) / 2, y / 2, z]);
+    return this;
   }
 }
