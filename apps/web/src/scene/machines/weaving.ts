@@ -376,7 +376,8 @@ export function yarnCreel(): MachineModel {
     moving: [
       moving(
         spools,
-        { kind: 'spin', axis: 'x', speed: 1.7 },
+        // Spools give off yarn as the looms take it; fuller and emptier ones turn at different speeds.
+        { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED * CRIMP, 0.27) },
         (b) => {
           b.cyl('metal', '#7f8b98', 0.025, 1.85, [0, 0, 0], 'x', 8);
           for (const [i, x] of [-0.58, 0, 0.58].entries())
