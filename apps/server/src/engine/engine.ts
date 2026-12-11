@@ -358,5 +358,14 @@ export class SimulationEngine {
       budget -= q / throttle;
       if (job.qty - job.done <= 1e-9) this.flow.finishJob(def, stage);
     }
+
+    if (made > 0) {
+      delete this.flow.f.waiting[def.id];
+      if (m.status === 'IDLE') this.setStatus(def, 'RUNNING', null);
+      m.idleKind = null;
+    } else {
+      const since = (this.flow.f.waiting[def.id] ??= this.state.t);
+      if (m.status !== 'WARNING' && this.state.t - since >= CHANGEOVER_MIN) this.explainIdle(def, stage);
+    }
   }
 }
