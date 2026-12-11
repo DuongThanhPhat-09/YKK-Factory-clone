@@ -403,5 +403,7 @@ export class Builder {
     for (const s of [-1, 1])
       this.box('metal', '#b9c3cd', [0.05, 0.16, len], [x + (s * width) / 2, y - 0.06, (z0 + z1) / 2]);
     const n = Math.round(len / 0.24);
+    for (const i of range(n))
+      this.cyl('metal', '#d6dde4', 0.055, width - 0.06, [x, y - 0.055, z0 + ((i + 0.5) * len) / n], 'x', 10);
   }
 }
