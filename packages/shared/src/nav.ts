@@ -1118,5 +1118,15 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
       heading: facing,
       avoid: localRounds(cur.floorId, options.avoid),
     });
+    if (!path) {
+      const where = `${buildingAt(cur.floorId).name}, floor ${levelOf(cur.floorId)}`;
+      const hit =
+        obstacleAt(cur.floorId, to, places, 0) ?? obstacleAt(cur.floorId, [cur.x, cur.z], places, 0);
+      throw new RouteError(
+        hit
+          ? `${hit} stands where a vehicle has to stop (${where})`
+          : `Equipment leaves no way across the floor (${where})`,
+      );
+    }
   };
 }
