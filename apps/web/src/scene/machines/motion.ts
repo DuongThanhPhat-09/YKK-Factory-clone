@@ -14,3 +14,5 @@ export const ease = (v: number): number => {
   const t = clamp01(v);
   return t * t * (3 - 2 * t);
 };
+/** Eased share of the window from `a` to `b` that has passed. */
+export const during = (p: number, a: number, b: number): number => ease((p - a) / (b - a));
