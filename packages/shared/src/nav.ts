@@ -701,4 +701,20 @@ function search(
   const heap = new Heap();
   const goals = new Map(to ? join(to).map((g) => [g.id, g.far]) : []);
   const guess = (id: number) => (to ? Math.abs(X(id) - to[0]) + Math.abs(Z(id) - to[1]) : 0);
+  for (const s of join(a))
+    for (let d = 0; d < 4; d++) {
+      const [sx, sz] = STEPS[d]!;
+      // 0 for straight on, 1 for a right angle, 2 for back.
+      const turn = heading === undefined ? 0 : 1 - (sx * Math.cos(heading) + sz * Math.sin(heading));
+      // Joined to a node that lies behind: it would have to turn round first.
+      const back =
+        heading === undefined || s.far < 0.01
+          ? 0
+          : 1 - ((X(s.id) - a[0]) * Math.cos(heading) + (Z(s.id) - a[1]) * Math.sin(heading)) / s.far;
+      const cost = s.far * 1.5 + turn * turn * 1.4 + back * back * 1.4;
+      if (cost < best[s.id * 4 + d]!) {
+        best[s.id * 4 + d] = cost;
+        heap.push(cost + guess(s.id), s.id * 4 + d);
+      }
+    }
 }
