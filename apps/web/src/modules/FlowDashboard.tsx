@@ -100,4 +100,29 @@ function Timeline({ data }: { data: FlowSample[] }) {
 function FlowRate({ data }: { data: FlowSample[] }) {
   const [id, setId] = useState('PCK');
   const d = MAKERS.find((x) => x.id === id)!;
+  return (
+    <Card
+      title={`Output, ${d.unit}/min`}
+      right={
+        <select
+          aria-label="Department"
+          className="field py-1 text-xs"
+          value={id}
+          onChange={(e) => setId(e.target.value)}
+        >
+          {MAKERS.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.name}
+            </option>
+          ))}
+        </select>
+      }
+    >
+      <TimeChart
+        data={data.map((s) => ({ t: s.t, rate: s.flow[id] ?? 0 }))}
+        series={[{ key: 'rate', name: d.name }]}
+        format={(v) => num(v, v > 0 && v < 10 ? 1 : 0)}
+      />
+    </Card>
+  );
 }
