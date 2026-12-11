@@ -1339,4 +1339,14 @@ export class Fleet {
     const now = v.steps.find((x) => x.t0 <= this.clock && x.t1 > this.clock);
     return now?.kind !== 'lift' && placeNow(v).floorId !== YARD;
   }
+
+  /** Where a vehicle can start another trip: where it is, or where it is going to unload soon. */
+  private startOfTrip(v: VehicleRt): Start | null {
+    if (this.free(v)) return this.startFor(v);
+    if (!v.trip || v.next || v.blocked || this.clock < (v.tried ?? 0)) return null;
+    const k = v.steps.findIndex((x) => x.kind === 'work' && x.what === 'UNLOAD' && x.tr === v.trip!.tr);
+    const step = v.steps[k];
+    if (step?.kind !== 'work' || step.t1 - this.clock > SOON_MIN) return null;
+    return { steps: v.steps.slice(0, k + 1), time: step.t1, at: step.at, heading: step.heading };
+  }
 }
