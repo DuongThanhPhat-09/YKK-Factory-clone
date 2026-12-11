@@ -70,4 +70,5 @@ export function TraceGraph({ detail }: { detail: BatchDetailDto }) {
   useEffect(() => {
     if (box.current) box.current.scrollLeft = x - box.current.clientWidth / 2 + W / 2;
   }, [id, direction, x]);
+  const links = detail.links.filter((l) => at.has(l.parentId) && at.has(l.childId));
 }
