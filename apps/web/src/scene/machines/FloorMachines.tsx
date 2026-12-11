@@ -64,4 +64,8 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     },
     [scene],
   );
+  useLayoutEffect(() => {
+    scene.batches.forEach((b) => b.place(placements));
+    scene.markers.place(placements);
+  }, [scene, placements]);
 }
