@@ -351,4 +351,5 @@ export interface BatchDto {
   quantity: number;
   initialQuantity: number;
   unit: string;
+  status: BatchStatus;
 }
