@@ -268,4 +268,5 @@ function finish(
 
   const flags: BalanceFlag[] = [];
   let note = `Makes ${fmtRate(f.outputRate)} of a possible ${fmtRate(f.capacity)} ${f.unit}/min.`;
+  const short = f.demand !== null && f.demand > 0 && f.capacity < f.demand * SHORT;
 }
