@@ -287,4 +287,21 @@ describe('production jobs', () => {
     expect(e.machine('DRY-01').reason).toContain('Dried tape');
     checkInvariants(e);
   });
+
+  it('survive a stop of the machine and carry on from where they were', () => {
+    const e = steady();
+    until(e, () => !!(flow(e).jobs['DYE-01']?.done ?? 0));
+    const job = flow(e).jobs['DYE-01']!;
+    e.failMachine('DYE-01');
+    e.step();
+    const done = job.done;
+    e.runFor(30);
+    expect(flow(e).jobs['DYE-01']!.id).toBe(job.id);
+    expect(flow(e).jobs['DYE-01']!.done).toBe(done);
+    expect(flow(e).batches[job.out]!.status).toBe('BLOCKED');
+    e.recoverMachine('DYE-01');
+    e.runFor(1);
+    expect(flow(e).batches[job.out]!.status).toBe('PROCESSING');
+    expect(flow(e).jobs['DYE-01']!.done).toBeGreaterThan(done);
+  });
 });
