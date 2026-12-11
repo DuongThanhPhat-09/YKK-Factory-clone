@@ -1279,5 +1279,9 @@ export class Fleet {
       if (home instanceof RouteError) blocked ??= { note: home.message, retry: Math.floor(this.s.t) + 1 };
       else steps = home;
     }
+    if (!steps) {
+      const wait = attempt([{ kind: 'stay', min: STAY_MIN, goal: 'HOME' }]);
+      if (wait && !(wait instanceof RouteError)) steps = wait;
+    }
   }
 }
