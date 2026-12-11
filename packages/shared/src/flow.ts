@@ -710,4 +710,11 @@ export interface FlowSample {
   stock: Record<string, number>;
   /** Mean minutes per job that finished in the period, by department. */
   jobMin: Record<string, number>;
+  bottleneck: {
+    stageId: string;
+    stage: string;
+    departmentId: string;
+    cause: BottleneckCause;
+    score: number;
+  } | null;
 }
