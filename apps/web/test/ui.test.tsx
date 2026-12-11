@@ -298,3 +298,7 @@ describe('status', () => {
     expect([...icons].map(nameOf)).toEqual(MACHINE_STATUSES.map((s) => STATUS[s].label));
   });
 });
+
+describe('3D toolbar', () => {
+  const bar = () => host.querySelector('[role=toolbar]')!;
+});
