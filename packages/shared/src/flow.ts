@@ -170,3 +170,5 @@ export function roundQty(q: number, unit: string, how: 'round' | 'floor' = 'roun
   const k = 10 ** (DECIMALS[unit] ?? 3);
   return Math[how](q * k + (how === 'floor' ? 1e-6 : 0)) / k;
 }
+
+export class UnitError extends Error {}
