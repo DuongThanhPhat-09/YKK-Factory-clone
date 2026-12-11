@@ -74,4 +74,5 @@ export function createWarmEngine(seed?: number, layout: readonly MachinePlacemen
   engine.flow.logFrom = HISTORY_MIN - FLOW_RETAIN_MIN / 2;
   engine.runFor(HISTORY_MIN);
   engine.flow.logFrom = 0;
+  seedMaintenance(engine);
 }
