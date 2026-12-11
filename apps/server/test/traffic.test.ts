@@ -570,4 +570,16 @@ describe('time', () => {
     JSON.stringify(
       flow(e).vehicles.map((v: VehicleRt) => [v.id, v.pos, v.heading, v.status, v.steps, v.trip, v.next]),
     );
+
+  it('stands still for the fleet when nothing is stepped, and while transport is interrupted', () => {
+    const e = fresh();
+    e.applyScenario('transport-interruption', 'x', { ratePct: 0, durationMin: 10 });
+    e.step();
+    const [clock, at] = [flow(e).clock, JSON.stringify(flow(e).vehicles.map((v) => [v.pos, v.steps]))];
+    e.runFor(5);
+    expect(flow(e).clock).toBe(clock);
+    expect(JSON.stringify(flow(e).vehicles.map((v) => [v.pos, v.steps]))).toBe(at);
+    e.runFor(20);
+    expect(flow(e).clock).toBeGreaterThan(clock + 10);
+  });
 });
