@@ -22,3 +22,7 @@ import {
   type VehicleRt,
 } from '../src/engine/state';
 import { EVER, type Pose, schedule, type Slot, Timetable, touches } from '../src/engine/traffic';
+
+// ------------------------------------------------------------------ the rules, on their own
+
+const R = 0.5;
