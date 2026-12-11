@@ -1097,5 +1097,6 @@ export class SimulationEngine {
       output += c.good;
       target += m.targetRate * this.windowMinutes(m.id, buckets);
     }
+    return safeDiv(output, target);
   }
 }
