@@ -629,5 +629,6 @@ export class FlowLedger {
   dispatchTruck(): number {
     const truck = this.f.truck;
     if (truck.left !== null || truck.loaded.length < TRUCK_PALLETS) return 0;
+    const ids = truck.loaded.splice(0, TRUCK_PALLETS);
   }
 }
