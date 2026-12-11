@@ -69,3 +69,16 @@ function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
   return min;
 }
 const waits = (t: Times) => t.leave.slice(0, -1).reduce((n, x, i) => n + x - t.arrive[i]!, 0);
+
+describe('timetables', () => {
+  it('reserve a crossing for one vehicle at a time', () => {
+    const table = new Timetable();
+    const a = way(...line(-5, 0, 5, 0), [5, 3], [5, 6], [5, 9]);
+    const b = way(...line(0, -5, 0, 5), [-3, 5], [-6, 5]);
+    const ta = book(table, 0, a);
+    const tb = book(table, 1, b);
+    expect(waits(ta)).toBeCloseTo(0);
+    expect(waits(tb)).toBeGreaterThan(0);
+    expect(closest([a, ta], [b, tb])).toBeGreaterThanOrEqual(2 * R - 0.01);
+  });
+});
