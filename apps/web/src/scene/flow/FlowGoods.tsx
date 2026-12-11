@@ -196,5 +196,6 @@ class GoodsField {
     pose(m.x, m.y, m.z, -m.heading, m.pitch);
     this.bodies.get(type)!.put(obj.matrix, null);
     const { wheels, radius } = vehicleModel(type);
+    const pool = this.wheels.get(type)!;
   }
 }
