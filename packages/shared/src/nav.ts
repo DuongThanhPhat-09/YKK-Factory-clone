@@ -719,4 +719,38 @@ function search(
     }
   let found = -1;
   let least = Infinity;
+  while (heap.size > 0) {
+    const s = heap.pop();
+    const id = s >> 2;
+    const dir = s & 3;
+    if (best[s]! >= least) break;
+    const end = goals.get(id);
+    if (end !== undefined) {
+      if (best[s]! + end < least) [least, found] = [best[s]! + end, s];
+      if (end === 0) break;
+    } else if (!to && zone[id]! < 0 && (b as (x: number, z: number) => boolean)(X(id), Z(id))) {
+      found = s;
+      break;
+    }
+    const line = dir & 1;
+    for (let d = 0; d < 4; d++) {
+      if ((d ^ dir) === 2 || !open[id * 4 + d]) continue;
+      const next = id + (d === 0 ? 1 : d === 1 ? nx : d === 2 ? -1 : -nx);
+      if (!enter(zone[next]!) || !enter(openZone[id * 4 + d]!)) continue;
+      const p: Point2 = [X(id), Z(id)];
+      const q: Point2 = [X(next), Z(next)];
+      if (avoid.length > 0 && avoid.some((o) => distanceTo(o.x, o.z, p, q) < o.r)) continue;
+      const on = d & 1 ? cols[id % nx]! : rows[Math.floor(id / nx)]!;
+      const way = d < 2 ? 1 : -1;
+      const rate = on.dir === 0 ? on.cost : on.dir === way ? COST.along : COST.against;
+      const length = Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]);
+      const cost = best[s]! + length * rate * (node[next] === 1 ? TIGHT : 1) + ((d & 1) === line ? 0 : TURN);
+      const key = next * 4 + d;
+      if (cost < best[key]! - 1e-9) {
+        best[key] = cost;
+        from[key] = s;
+        heap.push(cost + guess(next), key);
+      }
+    }
+  }
 }
