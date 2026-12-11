@@ -207,3 +207,8 @@ const poolMaterial = new THREE.ShaderMaterial({
   fragmentShader: `varying vec2 vUv; uniform float uNight;
     void main(){ float k = max(0., 1. - length(vUv) * 2.); gl_FragColor = vec4(vec3(1., .78, .48) * k * k * uNight * .42, 1.); }`,
 });
+
+/** Lamp light on the ground at night. Cheaper than real lights, which would each be computed for every pixel. */
+function LightPools() {
+  const ref = useRef<THREE.InstancedMesh>(null);
+}
