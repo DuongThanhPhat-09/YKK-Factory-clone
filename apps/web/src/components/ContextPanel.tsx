@@ -241,3 +241,7 @@ function DoorCard({ id }: { id: string }) {
 }
 
 const KIND = { SLIDING: 'Sliding', ROLLING: 'Rolling shutter', SECTIONAL: 'Sectional' } as const;
+
+function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
+  const b = buildingById.get(building)!;
+}
