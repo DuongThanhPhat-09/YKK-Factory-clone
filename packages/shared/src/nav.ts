@@ -1216,3 +1216,14 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
   finish(b);
   return { legs, length: legs.reduce((n, l) => n + l.length, 0) };
 }
+
+/** Place of a point in the scene. */
+export function placeAt([x, y, z]: Point3): Place {
+  const round = (n: number) => Math.round(n * 1000) / 1000;
+  const over = buildingOver(x, z);
+  if (!over) return { floorId: YARD, x: round(x), z: round(z) };
+  const floor = over.floors.reduce((a, b) =>
+    Math.abs(floorHeightOf(b.id) - y) < Math.abs(floorHeightOf(a.id) - y) ? b : a,
+  );
+  return { floorId: floor.id, x: round(x - over.position[0]), z: round(z - over.position[1]) };
+}
