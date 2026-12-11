@@ -996,6 +996,8 @@ export class Fleet {
     // Saved before V3.4, a fault was only true or false: the drive had stopped.
     for (const door of list) {
       const was = (door as { fault: unknown }).fault;
+      if (typeof was === 'boolean') door.fault = was ? 'MOTOR_FAILURE' : null;
+    }
     return (this.s.flow.doors ??= newDoors());
   }
 
