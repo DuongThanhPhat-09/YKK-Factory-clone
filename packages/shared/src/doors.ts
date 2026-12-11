@@ -107,3 +107,4 @@ export const DOOR_FAULTS: Record<
   },
   POWER_FAILURE: {
     label: 'Power failure',
+    leaves: 'STOP',
