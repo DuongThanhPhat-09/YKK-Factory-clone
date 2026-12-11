@@ -304,4 +304,13 @@ describe('production jobs', () => {
     expect(flow(e).batches[job.out]!.status).toBe('PROCESSING');
     expect(flow(e).jobs['DYE-01']!.done).toBeGreaterThan(done);
   });
+
+  it('keep the queue of a stage within its capacity', () => {
+    const e = fresh();
+    for (let i = 0; i < 24; i++) {
+      e.runFor(30);
+      for (const q of Object.values(flowLive(e).machines))
+        if (q.capacity > 0) expect(q.length).toBeLessThanOrEqual(q.capacity);
+    }
+  });
 });
