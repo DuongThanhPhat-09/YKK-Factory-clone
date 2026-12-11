@@ -415,7 +415,7 @@ export function Doors() {
   return (
     <>
       <Frames shown={shown} />
-      {DOORS.map((d, i) => (hidden(d) ? null : <Door key={d.id} d={d} index={i} />))}
+      {DOORS.map((d, i) => (hidden(d) ? null : <DoorRoot key={d.id} d={d} index={i} />))}
     </>
   );
 }
