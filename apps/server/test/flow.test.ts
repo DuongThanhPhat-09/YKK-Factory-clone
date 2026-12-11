@@ -65,4 +65,19 @@ function held(e: SimulationEngine, mat: MaterialType): number {
 
 function checkInvariants(e: SimulationEngine): void {
   const f = flow(e);
+  for (const b of BUFFERS) {
+    const lots = f.lots[b.id]!.map((id) => f.batches[id]!);
+    const level = e.state.buffers[b.id]!;
+    expect(level).toBeCloseTo(
+      lots.reduce((n, x) => n + x.qty, 0),
+      6,
+    );
+    expect(level + e.flow.pending(b.id)).toBeLessThanOrEqual(b.capacity + 1e-6);
+    for (const x of lots) {
+      expect(x.qty).toBeGreaterThan(0);
+      expect(x.status).toBe('WAITING');
+      expect(bufferUsers.get(b.id)).toContain(x.at);
+      expect(x.mat).toBe(bufferMaterial.get(b.id));
+    }
+  }
 }
