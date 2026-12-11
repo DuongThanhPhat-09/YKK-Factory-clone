@@ -316,4 +316,11 @@ describe('material flow', () => {
     const mine = await call<FlowEventDto[]>('GET', `/api/flow/events?batchId=${made.batchId}`);
     expect(mine.map((e) => e.type)).toContain('PROCESS_STARTED');
   });
+
+  it('samples the flow for the charts', async () => {
+    const s = await call<FlowSample[]>('GET', '/api/flow/history?range=120');
+    expect(s.length).toBeGreaterThan(20);
+    expect(s.at(-1)!.wipBatches).toBeGreaterThan(0);
+    expect(s.every((x, i) => i === 0 || x.t - s[i - 1]!.t === 5)).toBe(true);
+  });
 });
