@@ -130,5 +130,15 @@ export class FlowLedger {
     const f = this.f as Partial<FlowRt> & FlowRt;
     f.vehicles ??= newFleet();
     f.lifts ??= newLifts();
+    for (const tr of f.transports) {
+      if ((tr as Partial<TransportRt>).trips) continue;
+      const b = this.get(tr.batch);
+      tr.mode = transportMode(tr.from, tr.to);
+      tr.total = tr.left = transportPlan(tr.from, tr.to).minutes;
+      tr.held = false;
+      tr.note = tr.retry = null;
+      tr.trips = newTrips(tr, b.mat, b.qty);
+      if (b.status === 'BLOCKED') this.move(b, 'IN_TRANSIT');
+    }
   }
 }
