@@ -453,4 +453,12 @@ function buildGrid(
   const { bounds } = plan;
   const given = doorLanes(plan.floorId);
   const ends = [...plan.ends, ...own];
+  const cols = lineUp(
+    bounds.x0,
+    bounds.x1,
+    given.cols,
+    plan.doors.map((p) => p[0]),
+    ends.map((p) => p[0]),
+    rects.flatMap((r) => [r.x0, r.x1]),
+  );
 }
