@@ -43,4 +43,5 @@ export function Interior({ floor }: { floor: FloorDef }) {
   const b = buildingById.get(floor.buildingId)!;
   const y = (floor.level - 1) * b.floorHeight;
   const quality = useUi((s) => s.quality);
+  const showLabels = useUi((s) => s.showLabels);
 }
