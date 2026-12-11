@@ -338,4 +338,10 @@ export class Builder {
     }
     return this;
   }
+  /** Wound yarn package on a spindle. */
+  bobbin(color: string, pos: V3, r = 0.14, h = 0.3): this {
+    this.cone('fabric', color, r * 0.62, r, h, pos, 14);
+    this.cone('paint', '#3f6f8f', r * 0.28, r * 0.34, h + 0.08, pos, 8);
+    return this;
+  }
 }
