@@ -358,4 +358,21 @@ export async function reconcile(db: Db, engine: SimulationEngine): Promise<void>
 
 export async function pruneHistory(db: Db, t: number): Promise<void> {
   const lt = { lt: t - RETAIN_MIN - BUCKET_MIN };
+  await db.$transaction([
+    db.productionRecord.deleteMany({ where: { simMinute: lt } }),
+    db.sensorReading.deleteMany({ where: { simMinute: lt } }),
+    db.machineState.deleteMany({ where: { simMinute: lt } }),
+    db.warehouseMovement.deleteMany({ where: { simMinute: lt } }),
+    db.downtimeEvent.deleteMany({ where: { endMinute: lt } }),
+    db.alarm.deleteMany({ where: { resolvedAt: lt } }),
+    db.flowSample.deleteMany({ where: { simMinute: lt } }),
+    db.batchLink.deleteMany({ where: { simMinute: lt } }),
+    db.materialBatch.deleteMany({
+      where: { status: { in: ['COMPLETED', 'REJECTED'] }, updatedMinute: lt },
+    }),
+    db.qualityResult.deleteMany({ where: { simMinute: lt } }),
+    db.productionJob.deleteMany({ where: { startMinute: { lt: t - FLOW_RETAIN_MIN } } }),
+    db.materialMovement.deleteMany({ where: { startMinute: { lt: t - FLOW_RETAIN_MIN } } }),
+    db.productionEvent.deleteMany({ where: { simMinute: { lt: t - FLOW_RETAIN_MIN } } }),
+  ]);
 }
