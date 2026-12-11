@@ -189,3 +189,9 @@ const buildingAt = (floorId: string) => buildingById.get(floorId.slice(0, 2) as 
 /** Height of a floor in the scene. */
 export const floorHeightOf = (floorId: string): number =>
   floorId === YARD ? 0 : (levelOf(floorId) - 1) * buildingAt(floorId).floorHeight + FLOOR_Y;
+
+/** Building whose ground plan contains a point. */
+export const buildingOver = (x: number, z: number) =>
+  BUILDINGS.find(
+    (b) => Math.abs(x - b.position[0]) <= b.width / 2 && Math.abs(z - b.position[1]) <= b.depth / 2,
+  );
