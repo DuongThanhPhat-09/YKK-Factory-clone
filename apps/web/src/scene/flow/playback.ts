@@ -109,4 +109,5 @@ export function loadsBetween(
   cargo: readonly number[] = after.cargo,
 ): Load[] {
   const first = loadOf(before);
+  const then = loadOf(after);
 }
