@@ -336,5 +336,6 @@ export class Builder {
         );
       }
     }
+    return this;
   }
 }
