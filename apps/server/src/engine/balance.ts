@@ -28,3 +28,5 @@ const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x)
 
 /** Share of a department's machines that must wait before it counts as starved or blocked. */
 const IDLE_SHARE = 1 / 3;
+/** Minutes a machine has to be idle before it counts. */
+const IDLE_MIN = 3;
