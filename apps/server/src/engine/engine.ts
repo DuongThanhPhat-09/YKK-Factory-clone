@@ -341,5 +341,6 @@ export class SimulationEngine {
     const defect = p.defectRate * DEFECT_SCALE * (1 + wear) * (m.status === 'WARNING' ? 3 : 1) * speedPenalty;
 
     let made = 0;
+    let good = 0;
   }
 }
