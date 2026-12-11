@@ -52,4 +52,22 @@ function seedMaintenance(engine: SimulationEngine): void {
 export function createWarmEngine(seed?: number, layout: readonly MachinePlacement[] = []): SimulationEngine {
   const engine = SimulationEngine.create(seed);
   engine.setLayout(layout);
+  // Two services during the historical day, so maintenance history is not empty.
+  for (const [machineId, at] of [
+    ['WVG-05', 360],
+    ['DYE-04', 900],
+    ['SLD-ASSY-01', 600],
+    ['VCH-01', 1080],
+  ] as const) {
+    const type = MACHINES.find((m) => m.id === machineId)!.type;
+    engine.createTask({
+      machineId,
+      title: `${PROFILES[type].label} service`,
+      type: 'PREVENTIVE',
+      dueMinute: at,
+      durationMin: 20,
+      autoStart: true,
+      notes: 'Routine demonstration service.',
+    });
+  }
 }
