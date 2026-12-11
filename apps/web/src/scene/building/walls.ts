@@ -24,3 +24,4 @@ export function wallGeometry(
   tile: number,
 ): THREE.BufferGeometry {
   const half = len / 2;
+  const shape = new THREE.Shape();
