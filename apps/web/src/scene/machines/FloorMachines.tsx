@@ -78,4 +78,17 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     for (const b of scene.batches) b.update(dt, frustum, scene.root.matrixWorld);
     scene.markers.update(clock.elapsedTime);
   });
+
+  return (
+    <>
+      <primitive object={scene.root} />
+      {machines.map((m) => {
+        const model = modelOf(m, lod);
+        return model ? <MachineFrame key={m.id} def={m} outline={model.fixed} /> : null;
+      })}
+      {stores.map((w) => (
+        <Warehouse3D key={w.id} w={w} />
+      ))}
+    </>
+  );
 }
