@@ -1669,5 +1669,10 @@ export class Fleet {
 
   private describe(v: VehicleRt, dt: number, pace: number): void {
     this.waitingAt.delete(v.id);
+    const set = (status: VehicleRt['status'], note: string | null = null) => {
+      v.status = status;
+      v.note = note;
+      v.waited = status === 'WAITING' || note === NO_WAY ? v.waited + dt * Math.max(0, pace) : 0;
+    };
   }
 }
