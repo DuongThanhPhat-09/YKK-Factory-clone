@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import {
   type BuildingDef,
+  DOOR_HOLE_HALF,
 import { type BuildingDef, DOOR_WIDTH, type DoorDef, DOORS, type FloorDef } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
