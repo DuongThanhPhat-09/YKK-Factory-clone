@@ -274,6 +274,7 @@ describe('selection', () => {
     expect(buttons(kinds as HTMLElement).map(nameOf)).toEqual([
       'Motor failure',
       'Power failure',
+      'Door jammed',
     await settle();
     expect(sent).toEqual([{ path: '/api/doors/F2-E/actions', body: { action: 'fault' } }]);
     engine.setDoorFault('F2-E', true);
