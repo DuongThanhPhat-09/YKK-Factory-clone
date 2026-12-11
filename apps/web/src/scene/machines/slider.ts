@@ -228,4 +228,83 @@ export function formingPress(): MachineModel {
 export function surfaceLine(): MachineModel {
   const tanks = range(5).map((i) => -2.6 + i * 1.25);
   const bath = ['#1d4f5a', '#2a5948', '#244e70', '#50562f', '#28596a'];
+  return {
+    beacon: [3.35, 3.25, -1.2],
+    fixed: build((b) => {
+      b.box('dark', '#39424d', [7, 0.1, 2.9], [0, 0.05, 0]);
+      tanks.forEach((x, i) => {
+        b.body('#7c8794', [1.12, 1.1, 1.7], [x, 0.7, 0.05], 0.05);
+        for (const dz of [-0.82, 0.92]) b.box('metal', STEEL, [1.16, 0.08, 0.1], [x, 1.27, dz]);
+        for (const dx of [-0.53, 0.53]) b.box('metal', STEEL, [0.1, 0.08, 1.7], [x + dx, 1.27, 0.05]);
+        b.box('glass', bath[i]!, [0.98, 0.02, 1.6], [x, 1.22, 0.05]);
+        b.box('paint', bath[i]!, [0.98, 0.02, 1.6], [x, 1.16, 0.05]);
+        b.box('metal', IRON, [0.1, 0.36, 0.1], [x - 0.4, 1.36, -0.75]);
+        b.pipe(
+          '#2f74a8',
+          0.045,
+          [
+            [x, 0.35, -0.8],
+            [x, 0.35, -1.1],
+          ],
+          'paint',
+        );
+        b.fine(() => {
+          b.valve([x, 0.35, -0.95], 'z', i % 2 === 0, 0.05);
+          b.plate([x, 0.95, 0.91], 0.26);
+          b.box('glow', '#2fa37a', [0.05, 0.05, 0.01], [x + 0.35, 0.95, 0.91]);
+        });
+      });
+      b.pipe(
+        '#2f74a8',
+        0.09,
+        [
+          [-3.3, 0.35, -1.15],
+          [3.3, 0.35, -1.15],
+        ],
+        'paint',
+      );
+      // fume hoods behind the tanks
+      b.cyl('paint', '#4f6f7f', 0.2, 6.2, [0, 1.75, -1.2], 'x', 20);
+      tanks.forEach((x) => b.box('paint', '#4f6f7f', [0.8, 0.26, 0.3], [x, 1.55, -1.0]));
+      // hoist gantry
+      for (const x of [-3.42, 3.42])
+        for (const z of [-1.3, 1.25]) {
+          b.box('paint', PAINT.yellow, [0.16, 3.3, 0.16], [x, 1.65, z]);
+          b.box('dark', '#39424d', [0.34, 0.06, 0.34], [x, 0.1, z]);
+        }
+      for (const z of [-1.3, 1.25]) {
+        b.box('paint', PAINT.yellow, [7, 0.24, 0.06], [0, 3.22, z]);
+        for (const y of [3.1, 3.34]) b.box('paint', PAINT.yellow, [7, 0.04, 0.26], [0, y, z]);
+      }
+      // walkway in front
+      b.screen('#8f9aa6', 6.4, 0.5, [0, 0.16, 1.25], 'y');
+      b.panel(3.2, 0.8, PI / 2);
+    }),
+    moving: [
+      moving([0, 3.0, 0.02], { kind: 'slide', axis: 'x', amp: 2.5, hz: 0.05 }, (b) => {
+        // the bridge hangs between the rails; its wheels run on their lower flanges
+        b.body(PAINT.slate, [0.7, 0.22, 2.2], [0, 0.22, -0.045], 0.04);
+        for (const x of [-0.26, 0.26])
+          for (const s of [-1, 1]) {
+            b.cyl('dark', DARK, 0.06, 0.06, [x, 0.18, -0.045 + s * 1.185], 'z', 14);
+            b.cyl('metal', IRON, 0.025, 0.16, [x, 0.18, -0.045 + s * 1.12], 'z', 8);
+          }
+        b.motor(0, 0.46, -0.5, 'x', 0.7);
+        for (const z of [-0.42, 0.42]) b.cyl('metal', STEEL, 0.015, 1.1, [0, -0.4, z], 'y', 6);
+        b.cyl('metal', '#8e99a6', 0.26, 0.95, [0, -1.1, 0], 'z', 6);
+        for (const z of [-0.5, 0.5]) b.box('metal', IRON, [0.1, 0.45, 0.05], [0, -0.95, z]);
+      }),
+      moving(
+        tanks.map((x): V3 => [x, 1.3, 0.05]),
+        { kind: 'spin', axis: 'z', speed: 1.1 },
+        (b) => {
+          b.cyl('metal', '#6d7986', 0.3, 1.1, [0, 0, 0], 'z', 6);
+          for (const z of [-0.55, 0, 0.55]) b.ring('metal', '#b9c4ce', 0.3, 0.025, [0, 0, z]);
+          b.cyl('metal', IRON, 0.05, 1.76, [0, 0, 0.05], 'z', 8);
+        },
+        { jitter: 0.2 },
+      ),
+    ],
+    flows: [],
+  };
 }
