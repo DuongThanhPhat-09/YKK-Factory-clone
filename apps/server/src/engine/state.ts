@@ -277,4 +277,6 @@ export interface FlowRt {
   lifts: LiftRt[];
   /** Automatic doors, in the order of DOORS. Missing in snapshots from before there were any. */
   doors: DoorRt[];
+  /** Minutes of transport so far: stands still while transport is interrupted. */
+  clock: number;
 }
