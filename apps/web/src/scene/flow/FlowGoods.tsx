@@ -297,3 +297,17 @@ function putStanding(field: GoodsField, s: Standing, models: boolean, far: boole
   const k = far ? FAR_SCALE : 1;
   field.mark(s.batchId, cx, y, cz, 0, [1.12 * k, Math.max(0.5, top + 0.34 - y), 0.9 * k], s.color);
 }
+
+/** What goods stand on: in front of the machines of the open floor, and on the dock. */
+function putFurniture(field: GoodsField, floorId: string | null, places: PlacementMap, stands: Stands): void {
+  for (const m of MACHINES) {
+    if (m.floorId !== floorId) continue;
+    const y = floorOf(floorId);
+    for (let k = 0; k < standCount(m.id); k++) {
+      const [x, , z] = onStand(m.id, k, 0, places);
+      const [x2, , z2] = onStand(m.id, k, 3, places);
+      pose((x + x2) / 2, y, (z + z2) / 2, 0, 0);
+      field.container('STAND', '', null);
+    }
+  }
+}
