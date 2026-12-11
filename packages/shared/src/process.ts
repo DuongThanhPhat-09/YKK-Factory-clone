@@ -264,3 +264,12 @@ const wip = (
   source: { kind: 'buffer', buffer: from },
   sink: { kind: 'buffer', buffer: to, reorderPoint },
 });
+
+const fg = (
+  p: ProductId,
+  palletQty: number,
+  maxPallets: number,
+  initialPallets: number,
+): WarehouseItemDef => {
+  const product = PRODUCTS.find((x) => x.id === p)!;
+};
