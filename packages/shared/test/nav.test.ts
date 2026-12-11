@@ -240,3 +240,43 @@ describe('ground navigation', () => {
     expect(planRoute(stopPlace('DYE-01', 'in'), stopPlace('DYE-01', 'in')).length).toBe(0);
   });
 });
+
+describe('routes', () => {
+  it('are cut where they turn back on themselves, so that a vehicle turns on the spot there', () => {
+    const pieces = splitAtReversals([
+      [0, 0],
+      [5, 0],
+      [5, 3],
+      [5, 0.5],
+      [2, 0.5],
+    ]);
+    expect(pieces).toEqual([
+      [
+        [0, 0],
+        [5, 0],
+        [5, 3],
+      ],
+      [
+        [5, 3],
+        [5, 0.5],
+        [2, 0.5],
+      ],
+    ]);
+    // A piece too short to drive is left out; the line still ends where it did.
+    const short = splitAtReversals([
+      [0, 0],
+      [4, 0],
+      [4.02, 0],
+      [1, 0],
+    ]);
+    expect(short.length).toBe(2);
+    expect(short.at(-1)!.at(-1)).toEqual([1, 0]);
+    expect(
+      splitAtReversals([
+        [0, 0],
+        [1, 0],
+        [1, 1],
+      ]),
+    ).toHaveLength(1);
+  });
+});
