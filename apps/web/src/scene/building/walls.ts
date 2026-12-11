@@ -61,3 +61,4 @@ export const FACES_OUT = (w: number, d: number) =>
  */
 export function alongFace(side: keyof ReturnType<typeof FACES_OUT>, dx: number, dz: number): number {
   if (side === 'south') return dx;
+  if (side === 'north') return -dx;
