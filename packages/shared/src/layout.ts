@@ -15,3 +15,14 @@ export interface LayoutIssue {
   kind: 'BOUNDARY' | 'OVERLAP' | 'RESTRICTED';
   message: string;
 }
+
+/** Axis-aligned footprint. Rotation is in degrees; the editor snaps it to 90-degree steps. */
+export function footprintRect(p: MachinePlacement): Rect {
+  const m = machineById.get(p.machineId);
+  if (!m) throw new Error(`Unknown machine ${p.machineId}`);
+  const [w, d] = PROFILES[m.type].footprint;
+  const quarter = Math.abs(Math.round(p.rotation / 90)) % 2 === 1;
+  const hw = (quarter ? d : w) / 2;
+  const hd = (quarter ? w : d) / 2;
+  return { x0: p.x - hw, z0: p.z - hd, x1: p.x + hw, z1: p.z + hd };
+}
