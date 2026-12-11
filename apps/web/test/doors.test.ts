@@ -15,3 +15,4 @@ import {
   DOORS,
   DOORWAY_R,
   FLOOR_Y,
+  OUTWARD,
