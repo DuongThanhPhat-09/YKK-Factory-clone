@@ -345,4 +345,11 @@ export async function buildApp(
       return rows.map(eventDto);
     },
   );
+  app.get<{ Querystring: { machineId?: string } }>('/api/flow/jobs', async (req) =>
+    db.productionJob.findMany({
+      ...(req.query.machineId ? { where: { machineId: req.query.machineId } } : {}),
+      orderBy: { startMinute: 'desc' },
+      take: 50,
+    }),
+  );
 }
