@@ -817,4 +817,9 @@ export function findPath(
   // Not rounded: what is found must not depend on what was looked for before.
   const key = `${a.join()}>${b.join()}@${turn ?? ''}`;
   let path = plan.paths.get(key);
+  if (path === undefined) {
+    path = search(plan, a, b, { heading: turn === null ? undefined : turn * (Math.PI / 4) });
+    if (plan.paths.size > 2000) plan.paths.clear();
+    plan.paths.set(key, path);
+  }
 }
