@@ -428,4 +428,17 @@ export class Fleet {
   private outward(path: readonly Point3[]): number {
     return Math.atan2(path[4]![2] - path[3]![2], path[4]![0] - path[3]![0]);
   }
+
+  /** What vehicles are going to do with a lift, in order. */
+  private rides(buildingId: string): Ride[] {
+    return this.all
+      .flatMap((u) =>
+        u.steps.flatMap((step): Ride[] =>
+          step.kind === 'lift' && step.buildingId === buildingId && step.t1 > this.clock
+            ? [{ v: u, step }]
+            : [],
+        ),
+      )
+      .sort((p, q) => p.step.t0 - q.step.t0);
+  }
 }
