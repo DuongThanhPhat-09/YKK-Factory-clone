@@ -126,4 +126,5 @@ export const BATCH_QTY: Record<string, number> = {
   'wvg-weave': 150,
   'wvg-collect': 600,
   'wvg-insp': 600,
+  'dye-dye': 400,
 };
