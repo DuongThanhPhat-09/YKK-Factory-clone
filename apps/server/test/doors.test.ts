@@ -331,3 +331,4 @@ describe('door faults, interlock and sensors', () => {
     let checked = 0;
     for (let i = 0; i < 120; i++) {
       e.step();
+      const live = flowLive(e);
