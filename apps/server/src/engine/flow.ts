@@ -481,5 +481,6 @@ export class FlowLedger {
     const time = (this.f.jobMin[def.departmentId] ??= [0, 0]);
     time[0] += this.s.t - job.started;
     time[1]++;
+    if (INSPECTION_STAGES.includes(stage.id)) this.inspect(def, stage, job, out, rejected);
   }
 }
