@@ -142,3 +142,5 @@ const sideOf = (from: string) =>
   departmentById.get(from)!.outputStage === null ? -0.95 : from === 'SLD' ? 0.95 : 0;
 const crosses = (h: RawHop) =>
   departmentById.get(h.from)!.buildingId !== departmentById.get(h.to)!.buildingId;
+
+const GROUND = FLOOR_Y + ABOVE;
