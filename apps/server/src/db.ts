@@ -252,4 +252,8 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
   }
   // Some batches reach a child in several portions.
   const links = new Map<string, EngineEvents['links'][number]>();
+  for (const l of e.links) {
+    const key = `${l.parentId}>${l.childId}`;
+    links.set(key, { ...l, quantity: l.quantity + (links.get(key)?.quantity ?? 0) });
+  }
 }
