@@ -608,5 +608,6 @@ export class Builder {
   /** Louvred vent on a face looking toward +z. */
   louvre(w: number, h: number, pos: V3): this {
     this.box('dark', '#20262e', [w, h, 0.01], pos);
+    const n = Math.max(3, Math.round(h / 0.07));
   }
 }
