@@ -1903,5 +1903,6 @@ export class Fleet {
     const [ta, tb] = [p.from - b.ramp - 1e-6, Math.min(until, step.t1) + b.ramp + 1e-6];
     let i0 = 0;
     while (i0 + 1 < knots.length && knots[i0 + 1]![0] <= ta) i0++;
+    let i1 = knots.length - 1;
   }
 }
