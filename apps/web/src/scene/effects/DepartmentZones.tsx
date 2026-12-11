@@ -13,4 +13,5 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const selected = useUi((s) => (s.machineId ? null : s.departmentId));
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
+  const { data } = useResource<ProductRouteDto[]>('/routes');
 }
