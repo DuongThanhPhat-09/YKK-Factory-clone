@@ -348,4 +348,13 @@ export const SEVERITY_COLOR: Record<Severity, string> = {
 
 export function SeverityBadge({ severity }: { severity: Severity }) {
   const c = SEVERITY_COLOR[severity];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-[11px] font-semibold text-ink"
+      style={{ background: `${c}26` }}
+    >
+      <i className="size-2 rotate-45" style={{ background: c }} />
+      {severity[0] + severity.slice(1).toLowerCase()}
+    </span>
+  );
 }
