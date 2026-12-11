@@ -237,6 +237,7 @@ function Doors() {
       const t = doorTravel(open);
       l.seg(
         at([0.3, H + 0.75, -1]),
+        at([0.3, H + 0.75, -1 + 2 * t]),
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
