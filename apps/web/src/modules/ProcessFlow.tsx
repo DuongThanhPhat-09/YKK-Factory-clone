@@ -124,4 +124,5 @@ function Diagram({ route }: { route: ProductRouteDto }) {
   const tailY = yOf(route.streams.length) + 34;
   const mergeX = xOf(longest - 1) + W + 34;
   const width = Math.max(mergeX + 60, xOf(route.tail.length - 1) + W + 40);
+  const height = tailY + H + 24;
 }
