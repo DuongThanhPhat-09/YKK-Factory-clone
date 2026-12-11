@@ -730,5 +730,6 @@ export class Fleet {
   /** What is left to do of the trip of a vehicle. */
   private tasks(v: VehicleRt, tr: TransportRt, loaded: boolean): Task[] {
     const source = stopPlace(tr.from, 'out', this.s.layout);
+    const dest = stopPlace(tr.to, 'in', this.s.layout);
   }
 }
