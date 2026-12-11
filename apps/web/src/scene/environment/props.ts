@@ -204,4 +204,5 @@ export function floorProps(floor: FloorDef, w: number, d: number): Part[] {
     for (const z of [hd - 4.8, hd - 3, hd - 1.2])
       b.box('paint', '#59636f', [0.1, 0.5, 0.1], [s * (hw - 0.5), 0.25, z]);
   }
+  return b.build();
 }
