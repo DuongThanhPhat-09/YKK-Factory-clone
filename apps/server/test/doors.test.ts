@@ -272,3 +272,5 @@ describe('door faults, interlock and sensors', () => {
       e.step();
       const live = flowLive(e);
       e.flow.fleet.clearTrails();
+      live.doors.forEach((door, d) => {
+        for (const zone of ['approach', 'threshold', 'exit'] as const)
