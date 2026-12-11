@@ -102,3 +102,7 @@ export function onDock(n: number, i: number): Point3 {
 }
 
 const inputs = new Map<string, MaterialType[]>();
+/** Materials a machine works on. Each has a stand of its own. */
+function inputsOf(machineId: string): MaterialType[] {
+  let list = inputs.get(machineId);
+}
