@@ -124,4 +124,6 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
   b.cyl('paint', '#b5352f', 0.09, len - 1, [0, TRUSS_Y - 0.75, 0.85], 'x', 14);
   b.cyl('paint', '#2f74a8', 0.07, len - 1, [0, TRUSS_Y - 1.0, 0.82], 'x', 14);
   b.cyl('metal', '#b9c4ce', 0.06, len - 1, [0, TRUSS_Y - 1.2, 0.8], 'x', 12);
+  for (const i of range(bays * 2))
+    b.box('metal', '#7f8a96', [0.04, 1.2, 0.05], [-h + 1.4 + (i * step) / 2, TRUSS_Y - 0.65, 0.72]);
 }
