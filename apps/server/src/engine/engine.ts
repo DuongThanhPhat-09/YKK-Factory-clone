@@ -1215,5 +1215,69 @@ export class SimulationEngine {
 
   live(control: { running: boolean; speed: number }, trendPoints: number): LiveState {
     const s = this.state;
+    return {
+      t: s.t,
+      simTime: simTimeToIso(s.t),
+      running: control.running,
+      speed: control.speed,
+      machines: Object.fromEntries(MACHINES.map((m) => [m.id, this.machineLive(m.id)])),
+      buffers: { ...s.buffers },
+      warehouses: WAREHOUSES.map((w) => {
+        const rt = s.warehouses[w.id]!;
+        const index = new Map(w.items.map((x, i) => [x.id, i]));
+        return {
+          id: w.id,
+          machineId: w.machineId,
+          slots: rt.slots.map((x) => (x ? (index.get(x.item) ?? -1) : -1)),
+          total: rt.slots.length,
+          occupied: rt.slots.filter((x) => x !== null).length,
+          queue: rt.queue + (rt.current ? 1 : 0),
+          inboundToday: rt.inboundToday,
+          outboundToday: rt.outboundToday,
+          items: w.items.map((item) => ({
+            id: item.id,
+            pallets: palletCount(rt, item.id),
+            quantity: rt.slots.reduce((q, x) => q + (x?.item === item.id ? x.qty : 0), 0),
+            inTransit:
+              rt.arrivals.filter((a) => a.itemId === item.id).reduce((n, a) => n + a.pallets, 0) +
+              (rt.receiving[item.id] ?? 0),
+          })),
+          crane: {
+            busy: rt.current !== null,
+            slot: rt.current?.slot ?? rt.lastSlot,
+            direction: rt.current?.direction ?? null,
+            itemId: rt.current?.itemId ?? null,
+            progress: rt.current ? 1 - rt.current.remaining / w.cycleMin : 1,
+            start: rt.atStation ? null : rt.lastSlot,
+            move: rt.inboundToday + rt.outboundToday,
+          },
+          recent: rt.recent,
+        };
+      }),
+      kpis: {
+        site: this.kpis(MACHINES, HEADLINE_DEPARTMENT['site']!),
+        buildings: Object.fromEntries(
+          BUILDINGS.map((b) => [
+            b.id,
+            this.kpis(
+              MACHINES.filter((m) => m.buildingId === b.id),
+              HEADLINE_DEPARTMENT[b.id]!,
+            ),
+          ]),
+        ),
+        departments: Object.fromEntries(
+          DEPARTMENTS.map((d) => [d.id, this.kpis(machinesByDept.get(d.id)!, d.outputStage ? d.id : null)]),
+        ),
+      },
+      alarms: Object.values(s.alarms),
+      demand: {
+        ratePerMin: BASE_DEMAND * this.demandFactor(),
+        backlog: this.backlog(),
+        shippedToday: s.shippedToday,
+      },
+      scenario: s.scenario,
+      flow: flowLive(this),
+      trend: s.trend.slice(-trendPoints),
+    };
   }
 }
