@@ -90,4 +90,5 @@ function surroundings() {
     post(-124, z);
     post(128, z);
   }
+  b.box('dark', '#2f3843', [252, 1.6, 0.12], [2, 1.0, -50]);
 }
