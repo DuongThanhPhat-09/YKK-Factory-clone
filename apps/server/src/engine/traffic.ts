@@ -300,3 +300,7 @@ export function schedule(
 export const MARK = 1.2;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const marks = new WeakMap<readonly Point3[], Map<number, { s: number; spot: Spot }[]>>();
+/** The points of a path at which a vehicle is looked at: closer to each other where it turns. */
+export function marksOf(path: readonly Point3[], axle: number): { s: number; spot: Spot }[] {
+  let byAxle = marks.get(path);
+}
