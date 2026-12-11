@@ -29,3 +29,4 @@ const postParts = (() => {
 })();
 const lensGeometry = new THREE.CylinderGeometry(0.095, 0.095, 0.125, 16);
 const lensMaterial = new THREE.MeshBasicMaterial({ toneMapped: false });
+const stripGeometry = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
