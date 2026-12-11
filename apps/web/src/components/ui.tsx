@@ -34,3 +34,13 @@ export function duration(min: number): string {
   if (min < 60) return `${num(min, min < 10 ? 1 : 0)} min`;
   return `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`;
 }
+
+// ---- building blocks
+
+const VARIANT = {
+  primary: 'bg-accent text-slate-950 hover:brightness-110 font-semibold',
+  ghost: 'bg-panel-2 text-ink border border-line hover:border-ink-3',
+  danger: 'bg-crit/15 text-red-300 border border-crit/40 hover:bg-crit/25',
+  warn: 'bg-warn/15 text-amber-300 border border-warn/40 hover:bg-warn/25',
+  ok: 'bg-ok/15 text-emerald-300 border border-ok/40 hover:bg-ok/25',
+} as const;
