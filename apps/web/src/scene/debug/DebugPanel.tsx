@@ -70,6 +70,9 @@ function DoorRows() {
         </tbody>
       </table>
       <label className="mt-1 flex items-center gap-1">
+        Hold
+        <select
+          aria-label="Door to hold"
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
