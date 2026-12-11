@@ -116,3 +116,11 @@ function Traffic({ floors }: { floors: LogisticsLive['floors'] }) {
     </Card>
   );
 }
+
+const PHASE: Record<LiftLive['phase'], string> = {
+  IDLE: 'Free',
+  CALLED: 'Coming',
+  BOARDING: 'Loading',
+  MOVING: 'Moving',
+  LEAVING: 'Unloading',
+};
