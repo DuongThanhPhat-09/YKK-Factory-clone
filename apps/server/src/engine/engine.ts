@@ -60,3 +60,5 @@ const LINE_SPEED = 0.92;
 const FAILURE_PACE = 1.4;
 const DEFECT_SCALE = 1.7;
 const TREND_POINTS = 180;
+/** A machine between two jobs counts as running for this long before it counts as idle. */
+const CHANGEOVER_MIN = 1;
