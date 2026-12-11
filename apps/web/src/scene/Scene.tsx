@@ -59,4 +59,5 @@ const DPR: Record<string, [number, number]> = { LOW: [0.75, 1], MEDIUM: [1, 1.25
 
 export default function Scene({ active }: { active: boolean }) {
   const quality = useUi((s) => s.quality);
+  const entered = useUi((s) => s.entered);
 }
