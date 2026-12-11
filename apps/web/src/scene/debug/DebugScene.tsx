@@ -249,6 +249,7 @@ function Doors() {
 
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
+  const doors = useDebug((s) => s.on.doors);
   return (
     <>
       <Still />
