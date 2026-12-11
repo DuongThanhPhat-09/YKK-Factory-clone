@@ -60,4 +60,5 @@ export const newPose = (): CranePose => ({
  */
 export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose): CranePose {
   const end = (w.bays * BAY) / 2;
+  const slot = slotPosition(w, m.slot);
 }
