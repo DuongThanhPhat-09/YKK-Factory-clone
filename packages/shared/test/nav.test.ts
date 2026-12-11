@@ -58,3 +58,29 @@ const pairs = [
     ].map((p) => [p.join('>'), p]),
   ).values(),
 ];
+
+describe('vehicles and cargo', () => {
+  it('keeps every container on the deck, stacked without overlap or gaps', () => {
+    for (const type of VEHICLE_TYPE_IDS) {
+      const { deck, size, slots } = VEHICLES[type];
+      const spots = Array.from({ length: capacityOf(type) }, (_, i) => cargoSpot(type, i));
+      spots.forEach(([x, y, z], i) => {
+        expect(Math.abs(x - deck.x) + CONTAINER.length / 2).toBeLessThanOrEqual(deck.length / 2 + 1e-9);
+        expect(Math.abs(z) + CONTAINER.width / 2).toBeLessThanOrEqual(deck.width / 2 + 1e-9);
+        expect(Math.abs(x) + CONTAINER.length / 2).toBeLessThanOrEqual(size[0] / 2 + 0.2);
+        // It stands on the deck, or on a container that is already there.
+        const below = spots
+          .slice(0, i)
+          .find((s) => s[0] === x && s[2] === z && Math.abs(s[1] + CONTAINER.height - y) < 1e-9);
+        expect(y === DECK_Y || below !== undefined).toBe(true);
+        for (const [x2, y2, z2] of spots.slice(0, i))
+          expect(
+            Math.abs(x - x2) >= CONTAINER.length ||
+              Math.abs(z - z2) >= CONTAINER.width ||
+              Math.abs(y - y2) >= CONTAINER.height - 1e-9,
+          ).toBe(true);
+      });
+      expect(new Set(spots.map(String)).size).toBe(slots[0] * slots[1] * slots[2]);
+    }
+  });
+});
