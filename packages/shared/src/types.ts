@@ -14,3 +14,4 @@ export const STATUS_COLORS: Record<MachineStatus, string> = {
 
 export type BuildingId = 'F1' | 'F2' | 'F3';
 export type Severity = 'INFO' | 'WARNING' | 'CRITICAL';
+export type AlarmStatus = 'ACTIVE' | 'ACKNOWLEDGED' | 'RESOLVED';
