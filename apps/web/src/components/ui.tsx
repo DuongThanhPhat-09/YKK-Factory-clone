@@ -445,3 +445,5 @@ export function Meter({
 export function Empty({ children }: { children: ReactNode }) {
   return <p className="py-6 text-center text-xs text-ink-3">{children}</p>;
 }
+
+export const oeeTone = (v: number): 'ok' | 'warn' | 'crit' => (v >= 0.8 ? 'ok' : v >= 0.6 ? 'warn' : 'crit');
