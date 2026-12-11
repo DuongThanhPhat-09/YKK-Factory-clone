@@ -352,4 +352,24 @@ export async function buildApp(
       take: 50,
     }),
   );
+  app.get<{ Querystring: BatchQuery }>(
+    '/api/batches',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: {
+            search: { type: 'string', maxLength: 40 },
+            status: { type: 'string', enum: [...BATCH_STATUSES] },
+            material: { type: 'string', enum: [...MATERIAL_TYPES] },
+            product: { type: 'string', enum: ['coil', 'vislon', 'metal'] },
+            departmentId: str,
+            all: { type: 'boolean' },
+            limit: { type: 'integer', minimum: 1, maximum: 200 },
+          },
+        },
+      },
+    },
+    async (req) => findBatches(db, req.query),
+  );
 }
