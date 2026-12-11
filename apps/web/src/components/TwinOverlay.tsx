@@ -40,4 +40,38 @@ function Location({ explorer, setExplorer }: { explorer: boolean; setExplorer: (
     `rounded-md px-2 py-1 whitespace-nowrap transition-colors ${on ? 'font-semibold text-ink' : 'text-ink-2 hover:bg-white/8 hover:text-ink'}`;
   const arrow = <ChevronRight size={12} aria-hidden className="shrink-0 text-ink-3" />;
   const trail: ReactNode[] = [];
+  if (b) {
+    trail.push(
+      <button className={step(!entered)} onClick={() => selectBuilding(b.id)}>
+        {b.name}
+      </button>,
+    );
+    if (b.floors.length > 1)
+      trail.push(
+        <span role="group" aria-label="Floor" className="flex rounded-md bg-white/6 p-0.5">
+          {b.floors.map((f) => (
+            <button
+              key={f.id}
+              aria-pressed={floorId === f.id}
+              onClick={() => (entered ? setFloor(f.id) : enter(b.id, f.id))}
+              className={`rounded px-2 py-0.5 whitespace-nowrap ${floorId === f.id ? 'bg-accent font-semibold text-slate-950' : 'text-ink-2 hover:text-ink'}`}
+            >
+              {f.name}
+            </button>
+          ))}
+        </span>,
+      );
+    if (departmentId)
+      trail.push(
+        <button className={step(!machineId)} onClick={() => selectDepartment(departmentId)}>
+          {departmentById.get(departmentId)!.short}
+        </button>,
+      );
+    if (machineId)
+      trail.push(
+        <button className={`${step(true)} hidden font-mono lg:block`} onClick={clearMachine}>
+          {machineById.get(machineId)!.id}
+        </button>,
+      );
+  }
 }
