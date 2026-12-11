@@ -732,4 +732,12 @@ export class FlowLedger {
       if (out.status !== want) this.move(out, want);
     }
   }
+
+  closeBucket(): void {
+    for (const io of Object.values(this.f.io)) {
+      io.win.push(io.cur);
+      if (io.win.length > IO_BUCKETS) io.win.shift();
+      io.cur = [0, 0];
+    }
+  }
 }
