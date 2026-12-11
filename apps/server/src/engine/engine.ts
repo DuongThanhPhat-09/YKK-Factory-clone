@@ -677,5 +677,15 @@ export class SimulationEngine {
       if (!isIdle || s.t - open.startMinute >= 1) this.events.downtime.set(open.id, { ...open });
       delete s.downtime[def.id];
     }
+    const category =
+      status === 'FAULT'
+        ? (m.fault?.category ?? 'Mechanical')
+        : status === 'MAINTENANCE'
+          ? 'Planned maintenance'
+          : status === 'IDLE'
+            ? m.idleKind === 'blocked'
+              ? 'Blocked downstream'
+              : 'Material shortage'
+            : null;
   }
 }
