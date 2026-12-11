@@ -77,3 +77,7 @@ export function createWarmEngine(seed?: number, layout: readonly MachinePlacemen
   seedMaintenance(engine);
   return engine;
 }
+
+export class Runtime {
+  engine: SimulationEngine = SimulationEngine.create();
+}
