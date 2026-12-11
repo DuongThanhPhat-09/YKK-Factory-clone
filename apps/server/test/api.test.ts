@@ -95,4 +95,26 @@ describe('read endpoints', () => {
   ])('%s', async (path) => {
     expect(await call('GET', path)).toBeTruthy();
   });
+
+  it('serves analytics for every scope type from stored records', async () => {
+    for (const [type, id] of [
+      ['site', 'site'],
+      ['building', 'F2'],
+      ['department', 'WVG'],
+      ['department', 'WH1'],
+      ['line', 'L-WVG-A'],
+      ['machine', 'WVG-01'],
+    ]) {
+      const a = await call<AnalyticsDto>('GET', `/api/analytics?type=${type}&id=${id}&range=240`);
+      expect(a.series.length).toBeGreaterThan(5);
+      expect(a.rangeMin).toBe(240);
+      if (id !== 'WH1') {
+        expect(a.kpis.oee).toBeGreaterThan(0.3);
+        expect(a.kpis.oee).toBeCloseTo(a.kpis.availability * a.kpis.performance * a.kpis.quality);
+        expect(a.kpis.output).toBeCloseTo(a.series.reduce((n, p) => n + p.output, 0));
+      }
+    }
+    await call('GET', '/api/analytics?type=machine&id=NOPE', undefined, 404);
+    await call('GET', '/api/analytics?range=99999', undefined, 400);
+  });
 });
