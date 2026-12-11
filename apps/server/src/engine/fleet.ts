@@ -406,4 +406,13 @@ export class Fleet {
     });
     return out;
   }
+
+  private startOf(b: Body, step: StepRt): { at: Point3; heading: number } {
+    if (step.kind === 'drive') {
+      const p = pose(step.path, step.knots[0]![1], b.axle, this.spot);
+      return { at: [p.x, p.y, p.z], heading: p.heading };
+    }
+    if (step.kind === 'lift') return { at: step.path[0]!, heading: step.heading };
+    return { at: step.at, heading: step.heading };
+  }
 }
