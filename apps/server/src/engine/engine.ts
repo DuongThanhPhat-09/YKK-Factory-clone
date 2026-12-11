@@ -1113,5 +1113,6 @@ export class SimulationEngine {
       : producing;
     let output = 0;
     let target = 0;
+    let rate = 0;
   }
 }
