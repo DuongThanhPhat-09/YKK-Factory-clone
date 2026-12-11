@@ -101,4 +101,72 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
     }
     k.body('#141d28', [13.6, 2.2, 0.24], [-hw + 8.4, h - 2.05, hd + 0.25], 0.05, 'dark');
   }
+
+  if (level === 1) {
+    // concrete plinth, broken only by the doors
+    for (const s of [-1, 1]) k.box('paint', '#858d94', [0.16, 1.1, d], [s * (hw + 0.02), 0.55, 0]);
+    k.box('paint', '#858d94', [w, 1.1, 0.16], [0, 0.55, -hd - 0.02]);
+
+    DOCKS[b.id]!.forEach((x, n) => {
+      const z = hd;
+      k.box('paint', '#39424d', [4.0, 4.3, 0.2], [x, 2.15, z + 0.06]);
+      // The last dock is the shipping door, which is open.
+      const open = DOORS.some(
+        (q) => q.side === 'south' && q.buildingId === b.id && Math.abs(q.x - b.position[0] - x) < 1,
+      );
+      // sectional door
+      for (const i of open ? [] : range(7)) {
+        k.box('paint', i % 2 ? '#dfe5ea' : '#d0d8df', [3.2, 0.5, 0.06], [x, 0.55 + i * 0.5, z + 0.2]);
+        k.fine(() => k.box('dark', '#8a949d', [3.2, 0.02, 0.01], [x, 0.8 + i * 0.5, z + 0.235]));
+      }
+      if (!open) k.box('window', '#ffe7c2', [0.9, 0.22, 0.02], [x, 2.55, z + 0.235]);
+      // foam shelter, leveller and buffers
+      for (const s of [-1, 1]) {
+        k.body('#1b2129', [0.4, 3.7, 0.6], [x + s * 1.8, 1.95, z + 0.34], 0.1, 'dark');
+        if (!open) k.box('dark', '#10151b', [0.3, 0.5, 0.25], [x + s * 1.1, 0.35, z + 0.5]);
+        k.cyl('paint', '#dba91b', 0.13, 1.1, [x + s * 2.35, 0.55, z + 1.3], 'y', 14);
+        k.cyl('dark', '#20262e', 0.135, 0.16, [x + s * 2.35, 0.8, z + 1.3], 'y', 14);
+      }
+      k.body('#1b2129', [4.0, 0.45, 0.7], [x, 3.95, z + 0.36], 0.1, 'dark');
+      if (!open) k.hazard([3.0, 0.22, 0.12], [x, 0.16, z + 0.5]);
+      k.box('paint', accent, [0.8, 0.8, 0.05], [x, 4.75, z + 0.1]);
+      for (const i of range(n + 1))
+        k.box('paint', '#f3f5f7', [0.07, 0.4, 0.06], [x - (n * 0.13) / 2 + i * 0.13, 4.75, z + 0.11]);
+      k.box('glow', '#ffd9a0', [0.4, 0.06, 0.2], [x, 4.28, z + 0.5]);
+    });
+
+    // main entrance: curtain wall, canopy, steps
+    const ex = ENTRANCE[b.id]!;
+    for (const i of range(5))
+      for (const j of range(2))
+        k.box(
+          'window',
+          j ? '#cfe4ff' : '#ffe7c2',
+          [1.4, 1.75, 0.06],
+          [ex - 3 + i * 1.5, 1.0 + j * 1.85, hd + 0.18],
+        );
+    for (const i of range(6))
+      k.box('metal', '#8e99a6', [0.1, 3.8, 0.2], [ex - 3.75 + i * 1.5, 1.9, hd + 0.22]);
+    for (const y of [0.1, 1.93, 3.8]) k.box('metal', '#8e99a6', [7.6, 0.1, 0.2], [ex, y, hd + 0.22]);
+    k.body(accent, [9, 0.4, 3.4], [ex, 4.1, hd + 1.7], 0.08);
+    k.box('glow', '#fff0d6', [7.6, 0.03, 0.12], [ex, 3.885, hd + 1.6]);
+    for (const x of [-4, 4]) k.cyl('metal', '#c3ccd5', 0.13, 3.9, [ex + x, 1.95, hd + 2.9], 'y', 18);
+    k.box('paint', '#9aa3aa', [9, 0.12, 3.6], [ex, 0.06, hd + 1.8]);
+    for (const x of [-5.6, 5.6]) {
+      k.body('#7c858c', [1.6, 0.6, 1.2], [ex + x, 0.3, hd + 1.2], 0.05);
+      k.body('#3f5a3a', [1.4, 0.6, 1.0], [ex + x, 0.8, hd + 1.2], 0.25, 'fabric');
+    }
+    // personnel doors and louvres on the long sides
+    for (const s of [-1, 1]) {
+      for (const z of [-hd + 5, hd - 5]) {
+        k.box('paint', '#4b5765', [0.16, 2.3, 1.2], [s * (hw + 0.08), 1.15, z]);
+        k.box('glow', '#2fc27e', [0.04, 0.14, 0.5], [s * (hw + 0.18), 2.5, z]);
+      }
+      for (const z of [-4, 0, 4]) {
+        k.box('dark', '#20262e', [0.1, 1.5, 2.6], [s * (hw + 0.08), 2.2, z]);
+        for (const i of range(7))
+          k.box('metal', '#9aa5b1', [0.12, 0.05, 2.5], [s * (hw + 0.13), 1.6 + i * 0.2, z], [0, 0, s * 0.5]);
+      }
+    }
+  }
 }
