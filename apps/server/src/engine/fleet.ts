@@ -744,4 +744,7 @@ export class Fleet {
       ...this.homeTasks(v),
     ];
   }
+  private homeTasks(v: VehicleRt): Task[] {
+    return [{ kind: 'go', to: bay(v.id), goal: 'HOME' }];
+  }
 }
