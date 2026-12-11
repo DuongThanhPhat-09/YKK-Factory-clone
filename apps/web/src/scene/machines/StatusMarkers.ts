@@ -155,4 +155,8 @@ export class StatusMarkers {
     }
     if (colors) this.lenses.instanceColor!.needsUpdate = true;
   }
+
+  private show(i: number, status: MachineStatus): void {
+    const { def, beacon } = this.items[i]!;
+  }
 }
