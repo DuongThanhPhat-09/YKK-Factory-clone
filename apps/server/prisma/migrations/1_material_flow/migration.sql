@@ -82,3 +82,15 @@ CREATE TABLE "ProductionJob" (
     "startMinute" REAL NOT NULL,
     "endMinute" REAL
 );
+
+-- CreateTable
+CREATE TABLE "MaterialMovement" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "batchId" TEXT NOT NULL,
+    "quantity" REAL NOT NULL,
+    "fromId" TEXT NOT NULL,
+    "toId" TEXT NOT NULL,
+    "mode" TEXT NOT NULL,
+    "startMinute" REAL NOT NULL,
+    "endMinute" REAL
+);
