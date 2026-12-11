@@ -15,3 +15,4 @@ import { DAY_MIN, type EngineState, newEvents } from './engine/state';
 
 /** Real-time loop period. At 1x, one engine step (0.25 simulated minutes) runs per period. */
 const LOOP_MS = 500;
+const SNAPSHOT_EVERY = 20;
