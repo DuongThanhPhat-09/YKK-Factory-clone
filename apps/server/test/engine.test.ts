@@ -16,3 +16,27 @@ beforeAll(() => {
 const fresh = () => warm.clone();
 const alarmsFor = (e: SimulationEngine, id: string) =>
   Object.values(e.state.alarms).filter((a) => a.machineId === id);
+
+describe('determinism', () => {
+  it('produces identical state for the same seed', () => {
+    const a = SimulationEngine.create(7);
+    const b = SimulationEngine.create(7);
+    a.runFor(600);
+    b.runFor(600);
+    expect(JSON.stringify(a.state)).toBe(JSON.stringify(b.state));
+  });
+  it('differs for another seed', () => {
+    const a = SimulationEngine.create(7);
+    const b = SimulationEngine.create(8);
+    a.runFor(600);
+    b.runFor(600);
+    expect(JSON.stringify(a.state.machines)).not.toBe(JSON.stringify(b.state.machines));
+  });
+  it('resumes exactly from a serialised snapshot', () => {
+    const a = fresh();
+    const b = SimulationEngine.fromState(JSON.parse(JSON.stringify(a.state)));
+    a.runFor(120);
+    b.runFor(120);
+    expect(JSON.stringify(a.state)).toBe(JSON.stringify(b.state));
+  });
+});
