@@ -478,6 +478,12 @@ export interface DoorLive {
    * driving away on the other side. It does not close while anybody is in the doorway.
    */
   sensors: DoorSensors;
+  /**
+   * Every pass by the door over the time of the message: when the vehicle is sensed, reaches the doorway, has left it
+   * and is out of reach on the other side. With `standing`, a vehicle standing in the doorway at the end, what the
+   * sensors see at any moment of the message (see sensorsAt), so that they can be shown with the door as it is drawn.
+   */
+  zones: DoorZone[];
 }
 
 /** How transport is doing as a whole. */
