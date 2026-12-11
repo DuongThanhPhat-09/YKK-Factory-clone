@@ -89,3 +89,4 @@ export const AGE_M = 2.5;
 export const URGENT_M = 40;
 /** Minutes of waiting after which a better timetable is looked for. */
 const HURRY_MIN = 0.25;
+const HURRY_TRIES = 1;
