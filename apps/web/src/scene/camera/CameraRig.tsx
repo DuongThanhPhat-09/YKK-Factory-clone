@@ -53,4 +53,25 @@ export function CameraRig() {
     }
     c.setBoundary(box);
   }, [entered, floorId]);
+
+  useEffect(() => {
+    const s = useUi.getState();
+    const c = ref.current;
+    const v = viewFor(s, useLive.getState().placements);
+    if (!v || !c) return;
+    // Poses are composed for a wide view; step back when the panels leave less room.
+    const k = THREE.MathUtils.clamp((s.machineId || s.focusId ? 1.25 : 1.6) / aspect.current, 1, 1.8);
+    for (let i = 0; i < 3; i++) v[i] = v[i + 3]! + (v[i]! - v[i + 3]!) * k;
+    if (first.current) {
+      // Opening move: approach from further out.
+      first.current = false;
+      void c.setLookAt(v[0] - 60, v[1] + 60, v[2] + 90, v[3], v[4], v[5], false);
+    }
+    // Long journeys take longer than small adjustments.
+    const distance = Math.hypot(v[0] - camera.position.x, v[1] - camera.position.y, v[2] - camera.position.z);
+    c.smoothTime = THREE.MathUtils.clamp(0.35 + distance / 220, 0.4, 0.8);
+    // Turn the short way round.
+    c.normalizeRotations();
+    void c.setLookAt(...v, !still());
+  }, [tick, closeUp, camera]);
 }
