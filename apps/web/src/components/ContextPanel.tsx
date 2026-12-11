@@ -29,3 +29,20 @@ import { MachineDetails, ScopeDetails } from './Inspector';
 import { Button, DoorBadge, num, oeeTone, pct, SEVERITY_COLOR, StatusBadge } from './ui';
 
 const TONE = { ok: 'text-emerald-400', warn: 'text-amber-400', crit: 'text-red-400' } as const;
+
+function Fact({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: ReactNode;
+  tone?: keyof typeof TONE | undefined;
+}) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-[10px] text-ink-3">{label}</dt>
+      <dd className={`tnum truncate text-sm font-semibold ${tone ? TONE[tone] : ''}`}>{value}</dd>
+    </div>
+  );
+}
