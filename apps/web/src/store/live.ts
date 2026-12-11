@@ -20,3 +20,7 @@ interface LiveStore {
   placements: Placements;
   setPlacements: (rows: MachinePlacement[]) => void;
 }
+
+const defaults: Placements = Object.fromEntries(
+  MACHINES.map((m) => [m.id, { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation }]),
+);
