@@ -11,3 +11,4 @@ import {
 
 /** Camera position, then the point it looks at. */
 export type View = [number, number, number, number, number, number];
+export type Placements = Record<string, MachinePlacement>;
