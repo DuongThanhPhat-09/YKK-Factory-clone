@@ -1140,5 +1140,6 @@ export class SimulationEngine {
     );
     const ids = new Set(machines.map((m) => m.id));
     const depts = new Set(machines.map((m) => m.departmentId));
+    const busy = machines.filter((m) => ['RUNNING', 'WARNING'].includes(this.machine(m.id).status)).length;
   }
 }
