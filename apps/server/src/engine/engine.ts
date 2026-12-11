@@ -466,5 +466,42 @@ export class SimulationEngine {
     const s = this.state;
     const free = rt.slots.some((x) => x === null);
     const out: { item: WarehouseItemDef; direction: 'INBOUND' | 'OUTBOUND'; urgency: number }[] = [];
+    for (const item of w.items) {
+      const pallets = palletCount(rt, item.id);
+      if (pallets > 0) {
+        if (item.sink.kind === 'buffer') {
+          // Pallets already on the way count, so that one shortage is not ordered twice.
+          const level = s.buffers[item.sink.buffer]! + this.flow.inTransit(item.sink.buffer);
+          if (level < item.sink.reorderPoint && this.flow.room(item.sink.buffer) >= item.palletQty) {
+            out.push({ item, direction: 'OUTBOUND', urgency: 0.4 + 1 - level / item.sink.reorderPoint });
+          }
+        } else {
+          const owed = s.owed[item.sink.productId]!;
+          const early = pallets > item.maxPallets * 0.7;
+          if (owed >= item.palletQty || early) {
+            out.push({
+              item,
+              direction: 'OUTBOUND',
+              urgency: early ? 1 : Math.min(1, 0.3 + owed / (item.palletQty * 8)),
+            });
+          }
+        }
+      }
+      if (free && pallets < item.maxPallets) {
+        if (item.source.kind === 'supplier') {
+          if ((rt.receiving[item.id] ?? 0) > 0)
+            out.push({ item, direction: 'INBOUND', urgency: pallets <= 2 ? 1.2 : 0.35 });
+        } else {
+          const level = s.buffers[item.source.buffer]!;
+          if (level >= item.palletQty - 1e-6) {
+            out.push({
+              item,
+              direction: 'INBOUND',
+              urgency: 0.2 + level / bufferById.get(item.source.buffer)!.capacity,
+            });
+          }
+        }
+      }
+    }
   }
 }
