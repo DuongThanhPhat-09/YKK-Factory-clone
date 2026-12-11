@@ -70,4 +70,5 @@ function Frame({
   onClose: () => void;
 }) {
   const open = useUi((s) => s.details);
+  const setDetails = useUi((s) => s.setDetails);
 }
