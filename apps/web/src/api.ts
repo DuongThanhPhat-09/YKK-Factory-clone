@@ -56,3 +56,17 @@ export const useToasts = create<{
   },
   dismiss: (id) => set((s) => ({ list: s.list.filter((x) => x.id !== id) })),
 }));
+
+/** Runs a command and reports failure as a toast. Resolves to false if it failed. */
+export async function command(run: () => Promise<unknown>, success?: string): Promise<boolean> {
+  try {
+    await run();
+    if (success) useToasts.getState().push({ kind: 'ok', title: success });
+    return true;
+  } catch (e) {
+    useToasts
+      .getState()
+      .push({ kind: 'warn', title: 'Action failed', text: e instanceof Error ? e.message : String(e) });
+    return false;
+  }
+}
