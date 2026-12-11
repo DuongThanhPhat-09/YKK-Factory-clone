@@ -21,6 +21,8 @@ export const PICK_HZ = 3;
 export const SHED_HZ = PICK_HZ / 2;
 export const REED_PHASE = PI / 2;
 export const NEEDLE_PHASE = PI / 2;
+/** How far each heddle frame lifts and lowers its warp ends. */
+export const SHED_AMP = 0.11;
 /** Narrow-tape loom: warp beams at the back, heddles and reed in the middle, take-up and reels in front. */
 export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
