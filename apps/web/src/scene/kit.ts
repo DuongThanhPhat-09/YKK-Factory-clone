@@ -151,5 +151,6 @@ export class Builder {
       seg <= 4,
     );
     const mid = va.add(vb).multiplyScalar(0.5);
+    return this.add(surface, color, g, [mid.x, mid.y, mid.z], [e.x, e.y, e.z]);
   }
 }
