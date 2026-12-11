@@ -163,3 +163,16 @@ export class Timetable {
     });
   }
 }
+
+/** Floor needed at a point of a way, from `before` minutes before the vehicle gets there until `after` it goes on. */
+export interface Area {
+  level: number;
+  x0: number;
+  z0: number;
+  x1: number;
+  z1: number;
+  r: number;
+  /** Times relative to arrival and departure. If left out, as long as the way from and to the neighbouring points. */
+  before?: number;
+  after?: number;
+}
