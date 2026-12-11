@@ -655,5 +655,6 @@ export class Builder {
       for (const k of [-1, 1])
         this.box('metal', '#aab4bf', [0.04, 0.03, 0.04], [x + w * 0.34 + k * 0.07, h + 0.18, z]);
     });
+    return this;
   }
 }
