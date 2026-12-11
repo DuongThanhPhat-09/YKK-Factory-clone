@@ -156,4 +156,12 @@ describe('timetables', () => {
     table.set(1, [{ ...here, from: -EVER, to: EVER }]);
     expect(schedule(table, 0, to, 0, 0)).toBeNull();
   });
+
+  it('do not hold up who was there first', () => {
+    const table = new Timetable();
+    const a = way(...line(-5, 0, 5, 0));
+    const ta = book(table, 0, a);
+    book(table, 1, way(...line(0, -5, 0, -2)));
+    expect(schedule(table, 0, a, 0, 0)!.arrive).toEqual(ta.arrive);
+  });
 });
