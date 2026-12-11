@@ -607,4 +607,14 @@ export async function buildApp(
     await runtime.commit();
     return { scenario: null };
   });
+
+  // ------------------------------------------------------------ built web app (production)
+  if (options.webDist && existsSync(options.webDist)) {
+    await app.register(fastifyStatic, { root: options.webDist });
+    app.setNotFoundHandler((req, reply) =>
+      req.url.startsWith('/api')
+        ? reply.status(404).send({ error: 'Not found' })
+        : reply.sendFile('index.html'),
+    );
+  }
 }
