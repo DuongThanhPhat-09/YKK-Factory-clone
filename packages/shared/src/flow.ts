@@ -680,4 +680,5 @@ export interface FlowLive {
   logistics: LogisticsLive;
   machines: Record<string, QueueLive>;
   dependencies: DependencyLive[];
+  bottlenecks: BottleneckLive[];
 }
