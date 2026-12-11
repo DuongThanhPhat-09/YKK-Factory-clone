@@ -1079,4 +1079,5 @@ export function planRefuge(
   options: RouteOptions = {},
 ): RouteLeg | null {
   if (a.floorId === YARD) return null;
+  const [bx, bz] = buildingAt(a.floorId).position;
 }
