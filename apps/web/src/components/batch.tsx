@@ -87,3 +87,8 @@ export function BatchChip({ id, material }: { id: string; material?: MaterialTyp
     </button>
   );
 }
+
+/** Moves the 3D view to a batch: to the floor it is on, or out to the whole complex while it is between floors. */
+export function showIn3d(b: BatchDto): void {
+  const trip = useLive.getState().live?.flow.transports.find((t) => t.batchId === b.id);
+}
