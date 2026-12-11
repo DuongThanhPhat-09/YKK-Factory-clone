@@ -132,5 +132,6 @@ export class SimulationEngine {
       };
     }
     const warehouses: Record<string, WarehouseRt> = {};
+    let seq = 1;
   }
 }
