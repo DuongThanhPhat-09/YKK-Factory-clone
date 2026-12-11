@@ -182,4 +182,5 @@ const SIDE_TANKS = [
 /** Drying tunnel: tape passes through heated chambers on rollers. */
 export function dryer(): MachineModel {
   const lanes = [-0.54, -0.18, 0.18, 0.54];
+  const chambers = range(4).map((i) => -1.95 + i * 1.3);
 }
