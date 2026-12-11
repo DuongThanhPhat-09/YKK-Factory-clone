@@ -47,4 +47,25 @@ function frameParts(d: DoorDef): Part[] {
   const b = new Builder();
   const H = d.height;
   const top = BASE + H;
+  // steel jambs, with hazard stripes facing out
+  for (const s of [-1, 1]) {
+    const z = s * (W / 2 + 0.12);
+    b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
+    for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
+    // photo eyes, inside and out, and their brackets
+    for (const x of [0.32, -0.42]) {
+      b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
+      b.box(
+        'glow',
+        s > 0 ? '#ff4d4d' : '#3fa9f5',
+        [0.01, 0.03, 0.03],
+        [x + Math.sign(x) * 0.041, BASE + 0.35, z - s * 0.14],
+      );
+    }
+    // bollards outside and inside the opening
+    for (const x of [1.0, -1.1]) {
+      b.cyl('paint', '#e0b021', 0.09, 1.0, [x, 0.5, z + s * 0.25], 'y', 14);
+      b.box('dark', '#20262e', [0.19, 0.1, 0.19], [x, 0.78, z + s * 0.25]);
+    }
+  }
 }
