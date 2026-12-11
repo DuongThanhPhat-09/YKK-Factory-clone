@@ -1070,3 +1070,13 @@ function driveLeg(line: Point2[], start: Place, end: Place, places?: PlacementMa
     narrow: offLanes(round, upstairs, places),
   };
 }
+
+/** Way out of the way: to the nearest place on the same floor that suits. Null if there is none. */
+export function planRefuge(
+  a: Place,
+  suits: (x: number, z: number) => boolean,
+  places?: PlacementMap,
+  options: RouteOptions = {},
+): RouteLeg | null {
+  if (a.floorId === YARD) return null;
+}
