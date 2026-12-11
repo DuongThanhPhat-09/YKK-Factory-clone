@@ -17,4 +17,5 @@ export function CameraRig() {
   const size = useThree((s) => s.size);
   const ref = useRef<CameraControls>(null);
   const tick = useUi((s) => s.cameraTick);
+  const closeUp = useUi((s) => s.closeUp);
 }
