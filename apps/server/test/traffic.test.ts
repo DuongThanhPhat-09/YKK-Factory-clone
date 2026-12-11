@@ -219,3 +219,8 @@ describe('timetables', () => {
 // ------------------------------------------------------------------ the fleet
 
 let warm: SimulationEngine;
+beforeAll(() => {
+  warm = SimulationEngine.create(11);
+  warm.runFor(90);
+  warm.drainEvents();
+});
