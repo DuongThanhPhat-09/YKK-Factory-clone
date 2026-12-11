@@ -948,4 +948,5 @@ function offLanes(
   places?: PlacementMap,
 ): [number, number][] {
   const out: [number, number][] = [];
+  let d = 0;
 }
