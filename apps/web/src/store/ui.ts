@@ -32,4 +32,6 @@ export const LIGHTING_PRESETS: LightingPreset[] = ['DAY', 'NIGHT', 'INSPECTION']
 interface UiStore {
   module: ModuleId;
   building: BuildingId | null;
+  /** Building whose interior is open. */
+  entered: BuildingId | null;
 }
