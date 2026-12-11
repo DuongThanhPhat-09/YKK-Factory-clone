@@ -68,6 +68,7 @@ export const LIFT_TOTAL_MIN = LIFT_MIN + 2 * (LIFT_BOARD_MIN + LIFT_DOOR_MIN);
  * for driving on and off, at no more than the vehicle's own speed. The whole ride takes LIFT_TOTAL_MIN, as planned.
  */
 export const LIFT_TRAVEL_MIN = 0.2;
+export const LIFT_TURN_MIN = 0.05;
 
 export const routeMinutes = (route: Route, type: VehicleType): number =>
   route.legs.reduce(
