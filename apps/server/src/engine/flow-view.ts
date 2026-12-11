@@ -418,4 +418,26 @@ export function queueLive(e: SimulationEngine, machineId: string): QueueLive {
 
 export function transportsLive(e: SimulationEngine): TransportLive[] {
   const pace = e.flow.transportPace();
+  return e.flow.f.transports.map((t) => {
+    const b = e.flow.get(t.batch);
+    return {
+      id: t.id,
+      batchId: b.id,
+      material: b.mat,
+      product: b.prod,
+      quantity: b.qty,
+      from: t.from,
+      to: t.to,
+      mode: t.mode,
+      progress: 1 - t.left / t.total,
+      totalMin: t.total,
+      pace: t.held || t.note ? 0 : pace,
+      held: t.held,
+      containers: sumBy(t.trips, (x) => x.n),
+      waiting: e.flow.fleet.custody(t).source,
+      delivered: e.flow.fleet.custody(t).destination,
+      vehicles: t.trips.flatMap((x) => (x.vehicle && x.state !== 'DONE' ? [x.vehicle] : [])),
+      note: t.note,
+    };
+  });
 }
