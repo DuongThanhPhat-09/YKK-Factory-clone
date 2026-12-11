@@ -92,3 +92,5 @@ export function storeyFaces(
       // From the foot of the storey, which stands a little below the floor.
       top: hole.top + FLOOR_Y - STOREY_BASE,
     }));
+    return {
+      geometry: wallGeometry(f.len, h, notches, 8),
