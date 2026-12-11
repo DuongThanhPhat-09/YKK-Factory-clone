@@ -160,5 +160,11 @@ class GoodsField {
     );
     this.marks.raycast = noRaycast;
     this.marks.frustumCulled = false;
+    // Never drawn: it only catches the pointer, at a fraction of the cost of testing the models.
+    this.picks = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0),
+      new THREE.MeshBasicMaterial({ visible: false }),
+      MARKS,
+    );
   }
 }
