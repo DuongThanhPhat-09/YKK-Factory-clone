@@ -126,4 +126,5 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
     );
     setBusy(false);
   };
+  const healthy = live.status === 'RUNNING' || live.status === 'IDLE';
 }
