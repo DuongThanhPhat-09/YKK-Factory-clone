@@ -73,3 +73,14 @@ The 3D view takes most of the screen. Five items on the left lead everywhere els
 The top bar shows output, OEE, running machines and active alarms, and starts, pauses, resets and speeds up the simulation. At 1x, one real second is 30 simulated seconds.
 
 The interface works from 1366 x 768 up. On narrower screens the navigation moves to the bottom and the machine card opens from below. Animations follow the system setting for reduced motion.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Server on port 4000 and web app on port 5173, both reloading on change |
+| `npm run build` | Type check, then build the web app |
+| `npm start` | Serve the built app and the API together on http://127.0.0.1:4000 |
+| `npm test` | Run the tests once |
+| `npm run typecheck` | Strict TypeScript check of all three packages |
+| `npm run lint` / `npm run format` | ESLint / Prettier |
