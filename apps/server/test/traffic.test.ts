@@ -496,6 +496,7 @@ describe('lifts', () => {
 
   it('are driven on and off no faster than the vehicle drives, and the vehicle stands still on the moving platform', () => {
     const e = fresh();
+    const seen = new Map<string, { type: VehicleType; path: Point3[]; heading: number }>();
 });
 
 describe('who carries what', () => {
