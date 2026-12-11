@@ -25,3 +25,10 @@ interface Column {
   shown: TraceNode[];
   more: number;
 }
+
+/** Columns from earliest to latest, largest contribution first. */
+export function traceColumns(nodes: readonly TraceNode[], direction: Direction): Column[] {
+  const kept = nodes.filter(
+    (n) => n.level === 0 || (direction !== 'forward' && n.level < 0) || (direction !== 'back' && n.level > 0),
+  );
+}
