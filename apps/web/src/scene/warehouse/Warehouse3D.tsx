@@ -142,3 +142,8 @@ const stageParts = () => {
   for (const s of [-1, 1]) b.box('metal', '#aeb9c4', [1.25, 0.04, 0.16], [0, -0.015, s * 0.28]);
   return b.build();
 };
+const bladeParts = () => {
+  const b = new Builder();
+  for (const s of [-1, 1]) b.box('metal', '#d6dde4', [1.25, 0.06, 0.13], [0, 0.04, s * 0.28]);
+  return b.build();
+};
