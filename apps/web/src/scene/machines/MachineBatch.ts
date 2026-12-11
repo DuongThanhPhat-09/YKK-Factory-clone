@@ -180,5 +180,6 @@ export class MachineBatch {
       inView = frustum.intersectsSphere(sphere);
       this.group.visible = inView;
     }
+    let changed = false;
   }
 }
