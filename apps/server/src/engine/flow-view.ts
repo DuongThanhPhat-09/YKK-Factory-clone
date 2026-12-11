@@ -497,4 +497,5 @@ export function takeSample(e: SimulationEngine): FlowSample {
   const jobMin = Object.fromEntries(
     Object.entries(f.jobMin).map(([d, [min, n]]) => [d, round(safeDiv(min, n))]),
   );
+  f.jobMin = {};
 }
