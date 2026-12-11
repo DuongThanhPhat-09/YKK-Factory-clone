@@ -103,6 +103,8 @@ function guideRails(b: Builder, d: DoorDef): void {
     const reach = SLIDE_TRAVEL + SLIDE_LEAF + 0.2;
     b.box('metal', '#8e99a6', [0.1, 0.12, 2 * reach], [FACE - 0.06, H + 0.08, 0]);
     b.box('dark', '#2b323b', [0.06, 0.04, 2 * reach], [FACE - 0.06, H, 0]);
+    // floor guides where the leaves park, beside the opening: nothing across the way
+    for (const s of [-1, 1])
     b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
     for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
     // photo eyes, inside and out, and their brackets
