@@ -317,5 +317,6 @@ export class FlowLedger {
    */
   private consumer(buffer: string, from: string, qty: number): string {
     const users = bufferUsers.get(buffer)!;
+    const queued = new Map(users.map((id) => [id, 0]));
   }
 }
