@@ -442,4 +442,12 @@ export function Goods() {
     e.stopPropagation();
     useUi.getState().selectBatch(id);
   };
+  return (
+    <primitive
+      object={field.group}
+      onClick={pick}
+      onPointerOver={() => (document.body.style.cursor = 'pointer')}
+      onPointerOut={() => (document.body.style.cursor = '')}
+    />
+  );
 }
