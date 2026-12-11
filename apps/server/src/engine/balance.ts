@@ -97,3 +97,7 @@ function chainCapacity(e: SimulationEngine, departmentId: string, stageId: strin
   }
   return cap;
 }
+
+function windowMinutes(e: SimulationEngine, id: string): number {
+  return Math.min(WINDOW_BUCKETS, e.machine(id).win.length) * BUCKET_MIN + (e.state.t % BUCKET_MIN);
+}
