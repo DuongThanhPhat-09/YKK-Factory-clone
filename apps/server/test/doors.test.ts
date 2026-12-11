@@ -329,3 +329,5 @@ describe('door faults, interlock and sensors', () => {
     const e = fresh();
     const types = new Map(FLEET.map((v) => [v.id, v.type]));
     let checked = 0;
+    for (let i = 0; i < 120; i++) {
+      e.step();
