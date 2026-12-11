@@ -1318,6 +1318,21 @@ export class Fleet {
   private passing(v: VehicleRt, d: number): boolean {
     const now = this.clock;
     if (this.standing_.get(d) === v.id) return true;
+    return this.crossings.some((c) => c.v === v && c.door === d && c.enter <= now + 1e-9 && c.leave >= now);
+  }
+
+  private stopNote(d: number): string {
+    return `Emergency stop at ${DOORS[d]!.name}`;
+  }
+
+  /**
+   * A vehicle that cannot stop short of a failed door and that its opening does not clear: it brakes at once and waits
+   * where it comes to a stop. Whoever was to pass there then has to stop short of it in turn. All of that is tried on
+   * the timetable first, and kept only if every one of them finds a place to stop; otherwise nothing changes and false
+   * is returned, which is counted, never hidden.
+   */
+  private emergencyStop(v: VehicleRt, d: number): boolean {
+    const plan = v.steps;
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
