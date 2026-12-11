@@ -210,5 +210,6 @@ export class Playback {
     if (b > a + 1e-6) return 'OPENING';
     if (b < a - 1e-6) return 'CLOSING';
     if (b <= 1e-6) return 'CLOSED';
+    return told.state === 'BLOCKED' ? 'BLOCKED' : b >= 0.999 ? 'OPEN' : told.state;
   }
 }
