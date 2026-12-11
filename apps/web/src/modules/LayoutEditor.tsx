@@ -47,4 +47,10 @@ export default function LayoutEditor() {
     const s = saved[e.machineId]!;
     return s.x !== e.x || s.z !== e.z || s.rotation !== e.rotation;
   });
+
+  const point = (e: React.PointerEvent) => {
+    const m = svg.current!.getScreenCTM()!.inverse();
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+    return { x: p.x, z: p.y };
+  };
 }
