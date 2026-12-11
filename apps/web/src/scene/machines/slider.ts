@@ -13,3 +13,7 @@ import {
   STEEL,
   stepped,
 } from './types';
+
+/* Conceptual equipment for slider manufacturing. See the note in weaving.ts. */
+
+const ALLOY = '#aab4bf';
