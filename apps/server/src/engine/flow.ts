@@ -34,3 +34,4 @@ const TRUCK_PALLETS = 4;
 export const TRUCK_MIN = 8;
 const IO_BUCKETS = 4;
 const QUALITY_BUCKETS = 12;
+const LEAD_SAMPLES = 20;
