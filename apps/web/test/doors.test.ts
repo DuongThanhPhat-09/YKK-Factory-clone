@@ -86,3 +86,9 @@ describe('door walls', () => {
         for (let sx = -1; sx <= 1; sx += 0.1)
           for (let sy = 0.02; sy < 0.98; sy += 0.08) {
             const p = new THREE.Vector3(local.x + sx * DOOR_JAMB * 0.99, sy * top, 0);
+            for (let k = 0; k < idx.count; k += 3)
+              expect(
+                new THREE.Triangle(tri(k), tri(k + 1), tri(k + 2)).containsPoint(p),
+                `${d.id} ${sx} ${sy}`,
+              ).toBe(false);
+          }
