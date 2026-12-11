@@ -168,4 +168,40 @@ describe('inventory', () => {
       checkInvariants(e);
     }
   });
+
+  it('conserves material: every batch is accounted for by what went into it', () => {
+    const e = steady();
+    const before = held(e, 'WOVEN_TAPE');
+    e.drainEvents();
+    e.runFor(240);
+    const ev = e.drainEvents();
+    // Woven tape appears by weaving and disappears by dyeing. The stages between only pass it on, less scrap.
+    let change = 0;
+    const inputsOf = (type: string, stage: string) =>
+      ev.flow
+        .filter(
+          (x) =>
+            x.type === type && x.machineId && MACHINES.find((m) => m.id === x.machineId)!.stageId === stage,
+        )
+        .reduce((n, x) => n + x.quantity!, 0);
+    change += inputsOf('MATERIAL_PRODUCED', 'wvg-weave') - inputsOf('MATERIAL_CONSUMED', 'dye-dye');
+    for (const s of ['wvg-collect', 'wvg-insp'])
+      change += inputsOf('MATERIAL_PRODUCED', s) - inputsOf('MATERIAL_CONSUMED', s);
+    change += ev.flow
+      .filter((x) => x.type === 'QUALITY_REJECTED')
+      .reduce((n, x) => n + (x.machineId === 'WIN-01' ? x.quantity! : 0), 0);
+    // Batches still being made count at their target size; both ends of the period have some.
+    const wip = (x: SimulationEngine) =>
+      Object.entries(flow(x).jobs)
+        .filter(([id]) =>
+          ['wvg-weave', 'wvg-collect', 'wvg-insp'].includes(MACHINES.find((m) => m.id === id)!.stageId),
+        )
+        .reduce((n, [, j]) => n + j.qty, 0);
+    const start = warm.clone();
+    const cleared = ev.batches;
+    const rejectsCleared = [...cleared.values()]
+      .filter((b) => b.status === 'REJECTED' && b.mat === 'WOVEN_TAPE' && !flow(e).batches[b.id])
+      .reduce((n, b) => n + b.qty, 0);
+    expect(held(e, 'WOVEN_TAPE') - wip(e) - (before - wip(start))).toBeCloseTo(change - rejectsCleared, 3);
+  });
 });
