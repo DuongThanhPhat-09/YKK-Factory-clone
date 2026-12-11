@@ -117,4 +117,8 @@ describe('machine animation', () => {
     return d.time - before;
   };
   beforeEach(() => set('RUNNING'));
+
+  it('runs only in RUNNING and WARNING', () => {
+    for (const s of MACHINE_STATUSES) expect(PACE[s] > 0).toBe(s === 'RUNNING' || s === 'WARNING');
+  });
 });
