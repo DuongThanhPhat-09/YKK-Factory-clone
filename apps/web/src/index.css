@@ -53,3 +53,10 @@ textarea {
 .tnum {
   font-variant-numeric: tabular-nums;
 }
+
+@utility glass {
+  background: rgb(13 20 34 / 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(62 82 117 / 0.35);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+}
