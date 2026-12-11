@@ -679,4 +679,5 @@ export interface FlowLive {
   doors: DoorLive[];
   logistics: LogisticsLive;
   machines: Record<string, QueueLive>;
+  dependencies: DependencyLive[];
 }
