@@ -32,3 +32,7 @@ export function safeDiv(a: number, b: number): number {
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+export function aggregateOee(inputs: readonly OeeInput[]): OeeResult {
+  let planned = 0;
+}
