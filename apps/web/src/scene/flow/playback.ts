@@ -227,6 +227,7 @@ export class Playback {
     for (const v of this.queue[0]?.moves ?? this.shown?.vehicles ?? []) {
       const step = pieceAt(v.motion, t)?.step;
       if (step?.kind !== 'lift' || t < step.t0 || t >= step.t1) continue;
+      const p = step.path[2]!;
   /** Simulated time being shown. */
   get time(): number {
     const part = this.queue[0];
