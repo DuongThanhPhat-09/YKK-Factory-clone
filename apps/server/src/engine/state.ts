@@ -312,4 +312,5 @@ export interface EngineState {
   alarmsRaised: number;
   tasks: Record<string, MaintenanceTaskDto>;
   downtime: Record<string, DowntimeDto>;
+  mods: Modifier[];
 }
