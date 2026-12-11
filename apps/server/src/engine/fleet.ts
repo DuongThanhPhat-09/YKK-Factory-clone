@@ -1053,5 +1053,6 @@ export class Fleet {
   private crossingsOf(v: VehicleRt, step: StepRt): Crossing[] {
     let out = this.crossed.get(step);
     if (out) return out;
+    out = [];
   }
 }
