@@ -80,4 +80,7 @@ export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose
   else out.load[0] = out.placed ? dst.x : src.x;
   out.load[1] = out.carrying ? out.y : out.placed ? dst.y : src.y;
   out.load[2] = out.carrying ? out.z : out.placed ? dst.z : src.z;
+  // Pallets roll up to the crane, and away from it.
+  if (m.inbound && !out.carrying && !out.placed)
+    out.load[2] += (AT_END - AT_CRANE) * (1 - during(p, 0, STEPS.go * 0.9));
 }
