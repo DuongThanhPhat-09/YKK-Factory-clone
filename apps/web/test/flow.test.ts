@@ -620,3 +620,10 @@ describe('batch selection', () => {
     expect(ui().route).toBeNull();
   });
 });
+
+describe('traceability graph', () => {
+  const node = (id: string, level: number, p: Partial<BatchDto> = {}): TraceNode => ({
+    batch: batch(id, p),
+    level,
+  });
+});
