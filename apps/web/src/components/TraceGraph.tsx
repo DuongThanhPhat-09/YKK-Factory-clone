@@ -13,3 +13,4 @@ import { Button } from './ui';
 
 const COL = 196;
 const ROW = 46;
+const W = 158;
