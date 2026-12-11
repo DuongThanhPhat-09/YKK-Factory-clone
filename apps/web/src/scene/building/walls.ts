@@ -34,3 +34,4 @@ export function wallGeometry(
     shape.lineTo(x1, Math.min(h, n.top));
     shape.lineTo(x1, 0);
   }
+  shape.lineTo(half, 0);
