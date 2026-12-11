@@ -1799,5 +1799,6 @@ export class Fleet {
     if (!this.record || this.past) return;
     // Nobody is watching: only the latest part matters.
     if (this.samples >= SUBSTEPS * 40) this.clearTrails();
+    const now = this.clock;
   }
 }
