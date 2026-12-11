@@ -195,4 +195,5 @@ function softRect(): THREE.Texture {
     g.fillRect(18, 18, 92, 92);
   });
   t.colorSpace = THREE.NoColorSpace;
+  return t;
 }
