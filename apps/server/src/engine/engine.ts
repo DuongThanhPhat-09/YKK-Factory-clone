@@ -599,5 +599,12 @@ export class SimulationEngine {
     if (!active) m.rate = 0;
 
     const planned = m.status !== 'MAINTENANCE' && m.status !== 'OFFLINE';
+    for (const c of [m.cur, m.day, m.tot]) {
+      if (planned) c.planned += dt;
+      if (active) c.operating += dt;
+      if (m.status === 'FAULT') c.downtime += dt;
+      if (m.status === 'IDLE') c.idle += dt;
+      c.energy += (m.power * dt) / 60;
+    }
   }
 }
