@@ -81,4 +81,20 @@ function Ribbons({ links, color }: { links: Link[]; color: string | null }) {
   useEffect(() => {
     timer.current = 0;
   }, [geometry]);
+  useFrame((_, dt) => {
+    flowMaterial.uniforms['uTime']!.value += Math.min(dt, 0.1) * visualSpeed() * 0.7;
+    timer.current -= dt;
+    if (timer.current > 0) return;
+    timer.current = 0.4;
+    const moving = new Set(
+      useLive.getState().live?.flow.transports.flatMap((t) => (t.pace > 0 ? [`${t.from}>${t.to}`] : [])),
+    );
+    const on = geometry.attributes['aOn'] as THREE.BufferAttribute;
+    const owner = geometry.userData['owner'] as number[];
+    for (let i = 0; i < owner.length; i++) {
+      const l = links[owner[i]!]!;
+      on.array[i] = moving.has(`${l.from.id}>${l.to.id}`) ? 1 : 0;
+    }
+    on.needsUpdate = true;
+  });
 }
