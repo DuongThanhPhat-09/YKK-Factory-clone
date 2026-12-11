@@ -31,4 +31,5 @@ function Tile({ m }: { m: MachineDef }) {
 /** Every machine at a glance. */
 export default function Machines() {
   const [only, setOnly] = useState<MachineStatus | 'ALL'>('ALL');
+  const states = useLive((s) => MACHINES.map((m) => s.live?.machines[m.id]?.status ?? 'OFFLINE').join());
 }
