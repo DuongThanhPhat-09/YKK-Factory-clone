@@ -197,4 +197,5 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
 export function roofParts(b: BuildingDef): Part[] {
   const k = new Builder();
   const { width: w, depth: d } = b;
+  const [hw, hd] = [w / 2, d / 2];
 }
