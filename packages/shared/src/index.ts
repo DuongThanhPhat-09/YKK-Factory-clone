@@ -3,3 +3,4 @@ export * from './oee';
 export * from './plant';
 export * from './process';
 export * from './layout';
+export * from './scenarios';
