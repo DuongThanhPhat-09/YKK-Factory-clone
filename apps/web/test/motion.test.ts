@@ -108,4 +108,25 @@ describe('presses on the machines', () => {
         }
     },
   );
+
+  it.each(presses.map((p) => [p.type, p] as const))(
+    '%s keeps the tool face in front and the ram in its frame',
+    (_, p) => {
+      const { axis, stroke, guide } = p.motion;
+      const box = boxOf(p.part);
+      const forward = Math.sign(stroke);
+      // The pivot is the working face: nothing lies beyond it.
+      const face = forward > 0 ? box.max[axis] : box.min[axis];
+      expect(Math.abs(face)).toBeLessThan(0.012);
+      const tail = forward > 0 ? box.min[axis] : box.max[axis];
+      for (const at of p.part.at) {
+        const rest = at['xyz'.indexOf(axis) as 0 | 1 | 2];
+        for (const limit of [rest, rest + stroke])
+          // At either end of the stroke the ram still reaches into what guides it.
+          expect((guide - (limit + tail)) * forward, `${p.type} at ${limit}`).toBeGreaterThan(0.02);
+        // ...and the tool never gets as far as the guide.
+        expect((rest - guide) * forward).toBeGreaterThan(0.05);
+      }
+    },
+  );
 });
