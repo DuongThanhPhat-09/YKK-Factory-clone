@@ -1058,4 +1058,5 @@ function driveLeg(line: Point2[], start: Place, end: Place, places?: PlacementMa
   const upstairs = end.floorId !== YARD && levelOf(end.floorId) > 1 ? end.floorId : null;
   const free = ([x, z]: Point2) =>
     checkPoint([x, upstairs ? floorHeightOf(upstairs) : groundY(x, z), z], places) === null;
+  const flat = rounded(line, free);
 }
