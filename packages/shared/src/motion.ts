@@ -177,6 +177,7 @@ export function liftPhases(path: readonly Point3[]): LiftPhases {
   const driving = LIFT_TOTAL_MIN - 2 * LIFT_DOOR_MIN - LIFT_TRAVEL_MIN - LIFT_TURN_MIN;
   const board = (driving * on) / Math.max(1e-9, on + off);
   const shut = board + LIFT_DOOR_MIN;
+  const up = shut + LIFT_TRAVEL_MIN;
 /**
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
