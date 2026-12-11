@@ -258,3 +258,20 @@ export interface TrendPoint {
   /** Output rate per department id. */
   dept: Record<string, number>;
 }
+
+export interface LiveState {
+  t: number;
+  simTime: string;
+  running: boolean;
+  speed: number;
+  machines: Record<string, MachineLive>;
+  buffers: Record<string, number>;
+  warehouses: WarehouseLive[];
+  kpis: { site: KpiSet; buildings: Record<string, KpiSet>; departments: Record<string, KpiSet> };
+  alarms: AlarmDto[];
+  demand: { ratePerMin: number; backlog: number; shippedToday: number };
+  scenario: { id: string; name: string; endsAt: number } | null;
+  flow: FlowLive;
+  /** Newest trend sample(s); the full history is sent in the first frame. */
+  trend: TrendPoint[];
+}
