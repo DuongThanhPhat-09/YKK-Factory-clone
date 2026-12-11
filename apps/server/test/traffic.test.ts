@@ -109,4 +109,38 @@ describe('timetables', () => {
     // The second one waits outside.
     expect(tb.leave[0]).toBeGreaterThan(1);
   });
+
+  it('never end in a ring of vehicles that wait for each other', () => {
+    const table = new Timetable();
+    // Four vehicles that each want to get to where the next one is, and on.
+    const corner: [number, number][] = [
+      [0, 0],
+      [4, 0],
+      [4, 4],
+      [0, 4],
+    ];
+    const off: [number, number][] = [
+      [-3, 0],
+      [4, -3],
+      [7, 4],
+      [0, 7],
+    ];
+    const ways = corner.map((_, i) => {
+      const [p, q] = [corner[i]!, corner[(i + 1) % 4]!];
+      return way(
+        off[i]!,
+        p,
+        ...line(p[0], p[1], q[0], q[1]).slice(1),
+        corner[(i + 2) % 4]!,
+        [
+          [10, 4],
+          [0, 10],
+          [-6, 0],
+          [4, -6],
+        ][i] as [number, number],
+      );
+    });
+    const times = ways.map((w, i) => book(table, i, w));
+    for (let i = 0; i < 4; i++) expect(times[i]!.arrive.at(-1)).toBeLessThan(10);
+  });
 });
