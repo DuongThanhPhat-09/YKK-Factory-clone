@@ -473,6 +473,11 @@ export interface DoorLive {
   fault: DoorFault | null;
   /** Vehicles that could not stop when it failed, for which it opens before it holds (the safety interlock). */
   release: string[];
+  /**
+   * What its safety sensors see, by vehicle: coming up to it (within DOOR_SENSE_M of the doorway), in the doorway, and
+   * driving away on the other side. It does not close while anybody is in the doorway.
+   */
+  sensors: DoorSensors;
 }
 
 /** How transport is doing as a whole. */
