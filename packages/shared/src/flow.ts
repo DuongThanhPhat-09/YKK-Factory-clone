@@ -675,4 +675,5 @@ export interface FlowLive {
   sampleMin: number;
   /** Simulated transport time that the message begins at, and that it reaches. */
   window: { from: number; to: number };
+  lifts: LiftLive[];
 }
