@@ -189,3 +189,10 @@ function panelTexture(): THREE.CanvasTexture {
   );
   return wallTexture;
 }
+
+/** Where a doorway is along an inner wall, in that wall's own direction. */
+function doorAt(b: BuildingDef, floor: FloorDef, side: DoorDef['side']): number | null {
+  const d = floor.level === 1 ? DOORS.find((x) => x.buildingId === b.id && x.side === side) : undefined;
+  if (!d) return null;
+  return side === 'south' ? b.position[0] - d.x : (d.z - b.position[1]) * (side === 'west' ? -1 : 1);
+}
