@@ -186,4 +186,5 @@ function crownGeometry(detail: number, count = 5): THREE.BufferGeometry {
     });
   const merged = mergeGeometries(lobes)!;
   lobes.forEach((g) => g.dispose());
+  return merged;
 }
