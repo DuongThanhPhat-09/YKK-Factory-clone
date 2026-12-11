@@ -55,4 +55,5 @@ interface Seen {
 function watch(e: SimulationEngine, ticks: number, each?: (live: FlowLive) => void): Seen {
   const seen: Seen = { inside: 0, notOpen: 0, shared: 0 };
   flowLive(e);
+  e.flow.fleet.clearTrails();
 }
