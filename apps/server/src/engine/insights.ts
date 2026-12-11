@@ -124,4 +124,42 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       }
     }
   }
+
+  // 4. Material shortages: cover time of raw material stock, and starved machines.
+  for (const w of WAREHOUSES) {
+    const wl = live.warehouses.find((x) => x.id === w.id)!;
+    for (const item of w.items) {
+      if (item.source.kind !== 'supplier' || item.sink.kind !== 'buffer') continue;
+      const bufferId = item.sink.buffer;
+      const use = STAGES.filter((st) => st.recipes[0]!.inputs.some((i) => i.buffer === bufferId)).reduce(
+        (n, st) => {
+          const per = st.recipes[0]!.inputs.find((i) => i.buffer === bufferId)!.perUnit;
+          return (
+            n + MACHINES.filter((m) => m.stageId === st.id).reduce((q, m) => q + m.idealRate * 0.85 * per, 0)
+          );
+        },
+        0,
+      );
+      const wi = wl.items.find((x) => x.id === item.id)!;
+      const cover = safeDiv(wi.quantity + s.buffers[bufferId]!, use);
+      if (cover < 150) {
+        add({
+          rule: 'shortage',
+          title: `${item.name} stock is running low`,
+          severity: cover < 60 ? 'CRITICAL' : 'WARNING',
+          machineIds: [w.machineId],
+          departmentId: w.id,
+          evidence: [
+            `Estimated cover ${cover.toFixed(0)} min at normal usage`,
+            `${wi.pallets} pallets stored, ${wi.inTransit} on order or at receiving`,
+          ],
+          possibleCause:
+            wi.inTransit > 0
+              ? 'Replenishment is on the way but has not been put away.'
+              : 'No replenishment is in progress.',
+          suggestion: 'Confirm the next delivery and consider slowing the consuming line.',
+        });
+      }
+    }
+  }
 }
