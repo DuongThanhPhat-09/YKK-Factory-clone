@@ -222,4 +222,5 @@ export function MachineDetails({ id }: { id: string }) {
   const now = useLive((s) => s.live?.t ?? 0);
   const [tab, setTab] = useState<Tab>('overview');
   const { data, error } = useResource<MachineDetailDto>(`/machines/${id}`, 2500);
+  if (!live) return null;
 }
