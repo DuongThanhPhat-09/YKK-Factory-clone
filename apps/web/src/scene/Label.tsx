@@ -102,3 +102,11 @@ export interface Candidate {
 
 const overlaps = (a: Box, b: Box, gap: number) =>
   a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;
+
+/**
+ * Which labels may show: highest `z` first, then nearest; a label is dropped when it would touch a
+ * panel or a label already kept. Pure, so it can be tested without a browser.
+ */
+export function placeLabels(labels: Candidate[], panels: Box[]): Set<string> {
+  const order = [...labels].sort((a, b) => b.z - a.z || a.depth - b.depth || (a.id < b.id ? -1 : 1));
+}
