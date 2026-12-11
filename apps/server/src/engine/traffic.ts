@@ -94,4 +94,15 @@ export class Timetable {
   private readonly cells: Held[][] = [];
   private readonly held = new Map<number, Held[]>();
   private stamp = 0;
+
+  /** Replaces all that a vehicle holds. */
+  set(v: number, slots: readonly Slot[]): void {
+    for (const h of this.held.get(v) ?? [])
+      for (const cell of h.cells) {
+        const list = this.cells[cell]!;
+        const i = list.indexOf(h);
+        list[i] = list[list.length - 1]!;
+        list.pop();
+      }
+  }
 }
