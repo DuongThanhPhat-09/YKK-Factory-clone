@@ -190,3 +190,11 @@ export function sorter(load: 'slider' | 'bag'): MachineModel {
     ],
   };
 }
+
+/**
+ * Zipper finishing: chain is cut to length and sliders are mounted by two press heads. All three tools stand over the
+ * middle of the belt, and strike while it is still.
+ */
+export function finishing(): MachineModel {
+  const bz = 0.45;
+}
