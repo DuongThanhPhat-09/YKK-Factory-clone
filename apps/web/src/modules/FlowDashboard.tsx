@@ -190,4 +190,58 @@ export default function FlowDashboard() {
       }),
     [data],
   );
+  return (
+    <Page
+      title="Material"
+      right={
+        <>
+          <Segments label="Time range" value={range} options={RANGES} onPick={setRange} />
+          <Button onClick={() => setTable(!table)} aria-pressed={table}>
+            {table ? <ChartLine size={14} aria-hidden /> : <Table2 size={14} aria-hidden />}
+            {table ? 'Charts' : 'Table'}
+          </Button>
+        </>
+      }
+    >
+      <Tiles />
+      {error && <p className="mb-2 text-xs text-amber-300">{error}</p>}
+      {data && table && <Table data={data} />}
+      {data && !table && (
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+          <FlowRate data={data} />
+          <Card title="Work in progress">
+            <TimeChart
+              data={data}
+              series={[
+                { key: 'wipBatches', name: 'All' },
+                { key: 'waiting', name: 'Waiting' },
+                { key: 'processing', name: 'Processing' },
+              ]}
+            />
+          </Card>
+          <Card title="Throughput, pcs/min">
+            <TimeChart data={data} series={[{ key: 'throughput', name: 'Packed' }]} area />
+          </Card>
+          <Card title="Batches by department">
+            <BarList
+              data={DEPARTMENTS.map((d) => ({ name: d.short, value: latest?.stock[d.id] ?? 0 })).sort(
+                (a, b) => b.value - a.value,
+              )}
+              format={(v) => num(v)}
+            />
+          </Card>
+          <Card title="Time per job">
+            <BarList
+              data={[...jobMin].sort((a, b) => b.value - a.value)}
+              unit=" min"
+              format={(v) => num(v, 1)}
+            />
+          </Card>
+          <Card title="Bottlenecks">
+            <Timeline data={data} />
+          </Card>
+        </div>
+      )}
+    </Page>
+  );
 }
