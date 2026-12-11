@@ -1494,5 +1494,36 @@ export class Fleet {
   /** Hands a load that is not yet collected to a free vehicle that will be there much sooner. */
   private reassign(): void {
     const idle = this.all.filter((v) => this.free(v));
+    for (const v of this.all) {
+      if (idle.length === 0) return;
+      if (!v.trip || v.next || this.trip(v).state !== 'ASSIGNED') continue;
+      const load = this.due(v, 'LOAD');
+      // Not worth it for less than two minutes.
+      if (load && load.t0 - this.clock < 2) continue;
+      const tr = this.transport(v);
+      const source = stopPlace(tr.from, 'out', this.s.layout);
+      const at = toWorld(source);
+      const u = idle
+        .filter((x) => this.serves(x, tr, source, placeNow(x).floorId))
+        .map((x) => ({ x, far: this.far(x.pos, at) }))
+        .sort((p, q) => p.far - q.far)[0];
+      if (!u || (load && (u.far * 1.3) / this.bodies.get(u.x.id)!.top + 1 > load.t0 - this.clock)) continue;
+      try {
+        const home = this.find(v, this.startFor(v), this.homeTasks(v));
+        const steps = this.find(u.x, this.startFor(u.x), this.tasks(u.x, tr, false));
+        const sooner = steps?.find((x) => x.kind === 'work');
+        if (!home || !sooner || (load && sooner.t0 > load.t0 - 1)) continue;
+        u.x.trip = v.trip;
+        this.trip(v).vehicle = u.x.id;
+        v.trip = null;
+        this.commit(v, home);
+        // Planned again, as the other one has just taken another way.
+        const again = this.find(u.x, this.startFor(u.x), this.tasks(u.x, tr, false));
+        if (again) this.commit(u.x, again);
+        idle.splice(idle.indexOf(u.x), 1);
+      } catch (error) {
+        if (!(error instanceof RouteError)) throw error;
+      }
+    }
   }
 }
