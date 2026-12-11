@@ -52,3 +52,5 @@ const FLAG: Record<BalanceFlag, { label: string; color: string }> = {
   EXCESS_WIP: { label: 'Excess WIP', color: '#f59e0b' },
   SHORTAGE: { label: 'Shortage', color: '#ef4444' },
 };
+
+const figure = (v: number) => num(v, v > 0 && v < 10 ? 1 : 0);
