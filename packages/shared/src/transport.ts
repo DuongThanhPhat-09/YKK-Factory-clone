@@ -48,4 +48,10 @@ export function transportPath(
   places?: PlacementMap,
 ): { path: Point3[]; mode: TransportMode } {
   const mode = transportMode(from, to);
+  try {
+    const path = transportRoute(from, to, places).legs.flatMap((l) => l.path);
+    return { mode, path: path.filter((p, i) => i === 0 || p.some((v, k) => v !== path[i - 1]![k])) };
+  } catch {
+    return { mode, path: [] };
+  }
 }
