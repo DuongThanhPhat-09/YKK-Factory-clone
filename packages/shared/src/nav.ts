@@ -1015,3 +1015,5 @@ export interface RouteOptions {
   /** Doors that cannot be passed, by id. */
   closed?: readonly string[];
 }
+
+const routes = new Map<string, Route | RouteError>();
