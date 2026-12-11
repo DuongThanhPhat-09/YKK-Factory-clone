@@ -152,3 +152,16 @@ export interface BatchRt {
   /** Mean minute at which its raw material left storage. */
   born: number;
 }
+
+export interface JobRt {
+  id: string;
+  recipe: number;
+  qty: number;
+  done: number;
+  rejected: number;
+  /** Random quality factor of this job. */
+  qf: number;
+  out: string;
+  inputs: { batch: string; mat: MaterialType; unit: string; qty: number }[];
+  started: number;
+}
