@@ -72,4 +72,11 @@ const side = (ax: number, az: number, bx: number, bz: number, x: number, z: numb
 export function touches(a: Omit<Slot, 'from' | 'to'>, b: Omit<Slot, 'from' | 'to'>): boolean {
   if (a.level !== b.level) return false;
   const sum = (a.r + b.r) * (a.r + b.r) - 1e-6;
+  if (
+    toStretch(a.x0, a.z0, b.x0, b.z0, b.x1, b.z1) < sum ||
+    toStretch(a.x1, a.z1, b.x0, b.z0, b.x1, b.z1) < sum ||
+    toStretch(b.x0, b.z0, a.x0, a.z0, a.x1, a.z1) < sum ||
+    toStretch(b.x1, b.z1, a.x0, a.z0, a.x1, a.z1) < sum
+  )
+    return true;
 }
