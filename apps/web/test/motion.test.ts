@@ -205,4 +205,15 @@ describe('machine motion in general', () => {
         expect(matrix.toArray()).toEqual(first);
       }
   });
+
+  it('never scales a moving part', () => {
+    const size = new THREE.Vector3();
+    for (const { model } of models)
+      for (const part of model.moving)
+        for (const s of [0, 0.2, 0.4, 0.6, 0.8]) {
+          poseMotion(matrix, part.at[0]!, part.motion, s * 10, 0, s);
+          size.setFromMatrixScale(matrix);
+          for (const v of size.toArray()) expect(v).toBeCloseTo(1, 6);
+        }
+  });
 });
