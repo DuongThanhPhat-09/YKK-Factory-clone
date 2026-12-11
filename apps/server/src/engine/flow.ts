@@ -622,5 +622,6 @@ export class FlowLedger {
       return;
     }
     this.move(batch, 'WAITING', { at: tr.to, dest: null });
+    this.store(batch.buf!, batch);
   }
 }
