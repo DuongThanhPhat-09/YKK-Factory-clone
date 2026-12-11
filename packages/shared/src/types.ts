@@ -45,3 +45,10 @@ export interface Rect {
   x1: number;
   z1: number;
 }
+
+export interface FloorDef {
+  id: string;
+  buildingId: BuildingId;
+  level: 1 | 2;
+  name: string;
+}
