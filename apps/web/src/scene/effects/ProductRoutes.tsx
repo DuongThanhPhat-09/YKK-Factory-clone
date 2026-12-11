@@ -329,3 +329,4 @@ export function ProductRoutes() {
 }
 
 const buildingOf = (departmentId: string) => departmentById.get(departmentId)!.buildingId;
+const EMPTY = { streams: [], tail: [] } as unknown as ProductRouteDto;
