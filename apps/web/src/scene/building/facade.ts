@@ -214,6 +214,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
       const open = DOORS.some(
         (q) => q.side === 'south' && q.buildingId === b.id && Math.abs(q.x - b.position[0] - x) < 1,
       );
+      if (!open) k.box('paint', '#39424d', [4.0, 4.3, 0.2], [x, 2.15, z + 0.06]);
       // sectional door
       for (const i of open ? [] : range(7)) {
         k.box('paint', i % 2 ? '#dfe5ea' : '#d0d8df', [3.2, 0.5, 0.06], [x, 0.55 + i * 0.5, z + 0.2]);
