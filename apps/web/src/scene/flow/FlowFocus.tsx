@@ -127,4 +127,5 @@ function BatchFocus({ id }: { id: string }) {
     }),
   );
   const batch = live ?? detail?.batch ?? null;
+  const group = useRef<THREE.Group>(null);
 }
