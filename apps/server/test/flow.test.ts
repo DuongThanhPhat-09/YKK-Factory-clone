@@ -24,3 +24,5 @@ import { SimulationEngine } from '../src/engine/engine';
 import { bottlenecks, dependencies, flowLive } from '../src/engine/flow-view';
 import type { EngineState } from '../src/engine/state';
 import { createWarmEngine } from '../src/runtime';
+
+let warm: SimulationEngine;
