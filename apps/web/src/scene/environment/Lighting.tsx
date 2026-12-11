@@ -22,3 +22,5 @@ void main(){
   gl_FragColor = vec4(c, 1.);
   #include <colorspace_fragment>
 }`;
+
+const skyGeometry = new THREE.SphereGeometry(1, 32, 24);
