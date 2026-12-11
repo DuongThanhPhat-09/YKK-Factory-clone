@@ -30,3 +30,4 @@ vi.hoisted(() => {
 vi.mock('../src/scene/Scene', () => ({ default: () => <div data-testid="scene" /> }));
 
 const { App } = await import('../src/App');
+const { useToasts } = await import('../src/api');
