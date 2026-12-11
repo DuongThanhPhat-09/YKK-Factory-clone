@@ -358,3 +358,32 @@ export function SeverityBadge({ severity }: { severity: Severity }) {
     </span>
   );
 }
+
+export function Card({
+  title,
+  hint,
+  right,
+  children,
+  className = '',
+}: {
+  title?: ReactNode;
+  hint?: string | undefined;
+  right?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`min-w-0 rounded-xl border border-line bg-panel p-4 ${className}`}>
+      {(title || right) && (
+        <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-1 text-sm font-semibold">
+            {title}
+            {hint && <Hint>{hint}</Hint>}
+          </h3>
+          {right}
+        </header>
+      )}
+      {children}
+    </section>
+  );
+}
