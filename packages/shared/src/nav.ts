@@ -125,3 +125,4 @@ export interface DoorDef {
 
 /** Metres before a doorway at which a vehicle is detected, and the door asked to open. */
 export const DOOR_SENSE_M = 4;
+export const DOOR_HEIGHT = 3.4;
