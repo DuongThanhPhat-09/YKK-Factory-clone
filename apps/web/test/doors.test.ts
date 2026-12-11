@@ -244,3 +244,4 @@ describe('door clearance', () => {
   it('asks for room either side of a vehicle and above its load', () => {
     for (const type of VEHICLE_TYPE_IDS) {
       const c = clearanceFor(type);
+      expect(c.width).toBeLessThan(DOOR_WIDTH);
