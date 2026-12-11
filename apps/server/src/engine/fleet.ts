@@ -1215,7 +1215,7 @@ export class Fleet {
    * it do, and look for another way. One that cannot stop any more goes through only if the opening clears it;
    * otherwise it is stopped as close as it can be (see emergencyStop). Nothing here reaches any real equipment.
    */
-  setDoorFault(id: string, fault: boolean): boolean {
+  setDoorFault(id: string, fault: DoorFault | null): boolean {
     const d = this.doors.findIndex((x) => x.id === id);
     if (d < 0) return false;
     const door = this.doors[d]!;
