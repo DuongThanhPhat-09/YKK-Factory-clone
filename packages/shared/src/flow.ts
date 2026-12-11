@@ -669,4 +669,5 @@ export interface FlowLive {
   /** Batches outside the storage racks. */
   batches: BatchDto[];
   transports: TransportLive[];
+  vehicles: VehicleLive[];
 }
