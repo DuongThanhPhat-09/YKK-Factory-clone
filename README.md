@@ -84,3 +84,14 @@ The interface works from 1366 x 768 up. On narrower screens the navigation moves
 | `npm test` | Run the tests once |
 | `npm run typecheck` | Strict TypeScript check of all three packages |
 | `npm run lint` / `npm run format` | ESLint / Prettier |
+
+## Technology
+
+| Part | Built with |
+|---|---|
+| Web | React 19, TypeScript, Vite, Three.js with React Three Fiber and Drei, Tailwind CSS, Zustand, Recharts, Framer Motion, Lucide |
+| Server | Node.js, Fastify, WebSocket |
+| Data | SQLite through Prisma |
+| Quality | Vitest, ESLint, Prettier |
+
+No cloud service, paid API or downloaded 3D asset is used. Fonts are bundled, and machine models and textures are generated in code.
