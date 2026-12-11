@@ -105,4 +105,16 @@ const mastParts = (h: number) => {
   const yellow = '#d9a528';
   // travelling frame: a low beam between two bogies, so that the carriage can go down to the lowest level
   b.box('paint', yellow, [0.6, 0.07, 2.5], [0, 0.16, 0]);
+  for (const s of [-1, 1]) {
+    b.body(yellow, [0.6, 0.34, 0.5], [0, 0.32, s * 1.0], 0.05);
+    b.cyl('metal', '#59636f', 0.18, 0.1, [0, 0.3, s * 1.05], 'x', 18);
+    // masts with guide rails and hoist ropes, clear of the load between them
+    b.box('paint', yellow, [0.2, h, 0.2], [0, h / 2 + 0.2, s * 0.85]);
+    for (const x of [-0.12, 0.12])
+      b.box('metal', '#aeb9c4', [0.04, h - 0.3, 0.06], [x, h / 2 + 0.3, s * 0.85]);
+    for (const x of [-0.05, 0.05])
+      b.cyl('dark', '#20262e', 0.012, h - 0.2, [x, h / 2 + 0.2, s * 0.735], 'y', 5);
+    // rollers on either side of the top guide
+    for (const x of [-0.14, 0.14]) b.cyl('metal', '#59636f', 0.07, 0.1, [x, h + 0.44, s * 0.8], 'y', 14);
+  }
 };
