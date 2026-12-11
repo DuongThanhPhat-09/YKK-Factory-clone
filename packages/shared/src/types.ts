@@ -118,3 +118,21 @@ export interface FaultMode {
   category: FaultCategory;
   text: string;
 }
+
+export interface MachineProfile {
+  label: string;
+  /** Footprint width (local x) and depth (local z), metres. */
+  footprint: [number, number];
+  height: number;
+  nominalTemp: number;
+  warnTemp: number;
+  nominalVib: number;
+  warnVib: number;
+  powerIdle: number;
+  powerRun: number;
+  mtbfMin: number;
+  mttrMin: number;
+  defectRate: number;
+  faults: FaultMode[];
+  warning: FaultMode & { sensor: 'temperature' | 'vibration' };
+}
