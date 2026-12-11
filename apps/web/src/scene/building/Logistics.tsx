@@ -116,4 +116,5 @@ export function shaftParts(front: readonly [number, number], above: number | nul
   const b = new Builder();
   const height = above ?? CAGE + 1.4;
   const h = LIFT_HALF + 0.1;
+  const [fx, fz] = front;
 }
