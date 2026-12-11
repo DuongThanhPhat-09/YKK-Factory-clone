@@ -408,4 +408,24 @@ function DeliveryTruck() {
   const ref = useRef<THREE.Group>(null);
   const parts = useMemo(() => truckParts('#2f7fd0'), []);
   const shown = useRef(0);
+  const curve = useMemo(
+    () =>
+      new THREE.CatmullRomCurve3(
+        [
+          [66, 31],
+          [66.5, 37],
+          [60, 40],
+          [20, 40],
+          [6, 44],
+          [3, 60],
+          [4, 78],
+          [30, 84],
+          [110, 85],
+          [145, 85],
+        ].map(([x, z]) => new THREE.Vector3(x, 0, z)),
+        false,
+        'centripetal',
+      ),
+    [],
+  );
 }
