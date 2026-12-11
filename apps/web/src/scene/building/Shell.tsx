@@ -260,4 +260,11 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     });
     if (overhead.current) overhead.current.visible = eye.y < TRUSS_Y - 0.4;
   });
+
+  const placing: [number, number, number, number][] = [
+    [0, 0, -d / 2, 0],
+    [-w / 2, 0, 0, Math.PI / 2],
+    [w / 2, 0, 0, -Math.PI / 2],
+    [0, 0, d / 2, Math.PI],
+  ];
 }
