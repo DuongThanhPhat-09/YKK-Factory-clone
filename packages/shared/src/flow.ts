@@ -578,4 +578,6 @@ export interface BalanceInput {
 
 export interface BalanceLive {
   departmentId: string;
+  /** Unit of its output: m, pcs, kg, or pallet movements for a warehouse. */
+  unit: string;
 }
