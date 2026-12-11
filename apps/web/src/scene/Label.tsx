@@ -128,4 +128,5 @@ export function LabelLayer() {
   const labels = useLabels((s) => s.labels);
   const layer = useRef<HTMLDivElement>(null);
   const zs = useRef(labels);
+  zs.current = labels;
 }
