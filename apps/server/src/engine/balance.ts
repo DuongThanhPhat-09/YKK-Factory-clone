@@ -223,4 +223,18 @@ function warehouseBalance(
     bufferUse: safeDiv(stored, slotCount(w)),
     inputs,
   });
+  if (out.length > 0 && b.flags.length === 0) {
+    // Nothing stored, yet the lines are not short: what is made goes to them at once.
+    const parts = out.map((i) => {
+      if (i.source.kind !== 'buffer' || i.sink.kind !== 'buffer') return i.name;
+      const made = deps.get(i.source.buffer)!.inRate;
+      const used = deps.get(i.sink.buffer)!.outRate;
+      return `${i.name} (made ${fmtRate(made)}, used ${fmtRate(used)} ${i.unit}/min)`;
+    });
+    const starving = out.some((i) => i.sink.kind === 'buffer' && deps.get(i.sink.buffer)!.waiting.length > 0);
+    if (starving) b.flags.push('SHORTAGE');
+    b.note = starving
+      ? `None in stock and machines wait: ${parts.join('; ')}.`
+      : `No stock held: every pallet goes to the line as soon as it is stored. ${parts.join('; ')}.`;
+  }
 }
