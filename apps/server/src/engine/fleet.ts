@@ -404,5 +404,6 @@ export class Fleet {
         rest(end.at, end.heading, step.t1 - on, until);
       } else rest(end.at, end.heading, step.t0, until);
     });
+    return out;
   }
 }
