@@ -492,3 +492,4 @@ describe('loom', () => {
     (p) => p.motion.kind === 'swing' && p.motion.axis === 'x' && p.motion.hz === SHED_HZ,
   );
   const reed = find((p) => p.motion.kind === 'swing' && p.motion.axis === 'x' && p.motion.hz === PICK_HZ)[0]!;
+  const needle = find((p) => p.motion.kind === 'swing' && p.motion.axis === 'y')[0]!;
