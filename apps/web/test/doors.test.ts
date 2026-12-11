@@ -16,3 +16,4 @@ import {
   DOORWAY_R,
   FLOOR_Y,
   OUTWARD,
+  SLIDE_LEAF,
