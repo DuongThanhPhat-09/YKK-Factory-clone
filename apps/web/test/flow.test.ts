@@ -309,4 +309,14 @@ describe('playback', () => {
     unloading: false,
     ...p,
   });
+  /** A message about what happened from one simulated time to another. */
+  const message = (from: number, to: number, samples: number, ...vehicles: VehicleLive[]) =>
+    ({
+      vehicles,
+      samples,
+      window: { from, to },
+      batches: [],
+      machines: {},
+      transports: [],
+    }) as unknown as FlowLive;
 });
