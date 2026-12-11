@@ -157,9 +157,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
           userData={{ casts: true }}
           receiveShadow
           raycast={noRaycast}
-        >
-          <boxGeometry args={[b.width, h, b.depth]} />
-        </mesh>
+        />
         <FadeParts parts={res.parts} set={res.set} />
         {level === b.floors.length && (
           <mesh
