@@ -38,4 +38,5 @@ function Editor({
   onSave: () => void;
 }) {
   const set = (patch: Partial<Form>) => setForm({ ...form, ...patch });
+  const label = 'block text-xs text-ink-3';
 }
