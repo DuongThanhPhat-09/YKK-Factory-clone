@@ -67,4 +67,5 @@ export async function buildApp(
   options: { logger?: boolean; webDist?: string } = {},
 ): Promise<FastifyInstance> {
   const { db } = runtime;
+  const app = Fastify({ logger: options.logger ? { level: 'warn' } : false });
 }
