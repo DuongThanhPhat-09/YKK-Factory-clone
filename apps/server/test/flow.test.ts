@@ -44,4 +44,5 @@ const steady = () => {
       if (rt.until !== null && (rt.status === 'FAULT' || rt.status === 'WARNING')) e.recoverMachine(m.id);
     }
   };
+  return e;
 };
