@@ -971,4 +971,10 @@ export class Fleet {
   private rank(v: VehicleRt): number {
     return v.trip ? (this.transport(v).urgent ? 2 : 1) : 0;
   }
+
+  // ---------------------------------------------------------------- doors
+
+  private get doors(): DoorRt[] {
+    return (this.s.flow.doors ??= newDoors());
+  }
 }
