@@ -1676,5 +1676,6 @@ export class Fleet {
     };
     const now = this.clock;
     const step = v.steps.find((x) => x.t0 <= now && x.t1 > now);
+    if (v.blocked && !step) return set('BLOCKED', v.blocked.note);
   }
 }
