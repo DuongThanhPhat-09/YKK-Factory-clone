@@ -1833,5 +1833,6 @@ export class Fleet {
   private note(v: VehicleRt, t: number): void {
     const list = this.cargo.get(v.id) ?? [];
     this.cargo.set(v.id, list);
+    const a = round2(this.aboard(v));
   }
 }
