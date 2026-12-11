@@ -243,4 +243,24 @@ describe('machine motion in general', () => {
 
 describe('cycle and job on the server', () => {
   const ID = 'SLD-FORM-01';
+  const set = (
+    progress: number | null,
+    o: { job?: string; status?: string; running?: boolean; speed?: number } = {},
+  ) =>
+    useLive.setState({
+      connection: 'open',
+      live: {
+        running: o.running ?? true,
+        speed: o.speed ?? 1,
+        machines: { [ID]: { status: o.status ?? 'RUNNING' } },
+        flow: {
+          machines: {
+            [ID]: {
+              state: progress === null ? 'WAITING_FOR_MATERIAL' : 'PROCESSING',
+              job: progress === null ? null : { id: o.job ?? 'JOB-1', progress },
+            },
+          },
+        },
+      } as never,
+    });
 });
