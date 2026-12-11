@@ -657,4 +657,38 @@ export class Builder {
     });
     return this;
   }
+
+  /** Cable tray: an open channel of sheet steel with cables laid in it, along straight runs between points. */
+  cableTray(points: V3[], width = 0.22): this {
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = [points[i - 1]!, points[i]!];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+      if (len < 1e-3) continue;
+      const mid: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+      const along = Math.abs(b[0] - a[0]) > Math.abs(b[2] - a[2]) ? 'x' : 'z';
+      const vertical = Math.abs(b[1] - a[1]) > Math.max(Math.abs(b[0] - a[0]), Math.abs(b[2] - a[2]));
+      if (vertical) {
+        this.box('metal', '#9aa5b1', [width, len, 0.02], mid);
+        this.box('dark', '#20262e', [width * 0.6, len, 0.05], [mid[0], mid[1], mid[2] + 0.03]);
+        continue;
+      }
+      const size: V3 = along === 'x' ? [len, 0.015, width] : [width, 0.015, len];
+      this.box('metal', '#9aa5b1', size, mid);
+      for (const s of [-1, 1]) {
+        const side: V3 = along === 'x' ? [len, 0.07, 0.012] : [0.012, 0.07, len];
+        const at: V3 =
+          along === 'x'
+            ? [mid[0], mid[1] + 0.035, mid[2] + (s * width) / 2]
+            : [mid[0] + (s * width) / 2, mid[1] + 0.035, mid[2]];
+        this.box('metal', '#9aa5b1', side, at);
+      }
+      this.fine(() => {
+        for (const k of [-0.05, 0.02, 0.07]) {
+          const at: V3 =
+            along === 'x' ? [mid[0], mid[1] + 0.025, mid[2] + k] : [mid[0] + k, mid[1] + 0.025, mid[2]];
+          this.cyl('dark', k > 0.05 ? '#c8692a' : '#20262e', 0.016, len, at, along, 6);
+        }
+      });
+    }
+  }
 }
