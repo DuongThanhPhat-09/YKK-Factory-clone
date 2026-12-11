@@ -71,4 +71,5 @@ const side = (ax: number, az: number, bx: number, bz: number, x: number, z: numb
 /** Whether two areas overlap. */
 export function touches(a: Omit<Slot, 'from' | 'to'>, b: Omit<Slot, 'from' | 'to'>): boolean {
   if (a.level !== b.level) return false;
+  const sum = (a.r + b.r) * (a.r + b.r) - 1e-6;
 }
