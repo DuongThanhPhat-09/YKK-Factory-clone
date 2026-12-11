@@ -677,4 +677,5 @@ export interface FlowLive {
   window: { from: number; to: number };
   lifts: LiftLive[];
   doors: DoorLive[];
+  logistics: LogisticsLive;
 }
