@@ -202,3 +202,6 @@ CREATE TABLE "FactoryLayout" (
 
 -- CreateIndex
 CREATE INDEX "MachineState_machineId_simMinute_idx" ON "MachineState"("machineId", "simMinute");
+
+-- CreateIndex
+CREATE INDEX "SensorReading_machineId_simMinute_idx" ON "SensorReading"("machineId", "simMinute");
