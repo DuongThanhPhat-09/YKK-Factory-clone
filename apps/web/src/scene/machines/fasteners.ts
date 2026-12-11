@@ -68,4 +68,5 @@ function chainBench(b: Builder, line: Line, z: number): void {
   b.feet(4.5, 2);
   b.body(c.accent, [4.7, 0.74, 2.0], [0, 0.52, 0], 0.07);
   b.body(c.trim, [4.74, 0.09, 2.04], [0, 0.92, 0], 0.03);
+  b.box('metal', STEEL, [3.4, 0.04, 1.2], [0, 1.0, z]);
 }
