@@ -479,4 +479,9 @@ function buildGrid(
     open: new Uint8Array(n * 4),
     openZone: new Int16Array(n * 4).fill(-1),
   };
+  // Close to something solid, or where others load: only where there is no better way.
+  const near = [
+    ...rects.map((r) => grow(r, 0.5)),
+    ...plan.stops.map(([x, z]) => at('', x, z, 1.3, 0.6).rect),
+  ];
 }
