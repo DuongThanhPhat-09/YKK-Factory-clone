@@ -205,3 +205,13 @@ export interface MaintenanceTaskDto {
   completedAt: number | null;
   notes: string;
 }
+
+export interface MovementDto {
+  id: string;
+  warehouseId: string;
+  itemId: string;
+  direction: 'INBOUND' | 'OUTBOUND';
+  quantity: number;
+  slot: number;
+  simMinute: number;
+}
