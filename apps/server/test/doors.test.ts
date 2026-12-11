@@ -234,3 +234,6 @@ describe('door faults, interlock and sensors', () => {
 
   it('nobody is ever in a doorway that a failed door does not clear, at any moment drawn', () => {
     let inside = 0;
+    for (const [d, def] of DOORS.entries())
+      for (const kind of DOOR_FAULT_IDS)
+        for (const off of [0, 5]) {
