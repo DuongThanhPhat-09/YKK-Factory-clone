@@ -99,4 +99,8 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     b.box('fabric', '#ffffff', [L, H + 0.002, 0.07], [0, H / 2, 0]);
     b.box('paint', '#eef2f5', [0.13, 0.09, 0.005], [0.15, 0.2, W / 2 - 0.003]);
   },
+  REJECT: (b) => {
+    crate(b, '#c0332e');
+    heap(b, '#b9a9a6');
+  },
 };
