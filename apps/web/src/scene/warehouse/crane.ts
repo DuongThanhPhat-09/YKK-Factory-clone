@@ -64,4 +64,6 @@ export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose
   const station = { x: (m.inbound ? -1 : 1) * RACK_X, y: BED_Y, z: end + AT_CRANE };
   const [src, dst] = m.inbound ? [station, slot] : [slot, station];
   const begin = m.start === null ? { y: BED_Y, z: end + AT_CRANE } : slotPosition(w, m.start);
+
+  const to = during(p, 0, STEPS.go);
 }
