@@ -1955,4 +1955,9 @@ export class Fleet {
     for (let i = 3; i < list.length; i += 2) if (list[i] !== list[1]) return list;
     return [];
   }
+
+  /** How transport is doing as a whole. */
+  logistics(): LogisticsLive {
+    const f = this.s.flow;
+  }
 }
