@@ -698,4 +698,5 @@ export interface FlowSample {
   wipBatches: number;
   finishedPcs: number;
   activeTransfers: number;
+  waiting: number;
 }
