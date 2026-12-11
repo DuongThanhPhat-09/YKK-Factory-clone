@@ -583,4 +583,26 @@ export class Builder {
       );
     return this;
   }
+  /** Ring of bolt heads facing along `axis`. */
+  bolts(pos: V3, r: number, n: number, axis: Axis, size = 0.03): this {
+    return this.fine(() => {
+      for (const i of range(n)) {
+        const a = (i * Math.PI * 2) / n;
+        const [c, s] = [Math.cos(a) * r, Math.sin(a) * r];
+        this.cyl(
+          'metal',
+          '#7f8b98',
+          size,
+          size * 1.6,
+          axis === 'x'
+            ? [pos[0], pos[1] + s, pos[2] + c]
+            : axis === 'y'
+              ? [pos[0] + c, pos[1], pos[2] + s]
+              : [pos[0] + c, pos[1] + s, pos[2]],
+          axis,
+          6,
+        );
+      }
+    });
+  }
 }
