@@ -153,5 +153,6 @@ export class StatusMarkers {
       this.strips.instanceMatrix.needsUpdate = true;
       this.strips.instanceColor!.needsUpdate = true;
     }
+    if (colors) this.lenses.instanceColor!.needsUpdate = true;
   }
 }
