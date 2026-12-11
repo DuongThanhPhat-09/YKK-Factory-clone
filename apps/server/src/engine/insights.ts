@@ -73,4 +73,27 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       });
     }
   }
+
+  // 2. Increasing downtime by department: last 30 minutes against the 30 before.
+  for (const d of DEPARTMENTS) {
+    const ms = MACHINES.filter((m) => m.departmentId === d.id);
+    const last = ms.reduce((n, m) => n + sum(engine.machine(m.id).win.slice(-6)).downtime, 0);
+    const prev = ms.reduce((n, m) => n + sum(engine.machine(m.id).win.slice(0, -6)).downtime, 0);
+    if (last - prev >= 8) {
+      const worst = ms.filter((m) => sum(engine.machine(m.id).win.slice(-6)).downtime > 0).map((m) => m.id);
+      add({
+        rule: 'downtime',
+        title: `Downtime rising in ${d.name}`,
+        severity: last >= 30 ? 'CRITICAL' : 'WARNING',
+        machineIds: worst,
+        departmentId: d.id,
+        evidence: [
+          `Fault time in last 30 min: ${last.toFixed(1)} machine-minutes`,
+          `Previous 30 min: ${prev.toFixed(1)} machine-minutes`,
+        ],
+        possibleCause: `${worst.length} machine${worst.length === 1 ? '' : 's'} recorded fault time in the period.`,
+        suggestion: 'Prioritise recovery of the listed equipment and check whether the fault mode repeats.',
+      });
+    }
+  }
 }
