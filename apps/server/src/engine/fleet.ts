@@ -1594,5 +1594,6 @@ export class Fleet {
       });
       if (hit) return true;
     }
+    return false;
   }
 }
