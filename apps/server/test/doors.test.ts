@@ -339,3 +339,5 @@ describe('door faults, interlock and sensors', () => {
           expect(new Set(end[zone]), `${door.id} ${zone}`).toEqual(new Set(door.sensors[zone]));
         for (const t of sampleTimes(live)) {
           const open = cargoAt(door.motion, t, door.open);
+          for (const id of sensorsAt(door.zones, door.standing, t).threshold) {
+            checked++;
