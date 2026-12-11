@@ -190,6 +190,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
 
   if (level === 1) {
     // concrete plinth, broken only by the doors
+    for (const s of [-1, 1])
     for (const s of [-1, 1]) k.box('paint', '#858d94', [0.16, 1.1, d], [s * (hw + 0.02), 0.55, 0]);
     k.box('paint', '#858d94', [w, 1.1, 0.16], [0, 0.55, -hd - 0.02]);
 
