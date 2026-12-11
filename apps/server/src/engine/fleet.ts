@@ -1889,5 +1889,13 @@ export class Fleet {
         t0: round4(step.t0),
         t1: round4(step.t1),
       };
+    if (step.kind === 'lift')
+      return {
+        kind: 'lift',
+        path: step.path.map(point),
+        heading: round4(step.heading),
+        t0: round4(step.t0),
+        t1: round4(step.t1),
+      };
   }
 }
