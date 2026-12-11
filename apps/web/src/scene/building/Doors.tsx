@@ -336,4 +336,5 @@ export function Doors() {
   const floorId = useUi((s) => s.floorId);
   // Not under the floor that is open upstairs.
   const hidden = (d: DoorDef) => entered === d.buildingId && floorId !== `${d.buildingId}-1`;
+  const key = DOORS.map((d) => (hidden(d) ? 0 : 1)).join('');
 }
