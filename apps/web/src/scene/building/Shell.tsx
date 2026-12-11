@@ -134,4 +134,8 @@ function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
   const s = new Builder();
   const bays = Math.max(3, Math.round(w / 8));
   const step = (w - 0.8) / bays;
+  for (const i of range(bays + 1)) {
+    const x = -w / 2 + 0.4 + i * step;
+    truss(s, x, d, TRUSS_Y + 0.3, TRUSS_Y + 1.5);
+  }
 }
