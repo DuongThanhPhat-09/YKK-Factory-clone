@@ -14,3 +14,8 @@ const ITEMS: { id: ProductId | 'all'; label: string; color?: string }[] = [
   { id: 'all', label: 'All' },
   ...PRODUCTS.map((p) => ({ id: p.id, label: p.name.replace(' Zipper', ''), color: p.color })),
 ];
+
+/** Controls of the material flow view. What it shows comes from the simulation. */
+export function MaterialFlow() {
+  const mode = useUi((s) => s.flowMode);
+}
