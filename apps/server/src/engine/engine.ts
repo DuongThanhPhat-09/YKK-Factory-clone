@@ -331,5 +331,6 @@ export class SimulationEngine {
   /** Works on the machine's job, and starts the next one when material and space allow. Returns good units made. */
   private runStage(def: MachineDef, stage: StageDef, dt: number): number {
     const m = this.machine(def.id);
+    m.load = 0;
   }
 }
