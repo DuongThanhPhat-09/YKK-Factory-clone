@@ -1,6 +1,7 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import {
   DOOR_JAMB,
+  DOOR_ROTATION,
   DOOR_SENSE_M,
   DOOR_WIDTH,
   type DoorDef,
