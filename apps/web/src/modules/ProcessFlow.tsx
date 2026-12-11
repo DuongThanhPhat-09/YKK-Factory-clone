@@ -275,4 +275,5 @@ function StepList({
 
 export default function ProcessFlow() {
   const { data, reload } = useResource<ProductRouteDto[]>('/routes');
+  const [id, setId] = useState<ProductId>('coil');
 }
