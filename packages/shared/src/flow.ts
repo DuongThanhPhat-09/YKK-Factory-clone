@@ -591,4 +591,6 @@ export interface BalanceLive {
   demand: number | null;
   /** Its output that waits to be used: in its output buffers, on the way and in storage. */
   inventory: number;
+  /** How full its output buffers (for a warehouse, its rack) are, 0..1. */
+  bufferUse: number;
 }
