@@ -216,4 +216,7 @@ export function schedule(
   let n = 0;
   let early = 0;
   let late = 0;
+  const taken = (from: number, to: number) => {
+    const x = from - late;
+  };
 }
