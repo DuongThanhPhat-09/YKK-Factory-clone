@@ -198,4 +198,8 @@ function Bottlenecks() {
   const select = useUi((s) => s.selectMachine);
   const list = useLive((s) => s.live?.flow.bottlenecks);
   const placements = useLive((s) => s.placements);
+  const shown = (list ?? [])
+    .slice(0, 8)
+    .map((b, i) => ({ b, rank: i + 1, m: machineById.get(b.machineId)! }))
+    .filter(({ m }) => !floorId || m.floorId === floorId);
 }
