@@ -203,3 +203,10 @@ describe('automatic doors', () => {
     expect(run()).toBe(run());
   });
 });
+
+describe('door faults, interlock and sensors', () => {
+  const k = DOORS.findIndex((d) => d.id === 'F2-E');
+
+  it('a failed sensor opens the door fully and keeps it so; the other faults leave the leaves where they are', () => {
+    for (const kind of DOOR_FAULT_IDS) {
+      const e = fresh();
