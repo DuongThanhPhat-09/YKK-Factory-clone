@@ -65,4 +65,14 @@ export const SECTIONS: SectionDef[] = [
       { id: 'warehouse', label: 'Storage', icon: Warehouse },
     ],
   },
+  {
+    id: 'analytics',
+    label: 'Analytics',
+    icon: ChartColumn,
+    pages: [
+      { id: 'dashboard', label: 'KPIs', icon: Gauge },
+      { id: 'flowstats', label: 'Material', icon: Package },
+      { id: 'bottlenecks', label: 'Bottlenecks', icon: TriangleAlert },
+    ],
+  },
 ];
