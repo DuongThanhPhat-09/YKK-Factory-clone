@@ -70,4 +70,14 @@ function receive(message: ServerMessage): void {
   const { data } = message;
   if (message.type === 'snapshot') known = null;
   announce(data.alarms);
+  useLive.setState((s) => {
+    let trend = s.trend;
+    if (message.type === 'snapshot') trend = data.trend;
+    else {
+      const last = trend.at(-1)?.t ?? -1;
+      const fresh = data.trend.filter((p) => p.t > last);
+      if (fresh.length > 0) trend = [...trend, ...fresh].slice(-POINTS);
+    }
+    return { live: data, trend, connection: 'open' };
+  });
 }
