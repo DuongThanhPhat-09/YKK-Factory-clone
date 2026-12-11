@@ -54,3 +54,13 @@ const FLAG: Record<BalanceFlag, { label: string; color: string }> = {
 };
 
 const figure = (v: number) => num(v, v > 0 && v < 10 ? 1 : 0);
+
+function Flags({ b }: { b: BalanceLive }) {
+  if (b.flags.length === 0)
+    return (
+      <span className="inline-flex items-center gap-1.5 text-ink-2">
+        <i className="size-2 rounded-full bg-emerald-500" />
+        Balanced
+      </span>
+    );
+}
