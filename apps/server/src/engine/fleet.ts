@@ -1713,6 +1713,8 @@ export class Fleet {
       if (trip.state === 'WAITING') return 0;
       if (trip.state === 'DONE') return 1;
       const v = this.all.find((x) => x.id === trip.vehicle)!;
+      const find = (what: string) =>
+        v.steps.find((x) => x.kind === 'work' && x.what === what && x.tr === tr.id);
     };
   }
 }
