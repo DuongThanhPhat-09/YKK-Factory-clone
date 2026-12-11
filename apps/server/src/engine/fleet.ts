@@ -1192,6 +1192,7 @@ export class Fleet {
     passed: number;
     stopped: number;
     unsafe: number;
+    held: number;
   /**
    * Simulates a door going out of service, or coming back. Vehicles that can still stop in front of it do, and look
    * for another way; one that cannot passes first. Nothing here reaches any real equipment.
