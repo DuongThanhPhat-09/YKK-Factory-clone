@@ -82,3 +82,5 @@ const DWELL_MIN = 0.05;
 const STAY_MIN = 0.5;
 /** Places further on, before a door that went out of service, where a vehicle tries to stop. */
 const LATER_TRIES = 8;
+/** Vehicles that get free within so many minutes are given the next load already. */
+const SOON_MIN = 2;
