@@ -37,3 +37,14 @@ export interface MovingPart {
   /** Relative speed difference between copies, so that rows of spools do not turn in unison. */
   jitter: number;
 }
+
+/** Items travelling along a polyline. */
+export interface Flow {
+  parts: Part[];
+  path: V3[];
+  count: number;
+  /** Metres per second. */
+  speed: number;
+  /** Moves one place per machine cycle instead. */
+  stepped?: boolean;
+}
