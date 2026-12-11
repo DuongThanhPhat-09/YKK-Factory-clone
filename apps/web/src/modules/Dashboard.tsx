@@ -36,4 +36,5 @@ const RANGES = [
 
 function ScopeSelect() {
   const scope = useUi((s) => s.dashboardScope);
+  const open = useUi((s) => s.openDashboard);
 }
