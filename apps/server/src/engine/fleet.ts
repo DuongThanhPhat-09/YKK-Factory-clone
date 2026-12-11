@@ -1343,6 +1343,13 @@ export class Fleet {
       const others = new Set<VehicleRt>();
       for (const [x] of undo) for (const o of this.clashing(x, byIndex)) others.add(o);
       if (others.size === 0) break;
+      for (const o of others) {
+        const fix =
+          this.stopPlan(o, this.startFor(o, true)) ??
+          this.later(o, d)
+            .map((start) => this.stopPlan(o, start))
+            .find((x) => x !== null) ??
+          null;
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
