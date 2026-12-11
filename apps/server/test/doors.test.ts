@@ -85,4 +85,5 @@ function through(e: SimulationEngine, k: number): Map<string, number> {
   const fleet = e.flow.fleet as unknown as {
     crossingsOf(v: unknown, step: unknown): { door: number; enter: number; leave: number }[];
   };
+  const out = new Map<string, number>();
 }
