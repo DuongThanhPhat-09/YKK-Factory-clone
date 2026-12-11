@@ -263,4 +263,5 @@ export function standing(
       );
     }
   }
+  return { goods, stands };
 }
