@@ -15,3 +15,8 @@ import {
 } from '@twin/shared';
 
 const deptOf = (step: string) => processNodeById.get(step)!.departmentId;
+
+/** Departments a product passes through, in route order. */
+export function routeDepartments(r: ProductRouteDto): string[] {
+  return [...new Set([...r.streams.flatMap((s) => s.steps), ...r.tail].map(deptOf))];
+}
