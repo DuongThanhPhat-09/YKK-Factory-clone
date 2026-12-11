@@ -19,3 +19,9 @@ const TOP = 26;
 const PER_COLUMN = 10;
 
 type Direction = 'both' | 'back' | 'forward';
+
+interface Column {
+  level: number;
+  shown: TraceNode[];
+  more: number;
+}
