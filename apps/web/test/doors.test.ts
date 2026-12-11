@@ -98,3 +98,8 @@ describe('door walls', () => {
     }
     // And not on the floors above.
     const upper = storeyFaces(buildingById.get('F2')!, 2)[0]!.geometry;
+    expect(area(upper)).toBeCloseTo(buildingById.get('F2')!.width * buildingById.get('F2')!.floorHeight, 6);
+  });
+
+  it('are drawn as one geometry per storey, with the same surface as its faces', () => {
+    for (const b of ['F1', 'F2', 'F3'] as const) {
