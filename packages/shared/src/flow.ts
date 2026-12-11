@@ -150,3 +150,5 @@ export const BATCH_QTY: Record<string, number> = {
   'pck-pack': 600,
   'pck-label': 800,
 };
+/** A job starts with at least this share of a full batch. */
+export const MIN_BATCH = 0.5;
