@@ -83,4 +83,5 @@ export default function LayoutEditor() {
       Object.fromEntries(Object.entries(x).filter(([id]) => machineById.get(id)!.floorId !== floorId)),
     );
   };
+  const sel = selected ? all[selected] : null;
 }
