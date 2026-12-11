@@ -399,4 +399,20 @@ describe('storage crane', () => {
         if (c.carrying) expect(c.load).toEqual([c.x, c.y, c.z]);
       }
   });
+
+  it('takes a pallet from where it stands and puts it exactly in its slot', () => {
+    for (const m of moves.filter((x) => x.inbound)) {
+      const at = slotPosition(w, m.slot);
+      const before = craneAt(w, m, STEPS.reach - 0.01, newPose());
+      expect(before.load).toEqual([-RACK_X, BED_Y, end + 0.85]);
+      expect(craneAt(w, m, 1, newPose()).load).toEqual([at.x, at.y, at.z]);
+    }
+    for (const m of moves.filter((x) => !x.inbound)) {
+      const at = slotPosition(w, m.slot);
+      expect(craneAt(w, m, 0, newPose()).load).toEqual([at.x, at.y, at.z]);
+      const after = craneAt(w, m, 1, newPose());
+      expect(after.load[0]).toBe(RACK_X);
+      expect(after.load[1]).toBe(BED_Y);
+    }
+  });
 });
