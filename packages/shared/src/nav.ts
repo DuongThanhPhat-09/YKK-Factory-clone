@@ -888,3 +888,8 @@ export class RouteError extends Error {}
 const lengthOf = (path: readonly (readonly number[])[]) =>
   path.slice(1).reduce((n, p, i) => n + Math.hypot(...p.map((v, k) => v - path[i]![k]!)), 0);
 export const pathLength = (path: readonly Point3[]): number => lengthOf(path);
+
+const worldOf = (floorId: string, [x, z]: Point2): Point2 => {
+  const [bx, bz] = buildingAt(floorId).position;
+  return [x + bx, z + bz];
+};
