@@ -14,3 +14,4 @@ import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 
 type Params = Record<string, number | string>;
+const defaults = (s: ScenarioDef): Params => Object.fromEntries(s.params.map((p) => [p.key, p.default]));
