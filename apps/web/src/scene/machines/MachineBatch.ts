@@ -214,5 +214,6 @@ export class MachineBatch {
 
   private pose(i: number): void {
     const base = this.base[i]!;
+    const t = this.drives[i]!.time;
   }
 }
