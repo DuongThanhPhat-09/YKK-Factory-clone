@@ -220,4 +220,14 @@ describe('selection', () => {
     click(button('Close', region('Selection')!));
     expect(region('Selection')).toBeNull();
   });
+
+  it('Escape steps back: the details, then the machine', () => {
+    act(() => ui().selectMachine('WVG-03'));
+    act(() => ui().setDetails(true));
+    press('Escape');
+    expect([ui().details, ui().machineId]).toEqual([false, 'WVG-03']);
+    press('Escape');
+    expect(ui().machineId).toBeNull();
+    expect(ui().entered, 'stays in the building').toBe('F2');
+  });
 });
