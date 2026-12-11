@@ -304,4 +304,16 @@ describe('material flow', () => {
     }
     for (const [i, d] of (await Promise.all(asked)).entries()) expect(d.batch.id).toBe(picked[i]!.id);
   });
+
+  it('records each event once, with who, what and how much', async () => {
+    await advance(30);
+    const list = await call<FlowEventDto[]>('GET', '/api/flow/events?limit=500');
+    expect(new Set(list.map((e) => e.id)).size).toBe(list.length);
+    const made = list.find((e) => e.type === 'MATERIAL_PRODUCED')!;
+    expect(made.machineId).toBeTruthy();
+    expect(made.batchId).toMatch(/^BATCH-/);
+    expect(made.quantity).toBeGreaterThan(0);
+    const mine = await call<FlowEventDto[]>('GET', `/api/flow/events?batchId=${made.batchId}`);
+    expect(mine.map((e) => e.type)).toContain('PROCESS_STARTED');
+  });
 });
