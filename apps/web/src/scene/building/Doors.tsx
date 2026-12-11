@@ -153,4 +153,5 @@ function leafParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] } 
   leaf.body('#a8b3bf', [0.06, H, W / 2 + 0.08], [0, H / 2, 0], 0.01, 'metal');
   leaf.box('glass', '#9fd8f0', [0.065, 0.7, W / 2 - 0.5], [0, H * 0.62, 0]);
   leaf.box('dark', '#20262e', [0.07, H, 0.05], [0, H / 2, -(W / 4 + 0.03)]);
+  leaf.box('paint', '#dba91b', [0.066, 0.16, W / 2 + 0.06], [0, 0.95, 0]);
 }
