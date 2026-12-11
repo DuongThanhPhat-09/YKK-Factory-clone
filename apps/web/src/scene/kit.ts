@@ -480,5 +480,12 @@ export class Builder {
       [0.17 * k, 0.12 * k, 0.17 * k],
       [x, y + (axis === 'y' ? 0 : 0.2 * k), z + (axis === 'y' ? 0.2 * k : 0)],
     );
+    if (axis !== 'y')
+      this.box(
+        'dark',
+        '#39424d',
+        axis === 'x' ? [0.4 * k, 0.05 * k, 0.3 * k] : [0.3 * k, 0.05 * k, 0.4 * k],
+        [x, y - 0.2 * k, z],
+      );
   }
 }
