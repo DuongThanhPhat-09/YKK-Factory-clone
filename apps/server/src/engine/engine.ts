@@ -133,5 +133,26 @@ export class SimulationEngine {
     }
     const warehouses: Record<string, WarehouseRt> = {};
     let seq = 1;
+    for (const w of WAREHOUSES) {
+      const rt: WarehouseRt = {
+        slots: Array.from({ length: slotCount(w) }, () => null),
+        current: null,
+        lastSlot: 0,
+        queue: 0,
+        inboundToday: 0,
+        outboundToday: 0,
+        arrivals: [],
+        receiving: {},
+        recent: [],
+        rng: hashString(w.id, seed),
+      };
+      for (const item of w.items) {
+        for (let i = 0; i < item.initialPallets; i++) {
+          const slot = pickFreeSlot(rt);
+          if (slot >= 0) rt.slots[slot] = { item: item.id, qty: item.palletQty, seq: seq++, batch: '' };
+        }
+      }
+      warehouses[w.id] = rt;
+    }
   }
 }
