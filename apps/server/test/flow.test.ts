@@ -557,3 +557,13 @@ describe('failure, buffers and recovery', () => {
     expect(bottlenecks(e).some((b) => b.cause === 'FAILURE')).toBe(false);
   });
 });
+
+describe('repeatability', () => {
+  it('speed changes nothing but how often the engine steps', () => {
+    const a = fresh();
+    const b = fresh();
+    for (let i = 0; i < 500; i++) a.step();
+    for (let i = 0; i < 100; i++) for (let k = 0; k < 5; k++) b.step();
+    expect(JSON.stringify(a.state)).toBe(JSON.stringify(b.state));
+  });
+});
