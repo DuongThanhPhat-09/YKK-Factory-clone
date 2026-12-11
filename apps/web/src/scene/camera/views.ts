@@ -22,3 +22,6 @@ interface Obstacle {
 }
 
 const levelOf = (floorId: string) => Number(floorId.slice(-1));
+/** Height of a floor's finished surface in the scene. */
+export const floorY = (buildingId: BuildingId, floorId: string) =>
+  (levelOf(floorId) - 1) * buildingById.get(buildingId)!.floorHeight + 0.25;
