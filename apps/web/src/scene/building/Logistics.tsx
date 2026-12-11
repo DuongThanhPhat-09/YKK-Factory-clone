@@ -250,4 +250,26 @@ function Lift({ def }: { def: LiftDef }) {
     });
   });
   if (!floorId && !xray) return null;
+  return (
+    <group position={[wx, 0, wz]}>
+      {b.floors.map((f, i) =>
+        floorId && f.id !== floorId ? null : (
+          <group key={f.id} position={[0, top(def)[i]!, 0]}>
+            <Parts parts={i < b.floors.length - 1 ? res.lower : res.shaft} />
+            <group
+              ref={(g) => {
+                gates.current[i] = g;
+              }}
+              position={[front[0] * (LIFT_HALF + 0.1), 0, front[1] * (LIFT_HALF + 0.1)]}
+            >
+              <Parts parts={res.gate} />
+            </group>
+          </group>
+        ),
+      )}
+      <group ref={platform}>
+        <Parts parts={res.platform} />
+      </group>
+    </group>
+  );
 }
