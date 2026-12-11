@@ -234,7 +234,8 @@ export function loom(): MachineModel {
       // weft needles
       moving(
         lanes.map((x): V3 => [x + 0.2, 1.53, 0.4]),
-        { kind: 'swing', axis: 'y', amp: 0.55, hz: 3, phase: PI / 2 },
+        // across the open shed half a pick after the beat
+        { kind: 'swing', axis: 'y', amp: 0.55, hz: PICK_HZ, phase: NEEDLE_PHASE },
         (b) => {
           b.cyl('metal', CHROME, 0.03, 0.08, [0, 0, 0], 'y', 10);
           b.box('metal', '#f3f5f7', [0.24, 0.015, 0.02], [-0.12, 0, -0.06], [0, 0.45, 0]);
