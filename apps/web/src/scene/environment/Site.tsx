@@ -191,3 +191,5 @@ function crownGeometry(detail: number, count = 5): THREE.BufferGeometry {
 
 /** Where lamps reach the ground at night: x, z, radius. */
 const POOLS: [number, number, number][] = [];
+for (let x = -100; x <= 110; x += 21)
+  for (const z of [33, 48]) if (z !== 48 || Math.abs(x) >= 8) POOLS.push([x, z + (z < 40 ? 1.2 : -1.2), 8]);
