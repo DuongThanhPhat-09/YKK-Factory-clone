@@ -34,6 +34,12 @@ const ENTRANCE: Record<string, number> = { F1: -14, F2: 2, F3: 16 };
  */
 function gapsOf(b: BuildingDef, level: number, side: WallSide, room = 0): [number, number][] {
   const mid = side === 'south' || side === 'north' ? b.position[0] : b.position[1];
+  return holesIn(b.id, level, side).map((h) => [h.at - mid - h.half - room, h.at - mid + h.half + room]);
+}
+
+/** Parts of the stretch from -half to half that are not in a gap. */
+function spans(half: number, gaps: readonly [number, number][]): [number, number][] {
+  const out: [number, number][] = [];
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
