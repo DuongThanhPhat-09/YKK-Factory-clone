@@ -63,4 +63,5 @@ function Node({
 }) {
   const [status, l1, l2] = useLive(nodeState(id)).split('|') as [MachineStatus, string, string];
   const n = processNodeById.get(id)!;
+  const select = useUi((s) => s.selectDepartment);
 }
