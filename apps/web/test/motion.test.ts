@@ -505,3 +505,7 @@ describe('loom', () => {
       'axis' in part.motion && part.motion.axis === 'y' ? 'YXZ' : 'XYZ',
     );
   };
+  const times = Array.from({ length: 97 }, (_, i) => i / 41);
+
+  it('keeps every warp end in the eye of its heddle, from the lease rod to the fell, as the shed opens and closes', () => {
+    expect(back && front).toBeTruthy();
