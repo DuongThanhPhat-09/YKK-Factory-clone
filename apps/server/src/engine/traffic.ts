@@ -44,3 +44,12 @@ interface Held extends Slot {
   bx1: number;
   bz1: number;
 }
+
+/** Calls `each` for every square that the bounding box of an area reaches into. */
+function cellsOf(a: Omit<Slot, 'from' | 'to'>, each: (cell: number) => void): void {
+  const i0 = Math.floor((Math.min(a.x0, a.x1) - a.r) / CELL);
+  const i1 = Math.floor((Math.max(a.x0, a.x1) + a.r) / CELL);
+  const j0 = Math.floor((Math.min(a.z0, a.z1) - a.r) / CELL);
+  const j1 = Math.floor((Math.max(a.z0, a.z1) + a.r) / CELL);
+  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) each(key(a.level, i, j));
+}
