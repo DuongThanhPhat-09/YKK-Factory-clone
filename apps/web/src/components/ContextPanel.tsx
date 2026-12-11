@@ -281,6 +281,7 @@ function DoorCard({ id }: { id: string }) {
         <dl className="grid grid-cols-2 gap-3 overflow-auto p-3 text-xs">
           <Fact label="Type" value={KIND[def.kind]} />
           <Fact label="Opening" value={`${Math.round(drawn.open * 100)} %`} />
+          <Fact label="Clear" value={`${clear.width.toFixed(1)} × ${clear.height.toFixed(1)} m`} />
           <Fact label="Opening" value={`${Math.round(live.open * 100)} %`} />
           <Fact label="Opens in" value={`${Math.round(def.openMin * 60)} s`} />
           <Fact label="Closes in" value={`${Math.round(def.closeMin * 60)} s`} />
