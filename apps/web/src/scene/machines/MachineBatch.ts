@@ -209,5 +209,6 @@ export class MachineBatch {
       local.makeScale(1, f * height, 1).setPosition(...pos);
       this.gauge!.setMatrixAt(i, world.multiplyMatrices(this.base[i]!, local));
     });
+    this.gauge!.instanceMatrix.needsUpdate = true;
   }
 }
