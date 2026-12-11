@@ -160,6 +160,18 @@ export interface LiftPhases {
   turned: number;
   total: number;
   on: number;
+  off: number;
+}
+
+const flat = (a: Point3, b: Point3) => Math.hypot(b[0] - a[0], b[2] - a[2]);
+
+/**
+ * The parts of a ride along its path (where it waits, the gate, the platform below, the platform above, the gate
+ * above). Driving on and off share the time the doors, the travel and the turn leave, by how far each goes, so both
+ * are driven at the same speed.
+ */
+export function liftPhases(path: readonly Point3[]): LiftPhases {
+  const [p0, p1, p2, p3, p4] = path as [Point3, Point3, Point3, Point3, Point3];
 /**
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
