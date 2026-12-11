@@ -95,4 +95,24 @@ function Traffic({ floors }: { floors: LogisticsLive['floors'] }) {
   const { enter, overview } = useUi.getState();
   const by = new Map(floors.map((f) => [f.floorId, f]));
   const yard = by.get('YARD');
+  return (
+    <Card title="Traffic" hint={`Judged by how many vehicles wait. ${DISCLAIMER}.`}>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {BUILDINGS.map((b) => (
+          <div key={b.id} className="flex flex-col justify-end gap-1">
+            <div className="text-[11px] text-ink-3">{b.name}</div>
+            {[...b.floors].reverse().map((f) => {
+              const x = by.get(f.id);
+              return x ? <Place key={f.id} name={f.name} f={x} onClick={() => enter(b.id, f.id)} /> : null;
+            })}
+          </div>
+        ))}
+      </div>
+      {yard && (
+        <div className="mt-3">
+          <Place name="Yard" f={yard} onClick={overview} />
+        </div>
+      )}
+    </Card>
+  );
 }
