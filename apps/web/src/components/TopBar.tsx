@@ -128,4 +128,6 @@ function Kpis() {
 
 function Reset({ disabled }: { disabled: boolean }) {
   const [busy, setBusy] = useState(false);
+  if (disabled || busy)
+    return <IconButton label={busy ? 'Resetting…' : 'Reset simulation'} icon={RotateCcw} disabled />;
 }
