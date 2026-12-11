@@ -772,5 +772,19 @@ export class SimulationEngine {
   private restore(def: MachineDef): void {
     const m = this.machine(def.id);
     const s = this.state;
+    if (m.status === 'MAINTENANCE') {
+      m.health = 100;
+      m.lastMaintenance = s.t;
+      const task = m.taskId ? s.tasks[m.taskId] : undefined;
+      if (task) {
+        task.status = 'COMPLETED';
+        task.completedAt = s.t;
+        this.events.tasks.set(task.id, { ...task });
+        delete s.tasks[task.id];
+      }
+      m.taskId = null;
+    } else if (m.status === 'FAULT') {
+      m.health = Math.min(100, m.health + 6);
+    }
   }
 }
