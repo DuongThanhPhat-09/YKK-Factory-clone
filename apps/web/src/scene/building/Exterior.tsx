@@ -248,4 +248,5 @@ export function Exterior({ b }: { b: BuildingDef }) {
   // Seen from outside, material flow needs the buildings opened up.
   const xray = useUi((s) => s.showFlow && s.entered === null);
   const oee = useLive((s) => Math.round((s.live?.kpis.buildings[b.id]?.oee ?? 0) * 100));
+  const alarms = useLive((s) => s.live?.kpis.buildings[b.id]?.activeAlarms ?? 0);
 }
