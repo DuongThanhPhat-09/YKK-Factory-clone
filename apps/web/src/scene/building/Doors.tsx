@@ -16,3 +16,13 @@ import { playback } from '../flow/FlowGoods';
 import { Builder, type Part, range } from '../kit';
 import { castsShadow, MATERIALS } from '../materials/surfaces';
 import { noRaycast, Parts } from '../Parts';
+
+/**
+ * Automatic doors. How far each is open comes from the server, for the moment the vehicles are shown at, so a door is
+ * always open before a vehicle drives through it. Conceptual designs: a bi-parting sliding door, a rolling shutter
+ * and a sectional loading door.
+ *
+ * Built in the frame of the door: x out of the building, y up, z along the wall. The leaves run on the inside face of
+ * the wall, in front of it, never through it.
+ */
+const W = DOOR_WIDTH;
