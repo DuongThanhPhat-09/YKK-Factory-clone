@@ -79,3 +79,13 @@ model Machine {
 }
 
 /// Status transition log.
+model MachineState {
+  id        Int     @id @default(autoincrement())
+  machineId String
+  simMinute Float
+  status    String
+  reason    String?
+  machine   Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([machineId, simMinute])
+}
