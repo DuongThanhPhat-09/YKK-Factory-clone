@@ -5,6 +5,7 @@ import {
   DOOR_WIDTH,
   type DoorDef,
   DOORS,
+  FLEET,
   type FlowLive,
   sampleTimes,
   vehicleAt,
