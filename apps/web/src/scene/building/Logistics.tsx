@@ -221,4 +221,5 @@ function Lift({ def }: { def: LiftDef }) {
   const b = buildingById.get(def.buildingId)!;
   const floorId = useUi((s) => (s.entered === def.buildingId ? s.floorId : null));
   const xray = useUi((s) => s.entered === null && s.showFlow);
+  const platform = useRef<THREE.Group>(null);
 }
