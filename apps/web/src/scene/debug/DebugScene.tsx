@@ -74,4 +74,5 @@ function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
       clearInterval(timer);
     };
   }, [active]);
+  return active ? routes : [];
 }
