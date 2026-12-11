@@ -537,5 +537,14 @@ export class SimulationEngine {
     const s = this.state;
     const task = rt.current!;
     const item = w.items.find((i) => i.id === task.itemId)!;
+    if (task.direction === 'INBOUND') {
+      rt.slots[task.slot] = { item: item.id, qty: task.qty, seq: s.seq++, batch: task.batch };
+      this.flow.stored(task.batch, w.machineId, task.slot);
+      rt.inboundToday++;
+    } else {
+      this.flow.release(task.batch, w.machineId, item);
+      if (item.sink.kind === 'shipping') s.owed[item.sink.productId]! -= task.qty;
+      rt.outboundToday++;
+    }
   }
 }
