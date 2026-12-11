@@ -711,5 +711,18 @@ export class SimulationEngine {
   ): void {
     const s = this.state;
     if (s.alarms[key]) return;
+    const alarm: AlarmDto = {
+      id: `ALM-${String(s.seq++).padStart(6, '0')}`,
+      code,
+      machineId,
+      buildingId: departmentById.get(departmentId)!.buildingId,
+      departmentId,
+      severity,
+      description,
+      status: 'ACTIVE',
+      simMinute: s.t,
+      acknowledgedAt: null,
+      resolvedAt: null,
+    };
   }
 }
