@@ -141,4 +141,5 @@ async function seedFlow(tx: Prisma.TransactionClient): Promise<void> {
       isInspection: INSPECTION_STAGES.includes(s.id),
     })),
   });
+  await tx.billOfMaterials.deleteMany();
 }
