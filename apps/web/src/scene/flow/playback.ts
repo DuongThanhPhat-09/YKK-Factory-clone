@@ -131,4 +131,5 @@ export class Playback {
   shown: FlowLive | null = null;
   private queue: Part[] = [];
   private at = 0;
+  private latest: FlowLive | null = null;
 }
