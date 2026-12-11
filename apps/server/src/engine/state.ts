@@ -373,3 +373,19 @@ export interface EngineEvents {
   quality: QualityDto[];
   samples: FlowSample[];
 }
+
+export const newEvents = (): EngineEvents => ({
+  states: [],
+  alarms: new Map(),
+  downtime: new Map(),
+  tasks: new Map(),
+  movements: [],
+  buckets: [],
+  batches: new Map(),
+  links: [],
+  jobs: new Map(),
+  transports: new Map(),
+  flow: [],
+  quality: [],
+  samples: [],
+});
