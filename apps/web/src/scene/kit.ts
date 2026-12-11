@@ -581,5 +581,6 @@ export class Builder {
         [pos[0] + width / 2, y, pos[2]],
         6,
       );
+    return this;
   }
 }
