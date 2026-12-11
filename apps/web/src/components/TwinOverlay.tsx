@@ -39,4 +39,5 @@ function Location({ explorer, setExplorer }: { explorer: boolean; setExplorer: (
   const step = (on: boolean) =>
     `rounded-md px-2 py-1 whitespace-nowrap transition-colors ${on ? 'font-semibold text-ink' : 'text-ink-2 hover:bg-white/8 hover:text-ink'}`;
   const arrow = <ChevronRight size={12} aria-hidden className="shrink-0 text-ink-3" />;
+  const trail: ReactNode[] = [];
 }
