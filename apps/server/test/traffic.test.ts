@@ -62,4 +62,8 @@ function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
   };
   let min = Infinity;
   const end = Math.max(a[1].arrive.at(-1)!, b[1].arrive.at(-1)!);
+  for (let now = 0; now <= end; now += 0.01) {
+    const [p, q] = [at(a, now), at(b, now)];
+    min = Math.min(min, Math.hypot(p[0] - q[0], p[1] - q[1]));
+  }
 }
