@@ -357,3 +357,19 @@ export interface BucketRow {
   vibration: number;
   power: number;
 }
+
+export interface EngineEvents {
+  states: { machineId: string; simMinute: number; status: MachineStatus; reason: string | null }[];
+  alarms: Map<string, AlarmDto>;
+  downtime: Map<string, DowntimeDto>;
+  tasks: Map<string, MaintenanceTaskDto>;
+  movements: MovementDto[];
+  buckets: BucketRow[];
+  batches: Map<string, BatchRt>;
+  links: { parentId: string; childId: string; quantity: number; simMinute: number }[];
+  jobs: Map<string, JobRow>;
+  transports: Map<string, TransportRow>;
+  flow: FlowEventDto[];
+  quality: QualityDto[];
+  samples: FlowSample[];
+}
