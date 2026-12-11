@@ -75,4 +75,5 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
         .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${p.rough ?? ''}`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${p.emissive ?? ''}`);
   };
+  m.customProgramCacheKey = () => p.key;
 }
