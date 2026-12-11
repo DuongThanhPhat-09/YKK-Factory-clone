@@ -357,4 +357,6 @@ export interface BatchDto {
   departmentId: string | null;
   /** Readable position, e.g. "Weaving Machine 02". */
   location: string;
+  /** Stage that made it. */
+  stage: string | null;
 }
