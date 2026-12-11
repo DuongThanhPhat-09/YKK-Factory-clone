@@ -235,4 +235,14 @@ describe('material flow', () => {
     expect(new Set(keys).size).toBe(keys.length);
     for (const s of net.segments) expect(s.products.length).toBeGreaterThan(0);
   });
+
+  it('moves goods from one end of a path to the other', () => {
+    const p = new THREE.Vector3();
+    for (const h of net.hops) {
+      pointAlong(h.path, 0, p);
+      expect(p.toArray()).toEqual(h.path[0]);
+      pointAlong(h.path, h.length, p);
+      p.toArray().forEach((v, i) => expect(v).toBeCloseTo(h.path.at(-1)![i]!));
+    }
+  });
 });
