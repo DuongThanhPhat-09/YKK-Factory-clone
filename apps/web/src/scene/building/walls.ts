@@ -8,3 +8,4 @@ export const STOREY_BASE = 0.2;
 /** A doorway cut into a wall, in the wall's own direction: middle, half width and height of the hole. */
 export interface Notch {
   at: number;
+  half: number;
