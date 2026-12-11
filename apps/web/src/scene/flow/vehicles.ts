@@ -107,4 +107,5 @@ export function vehicleModel(type: VehicleType): VehicleModel {
     };
     models.set(type, m);
   }
+  return m;
 }
