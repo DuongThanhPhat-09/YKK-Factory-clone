@@ -194,3 +194,13 @@ interface Body {
   top: number;
   ramp: number;
 }
+
+/** Where a vehicle can start something new: what it does until then, and when and where it is then. */
+interface Start {
+  steps: StepRt[];
+  time: number;
+  at: Point3;
+  heading: number;
+  /** It need not stop there. */
+  rolling?: boolean;
+}
