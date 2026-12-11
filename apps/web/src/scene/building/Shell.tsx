@@ -25,7 +25,9 @@ const TRUSS_Y = 5.6;
 
 const disposeParts = (parts: Part[]) => parts.forEach((p) => p.geometry.dispose());
 
-/** One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. */
+/** A doorway in an inner wall: where along the wall, and the kind of door, whose leaves may need room beside it. */
+interface Doorway {
+  at: number;
 function wallParts(len: number, seed: number, solid: boolean, door: number | null): Part[] {
   const b = new Builder();
   const h = len / 2;
