@@ -205,4 +205,14 @@ describe('material flow', () => {
     expect(hop('COL1', 'PCK').map((h) => h.products)).toEqual([['coil']]);
     expect(new Set(net.hops.map((h) => h.key)).size).toBe(net.hops.length);
   });
+
+  it('sends dyed tape to chain making, as the simulation does', () => {
+    expect(hop('DYE', 'PCK')).toEqual([]);
+    for (const [to, product] of [
+      ['COL1', 'coil'],
+      ['VIS', 'vislon'],
+      ['MET', 'metal'],
+    ] as const)
+      expect(hop('DYE', to).map((h) => h.products)).toEqual([[product]]);
+  });
 });
