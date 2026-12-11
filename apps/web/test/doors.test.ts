@@ -168,3 +168,5 @@ describe('door leaves', () => {
       for (const p of poses) {
         // In the guides at the leaf plane, or wound inside the housing, which is inside the wall.
         if (p.tilt === 0) expect(p.x).toBeCloseTo(FACE, 9);
+        else {
+          expect(Math.hypot(p.x - cx, p.y - cy)).toBeLessThanOrEqual(drumReach(H));
