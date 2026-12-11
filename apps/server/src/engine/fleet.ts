@@ -1261,6 +1261,7 @@ export class Fleet {
         if (close && this.mayPass(v, d)) {
           log.passed++;
           continue;
+        }
         pending.set(v, cut);
       }
       // One that finds no plan may find one once others, still booked to pass where it would stop, have a new one.
