@@ -440,4 +440,33 @@ describe('playback', () => {
     }
     expect(p.vehicles.get(id)).toMatchObject({ x: corner.position[0], z: corner.position[2] });
   });
+
+  it('shows all vehicles at the same moment, at any speed', () => {
+    // One behind the other, always 2 m apart, at 16 m a minute: at 1, 2 and 5 steps per message.
+    const line: Point3[] = [
+      [-10, 8.25, 0],
+      [200, 8.25, 0],
+    ];
+    const knots = (dx: number): Knot[] => [
+      [-1, 10 + dx - 16],
+      [10, 10 + dx + 160],
+    ];
+    const at = (dx: number, t: number) => dx + 16 * t;
+    const p = begin(vehicle(), vehicle({ id: 'B', position: [2, 8.25, 0] }));
+    let clock = 0;
+    for (const [i, steps] of [1, 5, 2, 5, 1, 1].entries()) {
+      const to = clock + steps * 0.25;
+      const a = vehicle({ position: [at(0, to), 8.25, 0], motion: drive(line, knots(0), clock) });
+      const b = vehicle({ id: 'B', position: [at(2, to), 8.25, 0], motion: drive(line, knots(2), clock) });
+      p.receive(message(clock, to, steps * 8, a, b), i / 2);
+      clock = to;
+      for (let t = i / 2; t < (i + 1) / 2; t += 1 / 60) {
+        p.tick(t, 1 / 60, true);
+        expect(p.vehicles.get('B')!.x - p.vehicles.get(id)!.x).toBeCloseTo(2, 9);
+        expect(p.vehicles.get(id)!.x).toBeLessThanOrEqual(at(0, clock) + 1e-9);
+      }
+    }
+    run(p, 3, 4);
+    expect(p.vehicles.get(id)!.x).toBeCloseTo(at(0, clock));
+  });
 });
