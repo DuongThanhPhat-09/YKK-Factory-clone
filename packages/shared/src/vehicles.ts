@@ -96,3 +96,10 @@ export function stackSpot(i: number, [nx, nz]: readonly [number, number, number]
     ((k % nz) - (nz - 1) / 2) * (CONTAINER.width + 0.03),
   ];
 }
+
+/** Bottom centre of container `i` on a vehicle, in the vehicle's own axes: x forward, y up from the floor. */
+export function cargoSpot(type: VehicleType, i: number): [number, number, number] {
+  const { deck, slots } = VEHICLES[type];
+  const [x, y, z] = stackSpot(i, slots);
+  return [deck.x + x, deck.y + y, z];
+}
