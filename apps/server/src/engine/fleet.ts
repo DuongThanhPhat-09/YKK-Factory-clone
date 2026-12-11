@@ -1962,5 +1962,11 @@ export class Fleet {
     const count = (...list: VehicleRt['status'][]) => this.all.filter((v) => list.includes(v.status)).length;
     const trips = f.transports.flatMap((t) => t.trips);
     const stations = this.stations();
+    const floors = [...new Set([...FLEET.map((x) => x.floorId), YARD])].map((floorId) => ({
+      floorId,
+      moving: 0,
+      waiting: 0,
+      congestion: round3(f.jam[floorId] ?? 0),
+    }));
   }
 }
