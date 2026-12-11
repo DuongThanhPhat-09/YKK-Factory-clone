@@ -39,3 +39,4 @@ export function wallGeometry(
   shape.lineTo(-half, h);
   shape.closePath();
   const g = new THREE.ShapeGeometry(shape);
+  const pos = g.attributes['position'] as THREE.BufferAttribute;
