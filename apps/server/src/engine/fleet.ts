@@ -665,4 +665,9 @@ export class Fleet {
       ]),
     ];
   }
+
+  /** The same, with another way if this one means waiting for long. */
+  private find(v: VehicleRt, start: Start, tasks: readonly Task[]): StepRt[] | null {
+    return this.better(v, start, tasks, this.draft(v, start, tasks));
+  }
 }
