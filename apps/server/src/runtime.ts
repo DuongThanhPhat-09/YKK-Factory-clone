@@ -19,3 +19,4 @@ const SNAPSHOT_EVERY = 20;
 const PRUNE_EVERY = 600;
 /** Simulated history generated on first start and on reset. */
 export const HISTORY_MIN = DAY_MIN;
+export const SPEEDS = [1, 2, 5] as const;
