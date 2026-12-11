@@ -32,3 +32,8 @@ const oeeOf = (m: MachineDef, c: Counters) =>
   ]).oee;
 
 const RANK: Record<Severity, number> = { CRITICAL: 0, WARNING: 1, INFO: 2 };
+
+/** Local rule-based analytics over engine state. No external services. Every insight carries its evidence. */
+export function generateInsights(engine: SimulationEngine): Insight[] {
+  const out: Insight[] = [];
+}
