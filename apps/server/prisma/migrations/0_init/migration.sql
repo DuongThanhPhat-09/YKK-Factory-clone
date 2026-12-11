@@ -68,3 +68,14 @@ CREATE TABLE "MachineState" (
     "reason" TEXT,
     CONSTRAINT "MachineState_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "SensorReading" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "machineId" TEXT NOT NULL,
+    "simMinute" REAL NOT NULL,
+    "temperature" REAL NOT NULL,
+    "vibration" REAL NOT NULL,
+    "power" REAL NOT NULL,
+    CONSTRAINT "SensorReading_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
