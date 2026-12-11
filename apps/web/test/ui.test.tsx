@@ -208,4 +208,16 @@ describe('selection', () => {
     expect(panel.textContent!.length).toBeLessThan(140);
     expect(panel.querySelector('[role=tab]')).toBeNull();
   });
+
+  it('opens and closes the details', () => {
+    act(() => ui().selectMachine('WVG-03'));
+    click(button('Details', region('Selection')!));
+    expect(ui().details).toBe(true);
+    for (const t of ['Overview', 'Sensors', 'Production', 'Alarms', 'Maintenance', 'History'])
+      expect(region('Selection')!.textContent).toContain(t);
+    click(button('Less', region('Selection')!));
+    expect(ui().details).toBe(false);
+    click(button('Close', region('Selection')!));
+    expect(region('Selection')).toBeNull();
+  });
 });
