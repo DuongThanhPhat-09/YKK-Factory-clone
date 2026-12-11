@@ -457,5 +457,6 @@ export class Builder {
         [size[0] / n, size[1], size[2]],
         [pos[0] - size[0] / 2 + (size[0] * (i + 0.5)) / n, pos[1], pos[2]],
       );
+    return this;
   }
 }
