@@ -56,3 +56,5 @@ import { flowLive, takeSample } from './flow-view';
 const AMBIENT = 27;
 /** Lines normally run slightly below ideal speed. */
 const LINE_SPEED = 0.92;
+/** Demo pacing: failures and defects arrive a little more often than the profile values. */
+const FAILURE_PACE = 1.4;
