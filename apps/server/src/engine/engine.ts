@@ -90,4 +90,12 @@ export class SimulationError extends Error {
 export class SimulationEngine {
   private events: EngineEvents = newEvents();
   readonly flow: FlowLedger;
+
+  private constructor(
+    readonly state: EngineState,
+    record = true,
+  ) {
+    // Snapshots from before batch tracking keep their stock, which becomes the first batches.
+    const adopt = !(state as Partial<EngineState>).flow;
+  }
 }
