@@ -102,3 +102,9 @@ function shelf(b: Builder, x: number, z: number): void {
         );
   }
 }
+function wasteBins(b: Builder, x: number, z: number): void {
+  for (const [i, c] of ['#2f6db0', '#3c7457', '#59636f'].entries()) {
+    b.body(c, [0.55, 0.9, 0.6], [x + i * 0.65, 0.5, z], 0.05);
+    b.body(c, [0.58, 0.08, 0.64], [x + i * 0.65, 0.98, z], 0.03);
+  }
+}
