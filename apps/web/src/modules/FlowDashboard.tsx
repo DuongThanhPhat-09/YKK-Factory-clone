@@ -53,4 +53,46 @@ function Timeline({ data }: { data: FlowSample[] }) {
   if (rows.length === 0) return <Empty>None</Empty>;
   const t0 = data[0]!.t;
   const span = data.at(-1)!.t - t0 + (data[1]!.t - t0);
+  return (
+    <div className="text-[11px]">
+      <div className="mb-2 flex gap-4 text-ink-2">
+        <span className="flex items-center gap-1.5">
+          <i className="size-2.5 rounded-sm" style={{ background: CAUSE.FAILURE.color }} /> Stopped
+        </span>
+        <span className="flex items-center gap-1.5">
+          <i className="size-2.5 rounded-sm" style={{ background: CAUSE.QUEUE.color }} /> Waiting
+        </span>
+      </div>
+      {rows.map(([id, row]) => (
+        <div key={id} className="mb-1 flex items-center gap-2">
+          <span className="w-32 shrink-0 truncate text-ink-2" title={row.name}>
+            {row.name}
+          </span>
+          <div className="relative h-4 flex-1 rounded bg-[#1a2438]">
+            {data.map((s, i) => {
+              if (s.bottleneck?.stageId !== id) return null;
+              const end = data[i + 1]?.t ?? s.t + (span + t0 - data.at(-1)!.t);
+              const cause = CAUSE[s.bottleneck.cause];
+              return (
+                <i
+                  key={s.t}
+                  title={`${formatSimTime(s.t)}: ${cause.label}`}
+                  className="absolute inset-y-0 rounded-[2px] hover:brightness-125"
+                  style={{
+                    left: `${((s.t - t0) / span) * 100}%`,
+                    width: `calc(${((end - s.t) / span) * 100}% - 1px)`,
+                    background: cause.color,
+                  }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div className="tnum ml-34 flex justify-between text-ink-3">
+        <span>{formatSimTime(t0)}</span>
+        <span>{formatSimTime(data.at(-1)!.t)}</span>
+      </div>
+    </div>
+  );
 }
