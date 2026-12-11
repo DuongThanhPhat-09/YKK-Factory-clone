@@ -14,3 +14,19 @@ import {
   validateLayout,
   WAREHOUSES,
 } from '../src/index';
+
+describe('OEE', () => {
+  it('matches the textbook definition', () => {
+    const r = computeOee({
+      plannedMin: 480,
+      operatingMin: 400,
+      idealCycleMin: 0.5,
+      totalCount: 700,
+      goodCount: 665,
+    });
+    expect(r.availability).toBeCloseTo(400 / 480);
+    expect(r.performance).toBeCloseTo(350 / 400);
+    expect(r.quality).toBeCloseTo(0.95);
+    expect(r.oee).toBeCloseTo((400 / 480) * (350 / 400) * 0.95);
+  });
+});
