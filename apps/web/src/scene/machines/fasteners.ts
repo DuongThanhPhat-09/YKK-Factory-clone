@@ -297,4 +297,97 @@ class Helix extends THREE.Curve<THREE.Vector3> {
 export function coilFormer(): MachineModel {
   const lines = [-0.5, 0.0, 0.5];
   const y = 1.5;
+  return {
+    beacon: [1.75, 2.5, -1.1],
+    fixed: build((b) => {
+      b.feet(3.4, 2.1);
+      b.body(PAINT.cream, [3.6, 0.86, 2.2], [0, 0.56, 0], 0.07);
+      b.body('#b07a12', [3.64, 0.08, 2.24], [0, 1.02, 0], 0.03);
+      b.fine(() => range(3).forEach((i) => b.louvre(0.7, 0.3, [-1.1 + i * 1.1, 0.5, 1.11])));
+      // drive head and heating chamber
+      b.body(PAINT.cream, [0.75, 0.95, 1.7], [-1.35, 1.5, 0], 0.06);
+      b.body(PAINT.slate, [0.5, 0.72, 1.6], [-0.75, y, 0], 0.04);
+      for (const z of lines) {
+        b.box('glow', '#c9602a', [0.36, 0.12, 0.03], [-0.75, y + 0.1, z > 0.4 ? 0.81 : z]);
+        b.cyl('metal', '#8e99a6', 0.16, 0.14, [-0.45, y, z], 'x', 20);
+        b.box('metal', STEEL, [0.1, 0.5, 0.16], [1.2, 1.28, z]);
+      }
+      b.fine(() =>
+        b.pipe(
+          '#b8503f',
+          0.04,
+          [
+            [-0.95, 1.86, -0.6],
+            [-0.95, 2.15, -0.6],
+            [-0.95, 2.15, -1.05],
+            [-0.95, 1.0, -1.05],
+          ],
+          'paint',
+        ),
+      );
+      // filament rack above
+      for (const x of [-0.35, 0.95]) b.box('metal', STEEL, [0.07, 1.4, 0.07], [x, 1.75, -0.95]);
+      for (const yy of [2.05, 2.42]) b.box('metal', STEEL, [1.4, 0.06, 0.06], [0.3, yy, -0.95]);
+      // bearings of the wind-up shaft
+      for (const z of [-0.88, 0.88]) b.box('metal', STEEL, [0.1, 0.46, 0.08], [1.55, 1.25, z]);
+      lines.forEach((z, i) =>
+        b.thread(
+          i === 1 ? '#f3f5f7' : '#58b7cc',
+          [
+            [-0.1 + i * 0.42, 2.05, -0.7],
+            [-0.35, 1.85, z * 0.6],
+            [-0.4, y + 0.11, z],
+          ],
+          0.012,
+        ),
+      );
+      // cooling fans along the mandrels
+      for (const x of [0.1, 0.7]) b.body('#39424d', [0.42, 0.12, 1.4], [x, 1.1, 0], 0.03, 'dark');
+      b.guard(2.1, 0.75, 1.7, [0.3, 0, 0], 1.06);
+      b.pendant(1.6, 0.9, 2.0, 0.05, 0.3);
+      // a flange-mounted servo drives each mandrel from the back of the head
+      for (const z of lines) {
+        b.box('metal', '#59636f', [0.03, 0.26, 0.26], [-1.745, y, z]);
+        b.cyl('paint', '#2a313a', 0.1, 0.3, [-1.91, y, z], 'x', 18);
+        b.cyl('dark', '#1d232b', 0.085, 0.08, [-2.1, y, z], 'x', 16);
+        b.box('dark', '#39424d', [0.08, 0.06, 0.08], [-1.85, y + 0.12, z]);
+        b.fine(() =>
+          b.cable('#c8692a', 0.012, [
+            [-1.85, y + 0.15, z],
+            [-1.82, y + 0.26, z + 0.06],
+            [-1.75, y + 0.3, z + 0.12],
+          ]),
+        );
+      }
+    }),
+    moving: [
+      moving(
+        lines.map((z): V3 => [0.4, y, z]),
+        { kind: 'spin', axis: 'x', speed: 8 },
+        (b) => {
+          b.add(
+            'paint',
+            '#7fcbdc',
+            new THREE.TubeGeometry(new Helix(), [150, 260, 340][b.lod]!, 0.024, b.lod === 0 ? 4 : 6),
+          );
+          b.cyl('metal', IRON, 0.04, 1.7, [0, 0, 0], 'x', 10);
+        },
+        { jitter: 0.15 },
+      ),
+      moving(
+        range(3).map((i): V3 => [-0.1 + i * 0.42, 2.05, -0.8]),
+        { kind: 'spin', axis: 'z', speed: 2 },
+        (b) => {
+          b.reel('#7fcbdc', 0.18, 0.22, [0, 0, 0], 'z', '#7d8996');
+          b.cyl('metal', IRON, 0.03, 0.34, [0, 0, -0.03], 'z', 8);
+        },
+        { jitter: 0.3 },
+      ),
+      moving([1.55, 1.42, 0], { kind: 'spin', axis: 'z', speed: -1.8 }, (b) => {
+        for (const z of lines) b.reel('#cfe9ef', 0.26, 0.36, [0, 0, z], 'z', '#7d8996');
+        b.cyl('metal', IRON, 0.04, 1.9, [0, 0, 0], 'z', 10);
+      }),
+    ],
+    flows: [],
+  };
 }
