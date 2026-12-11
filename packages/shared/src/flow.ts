@@ -354,4 +354,5 @@ export interface BatchDto {
   status: BatchStatus;
   /** Machine or storage crane the batch is at, or was last seen at. */
   machineId: string | null;
+  departmentId: string | null;
 }
