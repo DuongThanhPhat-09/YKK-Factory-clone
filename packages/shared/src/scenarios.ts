@@ -37,3 +37,4 @@ const num = (
   unit,
   default: def,
 });
+const duration = (def: number) => num('durationMin', 'Disruption length', 15, 480, 15, 'min', def);
