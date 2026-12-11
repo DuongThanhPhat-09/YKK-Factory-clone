@@ -59,4 +59,5 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   const h = profile.height;
   const asrs = m.type === 'asrs';
   const r = (asrs ? 25 : Math.max(7, Math.hypot(w, d) * 1.18 + h * 0.55)) * (closeUp ? 0.62 : 1);
+  const target = [p.x, h * (asrs ? 0.3 : 0.42), p.z] as const;
 }
