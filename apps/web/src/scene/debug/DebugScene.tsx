@@ -222,6 +222,7 @@ function Doors() {
       const x = DOOR_LEAF_PLANE;
       if (d.kind === 'SLIDING')
         for (const s of [-1, 1]) l.seg(at([x, H / 2, s * 0.3]), at([x, H / 2, s * 1.3]), '#ffd43b');
+      else l.seg(at([x, 0.6, 0]), at([x, 1.6, 0]), '#ffd43b');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
