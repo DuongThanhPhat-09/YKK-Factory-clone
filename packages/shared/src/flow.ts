@@ -739,3 +739,16 @@ export interface QualityDto {
   rejected: number;
   defectRate: number;
 }
+
+export interface BatchDetailDto {
+  batch: BatchDto;
+  /** Whether the simulation still holds it. */
+  active: boolean;
+  history: FlowEventDto[];
+  nodes: TraceNode[];
+  links: TraceLink[];
+  /** The trace was cut off at the size limit. */
+  truncated: boolean;
+  quality: QualityDto | null;
+  nextStages: string[];
+}
