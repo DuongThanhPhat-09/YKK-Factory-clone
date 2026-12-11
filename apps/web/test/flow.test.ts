@@ -107,4 +107,13 @@ describe('goods', () => {
     const of = () => tintOf('DYED_TAPE', 'BATCH-2026-000123', null, new THREE.Color()).getHex();
     expect(of()).toBe(of());
   });
+
+  it('uses the colour code of the flow view', () => {
+    expect(categoryColor('YARN', 'IN_TRANSIT')).toBe(CATEGORY.raw);
+    expect(categoryColor('DYED_TAPE', 'PROCESSING')).toBe(CATEGORY.intermediate);
+    expect(categoryColor('PACKAGED_ZIPPER', 'IN_STORAGE')).toBe(CATEGORY.finished);
+    expect(categoryColor('YARN', 'WAITING')).toBe(CATEGORY.waiting);
+    expect(categoryColor('YARN', 'BLOCKED')).toBe(CATEGORY.waiting);
+    expect(categoryColor('YARN', 'REJECTED')).toBe(CATEGORY.rejected);
+  });
 });
