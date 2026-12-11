@@ -30,3 +30,4 @@ export function wallGeometry(
     const [x0, x1] = [Math.max(-half, n.at - n.half), Math.min(half, n.at + n.half)];
     if (x1 <= x0) continue;
     shape.lineTo(x0, 0);
+    shape.lineTo(x0, Math.min(h, n.top));
