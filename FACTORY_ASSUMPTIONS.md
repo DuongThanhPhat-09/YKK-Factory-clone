@@ -121,7 +121,7 @@ The simulation leaves out:
 - Batteries, drivers and breakdowns of vehicles.
 - Forces. Speeds, strokes and turning follow set curves; there are no masses, friction or collisions.
 - Reversing. Vehicles only drive forwards and turn on the spot. When a door goes out of service, a vehicle that could only stop where another is planned to pass goes through the door first rather than block that one for good.
-- Lift timing. Getting on a goods lift takes a fixed 9 simulated seconds whatever the vehicle, over some 5.6 m from the queue to the middle of the car. A cart is therefore drawn up to about twice as fast as it drives while it boards. Lengthening this would lower how much the lifts can carry, and with it what the factory makes.
+- Lift timing. A ride takes the same 41 simulated seconds as before. Within it the platform travels 8 m in 12 seconds (about 0.67 m/s), and the time the gates and the turn leave is shared between driving on and off, so that no vehicle is drawn faster than it drives (at most 24 m/min, measured, for some 5.6 m on and 2.7 m off; a cart drives 26). Measured over 12 simulated hours, output is within 0.1 % of V3.3.
 - Parked trucks, which are scenery. The truck at the shipping dock is the exception: it leaves when the simulation sends it.
 
 Three features may appear to do more, or less, than they do:
