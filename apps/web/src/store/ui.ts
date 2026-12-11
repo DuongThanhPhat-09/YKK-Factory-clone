@@ -44,4 +44,5 @@ interface UiStore {
   /** Changes whenever the camera should move. */
   cameraTick: number;
   quality: Quality;
+  showLabels: boolean;
 }
