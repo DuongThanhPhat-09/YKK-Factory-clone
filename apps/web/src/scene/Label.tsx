@@ -110,4 +110,5 @@ const overlaps = (a: Box, b: Box, gap: number) =>
 export function placeLabels(labels: Candidate[], panels: Box[]): Set<string> {
   const order = [...labels].sort((a, b) => b.z - a.z || a.depth - b.depth || (a.id < b.id ? -1 : 1));
   const kept: Box[] = [];
+  const shown = new Set<string>();
 }
