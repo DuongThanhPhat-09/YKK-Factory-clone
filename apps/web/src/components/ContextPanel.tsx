@@ -23,7 +23,7 @@ import {
   RotateCw,
   X,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { api, command } from '../api';
 import { useLive } from '../store/live';
 import { useTrace } from '../store/trace';
