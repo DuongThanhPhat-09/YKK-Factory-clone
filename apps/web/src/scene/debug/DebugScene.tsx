@@ -238,6 +238,9 @@ function Doors() {
       l.seg(
         at([0.3, H + 0.75, -1]),
         at([0.3, H + 0.75, -1 + 2 * t]),
+        playback.doorState(i) === 'FAULT' ? '#ff4040' : '#ffffff',
+      );
+    });
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
