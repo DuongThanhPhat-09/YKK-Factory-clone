@@ -923,5 +923,13 @@ export class Fleet {
       list && this.square(this.endOf(body, list.at(-1)!).heading) ? list : null;
     let steps: StepRt[] | null = null;
     let reached: Place | null = null;
+    try {
+      steps = go(bay(v.id), undefined, body) ?? go(bay(v.id));
+      reached = this.reached;
+    } catch (error) {
+      if (!(error instanceof RouteError)) throw error;
+      v.blocked = { note: error.message, retry: Math.floor(this.s.t) + 1 };
+      return;
+    }
   }
 }
