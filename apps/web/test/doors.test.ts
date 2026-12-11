@@ -82,3 +82,4 @@ describe('door walls', () => {
         const pos = geometry.attributes['position']!;
         const idx = geometry.index!;
         const tri = (k: number) => new THREE.Vector3(pos.getX(idx.getX(k)), pos.getY(idx.getX(k)), 0);
+        const top = H + FLOOR_Y - STOREY_BASE;
