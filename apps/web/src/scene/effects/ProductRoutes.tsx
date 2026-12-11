@@ -85,4 +85,8 @@ function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
     return g;
   }, [n]);
   useEffect(() => () => geometry.dispose(), [geometry]);
+  const sources = useMemo(
+    () => net.segments.map((s) => net.hops.filter((h) => s.hops.includes(h.key))),
+    [net],
+  );
 }
