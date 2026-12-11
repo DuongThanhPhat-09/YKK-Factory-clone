@@ -278,4 +278,9 @@ export class SimulationEngine {
     order.splice(first, 0, ...shared.slice(k), ...shared.slice(0, k));
     return order;
   }
+
+  /** Failures, warnings and repairs. Returns a noise value in [-1, 1]. Always draws three numbers. */
+  private updateCondition(def: MachineDef, dt: number): number {
+    const m = this.machine(def.id);
+  }
 }
