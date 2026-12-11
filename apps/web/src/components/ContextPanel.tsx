@@ -250,4 +250,33 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
   const k = useLive((s) => (d ? s.live?.kpis.departments[d.id] : s.live?.kpis.buildings[b.id]));
   const store = useLive((s) => (d ? s.live?.warehouses.find((w) => w.id === d.id) : undefined));
   if (!k) return null;
+  return (
+    <Frame
+      name={d?.name ?? b.name}
+      onClose={() => (d ? setFloor(d.floorId) : overview())}
+      facts={
+        <Facts>
+          {store ? (
+            <Fact label="Stored" value={`${store.occupied}/${store.total}`} />
+          ) : (
+            <Fact label="OEE" value={pct(k.oee, 0)} tone={oeeTone(k.oee)} />
+          )}
+          {store ? (
+            <Fact label="Queue" value={store.queue} />
+          ) : (
+            <Fact label={`${k.unit}/min`} value={num(k.rate, k.rate < 10 ? 1 : 0)} />
+          )}
+          <Fact label="Alarms" value={k.activeAlarms} tone={k.activeAlarms > 0 ? 'crit' : undefined} />
+        </Facts>
+      }
+      actions={
+        !entered && (
+          <Button variant="primary" onClick={() => enter(b.id)}>
+            <DoorOpen size={14} aria-hidden /> Enter
+          </Button>
+        )
+      }
+      details={<ScopeDetails building={building} departmentId={departmentId} />}
+    />
+  );
 }
