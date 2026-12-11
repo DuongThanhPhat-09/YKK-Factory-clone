@@ -352,6 +352,8 @@ function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
   return <mesh geometry={geometry} material={lamp} raycast={noRaycast} />;
 }
 
+/** One door, placed and turned once: only its panels move. */
+function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
   const pick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     if (e.delta < 6) selectDoor(d.id);
