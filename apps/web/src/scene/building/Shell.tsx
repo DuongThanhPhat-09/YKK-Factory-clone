@@ -267,4 +267,27 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     [w / 2, 0, 0, -Math.PI / 2],
     [0, 0, d / 2, Math.PI],
   ];
+  return (
+    <group ref={root}>
+      <mesh position={[0, WALL_H / 2, 0]} material={mats.list} receiveShadow raycast={noRaycast}>
+        <boxGeometry args={[w, WALL_H, d]} />
+      </mesh>
+      {placing.map(([x, y, z, a], i) => (
+        <group
+          key={i}
+          ref={(g) => {
+            sides.current[i] = g;
+          }}
+          position={[x, y, z]}
+          rotation={[0, a, 0]}
+        >
+          <Parts parts={res.walls[i]!} shadows={false} />
+        </group>
+      ))}
+      <group ref={overhead} visible={false}>
+        <Parts parts={res.over.steel} shadows={false} />
+        <Parts parts={res.over.lamps} shadows={false} />
+      </group>
+    </group>
+  );
 }
