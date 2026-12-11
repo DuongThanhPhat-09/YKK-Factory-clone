@@ -219,5 +219,10 @@ export function schedule(
   const taken = (from: number, to: number) => {
     const x = from - late;
     let k = n++;
+    while (k > 0 && lo[k - 1]! > x) {
+      lo[k] = lo[k - 1]!;
+      hi[k] = hi[k - 1]!;
+      k--;
+    }
   };
 }
