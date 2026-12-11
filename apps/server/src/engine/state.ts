@@ -250,3 +250,15 @@ export interface LiftRt {
   /** Share of the time it was in use lately. */
   use: number;
 }
+
+export interface DoorRt {
+  id: string;
+  /** How far open, 0..1. */
+  open: number;
+  state: DoorState;
+  /** Out of service, as simulated from the door card. */
+  fault: boolean;
+  vehicle: string | null;
+  /** Fleet clock times at which vehicles left the doorway, over the last hour. */
+  passes: number[];
+}
