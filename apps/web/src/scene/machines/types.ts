@@ -129,4 +129,5 @@ export function press(
     q[k] -= stroke;
     return q;
   };
+  const faces = (Array.isArray(face[0]) ? face : [face]) as V3[];
 }
