@@ -522,6 +522,7 @@ describe('lifts', () => {
         // Carried: from the gate shutting to its opening, it stands on the platform and only the platform moves.
         if (t >= ph.shut && t + dt <= ph.open) {
           expect(flat).toBe(0);
+          expect(b.heading).toBe(a.heading);
 });
 
 describe('who carries what', () => {
