@@ -42,3 +42,8 @@ export const arcZ = (z: number, cx: number, cy: number, r: number, a0: number, a
     const a = a0 + ((a1 - a0) * i) / n;
     return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, z];
   });
+
+/** Collects primitives and merges them into one vertex-coloured geometry per surface. */
+export class Builder {
+  private parts = new Map<Surface, THREE.BufferGeometry[]>();
+}
