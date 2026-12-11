@@ -16,3 +16,7 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
 }
 
 const stageName = (id: string | null) => STAGES.find((s) => s.id === id)?.name ?? id;
+
+function Chips({ title, list }: { title: string; list: BatchDto[] }) {
+  if (list.length === 0) return null;
+}
