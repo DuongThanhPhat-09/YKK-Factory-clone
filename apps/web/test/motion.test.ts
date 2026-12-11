@@ -80,4 +80,10 @@ describe('press cycle', () => {
   it('feeds material only while the tool is clear', () => {
     for (const p of steps) if (feedStep(p) > 0 && p < 1) expect(pressStroke(p)).toBe(0);
   });
+
+  it('turns a dial one nest per cycle, and holds it under the stroke', () => {
+    for (const p of steps)
+      if (pressStroke(p) > 0) expect(dialAngle(3 + p, 8)).toBeCloseTo((3 * Math.PI) / 4, 9);
+    expect(dialAngle(3.9999, 8)).toBeCloseTo(Math.PI, 3);
+  });
 });
