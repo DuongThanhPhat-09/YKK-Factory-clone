@@ -145,3 +145,10 @@ describe('door leaves', () => {
         expect(now).toBeGreaterThan(was);
         was = now;
       }
+      // Open, the inner edge is past the side of the opening.
+      expect(Math.abs(slidingLeafAt(side, 1)) - SLIDE_LEAF / 2).toBeGreaterThanOrEqual(DOOR_WIDTH / 2);
+    }
+  });
+
+  it('rolling: slats keep their size, run up the guides and wind onto the drum inside the housing', () => {
+    const n = slatsOf(H);
