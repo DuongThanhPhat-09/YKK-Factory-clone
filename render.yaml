@@ -1,5 +1,5 @@
 # Render Blueprint: one web service that serves the app, the API and the live feed.
-# Dashboard > New > Blueprint > choose this repository. See "Deploying to Render" in README.md.
+# Dashboard > New > Blueprint > choose this repository. See "Deploying to Render" in docs/GUIDE.md.
 services:
   - type: web
     name: ykk-factory
