@@ -234,7 +234,8 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
       withLod(lod, () => {
         const doors = [null, doorAt(b, floor, 'west'), doorAt(b, floor, 'east'), doorAt(b, floor, 'south')];
         const lengths = [w, d, d, w];
-          wallParts(d, floor.level + 3, true, doorAt(b, floor, 'west')),
+        return {
+          walls: doors.map((door, i) => wallParts(lengths[i]!, floor.level + [1, 3, 2, 0][i]!, true, door)),
           wallParts(d, floor.level + 2, true, doorAt(b, floor, 'east')),
           wallParts(w, floor.level, true, doorAt(b, floor, 'south')),
         ],
