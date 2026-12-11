@@ -2028,5 +2028,6 @@ export class Fleet {
     const f = this.s.flow;
     if ((f as Partial<typeof f>).clock !== undefined) return;
     f.clock = 0;
+    f.jam = {};
   }
 }
