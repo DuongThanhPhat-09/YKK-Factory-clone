@@ -458,5 +458,6 @@ export class FlowLedger {
     delete this.f.jobs[def.id];
     const out = this.get(job.out);
     const rejected = Math.min(job.qty, roundQty(job.rejected, out.unit));
+    const good = job.qty - rejected;
   }
 }
