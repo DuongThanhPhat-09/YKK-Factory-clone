@@ -75,4 +75,5 @@ interface UiStore {
   focusMachine: (id: string) => void;
   /** Returns the camera to the standard view of whatever is selected. */
   resetView: () => void;
+  clearMachine: () => void;
 }
