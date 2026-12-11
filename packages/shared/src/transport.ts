@@ -74,4 +74,10 @@ const plans = new Map<string, { mode: TransportMode; minutes: number }>();
 export function transportPlan(from: string, to: string): { mode: TransportMode; minutes: number } {
   const key = `${from}>${to}`;
   let plan = plans.get(key);
+  if (!plan) {
+    const mode = transportMode(from, to);
+    const min = 2 * HANDLING_MIN + routeMinutes(transportRoute(from, to), vehicleFor(mode));
+    plan = { mode, minutes: Math.round(min * 4) / 4 };
+    plans.set(key, plan);
+  }
 }
