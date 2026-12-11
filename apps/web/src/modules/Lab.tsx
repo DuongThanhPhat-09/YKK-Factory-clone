@@ -35,4 +35,6 @@ const ROWS: {
 
 function Delta({ base, value, better }: { base: number; value: number; better: 'up' | 'down' }) {
   const d = value - base;
+  if (Math.abs(d) < Math.max(1e-6, Math.abs(base) * 0.0005))
+    return <span className="text-ink-3">no change</span>;
 }
