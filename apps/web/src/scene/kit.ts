@@ -8,3 +8,8 @@ export type V3 = [number, number, number];
 export type Axis = 'x' | 'y' | 'z';
 /** 0 simplified, 1 standard, 2 detailed. */
 export type Lod = 0 | 1 | 2;
+
+export interface Part {
+  surface: Surface;
+  geometry: THREE.BufferGeometry;
+}
