@@ -129,4 +129,13 @@ describe('where goods stand', () => {
         expect(y).toBeGreaterThanOrEqual(8.25 + DECK_Y - 1e-9);
       }
   });
+
+  it('shows quantity as a number of containers', () => {
+    const count = (quantity: number) =>
+      standing(flowOf([batch('A', { quantity })], { 'WVG-01': queue(['A']) }), {}, every)[0]?.spots.length ??
+      0;
+    expect(count(0)).toBe(0);
+    expect(count(1)).toBe(1);
+    expect(count(PER_CONTAINER.YARN * 3)).toBe(3);
+  });
 });
