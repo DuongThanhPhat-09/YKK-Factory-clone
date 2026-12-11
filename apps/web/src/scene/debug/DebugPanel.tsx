@@ -67,6 +67,7 @@ function DoorRows() {
               </tr>
             );
           })}
+        </tbody>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
