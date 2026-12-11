@@ -321,6 +321,8 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
             <Parts parts={parts.leaf} />
           </group>
         ))}
+      </>
+    );
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
     const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
