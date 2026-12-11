@@ -218,4 +218,18 @@ describe('cargo', () => {
     expect(done).toHaveLength(1);
     expect(done[0]!.quantity).toBe(qty);
   });
+
+  it('is carried by the right vehicle, and carts stay in their building', () => {
+    const e = fresh();
+    for (let i = 0; i < 600; i++) {
+      e.step();
+      for (const v of flow(e).vehicles) {
+        const def = fleetById.get(v.id)!;
+        const tr = v.trip && flow(e).transports.find((t) => t.id === v.trip!.tr);
+        if (tr)
+          expect(def.type).toBe(tr.mode === 'YARD' ? 'TUGGER' : tr.mode === 'DOCK' ? 'FORKLIFT' : 'CART');
+        if (def.type === 'CART') expect(placeAt(v.pos).floorId.slice(0, 2)).toBe(def.buildingId);
+      }
+    }
+  });
 });
