@@ -562,4 +562,6 @@ export async function buildApp(
       return { running: runtime.running, speed: runtime.speed, simMinute: runtime.engine.state.t };
     },
   );
+
+  app.get('/api/scenarios', async () => SCENARIOS);
 }
