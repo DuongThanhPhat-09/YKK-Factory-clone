@@ -29,3 +29,5 @@ export interface SeriesDef {
   color?: string;
   dashed?: boolean;
 }
+
+const asNumber = (v: unknown) => (typeof v === 'number' ? v : Number(v));
