@@ -1816,5 +1816,6 @@ export class Fleet {
       if (v.trip || this.cargo.has(v.id)) this.note(v, now);
     }
     this.lastSample = now;
+    this.samples++;
   }
 }
