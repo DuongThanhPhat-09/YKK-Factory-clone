@@ -343,4 +343,5 @@ export function flowStats(e: SimulationEngine, deps: readonly DependencyLive[]):
   const all = Object.values(f.batches);
   const count = (status: string) => all.filter((b) => b.status === status).length;
   const kind = (b: BatchRt) => materialById.get(b.mat)!.kind;
+  const shipping = (b: BatchRt) => b.mat === 'PACKAGED_ZIPPER' && b.at === 'ASRS-03';
 }
