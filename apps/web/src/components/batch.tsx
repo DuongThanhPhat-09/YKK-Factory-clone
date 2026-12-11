@@ -52,3 +52,5 @@ export const EVENT_LABEL: Record<FlowEventType, string> = {
 };
 
 export const productName = (id: string | null) => PRODUCTS.find((p) => p.id === id)?.name ?? 'All';
+export const placeName = (id: string | null) =>
+  id === 'DOCK' ? 'Shipping dock' : id ? (machineById.get(id)?.name ?? id) : '';
