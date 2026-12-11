@@ -4,3 +4,9 @@ import { useState } from 'react';
 import { type FlowMode, useUi } from '../store/ui';
 import { CATEGORY_LEGEND, FlowFilters } from './batch';
 import { IconButton, Segments, Switch, Tip } from './ui';
+
+const MODES: { id: FlowMode; label: string }[] = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'route', label: 'Route' },
+  { id: 'live', label: 'Live' },
+];
