@@ -464,5 +464,6 @@ export class Fleet {
       s += 0.25;
       t = timesAt(step.knots, s)[0];
     }
+    if (t >= step.t1 - b.ramp || (!atOnce && end - s < 0.3)) return whole;
   }
 }
