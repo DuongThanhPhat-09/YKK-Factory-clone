@@ -609,5 +609,13 @@ export class Builder {
   louvre(w: number, h: number, pos: V3): this {
     this.box('dark', '#20262e', [w, h, 0.01], pos);
     const n = Math.max(3, Math.round(h / 0.07));
+    for (const i of range(n))
+      this.box(
+        'metal',
+        '#9aa5b1',
+        [w * 0.96, 0.02, 0.035],
+        [pos[0], pos[1] - h / 2 + ((i + 0.5) * h) / n, pos[2] + 0.015],
+        [0.6, 0, 0],
+      );
   }
 }
