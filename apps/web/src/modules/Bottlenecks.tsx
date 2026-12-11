@@ -74,3 +74,78 @@ function Flags({ b }: { b: BalanceLive }) {
     </span>
   );
 }
+
+/** Supply against demand per department, from the simulation's own counters. */
+function Balance({ list }: { list: BalanceLive[] }) {
+  return (
+    <Card
+      title="Production balance"
+      hint="Per department over the last hour: what it made, what its working machines could make, and what the departments after it could use at their capacity. Inventory is its output still waiting to be used. All figures are simulated."
+    >
+      <div className="overflow-x-auto">
+        <table className="tnum w-full min-w-[760px] text-right text-xs">
+          <thead className="text-ink-3">
+            <tr>
+              {[
+                'Department',
+                'Output',
+                'Capacity',
+                'Can be used',
+                'Inventory',
+                'Buffer',
+                'Waiting',
+                'Runs out',
+                'State',
+              ].map((h) => (
+                <th key={h} className="py-1.5 pl-3 font-medium first:pl-0 first:text-left">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((b) => (
+              <tr key={b.departmentId} className="border-t border-line/60 align-top">
+                <td className="max-w-72 py-1.5 text-left">
+                  <div className="font-medium text-ink">{departmentName(b.departmentId)}</div>
+                  <div className="truncate text-[11px] text-ink-3" title={b.note}>
+                    {b.note}
+                  </div>
+                </td>
+                <td className="py-1.5 pl-3">
+                  {figure(b.outputRate)} <span className="text-ink-3">{b.unit}/min</span>
+                </td>
+                <td className="py-1.5 pl-3">{figure(b.capacity)}</td>
+                <td className="py-1.5 pl-3">{b.demand === null ? '–' : figure(b.demand)}</td>
+                <td className="py-1.5 pl-3">
+                  {num(b.inventory)}{' '}
+                  <span className="text-ink-3">{b.unit === 'mov' ? 'pallets' : b.unit}</span>
+                </td>
+                <td className="w-20 py-1.5 pl-3">
+                  <div className="mb-1">{pct(b.bufferUse, 0)}</div>
+                  <Meter value={b.bufferUse} label={`${departmentName(b.departmentId)} buffer use`} />
+                </td>
+                <td className="py-1.5 pl-3">
+                  {b.starved + b.blocked > 0 ? (
+                    <>
+                      {b.starved + b.blocked}/{b.machines}{' '}
+                      <span className="text-ink-3">{duration(b.waitingMin)}</span>
+                    </>
+                  ) : (
+                    <span className="text-ink-3">None</span>
+                  )}
+                </td>
+                <td className="py-1.5 pl-3">
+                  {b.shortageMin === null ? <span className="text-ink-3">–</span> : duration(b.shortageMin)}
+                </td>
+                <td className="py-1.5 pl-3">
+                  <Flags b={b} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
+  );
+}
