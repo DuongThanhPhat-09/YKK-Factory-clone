@@ -316,3 +316,20 @@ describe('collisions', () => {
     expect(watch(e, 120)).toBe(0);
   });
 });
+
+describe('jams', () => {
+  it('dissolve by themselves, even when every vehicle has stopped where it happened to be', () => {
+    const e = fresh();
+    // What happens when no timetable fits any more.
+    const fleet = e.flow.fleet as unknown as { stopAll(): void };
+    const before = flow(e).vehicles.map((v) => [...v.pos]);
+    fleet.stopAll();
+    expect(flow(e).vehicles.map((v) => v.pos)).toEqual(before);
+    expect(lost(e).length).toBeGreaterThan(5);
+    expect(watch(e, 60)).toBe(0);
+    e.runFor(20);
+    const stuck = flow(e).vehicles.filter((v) => v.status === 'BLOCKED' || v.waited > 15);
+    expect(stuck.map((v) => v.id)).toEqual([]);
+    expect(lost(e).length).toBeLessThan(5);
+  });
+});
