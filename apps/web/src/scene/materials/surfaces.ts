@@ -111,3 +111,8 @@ const web = (key: WebSurface, color: string, rough = ''): Patch => ({
 /** 1 inside a repeating band, fading out before it would alias. */
 const band = (period: number, from: number, to: number) =>
   `(step(${from.toFixed(3)}, fract(vWeb.x / ${period.toFixed(3)})) * step(fract(vWeb.x / ${period.toFixed(3)}), ${to.toFixed(3)}) * clamp(1.4 - fw * 2.5 / ${period.toFixed(3)}, 0., 1.))`;
+
+const TEETH = `
+  float lane = smoothstep(.36, .40, vWeb.y) * (1. - smoothstep(.60, .64, vWeb.y));
+  float tooth = lane * mix(.75, step(.42, fract(vWeb.x / .05)), clamp(1.4 - fw * 2.5 / .05, 0., 1.));
+  diffuseColor.rgb *= 1. - .22 * ${band(0.4, 0, 0.06)} * (1. - lane);`;
