@@ -1284,5 +1284,6 @@ export class Fleet {
       if (wait && !(wait instanceof RouteError)) steps = wait;
     }
     if (!steps) return null;
+    const found = steps;
   }
 }
