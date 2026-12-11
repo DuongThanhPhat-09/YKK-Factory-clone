@@ -1147,5 +1147,6 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     if (!lift) throw new RouteError(`${b.name} has no goods lift`);
     const from = cur.floorId;
     walk(lift.queue);
+    finish(cur);
   };
 }
