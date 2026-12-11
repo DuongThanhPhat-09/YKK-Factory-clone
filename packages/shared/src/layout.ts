@@ -9,3 +9,9 @@ export const RESTRICTED_AREAS: Record<string, { name: string; rect: Rect }[]> = 
   'F3-1': [{ name: 'Shipping dock', rect: { x0: -30, z0: 12, x1: 18, z1: 20 } }],
   'F3-2': [{ name: 'Stair core', rect: { x0: -30, z0: 14.5, x1: -23, z1: 20 } }],
 };
+
+export interface LayoutIssue {
+  machineId: string;
+  kind: 'BOUNDARY' | 'OVERLAP' | 'RESTRICTED';
+  message: string;
+}
