@@ -119,4 +119,13 @@ function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
         scroll.array[i] = (scroll.array[i]! + step) % 3.2;
     scroll.needsUpdate = true;
   });
+  return (
+    <instancedMesh
+      key={n}
+      ref={ref}
+      args={[geometry, lineMaterial, n]}
+      frustumCulled={false}
+      raycast={noRaycast}
+    />
+  );
 }
