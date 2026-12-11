@@ -419,4 +419,25 @@ describe('playback', () => {
       expect(Math.abs(p.vehicles.get(id)!.heading)).toBeGreaterThan(2.9);
     }
   });
+
+  it('stands still while paused and goes on from there, never faster than a little over its speed', () => {
+    const p = ride();
+    run(p, 0, 0.2);
+    const at = { ...p.vehicles.get(id)! };
+    expect(at.x).toBeGreaterThan(1);
+    run(p, 0.2, 3, false);
+    expect(p.vehicles.get(id)).toEqual(at);
+    // News that arrives meanwhile changes nothing on the way.
+    p.receive(message(0.25, 0.25, 0, vehicle(end(corner))), 3);
+    run(p, 3, 0.1, false);
+    expect(p.vehicles.get(id)).toEqual(at);
+    // Going on, it does not hurry to make up for the pause.
+    let time = p.time;
+    for (let t = 3.2; t < 4.2; t += 1 / 60) {
+      p.tick(t, 1 / 60, true);
+      expect(p.time - time).toBeLessThanOrEqual((FASTEST * (1 / 60) * 0.25) / MESSAGE_S + 1e-9);
+      time = p.time;
+    }
+    expect(p.vehicles.get(id)).toMatchObject({ x: corner.position[0], z: corner.position[2] });
+  });
 });
