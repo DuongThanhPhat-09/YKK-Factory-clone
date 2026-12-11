@@ -64,3 +64,4 @@ export function drumReach(height: number): number {
  * wall plane. Out and up of its middle, and its size, square.
  */
 export function rollingHousing(height: number): { x: number; y: number; size: number } {
+  const size = 2 * drumReach(height) + 0.04;
