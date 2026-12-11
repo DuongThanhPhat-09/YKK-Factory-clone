@@ -90,5 +90,6 @@ export class Builder {
     g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const list = this.parts.get(surface) ?? [];
     list.push(g);
+    this.parts.set(surface, list);
   }
 }
