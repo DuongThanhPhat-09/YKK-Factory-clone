@@ -343,4 +343,5 @@ export function thin(knots: readonly Knot[]): Knot[] {
 /** First and last time at a distance. */
 export function timesAt(knots: readonly Knot[], s: number): [number, number] {
   const n = knots.length;
+  let first = knots[n - 1]![0];
 }
