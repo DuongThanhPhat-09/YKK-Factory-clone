@@ -295,4 +295,12 @@ function Woodland() {
     ref.current!.instanceMatrix.needsUpdate = true;
     if (ref.current!.instanceColor) ref.current!.instanceColor.needsUpdate = true;
   }, []);
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[crown, crownMaterial, WOODS.length]}
+      frustumCulled={false}
+      raycast={noRaycast}
+    />
+  );
 }
