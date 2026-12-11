@@ -119,4 +119,12 @@ export default function Dashboard() {
     4000,
   );
   const k = data?.kpis;
+
+  const show3d = () => {
+    if (scope.type === 'building') ui.selectBuilding(scope.id as 'F1' | 'F2' | 'F3');
+    else if (scope.type === 'department') ui.selectDepartment(scope.id);
+    else if (scope.type === 'machine') ui.selectMachine(scope.id);
+    else if (scope.type === 'line') ui.selectDepartment(LINES.find((l) => l.id === scope.id)!.departmentId);
+    else ui.overview();
+  };
 }
