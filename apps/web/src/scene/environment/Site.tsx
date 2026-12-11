@@ -280,4 +280,19 @@ const WOODS = (() => {
 function Woodland() {
   const ref = useRef<THREE.InstancedMesh>(null);
   const crown = useMemo(() => crownGeometry(1, 3), []);
+  useEffect(() => {
+    const o = new THREE.Object3D();
+    const c = new THREE.Color();
+    const r = seeded(5);
+    WOODS.forEach(([x, z, s], i) => {
+      o.position.set(x, s * 1.5, z);
+      o.rotation.set(0, i, 0);
+      o.scale.set(s * 1.5, s * (1.3 + r() * 0.5), s * 1.5);
+      o.updateMatrix();
+      ref.current!.setMatrixAt(i, o.matrix);
+      ref.current!.setColorAt(i, c.setHSL(0.26 + r() * 0.06, 0.42, 0.085 + r() * 0.045));
+    });
+    ref.current!.instanceMatrix.needsUpdate = true;
+    if (ref.current!.instanceColor) ref.current!.instanceColor.needsUpdate = true;
+  }, []);
 }
