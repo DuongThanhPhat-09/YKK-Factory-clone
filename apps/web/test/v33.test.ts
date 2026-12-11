@@ -13,4 +13,17 @@ describe('labels', () => {
     z,
     depth,
   });
+
+  it('never cover a panel, even partly, nor come closer to it than a margin', () => {
+    const panel = { x0: 400, y0: 0, x1: 700, y1: 600 };
+    const shown = placeLabels(
+      [
+        label('in', 500, 100),
+        label('edge', 400 - 40 - PANEL_MARGIN + 1, 100),
+        label('clear', 400 - 40 - PANEL_MARGIN - 1, 300),
+      ],
+      [panel],
+    );
+    expect([...shown]).toEqual(['clear']);
+  });
 });
