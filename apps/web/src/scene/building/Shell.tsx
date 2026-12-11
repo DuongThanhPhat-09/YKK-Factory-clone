@@ -40,7 +40,7 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
   const h = len / 2;
   const door = doorway?.at ?? null;
   const reach = doorway?.kind === 'SLIDING' ? SLIDE_TRAVEL + SLIDE_LEAF + 0.2 : DOOR_WIDTH / 2 + 0.3;
-    door === null || Math.abs(x - door) > DOOR_WIDTH / 2 + 0.3 + half;
+  const clear = (x: number, half: number) => door === null || Math.abs(x - door) > reach + half;
   /** Runs along the wall, except across the doorway. */
   const run = (color: string, y: number, z: number, hh: number, t: number) => {
     const spans: [number, number][] =
