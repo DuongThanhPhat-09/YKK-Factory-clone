@@ -7,3 +7,5 @@ import { footprintRect } from './layout';
 import { buildingById, BUILDINGS, machineById, MACHINES, PROFILES } from './plant';
 import type { BuildingId, MachinePlacement, Rect } from './types';
 import { BAY_PITCH, FLEET, VEHICLES } from './vehicles';
+
+export type Point2 = [number, number];
