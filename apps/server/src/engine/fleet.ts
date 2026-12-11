@@ -1386,5 +1386,6 @@ export class Fleet {
       }
     }
     if (this.past) return;
+    if (this.s.tick % 4 === 0) this.reassign();
   }
 }
