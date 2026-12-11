@@ -48,3 +48,4 @@ export const simRunning = (): boolean => {
 export const simSpeed = (): number => useLive.getState().live?.speed ?? 1;
 
 const POINTS = 180;
+let known: Set<string> | null = null;
