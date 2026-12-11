@@ -108,3 +108,6 @@ const web = (key: WebSurface, color: string, rough = ''): Patch => ({
   color: `float fw = max(fwidth(vWeb.x), 1e-4);\n${color}`,
   rough,
 });
+/** 1 inside a repeating band, fading out before it would alias. */
+const band = (period: number, from: number, to: number) =>
+  `(step(${from.toFixed(3)}, fract(vWeb.x / ${period.toFixed(3)})) * step(fract(vWeb.x / ${period.toFixed(3)}), ${to.toFixed(3)}) * clamp(1.4 - fw * 2.5 / ${period.toFixed(3)}, 0., 1.))`;
