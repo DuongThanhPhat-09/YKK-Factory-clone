@@ -426,5 +426,7 @@ export class SimulationEngine {
       }
     }
     rt.arrivals = rt.arrivals.filter((a) => a.pallets > 0);
+
+    const candidates = this.warehouseCandidates(w, rt);
   }
 }
