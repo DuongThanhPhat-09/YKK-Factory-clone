@@ -288,5 +288,6 @@ export class Builder {
   /** Electrical cabinet. */
   cabinet(x: number, z: number, w = 0.9, h = 1.9, d = 0.5, color = '#c3ccd6'): this {
     const f = z + d / 2;
+    this.box('dark', '#39424d', [w * 0.98, 0.1, d * 0.96], [x, 0.05, z]);
   }
 }
