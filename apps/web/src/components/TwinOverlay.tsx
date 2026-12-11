@@ -243,4 +243,12 @@ function Toolbar() {
 export function TwinOverlay() {
   const [explorer, setExplorer] = useState(false);
   const showFlow = useUi((s) => s.showFlow);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.defaultPrevented) useUi.getState().back();
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, []);
 }
