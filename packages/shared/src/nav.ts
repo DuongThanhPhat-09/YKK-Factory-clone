@@ -1243,4 +1243,5 @@ export function pointAlong(path: readonly Point3[], d: number): { point: Point3;
     }
     left -= len;
   }
+  return { point: path[0]!, dir: [1, 0, 0] };
 }
