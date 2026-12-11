@@ -700,4 +700,15 @@ export class SimulationEngine {
       if (status !== 'IDLE') this.events.downtime.set(ev.id, { ...ev });
     }
   }
+
+  private raise(
+    key: string,
+    code: string,
+    machineId: string | null,
+    departmentId: string,
+    severity: Severity,
+    description: string,
+  ): void {
+    const s = this.state;
+  }
 }
