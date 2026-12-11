@@ -787,5 +787,6 @@ export class SimulationEngine {
       m.health = Math.min(100, m.health + 6);
     }
     m.fault = null;
+    m.until = null;
   }
 }
