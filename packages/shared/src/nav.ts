@@ -1103,4 +1103,5 @@ const localRounds = (floorId: string, list: RouteOptions['avoid'] = []): Round[]
 
 function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, options: RouteOptions): Route {
   const legs: RouteLeg[] = [];
+  let line: Point2[] = [];
 }
