@@ -1213,5 +1213,6 @@ export class Fleet {
     if (door.fault) door.state = 'FAULT';
     // Back in service: it closes unless somebody comes (see runDoors).
     else door.state = door.open > 0 ? 'CLOSING' : 'CLOSED';
+    return true;
   }
 }
