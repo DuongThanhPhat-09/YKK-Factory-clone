@@ -23,3 +23,6 @@ export const LANES = [
   { from: 24, to: 38 },
 ] as const;
 export const LANE = { z: LANE_Z, width: 3.4, roof: 4.6 } as const;
+
+/** Height at which lines are drawn above the floor. */
+const ABOVE = 0.6;
