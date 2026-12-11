@@ -855,3 +855,12 @@ export function obstacleAt(
 ): string | null {
   return planOf(floorId, places).obstacles.find((o) => holds(grow(o.rect, margin), x, z))?.name ?? null;
 }
+
+// ------------------------------------------------------------------ routes
+
+/** A place a vehicle can be. Floor-local, or scene coordinates in the yard. */
+export interface Place {
+  floorId: string;
+  x: number;
+  z: number;
+}
