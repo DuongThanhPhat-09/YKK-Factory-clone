@@ -129,4 +129,5 @@ function Toasts() {
 export function App() {
   const module = useUi((s) => s.module);
   const ready = useLive((s) => s.live !== null);
+  const lost = useLive((s) => s.connection === 'lost');
 }
