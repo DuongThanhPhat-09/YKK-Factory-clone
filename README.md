@@ -50,3 +50,12 @@ The 3D view takes most of the screen. Five items on the left lead everywhere els
 5. Watch its rate drop to zero and its OEE fall. Buffers hide a short stop from downstream departments; a longer one reaches them.
 6. Open **More > Alarms** and press **Locate** to return to the machine.
 7. Press **Recover** on the card. Production resumes and the alarm resolves. **Esc** closes the details, then the card.
+
+### Following the material
+
+1. Press **Material flow** in the toolbar at the bottom, then **Live**. The buildings open up and show every batch on the move.
+2. Open **Production > Batches** and filter by material. Select a batch, then **Locate**.
+3. Click any goods in the scene to see what they are, where they came from and where they go next. The batch page draws the whole family tree.
+4. Use **More > Simulation Lab** to run *Weaving Machine Failure* live with six machines, at 5x. Watch **Production > Stock**: the stocks behind weaving drain one after another, and the departments that rely on them stop in turn.
+5. Switch on **Bottlenecks** in the toolbar to see which stages hold up production and why.
+6. Stop the scenario and watch the stocks fill again.
