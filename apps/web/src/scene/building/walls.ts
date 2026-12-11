@@ -63,3 +63,15 @@ export function alongFace(side: keyof ReturnType<typeof FACES_OUT>, dx: number, 
   if (side === 'south') return dx;
   if (side === 'north') return -dx;
   if (side === 'east') return -dz;
+  return dz;
+}
+
+/**
+ * The cladding of one storey: four walls and the top, facing out. On the ground floor the walls have real openings
+ * where the doors are, so that a vehicle drives through the wall, not into it.
+ */
+export function storeyFaces(
+  b: BuildingDef,
+  level: number,
+): {
+  geometry: THREE.BufferGeometry;
