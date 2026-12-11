@@ -271,3 +271,11 @@ class GoodsField {
     }
   }
 }
+
+/** Places `obj`, at its natural size. */
+function pose(x: number, y: number, z: number, yaw: number, pitch: number): void {
+  obj.position.set(x, y, z);
+  obj.rotation.set(0, yaw, pitch);
+  obj.scale.setScalar(1);
+  obj.updateMatrix();
+}
