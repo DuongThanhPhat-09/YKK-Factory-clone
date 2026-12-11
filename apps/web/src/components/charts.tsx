@@ -110,5 +110,14 @@ export function TimeChart<T extends { t: number }>({
     );
   const axes: ReactNode = [
     <CartesianGrid key="g" stroke={GRID} vertical={false} />,
+    <XAxis
+      key="x"
+      dataKey="t"
+      type="number"
+      domain={['dataMin', 'dataMax']}
+      tickFormatter={(v: number) => time(v).replace(/^D\d+ /, '')}
+      {...AXIS}
+      minTickGap={42}
+    />,
   ];
 }
