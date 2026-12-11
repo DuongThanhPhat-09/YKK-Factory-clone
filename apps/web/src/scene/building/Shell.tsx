@@ -207,4 +207,18 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
   const root = useRef<THREE.Group>(null);
   const sides = useRef<(THREE.Group | null)[]>([]);
   const overhead = useRef<THREE.Group>(null);
+
+  const res = useMemo(
+    () =>
+      withLod(lod, () => ({
+        walls: [
+          wallParts(w, floor.level + 1, true, null),
+          wallParts(d, floor.level + 3, true, doorAt(b, floor, 'west')),
+          wallParts(d, floor.level + 2, true, doorAt(b, floor, 'east')),
+          wallParts(w, floor.level, true, doorAt(b, floor, 'south')),
+        ],
+        over: overheadParts(w, d),
+      })),
+    [b, w, d, floor, lod],
+  );
 }
