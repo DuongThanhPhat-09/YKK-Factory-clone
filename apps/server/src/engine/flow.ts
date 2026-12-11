@@ -286,4 +286,13 @@ export class FlowLedger {
   room(buffer: string): number {
     return Math.max(0, bufferById.get(buffer)!.capacity - this.level(buffer) - this.pending(buffer));
   }
+
+  /**
+   * Takes stock out of a buffer, oldest batch first, starting with the batches that wait at this machine. Fails
+   * as a whole when there is not enough, so stock never becomes negative.
+   */
+  private take(buffer: string, qty: number, machineId: string): Taken[] {
+    if (this.level(buffer) < qty - EPS)
+      throw new Error(`Not enough ${buffer}: ${this.level(buffer)} < ${qty}`);
+  }
 }
