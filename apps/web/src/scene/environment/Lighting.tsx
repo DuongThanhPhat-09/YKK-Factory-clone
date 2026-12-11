@@ -13,3 +13,12 @@ void main(){
   vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.);
   gl_Position = p.xyww;
 }`;
+const SKY_FRAGMENT = `varying vec3 vDir;
+uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGround;
+void main(){
+  float h = normalize(vDir).y;
+  vec3 c = mix(uHorizon, uTop, pow(clamp(h * 1.6, 0., 1.), .65));
+  c = mix(c, uGround, smoothstep(0., -.16, h));
+  gl_FragColor = vec4(c, 1.);
+  #include <colorspace_fragment>
+}`;
