@@ -81,3 +81,4 @@ describe('door walls', () => {
         // No triangle of the wall covers any point of the doorway.
         const pos = geometry.attributes['position']!;
         const idx = geometry.index!;
+        const tri = (k: number) => new THREE.Vector3(pos.getX(idx.getX(k)), pos.getY(idx.getX(k)), 0);
