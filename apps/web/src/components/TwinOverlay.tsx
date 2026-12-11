@@ -30,3 +30,8 @@ import { ContextPanel } from './ContextPanel';
 import { Explorer } from './Explorer';
 import { MaterialFlow } from './MaterialFlow';
 import { Choices, IconButton, Popover, STATUS, StatusIcon, Tip, title } from './ui';
+
+/** Where one is, and the way to somewhere else. */
+function Location({ explorer, setExplorer }: { explorer: boolean; setExplorer: (on: boolean) => void }) {
+  const { building, entered, floorId, departmentId, machineId, overview, selectBuilding, leave } = useUi();
+}
