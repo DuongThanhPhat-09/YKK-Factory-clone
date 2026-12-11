@@ -506,4 +506,5 @@ function buildGrid(
       grid.openZone[id * 4 + d] = grid.openZone[next * 4 + d + 2] = zone;
     }
   }
+  return grid;
 }
