@@ -45,3 +45,4 @@ const child = new THREE.Matrix4();
 const local = new THREE.Matrix4();
 const vehicleMatrix = new THREE.Matrix4();
 const point = new THREE.Vector3();
+const tint = new THREE.Color();
