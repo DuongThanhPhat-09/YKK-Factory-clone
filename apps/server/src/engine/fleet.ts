@@ -1916,4 +1916,36 @@ export class Fleet {
       t1: round4(step.t1),
     };
   }
+
+  live(): VehicleLive[] {
+    return this.all.map((v) => {
+      const tr = v.trip ? this.transport(v) : null;
+      const trip = v.trip ? this.trip(v) : null;
+      const batch = tr ? this.flow.get(tr.batch) : null;
+      const step = v.steps.find((x) => x.t1 > this.clock);
+      const loading = step?.kind === 'work' && step.what === 'LOAD' && step.t0 <= this.clock;
+      return {
+        id: v.id,
+        type: fleetById.get(v.id)!.type,
+        status: v.status,
+        note: v.note,
+        floorId: placeNow(v).floorId,
+        position: [round2(v.pos[0]), round3(v.pos[1]), round2(v.pos[2])],
+        heading: round2(v.heading),
+        speed: round2(v.speed),
+        motion: this.motion(v),
+        cargo: this.cargoOf(v),
+        goal: step?.goal ?? null,
+        from: tr?.from ?? null,
+        to: tr?.to ?? null,
+        transportId: tr?.id ?? null,
+        batchId: batch?.id ?? null,
+        material: batch?.mat ?? null,
+        product: batch?.prod ?? null,
+        containers: trip && (trip.state === 'LOADED' || loading) ? trip.n : 0,
+        aboard: round2(this.aboard(v)),
+        unloading: trip?.state === 'LOADED',
+      };
+    });
+  }
 }
