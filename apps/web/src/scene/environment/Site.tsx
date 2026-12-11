@@ -456,4 +456,5 @@ export function Site() {
     groundMaterial.map = groundTexture();
     groundMaterial.needsUpdate = true;
   }, []);
+  const parts = useMemo(surroundings, []);
 }
