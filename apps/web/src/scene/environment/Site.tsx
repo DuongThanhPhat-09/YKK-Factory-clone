@@ -159,3 +159,8 @@ const trees = (() => {
   for (let x = -140; x <= 140; x += 9) if (Math.abs(x - 6) > 18) put(x, 73.5);
   return list;
 })();
+
+/** Several overlapping lobes with rough surfaces read as foliage; a single ball does not. */
+function crownGeometry(detail: number, count = 5): THREE.BufferGeometry {
+  const r = seeded(3);
+}
