@@ -9,7 +9,7 @@ import { Exterior } from './building/Exterior';
 import { Doors } from './building/Doors';
 import { Lifts } from './building/Logistics';
 import { CameraRig } from './camera/CameraRig';
-import { DEBUG } from './debug/store';
+import { DEBUG, useDebug } from './debug/store';
 import { Lighting } from './environment/Lighting';
 import { Site } from './environment/Site';
 import { FlowFocus } from './flow/FlowFocus';
