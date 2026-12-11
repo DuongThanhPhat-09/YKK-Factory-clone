@@ -133,3 +133,23 @@ const DOOR_TIMES: Record<DoorKind, { openMin: number; closeMin: number }> = {
   SECTIONAL: { openMin: 0.15, closeMin: 0.17 },
 };
 const SIDE_NAMES = { west: 'West', east: 'East', south: 'South' } as const;
+const door = (
+  buildingId: BuildingId,
+  side: DoorDef['side'],
+  x: number,
+  z: number,
+  kind: DoorKind,
+  connects: string,
+): DoorDef => ({
+  id: `${buildingId}-${side[0]!.toUpperCase()}`,
+  name: `${buildingId} ${SIDE_NAMES[side]} Door`,
+  buildingId,
+  side,
+  x,
+  z,
+  kind,
+  height: DOOR_HEIGHT,
+  ...DOOR_TIMES[kind],
+  holdMin: 0.08,
+  connects,
+});
