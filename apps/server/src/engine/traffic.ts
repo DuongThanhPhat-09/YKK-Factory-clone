@@ -194,3 +194,19 @@ interface Window {
   /** Window of the point before. */
   back: number;
 }
+
+/**
+ * The earliest times at which a vehicle can be at the points of its way, such that it meets nobody. It waits as close
+ * to what it waits for as it may. Null if somebody stands in the way for good; `reach` is then the last point at which it
+ * could stay.
+ */
+export function schedule(
+  table: Timetable,
+  v: number,
+  poses: readonly Pose[],
+  start: number,
+  pad: number,
+  reach?: { pose: number },
+): { arrive: number[]; leave: number[] } | null {
+  const windows: Window[][] = [];
+}
