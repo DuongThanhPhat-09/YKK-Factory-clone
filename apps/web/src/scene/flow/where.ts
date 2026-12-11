@@ -85,3 +85,12 @@ export function matches(
 /** Containers on one stand: along, across, and on top of each other. */
 const STACK = [2, 2, 4] as const;
 export const STAND_CAPACITY = STACK[0] * STACK[1] * STACK[2];
+
+/** Place `i` on a stand, in the scene. */
+export function onStand(machineId: string, k: number, i: number, places: PlacementMap): Point3 {
+  const m = machineById.get(machineId)!;
+  const [bx, bz] = buildingById.get(m.buildingId)!.position;
+  const [x, z] = standSpot(machineId, k, places);
+  const [dx, dy, dz] = stackSpot(i, STACK);
+  return [bx + x + dx, floorY(m.buildingId, m.floorId) + DECK_Y + dy, bz + z + dz];
+}
