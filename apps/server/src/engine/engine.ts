@@ -433,5 +433,6 @@ export class SimulationEngine {
     if (m.status === 'FAULT' || m.status === 'MAINTENANCE' || m.status === 'OFFLINE') return;
 
     let slow = m.status === 'WARNING' ? 1.4 : 1;
+    for (const mod of s.mods) if (mod.kind === 'crane' && mod.warehouseId === w.id) slow *= mod.factor;
   }
 }
