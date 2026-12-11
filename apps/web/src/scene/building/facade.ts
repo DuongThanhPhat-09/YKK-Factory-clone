@@ -40,6 +40,7 @@ function gapsOf(b: BuildingDef, level: number, side: WallSide, room = 0): [numbe
 /** Parts of the stretch from -half to half that are not in a gap. */
 function spans(half: number, gaps: readonly [number, number][]): [number, number][] {
   const out: [number, number][] = [];
+  let from = -half;
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
