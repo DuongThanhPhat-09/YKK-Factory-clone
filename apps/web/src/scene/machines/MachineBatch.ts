@@ -13,3 +13,9 @@ const world = new THREE.Matrix4();
 const noRaycast = () => null;
 const gaugeGeometry = new THREE.BoxGeometry(0.13, 1, 0.02).translate(0, 0.5, 0);
 const gaugeMaterial = new THREE.MeshBasicMaterial({ color: '#e0589a', toneMapped: false });
+
+/** Stable pseudo-random value in -0.5..0.5 for copy `i`. */
+const spread = (i: number) => {
+  const v = Math.sin((i + 1) * 12.9898) * 43758.5453;
+  return v - Math.floor(v) - 0.5;
+};
