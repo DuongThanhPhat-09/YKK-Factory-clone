@@ -33,3 +33,5 @@ import {
   SLAT,
   slatsOf,
   slidingLeafAt,
+  trackAt,
+} from '../src/scene/building/doorMotion';
