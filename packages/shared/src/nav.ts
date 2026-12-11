@@ -692,5 +692,6 @@ function search(
       }
       return true;
     };
+    return out.filter(clear).slice(0, 12);
   };
 }
