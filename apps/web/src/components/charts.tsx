@@ -143,5 +143,14 @@ export function TimeChart<T extends { t: number }>({
         />
       )}
     />,
+    limit ? (
+      <ReferenceLine
+        key="l"
+        y={limit.y}
+        stroke="#f59e0b"
+        strokeDasharray="4 4"
+        label={{ value: limit.label, fill: '#9fb0c8', fontSize: 10, position: 'insideTopRight' }}
+      />
+    ) : null,
   ];
 }
