@@ -426,5 +426,6 @@ export class FlowLedger {
     }
     this.log('PROCESS_STARTED', { machineId: def.id, batch: out, related: inputs.map((i) => i.batch) });
     this.saveJob(def, stage, job, 'PROCESSING', qty);
+    return job;
   }
 }
