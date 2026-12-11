@@ -120,3 +120,6 @@ export function placeLabels(labels: Candidate[], panels: Box[]): Set<string> {
   }
   return shown;
 }
+
+/** How often panel outlines and label sizes are read again: reading layout every frame is costly. */
+const MEASURE_MS = 250;
