@@ -176,8 +176,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
       b.box('dark', '#20262e', [0.19, 0.1, 0.19], [x, g + 0.78, z + s * 0.25]);
     }
   }
-  // lintel and the radar that detects vehicles, on both faces
-  b.body('#59636f', [0.7, 0.32, W + 0.6], [-0.05, top + 0.16, 0], 0.04);
+  for (const x of [FRAME_OUT + 0.07, -0.55]) {
   for (const x of [0.33, -0.43]) {
     b.box('dark', '#1b2129', [0.14, 0.1, 0.22], [x, top - 0.05, 0], [0, 0, Math.sign(x) * -0.5]);
     b.box(
