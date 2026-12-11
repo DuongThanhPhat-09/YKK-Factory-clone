@@ -157,3 +157,5 @@ const wallX = (id: BuildingId, s: -1 | 1) => {
   const b = buildingById.get(id)!;
   return b.position[0] + (s * b.width) / 2;
 };
+/** Middle of the shipping door, floor-local. */
+const DOCK_DOOR_X = -2;
