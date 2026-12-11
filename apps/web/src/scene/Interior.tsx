@@ -41,4 +41,5 @@ function DepartmentLabel({ id }: { id: string }) {
 /** One open floor of a building. */
 export function Interior({ floor }: { floor: FloorDef }) {
   const b = buildingById.get(floor.buildingId)!;
+  const y = (floor.level - 1) * b.floorHeight;
 }
