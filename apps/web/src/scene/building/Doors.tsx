@@ -33,6 +33,7 @@ import {
   slatsOf,
   slidingLeafAt,
   TRACK_R,
+  trackAt,
 
 /**
  * Automatic doors. How far each is open comes from the server, for the moment the vehicles are shown at, so a door is
