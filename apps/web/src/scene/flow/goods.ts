@@ -66,4 +66,5 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     b.box('fabric', '#e4eef5', [L - 0.05, 0.03, W - 0.05], [0, H - 0.05, 0]);
   },
   COIL_ELEMENTS: (b) => rolls(b, '#39424d', '#cfe6ef', '#aab4bf'),
+  VISLON_ELEMENTS: (b) => rolls(b, '#3f7f73', '#e9f5f0', '#aab4bf'),
 };
