@@ -96,4 +96,32 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       });
     }
   }
+
+  // 3. Bottlenecks: a nearly full buffer in front of a working stage that cannot keep up.
+  for (const stage of STAGES) {
+    const ms = MACHINES.filter((m) => m.stageId === stage.id);
+    const running = ms.filter((m) => ['RUNNING', 'WARNING'].includes(engine.machine(m.id).status));
+    for (const input of stage.recipes[0]!.inputs) {
+      const b = bufferById.get(input.buffer)!;
+      const fedByStage = STAGES.some((x) => x.recipes.some((r) => r.output === b.id));
+      const fill = safeDiv(s.buffers[b.id]!, b.capacity);
+      const down = ms.length - running.length;
+      if (fedByStage && fill > 0.9 && down > 0) {
+        const upstream = STAGES.find((x) => x.recipes.some((r) => r.output === b.id))!;
+        add({
+          rule: 'bottleneck',
+          title: `Bottleneck at ${stage.name}`,
+          severity: running.length === 0 ? 'CRITICAL' : 'WARNING',
+          machineIds: ms.filter((m) => !running.includes(m)).map((m) => m.id),
+          departmentId: ms[0]!.departmentId,
+          evidence: [
+            `${b.name} buffer ${pct(fill)} full`,
+            `${running.length} of ${ms.length} ${stage.name} machines running`,
+          ],
+          possibleCause: `${stage.name} capacity is below what ${upstream.name} supplies.`,
+          suggestion: `Restore ${stage.name} capacity before increasing ${upstream.name} output.`,
+        });
+      }
+    }
+  }
 }
