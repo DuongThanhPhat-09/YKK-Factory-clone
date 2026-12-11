@@ -710,4 +710,14 @@ export class Fleet {
     }
     return found;
   }
+
+  /** Vehicles that stand where they do not belong, as something to drive around. */
+  private standing(v: VehicleRt): Round[] {
+    return this.all.flatMap((u) => {
+      if (u === v || (u.steps.length > 0 && u.steps.at(-1)!.goal === 'HOME') || this.atHome(u)) return [];
+      const [x, y, z] = u.steps.length > 0 ? this.endOf(this.bodies.get(u.id)!, u.steps.at(-1)!).at : u.pos;
+      if (Math.hypot(x - v.pos[0], z - v.pos[2]) < 1.5) return [];
+      return [{ x, z, r: this.bodies.get(u.id)!.half + this.bodies.get(v.id)!.r + 0.1, level: levelOf(y) }];
+    });
+  }
 }
