@@ -455,4 +455,33 @@ function WarehouseSummary({ id }: { id: string }) {
   const w = useLive((s) => s.live?.warehouses.find((x) => x.id === id));
   const def = warehouseById.get(id)!;
   if (!w) return null;
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-2">
+        <Stat label="Stored" value={`${w.occupied} / ${w.total}`} />
+        <Stat label="Queue" value={w.queue} tone={w.queue >= 5 ? 'warn' : undefined} />
+        <Stat label="In today" value={w.inboundToday} />
+        <Stat label="Out today" value={w.outboundToday} />
+      </div>
+      <div className="space-y-2">
+        {def.items.map((item, i) => {
+          const x = w.items[i]!;
+          return (
+            <div key={item.id}>
+              <div className="mb-1 flex justify-between text-xs">
+                <span className="flex items-center gap-1.5 text-ink-2">
+                  <i className="size-2 rounded-sm" style={{ background: item.color }} />
+                  {item.name}
+                </span>
+                <span className="tnum">
+                  {num(x.quantity)} {item.unit}
+                </span>
+              </div>
+              <Meter value={x.pallets / item.maxPallets} color={item.color} label={item.name} />
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
 }
