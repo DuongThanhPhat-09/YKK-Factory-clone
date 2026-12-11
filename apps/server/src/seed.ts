@@ -1,3 +1,5 @@
 /** Rebuilds the demonstration database: plant structure plus one simulated day of history. */
 import { createDb, seedStructure } from './db';
 import { HISTORY_MIN, Runtime } from './runtime';
+
+process.env['DATABASE_URL'] ??= 'file:./twin.db';
