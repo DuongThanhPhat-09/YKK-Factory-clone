@@ -378,4 +378,5 @@ export interface TransportLive {
   /** Machine ids; "DOCK" for the shipping dock. */
   from: string;
   to: string;
+  mode: TransportMode;
 }
