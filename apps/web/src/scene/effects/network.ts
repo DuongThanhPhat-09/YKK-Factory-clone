@@ -174,4 +174,8 @@ export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
     if (!list.includes(port)) list.push(port);
     ports.set(dept, list);
   };
+  for (const [key, h] of raw) {
+    reserve(h.from, outPort(key, h));
+    reserve(h.to, `in:${key}`);
+  }
 }
