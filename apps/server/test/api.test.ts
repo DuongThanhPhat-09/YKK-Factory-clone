@@ -25,3 +25,21 @@ const url = `file:${join(dir, 'test.db').replaceAll('\\', '/')}`;
 let db: Db;
 let runtime: Runtime;
 let app: FastifyInstance;
+
+beforeAll(async () => {
+  execSync('node prisma/migrate.mjs', {
+    cwd: fileURLToPath(new URL('..', import.meta.url)),
+    env: { ...process.env, DATABASE_URL: url },
+    stdio: 'pipe',
+  });
+  db = createDb(url);
+  runtime = new Runtime(db, (m, e) => {
+    throw new Error(`${m}: ${String(e)}`);
+  });
+  await runtime.init();
+  app = await buildApp(runtime);
+  for (const [id, m] of Object.entries(runtime.engine.state.machines)) {
+    if (!['RUNNING', 'IDLE'].includes(m.status)) runtime.engine.recoverMachine(id);
+  }
+  await runtime.commit();
+});
