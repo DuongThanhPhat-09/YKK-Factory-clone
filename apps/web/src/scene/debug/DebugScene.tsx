@@ -81,4 +81,5 @@ function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
 function Still() {
   const on = useDebug((s) => s.on);
   const floorId = useUi((s) => (s.entered ? s.floorId : null));
+  const placements = useLive((s) => s.placements);
 }
