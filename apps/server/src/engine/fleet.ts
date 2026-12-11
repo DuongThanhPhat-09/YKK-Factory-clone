@@ -1569,5 +1569,12 @@ export class Fleet {
    */
   private stopAll(): void {
     const out = new Map<VehicleRt, StepRt[]>();
+    for (const v of this.all) {
+      this.giveUp(v);
+      const later = this.startFor(v).steps;
+      v.steps = this.startFor(v, true).steps;
+      if ((later.at(-1)?.t1 ?? 0) > (v.steps.at(-1)?.t1 ?? 0) + 1e-9) out.set(v, later);
+      this.hold(v);
+    }
   }
 }
