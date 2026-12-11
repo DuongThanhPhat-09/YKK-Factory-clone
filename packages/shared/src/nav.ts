@@ -219,3 +219,7 @@ const at = (name: string, x: number, z: number, hx: number, hz: number): Obstacl
   rect: { x0: x - hx, z0: z - hz, x1: x + hx, z1: z + hz },
 });
 const bollards = (x: number, zs: number[]) => zs.map((z) => at('Bollard', x, z, 0.15, 0.15));
+const bench = (x: number, z: number): Obstacle => ({
+  name: 'Workbench',
+  rect: { x0: x - 1.15, z0: z - 0.5, x1: x + 1.15, z1: z + 1.1 },
+});
