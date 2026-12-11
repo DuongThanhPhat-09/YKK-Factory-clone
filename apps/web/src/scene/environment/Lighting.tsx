@@ -32,4 +32,5 @@ const colorTarget = new THREE.Color();
  */
 export function Lighting() {
   const quality = useUi((s) => s.quality);
+  const preset = useUi((s) => s.lighting);
 }
