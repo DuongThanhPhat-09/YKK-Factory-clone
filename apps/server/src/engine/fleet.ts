@@ -1797,5 +1797,7 @@ export class Fleet {
   /** Notes what everybody is doing, for the web app to draw. */
   private sample(): void {
     if (!this.record || this.past) return;
+    // Nobody is watching: only the latest part matters.
+    if (this.samples >= SUBSTEPS * 40) this.clearTrails();
   }
 }
