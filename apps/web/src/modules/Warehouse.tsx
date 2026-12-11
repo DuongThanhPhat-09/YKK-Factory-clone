@@ -52,4 +52,5 @@ export default function Warehouse() {
   const selectDepartment = useUi((s) => s.selectDepartment);
   const def = warehouseById.get(id)!;
   if (!w) return <Page title="Storage" />;
+  const qty = w.items.reduce((n, i) => n + i.pallets, 0);
 }
