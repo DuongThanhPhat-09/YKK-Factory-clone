@@ -249,4 +249,5 @@ function Lift({ def }: { def: LiftDef }) {
       g.position.y += Math.sign(gap) * Math.min(Math.abs(gap), dt * 6);
     });
   });
+  if (!floorId && !xray) return null;
 }
