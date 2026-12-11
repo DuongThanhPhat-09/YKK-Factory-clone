@@ -231,3 +231,10 @@ export function stepPose(step: MotionStep, t: number, body: MotionBody, out: Spo
     }
   }
 }
+
+/** The piece that applies at a time: the last one that has begun, or else the first. */
+export function pieceAt(pieces: readonly MotionPiece[], t: number): MotionPiece | null {
+  let found: MotionPiece | null = pieces[0] ?? null;
+  for (const p of pieces) if (p.from <= t + 1e-9) found = p;
+  return found;
+}
