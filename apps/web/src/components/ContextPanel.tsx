@@ -182,3 +182,8 @@ function MachineCard({ id }: { id: string }) {
     />
   );
 }
+
+/** An automatic door: what it is doing, and where it leads. Its fault is simulated, and affects nothing real. */
+function DoorCard({ id }: { id: string }) {
+  const def = doorById.get(id)!;
+}
