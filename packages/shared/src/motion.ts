@@ -181,4 +181,5 @@ export function liftRide(
   }
   const k = smoothStep(clamp01((t - out) / LIFT_BOARD_MIN));
   const pos: Point3 = [p3[0] + (p4[0] - p3[0]) * k, p3[1], p3[2] + (p4[2] - p3[2]) * k];
+  return { pos, heading: wrapAngle(inward + Math.PI), y: p3[1], phase: 'LEAVING' };
 }
