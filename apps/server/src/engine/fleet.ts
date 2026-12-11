@@ -1295,6 +1295,8 @@ export class Fleet {
           continue;
         }
         log.unsafe++;
+        if (this.emergencyStop(v, d)) {
+          log.held++;
       // back up: one that stopped where another was to pass would block it for good. A plan is never cut short, but
       // only replaced by one that is free. No new one goes through the door until it is back in service.
     }
