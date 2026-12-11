@@ -113,4 +113,89 @@ function wasteBins(b: Builder, x: number, z: number): void {
 export function floorProps(floor: FloorDef, w: number, d: number): Part[] {
   const b = new Builder(true);
   const [hw, hd] = [w / 2, d / 2];
+  switch (floor.id) {
+    case 'F1-1':
+      for (const i of range(5)) drum(b, -25.5 + i * 0.85, 9.5, i % 2 ? '#2b5f9c' : '#8d99a8');
+      bench(b, 0, 9);
+      bench(b, 4, 9);
+      shelf(b, 7.6, 8.8);
+      wasteBins(b, -18, 9.4);
+      bollards(b, [
+        [11.3, -10],
+        [11.3, -4],
+        [11.3, 2],
+        [11.3, 8],
+      ]);
+      break;
+    case 'F2-1':
+      for (const x of [-20.5, -17, -13.5]) tank(b, x, 7.5, 1.2, 2.6);
+      tank(b, -9.5, 7.5, 0.9, 2);
+      // pipe bridge feeding the dyeing machines
+      for (const z of [-12.6, -13])
+        b.pipe(
+          z < -12.8 ? '#2f74a8' : '#b8503f',
+          0.1,
+          [
+            [-22, 5.2, z],
+            [-4.5, 5.2, z],
+          ],
+          'paint',
+        );
+      for (const x of [-22, -13.7, -4.5]) {
+        b.box('paint', '#59636f', [0.2, 5.4, 0.2], [x, 2.7, -12.8]);
+        b.box('paint', '#59636f', [0.2, 0.16, 1.4], [x, 5.0, -12.8]);
+      }
+      for (const x of [-19, -10.5])
+        for (const z of [-10.2, -4.4])
+          b.pipe(
+            '#2f74a8',
+            0.07,
+            [
+              [x, 5.2, -13],
+              [x, 5.2, z],
+              [x, 3.4, z],
+            ],
+            'paint',
+          );
+      b.pipe('#b9c4ce', 0.12, [
+        [-20.5, 4.4, 7.5],
+        [-20.5, 5, 7.5],
+        [-9.5, 5, 7.5],
+        [-9.5, 3.6, 7.5],
+      ]);
+      wasteBins(b, 8.6, 3);
+      bollards(b, [
+        [11.2, -12],
+        [11.2, -6],
+        [11.2, 0],
+        [11.2, 6],
+      ]);
+      stairs(b, -24, 13, -18, 19);
+      break;
+    case 'F2-2':
+      for (const x of [0, 4, 8]) bench(b, x, 9);
+      shelf(b, 12, 9.6);
+      wasteBins(b, 15, 10.5);
+      stairs(b, -24, 13, -18, 19);
+      break;
+    case 'F3-1':
+      for (const i of range(4)) drum(b, -28 + i * 0.85, -4.6, '#a9793f');
+      wasteBins(b, 2, 7.5);
+      bollards(b, [
+        [17.9, -12],
+        [17.9, -6],
+        [17.9, 0],
+        [17.9, 6],
+      ]);
+      break;
+    case 'F3-2':
+      for (const x of [-14, -8]) bench(b, x, 6);
+      tank(b, 2.5, -13.5, 0.9, 2.2);
+      tank(b, 5.5, -13.5, 0.9, 2.2);
+      bench(b, 14, 6);
+      shelf(b, 19, 6.6);
+      wasteBins(b, 8, 8);
+      stairs(b, -30, 14.5, -23, 20);
+      break;
+  }
 }
