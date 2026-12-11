@@ -68,3 +68,5 @@ export const routeMinutes = (route: Route, type: VehicleType): number =>
     (n, l) => n + (l.kind === 'lift' ? LIFT_TOTAL_MIN : driveMinutes(l.length, VEHICLES[type].speed)),
     0,
   );
+
+const plans = new Map<string, { mode: TransportMode; minutes: number }>();
