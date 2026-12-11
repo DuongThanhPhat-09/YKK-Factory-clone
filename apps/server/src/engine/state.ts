@@ -165,3 +165,23 @@ export interface JobRt {
   inputs: { batch: string; mat: MaterialType; unit: string; qty: number }[];
   started: number;
 }
+
+export interface TransportRt {
+  id: string;
+  batch: string;
+  from: string;
+  /** Machine id, or DOCK. */
+  to: string;
+  mode: TransportMode;
+  total: number;
+  left: number;
+  held: boolean;
+  started: number;
+  /** A batch that does not fit on one vehicle makes several trips. It arrives when all of them have. */
+  trips: TripRt[];
+  /** A machine is standing still for it. */
+  urgent?: boolean;
+  /** Why it cannot go on, and when to try again. */
+  note: string | null;
+  retry: number | null;
+}
