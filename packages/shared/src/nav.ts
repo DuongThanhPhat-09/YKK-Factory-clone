@@ -907,3 +907,8 @@ function inside(d: DoorDef, dir: 1 | -1): Point2 {
   const [x, z] = d.side === 'south' ? [d.x - dir * LANE_HALF, d.z] : [d.x, d.z + dir * LANE_HALF];
   return [round(x - ox * 1.5 - b.position[0]), round(z - oz * 1.5 - b.position[1])];
 }
+
+/** Rounds the corners of a line: less where a long vehicle, that cuts them some more, would touch something. */
+function rounded(line: Point2[], free: (p: Point2) => boolean): Point2[] {
+  const out: Point2[] = [line[0]!];
+}
