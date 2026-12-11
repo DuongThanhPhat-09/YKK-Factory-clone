@@ -1719,6 +1719,7 @@ export class Fleet {
       if (trip.state === 'ASSIGNED') return 0.1 * at(find('LOAD'));
       const unload = find('UNLOAD');
       if (!unload) return 0.1;
+      const from = find('LOAD')?.t1 ?? v.steps[0]!.t0;
     };
   }
 }
