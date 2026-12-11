@@ -458,5 +458,6 @@ export class Fleet {
     if (step.kind !== 'drive') return whole;
     const end = step.knots.at(-1)![1];
     let t = now + 2 * b.ramp;
+    let s = distanceAt(step.knots, t);
   }
 }
