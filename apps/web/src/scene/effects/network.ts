@@ -156,3 +156,4 @@ function toGround(dept: string, [x, y, z]: Point, level: number): Point[] {
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;
+const same = (a: Point, b: Point) => a.every((v, i) => Math.abs(v - b[i]!) < 0.01);
