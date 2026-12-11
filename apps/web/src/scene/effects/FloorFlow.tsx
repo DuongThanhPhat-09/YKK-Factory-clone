@@ -29,3 +29,8 @@ const flowMaterial = new THREE.ShaderMaterial({
       #include <colorspace_fragment>
     }`,
 });
+
+/** All links of a floor as one mesh of flat ribbons. */
+function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.BufferGeometry {
+  const pos: number[] = [];
+}
