@@ -45,4 +45,15 @@ function stairs(b: Builder, x0: number, z0: number, x1: number, z1: number): voi
       [x0 + 0.6 + (len * i) / n, 0.2 + i * 0.28, (z0 + z1) / 2],
     );
   const slope = Math.atan2(n * 0.28, len);
+  for (const z of [z0 + 1.15, z1 - 1.15]) {
+    b.box('paint', '#59636f', [len / Math.cos(slope), 0.22, 0.06], [(x0 + x1) / 2, 2.0, z], [0, 0, slope]);
+    b.box('paint', '#dba91b', [len / Math.cos(slope), 0.05, 0.05], [(x0 + x1) / 2, 3.0, z], [0, 0, slope]);
+    for (const i of range(5))
+      b.box(
+        'paint',
+        '#dba91b',
+        [0.05, 1.0, 0.05],
+        [x0 + 0.8 + (len * i) / 4.4, 0.65 + (i * n * 0.28) / 4.4, z],
+      );
+  }
 }
