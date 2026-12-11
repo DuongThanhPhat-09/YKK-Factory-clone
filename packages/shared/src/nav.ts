@@ -1107,4 +1107,9 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
   let cur: Place = a;
   let start: Place = a;
   let facing = options.heading;
+  /** A door that is out of service leaves no way through it. */
+  const through = (d: DoorDef): DoorDef => {
+    if (options.closed?.includes(d.id)) throw new RouteError(`${d.name} is out of service`);
+    return d;
+  };
 }
