@@ -201,5 +201,7 @@ export class SimulationEngine {
       return p.x !== m.x || p.z !== m.z || p.rotation !== m.rotation;
     });
     const next: Record<string, MachinePlacement> = {};
+    for (const { machineId, x, z, rotation } of moved.sort((a, b) => (a.machineId < b.machineId ? -1 : 1)))
+      next[machineId] = { machineId, x, z, rotation };
   }
 }
