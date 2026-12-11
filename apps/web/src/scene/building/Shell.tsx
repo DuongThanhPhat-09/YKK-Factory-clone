@@ -206,4 +206,5 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
   const lod = LOD[useUi((s) => s.quality)];
   const root = useRef<THREE.Group>(null);
   const sides = useRef<(THREE.Group | null)[]>([]);
+  const overhead = useRef<THREE.Group>(null);
 }
