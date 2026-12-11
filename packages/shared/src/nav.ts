@@ -393,3 +393,8 @@ function zonesOn(floorId: string): Zone[] {
     { rect: at('', lift.queue[0], lift.queue[1], 1.1, 1.1).rect },
   ];
 }
+
+/** Lanes whose direction is given, floor-local: through the doors, on the right. */
+function doorLanes(floorId: string): { cols: Line[]; rows: Line[] } {
+  const out: { cols: Line[]; rows: Line[] } = { cols: [], rows: [] };
+}
