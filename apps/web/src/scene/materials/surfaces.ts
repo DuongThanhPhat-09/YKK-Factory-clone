@@ -163,4 +163,12 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
     std({ roughness: 0.7, side: THREE.DoubleSide }),
     web('chain', `${TEETH}\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86,.89,.92), tooth);`),
   ),
+  chainMetal: patch(
+    std({ roughness: 0.7, side: THREE.DoubleSide }),
+    web(
+      'chainMetal',
+      `${TEETH}\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.80,.58,.28), tooth);`,
+      'roughnessFactor = mix(roughnessFactor, .3, tooth); metalnessFactor = mix(metalnessFactor, .9, tooth);',
+    ),
+  ),
 };
