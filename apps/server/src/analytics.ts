@@ -124,4 +124,20 @@ export async function analytics(
   const targetRate = sumBy(scope.outputs, (m) => m.targetRate);
 
   const slots = [...new Set(rows.map((r) => r.slot))].sort((a, b) => a - b);
+  const series = slots.map((slot) => {
+    const rs = rows.filter((r) => r.slot === slot);
+    const oee = aggregateOee(rs.filter(producing).map(oeeInput));
+    const t = Math.min(end, from + (slot + 1) * step);
+    return {
+      t,
+      output: sumBy(
+        rs.filter((r) => outIds.has(r.machineId)),
+        (r) => r.good,
+      ),
+      target: targetRate * (t - from - slot * step),
+      ...oee,
+      energy: sumBy(rs, (r) => r.energy),
+      defectRate: oee.quality > 0 ? 1 - oee.quality : 0,
+    };
+  });
 }
