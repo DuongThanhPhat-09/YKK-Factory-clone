@@ -415,3 +415,7 @@ export function queueLive(e: SimulationEngine, machineId: string): QueueLive {
         }),
   };
 }
+
+export function transportsLive(e: SimulationEngine): TransportLive[] {
+  const pace = e.flow.transportPace();
+}
