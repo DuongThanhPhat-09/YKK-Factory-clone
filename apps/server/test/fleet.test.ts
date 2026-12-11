@@ -73,4 +73,21 @@ describe('movement', () => {
         }
     }
   });
+
+  it('accelerates and brakes', () => {
+    const e = fresh();
+    samples(e);
+    for (let i = 0; i < 300; i++) {
+      e.step();
+      const got = samples(e);
+      for (const v of flow(e).vehicles) {
+        // Neither on a lift nor just given a new timetable.
+        if (inLift(v, flow(e).clock) || (v.steps[0]?.t0 ?? 0) > flow(e).clock - 2 * TICK_MIN) continue;
+        const list = got.get(v.id)!;
+        const d = list.slice(1).map((p, k) => Math.hypot(p[0]! - list[k]![0]!, p[2]! - list[k]![2]!));
+        const top = (specOf(v).speed * TICK_MIN) / SUBSTEPS;
+        for (let k = 1; k < d.length; k++) expect(Math.abs(d[k]! - d[k - 1]!), v.id).toBeLessThan(top * 0.9);
+      }
+    }
+  });
 });
