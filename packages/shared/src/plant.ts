@@ -200,4 +200,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Plastic coil fastener chain, upper-floor line.',
   },
+  {
+    id: 'VIS',
+    name: 'Vislon Fasteners',
+    short: 'Vislon',
+    buildingId: 'F3',
+    floorId: 'F3-2',
+    color: '#0aac23',
+    zone: { x0: 0, z0: -17, x1: 29, z1: 10 },
+    unit: 'm',
+    outputStage: 'vis-insp',
+    source: 'reference',
+    description: 'Conceptual moulded-plastic zipper chain line.',
+  },
 ];
