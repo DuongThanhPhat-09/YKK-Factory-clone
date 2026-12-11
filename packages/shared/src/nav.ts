@@ -699,4 +699,5 @@ function search(
   const n = nx * rows.length;
   const { best, from } = scratch(n * 4);
   const heap = new Heap();
+  const goals = new Map(to ? join(to).map((g) => [g.id, g.far]) : []);
 }
