@@ -150,4 +150,13 @@ export async function analytics(
     number
   >;
   for (const m of scope.machines) statusCounts[engine.machine(m.id).status]++;
+
+  // Closed and open downtime events, clipped to the range.
+  const closed = await db.downtimeEvent.findMany({
+    where: {
+      machineId: { in: [...ids] },
+      startMinute: { lt: now },
+      OR: [{ endMinute: null }, { endMinute: { gt: from } }],
+    },
+  });
 }
