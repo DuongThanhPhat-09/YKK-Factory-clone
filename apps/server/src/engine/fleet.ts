@@ -512,6 +512,7 @@ export class Fleet {
     push(0, { areas: [{ ...here(), ...(start.rolling && { after: 0.02 }) }] });
     const turn = (to: number, goal: Goal): void => {
       const diff = Math.abs(wrap(to - heading));
+      if (diff < 0.02) return;
     };
   }
 }
