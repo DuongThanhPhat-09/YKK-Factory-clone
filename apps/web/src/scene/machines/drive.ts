@@ -50,3 +50,5 @@ export const newDrive = (time = 0): Drive => ({
 
 /** Seconds between live messages: a step of the job is drawn over this long. */
 const STEP = 0.55;
+/** Out of view or disconnected for longer than this: start again from what the server says. */
+const STALE_MS = 2000;
