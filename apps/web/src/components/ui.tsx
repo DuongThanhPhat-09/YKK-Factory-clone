@@ -166,3 +166,20 @@ export function IconButton({
     </Tip>
   );
 }
+
+/** A button that opens a small panel next to it. */
+export function Popover({
+  label,
+  icon: Icon,
+  side = 'top',
+  on = false,
+  children,
+}: {
+  label: string;
+  icon: LucideIcon;
+  side?: 'top' | 'bottom';
+  on?: boolean;
+  children: (close: () => void) => ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+}
