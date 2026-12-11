@@ -346,4 +346,17 @@ describe('playback', () => {
     [4, 8.25, 0],
     [4, 8.25, 3],
   ];
+  const corner = (() => {
+    const v = vehicle({
+      motion: drive(
+        way,
+        [
+          [0, 0],
+          [0.15, 5],
+        ],
+        0,
+      ),
+    });
+    return { ...v, ...end(v) };
+  })();
 });
