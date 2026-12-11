@@ -19,4 +19,16 @@ const stageName = (id: string | null) => STAGES.find((s) => s.id === id)?.name ?
 
 function Chips({ title, list }: { title: string; list: BatchDto[] }) {
   if (list.length === 0) return null;
+  return (
+    <div>
+      <div className="mb-1 text-xs font-semibold">
+        {title} ({list.length})
+      </div>
+      <div className="flex flex-wrap gap-1">
+        {list.slice(0, 12).map((b) => (
+          <BatchChip key={b.id} id={b.id} material={b.material} />
+        ))}
+      </div>
+    </div>
+  );
 }
