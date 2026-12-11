@@ -803,5 +803,26 @@ export class Fleet {
   private work(v: VehicleRt): void {
     if (v.steps.length === 0) return;
     const now = this.clock + 1e-9;
+    for (const step of v.steps) {
+      if (step.t0 > now) break;
+      if (step.kind !== 'work' || step.done || !v.trip || step.tr !== v.trip.tr) continue;
+      if (step.what === 'UNLOAD' && !step.begun) {
+        step.begun = true;
+        // No room: it keeps the load for now.
+        if (!this.flow.accepts(this.transport(v))) {
+          step.what = 'STAY';
+          this.giveUp(v);
+        }
+      }
+      if (step.t1 > now) break;
+      step.done = true;
+      if (step.what === 'LOAD') this.trip(v).state = 'LOADED';
+      if (step.what !== 'UNLOAD') continue;
+      const id = v.trip.tr;
+      this.trip(v).state = 'DONE';
+      v.trip = v.next ?? null;
+      delete v.next;
+      this.flow.deliver(id);
+    }
   }
 }
