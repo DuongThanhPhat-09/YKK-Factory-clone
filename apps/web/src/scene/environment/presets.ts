@@ -58,4 +58,12 @@ const INSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
     shadow: 0.85,
     night: 0,
   },
+  NIGHT: {
+    hemi: ['#51658a', '#1c2028', 0.4],
+    sun: ['#ffe3bb', 1],
+    fill: ['#5f86c4', 0.3],
+    env: 0.28,
+    shadow: 0.95,
+    night: 1,
+  },
 };
