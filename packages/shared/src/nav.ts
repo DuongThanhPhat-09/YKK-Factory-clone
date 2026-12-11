@@ -305,3 +305,9 @@ const COST = { along: 1, against: 3, plain: 1.4, access: 1.8 } as const;
 const TIGHT = 1.3;
 /** What a turn costs, in metres. */
 const TURN = 1.6;
+const STEPS: Point2[] = [
+  [1, 0],
+  [0, 1],
+  [-1, 0],
+  [0, -1],
+];
