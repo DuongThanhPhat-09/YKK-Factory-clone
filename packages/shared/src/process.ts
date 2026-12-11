@@ -194,3 +194,17 @@ export const stageById: ReadonlyMap<string, StageDef> = new Map(STAGES.map((s) =
 
 /** Stages competing for the shared tape buffer. The engine rotates their order each tick. */
 export const SHARED_TAPE_STAGES = ['col-chain', 'vis-mold', 'met-chain'];
+
+export interface WarehouseItemDef {
+  id: string;
+  name: string;
+  unit: string;
+  color: string;
+  palletQty: number;
+  maxPallets: number;
+  initialPallets: number;
+  source:
+    | { kind: 'supplier'; reorderAt: number; orderUpTo: number; leadMin: number }
+    | { kind: 'buffer'; buffer: string };
+  sink: { kind: 'buffer'; buffer: string; reorderPoint: number } | { kind: 'shipping'; productId: ProductId };
+}
