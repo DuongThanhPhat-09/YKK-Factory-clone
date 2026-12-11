@@ -611,5 +611,10 @@ export class FlowLedger {
     const batch = this.get(tr.batch);
     this.f.transports = this.f.transports.filter((x) => x !== tr);
     this.saveTransport(tr, batch, this.s.t);
+    this.log('TRANSPORT_COMPLETED', {
+      machineId: tr.to === 'DOCK' ? tr.from : tr.to,
+      batch,
+      note: `from ${tr.from}`,
+    });
   }
 }
