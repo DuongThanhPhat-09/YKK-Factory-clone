@@ -9,3 +9,7 @@ const cell = 'px-2 py-1.5';
 
 const order = (d: DependencyLive) => (d.shortageMin === null ? 1e6 + d.level / d.capacity : d.shortageMin);
 const perMin = (v: number, unit: string) => `${num(v, v < 10 ? 2 : 0)} ${unit}/min`;
+
+export default function Stock() {
+  const list = useLive((s) => s.live?.flow.dependencies) ?? [];
+}
