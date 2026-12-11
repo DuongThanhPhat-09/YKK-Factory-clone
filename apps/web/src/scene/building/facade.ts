@@ -216,4 +216,10 @@ export function roofParts(b: BuildingDef): Part[] {
   k.railing([-hw + 2, 0.55, hd - 1.8], [hw - 2, 0.55, hd - 1.8], 1.0);
   // ladder cage on the back wall
   k.ladder([hw - 4, -b.floorHeight * b.floors.length + 0.3, -hd - 0.45], 1.6, 0.5);
+  // rotating ventilators (static here) and skylights
+  for (const i of range(5)) {
+    const x = -hw + 6 + i * ((w - 12) / 4);
+    k.cyl('metal', '#aeb9c4', 0.35, 0.6, [x, 0.75, -hd + 3], 'y', 18);
+    k.dome('metal', '#c3ccd5', 0.5, [x, 1.05, -hd + 3], undefined, 0.8);
+  }
 }
