@@ -231,4 +231,11 @@ describe('scenario lab', () => {
     expect(r.scenario.packed).toBeGreaterThan(r.baseline.packed);
     expect(r.scenario.backlog).toBeGreaterThan(r.baseline.backlog);
   });
+  it('clearing a live scenario recovers the machines it broke', () => {
+    const e = fresh();
+    e.applyScenario('weaving-failure', 'x', { count: 2, durationMin: 60 });
+    expect(e.machine('WVG-02').status).toBe('FAULT');
+    e.clearScenario();
+    expect(e.machine('WVG-02').status).toBe('RUNNING');
+  });
 });
