@@ -618,5 +618,6 @@ export class SimulationEngine {
     if (Math.abs(s.t % 1) > 1e-9) return;
     s.trend.push({ t: s.t, packed: s.trendAcc['PCK'] ?? 0, dept: s.trendAcc });
     if (s.trend.length > TREND_POINTS) s.trend.shift();
+    s.trendAcc = {};
   }
 }
