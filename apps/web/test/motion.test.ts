@@ -265,4 +265,7 @@ describe('cycle and job on the server', () => {
     });
   let now = 0;
   let d: Drive;
+  const run = (seconds: number, fps = 60) => {
+    for (let i = 0; i < seconds * fps; i++) followJob(d, ID, 1 / fps, (now += 1000 / fps));
+  };
 });
