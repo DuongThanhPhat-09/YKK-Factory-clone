@@ -119,4 +119,5 @@ const TEETH = `
 
 export const MATERIALS: Record<Surface, THREE.Material> = {
   paint: patch(std({ roughness: 0.46, metalness: 0.08 }), worn('paint', 1.7, 0.1, 0.26)),
+  metal: patch(std({ roughness: 0.34, metalness: 0.82 }), worn('metal', 2.6, 0.16, 0.3, true)),
 };
