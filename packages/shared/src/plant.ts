@@ -399,4 +399,5 @@ const ROWS: Row[] = [
   // Factory 1: slider manufacturing
   ['SLD-PREP-01', 'Material Preparation 01', 'materialPrep', 'sld-prep', 'SLD', 'L-SLD-A', 0.85, 'kg', -23, -12],
   ['SLD-FORM-01', 'Component Forming 01', 'formingPress', 'sld-form', 'SLD', 'L-SLD-A', 174, 'pcs', -14.5, -12],
+  ['SLD-FORM-02', 'Component Forming 02', 'formingPress', 'sld-form', 'SLD', 'L-SLD-A', 174, 'pcs', -8, -12],
 ];
