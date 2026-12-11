@@ -108,3 +108,8 @@ export const flow = (path: V3[], count: number, speed: number, f: (b: Builder) =
   speed,
   parts: loose(f),
 });
+/** Items that move one place on per cycle, while the tools are clear, and stand still in between. */
+export const stepped = (path: V3[], count: number, f: (b: Builder) => unknown): Flow => ({
+  ...flow(path, count, 0, f),
+  stepped: true,
+});
