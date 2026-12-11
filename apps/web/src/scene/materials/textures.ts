@@ -30,3 +30,14 @@ export function seeded(seed: number): () => number {
     return s / 2147483647;
   };
 }
+
+export function speckle(
+  c: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  count: number,
+  alpha: number,
+  seed = 7,
+): void {
+  const r = seeded(seed);
+}
