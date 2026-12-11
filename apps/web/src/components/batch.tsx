@@ -56,3 +56,7 @@ export const placeName = (id: string | null) =>
   id === 'DOCK' ? 'Shipping dock' : id ? (machineById.get(id)?.name ?? id) : '';
 export const quantityOf = (q: number, unit: string) =>
   `${q.toLocaleString('en-US', { maximumFractionDigits: unit === 'kg' ? 1 : 0 })} ${unit}`;
+
+export function BatchStatusBadge({ status }: { status: BatchStatus }) {
+  const s = BATCH_STATUS[status];
+}
