@@ -209,3 +209,10 @@ type Task =
   | { kind: 'go'; to: Place; goal: Goal }
   | { kind: 'work'; what: 'LOAD' | 'UNLOAD'; tr: string; goal: Goal }
   | { kind: 'stay'; min: number; goal: Goal };
+
+/** A vehicle that could take a load, and from where. */
+interface Candidate {
+  v: VehicleRt;
+  start: Start;
+  floorId: string;
+}
