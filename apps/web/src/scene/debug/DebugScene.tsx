@@ -227,6 +227,7 @@ function Doors() {
       const open = openOf(i, d.id);
       const c = doorClearance(d, open);
       const ok = c.width >= widest.width && c.height >= widest.height;
+      l.box([x - 0.02, 0, -c.width / 2], [x + 0.02, c.height, c.width / 2], m, ok ? '#38d9a9' : '#ffa94d');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
