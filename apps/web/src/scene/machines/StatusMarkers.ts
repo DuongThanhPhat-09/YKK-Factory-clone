@@ -95,5 +95,6 @@ export class StatusMarkers {
     shadowMaterial.alphaMap ??= softRect();
     this.shadows = new THREE.InstancedMesh(stripGeometry, shadowMaterial, n);
     this.shadows.renderOrder = -2;
+    this.strips.renderOrder = 2;
   }
 }
