@@ -349,4 +349,17 @@ describe('transport', () => {
     expect(buffer ? e.state.buffers[buffer] : 0).toBe(level);
     checkInvariants(e);
   });
+
+  it('stops during an interruption, resumes after it, and loses nothing', () => {
+    const e = steady();
+    until(e, () => !(flow(e).transports.length < 5));
+    e.applyScenario('transport-interruption', 'x', { ratePct: 0, durationMin: 30 });
+    const list = flow(e).transports.map((t) => [t.id, t.left] as const);
+    e.runFor(29);
+    for (const [id, left] of list) expect(flow(e).transports.find((t) => t.id === id)?.left).toBe(left);
+    expect(bottlenecks(e).some((b) => b.cause === 'TRANSPORT')).toBe(true);
+    e.runFor(40);
+    for (const [id] of list) expect(flow(e).transports.some((t) => t.id === id)).toBe(false);
+    checkInvariants(e);
+  });
 });
