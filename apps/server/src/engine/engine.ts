@@ -224,5 +224,6 @@ export class SimulationEngine {
   step(): void {
     const s = this.state;
     const dt = TICK_MIN;
+    const dayBefore = Math.floor(s.t / DAY_MIN);
   }
 }
