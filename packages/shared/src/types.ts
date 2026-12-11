@@ -177,3 +177,17 @@ export interface KpiSet {
   utilization: number;
   activeAlarms: number;
 }
+
+export interface AlarmDto {
+  id: string;
+  code: string;
+  machineId: string | null;
+  buildingId: string;
+  departmentId: string;
+  severity: Severity;
+  description: string;
+  status: AlarmStatus;
+  simMinute: number;
+  acknowledgedAt: number | null;
+  resolvedAt: number | null;
+}
