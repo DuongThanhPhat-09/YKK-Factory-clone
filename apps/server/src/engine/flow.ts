@@ -568,5 +568,6 @@ export class FlowLedger {
   moveTransports(dt: number): void {
     for (const tr of [...this.f.transports]) this.deliver(tr.id);
     this.fleet.step(dt, this.transportPace());
+    const truck = this.f.truck;
   }
 }
