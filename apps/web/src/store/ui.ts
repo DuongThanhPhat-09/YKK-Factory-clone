@@ -98,3 +98,5 @@ const savedQuality = (): Quality => {
   const q = localStorage.getItem(QUALITY_KEY);
   return q === 'LOW' || q === 'HIGH' ? q : 'MEDIUM';
 };
+
+const LIGHTING_KEY = 'twin.lighting';
