@@ -184,5 +184,13 @@ export class FlowLedger {
     };
     this.f.batches[batch.id] = batch;
     this.touch(batch);
+    if (this.record)
+      for (const p of parents)
+        this.events().links.push({
+          parentId: p.batch,
+          childId: batch.id,
+          quantity: p.qty,
+          simMinute: t,
+        });
   }
 }
