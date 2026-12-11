@@ -238,3 +238,14 @@ export function pieceAt(pieces: readonly MotionPiece[], t: number): MotionPiece 
   for (const p of pieces) if (p.from <= t + 1e-9) found = p;
   return found;
 }
+
+/** Where a vehicle is at a time, or null if nothing is known. */
+export function motionAt(
+  pieces: readonly MotionPiece[],
+  t: number,
+  body: MotionBody,
+  out: Spot,
+): Spot | null {
+  const piece = pieceAt(pieces, t);
+  return piece ? stepPose(piece.step, t, body, out) : null;
+}
