@@ -274,3 +274,5 @@ describe('door faults, interlock and sensors', () => {
       e.flow.fleet.clearTrails();
       live.doors.forEach((door, d) => {
         for (const zone of ['approach', 'threshold', 'exit'] as const)
+          for (const id of door.sensors[zone]) {
+            expect(ids.has(id)).toBe(true);
