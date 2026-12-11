@@ -1059,4 +1059,5 @@ function driveLeg(line: Point2[], start: Place, end: Place, places?: PlacementMa
   const free = ([x, z]: Point2) =>
     checkPoint([x, upstairs ? floorHeightOf(upstairs) : groundY(x, z), z], places) === null;
   const flat = rounded(line, free);
+  const path = upstairs ? flat.map(([x, z]): Point3 => [x, floorHeightOf(upstairs), z]) : onGround(flat);
 }
