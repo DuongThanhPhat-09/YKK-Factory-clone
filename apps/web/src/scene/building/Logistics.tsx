@@ -186,4 +186,5 @@ function platformParts(front: readonly [number, number]): Part[] {
 
 function gateParts(front: readonly [number, number]): Part[] {
   const b = new Builder();
+  const h = LIFT_HALF;
 }
