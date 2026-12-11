@@ -85,4 +85,5 @@ export class Runtime {
   private timer: NodeJS.Timeout | null = null;
   private loops = 0;
   private writes: Promise<void> = Promise.resolve();
+  private listeners = new Set<(message: string) => void>();
 }
