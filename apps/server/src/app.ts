@@ -180,7 +180,7 @@ export async function buildApp(
   );
 
   // Simulated door faults: they affect only the simulated factory, never any real equipment.
-  app.post<{ Params: Params; Body: { action: string } }>(
+  app.post<{ Params: Params; Body: { action: string; fault?: DoorFault } }>(
     '/api/doors/:id/actions',
     {
       schema: {
