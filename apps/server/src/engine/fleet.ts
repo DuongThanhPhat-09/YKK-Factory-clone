@@ -1722,5 +1722,6 @@ export class Fleet {
       const from = find('LOAD')?.t1 ?? v.steps[0]!.t0;
       return 0.1 + 0.8 * clamp01((this.clock - from) / Math.max(0.01, unload.t0 - from)) + 0.1 * at(unload);
     };
+    return tr.trips.reduce((n, t) => n + part(t) * t.n, 0) / tr.trips.reduce((n, t) => n + t.n, 0);
   }
 }
