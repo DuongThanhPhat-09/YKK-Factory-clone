@@ -720,4 +720,10 @@ export class Fleet {
       return [{ x, z, r: this.bodies.get(u.id)!.half + this.bodies.get(v.id)!.r + 0.1, level: levelOf(y) }];
     });
   }
+
+  private commit(v: VehicleRt, steps: StepRt[]): void {
+    v.steps = steps;
+    delete v.blocked;
+    this.hold(v);
+  }
 }
