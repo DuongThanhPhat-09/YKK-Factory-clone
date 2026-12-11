@@ -272,4 +272,5 @@ export interface FlowRt {
   /** Batch ids per buffer, oldest first. */
   lots: Record<string, string[]>;
   jobs: Record<string, JobRt>;
+  transports: TransportRt[];
 }
