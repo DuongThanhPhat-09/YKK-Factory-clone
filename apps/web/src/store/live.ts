@@ -40,3 +40,8 @@ export const statusOf = (id: string): MachineStatus =>
 /** Whether the machine is working on a production job. */
 export const processing = (id: string): boolean =>
   useLive.getState().live?.flow.machines[id]?.state === 'PROCESSING';
+/** False while paused or disconnected: every 3D animation stops. */
+export const simRunning = (): boolean => {
+  const s = useLive.getState();
+  return s.connection === 'open' && (s.live?.running ?? false);
+};
