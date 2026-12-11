@@ -52,4 +52,5 @@ const tip = (b: BatchDto) =>
 /** What a batch was made from, on the left, and what was made from it, on the right. */
 export function TraceGraph({ detail }: { detail: BatchDetailDto }) {
   const select = useUi((s) => s.selectBatch);
+  const [direction, setDirection] = useState<Direction>('both');
 }
