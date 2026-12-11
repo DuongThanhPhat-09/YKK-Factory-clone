@@ -31,4 +31,5 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
           ];
     for (const [x0, x1] of spans) b.box('paint', color, [x1 - x0, hh, t], [(x0 + x1) / 2, y, z]);
   };
+  const bays = Math.max(3, Math.round(len / 8));
 }
