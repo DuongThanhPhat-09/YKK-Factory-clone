@@ -251,4 +251,9 @@ export class FlowLedger {
   // ---------------------------------------------------------------- buffers
 
   level = (buffer: string): number => this.s.buffers[buffer]!;
+
+  private refresh(buffer: string): void {
+    const lots = this.f.lots[buffer]!;
+    this.s.buffers[buffer] = lots.reduce((n, id) => n + this.f.batches[id]!.qty, 0);
+  }
 }
