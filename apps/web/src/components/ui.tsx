@@ -259,3 +259,42 @@ export function Choices<T extends string>({
     </div>
   );
 }
+
+export function Segments<T extends string | number>({
+  label,
+  value,
+  options,
+  onPick,
+  disabled = false,
+}: {
+  label: string;
+  value: T | null;
+  options: { id: T; label: string; color?: string; icon?: LucideIcon; badge?: number }[];
+  onPick: (id: T) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <div
+      className="flex max-w-full overflow-x-auto rounded-lg bg-white/6 p-0.5"
+      role="group"
+      aria-label={label}
+    >
+      {options.map(({ icon: Icon, ...o }) => (
+        <button
+          key={o.id}
+          disabled={disabled}
+          aria-pressed={value === o.id}
+          onClick={() => onPick(o.id)}
+          className={`tnum flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs whitespace-nowrap transition-colors duration-150 disabled:opacity-40 ${value === o.id ? 'bg-accent font-semibold text-slate-950' : 'text-ink-2 hover:text-ink'}`}
+        >
+          {Icon && <Icon size={14} aria-hidden />}
+          {o.color && (
+            <i className="size-2 rounded-full ring-1 ring-black/30" style={{ background: o.color }} />
+          )}
+          {o.label}
+          {o.badge ? <span className="tnum opacity-70">{o.badge}</span> : null}
+        </button>
+      ))}
+    </div>
+  );
+}
