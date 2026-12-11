@@ -1274,5 +1274,10 @@ export class Fleet {
         steps = null;
       }
     }
+    if (!steps) {
+      const home = attempt(this.homeTasks(v));
+      if (home instanceof RouteError) blocked ??= { note: home.message, retry: Math.floor(this.s.t) + 1 };
+      else steps = home;
+    }
   }
 }
