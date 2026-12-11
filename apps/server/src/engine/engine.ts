@@ -841,4 +841,12 @@ export class SimulationEngine {
       else if (a > 0.75) this.clear(key);
     }
   }
+
+  // ---------------------------------------------------------------- commands
+
+  private def(id: string): MachineDef {
+    const d = machineById.get(id);
+    if (!d) throw new SimulationError(`Unknown machine ${id}`, 404);
+    return d;
+  }
 }
