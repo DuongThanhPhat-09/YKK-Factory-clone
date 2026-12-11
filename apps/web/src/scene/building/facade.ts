@@ -169,4 +169,25 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
       }
     }
   }
+  if (b.floors.length > 1) {
+    // external escape stair on the right-hand side
+    const x = hw + 1.6;
+    const s = level % 2 ? 1 : -1;
+    const n = 14;
+    for (const i of range(n))
+      k.box(
+        'metal',
+        '#8e99a6',
+        [1.2, 0.06, 0.4],
+        [x, 0.4 + (i * (h - 0.6)) / n, s * (-3.2 + (i * 6.4) / n) - 8],
+      );
+    for (const dx of [-0.65, 0.65]) {
+      k.rod('paint', '#59636f', 0.08, [x + dx, 0.2, s * -3.4 - 8], [x + dx, h - 0.2, s * 3.4 - 8], 6);
+      k.rod('paint', '#dba91b', 0.035, [x + dx, 1.3, s * -3.4 - 8], [x + dx, h + 0.8, s * 3.4 - 8], 6);
+    }
+    for (const z of [-4.2, 4.2]) {
+      k.box('paint', '#59636f', [0.16, h, 0.16], [x + 0.75, h / 2, z - 8]);
+      k.box('metal', '#8e99a6', [1.6, 0.08, 1.4], [x, h - 0.1, z - 8]);
+    }
+  }
 }
