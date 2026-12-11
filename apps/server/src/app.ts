@@ -532,4 +532,34 @@ export async function buildApp(
     simMinute: runtime.engine.state.t,
     scenario: runtime.engine.state.scenario,
   }));
+  app.post<{ Body: { action: string; speed?: number } }>(
+    '/api/simulation',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['action'],
+          properties: {
+            action: { type: 'string', enum: ['start', 'pause', 'resume', 'reset', 'speed'] },
+            speed: { type: 'number', enum: [...SPEEDS] },
+          },
+        },
+      },
+    },
+    async (req) => {
+      const { action, speed } = req.body;
+      if (action === 'pause') runtime.running = false;
+      else if (action === 'start' || action === 'resume') runtime.running = true;
+      else if (action === 'speed') {
+        if (!speed) throw new SimulationError('speed is required');
+        runtime.speed = speed;
+      } else {
+        await runtime.reset();
+        runtime.running = true;
+        runtime.speed = 1;
+      }
+      await runtime.commit();
+      return { running: runtime.running, speed: runtime.speed, simMinute: runtime.engine.state.t };
+    },
+  );
 }
