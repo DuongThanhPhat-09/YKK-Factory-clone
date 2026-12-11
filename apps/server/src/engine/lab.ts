@@ -45,4 +45,5 @@ export function compareScenario(
 function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSide {
   const s = engine.state;
   const start: Record<string, Counters> = {};
+  for (const m of MACHINES) start[m.id] = { ...engine.machine(m.id).tot };
 }
