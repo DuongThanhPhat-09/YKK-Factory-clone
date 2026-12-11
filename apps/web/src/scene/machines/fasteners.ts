@@ -402,4 +402,106 @@ export function metalElement(): MachineModel {
   /** Top of the tape on the die, and the underside of the press head. */
   const tape = 1.322;
   const head = 1.925;
+  return {
+    beacon: [1.65, 2.75, -1.05],
+    cycles: 12,
+    fixed: build((b) => {
+      b.feet(3.2, 2);
+      b.body(PAINT.navy, [3.4, 0.8, 2.1], [0, 0.5, 0], 0.07);
+      b.body(PAINT.orange, [3.44, 0.08, 2.14], [0, 0.93, 0], 0.03);
+      // C-frame press
+      b.body('#6b7683', [1.15, 1.75, 0.8], [0.35, 1.75, -0.55], 0.1);
+      b.body('#6b7683', [1.15, 0.65, 1.5], [0.35, 2.25, -0.05], 0.1);
+      b.body('#59636f', [0.9, 0.32, 0.95], [0.35, 1.1, tz - 0.1], 0.04);
+      b.box('metal', STEEL, [0.7, 0.06, 0.7], [0.35, 1.28, tz]);
+      b.bolts([0.35, 2.25, 0.71], 0.24, 6, 'z', 0.035);
+      b.plate([0.35, 2.42, 0.71], 0.34);
+      for (const s of [-0.28, 0.28])
+        b.cyl('metal', CHROME, 0.04, head - 1.28, [px + s, (head + 1.28) / 2, tz], 'y', 12);
+      // wire decoiler and straightener
+      b.box('paint', PAINT.slate, [0.14, 0.95, 0.14], [-1.35, 1.35, tz - 0.4]);
+      b.body('#59636f', [0.5, 0.34, 0.2], [-0.5, 1.42, tz - 0.1], 0.03);
+      b.rod('metal', BRASS, 0.016, [-1.02, 2.11, tz + 0.02], [-0.72, 1.49, tz + 0.02]);
+      b.rod('metal', BRASS, 0.016, [-0.72, 1.49, tz + 0.02], [-0.3, 1.49, tz + 0.02]);
+      b.rod('metal', BRASS, 0.016, [-0.3, 1.49, tz + 0.02], [px - 0.14, tape + 0.02, tz]);
+      // tape comes up through the die and leaves as chain over the top roller
+      b.ribbon(
+        'chainMetal',
+        LINE.metal.tape,
+        [
+          [px - 0.3, tape, tz],
+          [px + 0.3, tape, tz],
+          [0.8, 1.48, tz],
+          [1.03, 1.85, tz],
+          ...arcZ(tz, 1.12, 1.84, 0.09, PI * 0.9, 0, 5),
+          [1.21, 1.3, tz],
+          ...arcZ(tz, 1.43, 1.2, 0.2, PI * 0.8, PI * 0.2, 5),
+        ],
+        0.26,
+        'z',
+      );
+      for (const dz of [-0.24, 0.24]) {
+        b.box('metal', STEEL, [0.07, 1.0, 0.05], [1.12, 1.42, tz + dz]);
+        b.box('metal', STEEL, [0.07, 0.36, 0.05], [1.43, 1.1, tz + dz]);
+      }
+      b.cabinet(-1.25, -0.8, 0.75, 1.75, 0.4);
+      b.body(PAINT.yellow, [0.16, 1.0, 1.0], [0.99, 2.1, -0.6], 0.05);
+      // drive motor on the frame, behind the belt guard, and the cabling to it from the cabinet
+      b.motor(0.6, 2.78, -0.62, 'x', 0.7);
+      b.cableTray(
+        [
+          [-1.25, 1.9, -0.85],
+          [-0.3, 1.9, -0.85],
+        ],
+        0.16,
+      );
+      b.fine(() =>
+        b.cable('#20262e', 0.02, [
+          [-0.3, 1.93, -0.85],
+          [-0.15, 2.4, -0.8],
+          [0.4, 2.62, -0.62],
+        ]),
+      );
+      b.guard(1.2, 0.9, 0.4, [0.2, 0, 0.9], 0.96, 'mesh');
+      b.hazard([1.6, 0.1, 0.02], [-0.6, 0.86, 1.07]);
+      b.screenUnit([-1.2, 1.3, 1.05], 0);
+      b.box('metal', IRON, [0.08, 0.3, 0.08], [-1.2, 1.05, 1.0]);
+    }),
+    moving: [
+      press([px, tape, tz], { axis: 'y', stroke: -0.2, guide: head }, (b) => {
+        b.box('metal', CHROME, [0.2, 0.12, 0.2], [0, 0.06, 0]);
+        b.body(PAINT.orange, [0.68, 0.26, 0.4], [0, 0.24, 0], 0.03);
+        b.cyl('metal', STEEL, 0.13, 0.58, [0, 0.65, 0], 'y', 18);
+      }),
+      moving([-1.35, 1.82, tz], { kind: 'spin', axis: 'z', speed: -0.9 }, (b) => {
+        b.reel(BRASS, 0.44, 0.3, [0, 0, 0], 'z', '#7d8996');
+        b.cyl('metal', IRON, 0.05, 0.7, [0, 0, -0.2], 'z', 12);
+      }),
+      moving([1.15, 2.1, -0.6], { kind: 'spin', axis: 'x', speed: 15 }, (b) => {
+        b.cyl('metal', IRON, 0.44, 0.12, [0, 0, 0], 'x', 28);
+        b.box('paint', PAINT.yellow, [0.13, 0.8, 0.08], [0, 0, 0]);
+        b.box('metal', STEEL, [0.13, 0.08, 0.8], [0, 0, 0]);
+      }),
+      moving([1.43, 1.2, tz], { kind: 'spin', axis: 'z', speed: -1.5 }, (b) => {
+        b.reel(LINE.metal.tape, 0.19, 0.3, [0, 0, 0], 'z', '#7d8996');
+        b.cyl('metal', IRON, 0.03, 0.52, [0, 0, 0], 'z', 10);
+      }),
+      moving([1.12, 1.84, tz], { kind: 'spin', axis: 'z', speed: -3.4 }, (b) =>
+        b.cyl('metal', CHROME, 0.085, 0.5, [0, 0, 0], 'z', 14),
+      ),
+      moving(
+        [
+          [-0.62, 1.42, tz + 0.02],
+          [-0.5, 1.42, tz + 0.02],
+          [-0.38, 1.42, tz + 0.02],
+        ],
+        { kind: 'spin', axis: 'z', speed: 5 },
+        (b) => {
+          b.cyl('metal', CHROME, 0.055, 0.06, [0, 0, 0], 'z', 14);
+          b.box('dark', DARK, [0.09, 0.02, 0.07], [0, 0, 0]);
+        },
+      ),
+    ],
+    flows: [],
+  };
 }
