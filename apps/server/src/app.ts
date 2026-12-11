@@ -89,4 +89,7 @@ export async function buildApp(
     socket.on('close', unsubscribe);
     socket.on('error', unsubscribe);
   });
+
+  // ------------------------------------------------------------ structure
+  app.get('/api/health', async () => ({ ok: true, simMinute: runtime.engine.state.t }));
 }
