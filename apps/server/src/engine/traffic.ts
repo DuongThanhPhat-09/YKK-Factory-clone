@@ -224,5 +224,6 @@ export function schedule(
       hi[k] = hi[k - 1]!;
       k--;
     }
+    lo[k] = x;
   };
 }
