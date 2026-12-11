@@ -144,4 +144,25 @@ describe('presses on the machines', () => {
         }
     },
   );
+
+  it('meets fixed material, or a part in a nest, exactly at the end of the stroke', () => {
+    // Nearest surface below the tool, measured with a ray through the axis of the press.
+    const down = (type: string, variant = '') => {
+      const model = machineModel(type as ModelType, variant, 1);
+      const part = model.moving.find((m) => m.motion.kind === 'press')!;
+      const motion = part.motion as PressMotion;
+      const nest = model.moving.find((m) => m.motion.kind === 'dial');
+      const solids = [...model.fixed, ...(nest?.parts ?? [])].map((x) => {
+        const mesh = new THREE.Mesh(x.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+        if (nest?.parts.includes(x)) mesh.position.set(...nest.at[0]!);
+        mesh.updateMatrixWorld();
+        return mesh;
+      });
+      const from = new THREE.Vector3(...part.at[0]!);
+      const hit = new THREE.Raycaster(from, new THREE.Vector3(0, -1, 0)).intersectObjects(solids)[0]!;
+      return hit.distance + motion.stroke;
+    };
+    for (const type of ['formingPress', 'metalElement', 'rotaryAssembly'])
+      expect(Math.abs(down(type)), type).toBeLessThan(0.015);
+  });
 });
