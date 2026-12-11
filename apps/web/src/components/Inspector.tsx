@@ -487,3 +487,14 @@ function WarehouseSummary({ id }: { id: string }) {
 }
 
 const HEADLINE: Record<string, string> = { F1: 'SLD', F2: 'DYE', F3: 'PCK' };
+
+/** Everything about a building or a department. */
+export function ScopeDetails({
+  building,
+  departmentId,
+}: {
+  building: BuildingId;
+  departmentId: string | null;
+}) {
+  const openDashboard = useUi((s) => s.openDashboard);
+}
