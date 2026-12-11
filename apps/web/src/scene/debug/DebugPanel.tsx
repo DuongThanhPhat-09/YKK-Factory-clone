@@ -116,6 +116,7 @@ export default function DebugPanel() {
           {LAYERS[l].label}
         </label>
       ))}
+      {on.doors && <DoorRows />}
       <Diagnostics />
     </section>
   );
