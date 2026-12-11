@@ -513,3 +513,7 @@ describe('loom', () => {
       for (const k of [0, 1]) {
         // The eye of the first frame of each group, at the warp's height at rest.
         const eye = place(heddles, k, t, [0, 0.07, 0]).y;
+        // Both lengths pass through the eye, where the heddle has it, along the warp: within the 8 mm of the eye, as a
+        // swing that follows a sine is only close to the exact turn of asin(a sin).
+        const segs = [
+          [place(back!, k, t, [0, 0, 0]), place(back!, k, t, [0, 0, WARP.eye - WARP.lease + EYE_LAP])],
