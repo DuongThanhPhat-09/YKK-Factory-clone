@@ -204,4 +204,14 @@ describe('ground navigation', () => {
     }
     expect(floorHeightOf('F2-2')).toBeCloseTo(8.25);
   });
+
+  it('notices flying, walls and machines', () => {
+    const [x, , z] = toWorld(stopPlace('WVG-01', 'in'));
+    expect(checkPoint([x, floorHeightOf('F2-2'), z])).toBeNull();
+    expect(checkPoint([x, floorHeightOf('F2-2') + 1, z])).toBe('off the floor');
+    expect(checkPoint([-35, 2, 0])).toBe('off the ground');
+    expect(checkPoint([24, 0.25, 0])).toBe('through a wall');
+    const m = MACHINES.find((i) => i.id === 'WVG-01')!;
+    expect(checkPoint([m.x, floorHeightOf('F2-2'), m.z])).toMatch(/^through /);
+  });
 });
