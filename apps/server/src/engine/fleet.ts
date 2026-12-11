@@ -504,5 +504,6 @@ export class Fleet {
     const make: ((t: { arrive: number[]; leave: number[] }) => StepRt[])[] = [];
     let { at, heading } = start;
     let place = placeAt(at);
+    const here = (): Area => this.under(b, at[0], at[2], heading, levelOf(at[1]));
   }
 }
