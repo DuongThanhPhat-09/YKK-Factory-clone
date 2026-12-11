@@ -95,4 +95,11 @@ export class MachineBatch {
   private readonly sphere = new THREE.Sphere();
   private hasWeb = false;
   private gaugeTimer = 0;
+
+  constructor(
+    readonly defs: MachineDef[],
+    readonly model: MachineModel,
+  ) {
+    const n = defs.length;
+  }
 }
