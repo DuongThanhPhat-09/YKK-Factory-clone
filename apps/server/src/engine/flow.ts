@@ -142,4 +142,13 @@ export class FlowLedger {
     }
     this.fleet.adopt();
   }
+
+  private kindOf(buffer: string) {
+    return {
+      mat: bufferMaterial.get(buffer)!,
+      prod: bufferProduct(buffer),
+      unit: bufferById.get(buffer)!.unit,
+      buf: buffer,
+    };
+  }
 }
