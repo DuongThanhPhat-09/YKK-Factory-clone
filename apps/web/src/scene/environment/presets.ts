@@ -32,4 +32,12 @@ const OUTSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
     shadow: 0.9,
     night: 0,
   },
+  NIGHT: {
+    hemi: ['#3c5378', '#141a22', 0.55],
+    sun: ['#86a6dc', 0.5],
+    fill: ['#4a6ba0', 0.25],
+    env: 0.16,
+    shadow: 0.7,
+    night: 1,
+  },
 };
