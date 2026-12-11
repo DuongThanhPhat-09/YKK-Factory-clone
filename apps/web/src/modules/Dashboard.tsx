@@ -33,3 +33,7 @@ const RANGES = [
   { id: 480, label: '8 h' },
   { id: 1440, label: '24 h' },
 ];
+
+function ScopeSelect() {
+  const scope = useUi((s) => s.dashboardScope);
+}
