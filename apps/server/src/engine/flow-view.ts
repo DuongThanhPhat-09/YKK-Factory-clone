@@ -33,3 +33,5 @@ import { type BatchRt, BUCKET_MIN, type Io, TICK_MIN } from './state';
 
 const nameOf = (id: string | null) =>
   id === 'DOCK' ? 'Shipping dock' : id ? (machineById.get(id)?.name ?? id) : 'Unknown';
+export const isDown = (status: string) =>
+  status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE';
