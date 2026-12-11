@@ -1259,4 +1259,13 @@ export interface GroundIssue {
  */
 export function checkPath(path: readonly Point3[], places?: PlacementMap): GroundIssue[] {
   const issues: GroundIssue[] = [];
+  for (let i = 1; i < path.length; i++) {
+    const [p, q] = [path[i - 1]!, path[i]!];
+    const n = Math.max(1, Math.ceil(lengthOf([p, q]) / 0.25));
+    for (let k = 0; k <= n; k++) {
+      const spot = p.map((v, j) => v + ((q[j]! - v) * k) / n) as Point3;
+      const problem = checkPoint(spot, places);
+      if (problem) issues.push({ at: spot, problem });
+    }
+  }
 }
