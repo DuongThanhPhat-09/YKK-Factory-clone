@@ -70,4 +70,7 @@ export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose
   const raised = during(p, STEPS.reach, STEPS.lift) - during(p, STEPS.set, STEPS.down);
   out.z = begin.z + (src.z - begin.z) * to + (dst.z - src.z) * carry;
   out.y = begin.y + (src.y - begin.y) * to + (dst.y - src.y) * carry + raised * LIFT;
+  out.x =
+    src.x * (during(p, STEPS.go, STEPS.reach) - during(p, STEPS.lift, STEPS.back)) +
+    dst.x * (during(p, STEPS.carry, STEPS.set) - during(p, STEPS.down, STEPS.home));
 }
