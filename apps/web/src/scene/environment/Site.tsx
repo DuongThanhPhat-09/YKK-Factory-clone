@@ -82,4 +82,8 @@ function surroundings() {
   const b = new Builder();
   // perimeter wall, gate, guard house
   const post = (x: number, z: number) => b.box('paint', '#6c7783', [0.5, 2.4, 0.5], [x, 1.2, z]);
+  for (let x = -124; x <= 128; x += 6) {
+    post(x, -50);
+    if (x < -6 || x > 10) post(x, 76);
+  }
 }
