@@ -252,4 +252,6 @@ export class Fleet {
   /** Doors each point of a way reaches into, per way and axle. */
   private readonly doorBits = new WeakMap<readonly Point3[], Map<number, Uint8Array>>();
   private readonly crossed = new WeakMap<StepRt, Crossing[]>();
+  /** Crossings of all vehicles that are not over, worked out when timetables change. */
+  private crossings: (Crossing & { v: VehicleRt })[] = [];
 }
