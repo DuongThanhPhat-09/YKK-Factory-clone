@@ -1059,4 +1059,14 @@ export class SimulationEngine {
     }
     s.scenario = { id, name, endsAt: until };
   }
+
+  clearScenario(): void {
+    const s = this.state;
+    s.mods = [];
+    s.scenario = null;
+    for (const def of MACHINES) {
+      const m = this.machine(def.id);
+      if (m.scenarioFault && m.status === 'FAULT') this.restore(def);
+    }
+  }
 }
