@@ -320,4 +320,90 @@ export function rotaryAssembly(): MachineModel {
     [1.3, 1.3, -1.3],
     [-1.3, 1.3, 1.1],
   ];
+  return {
+    beacon: [1.8, 3.1, -1.8],
+    cycles: 8,
+    fixed: build((b) => {
+      b.feet(3.5, 3.5);
+      b.body(PAINT.white, [3.8, 0.8, 3.8], [0, 0.52, 0], 0.08);
+      b.body(PAINT.blue, [3.84, 0.1, 3.84], [0, 0.94, 0], 0.03);
+      b.fine(() =>
+        range(3).forEach((i) => b.body('#cfd6dc', [1.0, 0.55, 0.03], [-1.2 + i * 1.2, 0.5, 1.91], 0.01)),
+      );
+      b.guard(3.7, 1.55, 3.7, [0, 0, 0], 1.0);
+      b.cyl('metal', IRON, 0.32, 1.2, [0, 1.5, 0], 'y', 22);
+      b.cyl('paint', PAINT.slate, 0.95, 0.14, [0, 2.2, 0], 'y', 30);
+      b.fine(() =>
+        range(6).forEach((i) => {
+          const a = (i * PI) / 3;
+          b.cable(['#2f6db0', '#20262e'][i % 2]!, 0.016, [
+            [Math.cos(a) * 0.3, 2.3, Math.sin(a) * 0.3],
+            [Math.cos(a) * 0.65, 2.48, Math.sin(a) * 0.65],
+            [Math.cos(a) * 0.85, 2.25, Math.sin(a) * 0.85],
+          ]);
+        }),
+      );
+      for (const [x, , z] of stations) b.body(PAINT.slate, [0.26, 0.5, 0.26], [x, 2.02, z], 0.03);
+      for (const [x, y, z] of bowls) {
+        b.cyl('paint', PAINT.slate, 0.3, 0.2, [x, 1.1, z], 'y', 22);
+        b.cone('metal', STEEL, 0.44, 0.32, 0.28, [x, y, z], 28);
+        b.ring('metal', CHROME, 0.43, 0.035, [x, y + 0.14, z], [PI / 2, 0, 0]);
+        b.ring('metal', CHROME, 0.34, 0.025, [x, y + 0.02, z], [PI / 2, 0, 0]);
+        b.rod('metal', ALLOY, 0.04, [x * 0.82, 1.36, z * 0.82], [x * 0.5, 1.22, z * 0.5], 6);
+      }
+      b.conveyor(0.95, 2.05, 1.2, 1.2, 0.34);
+      b.pendant(-1.95, 1.95, 2.3, -0.05, 0);
+    }),
+    moving: [
+      moving([0, 1.12, 0], { kind: 'dial', axis: 'y', steps: 8 }, (b) => {
+        b.cyl('metal', '#d6dde4', 1.05, 0.1, [0, 0, 0], 'y', 40);
+        for (const i of range(8)) {
+          const a = (i * PI) / 4;
+          const [c, s] = [Math.cos(a) * 0.85, Math.sin(a) * 0.85];
+          b.box('dark', '#39424d', [0.26, 0.1, 0.26], [c, 0.09, s], [0, -a, 0]);
+          b.box('metal', GOLD, [0.14, 0.07, 0.11], [c, 0.17, s], [0, -a, 0]);
+        }
+        b.bolts([0, 0.06, 0], 0.5, 8, 'y', 0.03);
+      }),
+      press(
+        // the top of a part in its nest
+        stations.map(([x, , z]): V3 => [x, 1.325, z]),
+        { axis: 'y', stroke: -0.17, guide: 1.77 },
+        (b) => {
+          b.cyl('dark', DARK, 0.035, 0.14, [0, 0.07, 0], 'y', 10);
+          b.box('paint', PAINT.orange, [0.18, 0.1, 0.18], [0, 0.19, 0]);
+          b.cyl('metal', CHROME, 0.06, 0.5, [0, 0.49, 0], 'y', 14);
+        },
+      ),
+      moving(
+        bowls,
+        { kind: 'swing', axis: 'y', amp: 0.07, hz: 8 },
+        (b) => {
+          for (const i of range(16))
+            b.box(
+              'metal',
+              i % 2 ? GOLD : ALLOY,
+              [0.08, 0.05, 0.1],
+              [
+                Math.cos(i * 1.9) * (0.12 + (i % 3) * 0.08),
+                0.08,
+                Math.sin(i * 1.9) * (0.12 + (i % 3) * 0.08),
+              ],
+              [0, i, i * 0.3],
+            );
+        },
+        { stagger: 1 },
+      ),
+    ],
+    flows: [
+      stepped(
+        [
+          [1.0, 1.226, 1.2],
+          [2.0, 1.226, 1.2],
+        ],
+        5,
+        sliderPiece,
+      ),
+    ],
+  };
 }
