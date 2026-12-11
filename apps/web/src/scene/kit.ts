@@ -710,5 +710,6 @@ export class Builder {
       const p = off(length + Math.sin(t) * r, r - Math.cos(t) * r);
       this.box('dark', '#2a313a', link, p, axis === 'x' ? [0, 0, -t] : [t, 0, 0]);
     }
+    const tray: V3 = axis === 'x' ? [length + r, 0.012, width + 0.04] : [width + 0.04, 0.012, length + r];
   }
 }
