@@ -203,4 +203,9 @@ describe('scenario lab', () => {
     compareScenario(e, 'weaving-failure', {});
     expect(JSON.stringify(e.state)).toBe(before);
   });
+  it('is reproducible', () => {
+    expect(compareScenario(fresh(), 'dyeing-downtime', {})).toEqual(
+      compareScenario(fresh(), 'dyeing-downtime', {}),
+    );
+  });
 });
