@@ -329,3 +329,4 @@ export const WAREHOUSES: WarehouseDef[] = [
 ];
 
 export const warehouseById: ReadonlyMap<string, WarehouseDef> = new Map(WAREHOUSES.map((x) => [x.id, x]));
+export const slotCount = (x: WarehouseDef): number => x.bays * x.levels * 2;
