@@ -2,3 +2,14 @@ import { create } from 'zustand';
 
 /** Development only, with ?debug in the address. The production build contains none of it. */
 export const DEBUG = import.meta.env.DEV && new URLSearchParams(location.search).has('debug');
+
+export const LAYERS = {
+  pivots: { label: 'Machine pivots', color: '#ffd43b' },
+  axes: { label: 'Local axes (x red, y green, z blue)', color: '#ff6b6b' },
+  boxes: { label: 'Bounding boxes', color: '#4dd2ff' },
+  waypoints: { label: 'Transport waypoints', color: '#f783ac' },
+  paths: { label: 'Navigation paths', color: '#69db7c' },
+  elevation: { label: 'Floor elevation and obstacles', color: '#9775fa' },
+  vehicles: { label: 'Vehicle collision bounds', color: '#ffa94d' },
+  strokes: { label: 'Press stroke limits', color: '#ff4dd8' },
+} as const;
