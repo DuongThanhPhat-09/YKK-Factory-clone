@@ -187,4 +187,5 @@ function panelTexture(): THREE.CanvasTexture {
     },
     [1, 1],
   );
+  return wallTexture;
 }
