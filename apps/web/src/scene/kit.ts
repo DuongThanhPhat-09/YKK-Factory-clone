@@ -459,4 +459,8 @@ export class Builder {
       );
     return this;
   }
+  /** Finned electric motor. */
+  motor(x: number, y: number, z: number, axis: Axis = 'x', scale = 1, color = '#2c5f93'): this {
+    const k = scale;
+  }
 }
