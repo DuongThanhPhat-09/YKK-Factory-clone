@@ -125,3 +125,14 @@ function collect(routes: readonly ProductRouteDto[]): Map<string, RawHop> {
   }
   return out;
 }
+
+/** Middle of a department, on its floor. */
+export function departmentPoint(id: string): Point {
+  const d = departmentById.get(id)!;
+  const [bx, bz] = buildingById.get(d.buildingId)!.position;
+  return [
+    bx + (d.zone.x0 + d.zone.x1) / 2,
+    floorY(d.buildingId, d.floorId),
+    bz + (d.zone.z0 + d.zone.z1) / 2,
+  ];
+}
