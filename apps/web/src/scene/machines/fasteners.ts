@@ -74,4 +74,8 @@ function chainBench(b: Builder, line: Line, z: number): void {
     b.box('metal', IRON, [0.2, 0.2, 0.2], [s * 2.05, 1.8, z - 0.55]);
     for (const dz of [-0.36, 0.36]) b.box('metal', STEEL, [0.08, 0.28, 0.05], [s * 1.5, 1.12, z + dz]);
   }
+  b.fine(() => {
+    for (const x of [-1.5, 0, 1.5]) b.louvre(0.7, 0.28, [x, 0.5, 1.01]);
+    b.plate([0.75, 0.78, 1.01], 0.34);
+  });
 }
