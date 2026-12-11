@@ -10,3 +10,4 @@ import {
   DOOR_LEAF_PLANE,
   DOOR_ROTATION,
   DOOR_WIDTH,
+  doorToScene,
