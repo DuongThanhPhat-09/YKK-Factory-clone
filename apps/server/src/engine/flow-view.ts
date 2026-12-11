@@ -228,4 +228,84 @@ const outputs = (stage: StageDef) => [...new Set(stage.recipes.flatMap((r) => af
 export function bottlenecks(e: SimulationEngine): BottleneckLive[] {
   const out: BottleneckLive[] = [];
   const pace = e.flow.transportPace();
+  for (const stage of STAGES) {
+    const ms = MACHINES.filter((m) => m.stageId === stage.id);
+    const rt = ms.map((m) => ({ def: m, m: e.machine(m.id), c: e.window(m.id) }));
+    const q = queueOf(e, stage);
+    const fill = safeDiv(q.length, q.capacity);
+    const utilization = safeDiv(
+      sumBy(rt, (x) => x.c.total),
+      sumBy(rt, (x) => x.def.idealRate * x.c.planned),
+    );
+    const throughput = sumBy(rt, (x) => x.m.rate);
+    const down = rt.filter((x) => isDown(x.m.status));
+    const idle = (kind: 'starved' | 'blocked') =>
+      rt.filter((x) => x.m.status === 'IDLE' && x.m.idleKind === kind && e.state.t - x.m.statusSince >= 3);
+    const starved = idle('starved');
+    const blocked = idle('blocked');
+    const inputs = stage.recipes.flatMap((r) => r.inputs.map((i) => i.buffer));
+    const late = e.flow.f.transports.filter(
+      (t) => inputs.includes(e.flow.get(t.batch).buf ?? '') && (t.held || t.note !== null || pace < 1),
+    );
+
+    const found: { cause: BottleneckCause; score: number; evidence: string; at: typeof rt }[] = [];
+    if (down.length > 0)
+      found.push({
+        cause: 'FAILURE',
+        score: 0.35 + 0.45 * (down.length / ms.length) + 0.2 * fill,
+        evidence: `${down.length} of ${ms.length} machines stopped`,
+        at: down,
+      });
+    if (starved.length > 0)
+      found.push({
+        cause: 'SHORTAGE',
+        score: 0.3 + 0.35 * (starved.length / ms.length),
+        evidence: starved[0]!.m.reason ?? 'Waiting for material',
+        at: starved,
+      });
+    if (blocked.length > 0)
+      found.push({
+        cause: 'FULL_BUFFER',
+        score: 0.3 + 0.3 * (blocked.length / ms.length),
+        evidence: blocked[0]!.m.reason ?? 'Output is full',
+        at: blocked,
+      });
+    if (late.length > 0)
+      found.push({
+        cause: 'TRANSPORT',
+        score: 0.4 + 0.4 * (1 - pace),
+        evidence: `${late.length} deliveries delayed`,
+        at: rt,
+      });
+    if (fill >= 0.75 && utilization >= 0.7)
+      found.push({
+        cause: 'QUEUE',
+        score: 0.35 + 0.4 * Math.min(1, (fill - 0.75) / 0.25),
+        evidence: `${q.length} of ${q.capacity} batches queued at ${Math.round(utilization * 100)}% utilization`,
+        at: rt,
+      });
+    const worst = found.sort((a, b) => b.score - a.score)[0];
+    if (!worst) continue;
+    const first = worst.at.reduce((a, b) => (a.m.statusSince <= b.m.statusSince ? a : b));
+    const machine = first.def;
+    const standing = worst.cause !== 'QUEUE' && worst.cause !== 'TRANSPORT';
+    out.push({
+      stageId: stage.id,
+      stage: stage.name,
+      machineId: machine.id,
+      machineIds: worst.at.map((x) => x.def.id),
+      departmentId: machine.departmentId,
+      cause: worst.cause,
+      score: Math.min(1, worst.score),
+      queue: q.length,
+      queueCapacity: q.capacity,
+      utilization,
+      throughput,
+      capacity: sumBy(ms, (m) => m.idealRate),
+      unit: ms[0]!.unit,
+      waitMin: standing ? e.state.t - first.m.statusSince : q.coverMin,
+      downstream: outputs(stage),
+      evidence: worst.evidence,
+    });
+  }
 }
