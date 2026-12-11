@@ -273,3 +273,5 @@ function Lift({ def }: { def: LiftDef }) {
     </group>
   );
 }
+
+export const Lifts = () => LIFTS.map((l) => <Lift key={l.buildingId} def={l} />);
