@@ -29,3 +29,16 @@ export const SLAT = 0.2;
  * curtain meets it, its radius empty, and how much the radius grows with each turn (a slat's thickness). */
 export const DRUM_RISE = 0.3;
 export const DRUM_R = 0.12;
+const DRUM_GROWTH = 0.035 / (2 * Math.PI);
+
+export const slatsOf = (height: number) => Math.ceil(height / SLAT);
+
+/** The middle of the drum. */
+export const drumAt = (height: number): [number, number] => [FACE - DRUM_R, height + DRUM_RISE];
+
+/**
+ * Slat `i` (0 at the bottom) of a curtain of `height`: up its guides at the leaf plane, then wound onto the drum. The
+ * slats keep their size; the curtain rolls up, it does not shrink.
+ */
+export function rollingSlat(i: number, travel: number, height: number): Pose2 {
+  const s = i * SLAT + travel * height;
