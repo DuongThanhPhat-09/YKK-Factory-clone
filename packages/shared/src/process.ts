@@ -284,3 +284,23 @@ const fg = (
     sink: { kind: 'shipping', productId: p },
   };
 };
+
+/** Demonstration capacities. Edit freely: they are not real warehouse specifications. */
+export const WAREHOUSES: WarehouseDef[] = [
+  {
+    id: 'WH1',
+    name: 'Automated Warehouse (Factory 1)',
+    machineId: 'ASRS-01',
+    bays: 12,
+    levels: 5,
+    cycleMin: 1,
+    items: [
+      raw('raw-yarn', 'Yarn', '#d9c9a3', 'yarn-line', 80, 90, 24, 10, 20),
+      raw('raw-mono', 'Monofilament', '#6fb7c9', 'mono-line', 30, 25, 16, 6, 14),
+      raw('raw-pom', 'Molding pellets', '#b8c4d6', 'pom-line', 30, 25, 16, 6, 14),
+      raw('raw-wire', 'Metal wire', '#c08a4e', 'wire-line', 50, 50, 18, 8, 16),
+      raw('raw-zinc', 'Slider alloy', '#8d99a8', 'zinc-line', 50, 45, 18, 8, 16),
+      wip('slider', 'Finished sliders', 'pcs', '#e3b341', 'sld-out', 'sld-line', 1500, 6500, 14, 8),
+    ],
+  },
+];
