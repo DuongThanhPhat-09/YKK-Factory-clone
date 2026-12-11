@@ -290,3 +290,12 @@ export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] 
     ...(lift ? [at('Goods lift', lift.x, lift.z, LIFT_HALF + 0.1, LIFT_HALF + 0.1)] : []),
   ];
 }
+
+// ------------------------------------------------------------------ lanes on one floor
+
+/** An area that only vehicles drive into that stop or start there: a parking bay, the front of a lift. */
+interface Zone {
+  rect: Rect;
+  /** Vehicles drive straight in along this line. */
+  x?: number;
+}
