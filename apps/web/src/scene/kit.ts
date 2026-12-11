@@ -362,5 +362,18 @@ export class Builder {
       width * 0.84,
       'z',
     );
+    for (const s of [-1, 1]) {
+      this.box('metal', '#b9c3cd', [len + 0.1, 0.15, 0.035], [cx, cy, z + (s * width) / 2]);
+      this.fine(() => {
+        this.rod(
+          'metal',
+          '#d5dce3',
+          0.014,
+          [x0 + 0.1, y + 0.16, z + s * width * 0.44],
+          [x1 - 0.1, y + 0.16, z + s * width * 0.44],
+          6,
+        );
+      });
+    }
   }
 }
