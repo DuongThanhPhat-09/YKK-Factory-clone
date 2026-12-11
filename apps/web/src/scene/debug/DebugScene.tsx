@@ -80,4 +80,5 @@ function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
 /** Everything that stands still between two changes of the layout. */
 function Still() {
   const on = useDebug((s) => s.on);
+  const floorId = useUi((s) => (s.entered ? s.floorId : null));
 }
