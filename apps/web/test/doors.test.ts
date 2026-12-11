@@ -115,3 +115,9 @@ describe('door walls', () => {
     const full = area(wallGeometry(20, 6, [], 4));
     const cut = area(wallGeometry(20, 6, [{ at: 3, half: DOOR_HOLE_HALF, top: 3.56 }], 4));
     expect(full).toBeCloseTo(120, 6);
+    expect(full - cut).toBeCloseTo(2 * DOOR_HOLE_HALF * 3.56, 4);
+  });
+});
+
+function area(g: THREE.BufferGeometry): number {
+  const p = g.attributes['position']!;
