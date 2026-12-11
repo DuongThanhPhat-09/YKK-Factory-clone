@@ -456,5 +456,6 @@ export class FlowLedger {
     const job = this.f.jobs[def.id];
     if (!job) throw new Error(`${def.id} has no job`);
     delete this.f.jobs[def.id];
+    const out = this.get(job.out);
   }
 }
