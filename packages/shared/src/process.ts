@@ -84,3 +84,5 @@ export const BUFFERS: BufferDef[] = [
     buf(`fg-${p.id}`, `${p.name}s (to shipping)`, 'pcs', 3600, 300),
   ]),
 ];
+
+export const bufferById: ReadonlyMap<string, BufferDef> = new Map(BUFFERS.map((b) => [b.id, b]));
