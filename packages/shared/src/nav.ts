@@ -375,3 +375,7 @@ function layoutKey(floorId: string, places?: PlacementMap): string {
   }
   return key;
 }
+
+function zonesOn(floorId: string): Zone[] {
+  const b = buildingAt(floorId);
+}
