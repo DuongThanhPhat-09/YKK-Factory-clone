@@ -113,4 +113,7 @@ class Pool {
     this.n = this.fixed = 0;
     this.dirty = true;
   }
+  markFixed(): void {
+    this.fixed = this.n;
+  }
 }
