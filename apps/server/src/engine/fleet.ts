@@ -513,6 +513,7 @@ export class Fleet {
     const turn = (to: number, goal: Goal): void => {
       const diff = Math.abs(wrap(to - heading));
       if (diff < 0.02) return;
+      const [x, y, z] = at;
     };
   }
 }
