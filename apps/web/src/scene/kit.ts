@@ -622,5 +622,14 @@ export class Builder {
   /** Rating plate on a face looking toward +z. */
   plate(pos: V3, w = 0.36): this {
     this.box('metal', '#d6dde4', [w, w * 0.45, 0.008], pos);
+    return this.fine(() => {
+      for (const i of range(3))
+        this.box(
+          'dark',
+          '#39424d',
+          [w * (0.75 - i * 0.15), w * 0.05, 0.004],
+          [pos[0] - w * 0.06, pos[1] + w * (0.11 - i * 0.11), pos[2] + 0.005],
+        );
+    });
   }
 }
