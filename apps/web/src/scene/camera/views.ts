@@ -42,4 +42,5 @@ export function blocked(
     const z = from[2] + (to[2] - from[2]) * t;
     if (y < o.h && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1) hits++;
   }
+  return hits / N;
 }
