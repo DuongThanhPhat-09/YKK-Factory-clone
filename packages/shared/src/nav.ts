@@ -299,3 +299,6 @@ interface Zone {
   /** Vehicles drive straight in along this line. */
   x?: number;
 }
+
+/** Costs of a metre: along a lane, against it, on a line that is no lane, on one that only leads to a stop. */
+const COST = { along: 1, against: 3, plain: 1.4, access: 1.8 } as const;
