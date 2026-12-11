@@ -20,3 +20,6 @@ const LANE_HALF = LANE_PITCH / 2;
 const CORNER = 0.9;
 /** Distance from the walls: columns and cabinets stand along them. */
 const WALL = 1.25;
+
+/** Floor surface inside the buildings. Out of doors it is 0. */
+export const FLOOR_Y = 0.25;
