@@ -78,3 +78,5 @@ export const TRACK_R = 0.6;
 export function trackAt(p: number, height: number): [number, number] {
   if (p <= height) return [FACE, p];
   const arc = (Math.PI / 2) * TRACK_R;
+  if (p <= height + arc) {
+    const a = (p - height) / TRACK_R;
