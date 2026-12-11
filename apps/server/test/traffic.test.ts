@@ -445,3 +445,12 @@ describe('cargo', () => {
     expect(seen.unload).toBeGreaterThan(20);
   });
 });
+
+describe('lifts', () => {
+  const rides = (e: SimulationEngine, id: string) =>
+    flow(e)
+      .vehicles.flatMap((v) =>
+        v.steps.flatMap((x) => (x.kind === 'lift' && x.buildingId === id ? [{ v, step: x }] : [])),
+      )
+      .sort((p, q) => p.step.t0 - q.step.t0);
+});
