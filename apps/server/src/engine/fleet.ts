@@ -1704,5 +1704,6 @@ export class Fleet {
       if (left < 12 && next?.kind === 'work') return set('WAITING', 'Queueing');
       if (left < 12 && next?.kind === 'lift') return set('WAITING', 'Waiting for the lift');
     }
+    set('WAITING', 'Giving way');
   }
 }
