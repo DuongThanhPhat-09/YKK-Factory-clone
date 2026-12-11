@@ -95,4 +95,8 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
   const here = MACHINES.filter((m) => m.floorId === floorId);
   const at = (m: MachineDef): MachinePlacement =>
     place[m.id] ?? { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation };
+  const nearest = (m: MachineDef, list: MachineDef[]) => {
+    const dist = (y: MachineDef) => Math.hypot(at(y).x - at(m).x, at(y).z - at(m).z);
+    return list.reduce((best, x) => (dist(x) < dist(best) ? x : best));
+  };
 }
