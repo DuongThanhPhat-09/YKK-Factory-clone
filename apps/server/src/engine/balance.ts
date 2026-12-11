@@ -32,3 +32,5 @@ const IDLE_SHARE = 1 / 3;
 const IDLE_MIN = 3;
 /** Output buffers this full mean work in progress piles up. */
 const FULL = 0.85;
+/** Capacity below this share of what follows could use is too little. */
+const SHORT = 0.9;
