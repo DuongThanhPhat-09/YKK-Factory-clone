@@ -127,4 +127,6 @@ export function loadsBetween(
  */
 export class Playback {
   readonly vehicles = new Map<string, Shown>();
+  /** The state everything on screen started from. */
+  shown: FlowLive | null = null;
 }
