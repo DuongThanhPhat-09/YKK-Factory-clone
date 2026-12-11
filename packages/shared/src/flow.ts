@@ -137,4 +137,5 @@ export const BATCH_QTY: Record<string, number> = {
   'sld-sort': 1500,
   'col-form': 60,
   'col-chain': 120,
+  'col-insp': 120,
 };
