@@ -129,4 +129,17 @@ const bays = (
 ): FleetEntry[] => {
   const out: FleetEntry[] = [];
   let x = x0;
+  for (const [type, count] of list)
+    for (let i = 0; i < count; i++) {
+      const pitch = type === 'CART' ? BAY_PITCH.CART : BAY_PITCH.OTHER;
+      out.push({
+        id: `${PREFIX[type]}-${floorId}-${(numbers[type + floorId] = (numbers[type + floorId] ?? 0) + 1)}`,
+        type,
+        buildingId: floorId.slice(0, 2) as BuildingId,
+        floorId,
+        x: x + pitch / 2,
+        z,
+      });
+      x += pitch;
+    }
 };
