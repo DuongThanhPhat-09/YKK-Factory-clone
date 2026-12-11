@@ -243,4 +243,11 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     });
     return { map, wall, list: [wall, wall, hidden, hidden, wall, wall] };
   }, [w]);
+  useEffect(
+    () => () => {
+      mats.map.dispose();
+      mats.wall.dispose();
+    },
+    [mats],
+  );
 }
