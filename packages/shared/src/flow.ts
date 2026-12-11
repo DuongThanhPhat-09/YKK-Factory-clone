@@ -701,4 +701,5 @@ export interface FlowSample {
   waiting: number;
   processing: number;
   blockedMachines: number;
+  shortages: number;
 }
