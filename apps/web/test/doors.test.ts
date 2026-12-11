@@ -103,3 +103,4 @@ describe('door walls', () => {
 
   it('are drawn as one geometry per storey, with the same surface as its faces', () => {
     for (const b of ['F1', 'F2', 'F3'] as const) {
+      const def = buildingById.get(b)!;
