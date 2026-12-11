@@ -23,3 +23,5 @@ import type {
 
 /** Minutes of simulated time per engine step. */
 export const TICK_MIN = 0.25;
+/** Production records are closed and persisted once per bucket. */
+export const BUCKET_MIN = 5;
