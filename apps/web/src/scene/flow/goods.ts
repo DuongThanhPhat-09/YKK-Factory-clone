@@ -133,3 +133,6 @@ export function goodsModel(kind: GoodsKind): Part[] {
   }
   return parts;
 }
+
+/** Colours for dyed tape. Any resemblance to a real shade card is accidental. */
+const DYES = ['#b3263a', '#1f4e9c', '#1d7a52', '#d08a1d', '#5b3a8e', '#23272e', '#c2517f', '#2a8fa3'];
