@@ -423,4 +423,25 @@ describe('cargo', () => {
     }
     expect(moved).toBeGreaterThan(100);
   });
+
+  it('is on board when loading is over, and off when unloading is', () => {
+    const e = fresh();
+    const seen = { load: 0, unload: 0 };
+    let before = new Map<string, number>();
+    for (let i = 0; i < 200; i++) {
+      e.step();
+      const live = flowLive(e).vehicles;
+      for (const v of live) {
+        const was = before.get(v.id) ?? v.aboard;
+        if (v.aboard > was) {
+          seen.load++;
+          expect(v.status === 'LOADING' || v.aboard === v.containers, v.id).toBe(true);
+        }
+        if (v.aboard < was) seen.unload++;
+      }
+      before = new Map(live.map((v) => [v.id, v.aboard]));
+    }
+    expect(seen.load).toBeGreaterThan(20);
+    expect(seen.unload).toBeGreaterThan(20);
+  });
 });
