@@ -237,4 +237,12 @@ export function roofParts(b: BuildingDef): Part[] {
     k.box('metal', '#aab4bd', [0.8, 1.1, 0.8], [x + 6.3, 0.9, z]);
     for (const i of range(4)) k.box('metal', '#8e99a6', [0.06, 0.76, 0.86], [x + 2.6 + i * 1.0, 1.1, z]);
   };
+  const skylight = (x: number, z: number, len: number) => {
+    k.box('metal', '#9aa5b1', [2.2, 0.3, len + 0.2], [x, 0.6, z]);
+    k.box('window', '#ffe7c2', [2.0, 0.1, len], [x, 0.76, z]);
+    k.fine(() => {
+      for (const i of range(Math.round(len / 1.5)))
+        k.box('metal', '#9aa5b1', [2.05, 0.06, 0.06], [x, 0.82, z - len / 2 + i * 1.5]);
+    });
+  };
 }
