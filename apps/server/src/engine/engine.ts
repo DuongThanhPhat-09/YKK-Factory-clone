@@ -942,5 +942,6 @@ export class SimulationEngine {
     const task = this.openTask(id);
     Object.assign(task, patch);
     this.events.tasks.set(id, { ...task });
+    return { ...task };
   }
 }
