@@ -222,4 +222,53 @@ function StepList({
     [next[i], next[j]] = [next[j]!, next[i]!];
     onChange(next);
   };
+  return (
+    <div className="rounded-lg border border-line p-2">
+      <div className="mb-1 text-xs font-semibold">{title}</div>
+      <ol className="space-y-1">
+        {steps.map((s, i) => (
+          <li key={s} className="flex items-center gap-1 rounded bg-panel-2 px-2 py-1 text-xs">
+            <span className="flex-1">{processNodeById.get(s)!.label}</span>
+            <button
+              aria-label="Move earlier"
+              disabled={i === 0}
+              onClick={() => swap(i, i - 1)}
+              className="p-0.5 text-ink-3 hover:text-ink disabled:opacity-30"
+            >
+              <ArrowUp size={13} />
+            </button>
+            <button
+              aria-label="Move later"
+              disabled={i === steps.length - 1}
+              onClick={() => swap(i, i + 1)}
+              className="p-0.5 text-ink-3 hover:text-ink disabled:opacity-30"
+            >
+              <ArrowDown size={13} />
+            </button>
+            <button
+              aria-label="Remove step"
+              disabled={steps.length === 1}
+              onClick={() => onChange(steps.filter((x) => x !== s))}
+              className="p-0.5 text-ink-3 hover:text-red-400 disabled:opacity-30"
+            >
+              <X size={13} />
+            </button>
+          </li>
+        ))}
+      </ol>
+      <select
+        aria-label={`Add a step to ${title}`}
+        className="field mt-1 w-full text-xs"
+        value=""
+        onChange={(e) => e.target.value && onChange([...steps, e.target.value])}
+      >
+        <option value="">Add step…</option>
+        {unused.map((id) => (
+          <option key={id} value={id}>
+            {processNodeById.get(id)!.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
 }
