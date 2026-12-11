@@ -36,3 +36,4 @@ const v = new THREE.Vector3();
 
 /** Room kept clear around panels, and between labels, in pixels. */
 export const PANEL_MARGIN = 4;
+export const LABEL_GAP = 2;
