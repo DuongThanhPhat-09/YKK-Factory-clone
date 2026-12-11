@@ -740,5 +740,6 @@ export class FlowLedger {
       io.cur = [0, 0];
     }
     const q = this.f.inspected;
+    q.win.push(q.cur);
   }
 }
