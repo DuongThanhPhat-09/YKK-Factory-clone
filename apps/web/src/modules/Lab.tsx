@@ -136,4 +136,5 @@ export default function Lab() {
   const selectDepartment = useUi((s) => s.selectDepartment);
   const def = SCENARIOS.find((s) => s.id === id)!;
   const p = params[id] ?? defaults(def);
+  const set = (key: string, v: number | string) => setParams({ ...params, [id]: { ...p, [key]: v } });
 }
