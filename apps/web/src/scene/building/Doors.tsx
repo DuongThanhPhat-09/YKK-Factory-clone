@@ -272,7 +272,11 @@ const beaconGeometry = (H: number) =>
 export function openOf(index: number, id: string): number {
   const held = useDebug.getState().doorHold;
   if (import.meta.env.DEV && held && held.id === id) return held.open;
-  const parts = useMemo(() => leafParts(d), [d]);
+  return playback.doorOpen(index);
+}
+
+/** The leaves, slats or sections of one door, moved from their rest pose by the travel only. */
+function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
   const beacons = useMemo(() => BEACONS(d.height), [d]);
   useEffect(
     () => () => {
