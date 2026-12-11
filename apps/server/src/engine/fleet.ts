@@ -1679,5 +1679,9 @@ export class Fleet {
     if (v.blocked && !step) return set('BLOCKED', v.blocked.note);
     if (v.steps.length === 0 && !v.trip) return set(this.atHome(v) ? 'IDLE' : 'WAITING', null);
     if (pace <= 0) return set('BLOCKED', 'Transport is interrupted');
+    if (step?.kind === 'work') {
+      if (step.what !== 'STAY') return set(step.what === 'LOAD' ? 'LOADING' : 'UNLOADING');
+      return v.trip ? set('WAITING', 'Destination full') : set('IDLE');
+    }
   }
 }
