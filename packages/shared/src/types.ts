@@ -64,3 +64,19 @@ export interface BuildingDef {
   floorHeight: number;
   floors: FloorDef[];
 }
+
+export interface DepartmentDef {
+  id: string;
+  name: string;
+  short: string;
+  buildingId: BuildingId;
+  floorId: string;
+  color: string;
+  /** Zone in floor-local coordinates. */
+  zone: Rect;
+  unit: string;
+  /** Stage whose good output counts as department output. null for storage departments. */
+  outputStage: string | null;
+  source: 'reference' | 'assumption';
+  description: string;
+}
