@@ -77,3 +77,7 @@ function groundTexture(): THREE.CanvasTexture {
     for (let i = 0; i < 7; i++) c.fillRect(X(-3 + i * 1.6), Z(47), 0.8 * S, 3 * S);
   });
 }
+
+function surroundings() {
+  const b = new Builder();
+}
