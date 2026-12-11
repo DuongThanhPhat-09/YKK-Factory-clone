@@ -302,7 +302,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
           material={mats.wall}
           position={[x, y, z]}
           rotation={[0, a, 0]}
-        <boxGeometry args={[w, WALL_H, d]} />
+          receiveShadow
       </mesh>
       {placing.map(([x, y, z, a], i) => (
         <group
