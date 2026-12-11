@@ -1387,5 +1387,6 @@ export class Fleet {
     }
     if (this.past) return;
     if (this.s.tick % 4 === 0) this.reassign();
+    for (let i = 0; i < HURRY_TRIES; i++) this.hurry();
   }
 }
