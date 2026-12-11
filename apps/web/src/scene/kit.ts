@@ -93,4 +93,10 @@ export class Builder {
     this.parts.set(surface, list);
     return this;
   }
+
+  // ---- primitives
+
+  box(surface: Surface, color: string, size: V3, pos: V3, rot?: V3): this {
+    return this.add(surface, color, new THREE.BoxGeometry(...size), pos, rot);
+  }
 }
