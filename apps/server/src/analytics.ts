@@ -108,4 +108,12 @@ export async function analytics(
   const step = rangeMin <= 120 ? BUCKET_MIN : rangeMin <= 480 ? 15 : 30;
   const end = Math.floor(now / BUCKET_MIN) * BUCKET_MIN;
   const from = Math.max(0, end - rangeMin);
+
+  // Bucket rows are stamped with their end time, hence the half-open (from, end] interval.
+  const all = await db.$queryRaw<Row[]>`
+    SELECT CAST((simMinute - ${from} - 0.001) / ${step} AS INTEGER) AS slot, machineId,
+           SUM(plannedMin) AS planned, SUM(operatingMin) AS operating, SUM(downtimeMin) AS downtime,
+           SUM(totalCount) AS total, SUM(goodCount) AS good, SUM(energyKwh) AS energy
+    FROM ProductionRecord WHERE simMinute > ${from} AND simMinute <= ${end}
+    GROUP BY slot, machineId`;
 }
