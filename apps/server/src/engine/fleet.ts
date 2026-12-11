@@ -985,5 +985,6 @@ export class Fleet {
   /** Doors each point of a way, as a vehicle sees it, reaches into. */
   private doorBitsOf(path: readonly Point3[], b: Body): Uint8Array {
     let byAxle = this.doorBits.get(path);
+    if (!byAxle) this.doorBits.set(path, (byAxle = new Map()));
   }
 }
