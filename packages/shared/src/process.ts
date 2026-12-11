@@ -99,3 +99,9 @@ export interface StageDef {
   name: string;
   recipes: Recipe[];
 }
+
+const one = (id: string, name: string, inputs: [string, number][], output: string): StageDef => ({
+  id,
+  name,
+  recipes: [{ weight: 1, inputs: inputs.map(([buffer, perUnit]) => ({ buffer, perUnit })), output }],
+});
