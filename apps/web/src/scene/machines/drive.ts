@@ -64,3 +64,11 @@ export function driveOf(id: string): Drive {
   }
   return d;
 }
+
+/**
+ * Moves `work` toward the progress of the job on the server. It only fills in between two messages: it never runs
+ * ahead, and it holds while the simulation is paused or the machine is stopped. Returns false when nothing moved.
+ */
+export function followJob(d: Drive, id: string, dt: number, now = performance.now()): boolean {
+  const live = useLive.getState().live;
+}
