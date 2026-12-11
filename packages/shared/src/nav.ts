@@ -639,4 +639,5 @@ function search(
 ): Point2[] | null {
   const to = typeof b === 'function' ? null : b;
   const ends = to ? [a, to] : [a];
+  if (to && ends.some(([x, z]) => plan.obstacles.some((o) => holds(o.rect, x, z)))) return null;
 }
