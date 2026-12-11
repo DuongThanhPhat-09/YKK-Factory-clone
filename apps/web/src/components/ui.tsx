@@ -407,4 +407,11 @@ export function Stat({
         : tone === 'crit'
           ? 'text-red-400'
           : 'text-ink';
+  return (
+    <div className="rounded-lg border border-line bg-panel-2/60 px-3 py-2">
+      <div className="text-[11px] text-ink-3">{label}</div>
+      <div className={`tnum text-lg leading-tight font-semibold ${color}`}>{value}</div>
+      {sub && <div className="tnum text-[11px] text-ink-3">{sub}</div>}
+    </div>
+  );
 }
