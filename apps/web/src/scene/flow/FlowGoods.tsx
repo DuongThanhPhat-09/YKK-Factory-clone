@@ -169,5 +169,10 @@ class GoodsField {
     this.picks.frustumCulled = false;
     this.picks.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 400);
     this.group.add(this.marks, this.picks);
+    for (const type of VEHICLE_TYPE_IDS) {
+      const m = vehicleModel(type);
+      this.bodies.set(type, new Pool(simplified(m.body, SMALL_VEHICLE), 64, false));
+      this.wheels.set(type, new Pool(simplified(m.wheel, SMALL_VEHICLE), 256, false, false));
+    }
   }
 }
