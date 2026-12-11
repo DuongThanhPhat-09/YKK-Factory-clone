@@ -352,4 +352,6 @@ export async function reconcile(db: Db, engine: SimulationEngine): Promise<void>
       where: { status: { in: ['SCHEDULED', 'IN_PROGRESS'] }, id: { notIn: Object.keys(tasks) } },
     }),
   ]);
+  // Batches that changed after the snapshot go back to what the engine knows.
+  engine.flow.saveAll();
 }
