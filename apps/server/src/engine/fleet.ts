@@ -2026,5 +2026,6 @@ export class Fleet {
   /** Snapshots from before there were timetables: vehicles start from their bays, with what they had on board. */
   adopt(): void {
     const f = this.s.flow;
+    if ((f as Partial<typeof f>).clock !== undefined) return;
   }
 }
