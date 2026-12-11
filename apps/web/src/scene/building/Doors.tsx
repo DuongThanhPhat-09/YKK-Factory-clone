@@ -218,4 +218,5 @@ const BEACONS = (H: number) =>
 
 function Door({ d, index }: { d: DoorDef; index: number }) {
   const parts = useMemo(() => leafParts(d), [d]);
+  const beacons = useMemo(() => BEACONS(d.height), [d]);
 }
