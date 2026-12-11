@@ -46,3 +46,4 @@ const presses: Press[] = models.flatMap(({ type, model }) =>
   model.moving.flatMap((part) => (part.motion.kind === 'press' ? [{ type, part, motion: part.motion }] : [])),
 );
 const steps = Array.from({ length: 401 }, (_, i) => i / 400);
+const matrix = new THREE.Matrix4();
