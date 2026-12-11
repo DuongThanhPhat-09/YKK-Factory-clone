@@ -1757,5 +1757,18 @@ export class Fleet {
       string,
       { id: string; machineId: string; side: 'IN' | 'OUT'; t: number; v: VehicleRt }[]
     >();
+    for (const v of this.all) {
+      if (!v.trip) continue;
+      for (const step of v.steps) {
+        if (step.kind !== 'work' || step.done || step.t1 <= this.clock || !step.tr) continue;
+        const tr = this.s.flow.transports.find((t) => t.id === step.tr)!;
+        const side = step.what === 'LOAD' ? 'OUT' : 'IN';
+        const machineId = side === 'OUT' ? tr.from : tr.to;
+        const id = `${machineId}:${side}`;
+        const list = out.get(id) ?? [];
+        list.push({ id, machineId, side, t: step.t0, v });
+        out.set(id, list);
+      }
+    }
   }
 }
