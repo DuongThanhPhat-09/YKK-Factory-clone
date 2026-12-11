@@ -373,5 +373,6 @@ export class FlowLedger {
         qty = q;
       }
     });
+    if (pick < 0) return null;
   }
 }
