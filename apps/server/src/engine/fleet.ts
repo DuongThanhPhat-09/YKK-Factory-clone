@@ -521,6 +521,7 @@ export class Fleet {
         { kind: 'turn', at: [x, y, z], heading: from, to, t0: leave[i]!, t1: leave[i]! + minutes, goal },
       ]);
       heading = to;
+      push(minutes, { areas: [here()] });
     };
   }
 }
