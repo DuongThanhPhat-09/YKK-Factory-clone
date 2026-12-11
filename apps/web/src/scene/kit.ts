@@ -46,4 +46,5 @@ export const arcZ = (z: number, cx: number, cy: number, r: number, a0: number, a
 /** Collects primitives and merges them into one vertex-coloured geometry per surface. */
 export class Builder {
   private parts = new Map<Surface, THREE.BufferGeometry[]>();
+  readonly lod = currentLod;
 }
