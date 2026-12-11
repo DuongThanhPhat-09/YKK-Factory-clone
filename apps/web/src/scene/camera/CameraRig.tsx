@@ -20,4 +20,5 @@ export function CameraRig() {
   const closeUp = useUi((s) => s.closeUp);
   const entered = useUi((s) => s.entered);
   const floorId = useUi((s) => s.floorId);
+  const details = useUi((s) => s.details);
 }
