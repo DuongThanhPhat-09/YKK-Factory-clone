@@ -119,3 +119,10 @@ export interface WarehouseRt {
   recent: MovementDto[];
   rng: number;
 }
+
+export type Modifier =
+  | { kind: 'stageRate'; stageIds: string[]; factor: number; until: number }
+  | { kind: 'crane'; warehouseId: string; factor: number; until: number }
+  | { kind: 'transport'; factor: number; until: number }
+  | { kind: 'demand'; factor: number; until: number }
+  | { kind: 'noSupply'; itemId: string; until: number };
