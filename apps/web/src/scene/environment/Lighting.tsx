@@ -104,4 +104,5 @@ export function Lighting() {
       gl.shadowMap.autoUpdate = true;
     };
   }, [gl]);
+  const frame = useRef(0);
 }
