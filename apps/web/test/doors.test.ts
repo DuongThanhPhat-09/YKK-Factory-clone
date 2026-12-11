@@ -194,3 +194,6 @@ describe('door leaves', () => {
         // On the track or inside it, never out of the building.
         expect(a.x).toBeLessThanOrEqual(FACE + 1e-9);
         expect(a.tilt).toBeGreaterThanOrEqual(-1e-9);
+        expect(a.tilt).toBeLessThanOrEqual(Math.PI / 2 + 1e-6);
+      }
+    }
