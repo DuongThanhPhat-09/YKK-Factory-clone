@@ -37,4 +37,20 @@ export function CameraRig() {
     Object.assign(s, { w, h });
     camera.setViewOffset(w, h, s.now, 0, w, h);
   });
+
+  // The point being orbited stays within the open floor, or within the site.
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    if (entered && floorId) {
+      const b = buildingById.get(entered)!;
+      const y = floorY(entered, floorId);
+      box.min.set(b.position[0] - b.width / 2, y, b.position[1] - b.depth / 2);
+      box.max.set(b.position[0] + b.width / 2, y + b.floorHeight, b.position[1] + b.depth / 2);
+    } else {
+      box.min.set(-130, 0, -60);
+      box.max.set(134, 30, 90);
+    }
+    c.setBoundary(box);
+  }, [entered, floorId]);
 }
