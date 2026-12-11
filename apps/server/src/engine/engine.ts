@@ -251,5 +251,6 @@ export class SimulationEngine {
     const shipped = this.flow.dispatchTruck();
     s.shippedToday += shipped;
     s.shippedTotal += shipped;
+    this.flow.updateJobStatus();
   }
 }
