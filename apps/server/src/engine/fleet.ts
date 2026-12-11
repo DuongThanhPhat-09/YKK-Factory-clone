@@ -1052,5 +1052,6 @@ export class Fleet {
   /** Where a step takes a vehicle through doors. */
   private crossingsOf(v: VehicleRt, step: StepRt): Crossing[] {
     let out = this.crossed.get(step);
+    if (out) return out;
   }
 }
