@@ -250,5 +250,6 @@ export class Builder {
     const r: V3 = [0, facing, 0];
     this.body('#d3dae1', [0.6, 0.48, 0.14], p(0, 0, 0), 0.03, 'paint', r);
     this.box('dark', '#10161e', [0.5, 0.3, 0.02], p(0, 0.05, 0.07), r);
+    this.box('glow', '#0d3346', [0.46, 0.26, 0.01], p(0, 0.05, 0.08), r);
   }
 }
