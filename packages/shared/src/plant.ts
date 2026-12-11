@@ -420,4 +420,5 @@ const ROWS: Row[] = [
   ['DYE-01', 'Dyeing Machine 01', 'dyeing', 'dye-dye', 'DYE', 'L-DYE-A', 43, 'm', -18, -12],
   ['DYE-02', 'Dyeing Machine 02', 'dyeing', 'dye-dye', 'DYE', 'L-DYE-A', 43, 'm', -9.5, -12],
   ['DYE-03', 'Dyeing Machine 03', 'dyeing', 'dye-dye', 'DYE', 'L-DYE-A', 43, 'm', -18, -2.5],
+  ['DYE-04', 'Dyeing Machine 04', 'dyeing', 'dye-dye', 'DYE', 'L-DYE-A', 43, 'm', -9.5, -2.5],
 ];
