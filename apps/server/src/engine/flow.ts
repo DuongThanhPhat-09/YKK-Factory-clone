@@ -742,5 +742,6 @@ export class FlowLedger {
     const q = this.f.inspected;
     q.win.push(q.cur);
     if (q.win.length > QUALITY_BUCKETS) q.win.shift();
+    q.cur = [0, 0];
   }
 }
