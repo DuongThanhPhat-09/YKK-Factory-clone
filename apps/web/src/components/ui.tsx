@@ -447,3 +447,18 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export const oeeTone = (v: number): 'ok' | 'warn' | 'crit' => (v >= 0.8 ? 'ok' : v >= 0.6 ? 'warn' : 'crit');
+
+/** Shared frame for the full-page modules, with the other pages of the section. */
+export function Page({
+  title,
+  hint,
+  right,
+  children,
+}: {
+  title: string;
+  hint?: string;
+  right?: ReactNode;
+  children?: ReactNode;
+}) {
+  const module = useUi((s) => s.module);
+}
