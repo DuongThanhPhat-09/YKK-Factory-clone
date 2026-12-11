@@ -226,6 +226,7 @@ function Doors() {
       // the opening now, and what the widest and tallest vehicle needs
       const open = openOf(i, d.id);
       const c = doorClearance(d, open);
+      const ok = c.width >= widest.width && c.height >= widest.height;
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
