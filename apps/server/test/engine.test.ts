@@ -208,4 +208,13 @@ describe('scenario lab', () => {
       compareScenario(fresh(), 'dyeing-downtime', {}),
     );
   });
+  const worse: [string, Record<string, unknown>][] = [
+    ['dyeing-downtime', { count: 4, durationMin: 360 }],
+    ['weaving-failure', { count: 6, durationMin: 360 }],
+    ['coil-bottleneck', { ratePct: 10, durationMin: 480 }],
+    ['slider-failure', { count: 2, durationMin: 360 }],
+    ['packing-congestion', { ratePct: 30, durationMin: 360 }],
+    ['warehouse-delay', { slowdown: 10, durationMin: 480 }],
+    ['material-shortage', { itemId: 'raw-yarn', stockPct: 0, durationMin: 480 }],
+  ];
 });
