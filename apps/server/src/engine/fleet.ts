@@ -1066,6 +1066,8 @@ export class Fleet {
         if (i === 0) continue;
         if (leaving) {
           if (!this.mayPass(v, d)) (p.closed ??= []).push([-EVER, EVER]);
+          continue;
+        }
         const def = DOORS[d]!;
         const now = start.time <= this.clock + 1e-6;
         const until = door.fault ? EVER : start.time + def.openMin * (1 - (now ? door.open : 0));
