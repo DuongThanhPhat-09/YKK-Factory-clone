@@ -315,4 +315,5 @@ export function packer(): MachineModel {
   /** Pick and place position, and the two belts. */
   const gx = -0.18;
   const [bagZ, boxZ] = [-0.85, 0.55];
+  const across = boxZ - bagZ;
 }
