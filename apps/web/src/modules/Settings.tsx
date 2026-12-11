@@ -13,3 +13,5 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
     </div>
   );
 }
+
+const onOff = (on: boolean) => (on ? 'On' : 'Off');
