@@ -380,3 +380,7 @@ model MaterialInventory {
 }
 
 /// Flow figures every five simulated minutes, for the charts.
+model FlowSample {
+  simMinute Float  @id
+  data      String
+}
