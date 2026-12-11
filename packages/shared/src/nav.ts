@@ -764,4 +764,14 @@ function search(
 /** Drops points that lie on the straight line between their neighbours. */
 function tidy(path: Point2[]): Point2[] {
   const out: Point2[] = [];
+  for (const p of path) {
+    const a = out.at(-1);
+    if (a && Math.hypot(p[0] - a[0], p[1] - a[1]) < 1e-6) continue;
+    const z = out.at(-2);
+    if (a && z) {
+      const [ux, uz, vx, vz] = [a[0] - z[0], a[1] - z[1], p[0] - a[0], p[1] - a[1]];
+      if (Math.abs(ux * vz - uz * vx) < 1e-9 && ux * vx + uz * vz > 0) out.pop();
+    }
+    out.push(p);
+  }
 }
