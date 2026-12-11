@@ -67,4 +67,5 @@ interface UiStore {
   setPreset: (p: CameraPreset) => void;
   selectBuilding: (id: BuildingId) => void;
   enter: (id: BuildingId, floorId?: string) => void;
+  leave: () => void;
 }
