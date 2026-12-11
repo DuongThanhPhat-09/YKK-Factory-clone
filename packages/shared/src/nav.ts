@@ -1281,4 +1281,13 @@ export function checkPoint([x, y, z]: Point3, places?: PlacementMap): string | n
   if (lift && Math.abs(lx - lift.x) <= LIFT_HALF && Math.abs(lz - lift.z) <= LIFT_HALF) return null;
   const floor = over.floors.find((f) => Math.abs(floorHeightOf(f.id) - y) < 0.02);
   if (!floor) return 'off the floor';
+  if (Math.abs(lx) > over.width / 2 - 0.6 || Math.abs(lz) > over.depth / 2 - 0.6) {
+    const door = DOORS.some(
+      (d) =>
+        floor.level === 1 &&
+        d.buildingId === over.id &&
+        Math.abs(d.side === 'south' ? x - d.x : z - d.z) < DOOR_WIDTH / 2 - 0.4,
+    );
+    if (!door) return 'through a wall';
+  }
 }
