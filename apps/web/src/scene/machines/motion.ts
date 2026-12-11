@@ -41,3 +41,13 @@ export interface Key {
   t: number;
   at: V3;
 }
+/** Actuator with several stops. It comes to rest at each. */
+export function trackAt(keys: readonly Key[], p: number, out: V3): V3 {
+  let i = 1;
+  while (i < keys.length - 1 && p > keys[i]!.t) i++;
+  const a = keys[i - 1]!;
+  const b = keys[i]!;
+  const u = during(p, a.t, b.t);
+  for (let k = 0; k < 3; k++) out[k as 0 | 1 | 2] = a.at[k]! + (b.at[k]! - a.at[k]!) * u;
+  return out;
+}
