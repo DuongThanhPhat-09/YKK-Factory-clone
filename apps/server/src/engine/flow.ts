@@ -128,5 +128,6 @@ export class FlowLedger {
   /** Snapshots from before there were vehicles: puts them in their bays, and loads already under way wait for one. */
   adoptTransports(): void {
     const f = this.f as Partial<FlowRt> & FlowRt;
+    f.vehicles ??= newFleet();
   }
 }
