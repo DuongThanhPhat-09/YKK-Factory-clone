@@ -487,5 +487,6 @@ export class FlowLedger {
       this.retire(out, 'REJECTED');
       return;
     }
+    this.send(out, def.id, this.consumer(out.buf!, def.id, good));
   }
 }
