@@ -250,3 +250,11 @@ export interface WarehouseLive {
   };
   recent: MovementDto[];
 }
+
+export interface TrendPoint {
+  t: number;
+  /** Packed zippers per minute. */
+  packed: number;
+  /** Output rate per department id. */
+  dept: Record<string, number>;
+}
