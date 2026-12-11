@@ -48,3 +48,7 @@ function DepartmentRow({ id }: { id: string }) {
     </li>
   );
 }
+
+export function Explorer() {
+  const building = useUi((s) => s.building);
+}
