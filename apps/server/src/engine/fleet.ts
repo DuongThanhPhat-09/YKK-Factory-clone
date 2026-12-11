@@ -359,5 +359,7 @@ export class Fleet {
       for (let d = 0; bits >> d; d++)
         if (bits & (1 << d)) out.push({ ...DOORWAYS[d]!, from: from - GAP, to: to + GAP });
     };
+    const rest = (at: Point3, heading: number, from: number, to: number) =>
+      add(this.under(b, at[0], at[2], heading, levelOf(at[1])), from, to);
   }
 }
