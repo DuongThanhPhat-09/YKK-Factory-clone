@@ -185,4 +185,5 @@ export const STAGES: StageDef[] = [
   one('dye-dry', 'Drying', [['dyed', 1]], 'dried'),
   one('dye-dye', 'Dyeing', [['greige-ok', 1]], 'dyed'),
   one('wvg-insp', 'Tape Inspection', [['greige-rolled', 1]], 'greige-ok'),
+  one('wvg-collect', 'Tape Collection', [['greige', 1]], 'greige-rolled'),
 ];
