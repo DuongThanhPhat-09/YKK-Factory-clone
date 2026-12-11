@@ -41,3 +41,6 @@ select {
 
 select,
 input,
+textarea {
+  color-scheme: dark;
+}
