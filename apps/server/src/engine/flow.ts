@@ -211,4 +211,12 @@ export class FlowLedger {
     this.move(batch, status, { dest: null });
     delete this.f.batches[batch.id];
   }
+
+  private retireIfEmpty(batch: BatchRt): void {
+    if (batch.qty <= EPS && batch.held <= EPS) {
+      batch.qty = 0;
+      batch.held = 0;
+      this.retire(batch);
+    }
+  }
 }
