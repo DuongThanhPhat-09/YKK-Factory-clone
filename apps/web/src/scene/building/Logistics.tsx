@@ -201,3 +201,11 @@ const top = (d: LiftDef) => {
   const b = buildingById.get(d.buildingId)!;
   return b.floors.map((f) => floorHeightOf(f.id));
 };
+
+/** One goods lift. The platform carries the vehicle: their heights always agree. */
+function Lift({ def }: { def: LiftDef }) {
+  const front: [number, number] = useMemo(
+    () => [Math.sign(Math.round(def.gate[0] - def.x)), Math.sign(Math.round(def.gate[1] - def.z))],
+    [def],
+  );
+}
