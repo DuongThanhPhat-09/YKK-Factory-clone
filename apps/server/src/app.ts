@@ -71,4 +71,10 @@ export async function buildApp(
 
   await app.register(cors, { origin: LOCAL_ORIGIN, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] });
   await app.register(websocket);
+
+  app.setErrorHandler((error: Error & { statusCode?: number }, _req, reply) => {
+    const status = error instanceof SimulationError ? error.statusCode : (error.statusCode ?? 500);
+    if (status >= 500) app.log.error(error);
+    return reply.status(status).send({ error: status >= 500 ? 'Internal server error' : error.message });
+  });
 }
