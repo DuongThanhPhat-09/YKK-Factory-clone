@@ -324,4 +324,25 @@ export async function buildApp(
       return rows.map((r) => JSON.parse(r.data) as FlowSample);
     },
   );
+  app.get<{ Querystring: { type?: string; machineId?: string; batchId?: string; limit?: number } }>(
+    '/api/flow/events',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: {
+            type: { type: 'string', enum: [...FLOW_EVENTS] },
+            machineId: str,
+            batchId: str,
+            limit: { type: 'integer', minimum: 1, maximum: 500 },
+          },
+        },
+      },
+    },
+    async (req) => {
+      const { limit, ...where } = req.query;
+      const rows = await db.productionEvent.findMany({ where, orderBy: { id: 'desc' }, take: limit ?? 100 });
+      return rows.map(eventDto);
+    },
+  );
 }
