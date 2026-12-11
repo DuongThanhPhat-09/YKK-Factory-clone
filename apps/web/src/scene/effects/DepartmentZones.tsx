@@ -24,4 +24,5 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
       ),
     [depts],
   );
+  useEffect(() => () => materials.forEach((m) => m.dispose()), [materials]);
 }
