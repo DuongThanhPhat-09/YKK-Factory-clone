@@ -233,4 +233,5 @@ function overlap(a: [string, number[]], b: [string, number[]]): boolean {
     const { size } = VEHICLES[fleetById.get(id)!.type];
     return { x: x!, z: z!, c: Math.cos(h!), s: Math.sin(h!), l: size[0] / 2, w: size[1] / 2 };
   };
+  const [p, q] = [box(a), box(b)];
 }
