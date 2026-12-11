@@ -134,4 +134,54 @@ export function App() {
   useTraceLoader();
   const Module = MODULES[module];
   const twin = module === 'twin';
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="flex h-full flex-col">
+        <TopBar />
+        <div className="flex min-h-0 flex-1 flex-col-reverse md:flex-row">
+          <Nav />
+          <main className="relative min-h-0 min-w-0 flex-1">
+            {/* The 3D scene stays mounted, so returning to it is instant. It stops rendering while hidden. */}
+            <div className="absolute inset-0" style={{ visibility: twin ? 'visible' : 'hidden' }}>
+              <ErrorBoundary label="The 3D view">
+                <Suspense fallback={<Loading text="Loading…" />}>
+                  <Scene active={twin} />
+                </Suspense>
+              </ErrorBoundary>
+              {ready && twin && <TwinOverlay />}
+              {DebugPanel && DEBUG && ready && twin && (
+                <Suspense fallback={null}>
+                  <DebugPanel />
+                </Suspense>
+              )}
+            </div>
+            {Module && (
+              <div className="absolute inset-0 bg-bg">
+                <ErrorBoundary key={module} label="This page">
+                  <Suspense fallback={<Loading text="Loading…" />}>
+                    {ready ? <Module /> : <Loading text="Connecting…" />}
+                  </Suspense>
+                </ErrorBoundary>
+              </div>
+            )}
+            {!ready && twin && (
+              <div className="glass absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full px-4 py-1.5 text-xs text-ink-2">
+                Connecting…
+              </div>
+            )}
+            {lost && (
+              <div
+                className="absolute top-3 left-1/2 z-40 -translate-x-1/2 rounded-full border border-warn/50 bg-[#1b1608] px-4 py-1.5 text-xs text-amber-300"
+                role="alert"
+              >
+                Reconnecting…
+              </div>
+            )}
+          </main>
+        </div>
+        <Toasts />
+      </div>
+    </MotionConfig>
+  );
 }
