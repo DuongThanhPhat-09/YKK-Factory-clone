@@ -558,3 +558,5 @@ describe('loom', () => {
           speed: number;
         }
       ).speed;
+    // take-up rollers and collection reels: the tape
+    expect(speedAt(1.32, 0.94) * 0.07).toBeCloseTo(TAPE_SPEED, 9);
