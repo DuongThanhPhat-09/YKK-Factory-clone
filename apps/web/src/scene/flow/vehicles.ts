@@ -109,3 +109,6 @@ export function vehicleModel(type: VehicleType): VehicleModel {
   }
   return m;
 }
+
+/** How far container `i` is on board, when `aboard` of them have been moved. 0..1 */
+export const onBoard = (i: number, aboard: number): number => Math.min(1, Math.max(0, aboard - i));
