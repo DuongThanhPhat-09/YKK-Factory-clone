@@ -20,3 +20,12 @@ import { machineModel, type ModelType, variantOf } from '../src/scene/machines/i
 import { slotPosition } from '../src/scene/warehouse/slots';
 import { useLive } from '../src/store/live';
 import { useUi } from '../src/store/ui';
+
+// The stores remember settings in the browser.
+vi.hoisted(() => {
+  const kept = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (k: string) => kept.get(k) ?? null,
+    setItem: (k: string, v: string) => kept.set(k, v),
+  });
+});
