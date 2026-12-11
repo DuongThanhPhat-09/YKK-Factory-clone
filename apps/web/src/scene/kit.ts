@@ -474,5 +474,11 @@ export class Builder {
     });
     this.cyl('dark', '#2a313a', 0.19 * k, 0.1 * k, off(-0.27 * k), axis, 20);
     this.cyl('metal', '#aeb9c4', 0.045 * k, 0.3 * k, off(0.32 * k), axis, 12);
+    this.box(
+      'paint',
+      color,
+      [0.17 * k, 0.12 * k, 0.17 * k],
+      [x, y + (axis === 'y' ? 0 : 0.2 * k), z + (axis === 'y' ? 0.2 * k : 0)],
+    );
   }
 }
