@@ -141,4 +141,5 @@ export const BATCH_QTY: Record<string, number> = {
   'vis-feed': 3,
   'vis-mold': 60,
   'vis-chain': 120,
+  'vis-insp': 120,
 };
