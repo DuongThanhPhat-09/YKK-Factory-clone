@@ -243,4 +243,9 @@ export async function buildApp(
         take: req.query.limit ?? 200,
       }),
   );
+  app.post<{ Params: Params }>('/api/alarms/:id/acknowledge', async (req) => {
+    const alarm = runtime.engine.acknowledgeAlarm(req.params.id);
+    await runtime.commit();
+    return alarm;
+  });
 }
