@@ -11,4 +11,5 @@ export function canvasTexture(
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
+  draw(canvas.getContext('2d')!);
 }
