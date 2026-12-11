@@ -1,6 +1,7 @@
 import {
   cargoAt,
   type DoorLive,
+  type DoorSensors,
   type DoorState,
   type FlowLive,
   type MaterialType,
