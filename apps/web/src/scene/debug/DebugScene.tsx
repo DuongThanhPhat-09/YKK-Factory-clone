@@ -202,6 +202,8 @@ function Doors() {
   const ref = useRef<THREE.LineSegments>(null);
   const widest = VEHICLE_TYPE_IDS.map(clearanceFor).reduce((a, b) => ({
     width: Math.max(a.width, b.width),
+    height: Math.max(a.height, b.height),
+  }));
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
