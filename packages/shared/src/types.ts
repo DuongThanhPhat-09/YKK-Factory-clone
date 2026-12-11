@@ -275,3 +275,5 @@ export interface LiveState {
   /** Newest trend sample(s); the full history is sent in the first frame. */
   trend: TrendPoint[];
 }
+
+export type ServerMessage = { type: 'snapshot'; data: LiveState } | { type: 'tick'; data: LiveState };
