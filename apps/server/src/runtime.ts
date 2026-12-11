@@ -159,4 +159,11 @@ export class Runtime {
     }
     this.broadcast('tick');
   }
+
+  /** Call after any command so that clients and the database see it immediately. */
+  async commit(): Promise<void> {
+    this.flush();
+    await this.enqueue(() => saveSnapshot(this.db, this.engine));
+    this.broadcast('tick');
+  }
 }
