@@ -62,4 +62,8 @@ export function poseMotion(
       angle = dialAngle(cycle, m.steps);
       break;
   }
+  if (angle === 0) out.identity();
+  else if (m.axis === 'x') out.makeRotationX(angle);
+  else if (m.axis === 'y') out.makeRotationY(angle);
+  else out.makeRotationZ(angle);
 }
