@@ -130,4 +130,7 @@ export class Builder {
     if (flat !== 1) g.scale(1, flat, 1);
     return this.add(surface, color, g, pos, rot);
   }
+  ring(surface: Surface, color: string, r: number, tube: number, pos: V3, rot?: V3): this {
+    return this.add(surface, color, new THREE.TorusGeometry(r, tube, 8, this.seg(28)), pos, rot);
+  }
 }
