@@ -406,4 +406,6 @@ export interface VehicleLive {
   floorId: string;
   /** Scene coordinates of the point on the floor under its middle. */
   position: [number, number, number];
+  /** Direction it faces: angle from +x towards +z. */
+  heading: number;
 }
