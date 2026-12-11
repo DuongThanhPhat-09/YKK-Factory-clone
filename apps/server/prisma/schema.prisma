@@ -229,3 +229,11 @@ model FactoryLayout {
 }
 
 // ---------------------------------------------------------------- material flow
+
+model MaterialType {
+  id   String @id
+  name String
+  unit String
+  /// raw, intermediate or finished
+  kind String
+}
