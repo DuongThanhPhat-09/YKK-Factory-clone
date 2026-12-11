@@ -362,4 +362,5 @@ function Trees() {
 
 function Cars() {
   const body = useRef<THREE.InstancedMesh>(null);
+  const cabin = useRef<THREE.InstancedMesh>(null);
 }
