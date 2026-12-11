@@ -66,4 +66,5 @@ function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
     const [p, q] = [at(a, now), at(b, now)];
     min = Math.min(min, Math.hypot(p[0] - q[0], p[1] - q[1]));
   }
+  return min;
 }
