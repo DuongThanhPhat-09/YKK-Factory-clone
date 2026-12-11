@@ -97,5 +97,6 @@ export class StatusMarkers {
     this.shadows.renderOrder = -2;
     this.strips.renderOrder = 2;
     for (let i = 0; i < n; i++) this.lenses.setColorAt(i, c);
+    for (let i = 0; i < n * 4; i++) this.strips.setColorAt(i, c);
   }
 }
