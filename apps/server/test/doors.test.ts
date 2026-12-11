@@ -355,3 +355,4 @@ describe('door faults, interlock and sensors', () => {
       const before = doors(e).map((d) => d.open);
       e.step();
       const live = flowLive(e);
+      e.flow.fleet.clearTrails();
