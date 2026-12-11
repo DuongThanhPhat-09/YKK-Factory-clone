@@ -66,3 +66,5 @@ const batch = (id: string, p: Partial<BatchDto> = {}): BatchDto => ({
   rejected: 0,
   ...p,
 });
+const flowOf = (batches: BatchDto[], machines: FlowLive['machines']) =>
+  ({ batches, machines, transports: [], vehicles: [] }) as unknown as FlowLive;
