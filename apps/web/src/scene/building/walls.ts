@@ -40,3 +40,4 @@ export function wallGeometry(
   shape.closePath();
   const g = new THREE.ShapeGeometry(shape);
   const pos = g.attributes['position'] as THREE.BufferAttribute;
+  const uv = g.attributes['uv'] as THREE.BufferAttribute;
