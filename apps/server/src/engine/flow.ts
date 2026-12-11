@@ -76,4 +76,13 @@ export class FlowLedger {
   /** Detailed rows (events, jobs, transports) before this minute are not recorded. */
   logFrom = 0;
   readonly fleet: Fleet;
+
+  constructor(
+    private readonly s: EngineState,
+    private readonly events: () => EngineEvents,
+    /** False for what-if copies, whose events nobody reads. */
+    private readonly record: boolean,
+  ) {
+    this.fleet = new Fleet(s, this, record);
+  }
 }
