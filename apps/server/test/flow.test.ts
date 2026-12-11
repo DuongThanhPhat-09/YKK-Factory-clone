@@ -62,3 +62,7 @@ function held(e: SimulationEngine, mat: MaterialType): number {
     .filter((b) => b.mat === mat)
     .reduce((n, b) => n + b.qty + b.held, 0);
 }
+
+function checkInvariants(e: SimulationEngine): void {
+  const f = flow(e);
+}
