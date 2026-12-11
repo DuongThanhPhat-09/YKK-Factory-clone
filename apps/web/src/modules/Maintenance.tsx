@@ -167,4 +167,5 @@ export default function Maintenance() {
   const tasks = data ?? [];
   const overdue = tasks.filter((t) => t.status === 'SCHEDULED' && t.dueMinute < now);
   const upcoming = tasks.filter((t) => t.status === 'SCHEDULED' && t.dueMinute >= now);
+  const active = tasks.filter((t) => t.status === 'IN_PROGRESS');
 }
