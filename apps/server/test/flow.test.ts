@@ -244,4 +244,20 @@ describe('production jobs', () => {
     expect(flow(e).transports.some((t) => t.batch === job.out)).toBe(true);
     checkInvariants(e);
   });
+
+  it('never use the same material twice', () => {
+    const e = fresh();
+    e.drainEvents();
+    const start = new Map(batches(e).map((b) => [b.id, b.qty + b.held]));
+    e.runFor(300);
+    const ev = e.drainEvents();
+    const used = new Map<string, number>();
+    for (const x of ev.flow)
+      if (x.type === 'MATERIAL_CONSUMED') used.set(x.batchId!, (used.get(x.batchId!) ?? 0) + x.quantity!);
+    for (const [id, q] of used) {
+      const made = start.get(id) ?? ev.batches.get(id)!.qty0;
+      expect(q, id).toBeLessThanOrEqual(made + 1e-6);
+    }
+    expect(used.size).toBeGreaterThan(100);
+  });
 });
