@@ -263,4 +263,14 @@ export class FlowLedger {
     this.f.io[buffer]!.cur[0] += batch.qty;
     this.refresh(buffer);
   }
+
+  /** Quantity on its way into a buffer: being made, or being moved. */
+  pending(buffer: string): number {
+    let n = 0;
+    for (const j of Object.values(this.f.jobs)) {
+      const out = this.f.batches[j.out]!;
+      if (out.buf === buffer) n += out.qty;
+    }
+    return n + this.inTransit(buffer);
+  }
 }
