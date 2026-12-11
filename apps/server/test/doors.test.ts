@@ -227,3 +227,4 @@ describe('door faults, interlock and sensors', () => {
       e.setDoorFault('F2-E', null);
       expect(door().fault).toBeNull();
       expect(door().release ?? []).toEqual([]);
+      e.runFor(5);
