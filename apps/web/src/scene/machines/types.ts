@@ -26,3 +26,14 @@ export interface PressMotion {
   /** Coordinate of the frame or cylinder the ram comes out of. It has to reach it at any point of the stroke. */
   guide: number;
 }
+
+/** One moving part, repeated at each pivot. Copies share geometry and a single draw call per surface. */
+export interface MovingPart {
+  at: V3[];
+  parts: Part[];
+  motion: Motion;
+  /** Phase added per copy, in radians. */
+  stagger: number;
+  /** Relative speed difference between copies, so that rows of spools do not turn in unison. */
+  jitter: number;
+}
