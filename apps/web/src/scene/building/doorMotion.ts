@@ -28,3 +28,4 @@ export const SLAT = 0.2;
 /** The drum the curtain winds onto, inside the housing over the opening: how far above the top of the opening the
  * curtain meets it, its radius empty, and how much the radius grows with each turn (a slat's thickness). */
 export const DRUM_RISE = 0.3;
+export const DRUM_R = 0.12;
