@@ -65,3 +65,7 @@ function announce(alarms: AlarmDto[]): void {
   }
   known = new Set(alarms.map((a) => a.id));
 }
+
+function receive(message: ServerMessage): void {
+  const { data } = message;
+}
