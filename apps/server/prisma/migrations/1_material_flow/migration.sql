@@ -107,3 +107,14 @@ CREATE TABLE "ProductionEvent" (
     "related" TEXT NOT NULL DEFAULT '',
     "note" TEXT
 );
+
+-- CreateTable
+CREATE TABLE "QualityResult" (
+    "batchId" TEXT NOT NULL PRIMARY KEY,
+    "machineId" TEXT NOT NULL,
+    "simMinute" REAL NOT NULL,
+    "inspected" REAL NOT NULL,
+    "good" REAL NOT NULL,
+    "rejected" REAL NOT NULL,
+    "defectRate" REAL NOT NULL
+);
