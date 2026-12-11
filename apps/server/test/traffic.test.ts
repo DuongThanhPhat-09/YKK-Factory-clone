@@ -499,6 +499,11 @@ describe('lifts', () => {
     const seen = new Map<string, { type: VehicleType; path: Point3[]; heading: number }>();
     for (let i = 0; i < 400 && seen.size < 8; i++) {
       e.step();
+      for (const v of flow(e).vehicles)
+        for (const x of v.steps)
+          if (x.kind === 'lift')
+            seen.set(`${fleetById.get(v.id)!.type} ${x.path.flat().join()}`, {
+              type: fleetById.get(v.id)!.type,
 });
 
 describe('who carries what', () => {
