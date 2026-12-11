@@ -24,4 +24,5 @@ const DebugScene = import.meta.env.DEV ? lazy(() => import('./debug/DebugScene')
 /** Exposes renderer counters, for measuring rather than guessing. */
 function RendererProbe() {
   const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
 }
