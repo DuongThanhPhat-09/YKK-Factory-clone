@@ -139,3 +139,7 @@ class Pool {
     for (const m of this.meshes) m.dispose();
   }
 }
+
+class GoodsField {
+  readonly group = new THREE.Group();
+}
