@@ -44,4 +44,5 @@ function stairs(b: Builder, x0: number, z0: number, x1: number, z1: number): voi
       [(len / n) * 1.05, 0.05, z1 - z0 - 2.4],
       [x0 + 0.6 + (len * i) / n, 0.2 + i * 0.28, (z0 + z1) / 2],
     );
+  const slope = Math.atan2(n * 0.28, len);
 }
