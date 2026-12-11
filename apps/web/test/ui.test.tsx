@@ -99,3 +99,11 @@ afterEach(() => {
   act(() => root.unmount());
   host.remove();
 });
+
+describe('navigation', () => {
+  it('has five primary items, each with an icon and one word', () => {
+    const items = buttons(region('Main')!);
+    expect(items.map(nameOf)).toEqual(['Factory', 'Production', 'Logistics', 'Analytics', 'More']);
+    for (const b of items) expect(b.querySelector('svg[aria-hidden]')).not.toBeNull();
+  });
+});
