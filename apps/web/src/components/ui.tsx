@@ -138,3 +138,31 @@ export function Tip({ label, side = 'top', children }: { label: string; side?: S
 
 const iconButton = (on: boolean) =>
   `grid size-9 place-items-center rounded-lg transition-colors duration-150 disabled:opacity-35 ${on ? 'bg-accent/15 text-accent' : 'text-ink-2 enabled:hover:bg-white/8 enabled:hover:text-ink'}`;
+
+export function IconButton({
+  label,
+  icon: Icon,
+  on,
+  side,
+  ...p
+}: {
+  label: string;
+  icon: LucideIcon;
+  /** For a switch: whether it is on. */
+  on?: boolean;
+  side?: Side;
+} & ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <Tip label={label} {...(side && { side })}>
+      <button
+        type="button"
+        aria-label={label}
+        {...(on !== undefined && { 'aria-pressed': on })}
+        className={iconButton(on ?? false)}
+        {...p}
+      >
+        <Icon size={18} aria-hidden />
+      </button>
+    </Tip>
+  );
+}
