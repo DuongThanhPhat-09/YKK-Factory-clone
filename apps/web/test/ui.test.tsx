@@ -273,6 +273,7 @@ describe('selection', () => {
     const kinds = panel().querySelector('[role=group][aria-label="Simulated fault"]')!;
     expect(buttons(kinds as HTMLElement).map(nameOf)).toEqual([
       'Motor failure',
+      'Power failure',
     await settle();
     expect(sent).toEqual([{ path: '/api/doors/F2-E/actions', body: { action: 'fault' } }]);
     engine.setDoorFault('F2-E', true);
