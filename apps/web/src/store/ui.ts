@@ -49,4 +49,6 @@ interface UiStore {
   /** Keeps the walls of an open building as a transparent shell. */
   showShell: boolean;
   lighting: LightingPreset;
+  /** Camera moved in close on the selected machine. */
+  closeUp: boolean;
 }
