@@ -610,3 +610,11 @@ export interface PathOptions {
 
 let cost = new Float64Array(0);
 let before = new Int32Array(0);
+/** Working memory for a search. */
+function scratch(size: number): { best: Float64Array; from: Int32Array } {
+  if (cost.length < size) {
+    cost = new Float64Array(size);
+    before = new Int32Array(size);
+  }
+  return { best: cost.fill(Infinity, 0, size), from: before.fill(-1, 0, size) };
+}
