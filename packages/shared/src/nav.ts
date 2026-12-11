@@ -1145,5 +1145,6 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     const b = buildingAt(to);
     const lift = liftOf(b.id);
     if (!lift) throw new RouteError(`${b.name} has no goods lift`);
+    const from = cur.floorId;
   };
 }
