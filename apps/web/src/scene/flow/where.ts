@@ -25,3 +25,13 @@ import {
 } from '@twin/shared';
 import { floorY } from '../camera/views';
 import type { GoodsKind } from './goods';
+
+/** The containers of one batch at one place. Spots are scene coordinates of the middle of each underside. */
+export interface Standing {
+  batchId: string;
+  kind: GoodsKind;
+  product: ProductId | null;
+  floorId: string | null;
+  color: string;
+  spots: Point3[];
+}
