@@ -456,4 +456,5 @@ export async function buildApp(
     runtime.engine.setLayout(rows);
     return rows;
   };
+  app.get('/api/layout', async () => db.factoryLayout.findMany());
 }
