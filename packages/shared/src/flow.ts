@@ -469,6 +469,8 @@ export interface DoorLive {
   motion: number[];
   /** Vehicles through it over the last hour. */
   passes: number;
+  /** Simulated fault, if it is out of service. */
+  fault: DoorFault | null;
 }
 
 /** How transport is doing as a whole. */
