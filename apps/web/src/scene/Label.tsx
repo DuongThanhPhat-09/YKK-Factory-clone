@@ -50,4 +50,5 @@ export function Label({
   interactive?: boolean;
 }) {
   const id = useId();
+  const anchor = useRef<THREE.Group>(null);
 }
