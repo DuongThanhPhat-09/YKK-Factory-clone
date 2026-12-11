@@ -187,4 +187,44 @@ export async function analytics(
 
   const alarms = Object.values(engine.state.alarms);
   const depts = new Set(scope.machines.map((m) => m.departmentId));
+  return {
+    scope: { type, id, name: scope.name },
+    rangeMin: span,
+    kpis: {
+      unit: scope.outputs[0]?.unit ?? '',
+      rate: sumBy(scope.outputs, (m) => engine.machine(m.id).rate),
+      output,
+      target,
+      achievement: safeDiv(output, target),
+      ...oee,
+      defectRate: oee.quality > 0 ? 1 - oee.quality : 0,
+      downtimeMin: sumBy(rows, (r) => r.downtime),
+      energyKwh: sumBy(rows, (r) => r.energy),
+      utilization: safeDiv(statusCounts.RUNNING + statusCounts.WARNING, scope.machines.length),
+      activeAlarms: alarms.filter((a) =>
+        a.machineId
+          ? ids.has(a.machineId)
+          : type !== 'machine' && type !== 'line' && depts.has(a.departmentId),
+      ).length,
+    },
+    series,
+    downtime: [...pareto].map(([category, v]) => ({ category, ...v })).sort((a, b) => b.minutes - a.minutes),
+    statusCounts,
+    byDepartment: groups.map((g) => {
+      const gids = new Set(g.machines.map((m) => m.id));
+      const out = sumBy(
+        rows.filter((r) => gids.has(r.machineId)),
+        (r) => r.good,
+      );
+      const tgt = sumBy(g.machines, (m) => m.targetRate) * span;
+      return {
+        id: g.id,
+        name: g.name,
+        unit: g.unit,
+        output: out,
+        target: tgt,
+        achievement: safeDiv(out, tgt),
+      };
+    }),
+  };
 }
