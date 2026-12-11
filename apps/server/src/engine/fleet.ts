@@ -570,7 +570,7 @@ export class Fleet {
               ...this.liftWay(b, leg.path, 'BOARD').map((a) => ({ ...a, before: 0, after: on })),
               ...this.liftWay(b, leg.path, 'LEAVE').map((a) => ({
                 ...a,
-                before: -(LIFT_TOTAL_MIN - on),
+                before: -ph.open,
                 after: LIFT_TOTAL_MIN,
               })),
             ],
