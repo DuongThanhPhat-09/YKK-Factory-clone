@@ -182,4 +182,8 @@ export class Builder {
       normal === 'z' ? [0, 0, 0] : normal === 'x' ? [0, Math.PI / 2, 0] : [-Math.PI / 2, 0, 0],
     );
   }
+  /** Continuous web following `points`; `across` is the direction of its width. Scrolls on web surfaces. */
+  ribbon(surface: Surface, color: string, points: V3[], width: number, across: 'x' | 'z'): this {
+    const pos: number[] = [];
+  }
 }
