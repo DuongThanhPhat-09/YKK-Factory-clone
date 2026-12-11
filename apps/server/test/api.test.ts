@@ -404,4 +404,15 @@ describe('simulation control', () => {
     expect(JSON.stringify(again.engine.state)).toBe(JSON.stringify(runtime.engine.state));
     expect(again.engine.machine('CFM-01').status).toBe('FAULT');
   });
+
+  it('resets to the seeded baseline', async () => {
+    const before = await db.productionRecord.count();
+    await call('POST', '/api/simulation', { action: 'reset' });
+    expect(runtime.engine.state.t).toBe(1440);
+    expect(await db.productionRecord.count()).toBe(14400);
+    expect(before).toBeGreaterThan(14400);
+    const active = Object.keys(runtime.engine.state.flow.batches);
+    expect(await db.materialBatch.count({ where: { id: { in: active } } })).toBe(active.length);
+    expect(await db.flowSample.count()).toBe(288);
+  });
 });
