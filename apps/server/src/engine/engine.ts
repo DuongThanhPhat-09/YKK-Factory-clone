@@ -668,5 +668,7 @@ export class SimulationEngine {
     else if (status === 'IDLE' || status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE')
       this.flow.log('MACHINE_BLOCKED', note);
     else if (before !== 'RUNNING' && before !== 'WARNING') this.flow.log('MACHINE_RECOVERED', note);
+
+    const open = s.downtime[def.id];
   }
 }
