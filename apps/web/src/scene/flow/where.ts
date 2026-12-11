@@ -50,3 +50,11 @@ export function categoryColor(material: MaterialType, status: BatchStatus): stri
   if (status === 'WAITING' || status === 'BLOCKED') return CATEGORY.waiting;
   return CATEGORY[materialById.get(material)!.kind];
 }
+
+export interface FlowFilter {
+  product: ProductId | null;
+  material: MaterialType | null;
+  status: BatchStatus | null;
+  departmentId: string | null;
+  search: string;
+}
