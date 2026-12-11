@@ -793,4 +793,8 @@ export class SimulationEngine {
     this.clear(`warn:${def.id}`);
     this.setStatus(def, 'RUNNING', null);
   }
+
+  private updateProcessAlarms(): void {
+    const s = this.state;
+  }
 }
