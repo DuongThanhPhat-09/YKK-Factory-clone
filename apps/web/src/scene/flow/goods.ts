@@ -80,4 +80,8 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     crate(b, '#56616e');
     heap(b, '#b3bec9');
   },
+  SLIDER: (b) => {
+    crate(b, '#2f5f8f');
+    heap(b, '#e0bb62');
+  },
 };
