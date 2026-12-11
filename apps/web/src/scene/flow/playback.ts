@@ -9,6 +9,7 @@ import {
   newSpot,
   pieceAt,
   type RidePhase,
+  sensorsAt,
   type ProductId,
   vehicleAt,
   type VehicleLive,
