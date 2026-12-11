@@ -8,3 +8,11 @@ import { LIFT_BOARD_MIN, LIFT_DOOR_MIN, LIFT_MIN } from './transport';
 import { VEHICLES, type VehicleType } from './vehicles';
 
 export type Knot = [t: number, s: number];
+
+export interface Spot {
+  x: number;
+  y: number;
+  z: number;
+  /** Direction of the path here. */
+  heading: number;
+}
