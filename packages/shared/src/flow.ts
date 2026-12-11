@@ -595,4 +595,5 @@ export interface BalanceLive {
   bufferUse: number;
   /** Material it takes in from other departments. */
   inputs: BalanceInput[];
+  machines: number;
 }
