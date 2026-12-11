@@ -231,5 +231,6 @@ export function roofParts(b: BuildingDef): Part[] {
       for (const i of range(4))
         k.box('metal', '#8e99a6', [1.5, 0.02, 0.04], [x + dx, 2.33, z], [0, (i * Math.PI) / 4, 0]);
     }
+    k.louvre(3.4, 1.0, [x, 1.4, z + 1.31]);
   };
 }
