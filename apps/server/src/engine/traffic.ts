@@ -104,5 +104,25 @@ export class Timetable {
         list[i] = list[list.length - 1]!;
         list.pop();
       }
+    this.held.set(
+      v,
+      slots.map((s) => {
+        const h: Held = {
+          ...s,
+          v,
+          cells: [],
+          seen: 0,
+          bx0: Math.min(s.x0, s.x1) - s.r,
+          bz0: Math.min(s.z0, s.z1) - s.r,
+          bx1: Math.max(s.x0, s.x1) + s.r,
+          bz1: Math.max(s.z0, s.z1) + s.r,
+        };
+        cellsOf(s, (cell) => {
+          h.cells.push(cell);
+          (this.cells[cell] ??= []).push(h);
+        });
+        return h;
+      }),
+    );
   }
 }
