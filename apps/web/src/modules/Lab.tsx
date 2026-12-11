@@ -130,4 +130,5 @@ export default function Lab() {
   const [id, setId] = useState(SCENARIOS[0]!.id);
   const [params, setParams] = useState<Record<string, Params>>({});
   const [results, setResults] = useState<Record<string, ScenarioResult>>({});
+  const [busy, setBusy] = useState(false);
 }
