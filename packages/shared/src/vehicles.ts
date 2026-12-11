@@ -49,3 +49,5 @@ export const VEHICLES: Record<VehicleType, VehicleSpec> = {
     speed: 22,
   },
 };
+
+export const capacityOf = (type: VehicleType): number => VEHICLES[type].slots.reduce((a, b) => a * b, 1);
