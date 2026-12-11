@@ -130,4 +130,5 @@ export function press(
     return q;
   };
   const faces = (Array.isArray(face[0]) ? face : [face]) as V3[];
+  return moving(faces.map(rest), { kind: 'press', axis, stroke, guide }, f);
 }
