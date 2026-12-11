@@ -43,4 +43,8 @@ export default function LayoutEditor() {
   );
   const bad = new Set(issues.map((i) => i.machineId));
   const machines = MACHINES.filter((m) => m.floorId === floorId);
+  const changed = Object.values(edits).filter((e) => {
+    const s = saved[e.machineId]!;
+    return s.x !== e.x || s.z !== e.z || s.rotation !== e.rotation;
+  });
 }
