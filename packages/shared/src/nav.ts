@@ -272,3 +272,4 @@ export const FIXTURES: Record<string, Obstacle[]> = {
 };
 
 const grow = (r: Rect, m: number): Rect => ({ x0: r.x0 - m, z0: r.z0 - m, x1: r.x1 + m, z1: r.z1 + m });
+const EPS = 1e-6;
