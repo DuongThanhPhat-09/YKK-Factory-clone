@@ -780,5 +780,6 @@ export class Fleet {
     }
     for (const v of this.all) this.describe(v, dt, pace);
     for (const tr of f.transports) tr.left = tr.total * (1 - this.progress(tr));
+    this.average(dt);
   }
 }
