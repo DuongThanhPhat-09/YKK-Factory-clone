@@ -30,3 +30,7 @@ export function compact(v: number): string {
   return Math.abs(v) >= 10_000 ? `${(v / 1000).toFixed(1)}K` : num(v);
 }
 export const rate = (v: number, unit: string) => `${num(v, v < 10 ? 2 : v < 100 ? 1 : 0)} ${unit}/min`;
+export function duration(min: number): string {
+  if (min < 60) return `${num(min, min < 10 ? 1 : 0)} min`;
+  return `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`;
+}
