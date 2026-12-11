@@ -1,0 +1,32 @@
+import { useFrame } from '@react-three/fiber';
+import {
+  BUILDINGS,
+  DEPARTMENTS,
+  departmentById,
+  machineById,
+  MACHINES,
+  type ProductId,
+  PRODUCTS,
+  PROFILES,
+  type ProductRouteDto,
+} from '@twin/shared';
+import { ArrowRight } from 'lucide-react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { useResource } from '../../api';
+import { statusOf, useLive } from '../../store/live';
+import { useUi } from '../../store/ui';
+import { floorY } from '../camera/views';
+import { Label } from '../Label';
+import { visualSpeed } from '../machines/drive';
+import { noRaycast } from '../Parts';
+import {
+  LANE,
+  LANES,
+  buildNetwork,
+  departmentPoint,
+  hopsOnLane,
+  type Network,
+  type NetworkHop,
+} from './network';
+import { onRoute, PRODUCT_IDS, routeDepartments, SHARED_COLOR } from './routes';
