@@ -1016,5 +1016,6 @@ export class Fleet {
       for (let j = 1; j <= out; j++)
         if (marks[j]!.s > clear - DOOR_SENSE_M) speed[j] = Math.min(speed[j]!, limit);
     }
+    return speed;
   }
 }
