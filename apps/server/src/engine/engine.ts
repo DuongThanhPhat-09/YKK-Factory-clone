@@ -247,5 +247,6 @@ export class SimulationEngine {
     }
 
     this.addDemand(dt);
+    for (const w of WAREHOUSES) this.runWarehouse(w, dt, good);
   }
 }
