@@ -351,4 +351,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('LBL-F1', 'Jam / blockage', 'Label web jam')],
     warning: w('LBL-W', 'vibration', 'Label head vibration high'),
   },
+  asrs: {
+    label: 'Automated Storage System', size: [7.5, 28, 7], temp: [34, 50], vib: [1.6, 3.8], power: [3, 15], rel: [2600, 12], defect: 0,
+    faults: [f('ASRS-F1', 'Mechanical', 'Warehouse equipment unavailable: crane fault'), f('ASRS-F2', 'Electrical', 'Warehouse equipment unavailable: positioning fault')],
+    warning: w('ASRS-W', 'vibration', 'Storage crane vibration high'),
+  },
 };
