@@ -176,5 +176,18 @@ export class Playback {
   /** Everything stands still unless the simulation runs. */
   tick(now: number, dt: number, running: boolean): void {
     void now;
+    if (running && this.queue.length > 0) {
+      // Each message is what happened in one period: played at the pace it happened, a little faster or slower to
+      // stay as far behind as planned. Never all at once, as after a pause.
+      const behind = (this.queue.length - this.at / this.queue[0]!.samples) * MESSAGE_S;
+      this.rate = Math.min(FASTEST, Math.max(SLOWEST, 1 + (behind - BEHIND_S) * 0.25));
+      this.at += (this.queue[0]!.samples / MESSAGE_S) * this.rate * dt;
+      for (let p = this.queue[0]; p && this.at >= p.samples - 1e-6; p = this.queue[0]) {
+        this.at = Math.max(0, this.at - p.samples);
+        this.shown = p.flow;
+        this.queue.shift();
+      }
+      if (this.queue.length === 0) this.at = 0;
+    }
   }
 }
