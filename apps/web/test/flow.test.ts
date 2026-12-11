@@ -178,4 +178,20 @@ describe('where goods stand', () => {
     expect(counts(0.5)).toEqual([2, 2]);
     expect(counts(1)).toEqual([0, 4]);
   });
+
+  it('shows rejects and goods on the dock', () => {
+    const out = standing(
+      flowOf(
+        [
+          batch('R', { status: 'REJECTED', machineId: 'WIN-01' }),
+          batch('D', { material: 'PACKAGED_ZIPPER', machineId: 'ASRS-03', destination: 'DOCK' }),
+        ],
+        {},
+      ),
+      {},
+      every,
+    );
+    expect(out.find((s) => s.batchId === 'R')!.kind).toBe('REJECT');
+    expect(out.find((s) => s.batchId === 'D')!.floorId).toBeNull();
+  });
 });
