@@ -28,6 +28,12 @@ const DOCKS: Record<string, number[]> = {
 };
 const ENTRANCE: Record<string, number> = { F1: -14, F2: 2, F3: 16 };
 
+/**
+ * Doorways in one face of a storey, along that face from its middle in the scene's own direction (x for the south and
+ * north faces, z for the east and west ones), with some room either side for what is fixed around them.
+ */
+function gapsOf(b: BuildingDef, level: number, side: WallSide, room = 0): [number, number][] {
+  const mid = side === 'south' || side === 'north' ? b.position[0] : b.position[1];
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
