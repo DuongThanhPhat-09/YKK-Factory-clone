@@ -12,3 +12,4 @@ import { quantityOf } from './batch';
 import { Button } from './ui';
 
 const COL = 196;
+const ROW = 46;
