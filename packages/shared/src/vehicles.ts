@@ -72,3 +72,7 @@ export const PER_CONTAINER: Record<MaterialType, number> = {
   INSPECTED_ZIPPER: 100,
   PACKAGED_ZIPPER: 100,
 };
+
+/** Containers needed for a quantity. The last one may be part full. */
+export const containersFor = (material: MaterialType, qty: number): number =>
+  qty <= 1e-9 ? 0 : Math.ceil(qty / PER_CONTAINER[material] - 1e-9);
