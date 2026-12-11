@@ -24,3 +24,8 @@ import { CAUSE, CATEGORY, categoryColor, matches, onFloor, pathOf } from './wher
 
 const PAST = CATEGORY.intermediate;
 const NEXT = CATEGORY.finished;
+
+interface Stroke {
+  path: readonly Point3[];
+  color: string;
+}
