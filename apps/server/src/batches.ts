@@ -153,4 +153,5 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
     db.productionEvent.findMany({ where: { batchId: key }, orderBy: { id: 'asc' }, take: 200 }),
     db.qualityResult.findUnique({ where: { batchId: key } }),
   ]);
+  const level = new Map<string, number>([[key, 0]]);
 }
