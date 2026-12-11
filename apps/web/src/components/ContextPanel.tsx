@@ -253,6 +253,8 @@ function DoorCard({ id }: { id: string }) {
           <Button variant="ok" onClick={() => act({ action: 'recover' }, `${def.name} recovered`)}>
             <RotateCw size={14} aria-hidden /> Recover
           </Button>
+        ) : choosing ? (
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Simulated fault">
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
