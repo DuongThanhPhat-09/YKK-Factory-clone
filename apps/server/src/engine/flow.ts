@@ -616,5 +616,10 @@ export class FlowLedger {
       batch,
       note: `from ${tr.from}`,
     });
+    if (tr.to === 'DOCK') {
+      this.move(batch, 'WAITING', { dest: 'DOCK' });
+      this.f.truck.loaded.push(batch.id);
+      return;
+    }
   }
 }
