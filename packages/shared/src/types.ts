@@ -347,3 +347,14 @@ export interface RouteStream {
   name: string;
   steps: string[];
 }
+
+export interface ProductRouteDto {
+  id: string;
+  name: string;
+  color: string;
+  disclaimer: string;
+  isCustom: boolean;
+  /** Parallel streams that merge into `tail`. Steps are PROCESS_NODES ids. */
+  streams: RouteStream[];
+  tail: string[];
+}
