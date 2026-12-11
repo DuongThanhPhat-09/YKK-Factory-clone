@@ -2027,5 +2027,6 @@ export class Fleet {
   adopt(): void {
     const f = this.s.flow;
     if ((f as Partial<typeof f>).clock !== undefined) return;
+    f.clock = 0;
   }
 }
