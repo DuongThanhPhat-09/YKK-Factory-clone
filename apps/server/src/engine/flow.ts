@@ -559,4 +559,9 @@ export class FlowLedger {
       endMinute: end,
     });
   }
+
+  /** Share of normal speed at which transports move. */
+  transportPace(): number {
+    return this.s.mods.reduce((p, m) => (m.kind === 'transport' ? p * m.factor : p), 1);
+  }
 }
