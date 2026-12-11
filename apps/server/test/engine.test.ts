@@ -151,4 +151,14 @@ describe('failure and recovery', () => {
     control.runFor(120);
     expect(dept(e).output).toBeLessThan(dept(control).output);
   });
+
+  it('warnings keep running, slower', () => {
+    const e = fresh();
+    e.warnMachine('DYE-01');
+    e.runFor(10);
+    expect(e.machine('DYE-01').status).toBe('WARNING');
+    expect(e.machine('DYE-01').temperature).toBeGreaterThan(95);
+    expect(e.machine('DYE-01').rate).toBeGreaterThan(0);
+    expect(e.machine('DYE-01').rate).toBeLessThan(35);
+  });
 });
