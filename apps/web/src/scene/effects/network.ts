@@ -46,3 +46,8 @@ export interface Segment {
   products: ProductId[];
   hops: string[];
 }
+
+export interface Network {
+  hops: NetworkHop[];
+  segments: Segment[];
+}
