@@ -309,4 +309,5 @@ export interface EngineState {
   warehouses: Record<string, WarehouseRt>;
   /** Open alarms by condition key. */
   alarms: Record<string, AlarmDto>;
+  alarmsRaised: number;
 }
