@@ -995,5 +995,6 @@ export class Fleet {
         marks.forEach((m, k) => (bits![k] = doorsIn(this.under(b, m.spot.x, m.spot.z, m.spot.heading, 1))));
       byAxle.set(b.axle, bits);
     }
+    return bits;
   }
 }
