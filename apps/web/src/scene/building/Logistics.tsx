@@ -244,7 +244,7 @@ function Lift({ def }: { def: LiftDef }) {
     gates.current.forEach((g, i) => {
       if (!g) return;
       // Raised while the platform is there.
-      const open = Math.abs(y.current - top(def)[i]!) < 0.05 && !(rider && is.phase === 'MOVING');
+      const open = Math.abs(y.current - top(def)[i]!) < 0.05 && playback.liftPhase(wx, wz) !== 'MOVING';
       const gap = (open ? GATE_LIFT : 0) - g.position.y;
       g.position.y += Math.sign(gap) * Math.min(Math.abs(gap), dt * 6);
     });
