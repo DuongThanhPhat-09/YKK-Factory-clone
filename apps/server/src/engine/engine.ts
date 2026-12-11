@@ -231,5 +231,7 @@ export class SimulationEngine {
 
     this.expireModifiers();
     this.updateTasks();
+
+    const noise: Record<string, number> = {};
   }
 }
