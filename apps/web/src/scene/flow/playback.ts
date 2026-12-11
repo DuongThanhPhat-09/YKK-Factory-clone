@@ -250,4 +250,11 @@ export class Playback {
         if (!l.unloading) out.set(l.transportId, (out.get(l.transportId) ?? 0) + l.containers - l.before);
     return out;
   }
+
+  clear(): void {
+    this.vehicles.clear();
+    this.queue = [];
+    this.at = 0;
+    this.shown = this.latest = null;
+  }
 }
