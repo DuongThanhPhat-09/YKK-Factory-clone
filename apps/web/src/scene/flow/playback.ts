@@ -262,4 +262,5 @@ export class Playback {
 /** Whether a message goes on from where the one before it ended. */
 function follows(last: FlowLive, flow: FlowLive): boolean {
   if (last.vehicles.length !== flow.vehicles.length) return false;
+  if (Math.abs(flow.window.from - last.window.to) > 1e-3) return false;
 }
