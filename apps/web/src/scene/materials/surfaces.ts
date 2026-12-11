@@ -171,4 +171,8 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
       'roughnessFactor = mix(roughnessFactor, .3, tooth); metalnessFactor = mix(metalnessFactor, .9, tooth);',
     ),
   ),
+  belt: patch(
+    std({ roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide }),
+    web('belt', `diffuseColor.rgb *= 1. + .55 * ${band(0.5, 0, 0.06)} - .12 * ${band(0.125, 0, 0.18)};`),
+  ),
 };
