@@ -140,3 +140,5 @@ export function departmentPoint(id: string): Point {
 /** Side of the lane: stored materials, sliders, and the rest each keep to their own lane. */
 const sideOf = (from: string) =>
   departmentById.get(from)!.outputStage === null ? -0.95 : from === 'SLD' ? 0.95 : 0;
+const crosses = (h: RawHop) =>
+  departmentById.get(h.from)!.buildingId !== departmentById.get(h.to)!.buildingId;
