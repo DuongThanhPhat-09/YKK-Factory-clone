@@ -176,3 +176,5 @@ export const DOORS: DoorDef[] = [
 export const doorById = new Map(DOORS.map((d) => [d.id, d]));
 const doorOf = (b: BuildingId, side: DoorDef['side']) =>
   DOORS.find((d) => d.buildingId === b && d.side === side)!;
+/** Direction out of a door. */
+export const OUTWARD: Record<DoorDef['side'], Point2> = { west: [-1, 0], east: [1, 0], south: [0, 1] };
