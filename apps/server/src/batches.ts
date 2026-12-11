@@ -143,4 +143,5 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
   // The simulation runs on while the database is read, and may use the batch up. So everything it knows about the
   // batch is read here, in one go.
   const live = engine.state.flow.batches[key];
+  if (!live && !row) throw new SimulationError('Unknown batch', 404);
 }
