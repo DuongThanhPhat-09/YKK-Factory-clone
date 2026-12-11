@@ -381,4 +381,5 @@ export function queueLive(e: SimulationEngine, machineId: string): QueueLive {
   const m = e.machine(machineId);
   const job = e.flow.job(machineId);
   const stage = STAGES.find((s) => s.id === machineById.get(machineId)!.stageId);
+  const out = job ? e.flow.get(job.out) : null;
 }
