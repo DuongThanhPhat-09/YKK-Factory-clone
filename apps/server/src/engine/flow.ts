@@ -200,4 +200,9 @@ export class FlowLedger {
     batch.updated = this.s.t;
     if (this.record) this.events().batches.set(batch.id, { ...batch });
   }
+
+  private move(batch: BatchRt, status: BatchStatus, patch: Partial<BatchRt> = {}): void {
+    Object.assign(batch, patch, { status });
+    this.touch(batch);
+  }
 }
