@@ -15,3 +15,4 @@ const COL = 196;
 const ROW = 46;
 const W = 158;
 const H = 36;
+const TOP = 26;
