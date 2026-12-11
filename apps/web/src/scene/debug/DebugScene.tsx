@@ -213,6 +213,7 @@ function Doors() {
       const at = (q: V3): V3 => new THREE.Vector3(...q).applyMatrix4(m).toArray();
       const H = d.height;
       l.seg(at([0, 0.02, 0]), at([1.2, 0.02, 0]), '#ff6b6b');
+      l.seg(at([0, 0.02, 0]), at([0, 1.2, 0]), '#69db7c');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
