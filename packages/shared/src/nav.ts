@@ -61,3 +61,15 @@ export function stopSpot(id: string, side: 'in' | 'out', places?: PlacementMap):
   const [x, z] = standSpot(id, k, places);
   return [x, z + STAND.depth / 2 + CLEARANCE + 0.05];
 }
+
+/** Floor area taken by the stands of a machine. */
+export function standsRect(id: string, places?: PlacementMap): Rect {
+  const xs = Array.from({ length: standCount(id) }, (_, k) => standSpot(id, k, places)[0]);
+  const z = standSpot(id, 0, places)[1];
+  return {
+    x0: Math.min(...xs) - STAND.width / 2,
+    x1: Math.max(...xs) + STAND.width / 2,
+    z0: z - STAND.depth / 2,
+    z1: z + STAND.depth / 2,
+  };
+}
