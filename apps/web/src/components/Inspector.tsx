@@ -433,3 +433,7 @@ function KpiGrid({ k }: { k: KpiSet }) {
     </div>
   );
 }
+
+function TrendMini({ title, dept }: { title: string; dept: string | null }) {
+  const trend = useLive((s) => s.trend);
+}
