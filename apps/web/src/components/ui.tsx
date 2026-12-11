@@ -123,3 +123,15 @@ export function DoorBadge({ state }: { state: DoorState }) {
 // ---- controls
 
 type Side = 'top' | 'bottom' | 'left' | 'right';
+
+/** Shows a word or two on hover and on keyboard focus. */
+export function Tip({ label, side = 'top', children }: { label: string; side?: Side; children: ReactNode }) {
+  return (
+    <span className="has-tip relative inline-flex">
+      {children}
+      <span aria-hidden className={`tip tip-${side}`}>
+        {label}
+      </span>
+    </span>
+  );
+}
