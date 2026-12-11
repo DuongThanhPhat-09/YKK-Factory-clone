@@ -53,4 +53,6 @@ export default function LayoutEditor() {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
     return { x: p.x, z: p.y };
   };
+  const update = (id: string, patch: Partial<MachinePlacement>) =>
+    setEdits((x) => ({ ...x, [id]: { ...(x[id] ?? saved[id]!), ...patch } }));
 }
