@@ -114,3 +114,6 @@ export function bufferProduct(id: string): ProductId | null {
   if (id.startsWith('met-') || id === 'wire-line') return 'metal';
   return null;
 }
+
+const itemBuffer = (item: WarehouseItemDef): string =>
+  item.sink.kind === 'buffer' ? item.sink.buffer : item.source.kind === 'buffer' ? item.source.buffer : '';
