@@ -70,3 +70,10 @@ const whole = (n: number) => Math.ceil(n - 1e-6);
 
 type Sample = readonly [x: number, y: number, z: number, heading: number, aboard: number];
 const spot = newSpot();
+
+/** Where a vehicle is at a simulated time, between `before` (where it was at the start) and the message `after`. */
+export function sampleAt(before: VehicleLive, after: VehicleLive, t: number): Sample {
+  if (after.motion.length === 0 && after.cargo.length === 0)
+    return [...before.position, before.heading, before.aboard];
+  return vehicleAt(after, t, spot);
+}
