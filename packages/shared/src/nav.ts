@@ -682,5 +682,6 @@ function search(
         out.push({ id, far });
       }
     }
+    out.sort((p, q) => p.far - q.far || p.id - q.id);
   };
 }
