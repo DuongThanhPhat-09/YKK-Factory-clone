@@ -168,3 +168,26 @@ describe('navigation', () => {
     }
   });
 });
+
+describe('key figures', () => {
+  it('shows four, with labels', () => {
+    const kpis = buttons(region('Key figures')!);
+    expect(kpis.map((b) => b.querySelector('span > span')!.textContent)).toEqual([
+      'Production',
+      'OEE',
+      'Running',
+      'Alarms',
+    ]);
+  });
+
+  it('come from the simulation', () => {
+    const shown = () => buttons(region('Key figures')!).map((b) => b.textContent!);
+    const alarms = () => Number(shown()[3]!.replace('Alarms', ''));
+    const before = alarms();
+    engine.failMachine('WVG-03');
+    publish();
+    expect(alarms()).toBe(before + 1);
+    const running = Object.values(useLive.getState().live!.machines).filter((m) => m.status === 'RUNNING');
+    expect(shown()[2]).toBe(`Running${running.length}/ ${MACHINES.length}`);
+  });
+});
