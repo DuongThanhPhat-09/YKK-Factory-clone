@@ -54,4 +54,14 @@ export function TraceGraph({ detail }: { detail: BatchDetailDto }) {
   const select = useUi((s) => s.selectBatch);
   const [direction, setDirection] = useState<Direction>('both');
   const box = useRef<HTMLDivElement>(null);
+  const { columns, at, height } = useMemo(() => {
+    const columns = traceColumns(detail.nodes, direction);
+    const rows = Math.max(1, ...columns.map((c) => c.shown.length + (c.more > 0 ? 0.6 : 0)));
+    const at = new Map<string, { x: number; y: number }>();
+    columns.forEach((c, i) => {
+      const top = ((rows - c.shown.length) * ROW) / 2;
+      c.shown.forEach((n, k) => at.set(n.batch.id, { x: i * COL, y: TOP + top + k * ROW }));
+    });
+    return { columns, at, height: TOP + rows * ROW + 6 };
+  }, [detail, direction]);
 }
