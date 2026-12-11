@@ -10,3 +10,15 @@ export type VehicleType = (typeof VEHICLE_TYPE_IDS)[number];
 
 /** BLOCKED: it cannot go on until somebody changes something. WAITING: it goes on by itself. */
 export type VehicleStatus = 'IDLE' | 'LOADING' | 'MOVING' | 'UNLOADING' | 'WAITING' | 'BLOCKED';
+
+export interface VehicleSpec {
+  label: string;
+  /** Along the direction of travel, across it, and up, in metres. */
+  size: readonly [length: number, width: number, height: number];
+  /** Where containers stand: top of the deck and its middle along the vehicle. */
+  deck: { y: number; x: number; length: number; width: number };
+  /** Containers along, across and on top of each other. */
+  slots: readonly [along: number, across: number, up: number];
+  /** Metres per simulated minute. Chosen so that movements can be followed on screen. */
+  speed: number;
+}
