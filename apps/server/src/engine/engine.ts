@@ -728,4 +728,14 @@ export class SimulationEngine {
     s.alarmsRaised++;
     this.events.alarms.set(alarm.id, { ...alarm });
   }
+
+  /** Alarms resolve only when the underlying condition ends. */
+  private clear(key: string): void {
+    const alarm = this.state.alarms[key];
+    if (!alarm) return;
+    alarm.status = 'RESOLVED';
+    alarm.resolvedAt = this.state.t;
+    this.events.alarms.set(alarm.id, { ...alarm });
+    delete this.state.alarms[key];
+  }
 }
