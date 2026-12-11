@@ -131,4 +131,11 @@ export class MachineBatch {
       this.add(this.gauge, true);
     }
   }
+
+  private add(mesh: THREE.InstancedMesh, dynamic: boolean): void {
+    mesh.raycast = noRaycast;
+    mesh.frustumCulled = false; // the batch is culled as a whole
+    if (dynamic) mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.group.add(mesh);
+  }
 }
