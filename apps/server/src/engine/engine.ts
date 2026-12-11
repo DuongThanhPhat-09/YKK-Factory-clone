@@ -337,5 +337,6 @@ export class SimulationEngine {
     const p = PROFILES[def.type];
     const cap = def.idealRate * dt * this.rateFactor(def);
     const wear = (100 - m.health) / 100;
+    const speedPenalty = this.lineSpeed() > 0.96 ? 1.5 : 1;
   }
 }
