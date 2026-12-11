@@ -6,4 +6,5 @@ import { useUi } from '../store/ui';
 
 export default function Insights() {
   const { data, error } = useResource<Insight[]>('/insights', 3000);
+  const selectMachine = useUi((s) => s.selectMachine);
 }
