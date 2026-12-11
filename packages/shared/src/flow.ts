@@ -279,4 +279,5 @@ export function dependents(buffer: string): string[] {
 /** Stages that can still use a batch from this buffer, in order. */
 export function stagesAfter(buffer: string): string[] {
   const out: string[] = [];
+  const seen = new Set<string>();
 }
