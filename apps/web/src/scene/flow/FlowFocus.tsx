@@ -120,4 +120,10 @@ function BatchFocus({ id }: { id: string }) {
   const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
   const placements = useLive((s) => s.placements);
   const live = useLive((s) => s.live?.flow.batches.find((b) => b.id === id) ?? null);
+  const trip = useLive(
+    useShallow((s) => {
+      const t = s.live?.flow.transports.find((x) => x.batchId === id);
+      return t ? { from: t.from, to: t.to } : null;
+    }),
+  );
 }
