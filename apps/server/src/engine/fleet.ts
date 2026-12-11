@@ -1685,5 +1685,6 @@ export class Fleet {
     }
     if (step?.kind === 'lift') return set('MOVING', 'In the lift');
     if (step?.kind === 'turn' || v.speed > 0.1) return set('MOVING');
+    const next = v.steps.find((x) => x.t0 > now);
   }
 }
