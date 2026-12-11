@@ -92,6 +92,9 @@ function bayBehind(k: Builder, b: BuildingDef, d: DoorDef): void {
   k.box('dark', '#2a3038', [0.1, ceil, 2 * half], at(-depth, ceil / 2, 0), turn);
   // kick wall at the back, and a lamp
   k.box('paint', '#8d969d', [0.14, 1.15, 2 * half], at(-depth + 0.12, 0.575, 0), turn);
+  k.box('glow', '#fff0d6', [0.6, 0.03, 0.1], at(-depth * 0.6, ceil - 0.06, 0), turn);
+}
+
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
