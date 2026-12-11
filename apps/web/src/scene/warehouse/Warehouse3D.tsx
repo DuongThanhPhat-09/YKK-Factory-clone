@@ -94,4 +94,5 @@ function rackParts(w: WarehouseDef) {
   for (const x of [-1.4, -0.5, 0.5, 1.4])
     b.box('paint', '#dba91b', [0.06, 2.1, 0.06], [x, 1.05, len / 2 + 2.6]);
   b.screen('#8f9aa6', 2.8, 2.0, [0, 1.1, len / 2 + 2.6], 'z');
+  b.box('paint', '#dba91b', [2.86, 0.06, 0.06], [0, 2.1, len / 2 + 2.6]);
 }
