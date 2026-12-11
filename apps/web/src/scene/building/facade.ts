@@ -45,4 +45,5 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
   const top = level === b.floors.length;
   const accent = ACCENT[b.id]!;
   const [hw, hd] = [w / 2, d / 2];
+  const bays = Math.round(w / 8);
 }
