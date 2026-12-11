@@ -65,3 +65,9 @@ export function drumReach(height: number): number {
  */
 export function rollingHousing(height: number): { x: number; y: number; size: number } {
   const size = 2 * drumReach(height) + 0.04;
+  return { x: -0.01 - size / 2, y: drumAt(height)[1], size };
+}
+
+// ----------------------------------------------------------------- sectional door
+
+export const SECTIONS = 5;
