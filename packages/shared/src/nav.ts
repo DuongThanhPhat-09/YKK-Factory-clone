@@ -423,4 +423,6 @@ function lineUp(
   const lanes: Line[] = given.map((g) => ({ ...g }));
   const far = (x: number, list: readonly Line[], d: number) => list.every((l) => Math.abs(l.at - x) >= d);
   const round = (x: number) => Math.round(x * 1000) / 1000;
+  for (const x of stops)
+    if (x >= lo && x <= hi && far(x, lanes, 0.02)) lanes.push({ at: x, dir: 0, cost: 1 });
 }
