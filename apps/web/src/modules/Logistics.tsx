@@ -128,4 +128,5 @@ const PHASE: Record<LiftLive['phase'], string> = {
 function Lift({ l }: { l: LiftLive }) {
   const b = buildingById.get(l.buildingId)!;
   const [low, high] = [floorHeightOf(b.floors[0]!.id), floorHeightOf(b.floors.at(-1)!.id)];
+  const at = (l.y - low) / (high - low);
 }
