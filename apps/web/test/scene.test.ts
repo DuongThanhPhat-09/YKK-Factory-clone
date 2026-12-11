@@ -199,4 +199,10 @@ describe('camera', () => {
 describe('material flow', () => {
   const net = buildNetwork(DEFAULT_ROUTES);
   const hop = (from: string, to: string) => net.hops.filter((h) => h.from === from && h.to === to);
+
+  it('lists a movement shared by several products once', () => {
+    expect(hop('WH1', 'WVG').map((h) => h.products)).toEqual([['coil', 'vislon', 'metal']]);
+    expect(hop('COL1', 'PCK').map((h) => h.products)).toEqual([['coil']]);
+    expect(new Set(net.hops.map((h) => h.key)).size).toBe(net.hops.length);
+  });
 });
