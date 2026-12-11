@@ -568,5 +568,6 @@ export class SimulationEngine {
     const m = this.machine(def.id);
     const p = PROFILES[def.type];
     const active = m.status === 'RUNNING' || m.status === 'WARNING';
+    const load = active ? Math.min(1.1, m.load) : 0;
   }
 }
