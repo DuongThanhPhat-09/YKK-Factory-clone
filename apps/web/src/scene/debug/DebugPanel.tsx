@@ -88,6 +88,7 @@ function DoorRows() {
         </select>
         <input
           type="range"
+          aria-label="Opening held"
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
