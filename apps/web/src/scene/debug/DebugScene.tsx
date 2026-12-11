@@ -83,4 +83,68 @@ function Still() {
   const floorId = useUi((s) => (s.entered ? s.floorId : null));
   const placements = useLive((s) => s.placements);
   const routes = useRoutes(on.paths || on.waypoints);
+
+  const geometry = useMemo(() => {
+    const l = new Lines();
+    if (floorId) {
+      const b = buildingById.get(MACHINES.find((m) => m.floorId === floorId)!.buildingId)!;
+      const y = floorHeightOf(floorId);
+      for (const d of MACHINES.filter((m) => m.floorId === floorId)) {
+        const p = placements[d.id] ?? d;
+        const m = new THREE.Matrix4()
+          .makeRotationY((-p.rotation * Math.PI) / 180)
+          .setPosition(b.position[0] + p.x, y, b.position[1] + p.z);
+        const at = (q: V3): V3 => new THREE.Vector3(...q).applyMatrix4(m).toArray();
+        if (on.axes) {
+          l.seg(at([0, 0, 0]), at([1.2, 0, 0]), '#ff6b6b');
+          l.seg(at([0, 0, 0]), at([0, 1.2, 0]), '#69db7c');
+          l.seg(at([0, 0, 0]), at([0, 0, 1.2]), '#4dabf7');
+        }
+        if (on.boxes) {
+          const { footprint, height } = PROFILES[d.type];
+          const [w, e] = [footprint[0] / 2, footprint[1] / 2];
+          l.box([-w, 0, -e], [w, height, e], m, LAYERS.boxes.color);
+        }
+        if (d.type === 'asrs') continue;
+        for (const part of machineModel(d.type as ModelType, variantOf(d), 1).moving)
+          for (const pivot of part.at) {
+            if (on.pivots) l.cross(at(pivot), 0.12, LAYERS.pivots.color);
+            if (on.strokes && part.motion.kind === 'press') {
+              const { axis, stroke } = part.motion;
+              const k = { x: 0, y: 1, z: 2 }[axis] as 0 | 1 | 2;
+              const limit: V3 = [...pivot];
+              limit[k] += stroke;
+              l.seg(at(pivot), at(limit), LAYERS.strokes.color);
+              for (const [c, color] of [
+                [pivot, '#ffffff'],
+                [limit, LAYERS.strokes.color],
+              ] as const) {
+                const min = c.map((v, i) => (i === k ? v : v - 0.3)) as V3;
+                const max = c.map((v, i) => (i === k ? v : v + 0.3)) as V3;
+                l.box(min, max, m, color);
+              }
+            }
+          }
+      }
+      if (on.elevation) {
+        const color = LAYERS.elevation.color;
+        const [w, e] = [b.width / 2, b.depth / 2];
+        const [x0, z0] = b.position;
+        for (let x = -w; x <= w; x += 2) l.seg([x0 + x, y, z0 - e], [x0 + x, y, z0 + e], color);
+        for (let z = -e; z <= e; z += 2) l.seg([x0 - w, y, z0 + z], [x0 + w, y, z0 + z], color);
+        const m = new THREE.Matrix4().makeTranslation(x0, y, z0);
+        for (const { rect } of obstaclesOn(floorId, placements))
+          l.box([rect.x0, 0.02, rect.z0], [rect.x1, 0.3, rect.z1], m, '#ff6b6b');
+      }
+    }
+    for (const { path } of routes)
+      path.forEach((p, i) => {
+        if (on.waypoints) l.cross([p[0], p[1] + 0.05, p[2]], 0.12, LAYERS.waypoints.color);
+        if (on.paths && i > 0) {
+          const q = path[i - 1]!;
+          l.seg([q[0], q[1] + 0.05, q[2]], [p[0], p[1] + 0.05, p[2]], LAYERS.paths.color);
+        }
+      });
+    return l.geometry();
+  }, [on, floorId, placements, routes]);
 }
