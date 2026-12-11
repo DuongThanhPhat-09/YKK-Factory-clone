@@ -40,4 +40,18 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
   // eaves beam
   b.box('paint', '#59636d', [len, 0.34, 0.06], [0, WALL_H - 0.2, 0.3]);
   for (const y of [WALL_H - 0.36, WALL_H - 0.04]) b.box('paint', '#59636d', [len, 0.04, 0.3], [0, y, 0.2]);
+
+  for (const i of range(bays + 1)) {
+    const x = -h + 0.4 + i * step;
+    if (!clear(x, 0.3)) continue;
+    // rolled steel column: two flanges and a web, on a base plate
+    for (const z of [0.16, 0.6]) b.box('paint', '#6b7681', [0.36, WALL_H, 0.04], [x, WALL_H / 2, z]);
+    b.box('paint', '#616c77', [0.04, WALL_H, 0.42], [x, WALL_H / 2, 0.38]);
+    b.box('dark', '#4b545d', [0.6, 0.04, 0.8], [x, 0.02, 0.4]);
+    b.box('paint', '#d9ab28', [0.42, 1.0, 0.1], [x, 0.5, 0.66]);
+    b.fine(() => {
+      for (const k of range(3)) b.box('dark', '#1c2026', [0.43, 0.12, 0.102], [x, 0.22 + k * 0.3, 0.661]);
+      b.rod('paint', '#616c77', 0.06, [x, WALL_H - 1.3, 0.6], [x, WALL_H - 0.1, 1.7]);
+    });
+  }
 }
