@@ -245,3 +245,8 @@ function overlap(a: [string, number[]], b: [string, number[]]): boolean {
     ([ux, uz]) => Math.abs((q.x - p.x) * ux! + (q.z - p.z) * uz!) < ext(p, ux!, uz!) + ext(q, ux!, uz!),
   );
 }
+
+/** Looks at every position that the web app is sent. */
+function watch(e: SimulationEngine, ticks: number, perMessage = 1): number {
+  const fleet = e.flow.fleet;
+}
