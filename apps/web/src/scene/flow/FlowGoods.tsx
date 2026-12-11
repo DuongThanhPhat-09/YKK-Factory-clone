@@ -331,4 +331,26 @@ function putCargo(
   const n = c.unloading ? c.before : c.containers;
   // Containers are the same either way round, so they never turn more than a quarter.
   const yaw = ((((-m.heading + Math.PI / 2) % Math.PI) + Math.PI) % Math.PI) - Math.PI / 2;
+  for (let i = 0; i < n; i++) {
+    const share = onBoard(i, c.aboard);
+    if (!(share > 0 ? seen.vehicle : seen.stand)) continue;
+    const [x, y, z] = cargoSpot(type, i);
+    local.makeTranslation(x, y, z);
+    child.multiplyMatrices(deck, local);
+    if (share < 1) {
+      const id = c.unloading ? c.to : c.from;
+      if (!id) continue;
+      const spot = handlingSpot(stands, c.unloading ? 'UNLOAD' : 'LOAD', id, c.material, n - 1 - i);
+      point.setFromMatrixPosition(child);
+      const k = share * share * (3 - 2 * share);
+      pose(
+        spot[0] + (point.x - spot[0]) * k,
+        spot[1] + (point.y - spot[1]) * k,
+        spot[2] + (point.z - spot[2]) * k,
+        yaw * k,
+        m.pitch * k,
+      );
+      field.container(c.material, c.batchId, c.product);
+    } else field.container(c.material, c.batchId, c.product, child);
+  }
 }
