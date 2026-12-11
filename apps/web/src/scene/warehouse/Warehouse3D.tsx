@@ -90,4 +90,7 @@ function rackParts(w: WarehouseDef) {
     b.motor(s * RACK_X + 0.2, 0.4, len / 2 + 1.5, 'x', 0.8);
     b.hazard([1.35, 0.08, 0.02], [s * RACK_X, 0.55, len / 2 + 2.78]);
   }
+  // fence and operator station between the two beds
+  for (const x of [-1.4, -0.5, 0.5, 1.4])
+    b.box('paint', '#dba91b', [0.06, 2.1, 0.06], [x, 1.05, len / 2 + 2.6]);
 }
