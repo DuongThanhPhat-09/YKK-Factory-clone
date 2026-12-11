@@ -133,4 +133,5 @@ async function trace(
     }
     layer = next;
   }
+  return { levels, links, truncated };
 }
