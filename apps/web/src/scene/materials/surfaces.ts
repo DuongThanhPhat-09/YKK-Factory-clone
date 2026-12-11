@@ -176,3 +176,5 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
     web('belt', `diffuseColor.rgb *= 1. + .55 * ${band(0.5, 0, 0.06)} - .12 * ${band(0.125, 0, 0.18)};`),
   ),
 };
+
+const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
