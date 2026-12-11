@@ -898,3 +898,12 @@ export function toWorld(p: Place): Point3 {
   const [x, z] = worldOf(p.floorId, [p.x, p.z]);
   return [x, floorHeightOf(p.floorId), z];
 }
+
+/** Just inside a door, floor-local, on the lane of those who go in the direction `dir` along the axis of the door. */
+function inside(d: DoorDef, dir: 1 | -1): Point2 {
+  const b = buildingById.get(d.buildingId)!;
+  const [ox, oz] = OUTWARD[d.side];
+  const round = (n: number) => Math.round(n * 1000) / 1000;
+  const [x, z] = d.side === 'south' ? [d.x - dir * LANE_HALF, d.z] : [d.x, d.z + dir * LANE_HALF];
+  return [round(x - ox * 1.5 - b.position[0]), round(z - oz * 1.5 - b.position[1])];
+}
