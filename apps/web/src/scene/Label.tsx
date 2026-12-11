@@ -118,4 +118,5 @@ export function placeLabels(labels: Candidate[], panels: Box[]): Set<string> {
     kept.push(box);
     shown.add(l.id);
   }
+  return shown;
 }
