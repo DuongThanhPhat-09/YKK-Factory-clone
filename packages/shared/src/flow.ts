@@ -368,3 +368,7 @@ export interface BatchDto {
   /** Quantity rejected while it was made. */
   rejected: number;
 }
+
+export interface TransportLive {
+  id: string;
+}
