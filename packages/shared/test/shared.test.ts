@@ -53,4 +53,26 @@ describe('plant model', () => {
       expect(m.stageId === 'wh' || STAGES.some((s) => s.id === m.stageId)).toBe(true);
     }
   });
+
+  it('has a connected material graph', () => {
+    const ids = new Set(BUFFERS.map((b) => b.id));
+    expect(ids.size).toBe(BUFFERS.length);
+    const produced = new Set(STAGES.flatMap((s) => s.recipes.map((r) => r.output)));
+    for (const w of WAREHOUSES) {
+      for (const i of w.items) {
+        if (i.sink.kind === 'buffer') produced.add(i.sink.buffer);
+        if (i.source.kind === 'buffer') expect(ids.has(i.source.buffer)).toBe(true);
+      }
+    }
+    for (const s of STAGES) {
+      expect(
+        MACHINES.some((m) => m.stageId === s.id),
+        `${s.id} has no machine`,
+      ).toBe(true);
+      for (const r of s.recipes) {
+        expect(ids.has(r.output)).toBe(true);
+        for (const i of r.inputs) expect(produced.has(i.buffer), `${i.buffer} has no producer`).toBe(true);
+      }
+    }
+  });
 });
