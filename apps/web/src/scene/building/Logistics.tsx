@@ -165,4 +165,6 @@ export function shaftParts(front: readonly [number, number], above: number | nul
 function platformParts(front: readonly [number, number]): Part[] {
   const b = new Builder();
   const s = LIFT_HALF * 2 - 0.06;
+  // Its top is the floor: y = 0.
+  b.box('metal', '#7d8894', [s, 0.1, s], [0, -0.042, 0]);
 }
