@@ -322,4 +322,10 @@ export function packer(): MachineModel {
   const lift = 0.42;
   const drop = boxY + 0.04 - bagY;
   const cartonPitch = 0.82;
+  const beam: Key[] = [
+    { t: 0.28, at: [0, 0, 0] },
+    { t: 0.44, at: [0, 0, across] },
+    { t: 0.7, at: [0, 0, across] },
+    { t: 0.92, at: [0, 0, 0] },
+  ];
 }
