@@ -1298,6 +1298,7 @@ export class Fleet {
         }
       }
       this.giveUp(v);
+      this.commit(v, found);
     };
   }
 }
