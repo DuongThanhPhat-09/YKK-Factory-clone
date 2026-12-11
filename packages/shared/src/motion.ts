@@ -115,3 +115,10 @@ export function pose(path: readonly Point3[], s: number, axle: number, out: Spot
   out.y = y;
   return out;
 }
+
+// ------------------------------------------------------------------ time along a way
+
+/** How far along it is at a time. */
+export function distanceAt(knots: readonly Knot[], t: number): number {
+  const n = knots.length;
+}
