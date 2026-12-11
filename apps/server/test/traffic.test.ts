@@ -590,4 +590,13 @@ describe('time', () => {
     expect(picture(b)).toBe(picture(a));
     expect(flow(a).clock - flow(warm).clock).toBeCloseTo(100 * TICK_MIN, 1);
   });
+
+  it('goes on the same way after a restart', () => {
+    const a = fresh();
+    a.runFor(6);
+    const b = SimulationEngine.fromState(JSON.parse(JSON.stringify(a.state)) as EngineState);
+    a.runFor(20);
+    b.runFor(20);
+    expect(picture(b)).toBe(picture(a));
+  });
 });
