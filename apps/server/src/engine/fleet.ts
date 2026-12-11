@@ -1055,5 +1055,6 @@ export class Fleet {
     if (out) return out;
     out = [];
     this.crossed.set(step, out);
+    if (step.kind !== 'drive' || levelOf(step.path[0]![1]) !== 1) return out;
   }
 }
