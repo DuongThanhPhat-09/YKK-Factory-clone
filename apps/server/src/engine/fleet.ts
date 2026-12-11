@@ -1158,7 +1158,7 @@ export class Fleet {
         const releasing =
           (door.release?.length ?? 0) > 0 &&
           this.crossings.some((c) => c.door === d && c.leave >= now && door.release!.includes(c.v.id));
-        // Stopped where it is. Only for a vehicle that could not stop any more, it finishes opening.
+        if (!releasing && door.release?.length) door.release = [];
         if (first) door.open = Math.min(1, door.open + dt / def.openMin);
         door.state = 'FAULT';
       } else if (wanted || standing) {
