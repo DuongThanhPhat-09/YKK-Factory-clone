@@ -1212,4 +1212,5 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     }
     if (levelOf(b.floorId) > 1) ride(b.floorId);
   }
+  walk([b.x, b.z]);
 }
