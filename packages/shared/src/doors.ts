@@ -19,3 +19,5 @@ export const DOOR_ROTATION: Record<DoorDef['side'], number> = { east: 0, west: M
 /** A point given in a door's own frame, in the scene. */
 export function doorToScene(d: DoorDef, out: number, y: number, along: number): [number, number, number] {
   const [ox, oz] = OUTWARD[d.side];
+  // Along the wall: +z of the frame, which is OUTWARD turned a quarter to the left about y.
+  const [ax, az] = [-oz, ox];
