@@ -284,3 +284,29 @@ describe('vehicles in 3D', () => {
     expect([0, 1, 2, 3].map((i) => onBoard(i, 4))).toEqual([1, 1, 1, 1]);
   });
 });
+
+describe('playback', () => {
+  const vehicle = (p: Partial<VehicleLive> = {}): VehicleLive => ({
+    id: 'CART-F2-2-1',
+    type: 'CART',
+    status: 'MOVING',
+    note: null,
+    floorId: 'F2-2',
+    position: [0, 8.25, 0],
+    heading: 0,
+    speed: 16,
+    motion: [],
+    cargo: [],
+    goal: 'SOURCE',
+    from: null,
+    to: null,
+    transportId: null,
+    batchId: null,
+    material: null,
+    product: null,
+    containers: 0,
+    aboard: 0,
+    unloading: false,
+    ...p,
+  });
+});
