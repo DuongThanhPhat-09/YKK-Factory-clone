@@ -9,6 +9,7 @@ import {
   doorTravel,
   DOORS,
   FLOOR_Y,
+  RAMP_LENGTH,
   smoothStep,
 } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
