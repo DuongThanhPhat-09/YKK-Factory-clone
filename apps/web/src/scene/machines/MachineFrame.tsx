@@ -12,3 +12,4 @@ import { MODEL_OVERRIDES } from './index';
 import { BoxOutline, Outline } from './Outline';
 
 const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
+const unitBox = new THREE.BoxGeometry(1, 1, 1);
