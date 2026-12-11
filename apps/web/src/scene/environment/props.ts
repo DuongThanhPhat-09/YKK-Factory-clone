@@ -74,4 +74,5 @@ function bench(b: Builder, x: number, z: number): void {
     );
   b.box('dark', '#1b2129', [0.56, 0.36, 0.04], [x + 0.5, 1.3, z - 0.2]);
   b.box('glow', '#134a5f', [0.5, 0.3, 0.01], [x + 0.5, 1.3, z - 0.175]);
+  b.box('paint', '#2f6db0', [0.4, 0.2, 0.3], [x - 0.3, 1.04, z]);
 }
