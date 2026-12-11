@@ -88,7 +88,7 @@ export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: s
           [-1.72, 1.5, 0],
           [1.72, 1.5, 0],
         ],
-        { kind: 'spin', axis: 'z', speed: -1.1 },
+        { kind: 'spin', axis: 'z', speed: -rollerSpeed(WEB_SPEED.tape, 0.29) },
         (b) => {
           for (const z of lanes) b.reel(color, 0.29, 0.28, [0, 0, z], 'z', '#7d8996');
           b.cyl('metal', IRON, 0.04, 1.7, [0, 0, 0], 'z', 10);
