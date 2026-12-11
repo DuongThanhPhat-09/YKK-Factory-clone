@@ -1290,4 +1290,5 @@ export function checkPoint([x, y, z]: Point3, places?: PlacementMap): string | n
     );
     if (!door) return 'through a wall';
   }
+  if (lift && Math.hypot(lx - lift.x, lz - lift.z) < 3.1) return null;
 }
