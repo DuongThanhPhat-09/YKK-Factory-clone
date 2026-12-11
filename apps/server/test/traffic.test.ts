@@ -46,3 +46,17 @@ const book = (table: Timetable, v: number, poses: Pose[], start = 0): Times => {
   table.set(v, slots(poses, t!));
   return t!;
 };
+/** Smallest distance between two vehicles at any time, up to when both have arrived. */
+function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
+  const at = ([poses, t]: [Pose[], Times], now: number): [number, number] => {
+    for (let i = 0; i < poses.length; i++) {
+      const { x0, z0 } = poses[i]!.areas[0]!;
+      if (now <= t.leave[i]!) return [x0, z0];
+      const n = poses[i + 1]!.areas[0]!;
+      if (now < t.arrive[i + 1]!) {
+        const k = (now - t.leave[i]!) / (t.arrive[i + 1]! - t.leave[i]!);
+        return [x0 + (n.x0 - x0) * k, z0 + (n.z0 - z0) * k];
+      }
+    }
+  };
+}
