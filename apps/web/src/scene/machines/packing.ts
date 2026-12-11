@@ -346,4 +346,5 @@ export function packer(): MachineModel {
     { t: 0.76, at: [0, drop, across] },
     { t: 1, at: [cartonPitch, drop, across] },
   ];
+  const bagPiece = (b: Builder) => b.body('#c7d6e2', [0.28, 0.07, 0.34], [0, 0.035, 0], 0.03);
 }
