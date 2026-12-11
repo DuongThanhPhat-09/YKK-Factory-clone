@@ -644,4 +644,5 @@ function search(
   // Right beside something, as after a machine was moved there: let the vehicle out.
   let rects: readonly Rect[] = plan.blocked;
   let grid = plan.grid;
+  const tight = plan.blocked.flatMap((r, i) => (ends.some(([x, z]) => holds(r, x, z)) ? [i] : []));
 }
