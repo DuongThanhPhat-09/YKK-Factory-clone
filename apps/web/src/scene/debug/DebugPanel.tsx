@@ -78,6 +78,8 @@ function DoorRows() {
             holdDoor(e.target.value ? { id: e.target.value, open: doorHold?.open ?? 0.5 } : null)
           }
           className="bg-transparent"
+        >
+          <option value="">none</option>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
