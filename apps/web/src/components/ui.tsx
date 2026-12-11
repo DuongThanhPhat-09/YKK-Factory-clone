@@ -463,4 +463,5 @@ export function Page({
   const module = useUi((s) => s.module);
   const setModule = useUi((s) => s.setModule);
   const section = sectionOf(module);
+  const tabs = section.id !== 'more' && section.pages.length > 1;
 }
