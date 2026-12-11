@@ -51,4 +51,5 @@ function inside(p: [number, number], q: [number, number], r: Rect): number {
  */
 export function floorPath(a: Rect, b: Rect, others: readonly Rect[] = []): [number, number][] {
   const M = 0.3;
+  const clear = others.map((r): Rect => ({ x0: r.x0 - 0.5, z0: r.z0 - 0.5, x1: r.x1 + 0.5, z1: r.z1 + 0.5 }));
 }
