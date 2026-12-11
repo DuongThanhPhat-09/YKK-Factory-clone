@@ -7,3 +7,6 @@ import type { BuildingId } from './types';
 
 export const VEHICLE_TYPE_IDS = ['CART', 'TUGGER', 'FORKLIFT'] as const;
 export type VehicleType = (typeof VEHICLE_TYPE_IDS)[number];
+
+/** BLOCKED: it cannot go on until somebody changes something. WAITING: it goes on by itself. */
+export type VehicleStatus = 'IDLE' | 'LOADING' | 'MOVING' | 'UNLOADING' | 'WAITING' | 'BLOCKED';
