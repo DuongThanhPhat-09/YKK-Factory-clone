@@ -556,3 +556,8 @@ function planOf(floorId: string, places?: PlacementMap): Plan {
   }
   return plan;
 }
+
+/** Smallest first. */
+class Heap {
+  private items: { cost: number; id: number }[] = [];
+}
