@@ -245,4 +245,5 @@ export class Fleet {
   private lastSample = 0;
   /** Worked out from the state when needed. */
   private table: Timetable | null = null;
+  private readonly bodies = new Map<string, Body>();
 }
