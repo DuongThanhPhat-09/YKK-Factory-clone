@@ -138,4 +138,6 @@ function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
     const x = -w / 2 + 0.4 + i * step;
     truss(s, x, d, TRUSS_Y + 0.3, TRUSS_Y + 1.5);
   }
+  for (const k of range(Math.round(d / 5) + 1))
+    s.box('paint', '#59636d', [w, 0.14, 0.1], [0, TRUSS_Y + 1.6, -d / 2 + (k * d) / Math.round(d / 5)]);
 }
