@@ -91,3 +91,7 @@ export function clears(d: DoorDef, open: number, type: VehicleType): boolean {
  * and only then do the leaves hold (see the fleet). Conceptual: set from the door card, nothing reaches a real door.
  */
 export type DoorFault = 'MOTOR_FAILURE' | 'SENSOR_FAILURE' | 'DOOR_JAMMED' | 'POWER_FAILURE';
+export const DOOR_FAULTS: Record<
+  DoorFault,
+  {
+    label: string;
