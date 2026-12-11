@@ -78,3 +78,12 @@ const queue = (waiting: string[], job: FlowLive['machines'][string]['job'] = nul
   coverMin: 0,
 });
 const every = () => true;
+
+function bounds(parts: readonly { geometry: THREE.BufferGeometry }[]): THREE.Box3 {
+  const box = new THREE.Box3();
+  for (const p of parts) {
+    p.geometry.computeBoundingBox();
+    box.union(p.geometry.boundingBox!);
+  }
+  return box;
+}
