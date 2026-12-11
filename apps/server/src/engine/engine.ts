@@ -587,5 +587,13 @@ export class SimulationEngine {
         (vibTarget - m.vibration) * (1 - Math.exp(-dt / 0.8)) +
         (active ? noise * p.nominalVib * 0.03 : 0),
     );
+    m.power =
+      m.status === 'OFFLINE'
+        ? 0
+        : m.status === 'MAINTENANCE'
+          ? p.powerIdle * 0.3
+          : active
+            ? p.powerIdle + (p.powerRun - p.powerIdle) * load
+            : p.powerIdle;
   }
 }
