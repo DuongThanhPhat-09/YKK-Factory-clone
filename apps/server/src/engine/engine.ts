@@ -1114,5 +1114,10 @@ export class SimulationEngine {
     let output = 0;
     let target = 0;
     let rate = 0;
+    for (const m of outputs) {
+      output += this.window(m.id).good;
+      target += m.targetRate * this.windowMinutes(m.id);
+      rate += this.machine(m.id).rate;
+    }
   }
 }
