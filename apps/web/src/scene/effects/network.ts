@@ -16,3 +16,9 @@ import { floorY } from '../camera/views';
 import { PRODUCT_IDS } from './routes';
 
 export type Point = [number, number, number];
+
+/** The covered lanes on which vehicles cross between the buildings. The scene draws them at these coordinates. */
+export const LANES = [
+  { from: -38, to: -24 },
+  { from: 24, to: 38 },
+] as const;
