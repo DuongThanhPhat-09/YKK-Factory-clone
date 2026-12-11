@@ -123,4 +123,5 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
   });
   b.cyl('paint', '#b5352f', 0.09, len - 1, [0, TRUSS_Y - 0.75, 0.85], 'x', 14);
   b.cyl('paint', '#2f74a8', 0.07, len - 1, [0, TRUSS_Y - 1.0, 0.82], 'x', 14);
+  b.cyl('metal', '#b9c4ce', 0.06, len - 1, [0, TRUSS_Y - 1.2, 0.8], 'x', 12);
 }
