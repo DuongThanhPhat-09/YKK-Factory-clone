@@ -672,5 +672,15 @@ function search(
     const j = rows.findIndex((r) => Math.abs(r.at - z) < 0.0015);
     if (i >= 0 && j >= 0 && node[i + j * nx] !== 2) return [{ id: i + j * nx, far: 0 }];
     const out: { id: number; far: number }[] = [];
+    for (let ci = 0; ci < nx; ci++) {
+      if (Math.abs(cols[ci]!.at - x) > 2.4) continue;
+      for (let rj = 0; rj < rows.length; rj++) {
+        if (Math.abs(rows[rj]!.at - z) > 2.4) continue;
+        const far = Math.hypot(cols[ci]!.at - x, rows[rj]!.at - z);
+        const id = ci + rj * nx;
+        if (far > 2.4 || !usable(id)) continue;
+        out.push({ id, far });
+      }
+    }
   };
 }
