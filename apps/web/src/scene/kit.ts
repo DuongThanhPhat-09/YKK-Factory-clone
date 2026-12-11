@@ -104,4 +104,13 @@ export class Builder {
     const r = Math.min(radius, ...size.map((s) => s / 2.2));
     return this.add(surface, color, new RoundedBoxGeometry(...size, this.lod === 0 ? 1 : 2, r), pos, rot);
   }
+  cyl(surface: Surface, color: string, r: number, length: number, pos: V3, axis: Axis = 'y', seg = 24): this {
+    return this.add(
+      surface,
+      color,
+      new THREE.CylinderGeometry(r, r, length, this.seg(seg)),
+      pos,
+      AXIS_ROTATION[axis],
+    );
+  }
 }
