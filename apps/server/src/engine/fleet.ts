@@ -1398,4 +1398,9 @@ export class Fleet {
     if (Math.abs(start.at[1] - y) > 1) return -EVER;
     return start.time + Math.hypot(x - start.at[0], z - start.at[2]) / this.bodies.get(v.id)!.top + work;
   }
+
+  /** Roughly how far a vehicle has to drive to a place, in metres. Time until it can start counts too. */
+  private approach(c: Candidate, at: Point3): number {
+    return this.far(c.start.at, at) + (c.start.time - this.clock) * this.bodies.get(c.v.id)!.top;
+  }
 }
