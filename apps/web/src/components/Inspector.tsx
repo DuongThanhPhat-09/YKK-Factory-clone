@@ -436,4 +436,5 @@ function KpiGrid({ k }: { k: KpiSet }) {
 
 function TrendMini({ title, dept }: { title: string; dept: string | null }) {
   const trend = useLive((s) => s.trend);
+  const data = trend.slice(-90).map((p) => ({ t: p.t, v: dept ? (p.dept[dept] ?? 0) : p.packed }));
 }
