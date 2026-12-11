@@ -930,5 +930,6 @@ export class SimulationEngine {
     };
     this.state.tasks[task.id] = task;
     this.events.tasks.set(task.id, { ...task });
+    return { ...task };
   }
 }
