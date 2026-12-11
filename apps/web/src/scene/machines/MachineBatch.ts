@@ -88,4 +88,5 @@ export class MachineBatch {
   private readonly stale: boolean[];
   private readonly fixed: THREE.InstancedMesh[];
   private readonly moving: { part: MovingPart; meshes: THREE.InstancedMesh[] }[];
+  private readonly flows: FlowPath[];
 }
