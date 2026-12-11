@@ -1974,5 +1974,31 @@ export class Fleet {
       const floor = floors.find((x) => x.floorId === id)!;
       floor[v.status === 'WAITING' || v.status === 'BLOCKED' ? 'waiting' : 'moving']++;
     }
+    return {
+      vehicles: this.all.length,
+      active: count('MOVING', 'LOADING', 'UNLOADING'),
+      waiting: count('WAITING'),
+      blocked: count('BLOCKED'),
+      idle: count('IDLE'),
+      loaded: trips.filter((x) => x.state === 'LOADED').length,
+      deliveries: f.transports.length,
+      unassigned: trips.filter((x) => x.state === 'WAITING').length,
+      urgent: f.transports.filter((x) => x.urgent).length,
+      stations: {
+        busy: stations.filter((x) => x.vehicleId !== null).length,
+        queued: stations.reduce((n, x) => n + x.queue.length, 0),
+        top: stations
+          .map((x) => ({
+            machineId: x.machineId,
+            side: x.side,
+            busy: x.vehicleId !== null,
+            queue: x.queue.length,
+          }))
+          .filter((x) => x.busy || x.queue > 0)
+          .sort((p, q) => q.queue - p.queue || Number(q.busy) - Number(p.busy))
+          .slice(0, 6),
+      },
+      floors,
+    };
   }
 }
