@@ -267,11 +267,8 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     // The faces look into the building: whichever wall stands between the camera and the machines is seen from behind,
     // and so not drawn.
     const wall = new THREE.MeshStandardMaterial({ color: '#aeb6bc', map, roughness: 0.62, metalness: 0.1 });
-      metalness: 0.1,
-      side: THREE.BackSide,
-    });
-    return { map, wall, list: [wall, wall, hidden, hidden, wall, wall] };
-  }, [w]);
+    return { map, wall };
+  }, []);
   useEffect(
     () => () => {
       mats.map.dispose();
