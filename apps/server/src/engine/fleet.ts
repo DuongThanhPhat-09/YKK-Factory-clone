@@ -296,4 +296,14 @@ export class Fleet {
   private trip(v: VehicleRt): TripRt {
     return this.transport(v).trips[v.trip!.n]!;
   }
+
+  // ---------------------------------------------------------------- who holds which floor, and when
+
+  private get floor(): Timetable {
+    if (!this.table) {
+      this.table = new Timetable();
+      for (const v of this.all) this.hold(v);
+    }
+    return this.table;
+  }
 }
