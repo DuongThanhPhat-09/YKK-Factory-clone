@@ -58,5 +58,6 @@ function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
         return [x0 + (n.x0 - x0) * k, z0 + (n.z0 - z0) * k];
       }
     }
+    throw new Error();
   };
 }
