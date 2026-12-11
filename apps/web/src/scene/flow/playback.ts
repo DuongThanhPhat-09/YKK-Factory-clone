@@ -139,4 +139,9 @@ export class Playback {
   get playing(): FlowLive | null {
     return this.queue[0]?.flow ?? this.shown;
   }
+  /** How much of it has been played, 0..1. */
+  get progress(): number {
+    const part = this.queue[0];
+    return part ? this.at / part.samples : 1;
+  }
 }
