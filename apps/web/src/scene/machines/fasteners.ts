@@ -278,3 +278,17 @@ function vislonTrimmer(): MachineModel {
 
 export const chainAssembly = (line: Line): MachineModel =>
   ({ coil: coilStitcher, metal: metalCalibrator, vislon: vislonTrimmer })[line]();
+
+// ------------------------------------------------------------------ element forming
+
+class Helix extends THREE.Curve<THREE.Vector3> {
+  // The base constructor is typed as protected.
+  constructor() {
+    super();
+  }
+
+  override getPoint(t: number, target = new THREE.Vector3()): THREE.Vector3 {
+    const a = t * PI * 2 * 18;
+    return target.set((t - 0.5) * 1.7, Math.sin(a) * 0.11, Math.cos(a) * 0.11);
+  }
+}
