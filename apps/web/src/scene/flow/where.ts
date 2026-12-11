@@ -58,3 +58,10 @@ export interface FlowFilter {
   departmentId: string | null;
   search: string;
 }
+export const NO_FILTER: FlowFilter = {
+  product: null,
+  material: null,
+  status: null,
+  departmentId: null,
+  search: '',
+};
