@@ -34,3 +34,6 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
   b.gauge([x + 0.2, 1.3, z + r + 0.01], 0.12);
   b.fine(() => b.ladder([x - r * 0.5, 0.1, z + r * 0.9], 0.7 + h, 0.4));
 }
+function stairs(b: Builder, x0: number, z0: number, x1: number, z1: number): void {
+  const n = 13;
+}
