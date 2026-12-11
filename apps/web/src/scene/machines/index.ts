@@ -49,3 +49,5 @@ const FACTORIES: Record<ModelType, (variant: string) => MachineModel> = {
   labeler,
 };
 export const MODEL_TYPES = Object.keys(FACTORIES) as ModelType[];
+
+const cache = new Map<string, MachineModel>();
