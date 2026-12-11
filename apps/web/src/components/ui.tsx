@@ -44,3 +44,17 @@ const VARIANT = {
   warn: 'bg-warn/15 text-amber-300 border border-warn/40 hover:bg-warn/25',
   ok: 'bg-ok/15 text-emerald-300 border border-ok/40 hover:bg-ok/25',
 } as const;
+
+export function Button({
+  variant = 'ghost',
+  className = '',
+  ...p
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof VARIANT }) {
+  return (
+    <button
+      type="button"
+      className={`inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs transition disabled:cursor-not-allowed disabled:opacity-40 ${VARIANT[variant]} ${className}`}
+      {...p}
+    />
+  );
+}
