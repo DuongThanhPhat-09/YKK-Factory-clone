@@ -46,4 +46,52 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
   const accent = ACCENT[b.id]!;
   const [hw, hd] = [w / 2, d / 2];
   const bays = Math.round(w / 8);
+
+  for (const s of [-1, 1]) {
+    windows(k, 'x', w * 0.84, h * 0.66, hd, s, level + (s > 0 ? 0 : 2));
+    windows(k, 'z', d * 0.78, h * 0.66, hw, s, level + (s > 0 ? 1 : 3));
+    // floor band
+    k.box('paint', '#8c96a0', [w + 0.5, 0.35, 0.3], [0, 0.18, s * hd]);
+    k.box('paint', '#8c96a0', [0.3, 0.35, d + 0.5], [s * hw, 0.18, 0]);
+    // pilasters on the column grid, with downpipes on every other one
+    for (const i of range(bays + 1)) {
+      const x = -hw + (i * w) / bays;
+      k.box('paint', STEEL, [0.45, h, 0.26], [x, h / 2, s * (hd + 0.08)]);
+      if (i % 2 === 1) {
+        k.cyl('metal', '#9aa5b1', 0.09, h, [x + 0.4, h / 2, s * (hd + 0.2)], 'y', 10);
+        k.fine(() => {
+          for (const y of [1, h - 1])
+            k.box('metal', '#7f8a96', [0.3, 0.06, 0.1], [x + 0.4, y, s * (hd + 0.14)]);
+        });
+      }
+    }
+    const zBays = Math.round(d / 8);
+    for (const i of range(zBays + 1)) {
+      const z = -hd + (i * d) / zBays;
+      // Stops short above the door of the transport lane.
+      const inDoor =
+        level === 1 &&
+        DOORS.some(
+          (x) =>
+            x.buildingId === b.id &&
+            x.side === (s < 0 ? 'west' : 'east') &&
+            Math.abs(x.z - b.position[1] - z) < 2,
+        );
+      const y0 = inDoor ? 4.2 : 0;
+      k.box('paint', STEEL, [0.26, h - y0, 0.45], [s * (hw + 0.08), (h + y0) / 2, z]);
+    }
+    // panel joints
+    k.fine(() => {
+      for (const y of [h * 0.33, h * 0.9]) {
+        k.box('dark', '#8a949d', [w, 0.03, 0.02], [0, y, s * (hd + 0.012)]);
+        k.box('dark', '#8a949d', [0.02, 0.03, d], [s * (hw + 0.012), y, 0]);
+      }
+    });
+    // wall lamps
+    for (const i of range(bays)) {
+      const x = -hw + ((i + 0.5) * w) / bays;
+      k.box('dark', '#39424d', [0.3, 0.16, 0.3], [x, h * 0.88, s * (hd + 0.16)]);
+      k.box('glow', '#ffe2b0', [0.22, 0.03, 0.22], [x, h * 0.865, s * (hd + 0.18)]);
+    }
+  }
 }
