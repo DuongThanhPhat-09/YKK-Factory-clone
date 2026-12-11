@@ -73,4 +73,5 @@ export function along(path: readonly Point3[], s: number, out: Spot): Spot {
   out.y = a[1] + (b[1] - a[1]) * t;
   out.z = a[2] + (b[2] - a[2]) * t;
   out.heading = Math.atan2(b[2] - a[2], b[0] - a[0]);
+  return out;
 }
