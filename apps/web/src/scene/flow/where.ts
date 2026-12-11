@@ -205,4 +205,26 @@ export function standing(
         spots,
       });
   };
+
+  for (const [id, q] of Object.entries(flow.machines)) {
+    const { floorId } = machineById.get(id)!;
+    // Input is used up container by container, and output appears container by container.
+    for (const input of q.job?.inputs ?? []) {
+      const b = byId.get(input.batchId);
+      if (!b) continue;
+      const left = Math.ceil(containersFor(b.material, input.quantity) * (1 - q.job!.progress) - 1e-9);
+      add(b, b.material, floorId, stands.take(id, inputStands(id, b.material), left), 'PROCESSING');
+    }
+    for (const batchId of q.waiting) {
+      const b = byId.get(batchId);
+      if (!b) continue;
+      const n = containersFor(b.material, b.quantity - (reserved.get(b.id) ?? 0));
+      add(b, b.material, floorId, stands.take(id, inputStands(id, b.material), n));
+    }
+    const made = q.job ? byId.get(q.job.batchId) : undefined;
+    if (made) {
+      const n = Math.floor(containersFor(made.material, q.job!.quantity) * q.job!.progress + 1e-9);
+      add(made, made.material, floorId, stands.take(id, [0], n), 'PROCESSING');
+    }
+  }
 }
