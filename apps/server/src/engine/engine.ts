@@ -378,5 +378,6 @@ export class SimulationEngine {
   private explainIdle(def: MachineDef, stage: StageDef): void {
     const m = this.machine(def.id);
     const starved = this.flow.starved(stage);
+    let reason: string;
   }
 }
