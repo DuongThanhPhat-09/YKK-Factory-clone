@@ -27,3 +27,4 @@ export const TICK_MIN = 0.25;
 export const BUCKET_MIN = 5;
 /** Live KPIs use a rolling window of this many closed buckets (60 minutes) plus the open one. */
 export const WINDOW_BUCKETS = 12;
+export const DAY_MIN = 1440;
