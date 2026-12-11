@@ -74,5 +74,10 @@ export default function LayoutEditor() {
   };
   const reset = async () => {
     setConfirmReset(false);
+    await command(
+      async () =>
+        setPlacements(await api<MachinePlacement[]>(`/layout?floorId=${floorId}`, { method: 'DELETE' })),
+      'Floor reset',
+    );
   };
 }
