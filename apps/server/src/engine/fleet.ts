@@ -338,4 +338,9 @@ export class Fleet {
     if (part === 'BOARD') out.push(line(p, q));
     return out;
   }
+
+  /** Everything a vehicle holds, according to its timetable. */
+  private slots(v: VehicleRt): Slot[] {
+    const b = this.bodies.get(v.id)!;
+  }
 }
