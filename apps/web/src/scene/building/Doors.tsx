@@ -289,8 +289,8 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
 
   useFrame(() => {
     const travel = doorTravel(openOf(index, d.id));
-    const open = smoothStep(Math.min(1, Math.max(0, playback.doorOpen(index))));
-    const g = leaves.current;
+    if (d.kind === 'SLIDING') {
+      ([-1, 1] as const).forEach((s, i) => {
     if (d.kind === 'SLIDING')
       [-1, 1].forEach((s, i) => {
         const leaf = g[i];
