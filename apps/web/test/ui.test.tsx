@@ -67,3 +67,9 @@ async function waitFor(done: () => boolean): Promise<void> {
     await settle();
   }
 }
+
+beforeAll(() => {
+  warm = SimulationEngine.create(7);
+  warm.runFor(30);
+  warm.drainEvents();
+});
