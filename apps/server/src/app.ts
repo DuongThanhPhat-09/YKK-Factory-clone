@@ -279,4 +279,13 @@ export async function buildApp(
       return task;
     },
   );
+  app.post<{ Params: Params & { action: string } }>('/api/maintenance/:id/:action', async (req) => {
+    const { id, action } = req.params;
+    if (action === 'start') runtime.engine.startTask(id);
+    else if (action === 'complete') runtime.engine.completeTask(id);
+    else if (action === 'cancel') runtime.engine.cancelTask(id);
+    else throw new SimulationError('Unknown action', 404);
+    await runtime.commit();
+    return db.maintenanceTask.findUnique({ where: { id } });
+  });
 }
