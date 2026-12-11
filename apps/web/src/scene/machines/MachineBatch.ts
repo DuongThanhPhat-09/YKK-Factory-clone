@@ -153,5 +153,6 @@ export class MachineBatch {
     m.receiveShadow = p.surface !== 'glow';
     for (let i = 0; i < count; i++) m.setMatrixAt(i, IDENTITY);
     this.add(m, dynamic);
+    return m;
   }
 }
