@@ -1770,5 +1770,20 @@ export class Fleet {
         out.set(id, list);
       }
     }
+    return [...out.values()].map((list) => {
+      list.sort((p, q) => p.t - q.t);
+      const { id, machineId, side } = list[0]!;
+      const here = list.find((x) => x.t <= this.clock);
+      return {
+        id,
+        machineId,
+        side,
+        capacity: 1,
+        minutes: HANDLING_MIN,
+        vehicleId: here?.v.id ?? null,
+        queue: list.filter((x) => x !== here && x.v.note === 'Queueing').map((x) => x.v.id),
+        expected: list.filter((x) => x !== here).map((x) => x.v.id),
+      };
+    });
   }
 }
