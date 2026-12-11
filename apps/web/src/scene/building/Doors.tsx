@@ -42,8 +42,17 @@ import {
  * always open before a vehicle drives through it. Conceptual designs: a bi-parting sliding door, a rolling shutter
  * and a sectional loading door.
  *
- * Built in the frame of the door: x out of the building, y up, z along the wall. The leaves run on the inside face of
- * the wall, in front of it, never through it.
+ * Each door is built in its own frame (see DOOR_ROTATION): origin in the middle of the doorway on the floor, x out of
+ * the building, y up, z along the wall. The wall has a real hole there (see walls), framed by the jambs and lintel.
+ * The leaves run in the plane FACE just inside the wall, in front of nothing: never through the frame or the wall.
+ *
+ *   DoorRoot          placed and turned once, never moved
+ *     StaticFrame     jambs, lintel, threshold   } merged for all doors (Frames)
+ *     GuideRails      rails, guides, tracks      }
+ *     MotorHousing    drive, drum housing        }
+ *     SafetySensors   photo eyes, radars, lines  }
+ *     MovingPanels    leaves, slats or sections, moved by their travel only
+ *     StatusIndicators beacons, lit by the state from the server
  */
 const W = DOOR_WIDTH;
 const BASE = FLOOR_Y;
