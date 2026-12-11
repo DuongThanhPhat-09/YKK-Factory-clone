@@ -298,4 +298,16 @@ describe('what cannot be done', () => {
     }
     expect(obstacleAt('F2-2', [-2, -1], e.state.layout)).toBe('Weaving Machine 05');
   });
+
+  it('stops everything during an interruption', () => {
+    const e = fresh();
+    e.applyScenario('transport-interruption', 'x', { ratePct: 0, durationMin: 20 });
+    e.step();
+    const at = JSON.stringify(flow(e).vehicles.map((v) => v.pos));
+    const lifts = JSON.stringify(flow(e).lifts.map((l) => l.y));
+    e.runFor(15);
+    expect(JSON.stringify(flow(e).vehicles.map((v) => v.pos))).toBe(at);
+    expect(JSON.stringify(flow(e).lifts.map((l) => l.y))).toBe(lifts);
+    for (const v of flow(e).vehicles) expect(['IDLE', 'BLOCKED']).toContain(v.status);
+  });
 });
