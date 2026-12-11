@@ -30,4 +30,14 @@ export function compareScenario(
   baselineEngine.clearScenario();
   const scenarioEngine = baselineEngine.clone(false);
   scenarioEngine.applyScenario(def.id, def.name, params);
+
+  return {
+    id: `RUN-${def.id}-${live.state.tick}-${Object.values(params).join('-')}`,
+    scenarioId: def.id,
+    params,
+    horizonMin,
+    startMinute: live.state.t,
+    baseline: runSide(baselineEngine, horizonMin),
+    scenario: runSide(scenarioEngine, horizonMin),
+  };
 }
