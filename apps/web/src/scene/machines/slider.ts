@@ -17,3 +17,4 @@ import {
 /* Conceptual equipment for slider manufacturing. See the note in weaving.ts. */
 
 const ALLOY = '#aab4bf';
+const GOLD = '#d6b25a';
