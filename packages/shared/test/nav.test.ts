@@ -38,3 +38,23 @@ import {
   VEHICLES,
   WAREHOUSES,
 } from '../src';
+
+/** Every pair of places between which material moves. */
+const pairs = [
+  ...new Map(
+    [
+      ...STAGES.flatMap((s) =>
+        MACHINES.filter((m) => m.stageId === s.id).flatMap((m) =>
+          s.recipes.flatMap((r) => bufferUsers.get(r.output)!.map((to) => [m.id, to] as const)),
+        ),
+      ),
+      ...WAREHOUSES.flatMap((w) =>
+        w.items.flatMap((i) =>
+          i.sink.kind === 'buffer'
+            ? bufferUsers.get(i.sink.buffer)!.map((to) => [w.machineId, to] as const)
+            : [[w.machineId, 'DOCK'] as const],
+        ),
+      ),
+    ].map((p) => [p.join('>'), p]),
+  ).values(),
+];
