@@ -231,3 +231,31 @@ export function Popover({
     </div>
   );
 }
+
+/** One of a few. */
+export function Choices<T extends string>({
+  label,
+  value,
+  options,
+  onPick,
+}: {
+  label: string;
+  value: T | null;
+  options: { id: T; label: string }[];
+  onPick: (id: T) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-col">
+      {options.map((o) => (
+        <button
+          key={o.id}
+          aria-pressed={value === o.id}
+          onClick={() => onPick(o.id)}
+          className={`rounded-lg px-3 py-1.5 text-left text-xs whitespace-nowrap ${value === o.id ? 'bg-accent/15 font-semibold text-accent' : 'text-ink-2 hover:bg-white/8 hover:text-ink'}`}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
