@@ -19,4 +19,5 @@ export function canvasTexture(
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(...repeat);
   }
+  return t;
 }
