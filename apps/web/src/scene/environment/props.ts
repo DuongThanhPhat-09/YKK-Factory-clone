@@ -9,3 +9,10 @@ function drum(b: Builder, x: number, z: number, color: string): void {
     b.ring('paint', color, 0.345, 0.018, [x, y, z], [Math.PI / 2, 0, 0]);
   b.cyl('dark', '#39424d', 0.05, 0.03, [x + 0.16, 1.0, z], 'y', 10);
 }
+function tank(b: Builder, x: number, z: number, r: number, h: number): void {
+  for (const a of [0.8, 2.4, 4, 5.5]) {
+    const [px, pz] = [x + Math.cos(a) * r * 0.8, z + Math.sin(a) * r * 0.8];
+    b.cyl('paint', '#59636f', 0.08, 0.8, [px, 0.4, pz], 'y', 8);
+    b.box('dark', '#39424d', [0.24, 0.03, 0.24], [px, 0.015, pz]);
+  }
+}
