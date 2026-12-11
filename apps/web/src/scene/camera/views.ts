@@ -25,3 +25,12 @@ const levelOf = (floorId: string) => Number(floorId.slice(-1));
 /** Height of a floor's finished surface in the scene. */
 export const floorY = (buildingId: BuildingId, floorId: string) =>
   (levelOf(floorId) - 1) * buildingById.get(buildingId)!.floorHeight + 0.25;
+
+/** Share of the straight line from `from` to `to` that passes through an obstacle. */
+export function blocked(
+  from: readonly [number, number, number],
+  to: readonly [number, number, number],
+  o: Obstacle,
+): number {
+  const N = 24;
+}
