@@ -167,3 +167,6 @@ CREATE INDEX "MaterialMovement_startMinute_idx" ON "MaterialMovement"("startMinu
 
 -- CreateIndex
 CREATE INDEX "ProductionEvent_simMinute_idx" ON "ProductionEvent"("simMinute");
+
+-- CreateIndex
+CREATE INDEX "ProductionEvent_batchId_idx" ON "ProductionEvent"("batchId");
