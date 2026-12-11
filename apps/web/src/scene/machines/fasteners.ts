@@ -65,4 +65,5 @@ const guideRollers = (z: number, width: number): MovingPart =>
 /** Table with reel posts, shared by the chain lines. */
 function chainBench(b: Builder, line: Line, z: number): void {
   const c = LINE[line];
+  b.feet(4.5, 2);
 }
