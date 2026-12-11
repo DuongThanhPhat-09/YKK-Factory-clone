@@ -233,6 +233,8 @@ function Doors() {
       l.box([-DOORWAY_R, 0, -DOOR_WIDTH / 2], [DOORWAY_R, 0.05, DOOR_WIDTH / 2], m, '#74c0fc');
       l.box([DOORWAY_R, 0, -DOOR_WIDTH / 2], [DOOR_SENSE_M, 0.03, DOOR_WIDTH / 2], m, LAYERS.doors.color);
       l.box([-DOOR_SENSE_M, 0, -DOOR_WIDTH / 2], [-DOORWAY_R, 0.03, DOOR_WIDTH / 2], m, LAYERS.doors.color);
+      // progress, as a bar over the lintel
+      const t = doorTravel(open);
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
