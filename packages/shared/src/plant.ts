@@ -286,4 +286,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('SORT-F1', 'Jam / blockage', 'Sorting conveyor blockage'), f('SORT-F2', 'Electrical', 'Diverter actuator fault')],
     warning: w('SORT-W', 'vibration', 'Conveyor drive vibration high'),
   },
+  yarnCreel: {
+    label: 'Yarn Supply Creel', size: [3, 8.4, 3.4], temp: [30, 44], vib: [1.2, 3], power: [1, 4], rel: [2800, 8], defect: 0.002,
+    faults: [f('YARN-F1', 'Process', 'Yarn tension lost at supply creel')],
+    warning: w('YARN-W', 'vibration', 'Creel spindle vibration high'),
+  },
 };
