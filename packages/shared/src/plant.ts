@@ -23,3 +23,20 @@ export function formatSimTime(minute: number): string {
     Math.floor((SIM_EPOCH_MS + minute * 60_000) / 86_400_000) - Math.floor(SIM_EPOCH_MS / 86_400_000) + 1;
   return `D${day} ${iso.slice(11, 16)}`;
 }
+
+/*
+ * REFERENCE (from the project brief): three buildings, their functions and the number of floors.
+ * ASSUMPTION: every dimension, position and zone below.
+ */
+export const BUILDINGS: BuildingDef[] = [
+  {
+    id: 'F1',
+    name: 'Factory 1',
+    focus: 'Slider Manufacturing',
+    position: [-66, 0],
+    width: 56,
+    depth: 38,
+    floorHeight: 9,
+    floors: [{ id: 'F1-1', buildingId: 'F1', level: 1, name: 'Floor 1' }],
+  },
+];
