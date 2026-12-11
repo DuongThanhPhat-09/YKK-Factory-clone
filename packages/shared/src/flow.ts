@@ -145,4 +145,5 @@ export const BATCH_QTY: Record<string, number> = {
   'met-elem': 50,
   'met-chain': 100,
   'met-insp': 100,
+  'pck-finish': 600,
 };
