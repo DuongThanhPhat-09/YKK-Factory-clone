@@ -116,4 +116,8 @@ class Pool {
   markFixed(): void {
     this.fixed = this.n;
   }
+  rewind(): void {
+    if (this.n !== this.fixed) this.dirty = true;
+    this.n = this.fixed;
+  }
 }
