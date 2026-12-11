@@ -398,4 +398,5 @@ export interface TransportLive {
 
 export interface VehicleLive {
   id: string;
+  type: VehicleType;
 }
