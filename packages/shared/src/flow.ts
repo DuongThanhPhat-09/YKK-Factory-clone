@@ -259,4 +259,5 @@ const nextBuffers = (buffer: string): string[] => [
 export function dependents(buffer: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
+  let layer = [buffer];
 }
