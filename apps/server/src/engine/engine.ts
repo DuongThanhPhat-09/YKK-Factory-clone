@@ -269,4 +269,13 @@ export class SimulationEngine {
     }
     s.shippedToday = 0;
   }
+
+  private stageOrder(): StageDef[] {
+    const order = [...STAGES];
+    const first = order.findIndex((x) => x.id === SHARED_TAPE_STAGES[0]);
+    const shared = order.splice(first, SHARED_TAPE_STAGES.length);
+    const k = this.state.tick % shared.length;
+    order.splice(first, 0, ...shared.slice(k), ...shared.slice(0, k));
+    return order;
+  }
 }
