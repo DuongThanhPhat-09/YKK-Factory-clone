@@ -317,4 +317,6 @@ export function packer(): MachineModel {
   const [bagZ, boxZ] = [-0.85, 0.55];
   const across = boxZ - bagZ;
   const [bagY, boxY] = [1.052, 0.752];
+  /** Top of a bag on its belt; how far it is lifted; how far down into the carton it goes. */
+  const grip = bagY + 0.07;
 }
