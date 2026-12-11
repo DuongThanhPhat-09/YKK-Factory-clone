@@ -235,5 +235,6 @@ export function roofParts(b: BuildingDef): Part[] {
     // supply duct turning down into the roof
     k.box('metal', '#aab4bd', [4.4, 0.7, 0.8], [x + 4.1, 1.1, z]);
     k.box('metal', '#aab4bd', [0.8, 1.1, 0.8], [x + 6.3, 0.9, z]);
+    for (const i of range(4)) k.box('metal', '#8e99a6', [0.06, 0.76, 0.86], [x + 2.6 + i * 1.0, 1.1, z]);
   };
 }
