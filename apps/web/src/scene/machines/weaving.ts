@@ -296,6 +296,9 @@ function shedEnds(lanes: number[], ends: number, endX: (k: number) => number, sp
             [x + endX(k), 0, from],
             [x + endX(k), 0, to],
           ],
+          0.004,
+        );
+  };
 /** Spool rack that feeds prepared yarn to the looms. */
 export function yarnCreel(): MachineModel {
   const spools = range(9).flatMap((c) => [0.62, 1.4, 2.18, 2.9].map((y): V3 => [0, y, -3.8 + c * 0.85]));
