@@ -95,3 +95,11 @@ function ActivePaths() {
   );
   return <Strokes strokes={strokes} width={1.6} opacity={0.55} />;
 }
+
+function spotOf(b: Pick<BatchDto, 'machineId'>, places: PlacementMap): [number, number, number] | null {
+  const m = b.machineId ? machineById.get(b.machineId) : undefined;
+  if (!m) return null;
+  const [bx, bz] = buildingById.get(m.buildingId)!.position;
+  const [x, z] = handover(m.id, 'in', places);
+  return [x + bx, floorY(m.buildingId, m.floorId), z + bz];
+}
