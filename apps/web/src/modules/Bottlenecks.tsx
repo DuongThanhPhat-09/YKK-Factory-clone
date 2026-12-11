@@ -5,3 +5,7 @@ import { Button, Card, duration, Empty, Meter, num, Page, pct, Stat } from '../c
 import { CAUSE } from '../scene/flow/where';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+function Bottleneck({ b, rank }: { b: BottleneckLive; rank: number }) {
+  const { selectMachine } = useUi();
+}
