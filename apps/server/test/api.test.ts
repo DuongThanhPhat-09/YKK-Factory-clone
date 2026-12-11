@@ -323,4 +323,14 @@ describe('material flow', () => {
     expect(s.at(-1)!.wipBatches).toBeGreaterThan(0);
     expect(s.every((x, i) => i === 0 || x.t - s[i - 1]!.t === 5)).toBe(true);
   });
+
+  it('keeps the batch tables in step with the engine', async () => {
+    await advance(45);
+    const rows = await db.materialBatch.findMany({ where: { status: { notIn: ['COMPLETED', 'REJECTED'] } } });
+    const active = Object.values(runtime.engine.state.flow.batches).filter((b) => b.status !== 'REJECTED');
+    expect(rows.map((r) => r.id).sort()).toEqual(active.map((b) => b.id).sort());
+    for (const r of rows) expect(r.status).toBe(runtime.engine.state.flow.batches[r.id]!.status);
+    expect(await db.materialInventory.count()).toBeGreaterThan(30);
+    expect(await db.billOfMaterials.count()).toBeGreaterThan(30);
+  });
 });
