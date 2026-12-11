@@ -54,3 +54,13 @@ const STEP = 0.55;
 const STALE_MS = 2000;
 
 const drives = new Map<string, Drive>();
+
+export function driveOf(id: string): Drive {
+  let d = drives.get(id);
+  if (!d) {
+    // A per-machine starting offset keeps identical machines from moving in lockstep.
+    d = newDrive((id.charCodeAt(id.length - 1) % 7) * 1.37);
+    drives.set(id, d);
+  }
+  return d;
+}
