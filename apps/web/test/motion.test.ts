@@ -530,3 +530,4 @@ describe('loom', () => {
       }
     // The two groups open the shed: one up while the other is down.
     const t = 1 / (4 * SHED_HZ);
+    expect(place(heddles, 0, t, [0, 0, 0]).y - place(heddles, 1, t, [0, 0, 0]).y).toBeCloseTo(
