@@ -443,4 +443,5 @@ const ROWS: Row[] = [
   ['ASRS-03', 'Shipping Warehouse Crane', 'asrs', 'wh', 'WH3', 'L-WH3', 1, 'mov', 23.8, -3.5],
   // Factory 3, floor 2: coil, Vislon
   ['CFM-03', 'Coil Forming 03', 'coilFormer', 'col-form', 'COL2', 'L-COL-2', 11, 'm', -24, -10],
+  ['CFM-04', 'Coil Forming 04', 'coilFormer', 'col-form', 'COL2', 'L-COL-2', 11, 'm', -24, -3],
 ];
