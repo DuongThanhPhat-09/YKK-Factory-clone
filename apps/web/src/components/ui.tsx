@@ -58,3 +58,14 @@ export function Button({
     />
   );
 }
+
+// ---- status: always a colour, a shape and a word
+
+export const STATUS: Record<MachineStatus, { label: string; icon: LucideIcon }> = {
+  RUNNING: { label: 'Running', icon: CircleCheck },
+  IDLE: { label: 'Idle', icon: CirclePause },
+  WARNING: { label: 'Warning', icon: TriangleAlert },
+  FAULT: { label: 'Fault', icon: OctagonX },
+  MAINTENANCE: { label: 'Maintenance', icon: Wrench },
+  OFFLINE: { label: 'Offline', icon: PowerOff },
+};
