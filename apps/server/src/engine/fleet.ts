@@ -1210,5 +1210,8 @@ export class Fleet {
       // only replaced by one that is free. No new one goes through the door until it is back in service.
     }
     this.plotCrossings();
+    if (door.fault) door.state = 'FAULT';
+    // Back in service: it closes unless somebody comes (see runDoors).
+    else door.state = door.open > 0 ? 'CLOSING' : 'CLOSED';
   }
 }
