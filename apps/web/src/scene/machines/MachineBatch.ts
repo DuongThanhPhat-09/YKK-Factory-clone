@@ -251,4 +251,10 @@ export class MachineBatch {
       }
     }
   }
+
+  /** Model geometry is cached and stays; only what this batch created is released. */
+  dispose(): void {
+    for (const o of this.group.children) if (o instanceof THREE.InstancedMesh) o.dispose();
+    for (const g of this.ownGeometry) g.dispose();
+  }
 }
