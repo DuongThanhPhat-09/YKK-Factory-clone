@@ -180,4 +180,8 @@ const loadColor = (hex: string) => color.set(hex).lerp(CARDBOARD, 0.4);
 function Storage({ w }: { w: WarehouseDef }) {
   const n = slotCount(w);
   const h = BASE + w.levels * LEVEL;
+  const parts = useMemo(
+    () => ({ mast: mastParts(h), carriage: carriageParts(), stage: stageParts(), blades: bladeParts() }),
+    [h],
+  );
 }
