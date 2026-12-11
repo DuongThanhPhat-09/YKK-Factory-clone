@@ -22,3 +22,8 @@ beforeAll(() => {
 });
 const fresh = () => warm.clone();
 const doors = (e: SimulationEngine) => e.state.flow.doors!;
+
+/** Whether the footprint of a vehicle reaches into the opening of a door: across the wall line, within its width. */
+function inDoorway(d: DoorDef, x: number, z: number, heading: number, type: VehicleType): boolean {
+  const [L, W] = VEHICLES[type].size;
+}
