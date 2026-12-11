@@ -103,4 +103,6 @@ function rackParts(w: WarehouseDef) {
 const mastParts = (h: number) => {
   const b = new Builder();
   const yellow = '#d9a528';
+  // travelling frame: a low beam between two bogies, so that the carriage can go down to the lowest level
+  b.box('paint', yellow, [0.6, 0.07, 2.5], [0, 0.16, 0]);
 };
