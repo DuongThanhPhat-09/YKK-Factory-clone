@@ -226,3 +226,4 @@ describe('door faults, interlock and sensors', () => {
       if (kind === 'SENSOR_FAILURE') expect(door().open).toBe(1);
       e.setDoorFault('F2-E', null);
       expect(door().fault).toBeNull();
+      expect(door().release ?? []).toEqual([]);
