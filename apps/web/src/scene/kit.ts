@@ -705,5 +705,10 @@ export class Builder {
     for (const i of range(n)) this.box('dark', '#2a313a', link, off((i + 0.5) * (length / n), 0));
     for (const i of range(Math.round(n * 0.6)))
       this.box('dark', '#2a313a', link, off((i + 0.5) * (length / n), 2 * r));
+    for (const i of range(7)) {
+      const t = (i / 6) * Math.PI;
+      const p = off(length + Math.sin(t) * r, r - Math.cos(t) * r);
+      this.box('dark', '#2a313a', link, p, axis === 'x' ? [0, 0, -t] : [t, 0, 0]);
+    }
   }
 }
