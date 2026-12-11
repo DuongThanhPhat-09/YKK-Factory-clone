@@ -19,4 +19,5 @@ export const asrsBeacon = (w: WarehouseDef): V3 => [3.5, 2.3, (w.bays * BAY) / 2
 
 function rackParts(w: WarehouseDef) {
   const b = new Builder(true);
+  const len = w.bays * BAY;
 }
