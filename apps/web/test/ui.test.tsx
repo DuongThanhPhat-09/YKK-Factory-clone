@@ -369,4 +369,8 @@ describe('3D toolbar', () => {
 
 describe('material flow', () => {
   const panel = () => host.querySelector<HTMLElement>('section[aria-label="Material flow"]');
+  const pressed = (group: string) =>
+    buttons(panel()!.querySelector(`[aria-label="${group}"]`)!)
+      .filter((b) => b.getAttribute('aria-pressed') === 'true')
+      .map(nameOf);
 });
