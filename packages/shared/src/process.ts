@@ -93,3 +93,9 @@ export interface Recipe {
   inputs: { buffer: string; perUnit: number }[];
   output: string;
 }
+
+export interface StageDef {
+  id: string;
+  name: string;
+  recipes: Recipe[];
+}
