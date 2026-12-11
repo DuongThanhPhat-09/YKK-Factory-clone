@@ -1385,5 +1385,6 @@ export class Fleet {
         this.send(open.splice(next, 1)[0]!, idle);
       }
     }
+    if (this.past) return;
   }
 }
