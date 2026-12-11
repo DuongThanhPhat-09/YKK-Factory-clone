@@ -38,3 +38,14 @@ const SHORT = 0.9;
 const FLAT_OUT = 0.8;
 
 const machinesOf = new Map(DEPARTMENTS.map((d) => [d.id, MACHINES.filter((m) => m.departmentId === d.id)]));
+
+/** Where a buffer's contents go next: past a warehouse, to the buffer the warehouse feeds, or to shipping. */
+const nextOf = new Map(
+  WAREHOUSES.flatMap((w) =>
+    w.items.flatMap((i) =>
+      i.source.kind === 'buffer'
+        ? [[i.source.buffer, i.sink.kind === 'buffer' ? i.sink.buffer : `ship:${i.sink.productId}`] as const]
+        : [],
+    ),
+  ),
+);
