@@ -9,3 +9,4 @@ export * from './vehicles';
 export * from './nav';
 export * from './transport';
 export * from './motion';
+export * from './doors';
