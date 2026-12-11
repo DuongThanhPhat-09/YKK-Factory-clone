@@ -70,4 +70,5 @@ function Fade({
   const ref = useRef<THREE.Group>(null);
   const k = useRef(show ? 1 : 0);
   const shown = useRef(show ? 1 : ghost);
+  const casting = useRef<boolean | null>(null);
 }
