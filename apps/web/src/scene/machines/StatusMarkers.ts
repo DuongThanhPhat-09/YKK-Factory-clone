@@ -179,4 +179,8 @@ export class StatusMarkers {
       this.strips.setColorAt(i * 4 + k, COLORS[status]);
     }
   }
+
+  dispose(): void {
+    for (const o of this.group.children) (o as THREE.InstancedMesh).dispose();
+  }
 }
