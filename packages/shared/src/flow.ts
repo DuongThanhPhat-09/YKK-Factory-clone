@@ -580,4 +580,6 @@ export interface BalanceLive {
   departmentId: string;
   /** Unit of its output: m, pcs, kg, or pallet movements for a warehouse. */
   unit: string;
+  /** Good output per minute over the last hour. */
+  outputRate: number;
 }
