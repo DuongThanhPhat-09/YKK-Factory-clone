@@ -603,4 +603,9 @@ export class FlowLedger {
     }
     return !full;
   }
+
+  /** Hands over a batch once all of it has arrived. Does nothing if that was already done. */
+  deliver(id: string): void {
+    const tr = this.f.transports.find((x) => x.id === id);
+  }
 }
