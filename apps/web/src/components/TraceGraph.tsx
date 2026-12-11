@@ -17,3 +17,5 @@ const W = 158;
 const H = 36;
 const TOP = 26;
 const PER_COLUMN = 10;
+
+type Direction = 'both' | 'back' | 'forward';
