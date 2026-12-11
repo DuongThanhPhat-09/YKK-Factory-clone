@@ -98,4 +98,5 @@ export function showIn3d(b: BatchDto): void {
     : b.status === 'WAITING' && b.destination
       ? null
       : b.machineId;
+  useUi.getState().showBatch(b.id, at);
 }
