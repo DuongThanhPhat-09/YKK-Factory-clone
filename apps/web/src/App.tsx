@@ -66,3 +66,10 @@ function Loading({ text }: { text: string }) {
     </div>
   );
 }
+
+const TOAST = {
+  info: 'border-line',
+  ok: 'border-ok/50',
+  warn: 'border-warn/60',
+  critical: 'border-crit/70',
+} as const;
