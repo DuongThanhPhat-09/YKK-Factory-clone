@@ -49,3 +49,13 @@ const OUTSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
     night: 0,
   },
 };
+const INSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
+  DAY: {
+    hemi: ['#d6e2ee', '#5c5a55', 0.55],
+    sun: ['#fff4e4', 1.45],
+    fill: ['#b3cdea', 0.35],
+    env: 0.5,
+    shadow: 0.85,
+    night: 0,
+  },
+};
