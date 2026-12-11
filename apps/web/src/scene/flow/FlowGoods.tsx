@@ -228,5 +228,6 @@ class GoodsField {
     if (color) obj.scale.set(size[0] + 0.2, 0.05, size[2] + 0.2);
     else obj.scale.setScalar(0);
     obj.updateMatrix();
+    this.marks.setMatrixAt(this.n, obj.matrix);
   }
 }
