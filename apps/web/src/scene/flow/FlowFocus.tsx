@@ -66,3 +66,8 @@ function Strokes({ strokes, width, opacity }: { strokes: Stroke[]; width: number
     />
   );
 }
+
+/** Where every delivery that is under way goes. */
+function ActivePaths() {
+  const placements = useLive((s) => s.placements);
+}
