@@ -617,4 +617,5 @@ export async function buildApp(
         : reply.sendFile('index.html'),
     );
   }
+  return app;
 }
