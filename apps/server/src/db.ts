@@ -129,4 +129,16 @@ async function seedFlow(tx: Prisma.TransactionClient): Promise<void> {
   await tx.materialType.deleteMany();
   await tx.materialType.createMany({ data: MATERIALS });
   await tx.processStage.deleteMany();
+  await tx.processStage.createMany({
+    data: STAGES.map((s) => ({
+      id: s.id,
+      name: s.name,
+      departmentIds: [
+        ...new Set(MACHINES.filter((m) => m.stageId === s.id).map((m) => m.departmentId)),
+      ].join(),
+      batchQty: BATCH_QTY[s.id]!,
+      unit: bufferById.get(s.recipes[0]!.output)!.unit,
+      isInspection: INSPECTION_STAGES.includes(s.id),
+    })),
+  });
 }
