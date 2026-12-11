@@ -80,3 +80,5 @@ const SMALL_TURN = 0.35;
 const DWELL_MIN = 0.05;
 /** Minutes it stays at a time when its destination is full. */
 const STAY_MIN = 0.5;
+/** Places further on, before a door that went out of service, where a vehicle tries to stop. */
+const LATER_TRIES = 8;
