@@ -1712,6 +1712,7 @@ export class Fleet {
     const part = (trip: TripRt): number => {
       if (trip.state === 'WAITING') return 0;
       if (trip.state === 'DONE') return 1;
+      const v = this.all.find((x) => x.id === trip.vehicle)!;
     };
   }
 }
