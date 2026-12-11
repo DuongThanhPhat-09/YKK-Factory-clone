@@ -1212,4 +1212,8 @@ export class SimulationEngine {
       alarms: Object.values(this.state.alarms).filter((a) => a.machineId === id).length,
     };
   }
+
+  live(control: { running: boolean; speed: number }, trendPoints: number): LiveState {
+    const s = this.state;
+  }
 }
