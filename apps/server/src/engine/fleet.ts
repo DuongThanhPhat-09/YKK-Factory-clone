@@ -1612,5 +1612,29 @@ export class Fleet {
     const step = v.steps[k];
     if (!step) return;
     const b = this.bodies.get(v.id)!;
+    if (now >= step.t1) {
+      const end = this.endOf(b, step);
+      v.pos = end.at;
+      v.heading = end.heading;
+    } else if (step.kind === 'drive') {
+      const s = smoothDistance(step.knots, now, b.ramp);
+      const p = pose(step.path, s, b.axle, this.spot);
+      v.pos = [p.x, p.y, p.z];
+      v.heading = p.heading;
+      v.speed = Math.max(0, (s - smoothDistance(step.knots, now - 0.01, b.ramp)) / 0.01);
+      if (v.speed < 1e-6) v.speed = 0;
+    } else if (step.kind === 'turn') {
+      v.pos = step.at;
+      v.heading = wrap(
+        step.heading + wrap(step.to - step.heading) * ease((now - step.t0) / (step.t1 - step.t0)),
+      );
+    } else if (step.kind === 'lift') {
+      const on = this.riding(step, now - step.t0);
+      v.pos = on.pos;
+      v.heading = on.heading;
+    } else {
+      v.pos = step.at;
+      v.heading = step.heading;
+    }
   }
 }
