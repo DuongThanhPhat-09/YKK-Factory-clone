@@ -110,6 +110,8 @@ function guideRails(b: Builder, d: DoorDef): void {
   }
   for (const s of [-1, 1])
     b.box('metal', '#7c8794', [0.12, H, 0.08], [FACE - 0.03, H / 2, s * (W / 2 + 0.02)]);
+  if (d.kind === 'SECTIONAL') {
+    const len = trackLength(H);
     for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
     // photo eyes, inside and out, and their brackets
     for (const x of [0.32, -0.42]) {
