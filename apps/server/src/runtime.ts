@@ -72,4 +72,5 @@ export function createWarmEngine(seed?: number, layout: readonly MachinePlacemen
   }
   // Details of the last few hours are enough; batches and their genealogy cover the whole day.
   engine.flow.logFrom = HISTORY_MIN - FLOW_RETAIN_MIN / 2;
+  engine.runFor(HISTORY_MIN);
 }
