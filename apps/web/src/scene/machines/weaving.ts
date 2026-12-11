@@ -34,6 +34,7 @@ export const WARP = { y: 1.5, lease: -0.7, eye: -0.36, fell: 0.24 } as const;
 export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
   const ends = 10;
+  const spacing = 0.22 / (ends - 1);
   return {
     beacon: [2.12, 2.95, -1.05],
     fixed: build((b) => {
