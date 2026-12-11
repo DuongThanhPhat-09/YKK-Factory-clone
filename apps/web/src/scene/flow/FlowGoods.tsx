@@ -75,3 +75,8 @@ function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[
 }
 const SMALL: readonly Surface[] = ['paint', 'dark'];
 const SMALL_VEHICLE: readonly Surface[] = ['paint', 'dark', 'metal', 'fabric'];
+
+/** Instances of one model. Instances are placed, never scaled. */
+class Pool {
+  readonly meshes: THREE.InstancedMesh[];
+}
