@@ -330,4 +330,5 @@ describe('playback', () => {
     const [x, y, z, heading] = vehicleAt(v, t);
     return { position: [x, y, z], heading };
   };
+  const start = (v: VehicleLive) => vehicle(end(v, 0));
 });
