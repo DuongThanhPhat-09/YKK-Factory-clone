@@ -167,5 +167,20 @@ export class FlowLedger {
   private create(x: NewBatch, parents: { batch: string; qty: number }[] = []): BatchRt {
     const t = this.s.t;
     const year = simTimeToIso(t).slice(0, 4);
+    const batch: BatchRt = {
+      id: `BATCH-${year}-${String(this.f.seq.batch++).padStart(6, '0')}`,
+      held: 0,
+      qty0: x.qty,
+      rejected: 0,
+      at: null,
+      dest: null,
+      buf: null,
+      slot: null,
+      stage: null,
+      created: t,
+      updated: t,
+      born: t,
+      ...x,
+    };
   }
 }
