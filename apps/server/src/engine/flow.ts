@@ -744,4 +744,9 @@ export class FlowLedger {
     if (q.win.length > QUALITY_BUCKETS) q.win.shift();
     q.cur = [0, 0];
   }
+
+  /** Saves every active batch again, for a database that may be older than this state. */
+  saveAll(): void {
+    for (const b of Object.values(this.f.batches)) this.events().batches.set(b.id, { ...b });
+  }
 }
