@@ -37,3 +37,4 @@ const { useLive } = await import('../src/store/live');
 const { useUi } = await import('../src/store/ui');
 
 let warm: SimulationEngine;
+let engine: SimulationEngine;
