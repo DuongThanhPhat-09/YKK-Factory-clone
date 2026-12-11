@@ -375,4 +375,12 @@ describe('material flow', () => {
       .map(nameOf);
 
   beforeEach(() => click(button('Material flow', host.querySelector('[role=toolbar]')!)));
+
+  it('is switched on and off', async () => {
+    expect(ui().showFlow).toBe(true);
+    const flow = panel()!.querySelector('[role=switch]')!;
+    expect(flow.getAttribute('aria-checked')).toBe('true');
+    click(flow);
+    expect(ui().showFlow).toBe(false);
+  });
 });
