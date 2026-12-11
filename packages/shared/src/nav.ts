@@ -697,4 +697,5 @@ function search(
 
   // A state is a place and the direction it was reached in, so that turns can cost something.
   const n = nx * rows.length;
+  const { best, from } = scratch(n * 4);
 }
