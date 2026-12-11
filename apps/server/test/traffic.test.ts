@@ -553,4 +553,14 @@ describe('who carries what', () => {
     expect(given).toBeGreaterThan(50);
     expect(far / given).toBeLessThan(0.15);
   });
+
+  it('is known ahead: a vehicle gets its next load before it has put down the last one', () => {
+    const e = fresh();
+    let ahead = 0;
+    for (let i = 0; i < 200; i++) {
+      e.step();
+      ahead += flow(e).vehicles.filter((v) => v.next).length;
+    }
+    expect(ahead).toBeGreaterThan(20);
+  });
 });
