@@ -69,4 +69,7 @@ function rackParts(w: WarehouseDef) {
     // mesh on the outer face keeps goods in
     b.screen('#8f9aa6', len, h, [cx + side * (RACK_D / 2 + 0.06), h / 2 + 0.1, 0], 'x');
   }
+  // ties across the aisle, above the crane; the top guide hangs from them
+  for (const i of range(w.bays + 1))
+    b.box('paint', BLUE, [RACK_X * 2 + RACK_D, 0.08, 0.08], [0, h + 0.62, -len / 2 + i * BAY]);
 }
