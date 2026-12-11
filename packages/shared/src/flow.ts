@@ -431,3 +431,18 @@ export interface VehicleLive {
   /** What is not on board has been delivered, rather than not yet collected. */
   unloading: boolean;
 }
+
+/** A place where vehicles load or unload. */
+export interface StationLive {
+  id: string;
+  /** Machine, or DOCK. */
+  machineId: string;
+  side: 'IN' | 'OUT';
+  /** Vehicles at a time, and the minutes one needs. */
+  capacity: number;
+  minutes: number;
+  vehicleId: string | null;
+  /** Vehicles that wait in front of it, and all that are on their way, in order. */
+  queue: string[];
+  expected: string[];
+}
