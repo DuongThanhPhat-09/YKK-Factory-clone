@@ -183,5 +183,6 @@ export class FlowLedger {
       ...x,
     };
     this.f.batches[batch.id] = batch;
+    this.touch(batch);
   }
 }
