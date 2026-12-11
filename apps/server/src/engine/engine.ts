@@ -1104,4 +1104,8 @@ export class SimulationEngine {
     const open = this.state.t % BUCKET_MIN;
     return Math.min(buckets, this.machine(id).win.length) * BUCKET_MIN + open;
   }
+
+  kpis(machines: readonly MachineDef[], headlineDepartment: string | null): KpiSet {
+    const producing = machines.filter((m) => m.stageId !== 'wh');
+  }
 }
