@@ -391,5 +391,10 @@ export class FlowLedger {
       }
       born += age / r.inputs.length;
     }
+
+    const out = this.create(
+      { ...this.kindOf(r.output), qty, status: 'PROCESSING', at: def.id, stage: stage.id, born },
+      inputs,
+    );
   }
 }
