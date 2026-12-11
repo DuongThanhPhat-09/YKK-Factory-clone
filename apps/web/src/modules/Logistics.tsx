@@ -69,4 +69,23 @@ function Place({
   onClick: () => void;
 }) {
   const level = levelOf(f.congestion);
+  return (
+    <button
+      onClick={onClick}
+      aria-label={`${name}: ${level.label}, ${f.moving} moving, ${f.waiting} waiting`}
+      className="flex w-full items-center gap-3 rounded-r-lg border-l-4 bg-panel-2/60 px-3 py-2.5 text-left transition-colors hover:bg-panel-2"
+      style={{ borderColor: level.color }}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs font-medium">{name}</span>
+        <span className="block text-[11px] text-ink-2">{level.label}</span>
+      </span>
+      <span className="tnum flex items-center gap-1 text-xs" title="Moving">
+        <Truck size={13} aria-hidden className="text-ink-3" /> {f.moving}
+      </span>
+      <span className="tnum flex items-center gap-1 text-xs" title="Waiting">
+        <CirclePause size={13} aria-hidden className="text-ink-3" /> {f.waiting}
+      </span>
+    </button>
+  );
 }
