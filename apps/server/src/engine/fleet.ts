@@ -1403,4 +1403,8 @@ export class Fleet {
   private approach(c: Candidate, at: Point3): number {
     return this.far(c.start.at, at) + (c.start.time - this.clock) * this.bodies.get(c.v.id)!.top;
   }
+
+  private send(tr: TransportRt, idle: Candidate[]): void {
+    const source = stopPlace(tr.from, 'out', this.s.layout);
+  }
 }
