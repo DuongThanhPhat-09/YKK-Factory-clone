@@ -22,3 +22,4 @@ import { useUi } from '../store/ui';
 // ---- formatting
 
 export const title = (word: string) => word[0] + word.slice(1).toLowerCase();
+export const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`;
