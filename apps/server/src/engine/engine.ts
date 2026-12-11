@@ -200,5 +200,6 @@ export class SimulationEngine {
       const m = this.def(p.machineId);
       return p.x !== m.x || p.z !== m.z || p.rotation !== m.rotation;
     });
+    const next: Record<string, MachinePlacement> = {};
   }
 }
