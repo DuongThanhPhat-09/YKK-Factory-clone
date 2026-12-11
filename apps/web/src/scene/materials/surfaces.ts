@@ -26,3 +26,4 @@ export type Surface =
 /** Web speed in metres per second at normal machine pace. */
 export const WEB_SPEED = { tape: 0.34, chain: 0.3, chainMetal: 0.3, belt: 0.5 } as const;
 export type WebSurface = keyof typeof WEB_SPEED;
+export const isWeb = (s: Surface): s is WebSurface => s in WEB_SPEED;
