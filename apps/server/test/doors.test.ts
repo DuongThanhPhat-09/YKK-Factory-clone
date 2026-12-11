@@ -110,4 +110,28 @@ describe('automatic doors', () => {
     expect(seen.notOpen).toBe(0);
     expect(seen.shared).toBe(0);
   });
+
+  it('report a state that agrees with how far they are open, and close only after the hold time', () => {
+    const e = fresh();
+    const states = DOORS.map(() => new Set<string>());
+    const lastOpen = DOORS.map(() => -Infinity);
+    for (let i = 0; i < 240; i++) {
+      const before = doors(e).map((d) => d.open);
+      e.step();
+      doors(e).forEach((d, k) => {
+        states[k]!.add(d.state);
+        if (d.state === 'CLOSED') expect(d.open).toBe(0);
+        if (d.state === 'OPEN') expect(d.open).toBe(1);
+        if (d.open >= 1) lastOpen[k] = e.state.flow.clock;
+        // It starts closing no sooner than the hold time after the last vehicle has gone.
+        if (d.open < before[k]! && before[k] === 1) {
+          const last = d.passes.at(-1) ?? -Infinity;
+          expect(e.state.flow.clock - last).toBeGreaterThan(DOORS[k]!.holdMin - TICK_MIN - 1e-6);
+        }
+      });
+    }
+    // Every door in use goes through its whole cycle.
+    const cycled = states.filter((s) => ['OPENING', 'OPEN', 'CLOSING', 'CLOSED'].every((x) => s.has(x)));
+    expect(cycled.length).toBeGreaterThanOrEqual(3);
+  });
 });
