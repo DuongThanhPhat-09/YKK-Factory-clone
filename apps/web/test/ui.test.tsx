@@ -95,3 +95,7 @@ beforeEach(async () => {
   publish();
   await act(async () => root.render(<App />));
 });
+afterEach(() => {
+  act(() => root.unmount());
+  host.remove();
+});
