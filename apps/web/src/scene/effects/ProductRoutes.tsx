@@ -110,4 +110,13 @@ function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
     geometry.attributes['aColor']!.needsUpdate = true;
     geometry.attributes['aLength']!.needsUpdate = true;
   }, [net, chosen, geometry]);
+  useFrame((_, dt) => {
+    const step = Math.min(dt, 0.1) * visualSpeed() * SPEED;
+    const going = underWay();
+    const scroll = geometry.attributes['aScroll'] as THREE.InstancedBufferAttribute;
+    for (let i = 0; i < n; i++)
+      if (sources[i]!.some((h) => (!chosen || h.products.includes(chosen)) && going.has(`${h.from}>${h.to}`)))
+        scroll.array[i] = (scroll.array[i]! + step) % 3.2;
+    scroll.needsUpdate = true;
+  });
 }
