@@ -87,3 +87,7 @@ function bollards(b: Builder, points: [number, number][]): void {
     b.cyl('dark', '#39424d', 0.14, 0.03, [x, 0.015, z], 'y', 14);
   }
 }
+function shelf(b: Builder, x: number, z: number): void {
+  for (const dx of [-1.1, 1.1])
+    for (const dz of [-0.28, 0.28]) b.box('paint', '#59636f', [0.06, 2.1, 0.06], [x + dx, 1.05, z + dz]);
+}
