@@ -185,5 +185,6 @@ export class Builder {
   /** Continuous web following `points`; `across` is the direction of its width. Scrolls on web surfaces. */
   ribbon(surface: Surface, color: string, points: V3[], width: number, across: 'x' | 'z'): this {
     const pos: number[] = [];
+    const uv: number[] = [];
   }
 }
