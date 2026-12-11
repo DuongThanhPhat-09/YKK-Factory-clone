@@ -275,3 +275,6 @@ function vislonTrimmer(): MachineModel {
     ],
   };
 }
+
+export const chainAssembly = (line: Line): MachineModel =>
+  ({ coil: coilStitcher, metal: metalCalibrator, vislon: vislonTrimmer })[line]();
