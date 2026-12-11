@@ -84,4 +84,5 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['sld-parts', 'SLIDER_COMPONENTS'],
   ['sld-surfaced', 'SLIDER_COMPONENTS'],
   ['sld-', 'SLIDER'],
+  ['col-elem', 'COIL_ELEMENTS'],
 ];
