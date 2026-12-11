@@ -121,4 +121,5 @@ export async function analytics(
   const outIds = new Set(scope.outputs.map((m) => m.id));
   const rows = all.filter((r) => ids.has(r.machineId)).map((r) => ({ ...r, slot: Number(r.slot) }));
   const producing = (r: Row) => machineById.get(r.machineId)!.stageId !== 'wh';
+  const targetRate = sumBy(scope.outputs, (m) => m.targetRate);
 }
