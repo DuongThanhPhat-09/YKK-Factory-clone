@@ -148,5 +148,6 @@ export class Timetable {
     found: (from: number, to: number, v: number) => void,
   ): void {
     const stamp = ++this.stamp;
+    const [x0, z0] = [Math.min(a.x0, a.x1) - a.r, Math.min(a.z0, a.z1) - a.r];
   }
 }
