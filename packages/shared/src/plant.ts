@@ -95,4 +95,18 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Automated storage for raw materials and finished sliders.',
   },
+  {
+    id: 'DYE',
+    name: 'Dyeing',
+    short: 'Dyeing',
+    buildingId: 'F2',
+    floorId: 'F2-1',
+    color: '#e24d8b',
+    zone: { x0: -23, z0: -18, x1: 10.5, z1: 12.5 },
+    unit: 'm',
+    outputStage: 'dye-insp',
+    source: 'reference',
+    description:
+      'Illustrative tape dyeing, drying and inspection. No real recipes or formulations are modelled.',
+  },
 ];
