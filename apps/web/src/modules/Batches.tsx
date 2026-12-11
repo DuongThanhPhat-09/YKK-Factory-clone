@@ -17,4 +17,5 @@ function Batches() {
   const f = useUi((s) => s.flowFilter);
   const id = useUi((s) => s.batchId);
   const select = useUi((s) => s.selectBatch);
+  const [all, setAll] = useState(false);
 }
