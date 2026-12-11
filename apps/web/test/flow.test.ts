@@ -498,4 +498,42 @@ describe('playback', () => {
     p.receive(message(1, 1.25, 8, vehicle({ position: [40, 0.25, 10] })), 1);
     expect(p.vehicles.get(id)).toMatchObject({ x: 40, y: 0.25, z: 10 });
   });
+
+  it('leans only on a slope', () => {
+    const ramp = vehicle({
+      motion: drive(
+        [
+          [0, 0.25, 0],
+          [2.6, 0, 0],
+        ],
+        [
+          [0, 0],
+          [0.12, 2.6],
+        ],
+      ),
+    });
+    const p = begin(start(ramp));
+    p.receive(message(0, 0.25, 8, { ...ramp, ...end(ramp) }), 0);
+    run(p, 0, 0.3);
+    const { pitch } = p.vehicles.get(id)!;
+    expect(pitch).toBeLessThan(0);
+    expect(Math.abs(pitch)).toBeLessThan(0.12);
+    // Not in a lift.
+    const lift = vehicle({
+      motion: drive(
+        [
+          [0, 0.25, 0],
+          [0, 1.25, 0],
+        ],
+        [
+          [0, 0],
+          [0.2, 1],
+        ],
+      ),
+    });
+    const up = begin(start(lift));
+    up.receive(message(0, 0.25, 8, { ...lift, ...end(lift) }), 0);
+    run(up, 0, 0.3);
+    expect(up.vehicles.get(id)!.pitch).toBe(0);
+  });
 });
