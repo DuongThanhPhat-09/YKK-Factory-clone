@@ -498,4 +498,49 @@ export function takeSample(e: SimulationEngine): FlowSample {
     Object.entries(f.jobMin).map(([d, [min, n]]) => [d, round(safeDiv(min, n))]),
   );
   f.jobMin = {};
+  return {
+    t: e.state.t,
+    rawKg: round(s.rawKg),
+    wipBatches: s.wipBatches,
+    finishedPcs: s.finishedPcs,
+    activeTransfers: s.activeTransfers,
+    waiting: s.waiting,
+    processing: s.processing,
+    blockedMachines: s.blockedMachines,
+    shortages: s.shortages,
+    throughput: round(
+      safeDiv(
+        sumBy(trend, (p) => p.packed),
+        trend.length,
+      ),
+    ),
+    leadTimeMin: s.leadTimeMin === null ? null : round(s.leadTimeMin),
+    flow: Object.fromEntries(
+      DEPARTMENTS.filter((d) => d.outputStage).map((d) => [
+        d.id,
+        round(
+          safeDiv(
+            sumBy(trend, (p) => p.dept[d.id] ?? 0),
+            trend.length,
+          ),
+        ),
+      ]),
+    ),
+    stock: Object.fromEntries(
+      DEPARTMENTS.map((d) => [
+        d.id,
+        all.filter((b) => b.status !== 'IN_TRANSIT' && departmentAt(b.at) === d.id).length,
+      ]),
+    ),
+    jobMin,
+    bottleneck: worst
+      ? {
+          stageId: worst.stageId,
+          stage: worst.stage,
+          departmentId: worst.departmentId,
+          cause: worst.cause,
+          score: round(worst.score),
+        }
+      : null,
+  };
 }
