@@ -22,3 +22,5 @@ import {
 } from '@twin/shared';
 import type { SimulationEngine } from './engine/engine';
 import { type BatchRt, BUCKET_MIN, type EngineEvents } from './engine/state';
+
+export type Db = PrismaClient;
