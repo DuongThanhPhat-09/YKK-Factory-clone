@@ -10,3 +10,4 @@ import { noRaycast, Parts } from '../Parts';
 import { canvasTexture } from '../materials/textures';
 
 export const WALL_H = 6.6;
+const TRUSS_Y = 5.6;
