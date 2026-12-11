@@ -89,4 +89,5 @@ interface UiStore {
   selectBatch: (id: string | null) => void;
   /** Also moves the camera: to the machine the batch is at, or out to the whole complex. */
   showBatch: (id: string, at: string | null) => void;
+  setRoute: (r: ProductId | null) => void;
 }
