@@ -258,4 +258,5 @@ function finish(
       return rt.status === 'IDLE' && rt.idleKind === kind && e.state.t - rt.statusSince >= IDLE_MIN;
     });
   const starved = idle('starved');
+  const blocked = idle('blocked');
 }
