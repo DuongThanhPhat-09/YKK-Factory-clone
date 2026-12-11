@@ -384,7 +384,7 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
 const placeOf = (d: DoorDef) =>
   new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]).setPosition(d.x, FLOOR_Y, d.z);
 
-/** The frames of all the doors shown, which do not move: one mesh per surface for all of them. */
+/** What does not move of all the doors shown: one mesh per surface for all of them. */
 function Frames({ shown }: { shown: DoorDef[] }) {
   const parts = useMemo(() => {
     const bySurface = new Map<Part['surface'], THREE.BufferGeometry[]>();
