@@ -50,3 +50,5 @@ function samples(e: SimulationEngine): Map<string, number[][]> {
     live.vehicles.map((v) => [v.id, v.motion.length > 0 ? times.map((t) => vehicleAt(v, t)) : []]),
   );
 }
+const inLift = (v: VehicleRt, clock: number) =>
+  v.steps.some((x) => x.kind === 'lift' && x.t0 <= clock + 0.01 && x.t1 >= clock - TICK_MIN - 0.01);
