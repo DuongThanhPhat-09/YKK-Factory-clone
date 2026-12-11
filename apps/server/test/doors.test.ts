@@ -56,4 +56,25 @@ function watch(e: SimulationEngine, ticks: number, each?: (live: FlowLive) => vo
   const seen: Seen = { inside: 0, notOpen: 0, shared: 0 };
   flowLive(e);
   e.flow.fleet.clearTrails();
+  for (let i = 0; i < ticks; i++) {
+    e.step();
+    const live = flowLive(e);
+    e.flow.fleet.clearTrails();
+    each?.(live);
+    for (const t of sampleTimes(live)) {
+      const open = live.doors.map((d) => cargoAt(d.motion, t, d.open));
+      const count = DOORS.map(() => 0);
+      for (const v of live.vehicles) {
+        const [x, y, z, h] = v.motion.length > 0 ? vehicleAt(v, t) : [...v.position, v.heading];
+        if (y! > 4) continue;
+        DOORS.forEach((d, k) => {
+          if (!inDoorway(d, x!, z!, h!, v.type)) return;
+          seen.inside++;
+          count[k]!++;
+          if (open[k]! < 0.999) seen.notOpen++;
+        });
+      }
+      seen.shared += count.filter((n) => n > 1).length;
+    }
+  }
 }
