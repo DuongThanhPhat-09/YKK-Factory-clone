@@ -19,6 +19,8 @@ export type Layer = keyof typeof LAYERS;
 interface DebugStore {
   on: Record<Layer, boolean>;
   toggle: (l: Layer) => void;
+  /** A door drawn held at an opening, to inspect it. Drawing only: the simulation is not touched. */
+  doorHold: { id: string; open: number } | null;
 }
 export const useDebug = create<DebugStore>((set) => ({
   on: Object.fromEntries(Object.keys(LAYERS).map((l) => [l, false])) as Record<Layer, boolean>,
