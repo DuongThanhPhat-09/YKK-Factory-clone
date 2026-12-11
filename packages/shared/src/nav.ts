@@ -1132,4 +1132,13 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     cur = { ...cur, x: to[0], z: to[1] };
     facing = undefined;
   };
+  /** Ends the stretch that is being collected. */
+  const finish = (end: Place) => {
+    const way = tidy(line);
+    line = [];
+    if (way.length < 2) return;
+    // A vehicle cannot drive round a turn back the way it came: it stops there and turns on the spot.
+    for (const piece of splitAtReversals(way)) legs.push(driveLeg(piece, start, end, places));
+    start = end;
+  };
 }
