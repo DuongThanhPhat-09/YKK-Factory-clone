@@ -1499,6 +1499,7 @@ export class Fleet {
   /** Passes by a door that the sensors see some time over the message window. */
   private zonesOf(d: number): DoorZone[] {
     const { from, to } = this.window;
+    const out: DoorZone[] = [];
   // ---------------------------------------------------------------- who carries what
 
   /** Roughly how far it is to a place, in metres. A change of floor counts as some more. */
