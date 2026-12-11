@@ -21,3 +21,9 @@ const stackParts = (() => {
   b.cyl('dark', '#20262e', 0.085, 0.04, [0, 0.43, 0], 'y', 14);
   return b.build();
 })();
+/** Unit post, stretched from the floor to the light. */
+const postParts = (() => {
+  const b = new Builder();
+  b.cyl('dark', '#59636f', 0.03, 1, [0, 0.5, 0], 'y', 8);
+  return b.build();
+})();
