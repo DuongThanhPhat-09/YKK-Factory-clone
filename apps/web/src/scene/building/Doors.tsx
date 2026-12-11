@@ -310,3 +310,21 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
 
 /** Where a door's own frame is in the site. */
 const placeOf = (d: DoorDef) => new THREE.Matrix4().makeRotationY(ROTATION[d.side]).setPosition(d.x, 0, d.z);
+
+/** The frames of all the doors shown, which do not move: one mesh per surface for all of them. */
+function Frames({ shown }: { shown: DoorDef[] }) {
+  const parts = useMemo(() => {
+    const bySurface = new Map<Part['surface'], THREE.BufferGeometry[]>();
+    for (const d of shown)
+      for (const p of frameParts(d)) {
+        const list = bySurface.get(p.surface) ?? [];
+        list.push(p.geometry.applyMatrix4(placeOf(d)));
+        bySurface.set(p.surface, list);
+      }
+    return [...bySurface].map(([surface, list]): Part => {
+      const geometry = mergeGeometries(list, false)!;
+      list.forEach((g) => g.dispose());
+      return { surface, geometry };
+    });
+  }, [shown]);
+}
