@@ -220,6 +220,8 @@ function Doors() {
       l.box([-0.001, 0, -DOOR_HOLE_HALF], [0.001, DOOR_HOLE_TOP, DOOR_HOLE_HALF], m, '#f783ac');
       // which way the panels go
       const x = DOOR_LEAF_PLANE;
+      if (d.kind === 'SLIDING')
+        for (const s of [-1, 1]) l.seg(at([x, H / 2, s * 0.3]), at([x, H / 2, s * 1.3]), '#ffd43b');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
