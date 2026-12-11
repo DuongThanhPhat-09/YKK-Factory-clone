@@ -235,4 +235,5 @@ export interface WarehouseLive {
   queue: number;
   inboundToday: number;
   outboundToday: number;
+  items: { id: string; quantity: number; pallets: number; inTransit: number }[];
 }
