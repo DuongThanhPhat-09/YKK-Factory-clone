@@ -75,4 +75,5 @@ export const BUFFERS: BufferDef[] = [
   buf('met-elem', 'Metal elements', 'm', 360),
   buf('met-wip', 'Metal chain (uninspected)', 'm', 360),
   buf('met-out', 'Metal chain (to storage)', 'm', 600, 100),
+  buf('met-line', 'Metal chain (line side)', 'm', 700, 500),
 ];
