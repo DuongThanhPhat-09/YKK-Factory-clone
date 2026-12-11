@@ -445,4 +445,43 @@ export function transportsLive(e: SimulationEngine): TransportLive[] {
 export function flowLive(e: SimulationEngine): FlowLive {
   const { f } = e.flow;
   const deps = dependencies(e);
+  return {
+    batches: Object.values(f.batches)
+      .filter((b) => b.status !== 'IN_STORAGE')
+      .map(batchDto),
+    transports: transportsLive(e),
+    vehicles: e.flow.fleet.live(),
+    samples: e.flow.fleet.sampleCount,
+    sampleMin: TICK_MIN / SUBSTEPS,
+    window: e.flow.fleet.window,
+    lifts: f.lifts.map((l) => ({
+      buildingId: l.buildingId,
+      y: round3(l.y),
+      vehicleId: l.vehicle,
+      phase: l.phase,
+      queue: e.flow.fleet.liftQueue(l.buildingId),
+      use: round3(l.use),
+    })),
+    doors: e.flow.fleet.doorsLive(),
+    logistics: e.flow.fleet.logistics(),
+    machines: Object.fromEntries(MACHINES.map((m) => [m.id, queueLive(e, m.id)])),
+    dependencies: deps,
+    bottlenecks: bottlenecks(e),
+    balance: balance(e, deps),
+    stats: flowStats(e, deps),
+    truck: {
+      loaded: f.truck.loaded.length,
+      capacity: TRUCK_PALLETS,
+      progress: f.truck.left === null ? null : 1 - f.truck.left / TRUCK_MIN,
+      totalMin: TRUCK_MIN,
+    },
+    deliveries: WAREHOUSES.flatMap((w) =>
+      e.state.warehouses[w.id]!.arrivals.map((a) => ({
+        itemId: a.itemId,
+        pallets: a.pallets,
+        inMin: Math.max(0, a.at - e.state.t),
+      })),
+    ),
+    events: f.recent.slice(0, 12),
+  };
 }
