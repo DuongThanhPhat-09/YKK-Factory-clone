@@ -124,4 +124,9 @@ export function press(
   f: (b: Builder) => unknown,
 ): MovingPart {
   const k = { x: 0, y: 1, z: 2 }[axis] as 0 | 1 | 2;
+  const rest = (p: V3): V3 => {
+    const q: V3 = [...p];
+    q[k] -= stroke;
+    return q;
+  };
 }
