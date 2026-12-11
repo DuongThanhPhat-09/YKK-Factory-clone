@@ -316,3 +316,17 @@ function putFurniture(field: GoodsField, floorId: string | null, places: Placeme
     field.container('PALLET', '', null);
   }
 }
+
+/** The load of a vehicle: on its deck, or on the way between the deck and the stand. */
+function putCargo(
+  field: GoodsField,
+  type: VehicleType,
+  m: Shown,
+  c: Load,
+  stands: Stands,
+  deck: THREE.Matrix4,
+  seen: { vehicle: boolean; stand: boolean },
+): void {
+  // What was put down before this message stands there already.
+  const n = c.unloading ? c.before : c.containers;
+}
