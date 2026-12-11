@@ -73,4 +73,17 @@ export function BatchStatusBadge({ status }: { status: BatchStatus }) {
 /** A batch id that opens the batch. */
 export function BatchChip({ id, material }: { id: string; material?: MaterialType | undefined }) {
   const select = useUi((s) => s.selectBatch);
+  return (
+    <button
+      onClick={() => select(id)}
+      className="inline-flex items-center gap-1 rounded bg-panel-2 px-1.5 py-0.5 font-mono text-[10px] text-ink-2 hover:text-accent"
+      title={`Open ${id}`}
+    >
+      {material && (
+        <i className="size-2 rounded-sm" style={{ background: categoryColor(material, 'PROCESSING') }} />
+      )}
+      {material && <span className="font-sans">{materialById.get(material)!.name}</span>}
+      {id.replace(/^BATCH-\d+-/, '#')}
+    </button>
+  );
 }
