@@ -32,3 +32,8 @@ vi.hoisted(() => {
 
 const modelled = MACHINES.filter((m) => m.type !== 'asrs');
 const models = [...new Map(modelled.map((m) => [`${m.type}:${variantOf(m)}`, m])).values()];
+const triangles = (parts: Part[]) =>
+  parts.reduce((n, p) => {
+    const g = p.geometry;
+    return n + (g.index ? g.index.count : g.attributes['position']!.count) / 3;
+  }, 0);
