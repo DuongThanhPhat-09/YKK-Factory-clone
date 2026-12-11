@@ -124,3 +124,7 @@ const PHASE: Record<LiftLive['phase'], string> = {
   MOVING: 'Moving',
   LEAVING: 'Unloading',
 };
+
+function Lift({ l }: { l: LiftLive }) {
+  const b = buildingById.get(l.buildingId)!;
+}
