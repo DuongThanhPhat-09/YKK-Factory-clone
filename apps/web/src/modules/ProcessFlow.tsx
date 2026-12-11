@@ -296,4 +296,98 @@ export default function ProcessFlow() {
       await reload();
     }
   };
+
+  return (
+    <Page
+      title="Flow"
+      right={
+        <div className="flex flex-wrap gap-2">
+          <Segments
+            label="Product"
+            value={id}
+            options={(data ?? []).map((r) => ({
+              id: r.id as ProductId,
+              label: r.name.replace(' Zipper', '') + (r.isCustom ? ' *' : ''),
+              color: r.color,
+            }))}
+            onPick={(x) => {
+              setId(x);
+              setDraft(null);
+            }}
+          />
+          <Button
+            onClick={() => {
+              setRoute(id);
+              overview();
+            }}
+          >
+            <Box size={14} aria-hidden /> 3D
+          </Button>
+          {draft ? (
+            <>
+              <Button variant="primary" onClick={() => void save()}>
+                <Save size={14} aria-hidden /> Save
+              </Button>
+              <Button onClick={() => setDraft(null)}>Cancel</Button>
+            </>
+          ) : (
+            <Button
+              disabled={!route}
+              onClick={() =>
+                route &&
+                setDraft({
+                  streams: route.streams.map((s) => ({ ...s, steps: [...s.steps] })),
+                  tail: [...route.tail],
+                })
+              }
+            >
+              <Pencil size={14} aria-hidden /> Edit
+            </Button>
+          )}
+          {route?.isCustom && !draft && (
+            <Button onClick={() => void reset()}>
+              <RotateCcw size={14} /> Reset
+            </Button>
+          )}
+        </div>
+      }
+    >
+      {shown && (
+        <Card>
+          <Diagram route={shown} />
+          <p className="mt-2 text-[10px] text-ink-3">{shown.disclaimer}</p>
+        </Card>
+      )}
+      {draft && (
+        <Card
+          className="mt-4"
+          title="Edit route"
+          hint="Changes the diagram and the 3D route, not the simulation."
+        >
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+            {draft.streams.map((s, i) => (
+              <StepList
+                key={s.name}
+                title={s.name}
+                steps={s.steps}
+                unused={unused}
+                onChange={(steps) =>
+                  setDraft({
+                    ...draft,
+                    streams: draft.streams.map((x, j) => (j === i ? { ...x, steps } : x)),
+                  })
+                }
+              />
+            ))}
+            <StepList
+              title="After merge"
+              steps={draft.tail}
+              unused={unused}
+              onChange={(tail) => setDraft({ ...draft, tail })}
+            />
+          </div>
+        </Card>
+      )}
+    </Page>
+  );
 }
