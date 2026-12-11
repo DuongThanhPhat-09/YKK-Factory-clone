@@ -250,5 +250,6 @@ export class SimulationEngine {
     for (const w of WAREHOUSES) this.runWarehouse(w, dt, good);
     const shipped = this.flow.dispatchTruck();
     s.shippedToday += shipped;
+    s.shippedTotal += shipped;
   }
 }
