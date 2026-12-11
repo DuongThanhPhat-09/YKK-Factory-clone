@@ -95,4 +95,13 @@ export function Lighting() {
     cam.updateProjectionMatrix();
     target.updateMatrixWorld();
   }, [entered, floorId, target, size]);
+
+  // Moving parts are small: refreshing shadows every second frame saves time and cannot be seen.
+  useEffect(() => {
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = true;
+    return () => {
+      gl.shadowMap.autoUpdate = true;
+    };
+  }, [gl]);
 }
