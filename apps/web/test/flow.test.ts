@@ -372,4 +372,17 @@ describe('playback', () => {
     p.receive(message(0, 0.25, 8, corner), 0);
     return p;
   };
+
+  it('draws each vehicle exactly where the server moves it, at the time shown', () => {
+    const p = ride();
+    for (let t = 0; t < 0.7; t += 1 / 60) {
+      p.tick(t, 1 / 60, true);
+      if (t === 0) expect(p.time).toBeLessThan(0.01);
+      const m = p.vehicles.get(id)!;
+      const [x, y, z, heading] = vehicleAt(corner, p.time);
+      expect([m.x, m.y, m.z]).toEqual([x, y, z]);
+      expect(m.heading).toBeCloseTo(heading, 9);
+    }
+    expect(p.vehicles.get(id)).toMatchObject({ x: corner.position[0], z: corner.position[2] });
+  });
 });
