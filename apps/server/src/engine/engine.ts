@@ -832,5 +832,13 @@ export class SimulationEngine {
       }
     }
     if (s.t < 60) return;
+    for (const d of DEPARTMENTS) {
+      if (!d.outputStage) continue;
+      const a = this.departmentAchievement(d.id, 6);
+      const key = `target:${d.id}`;
+      if (a < 0.6)
+        this.raise(key, 'OUT-LOW', null, d.id, 'WARNING', `Production output below target: ${d.name}`);
+      else if (a > 0.75) this.clear(key);
+    }
   }
 }
