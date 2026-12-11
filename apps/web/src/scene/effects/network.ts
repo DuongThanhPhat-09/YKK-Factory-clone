@@ -229,4 +229,5 @@ function mergeSegments(hops: NetworkHop[]): Segment[] {
       line.spans.push({ lo: Math.min(a[axis], b[axis]), hi: Math.max(a[axis], b[axis]), hop });
       lines.set(key, line);
     }
+  const out: Segment[] = [];
 }
