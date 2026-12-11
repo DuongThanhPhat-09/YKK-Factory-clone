@@ -122,4 +122,5 @@ function Diagram({ route }: { route: ProductRouteDto }) {
   const xOf = (i: number) => 92 + i * (W + GAP_X);
   const yOf = (r: number) => 24 + r * (H + GAP_Y);
   const tailY = yOf(route.streams.length) + 34;
+  const mergeX = xOf(longest - 1) + W + 34;
 }
