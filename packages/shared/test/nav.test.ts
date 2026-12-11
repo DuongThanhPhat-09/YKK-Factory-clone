@@ -214,4 +214,21 @@ describe('ground navigation', () => {
     const m = MACHINES.find((i) => i.id === 'WVG-01')!;
     expect(checkPoint([m.x, floorHeightOf('F2-2'), m.z])).toMatch(/^through /);
   });
+
+  it('drives around a machine that was moved, and says so when there is no way', () => {
+    const [x, z] = stopSpot('WVG-01', 'out');
+    const base = transportRoute('YRN-01', 'WVG-01');
+    const aside = { 'WVG-04': { machineId: 'WVG-04', x: -14, z: -2, rotation: 0 } };
+    expect(
+      checkPath(
+        transportRoute('YRN-01', 'WVG-01', aside).legs.flatMap((l) => l.path),
+        aside,
+      ),
+    ).toEqual([]);
+    const onTop = { 'WVG-04': { machineId: 'WVG-04', x, z: z + 1, rotation: 0 } };
+    expect(() => transportRoute('WVG-01', 'TCL-01', onTop)).toThrow(RouteError);
+    expect(() => transportRoute('WVG-01', 'TCL-01', onTop)).toThrow(/Weaving Machine 04/);
+    expect(transportPath('WVG-01', 'TCL-01', onTop).path).toEqual([]);
+    expect(transportRoute('YRN-01', 'WVG-01')).toEqual(base);
+  });
 });
