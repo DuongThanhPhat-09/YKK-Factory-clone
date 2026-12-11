@@ -638,4 +638,5 @@ function search(
   { heading, avoid = [] }: PathOptions,
 ): Point2[] | null {
   const to = typeof b === 'function' ? null : b;
+  const ends = to ? [a, to] : [a];
 }
