@@ -274,3 +274,14 @@ export function slicePath(path: readonly Point3[], s0: number, s1: number): Poin
   const inner = path.filter((_, i) => cum[i]! > s0 + 1e-9 && cum[i]! < s1 - 1e-9);
   return [s0 <= 0 ? path[0]! : end(s0), ...inner, s1 >= lengthOf(path) ? path.at(-1)! : end(s1)];
 }
+
+/** Where a vehicle of a message is at a time, and the containers on board: x, y, z, heading, n. */
+export function vehicleAt(
+  v: Pick<VehicleLive, 'type' | 'motion' | 'cargo' | 'position' | 'heading' | 'aboard'>,
+  t: number,
+  out: Spot = newSpot(),
+): [x: number, y: number, z: number, heading: number, aboard: number] {
+  const at = motionAt(v.motion, t, motionBody(v.type), out);
+  const aboard = cargoAt(v.cargo, t, v.aboard);
+  return at ? [at.x, at.y, at.z, at.heading, aboard] : [...v.position, v.heading, aboard];
+}
