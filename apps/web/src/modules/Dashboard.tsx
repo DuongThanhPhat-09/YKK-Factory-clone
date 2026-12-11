@@ -127,4 +127,169 @@ export default function Dashboard() {
     else if (scope.type === 'line') ui.selectDepartment(LINES.find((l) => l.id === scope.id)!.departmentId);
     else ui.overview();
   };
+
+  return (
+    <Page
+      title="KPIs"
+      right={
+        <div className="flex flex-wrap items-center gap-2">
+          <ScopeSelect />
+          <Segments label="Time range" value={range} options={RANGES} onPick={setRange} />
+          <Button onClick={() => setTable(!table)} aria-pressed={table}>
+            {table ? <ChartLine size={14} aria-hidden /> : <Table2 size={14} aria-hidden />}
+            {table ? 'Charts' : 'Table'}
+          </Button>
+          <Button onClick={show3d}>
+            <Box size={14} aria-hidden /> 3D
+          </Button>
+        </div>
+      }
+    >
+      {error && (
+        <p className="mb-4 rounded-lg border border-warn/40 bg-warn/10 p-3 text-sm text-amber-300">{error}</p>
+      )}
+      {!data || !k ? (
+        !error && <p className="text-sm text-ink-3">Loading…</p>
+      ) : (
+        <>
+          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <Stat
+              label="Production"
+              value={`${compact(k.output)} ${k.unit}`}
+              sub={`${pct(k.achievement, 0)} of target`}
+              tone={k.achievement >= 0.9 ? 'ok' : k.achievement >= 0.75 ? 'warn' : 'crit'}
+            />
+            <Stat label="OEE" value={pct(k.oee)} tone={oeeTone(k.oee)} />
+            <Stat label="Availability" value={pct(k.availability)} />
+            <Stat label="Performance" value={pct(k.performance)} />
+            <Stat label="Quality" value={pct(k.quality)} sub={`${pct(k.defectRate, 2)} defects`} />
+            <Stat label="Downtime" value={duration(k.downtimeMin)} />
+          </div>
+
+          {table ? (
+            <Card title={`Output in ${k.unit}`}>
+              <div className="overflow-x-auto">
+                <table className="tnum w-full text-right text-xs">
+                  <thead className="text-ink-3">
+                    <tr>
+                      {[
+                        'Time',
+                        'Output',
+                        'Target',
+                        'OEE',
+                        'Availability',
+                        'Performance',
+                        'Quality',
+                        'Defects',
+                        'Energy kWh',
+                      ].map((h) => (
+                        <th key={h} className="py-1.5 pl-3 font-medium first:pl-0 first:text-left">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.series.map((p) => (
+                      <tr key={p.t} className="border-t border-line/60">
+                        <td className="py-1 text-left">
+                          {new Date(Date.UTC(2026, 0, 5, 6) + p.t * 60000).toISOString().slice(11, 16)}
+                        </td>
+                        <td>{num(p.output)}</td>
+                        <td>{num(p.target)}</td>
+                        <td>{pct(p.oee)}</td>
+                        <td>{pct(p.availability)}</td>
+                        <td>{pct(p.performance)}</td>
+                        <td>{pct(p.quality)}</td>
+                        <td>{pct(p.defectRate, 2)}</td>
+                        <td>{num(p.energy, 1)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+              <Card title={`Production, ${k.unit}`} className="xl:col-span-2">
+                <TimeChart
+                  data={data.series}
+                  series={[
+                    { key: 'output', name: 'Output' },
+                    { key: 'target', name: 'Target', color: '#7486a2', dashed: true },
+                  ]}
+                  area
+                  height={220}
+                  format={compact}
+                />
+              </Card>
+              <Card title="Machines">
+                <StatusDistribution counts={data.statusCounts} />
+              </Card>
+              <Card title="OEE" hint="Availability × performance × quality">
+                <TimeChart
+                  data={data.series}
+                  series={[{ key: 'oee', name: 'OEE' }]}
+                  domain={[0, 1]}
+                  format={(v) => pct(v, 0)}
+                />
+              </Card>
+              <Card title="Downtime causes">
+                <BarList
+                  data={data.downtime.map((d) => ({
+                    name: d.category,
+                    value: d.minutes,
+                    note: `${d.events} event${d.events === 1 ? '' : 's'}`,
+                  }))}
+                  unit=" min"
+                  format={(v) => num(v)}
+                />
+              </Card>
+              <Card title="Target reached" hint="Output as a share of the target">
+                <BarList
+                  data={data.byDepartment
+                    .filter((d) => d.unit !== 'mov')
+                    .map((d) => ({
+                      name: d.name,
+                      value: d.achievement * 100,
+                      note: `${num(d.output)} of ${num(d.target)} ${d.unit}`,
+                    }))}
+                  unit="%"
+                  format={(v) => num(v)}
+                  reference={100}
+                />
+              </Card>
+              <Card title="Energy, kWh">
+                <TimeChart
+                  data={data.series}
+                  series={[{ key: 'energy', name: 'Energy' }]}
+                  area
+                  format={(v) => num(v)}
+                />
+              </Card>
+              <Card title="Defects">
+                <TimeChart
+                  data={data.series}
+                  series={[{ key: 'defectRate', name: 'Defect rate' }]}
+                  format={(v) => pct(v)}
+                />
+              </Card>
+              <Card title="OEE factors">
+                <BarList
+                  data={[
+                    { name: 'Availability', value: k.availability * 100 },
+                    { name: 'Performance', value: k.performance * 100 },
+                    { name: 'Quality', value: k.quality * 100 },
+                  ]}
+                  max={100}
+                  unit="%"
+                  format={(v) => num(v, 1)}
+                />
+              </Card>
+            </div>
+          )}
+        </>
+      )}
+    </Page>
+  );
 }
