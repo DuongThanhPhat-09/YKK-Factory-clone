@@ -141,6 +141,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
     // pilasters on the column grid, with downpipes on every other one
     for (const i of range(bays + 1)) {
       const x = -hw + (i * w) / bays;
+      if (!clearX(x, 0.6)) continue;
       k.box('paint', STEEL, [0.45, h, 0.26], [x, h / 2, s * (hd + 0.08)]);
       if (i % 2 === 1) {
         k.cyl('metal', '#9aa5b1', 0.09, h, [x + 0.4, h / 2, s * (hd + 0.2)], 'y', 10);
