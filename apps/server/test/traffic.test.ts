@@ -471,4 +471,21 @@ describe('lifts', () => {
     }
     expect(pairs).toBeGreaterThan(100);
   });
+
+  it('carry a vehicle only with the platform at its height, and never move with the way open', () => {
+    const e = fresh();
+    const phases = new Set<string>();
+    for (let i = 0; i < 600; i++) {
+      const before = flow(e).lifts.map((l) => l.y);
+      e.step();
+      flow(e).lifts.forEach((l, k) => {
+        phases.add(l.phase);
+        if (l.phase === 'IDLE') expect(Math.abs(l.y - before[k]!)).toBeLessThan(9);
+        if (l.phase !== 'MOVING' || !l.vehicle) return;
+        const v = flow(e).vehicles.find((x) => x.id === l.vehicle)!;
+        expect(v.pos[1]).toBeCloseTo(l.y);
+      });
+    }
+    expect([...phases].sort()).toEqual(expect.arrayContaining(['BOARDING', 'IDLE', 'LEAVING', 'MOVING']));
+  });
 });
