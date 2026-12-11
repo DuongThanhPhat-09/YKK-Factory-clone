@@ -59,3 +59,5 @@ function button(name: string, within: ParentNode = host): HTMLButtonElement {
 }
 const region = (label: string) => host.querySelector<HTMLElement>(`[aria-label="${label}"]`);
 const click = (e: Element) => act(() => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+const press = (key: string, on: EventTarget = window) =>
+  act(() => on.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })));
