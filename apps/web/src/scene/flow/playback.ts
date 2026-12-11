@@ -8,6 +8,7 @@ import {
   liftRide,
   newSpot,
   pieceAt,
+  type RidePhase,
   type ProductId,
   vehicleAt,
   type VehicleLive,
