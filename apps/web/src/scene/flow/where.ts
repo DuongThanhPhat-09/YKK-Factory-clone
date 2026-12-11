@@ -280,4 +280,13 @@ export function pathOf(
   }
   const key = `${t.from}>${t.to}`;
   let hit = paths.get(key);
+  if (!hit) {
+    const { path } = transportPath(t.from, t.to, places);
+    const length = [0];
+    path.forEach((p, i) => {
+      if (i > 0) length.push(length[i - 1]! + Math.hypot(...p.map((v, k) => v - path[i - 1]![k]!)));
+    });
+    hit = { path, length };
+    paths.set(key, hit);
+  }
 }
