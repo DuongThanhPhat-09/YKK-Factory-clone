@@ -75,3 +75,4 @@ export function storeyFaces(
   level: number,
 ): {
   geometry: THREE.BufferGeometry;
+  position: [number, number, number];
