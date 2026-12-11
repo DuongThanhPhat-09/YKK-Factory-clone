@@ -13,4 +13,5 @@ export function canvasTexture(
   canvas.height = h;
   draw(canvas.getContext('2d')!);
   const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
 }
