@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import {
   buildingById,
   checkPoint,
+  clearanceFor,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
