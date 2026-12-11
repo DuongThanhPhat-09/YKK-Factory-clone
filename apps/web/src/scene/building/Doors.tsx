@@ -298,6 +298,8 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
     }
     const list =
       d.kind === 'ROLLING' ? range(slats).map((i) => rollingSlat(i, travel, H)) : sectionalPoses(travel, H);
+    list.forEach((p, i) => {
+      pose.position.set(p.x, p.y, 0);
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
     const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
