@@ -163,4 +163,13 @@ export const STAGES: StageDef[] = [
     ],
     'vis-wip1',
   ),
+  one(
+    'met-chain',
+    'Metal Chain Assembly',
+    [
+      ['met-elem', 1],
+      ['tape-line', 2],
+    ],
+    'met-wip',
+  ),
 ];
