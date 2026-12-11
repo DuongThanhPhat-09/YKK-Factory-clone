@@ -321,4 +321,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('CHN-F1', 'Mechanical', 'Chain assembly head fault'), f('CHN-F2', 'Process', 'Tape misalignment at chain assembly')],
     warning: w('CHN-W', 'vibration', 'Chain assembly vibration high'),
   },
+  pelletFeeder: {
+    label: 'Pellet Feeding Unit', size: [3.4, 3.4, 4.4], temp: [58, 76], vib: [1.5, 3.6], power: [2, 12], rel: [2600, 10], defect: 0.001,
+    faults: [f('PEL-F1', 'Jam / blockage', 'Pellet conveying line blocked')],
+    warning: w('PEL-W', 'temperature', 'Pellet dryer temperature high'),
+  },
 };
