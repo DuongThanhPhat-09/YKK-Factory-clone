@@ -53,6 +53,8 @@ function DoorRows() {
             const open = openOf(i, d.id);
             const c = doorClearance(d, open);
             const l = live[i];
+            return (
+              <tr key={d.id} title={l?.fault ? DOOR_FAULTS[l.fault].label : undefined}>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
