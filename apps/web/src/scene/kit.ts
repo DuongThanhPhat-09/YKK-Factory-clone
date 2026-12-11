@@ -169,4 +169,8 @@ export class Builder {
     const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
     return this.add('dark', color, new THREE.TubeGeometry(curve, this.seg(14), r, 5));
   }
+  /** Flat panel of wire mesh. `normal` is the axis it faces. */
+  screen(color: string, w: number, h: number, pos: V3, normal: Axis): this {
+    const g = new THREE.PlaneGeometry(w, h);
+  }
 }
