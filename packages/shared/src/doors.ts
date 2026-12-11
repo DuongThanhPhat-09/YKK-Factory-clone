@@ -54,3 +54,7 @@ export interface Clearance {
 /** The free opening that the leaves leave, in metres, for how far the door is open. */
 export function doorClearance(d: DoorDef, open: number): Clearance {
   const t = doorTravel(open);
+  if (d.kind === 'SLIDING')
+    // Each leaf clears the middle by its travel, less the overlap of the closed leaves.
+    return {
+      width: Math.min(DOOR_WIDTH, 2 * Math.max(0, t * SLIDE_TRAVEL - SLIDE_OVERLAP)),
