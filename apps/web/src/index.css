@@ -95,3 +95,7 @@ textarea {
 .tip:empty {
   display: none;
 }
+.tip-wide {
+  max-width: 240px;
+}
+.has-tip:hover > .tip,
