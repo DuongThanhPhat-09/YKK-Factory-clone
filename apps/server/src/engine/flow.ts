@@ -492,5 +492,6 @@ export class FlowLedger {
 
   private inspect(def: MachineDef, stage: StageDef, job: JobRt, out: BatchRt, rejected: number): void {
     this.f.inspected.cur[0] += 1;
+    this.f.inspected.cur[1] += rejected / job.qty;
   }
 }
