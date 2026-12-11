@@ -549,5 +549,14 @@ export class SimulationEngine {
     rt.lastSlot = task.slot;
     rt.atStation = task.direction === 'OUTBOUND';
     rt.current = null;
+    const move: MovementDto = {
+      id: `MV-${s.seq++}`,
+      warehouseId: w.id,
+      itemId: item.id,
+      direction: task.direction,
+      quantity: task.qty,
+      slot: task.slot,
+      simMinute: s.t,
+    };
   }
 }
