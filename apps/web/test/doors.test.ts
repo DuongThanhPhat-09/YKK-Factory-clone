@@ -31,3 +31,4 @@ import {
   sectionalPoses,
   SECTIONS,
   SLAT,
+  slatsOf,
