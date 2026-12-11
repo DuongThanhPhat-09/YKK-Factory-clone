@@ -262,3 +262,6 @@ export interface DoorRt {
   /** Fleet clock times at which vehicles left the doorway, over the last hour. */
   passes: number[];
 }
+
+/** Quantity in and out of a buffer. */
+export type Io = [inQty: number, outQty: number];
