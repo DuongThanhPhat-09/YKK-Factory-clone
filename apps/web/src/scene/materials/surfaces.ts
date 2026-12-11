@@ -135,4 +135,18 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
     key: 'daylight',
     color: 'diffuseColor.rgb *= mix(1., .05, uNight);',
   }),
+  mesh: patch(
+    std({ roughness: 0.5, metalness: 0.4, transparent: true, depthWrite: false, side: THREE.DoubleSide }),
+    {
+      key: 'mesh',
+      vertexHead: 'varying vec2 vWeb;',
+      vertexBody: 'vWeb = uv;',
+      fragmentHead: 'varying vec2 vWeb;',
+      color: `
+        vec2 g = vWeb / .075, f2 = max(fwidth(g), vec2(1e-4));
+        vec2 edge = 1. - smoothstep(vec2(.06), vec2(.06) + f2 * 1.5, min(fract(g), 1. - fract(g)));
+        float wires = max(edge.x, edge.y);
+        diffuseColor.a = mix(wires, .24, clamp(max(f2.x, f2.y) * 1.6, 0., 1.));`,
+    },
+  ),
 };
