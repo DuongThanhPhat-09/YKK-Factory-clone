@@ -220,3 +220,24 @@ export type StepRt = { t0: number; t1: number; goal: Goal } & (
   /** The path is as in a RouteLeg. */
   | { kind: 'lift'; buildingId: BuildingId; path: Point3[]; heading: number }
 );
+
+export interface VehicleRt {
+  id: string;
+  /** Scene coordinates. The only place a vehicle's position is kept. */
+  pos: Point3;
+  heading: number;
+  speed: number;
+  /** Its timetable. Empty when it has nothing to do. */
+  steps: StepRt[];
+  trip: { tr: string; n: number } | null;
+  /** The trip after that, if it is known. */
+  next?: { tr: string; n: number };
+  status: VehicleStatus;
+  note: string | null;
+  /** There is no way to its goal. */
+  blocked?: { note: string; retry: number };
+  /** Minutes it has been waiting. */
+  waited: number;
+  /** Time on the clock of the fleet before which it is not asked again to collect something. */
+  tried?: number;
+}
