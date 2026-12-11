@@ -126,4 +126,15 @@ export class Runtime {
       return null;
     }
   }
+
+  async reset(): Promise<void> {
+    const engine = createWarmEngine(undefined, await this.db.factoryLayout.findMany());
+    await this.enqueue(async () => {
+      await clearSimulation(this.db);
+      this.engine = engine;
+      await persistEvents(this.db, engine.drainEvents());
+      await saveSnapshot(this.db, engine);
+    });
+    this.broadcast('snapshot');
+  }
 }
