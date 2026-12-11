@@ -640,4 +640,7 @@ function search(
   const to = typeof b === 'function' ? null : b;
   const ends = to ? [a, to] : [a];
   if (to && ends.some(([x, z]) => plan.obstacles.some((o) => holds(o.rect, x, z)))) return null;
+
+  // Right beside something, as after a machine was moved there: let the vehicle out.
+  let rects: readonly Rect[] = plan.blocked;
 }
