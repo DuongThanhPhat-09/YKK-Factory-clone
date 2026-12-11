@@ -35,3 +35,12 @@ export interface Link {
   path: [number, number][];
   length: number;
 }
+
+/** Length of the axis-aligned segment p-q that lies inside a rectangle. */
+function inside(p: [number, number], q: [number, number], r: Rect): number {
+  const x0 = Math.max(Math.min(p[0], q[0]), r.x0);
+  const x1 = Math.min(Math.max(p[0], q[0]), r.x1);
+  const z0 = Math.max(Math.min(p[1], q[1]), r.z0);
+  const z1 = Math.min(Math.max(p[1], q[1]), r.z1);
+  return x1 < x0 || z1 < z0 ? 0 : x1 - x0 + (z1 - z0);
+}
