@@ -182,4 +182,5 @@ export function inputFor(
 ): number {
   const out = bufferById.get(recipe.output)!;
   if (unit !== out.unit) throw new UnitError(`${out.name} is counted in ${out.unit}, not in ${unit}`);
+  if (!(qty >= 0)) throw new UnitError(`Invalid quantity ${qty}`);
 }
