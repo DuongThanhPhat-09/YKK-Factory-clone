@@ -54,3 +54,4 @@ function until(e: SimulationEngine, done: () => boolean): void {
   }
 }
 const flow = (e: SimulationEngine) => e.state.flow;
+const batches = (e: SimulationEngine) => Object.values(flow(e).batches);
