@@ -11,6 +11,13 @@ const YARN = '#ece4d0';
 const YARNS = [YARN, '#f6f1e6', '#d4e2e7', '#e5d6c6'];
 const FLANGE = '#4f7f9a';
 
+/**
+ * One weaving cycle of the loom, the same for every part, so that they stay in step however fast the machine runs and
+ * stop together. Per pick: the heddles cross and the reed beats the last weft up to the fell (t = 0), then the shed
+ * opens fully, the reed is back and the needle lays the next weft across (t = 1/2 pick). The heddles take two picks to
+ * go up and down, one shed each way. Conceptual timing for the picture, not a machine specification.
+ */
+export const PICK_HZ = 3;
 /** Narrow-tape loom: warp beams at the back, heddles and reed in the middle, take-up and reels in front. */
 export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
