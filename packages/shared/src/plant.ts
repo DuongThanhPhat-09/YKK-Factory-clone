@@ -252,3 +252,13 @@ interface ProfileRow {
   faults: FaultMode[];
   warning: MachineProfile['warning'];
 }
+
+/** Fictional behaviour profiles. None of these values describe real equipment. */
+// prettier-ignore
+const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
+  materialPrep: {
+    label: 'Material Preparation Unit', size: [3.8, 3.4, 4.2], temp: [62, 80], vib: [2, 4.5], power: [4, 22], rel: [2200, 12], defect: 0.003,
+    faults: [f('PREP-F1', 'Mechanical', 'Feed agitator stalled'), f('PREP-F2', 'Thermal', 'Preparation unit over-temperature')],
+    warning: w('PREP-W', 'temperature', 'Preparation temperature rising'),
+  },
+};
