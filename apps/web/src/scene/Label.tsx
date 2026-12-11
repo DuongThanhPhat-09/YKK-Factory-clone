@@ -88,3 +88,14 @@ export interface Box {
   x1: number;
   y1: number;
 }
+
+export interface Candidate {
+  id: string;
+  /** Centre on screen. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  z: number;
+  depth: number;
+}
