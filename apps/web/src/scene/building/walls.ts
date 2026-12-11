@@ -98,3 +98,4 @@ export function storeyFaces(
       rotation: [0, f.turn, 0] as [number, number, number],
     };
   });
+  const top = new THREE.PlaneGeometry(b.width, b.depth).rotateX(-Math.PI / 2);
