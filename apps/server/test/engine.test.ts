@@ -221,4 +221,9 @@ describe('scenario lab', () => {
     const r = compareScenario(fresh(), id, { ...params, horizonMin: 600 });
     expect(r.scenario.packed).toBeLessThan(r.baseline.packed * 0.98);
   });
+  it('severity scales the impact', () => {
+    const mild = compareScenario(fresh(), 'packing-congestion', { ratePct: 90, durationMin: 240 });
+    const severe = compareScenario(fresh(), 'packing-congestion', { ratePct: 10, durationMin: 240 });
+    expect(severe.scenario.packed).toBeLessThan(mild.scenario.packed);
+  });
 });
