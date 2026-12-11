@@ -17,3 +17,12 @@ model Factory {
   disclaimer String
   buildings  Building[]
 }
+
+model Building {
+  id        String  @id
+  factoryId String
+  name      String
+  focus     String
+  factory   Factory @relation(fields: [factoryId], references: [id], onDelete: Cascade)
+  floors    Floor[]
+}
