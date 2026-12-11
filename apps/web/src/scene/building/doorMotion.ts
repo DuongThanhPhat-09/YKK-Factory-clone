@@ -48,3 +48,4 @@ export function rollingSlat(i: number, travel: number, height: number): Pose2 {
   const on = s - straight;
   const theta = (-DRUM_R + Math.sqrt(DRUM_R * DRUM_R + 2 * DRUM_GROWTH * on)) / DRUM_GROWTH;
   const r = DRUM_R + DRUM_GROWTH * theta;
+  const [cx, cy] = drumAt(height);
