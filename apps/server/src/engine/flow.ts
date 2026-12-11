@@ -310,4 +310,12 @@ export class FlowLedger {
     this.refresh(buffer);
     return out;
   }
+
+  /**
+   * The machine at which a batch should wait: one in working order with the least stock in front of it. A machine on
+   * the same floor is preferred, to spare the lift, unless it is well ahead.
+   */
+  private consumer(buffer: string, from: string, qty: number): string {
+    const users = bufferUsers.get(buffer)!;
+  }
 }
