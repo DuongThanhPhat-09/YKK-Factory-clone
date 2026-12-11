@@ -573,4 +573,7 @@ class Heap {
       i = p;
     }
   }
+  pop(): number {
+    const a = this.items;
+  }
 }
