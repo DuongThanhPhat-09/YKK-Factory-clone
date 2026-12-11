@@ -311,4 +311,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('DRY-F1', 'Thermal', 'Drying station over-temperature trip'), f('DRY-F2', 'Electrical', 'Drying fan drive fault')],
     warning: w('DRY-W', 'vibration', 'Dryer fan vibration high'),
   },
+  coilFormer: {
+    label: 'Coil Forming Machine', size: [4, 2.8, 2.8], temp: [72, 90], vib: [2.6, 4.8], power: [2, 10], rel: [1300, 13], defect: 0.007,
+    faults: [f('COIL-F1', 'Mechanical', 'Coil forming mandrel fault'), f('COIL-F2', 'Process', 'Monofilament feed interrupted')],
+    warning: w('COIL-W', 'vibration', 'Coil machine vibration warning'),
+  },
 };
