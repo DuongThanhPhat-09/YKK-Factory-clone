@@ -27,3 +27,8 @@ function Tile({ m }: { m: MachineDef }) {
     </button>
   );
 }
+
+/** Every machine at a glance. */
+export default function Machines() {
+  const [only, setOnly] = useState<MachineStatus | 'ALL'>('ALL');
+}
