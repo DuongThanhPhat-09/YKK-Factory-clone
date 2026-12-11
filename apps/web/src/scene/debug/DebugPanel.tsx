@@ -74,6 +74,9 @@ function DoorRows() {
         <select
           aria-label="Door to hold"
           value={doorHold?.id ?? ''}
+          onChange={(e) =>
+            holdDoor(e.target.value ? { id: e.target.value, open: doorHold?.open ?? 0.5 } : null)
+          }
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
