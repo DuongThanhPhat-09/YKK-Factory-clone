@@ -253,6 +253,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
   useEffect(
     () => () => {
       res.walls.forEach(disposeParts);
+      res.faces.forEach((g) => g.dispose());
       disposeParts(res.over.steel);
       disposeParts(res.over.lamps);
     },
