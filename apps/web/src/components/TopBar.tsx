@@ -86,4 +86,5 @@ function Kpis() {
   const critical = useLive(
     (s) => s.live?.alarms.some((a) => a.severity === 'CRITICAL' && a.status === 'ACTIVE') ?? false,
   );
+  const site = () => openDashboard('site', 'site');
 }
