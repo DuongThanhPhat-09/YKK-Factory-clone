@@ -51,3 +51,13 @@ export const newCounters = (): Counters => ({
   good: 0,
   energy: 0,
 });
+
+export function addCounters(a: Counters, b: Counters): void {
+  a.planned += b.planned;
+  a.operating += b.operating;
+  a.downtime += b.downtime;
+  a.idle += b.idle;
+  a.total += b.total;
+  a.good += b.good;
+  a.energy += b.energy;
+}
