@@ -240,4 +240,14 @@ export class Playback {
       m.loads = loadsBetween(v, after, t, aboard, moves.cargo);
     }
   }
+
+  /** Containers drawn with their vehicle instead of on the stand they are taken from, by transport. */
+  handled(): Map<string, number> {
+    const out = new Map<string, number>();
+    const part = this.queue[0];
+    for (const [i, v] of (this.shown?.vehicles ?? []).entries())
+      for (const l of loadsBetween(v, part?.flow.vehicles[i] ?? v, -Infinity, 0))
+        if (!l.unloading) out.set(l.transportId, (out.get(l.transportId) ?? 0) + l.containers - l.before);
+    return out;
+  }
 }
