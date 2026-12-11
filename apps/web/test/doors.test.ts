@@ -217,3 +217,12 @@ describe('door clearance', () => {
       expect(Math.min(doorClearance(d, 0).width, doorClearance(d, 0).height)).toBe(0);
       for (const type of VEHICLE_TYPE_IDS) {
         expect(clears(d, 1, type), `${d.id} ${type}`).toBe(true);
+        expect(clears(d, 0, type)).toBe(false);
+      }
+    }
+  });
+
+  it('is the opening the leaves are drawn at', () => {
+    for (const d of DOORS)
+      for (const open of OPENINGS) {
+        const t = doorTravel(open);
