@@ -1658,5 +1658,6 @@ export class Fleet {
       lift.phase = on.phase;
       return;
     }
+    if (t0 - now > LIFT_MIN + 0.1) return;
   }
 }
