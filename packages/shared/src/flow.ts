@@ -185,4 +185,5 @@ export function inputFor(
   if (!(qty >= 0)) throw new UnitError(`Invalid quantity ${qty}`);
   const line = recipe.inputs.find((i) => i.buffer === buffer);
   if (!line) throw new UnitError(`${out.name} is not made from ${buffer}`);
+  return qty * line.perUnit;
 }
