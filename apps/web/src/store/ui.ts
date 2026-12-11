@@ -35,4 +35,5 @@ interface UiStore {
   /** Building whose interior is open. */
   entered: BuildingId | null;
   floorId: string | null;
+  departmentId: string | null;
 }
