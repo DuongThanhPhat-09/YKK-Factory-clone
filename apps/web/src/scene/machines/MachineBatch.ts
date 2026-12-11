@@ -167,5 +167,6 @@ export class MachineBatch {
       box.expandByPoint(new THREE.Vector3(p.x, 0, p.z));
       this.stale[i] = true;
     });
+    for (const mesh of this.fixed) mesh.instanceMatrix.needsUpdate = true;
   }
 }
