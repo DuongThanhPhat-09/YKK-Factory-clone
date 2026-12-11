@@ -199,4 +199,5 @@ export function roofParts(b: BuildingDef): Part[] {
   const { width: w, depth: d } = b;
   const [hw, hd] = [w / 2, d / 2];
   k.box('paint', '#8d959c', [w + 0.6, 0.4, d + 0.6], [0, 0.2, 0]);
+  k.box('paint', '#7d858c', [w - 0.6, 0.06, d - 0.6], [0, 0.43, 0]);
 }
