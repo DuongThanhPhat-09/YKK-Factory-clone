@@ -151,3 +151,5 @@ function Legend() {
     </ul>
   );
 }
+
+const rule = <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />;
