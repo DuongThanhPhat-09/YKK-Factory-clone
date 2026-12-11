@@ -998,7 +998,7 @@ export class Fleet {
       const was = (door as { fault: unknown }).fault;
       if (typeof was === 'boolean') door.fault = was ? 'MOTOR_FAILURE' : null;
     }
-    return (this.s.flow.doors ??= newDoors());
+    return list;
   }
 
   closedDoors(): string[] {
