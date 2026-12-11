@@ -77,6 +77,7 @@ function DoorRows() {
           onChange={(e) =>
             holdDoor(e.target.value ? { id: e.target.value, open: doorHold?.open ?? 0.5 } : null)
           }
+          className="bg-transparent"
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
