@@ -150,4 +150,5 @@ class GoodsField {
   readonly ids: string[] = [];
   private n = 0;
   private fixed = 0;
+  private fixedIds: string[] = [];
 }
