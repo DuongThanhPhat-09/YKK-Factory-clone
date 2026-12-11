@@ -242,4 +242,5 @@ export class Fleet {
   private samples = 0;
   /** Simulated time at which the pieces begin, and of the latest sample. */
   private windowFrom = 0;
+  private lastSample = 0;
 }
