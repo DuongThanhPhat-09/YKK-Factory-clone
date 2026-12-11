@@ -228,4 +228,15 @@ describe('machine motion in general', () => {
     expect(trackAt(keys, 1, out)[1]).toBe(2);
     expect(trackAt(keys, 0.21, out)[1]).toBeLessThan(0.01);
   });
+
+  it('has a cycle count wherever something follows the cycle', () => {
+    for (const { type, model } of models) {
+      const follows =
+        model.flows.some((f) => f.stepped) ||
+        model.moving.some((m) => ['press', 'track', 'dial'].includes(m.motion.kind));
+      if (follows) expect(model.cycles, type).toBeGreaterThan(0);
+      // Whole cycles, so that one job runs into the next without a jump.
+      expect(Number.isInteger(model.cycles ?? 1)).toBe(true);
+    }
+  });
 });
