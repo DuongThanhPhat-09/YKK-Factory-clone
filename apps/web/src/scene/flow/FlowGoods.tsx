@@ -295,4 +295,5 @@ function putStanding(field: GoodsField, s: Standing, models: boolean, far: boole
   }
   const y = floorOf(s.floorId);
   const k = far ? FAR_SCALE : 1;
+  field.mark(s.batchId, cx, y, cz, 0, [1.12 * k, Math.max(0.5, top + 0.34 - y), 0.9 * k], s.color);
 }
