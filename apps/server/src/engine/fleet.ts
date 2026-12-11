@@ -1465,5 +1465,9 @@ export class Fleet {
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
     let v: VehicleRt | null = null;
+    for (const u of this.all) {
+      if (u.status !== 'WAITING' || !u.trip || u.waited < HURRY_MIN || this.clock < (u.tried ?? 0)) continue;
+      if (!v || u.waited > v.waited) v = u;
+    }
   }
 }
