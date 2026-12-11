@@ -221,4 +221,26 @@ export async function buildApp(
   });
 
   app.get('/api/insights', async () => generateInsights(runtime.engine));
+
+  // ------------------------------------------------------------ alarms
+  app.get<{ Querystring: { status?: string; limit?: number } }>(
+    '/api/alarms',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: {
+            status: { type: 'string', enum: ['ACTIVE', 'ACKNOWLEDGED', 'RESOLVED'] },
+            limit: { type: 'integer', minimum: 1, maximum: 500 },
+          },
+        },
+      },
+    },
+    async (req) =>
+      db.alarm.findMany({
+        ...(req.query.status ? { where: { status: req.query.status } } : {}),
+        orderBy: { simMinute: 'desc' },
+        take: req.query.limit ?? 200,
+      }),
+  );
 }
