@@ -324,3 +324,13 @@ function finish(
     note,
   };
 }
+
+/** Balance of every department, in the order the plant lists them. */
+export function balance(e: SimulationEngine, deps: readonly DependencyLive[]): BalanceLive[] {
+  const byBuffer = new Map(deps.map((d) => [d.buffer, d]));
+  return DEPARTMENTS.map((d) => {
+    const w = WAREHOUSES.find((x) => x.id === d.id);
+    if (w) return warehouseBalance(e, w, byBuffer);
+    return productionBalance(e, d.id, d.outputStage!, byBuffer);
+  });
+}
