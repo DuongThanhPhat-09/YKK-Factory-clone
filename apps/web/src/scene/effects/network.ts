@@ -247,4 +247,5 @@ function mergeSegments(hops: NetworkHop[]): Segment[] {
       });
     }
   }
+  return out;
 }
