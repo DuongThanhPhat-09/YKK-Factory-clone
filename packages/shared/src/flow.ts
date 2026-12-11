@@ -119,3 +119,8 @@ const itemBuffer = (item: WarehouseItemDef): string =>
   item.sink.kind === 'buffer' ? item.sink.buffer : item.source.kind === 'buffer' ? item.source.buffer : '';
 export const itemMaterial = (item: WarehouseItemDef): MaterialType => bufferMaterial.get(itemBuffer(item))!;
 export const itemProduct = (item: WarehouseItemDef): ProductId | null => bufferProduct(itemBuffer(item));
+
+/** Output quantity of one production job, in the output unit of the stage. */
+export const BATCH_QTY: Record<string, number> = {
+  'wvg-yarn': 15,
+};
