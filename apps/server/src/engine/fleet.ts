@@ -1056,5 +1056,6 @@ export class Fleet {
     out = [];
     this.crossed.set(step, out);
     if (step.kind !== 'drive' || levelOf(step.path[0]![1]) !== 1) return out;
+    const b = this.bodies.get(v.id)!;
   }
 }
