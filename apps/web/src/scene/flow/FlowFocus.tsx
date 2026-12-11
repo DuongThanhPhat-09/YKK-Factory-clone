@@ -33,4 +33,21 @@ interface Stroke {
 /** Lines along transport paths. On an open floor, only the stretches on that floor. */
 function Strokes({ strokes, width, opacity }: { strokes: Stroke[]; width: number; opacity: number }) {
   const floorId = useUi((s) => (s.entered ? s.floorId : null));
+  const { points, colors } = useMemo(() => {
+    const points: Point3[] = [];
+    const colors: [number, number, number][] = [];
+    const c = new THREE.Color();
+    for (const s of strokes) {
+      c.set(s.color);
+      for (let i = 1; i < s.path.length; i++) {
+        const ends = [s.path[i - 1]!, s.path[i]!];
+        if (floorId && !ends.every(([x, y, z]) => onFloor({ x, y, z }, floorId))) continue;
+        for (const [x, y, z] of ends) {
+          points.push([x, y + 0.12, z]);
+          colors.push([c.r, c.g, c.b]);
+        }
+      }
+    }
+    return { points, colors };
+  }, [strokes, floorId]);
 }
