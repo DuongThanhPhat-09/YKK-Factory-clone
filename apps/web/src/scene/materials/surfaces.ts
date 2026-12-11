@@ -124,4 +124,11 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
   fabric: patch(std({ roughness: 0.94, metalness: 0 }), worn('fabric', 9, 0.14, 0)),
   glass: std({ roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false }),
   glow: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
+  window: patch(std({ roughness: 0.1, metalness: 0.55 }), {
+    key: 'window',
+    // The vertex colour is the lit colour of the pane; by day all panes are dark glass.
+    color:
+      'vec3 pane = diffuseColor.rgb; diffuseColor.rgb = mix(vec3(.07,.11,.15), vec3(.05,.06,.07), uNight);',
+    emissive: 'totalEmissiveRadiance += pane * (.06 + uNight * 1.1);',
+  }),
 };
