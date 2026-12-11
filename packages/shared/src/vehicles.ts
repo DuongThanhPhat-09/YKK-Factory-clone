@@ -128,4 +128,5 @@ const bays = (
   list: [type: VehicleType, count: number][],
 ): FleetEntry[] => {
   const out: FleetEntry[] = [];
+  let x = x0;
 };
