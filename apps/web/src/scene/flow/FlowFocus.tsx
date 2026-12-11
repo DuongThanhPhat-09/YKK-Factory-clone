@@ -147,4 +147,20 @@ function BatchFocus({ id }: { id: string }) {
     if (trip) out.push({ path: pathOf(trip, placements).path, color: '#ffffff' });
     return out;
   }, [detail, trip, placements]);
+
+  useFrame(() => {
+    const g = group.current;
+    if (!g) return;
+    const at = drawnAt.get(id);
+    const { entered, floorId } = useUi.getState();
+    if (at) g.position.copy(at);
+    else {
+      const spot = batch ? spotOf(batch, placements) : null;
+      if (spot) g.position.set(...spot);
+      g.visible = spot !== null;
+      if (!spot) return;
+    }
+    g.visible = !entered || !floorId || onFloor(g.position, floorId);
+    g.scale.setScalar(entered ? 1 : 2.4);
+  });
 }
