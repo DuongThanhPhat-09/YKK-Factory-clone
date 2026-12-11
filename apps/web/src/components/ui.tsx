@@ -119,3 +119,7 @@ export function DoorBadge({ state }: { state: DoorState }) {
     </span>
   );
 }
+
+// ---- controls
+
+type Side = 'top' | 'bottom' | 'left' | 'right';
