@@ -31,3 +31,4 @@ interface Spot {
 
 const useLabels = create<{ labels: Record<string, Entry> }>(() => ({ labels: {} }));
 const elements = new Map<string, HTMLDivElement>();
+const spots = new Map<string, Spot>();
