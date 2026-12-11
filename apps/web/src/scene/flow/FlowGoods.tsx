@@ -39,3 +39,5 @@ import {
 const MARKS = 512;
 /** In a view of the whole complex, batches are marked by symbols of this size. The goods themselves keep theirs. */
 const FAR_SCALE = 2.4;
+
+const obj = new THREE.Object3D();
