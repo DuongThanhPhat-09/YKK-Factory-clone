@@ -16,3 +16,7 @@ import { api, command } from '../api';
 import { Button, Card, Page } from '../components/ui';
 import { type Placements, useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+const FLOORS = BUILDINGS.flatMap((b) =>
+  b.floors.map((f) => ({ ...f, label: b.floors.length > 1 ? `${b.name}, ${f.name}` : b.name })),
+);
