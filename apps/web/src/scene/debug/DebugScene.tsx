@@ -9,6 +9,7 @@ import {
   DOOR_LEAF_PLANE,
   DOOR_ROTATION,
   DOOR_SENSE_M,
+  DOOR_WIDTH,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
