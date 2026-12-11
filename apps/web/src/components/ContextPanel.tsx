@@ -211,6 +211,7 @@ function useDrawnDoor(i: number, live: Pick<DoorLive, 'state' | 'open' | 'sensor
           : next,
       );
     }, 200);
+    return () => clearInterval(timer);
 /** An automatic door: what it is doing, and where it leads. Its fault is simulated, and affects nothing real. */
 function DoorCard({ id }: { id: string }) {
   const def = doorById.get(id)!;
