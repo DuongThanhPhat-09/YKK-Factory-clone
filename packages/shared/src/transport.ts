@@ -62,6 +62,12 @@ export const LIFT_BOARD_MIN = 0.15;
 export const LIFT_DOOR_MIN = 0.03;
 /** A whole ride, once the lift has come. */
 export const LIFT_TOTAL_MIN = LIFT_MIN + 2 * (LIFT_BOARD_MIN + LIFT_DOOR_MIN);
+/**
+ * How a ride is drawn within that time (see liftPhases): the platform travels a little faster than an empty lift is
+ * called, the vehicle turns round on the platform only once it has stopped and its gate is open, and what is left is
+ * for driving on and off, at no more than the vehicle's own speed. The whole ride takes LIFT_TOTAL_MIN, as planned.
+ */
+export const LIFT_TRAVEL_MIN = 0.2;
 
 export const routeMinutes = (route: Route, type: VehicleType): number =>
   route.legs.reduce(
