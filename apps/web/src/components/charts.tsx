@@ -79,3 +79,14 @@ function Legend({ series }: { series: SeriesDef[] }) {
     </div>
   );
 }
+
+interface TimeProps<T extends { t: number }> {
+  data: T[];
+  series: SeriesDef[];
+  height?: number;
+  format?: (v: number) => string;
+  area?: boolean;
+  domain?: [number | 'auto', number | 'auto'];
+  limit?: { y: number; label: string };
+  time?: (v: number) => string;
+}
