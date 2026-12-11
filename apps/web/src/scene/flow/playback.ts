@@ -212,4 +212,12 @@ export class Playback {
     if (b <= 1e-6) return 'CLOSED';
     return told.state === 'BLOCKED' ? 'BLOCKED' : b >= 0.999 ? 'OPEN' : told.state;
   }
+
+  /** Simulated time being shown. */
+  get time(): number {
+    const part = this.queue[0];
+    if (!part) return this.shown?.window.to ?? 0;
+    const { from, to } = part.window;
+    return from + ((to - from) * Math.min(this.at, part.samples)) / part.samples;
+  }
 }
