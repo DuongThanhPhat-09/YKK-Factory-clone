@@ -142,4 +142,5 @@ function frameParts(d: DoorDef): Part[] {
     const y = x < 0 ? BASE + 0.007 : 0.02;
     b.box('paint', '#e6ecf1', [0.1, 0.012, W], [x, y, 0]);
   }
+  return b.build();
 }
