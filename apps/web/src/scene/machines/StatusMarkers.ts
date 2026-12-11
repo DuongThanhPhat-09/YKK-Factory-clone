@@ -92,5 +92,6 @@ export class StatusMarkers {
     this.posts = postParts.map((p) => new THREE.InstancedMesh(p.geometry, MATERIALS[p.surface], n));
     this.lenses = new THREE.InstancedMesh(lensGeometry, lensMaterial, n);
     this.strips = new THREE.InstancedMesh(stripGeometry, stripMaterial, n * 4);
+    shadowMaterial.alphaMap ??= softRect();
   }
 }
