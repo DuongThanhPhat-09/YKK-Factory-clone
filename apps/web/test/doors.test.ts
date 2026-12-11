@@ -14,3 +14,4 @@ import {
   doorTravel,
   DOORS,
   DOORWAY_R,
+  FLOOR_Y,
