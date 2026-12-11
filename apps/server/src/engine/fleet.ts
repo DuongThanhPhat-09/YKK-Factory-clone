@@ -1026,5 +1026,26 @@ export class Fleet {
    */
   private doorways(poses: Pose[], start: Start): void {
     let leaving = true;
+    poses.forEach((p, i) => {
+      let bits = 0;
+      for (const a of p.areas) bits |= doorsIn(a);
+      if (!bits) {
+        leaving = false;
+        return;
+      }
+      const extra: Area[] = [];
+      for (let d = 0; bits >> d; d++) {
+        if (!(bits & (1 << d))) continue;
+        const a = p.areas[0]!;
+        extra.push({ ...DOORWAYS[d]!, before: a.before, after: a.after });
+        if (i === 0 || leaving) continue;
+        const door = this.doors[d]!;
+        const def = DOORS[d]!;
+        const now = start.time <= this.clock + 1e-6;
+        const until = door.fault ? EVER : start.time + def.openMin * (1 - (now ? door.open : 0));
+        if (until > start.time) (p.closed ??= []).push([-EVER, until]);
+      }
+      p.areas.push(...extra);
+    });
   }
 }
