@@ -9,4 +9,5 @@ export function canvasTexture(
   repeat?: [number, number],
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
+  canvas.width = w;
 }
