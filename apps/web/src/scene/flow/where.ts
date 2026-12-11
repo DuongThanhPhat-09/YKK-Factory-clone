@@ -227,4 +227,23 @@ export function standing(
       add(made, made.material, floorId, stands.take(id, [0], n), 'PROCESSING');
     }
   }
+
+  for (const t of flow.transports) {
+    const b = byId.get(t.batchId);
+    if (!b) continue;
+    const left = t.waiting - (handled.get(t.id) ?? 0);
+    const { floorId } = machineById.get(t.from)!;
+    add(b, b.material, floorId, stands.take(t.from, [0], Math.max(0, left)));
+    const to = machineById.get(t.to);
+    if (to) add(b, b.material, to.floorId, stands.take(to.id, inputStands(to.id, b.material), t.delivered));
+    else if (t.delivered > 0) {
+      const n = stands.dock++;
+      add(
+        b,
+        b.material,
+        null,
+        Array.from({ length: t.delivered }, (_, i) => onDock(n, i)),
+      );
+    }
+  }
 }
