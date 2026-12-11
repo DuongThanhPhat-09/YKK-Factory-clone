@@ -38,4 +38,6 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
   const out: Insight[] = [];
   const s = engine.state;
   const live = engine.live({ running: true, speed: 1 }, 1);
+  const add = (i: Omit<Insight, 'id'>) =>
+    out.push({ ...i, id: `${i.rule}:${i.machineIds[0] ?? i.departmentId ?? i.title}` });
 }
