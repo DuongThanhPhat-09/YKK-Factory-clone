@@ -123,3 +123,14 @@ function doorsIn(a: Area): number {
 
 export const newDoors = (): DoorRt[] =>
   DOORS.map((d) => ({ id: d.id, open: 0, state: 'CLOSED', fault: false, vehicle: null, passes: [] }));
+
+/** A vehicle going through a door, according to its timetable. */
+interface Crossing {
+  door: number;
+  /** When it is detected and the door asked to open, when it reaches the doorway and when it has left it. */
+  sense: number;
+  enter: number;
+  leave: number;
+  /** Metres along its way of the last point before the doorway. */
+  clear: number;
+}
