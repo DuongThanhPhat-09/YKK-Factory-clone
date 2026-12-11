@@ -27,3 +27,9 @@ import { EVER, type Pose, schedule, type Slot, Timetable, touches } from '../src
 
 const R = 0.5;
 const STEP_MIN = 0.1;
+/** A way over a floor, one metre and a tenth of a minute from point to point. */
+const way = (...points: [number, number][]): Pose[] =>
+  points.map(([x, z], i) => ({
+    areas: [{ level: 1, x0: x, z0: z, x1: x, z1: z, r: R }],
+    next: i < points.length - 1 ? STEP_MIN : 0,
+  }));
