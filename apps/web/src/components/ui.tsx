@@ -464,4 +464,21 @@ export function Page({
   const setModule = useUi((s) => s.setModule);
   const section = sectionOf(module);
   const tabs = section.id !== 'more' && section.pages.length > 1;
+  return (
+    <div className="h-full overflow-y-auto px-5 py-4">
+      <div className="mx-auto max-w-[1500px]">
+        <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex max-w-full flex-wrap items-center gap-3">
+            <h2 className={tabs ? 'sr-only' : 'text-lg font-semibold'}>{title}</h2>
+            {tabs && (
+              <Segments label={section.label} value={module} options={section.pages} onPick={setModule} />
+            )}
+            {hint && <Hint>{hint}</Hint>}
+          </div>
+          {right && <div className="flex max-w-full flex-wrap items-center gap-2">{right}</div>}
+        </header>
+        {children}
+      </div>
+    </div>
+  );
 }
