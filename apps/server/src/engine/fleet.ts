@@ -1285,6 +1285,11 @@ export class Fleet {
           }
       }
       log.stopped = before - pending.size;
+      // Any others go through first, as planned, if the opening clears them: vehicles cannot back up, and one that
+      // stopped where another was to pass would block it for good. A plan is never cut short, but only replaced by one
+      // that is free. One that the opening does not clear is stopped all the same (see emergencyStop).
+      for (const v of pending.keys()) {
+        log.left.push(round3(door.open));
       // Any others go through first, as planned, and the door finishes opening for them (see runDoors). Vehicles cannot
       // back up: one that stopped where another was to pass would block it for good. A plan is never cut short, but
       // only replaced by one that is free. No new one goes through the door until it is back in service.
