@@ -91,6 +91,7 @@ function DoorRows() {
           aria-label="Opening held"
           min={0}
           max={100}
+          step={25}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
