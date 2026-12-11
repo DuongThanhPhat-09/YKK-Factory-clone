@@ -26,3 +26,11 @@ const LINE = {
   vislon: { accent: PAINT.white, trim: '#2f8f4a', tape: '#2c6e57', surface: 'chain' as Surface },
 };
 export type Line = keyof typeof LINE;
+
+/** Web from an unwind reel on the left, under two rollers and up to a rewind reel on the right. */
+const webPath = (z: number, reelX = 2.05, reelY = 1.8, r = 0.46): V3[] => [
+  ...arcZ(z, -reelX, reelY, r, PI * 0.5, 0, 5),
+  ...arcZ(z, -1.5, 1.17, 0.07, PI, PI * 1.5, 4),
+  ...arcZ(z, 1.5, 1.17, 0.07, PI * 1.5, PI * 2, 4),
+  ...arcZ(z, reelX, reelY, r, PI, PI * 0.5, 5),
+];
