@@ -6,6 +6,7 @@ import {
   DOOR_WIDTH,
   type DoorDef,
   type DoorState,
+  doorTravel,
   DOORS,
   FLOOR_Y,
   smoothStep,
