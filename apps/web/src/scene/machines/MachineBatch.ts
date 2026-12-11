@@ -126,5 +126,9 @@ export class MachineBatch {
         meshes: flow.parts.map((p) => this.mesh(p, n * flow.count, true)),
       };
     });
+    if (model.progress) {
+      this.gauge = new THREE.InstancedMesh(gaugeGeometry, gaugeMaterial, n);
+      this.add(this.gauge, true);
+    }
   }
 }
