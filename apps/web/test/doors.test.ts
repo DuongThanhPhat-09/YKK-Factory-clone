@@ -27,3 +27,4 @@ import {
   drumReach,
   FACE,
   rollingHousing,
+  rollingSlat,
