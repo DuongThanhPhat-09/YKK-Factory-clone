@@ -72,4 +72,7 @@ export default function LayoutEditor() {
     );
     setEdits({});
   };
+  const reset = async () => {
+    setConfirmReset(false);
+  };
 }
