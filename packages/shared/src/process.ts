@@ -63,4 +63,5 @@ export const BUFFERS: BufferDef[] = [
   // coil
   buf('col-elem', 'Coil elements', 'm', 640),
   buf('col-wip', 'Coil chain (uninspected)', 'm', 640),
+  buf('col-out', 'Coil chain (to storage)', 'm', 900, 150),
 ];
