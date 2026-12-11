@@ -1,7 +1,7 @@
 import { arcZ, type Builder, range, type V3 } from '../kit';
 import { sliderPiece } from './slider';
 import { type Key, rollerSpeed } from './motion';
-import type { Key } from './motion';
+import { WEB_SPEED } from '../materials/surfaces';
 import {
   build,
   CHROME,
