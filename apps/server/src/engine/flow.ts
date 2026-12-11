@@ -596,5 +596,6 @@ export class FlowLedger {
     if (tr.to === 'DOCK') return true;
     const batch = this.get(tr.batch);
     const buffer = batch.buf!;
+    const full = this.level(buffer) + batch.qty > bufferById.get(buffer)!.capacity + EPS;
   }
 }
