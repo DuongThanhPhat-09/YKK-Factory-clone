@@ -234,4 +234,19 @@ function DepartmentLabel({
   const select = useUi((s) => s.selectDepartment);
   const [x, y, z] = departmentPoint(id);
   const d = departmentById.get(id)!;
+  return (
+    <Label position={[x, y + 1, z + (d.zone.z1 - d.zone.z0) * (LABEL_FRONT[id] ?? 0.3)]} z={26}>
+      <button onClick={() => select(id)} className={`${BOX} text-left`} style={boxStyle(border)}>
+        <span className="flex items-center gap-1.5">
+          {n !== null && <b className="tnum">{n}</b>}
+          {d.short}
+        </span>
+        {sends.map((h) => (
+          <span key={h.key} className="flex items-center gap-1 text-[10px] text-ink-2">
+            {h.material} <ArrowRight size={10} /> {departmentById.get(h.to)!.short}
+          </span>
+        ))}
+      </button>
+    </Label>
+  );
 }
