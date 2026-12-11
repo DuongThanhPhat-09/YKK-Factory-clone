@@ -193,4 +193,15 @@ describe('ground navigation', () => {
       }
     }
   });
+
+  it('knows the ground: yard, ramps and floors', () => {
+    for (const d of DOORS) {
+      const [ox, oz] = OUTWARD[d.side];
+      const y = (s: number) => groundY(d.x + ox * s, d.z + oz * s);
+      expect(y(-1)).toBe(0.25);
+      expect(y(RAMP_LENGTH / 2)).toBeCloseTo(0.125);
+      expect(y(RAMP_LENGTH + 0.1)).toBe(0);
+    }
+    expect(floorHeightOf('F2-2')).toBeCloseTo(8.25);
+  });
 });
