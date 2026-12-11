@@ -108,3 +108,8 @@ export async function seedStructure(db: Db): Promise<void> {
     { timeout: 60_000 },
   );
 }
+
+/** Movements the simulation can make: from each producer of a stock to each user of it. */
+function transportRoutes() {
+  const pairs = new Map<string, { fromId: string; toId: string }>();
+}
