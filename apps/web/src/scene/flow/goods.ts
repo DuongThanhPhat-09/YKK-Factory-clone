@@ -67,4 +67,9 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
   },
   COIL_ELEMENTS: (b) => rolls(b, '#39424d', '#cfe6ef', '#aab4bf'),
   VISLON_ELEMENTS: (b) => rolls(b, '#3f7f73', '#e9f5f0', '#aab4bf'),
+  METAL_MATERIAL: (b) => {
+    crate(b, '#8a6a44', 0.14);
+    for (const i of range(3))
+      b.ring('metal', '#b98a52', 0.13, 0.045, [0, 0.08 + i * 0.09, 0], [Math.PI / 2, 0, 0]);
+  },
 };
