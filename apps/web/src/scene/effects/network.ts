@@ -74,4 +74,5 @@ export function feeds(from: string, to: string): boolean {
     const stages = new Set(MACHINES.filter((m) => m.departmentId === dept).map((m) => m.stageId));
     return STAGES.filter((s) => stages.has(s.id)).flatMap((s) => s.recipes);
   };
+  const made = new Set(recipes(from).map((r) => r.output));
 }
