@@ -47,3 +47,11 @@ model Department {
   lines    ProductionLine[]
   machines Machine[]
 }
+
+model ProductionLine {
+  id           String     @id
+  departmentId String
+  name         String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  machines     Machine[]
+}
