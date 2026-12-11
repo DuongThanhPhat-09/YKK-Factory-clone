@@ -125,4 +125,9 @@ export class Builder {
   ): this {
     return this.add(surface, color, new THREE.CylinderGeometry(rTop, rBottom, h, this.seg(seg)), pos, rot);
   }
+  dome(surface: Surface, color: string, r: number, pos: V3, rot?: V3, flat = 1): this {
+    const g = new THREE.SphereGeometry(r, this.seg(26), this.seg(10), 0, Math.PI * 2, 0, Math.PI / 2);
+    if (flat !== 1) g.scale(1, flat, 1);
+    return this.add(surface, color, g, pos, rot);
+  }
 }
