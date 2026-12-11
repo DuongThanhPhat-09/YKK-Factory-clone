@@ -78,4 +78,5 @@ interface UiStore {
   clearMachine: () => void;
   overview: () => void;
   setQuality: (q: Quality) => void;
+  setLighting: (l: LightingPreset) => void;
 }
