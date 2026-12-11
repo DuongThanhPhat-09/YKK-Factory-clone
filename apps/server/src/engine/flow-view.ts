@@ -113,3 +113,27 @@ const storedItem = new Map(
   ),
 );
 const affectedBy = new Map(BUFFERS.map((b) => [b.id, dependents(b.id)]));
+
+/**
+ * Largest lot that enters or leaves a buffer at once. Over a short window the rates are only accurate to within
+ * one lot, so a smaller difference between them says nothing.
+ */
+const lotOf = new Map(
+  BUFFERS.map((b) => {
+    const lots = STAGES.flatMap((s) =>
+      s.recipes.flatMap((r) => [
+        ...(r.output === b.id ? [BATCH_QTY[s.id]!] : []),
+        ...r.inputs.filter((i) => i.buffer === b.id).map((i) => BATCH_QTY[s.id]! * i.perUnit),
+      ]),
+    );
+    const pallets = WAREHOUSES.flatMap((w) =>
+      w.items.flatMap((i) =>
+        (i.sink.kind === 'buffer' && i.sink.buffer === b.id) ||
+        (i.source.kind === 'buffer' && i.source.buffer === b.id)
+          ? [i.palletQty]
+          : [],
+      ),
+    );
+    return [b.id, Math.max(0, ...lots, ...pallets)] as const;
+  }),
+);
