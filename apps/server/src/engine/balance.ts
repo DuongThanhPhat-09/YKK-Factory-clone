@@ -192,4 +192,6 @@ function warehouseBalance(
   const m = e.machine(w.machineId);
   const all = machinesOf.get(w.id)!;
   const up = !isDown(m.status);
+  // What it hands out: line-side buffers it keeps stocked. Finished goods go to shipping instead.
+  const lines = w.items.flatMap((i) => (i.sink.kind === 'buffer' ? [i.sink.buffer] : []));
 }
