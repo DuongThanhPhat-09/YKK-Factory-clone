@@ -38,4 +38,5 @@ export function BatchBody({ id }: { id: string }) {
   const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
   const error = useTrace((s) => s.error);
   const live = useLive((s) => s.live?.flow.batches.find((b) => b.id === id) ?? null);
+  const trip = useLive((s) => s.live?.flow.transports.find((t) => t.batchId === id) ?? null);
 }
