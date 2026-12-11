@@ -259,4 +259,5 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
   const list = [...links.values()];
   for (const c of chunks([...new Set(list.map((x) => x.childId))]))
     await tx.batchLink.deleteMany({ where: { childId: { in: c } } });
+  for (const c of chunks(list)) await tx.batchLink.createMany({ data: c });
 }
