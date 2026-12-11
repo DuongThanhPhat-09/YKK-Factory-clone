@@ -134,3 +134,20 @@ model DowntimeEvent {
 
   @@index([startMinute])
 }
+
+model Alarm {
+  id             String  @id
+  code           String
+  machineId      String?
+  buildingId     String
+  departmentId   String
+  severity       String
+  description    String
+  status         String
+  simMinute      Float
+  acknowledgedAt Float?
+  resolvedAt     Float?
+
+  @@index([status])
+  @@index([simMinute])
+}
