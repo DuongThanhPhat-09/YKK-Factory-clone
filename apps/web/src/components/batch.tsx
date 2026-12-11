@@ -166,3 +166,11 @@ export function FlowFilters({ search = true }: { search?: boolean }) {
     </div>
   );
 }
+
+export const CATEGORY_LEGEND: [string, string][] = [
+  [CATEGORY.raw, 'Raw'],
+  [CATEGORY.intermediate, 'Intermediate'],
+  [CATEGORY.finished, 'Finished'],
+  [CATEGORY.waiting, 'Waiting'],
+  [CATEGORY.rejected, 'Rejected'],
+];
