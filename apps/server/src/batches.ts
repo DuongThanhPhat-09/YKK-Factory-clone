@@ -164,4 +164,5 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
       return { batch: active ? batchDto(active) : fromRow(r), level: level.get(r.id)! };
     });
   nodes.push({ batch, level: 0 });
+  nodes.sort((a, b) => a.level - b.level || a.batch.id.localeCompare(b.batch.id));
 }
