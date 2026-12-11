@@ -285,4 +285,10 @@ export function schedule(
     leave[i] = i === count - 1 ? EVER : arrive[i + 1]! - poses[i]!.next;
     k = w.back;
   }
+  // A point that cannot be waited at is reached just when it is left.
+  for (let i = count - 2; i > 0; i--)
+    if (poses[i]!.pass) {
+      arrive[i] = leave[i]!;
+      leave[i - 1] = arrive[i]! - poses[i - 1]!.next;
+    }
 }
