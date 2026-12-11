@@ -316,4 +316,5 @@ export interface EngineState {
   scenario: { id: string; name: string; endsAt: number } | null;
   /** Demand not yet shipped, per product. Negative: shipped ahead of demand. */
   owed: Record<string, number>;
+  shippedToday: number;
 }
