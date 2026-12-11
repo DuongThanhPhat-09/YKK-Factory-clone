@@ -342,5 +342,6 @@ export class SimulationEngine {
 
     let made = 0;
     let good = 0;
+    let budget = cap;
   }
 }
