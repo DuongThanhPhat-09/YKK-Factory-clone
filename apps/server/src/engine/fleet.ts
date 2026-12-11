@@ -456,5 +456,6 @@ export class Fleet {
     const before = now > this.clock ? v.steps.slice(0, k).filter((x) => x.t1 > this.clock) : [];
     const whole: Start = { steps: [...before, step], time: step.t1, ...this.endOf(b, step) };
     if (step.kind !== 'drive') return whole;
+    const end = step.knots.at(-1)![1];
   }
 }
