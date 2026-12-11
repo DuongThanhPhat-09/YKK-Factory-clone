@@ -530,4 +530,8 @@ export class Builder {
     }
     return this;
   }
+  /** Pressure gauge facing +z. */
+  gauge(pos: V3, r = 0.11): this {
+    this.cyl('metal', '#9aa5b1', r, 0.05, pos, 'z', 20);
+  }
 }
