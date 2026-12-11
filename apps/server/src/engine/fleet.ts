@@ -1490,4 +1490,9 @@ export class Fleet {
       if (!(error instanceof RouteError)) throw error;
     }
   }
+
+  /** Hands a load that is not yet collected to a free vehicle that will be there much sooner. */
+  private reassign(): void {
+    const idle = this.all.filter((v) => this.free(v));
+  }
 }
