@@ -281,4 +281,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('INSP-F1', 'Electrical', 'Inspection camera communication lost'), f('INSP-F2', 'Process', 'Inspection calibration check failed')],
     warning: w('INSP-W', 'temperature', 'Inspection illumination unit running hot'),
   },
+  sorter: {
+    label: 'Sorting Conveyor', size: [7.2, 3, 2.2], temp: [36, 52], vib: [1.8, 4], power: [1.5, 6], rel: [1900, 10], defect: 0.002,
+    faults: [f('SORT-F1', 'Jam / blockage', 'Sorting conveyor blockage'), f('SORT-F2', 'Electrical', 'Diverter actuator fault')],
+    warning: w('SORT-W', 'vibration', 'Conveyor drive vibration high'),
+  },
 };
