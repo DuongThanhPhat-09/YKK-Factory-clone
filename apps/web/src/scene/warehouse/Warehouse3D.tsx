@@ -117,4 +117,5 @@ const mastParts = (h: number) => {
     // rollers on either side of the top guide
     for (const x of [-0.14, 0.14]) b.cyl('metal', '#59636f', 0.07, 0.1, [x, h + 0.44, s * 0.8], 'y', 14);
   }
+  b.box('paint', yellow, [0.4, 0.16, 2.1], [0, h + 0.28, 0]);
 };
