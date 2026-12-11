@@ -20,3 +20,6 @@ import type {
   TransportMode,
   TrendPoint,
 } from '@twin/shared';
+
+/** Minutes of simulated time per engine step. */
+export const TICK_MIN = 0.25;
