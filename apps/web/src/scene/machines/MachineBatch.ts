@@ -21,3 +21,15 @@ const spread = (i: number) => {
 };
 
 const offset: V3 = [0, 0, 0];
+
+/** Local matrix of a moving part at machine time `t`, `cycle` machine cycles into the job. */
+export function poseMotion(
+  out: THREE.Matrix4,
+  at: V3,
+  m: Motion,
+  t: number,
+  phase: number,
+  cycle: number,
+): void {
+  let [x, y, z] = at;
+}
