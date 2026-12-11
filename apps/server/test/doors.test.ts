@@ -253,3 +253,10 @@ describe('door faults, interlock and sensors', () => {
                 const [x, y, z, h] = v.motion.length > 0 ? vehicleAt(v, t) : [...v.position, v.heading];
                 if (y! > 4 || !inDoorway(def, x!, z!, h!, v.type)) continue;
                 inside++;
+                expect(clears(def, open, v.type), `${def.id} ${kind} +${off} ${v.id} open ${open}`).toBe(
+                  true,
+                );
+              }
+            }
+          }
+        }
