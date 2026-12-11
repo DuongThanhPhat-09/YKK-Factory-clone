@@ -275,3 +275,9 @@ function Lift({ def }: { def: LiftDef }) {
 }
 
 export const Lifts = () => LIFTS.map((l) => <Lift key={l.buildingId} def={l} />);
+
+export function Bays({ floorId }: { floorId: string }) {
+  const parts = useMemo(() => bayParts(floorId), [floorId]);
+  useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts]);
+  return <Parts parts={parts} shadows={false} />;
+}
