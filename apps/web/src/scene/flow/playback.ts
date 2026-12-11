@@ -224,6 +224,8 @@ export class Playback {
    */
   liftPhase(x: number, z: number): RidePhase | null {
     const t = this.time;
+    for (const v of this.queue[0]?.moves ?? this.shown?.vehicles ?? []) {
+      const step = pieceAt(v.motion, t)?.step;
   /** Simulated time being shown. */
   get time(): number {
     const part = this.queue[0];
