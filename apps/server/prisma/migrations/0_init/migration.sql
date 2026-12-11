@@ -33,3 +33,11 @@ CREATE TABLE "Department" (
     "source" TEXT NOT NULL,
     CONSTRAINT "Department_floorId_fkey" FOREIGN KEY ("floorId") REFERENCES "Floor" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "ProductionLine" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "departmentId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    CONSTRAINT "ProductionLine_departmentId_fkey" FOREIGN KEY ("departmentId") REFERENCES "Department" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
