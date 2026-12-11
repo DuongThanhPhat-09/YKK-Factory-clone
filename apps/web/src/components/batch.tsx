@@ -24,3 +24,13 @@ export const FLOW_STATE: Record<FlowState, string> = {
   MAINTENANCE: 'Maintenance',
   OFFLINE: 'Offline',
 };
+
+export const BATCH_STATUS: Record<BatchStatus, { label: string; color: string }> = {
+  IN_STORAGE: { label: 'In storage', color: '#7486a2' },
+  WAITING: { label: 'Waiting', color: CATEGORY.waiting },
+  IN_TRANSIT: { label: 'In transit', color: CATEGORY.raw },
+  PROCESSING: { label: 'Processing', color: CATEGORY.intermediate },
+  COMPLETED: { label: 'Done', color: '#7486a2' },
+  REJECTED: { label: 'Rejected', color: CATEGORY.rejected },
+  BLOCKED: { label: 'Blocked', color: CATEGORY.waiting },
+};
