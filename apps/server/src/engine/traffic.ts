@@ -135,5 +135,8 @@ export class Timetable {
           v,
           list.filter((h) => !over(h)),
         );
+    this.cells.forEach((list, cell) => {
+      if (list.some(over)) this.cells[cell] = list.filter((h) => !over(h));
+    });
   }
 }
