@@ -798,4 +798,9 @@ export class Fleet {
     for (const [id, [n, held]] of floors)
       f.jam[id] = (f.jam[id] ?? 0) + (held / Math.max(4, n) - (f.jam[id] ?? 0)) * k;
   }
+
+  /** Loading and unloading that begins or ends by now. */
+  private work(v: VehicleRt): void {
+    if (v.steps.length === 0) return;
+  }
 }
