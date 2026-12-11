@@ -62,4 +62,6 @@ interface UiStore {
   /** Machine the camera looks at without opening its details. */
   focusId: string | null;
   dashboardScope: { type: string; id: string };
+
+  setModule: (m: ModuleId) => void;
 }
