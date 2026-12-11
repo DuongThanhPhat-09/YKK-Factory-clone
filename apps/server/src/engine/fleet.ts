@@ -160,3 +160,12 @@ export const newFleet = (): VehicleRt[] =>
     note: null,
     waited: 0,
   }));
+
+export const newLifts = (): LiftRt[] =>
+  LIFTS.map((l) => ({
+    buildingId: l.buildingId,
+    y: floorHeightOf(`${l.buildingId}-1`),
+    vehicle: null,
+    phase: 'IDLE',
+    use: 0,
+  }));
