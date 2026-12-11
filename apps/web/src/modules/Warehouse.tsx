@@ -50,4 +50,5 @@ export default function Warehouse() {
   const w = useLive((s) => s.live?.warehouses.find((x) => x.id === id));
   const status = useLive((s) => (w ? s.live?.machines[w.machineId]?.status : undefined));
   const selectDepartment = useUi((s) => s.selectDepartment);
+  const def = warehouseById.get(id)!;
 }
