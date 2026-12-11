@@ -662,5 +662,6 @@ export class FlowLedger {
       this.move(this.get(id), 'IN_TRANSIT', { slot });
       return id;
     }
+    const taken = this.take(item.source.buffer, item.palletQty, machineId);
   }
 }
