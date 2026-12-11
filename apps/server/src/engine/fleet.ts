@@ -1383,6 +1383,9 @@ export class Fleet {
       this.floor.query(i, slot, slot.from, (from, to, o) => {
         if (from < slot.to && to > slot.from) out.add(byIndex.get(o)!);
       });
+    return [...out];
+  }
+
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
