@@ -74,3 +74,4 @@ function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[
   return out;
 }
 const SMALL: readonly Surface[] = ['paint', 'dark'];
+const SMALL_VEHICLE: readonly Surface[] = ['paint', 'dark', 'metal', 'fabric'];
