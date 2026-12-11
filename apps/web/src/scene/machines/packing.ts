@@ -423,3 +423,8 @@ export function packer(): MachineModel {
     ],
   };
 }
+
+/** Print-and-apply labeller with a tamp head and a verification scanner. Cartons stop in front of the head. */
+export function labeler(): MachineModel {
+  const tx = 0.1;
+}
