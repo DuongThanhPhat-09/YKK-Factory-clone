@@ -465,5 +465,6 @@ export class Fleet {
       t = timesAt(step.knots, s)[0];
     }
     if (t >= step.t1 - b.ramp || (!atOnce && end - s < 0.3)) return whole;
+    const from = step.knots.findLastIndex((k) => k[0] < now - b.ramp);
   }
 }
