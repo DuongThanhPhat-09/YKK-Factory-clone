@@ -153,4 +153,9 @@ export class Stands {
     }
     return out;
   }
+  /** Where container `j` of those being moved to or from a stand is put down or picked up. */
+  spot(machineId: string, stands: number[], j: number): Point3 {
+    const at = this.next(machineId, stands) ?? { k: stands[0]!, i: STAND_CAPACITY - 1 };
+    return onStand(machineId, at.k, Math.min(STAND_CAPACITY - 1, at.i + j), this.places);
+  }
 }
