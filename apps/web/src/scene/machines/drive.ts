@@ -73,4 +73,22 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
   const live = useLive.getState().live;
   const fresh = now - d.at > STALE_MS;
   d.at = now;
+  if (live !== d.seen || fresh) {
+    const job = live?.flow.machines[id]?.job ?? null;
+    d.seen = live;
+    if (fresh || (job && job.id === d.job && job.progress < d.work - 1e-6)) {
+      d.target = job?.progress ?? 0;
+      d.rate = 0;
+      const moved = d.work !== d.target;
+      d.work = d.target;
+      d.job = job?.id ?? null;
+      return moved;
+    }
+    // The previous job is finished first, then the next one begins.
+    if (job?.id === d.job) d.target = job ? job.progress : d.target;
+    else d.target = (d.job ? 1 : 0) + (job?.progress ?? 0);
+    if (!d.job && job) d.work = 0;
+    d.job = job?.id ?? null;
+    d.rate = Math.max(0, d.target - d.work) / STEP;
+  }
 }
