@@ -118,4 +118,5 @@ const beamGeometry = new THREE.CylinderGeometry(0.018, 0.018, 2.6, 8).translate(
 /** Marks the selected batch, its past journey, and where what was made from it went. */
 function BatchFocus({ id }: { id: string }) {
   const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
+  const placements = useLive((s) => s.placements);
 }
