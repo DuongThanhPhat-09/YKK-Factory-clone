@@ -175,4 +175,21 @@ describe('presses on the machines', () => {
       expect(Math.hypot(x, z)).toBeCloseTo(0.85, 9);
     }
   });
+
+  it('keeps the bag under the gripper of the packer while it is carried', () => {
+    const model = machineModel('packer');
+    const [beam, gripper, bag] = model.moving.filter((m) => m.motion.kind === 'track') as MovingPart[];
+    for (const s of steps) {
+      const [a, b, c] = [beam!, gripper!, bag!].map((m) => pose(m, 0, s).pos.clone());
+      // The rod of the gripper stands in the carriage.
+      expect(b!.x).toBeCloseTo(a!.x, 9);
+      expect(b!.z).toBeCloseTo(a!.z, 9);
+      expect(b!.y + 1.54).toBeGreaterThan(a!.y);
+      if (s >= 0.16 && s <= 0.6) {
+        expect(c!.x).toBeCloseTo(b!.x, 9);
+        expect(c!.z).toBeCloseTo(b!.z, 9);
+        expect(b!.y - c!.y).toBeCloseTo(0.07, 9);
+      }
+    }
+  });
 });
