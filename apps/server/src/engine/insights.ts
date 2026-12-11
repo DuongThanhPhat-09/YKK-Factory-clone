@@ -229,4 +229,29 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       });
     }
   }
+
+  // 7. Warehouse congestion.
+  for (const w of live.warehouses) {
+    const fill = safeDiv(w.occupied, w.total);
+    const def = WAREHOUSES.find((x) => x.id === w.id)!;
+    if (w.queue >= 5 || fill > 0.92) {
+      add({
+        rule: 'warehouse',
+        title: `Congestion at ${def.name}`,
+        severity: w.queue >= 7 ? 'CRITICAL' : 'WARNING',
+        machineIds: [w.machineId],
+        departmentId: w.id,
+        evidence: [
+          `${w.queue} movements pending`,
+          `${w.occupied} of ${w.total} locations occupied (${pct(fill)})`,
+          `Crane status ${engine.machine(w.machineId).status}`,
+        ],
+        possibleCause:
+          engine.machine(w.machineId).status === 'RUNNING'
+            ? 'More movement requests than the crane can serve.'
+            : 'The storage crane is not available.',
+        suggestion: 'Recover the crane or reduce inbound movements.',
+      });
+    }
+  }
 }
