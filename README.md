@@ -287,3 +287,13 @@ curl -X POST http://127.0.0.1:4000/api/machines/WVG-01/actions -H "content-type:
 **Live feed:** `ws://127.0.0.1:4000/ws` sends one `{ "type": "snapshot", "data": … }` on connection, then `{ "type": "tick", "data": … }` as the simulation advances. The shape of `data` is `LiveState` in [types.ts](packages/shared/src/types.ts).
 
 There is no sign-in, so the server accepts connections from your own computer only. Do not expose it to a network.
+
+## Testing
+
+```bash
+npm test
+```
+
+360 automated tests cover the OEE maths, layout validation, routes and navigation, the simulation engine (including batches, vehicles, traffic between them, automatic doors and their faults, department balance, shortages, traceability, failures and scenarios), the REST API, the logic behind the 3D view (model sizes, press strokes and alignment, crane movements, animation following the server, where goods stand and travel, and camera positions, door states as shown and labels kept clear of panels) and the screens around it: navigation, the machine card, the door card, the KPIs, the toolbar, Material Flow and the simulation controls, run in a simulated browser (jsdom). The 3D picture itself is not tested automatically; check it with the tour above.
+
+On Windows, run the tests from a folder path that starts with a capital drive letter (`C:`). With `c:`, Vitest can fail with "Cannot read properties of undefined".
