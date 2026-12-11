@@ -32,4 +32,5 @@ export function poseMotion(
   cycle: number,
 ): void {
   let [x, y, z] = at;
+  let angle = 0;
 }
