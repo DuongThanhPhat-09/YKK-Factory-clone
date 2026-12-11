@@ -52,3 +52,5 @@ import {
 } from './state';
 import { FlowLedger, newFlow } from './flow';
 import { flowLive, takeSample } from './flow-view';
+
+const AMBIENT = 27;
