@@ -1009,5 +1009,6 @@ export class SimulationEngine {
         if (st === 'FAULT') this.restore(def);
         this.fault(def, 0, until, true);
       });
+    const add = (mod: Modifier) => s.mods.push(mod);
   }
 }
