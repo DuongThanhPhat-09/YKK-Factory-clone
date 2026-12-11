@@ -104,4 +104,8 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
   const onStages = (ids: string[]) => here.filter((m) => ids.includes(m.stageId));
   const producers = (buffer: string) =>
     onStages(STAGES.filter((s) => s.recipes.some((r) => r.output === buffer)).map((s) => s.id));
+  const consumers = (buffer: string) =>
+    onStages(
+      STAGES.filter((s) => s.recipes.some((r) => r.inputs.some((i) => i.buffer === buffer))).map((s) => s.id),
+    );
 }
