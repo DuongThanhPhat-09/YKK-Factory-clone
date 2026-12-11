@@ -72,4 +72,5 @@ function bench(b: Builder, x: number, z: number): void {
       [0.06, 0.3 + (k % 2) * 0.16, 0.03],
       [x - 0.85 + k * 0.2, 1.5, z - 0.39],
     );
+  b.box('dark', '#1b2129', [0.56, 0.36, 0.04], [x + 0.5, 1.3, z - 0.2]);
 }
