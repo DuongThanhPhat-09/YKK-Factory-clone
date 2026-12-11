@@ -77,3 +77,4 @@ const queue = (waiting: string[], job: FlowLive['machines'][string]['job'] = nul
   length: waiting.length,
   coverMin: 0,
 });
+const every = () => true;
