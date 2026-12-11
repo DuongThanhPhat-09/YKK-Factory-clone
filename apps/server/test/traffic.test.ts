@@ -509,6 +509,8 @@ describe('lifts', () => {
             });
     }
     expect(seen.size).toBeGreaterThanOrEqual(4);
+    for (const { type, path, heading } of seen.values()) {
+      const ph = liftPhases(path);
 });
 
 describe('who carries what', () => {
