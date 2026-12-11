@@ -503,5 +503,6 @@ export class FlowLedger {
         rejected,
         defectRate: rejected / job.qty,
       });
+    if (rejected <= 0) return;
   }
 }
