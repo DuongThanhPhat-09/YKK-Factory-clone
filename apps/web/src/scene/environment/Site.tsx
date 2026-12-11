@@ -139,4 +139,6 @@ function truckParts(color: string) {
   b.body(color, [2.5, 2.2, 2.3], [0, 1.9, -4.4], 0.2);
   b.box('dark', '#10151c', [2.3, 0.8, 0.1], [0, 2.4, -5.53]);
   b.box('dark', '#20262e', [2.2, 0.3, 11], [0, 0.85, -0.2]);
+  for (const z of [-4.4, 2.2, 3.4])
+    for (const x of [-1.1, 1.1]) b.cyl('dark', '#14181d', 0.5, 0.35, [x, 0.5, z], 'x', 18);
 }
