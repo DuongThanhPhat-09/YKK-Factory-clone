@@ -11,3 +11,11 @@
 import { CONTAINER, DECK_Y, VEHICLES, type VehicleType } from './vehicles';
 import { DOOR_HEIGHT, DOOR_WIDTH, type DoorDef, DOORS, FLOOR_Y, OUTWARD } from './nav';
 import type { BuildingId } from './types';
+import { smoothStep } from './motion';
+
+/** Rotation about y from a door's own frame to the scene. Checked by test: local +x lands on OUTWARD. */
+export const DOOR_ROTATION: Record<DoorDef['side'], number> = { east: 0, west: Math.PI, south: -Math.PI / 2 };
+
+/** A point given in a door's own frame, in the scene. */
+export function doorToScene(d: DoorDef, out: number, y: number, along: number): [number, number, number] {
+  const [ox, oz] = OUTWARD[d.side];
