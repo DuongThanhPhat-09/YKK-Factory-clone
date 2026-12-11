@@ -1223,5 +1223,19 @@ export class Fleet {
       for (const c of this.crossingsOf(v, step))
         if (c.door === d && c.enter > this.clock) enter = Math.min(enter, c.enter);
     const out: Start[] = [];
+    for (let k = 1; k <= LATER_TRIES; k++) {
+      const t = this.clock + ((enter - this.clock) * k) / (LATER_TRIES + 1);
+      // Only driving and turning on the spot until then: a load is taken, or a lift, as planned, or not at all.
+      if (v.steps.some((x) => x.t0 < t && x.t1 > this.clock && x.kind !== 'drive' && x.kind !== 'turn'))
+        break;
+      const start = this.startFor(v, true, t);
+      const last = start.steps.at(-1);
+      if (
+        last?.kind === 'drive' &&
+        this.crossingsOf(v, last).some((c) => c.door === d && c.enter <= start.time + 1e-9)
+      )
+        break;
+      out.push(start);
+    }
   }
 }
