@@ -436,5 +436,25 @@ export class SimulationEngine {
     for (const mod of s.mods) if (mod.kind === 'crane' && mod.warehouseId === w.id) slow *= mod.factor;
     let budget = dt / slow;
     let busy = 0;
+    while (budget > 1e-9) {
+      if (!rt.current) {
+        const next = this.warehouseCandidates(w, rt)[0];
+        if (!next) break;
+        this.startMove(w, rt, next.item, next.direction);
+      }
+      const task = rt.current!;
+      const used = Math.min(budget, task.remaining);
+      task.remaining -= used;
+      budget -= used;
+      busy += used;
+      if (task.remaining <= 1e-9) {
+        this.finishMove(w, rt);
+        good[w.machineId] = (good[w.machineId] ?? 0) + 1;
+        for (const c of [m.cur, m.day, m.tot]) {
+          c.total += 1;
+          c.good += 1;
+        }
+      }
+    }
   }
 }
