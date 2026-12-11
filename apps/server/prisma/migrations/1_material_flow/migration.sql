@@ -15,3 +15,18 @@ CREATE TABLE "ProcessStage" (
     "unit" TEXT NOT NULL,
     "isInspection" BOOLEAN NOT NULL DEFAULT false
 );
+
+-- CreateTable
+CREATE TABLE "BillOfMaterials" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "stageId" TEXT NOT NULL,
+    "productId" TEXT,
+    "inputType" TEXT NOT NULL,
+    "inputBuffer" TEXT NOT NULL,
+    "inputUnit" TEXT NOT NULL,
+    "perUnit" REAL NOT NULL,
+    "outputType" TEXT NOT NULL,
+    "outputBuffer" TEXT NOT NULL,
+    "outputUnit" TEXT NOT NULL,
+    "yield" REAL NOT NULL
+);
