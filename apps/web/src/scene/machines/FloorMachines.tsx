@@ -32,4 +32,8 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
   const departmentId = useUi((s) => s.departmentId);
   const lod = LOD[useUi((s) => s.quality)];
   const machines = useMemo(() => MACHINES.filter((m) => m.floorId === floor.id), [floor.id]);
+  const stores = useMemo(
+    () => WAREHOUSES.filter((w: WarehouseDef) => machineById.get(w.machineId)?.floorId === floor.id),
+    [floor.id],
+  );
 }
