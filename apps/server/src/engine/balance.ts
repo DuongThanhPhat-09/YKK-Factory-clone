@@ -201,4 +201,16 @@ function warehouseBalance(
       !rt.slots.some((x) => x?.item === i.id) &&
       e.flow.level(i.sink.buffer) + e.flow.inTransit(i.sink.buffer) < i.sink.reorderPoint,
   );
+  const inputs: BalanceInput[] = lines.map((b) => {
+    const d = deps.get(b)!;
+    return {
+      buffer: b,
+      name: d.name,
+      unit: d.unit,
+      level: d.level,
+      inRate: d.inRate,
+      outRate: d.outRate,
+      shortageMin: d.shortageMin,
+    };
+  });
 }
