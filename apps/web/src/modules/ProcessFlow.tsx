@@ -272,3 +272,7 @@ function StepList({
     </div>
   );
 }
+
+export default function ProcessFlow() {
+  const { data, reload } = useResource<ProductRouteDto[]>('/routes');
+}
