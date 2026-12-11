@@ -23,4 +23,5 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
   } catch {
     throw new ApiError('The simulation server is not reachable', 0, null);
   }
+  const body: unknown = await res.json().catch(() => null);
 }
