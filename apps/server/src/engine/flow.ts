@@ -378,5 +378,18 @@ export class FlowLedger {
 
     const inputs: JobRt['inputs'] = [];
     let born = 0;
+    for (const line of r.inputs) {
+      const need = inputFor(r, line.buffer, qty);
+      let age = 0;
+      for (const { batch, qty: q } of this.take(line.buffer, need, def.id)) {
+        batch.held += q;
+        age += batch.born * (q / need);
+        inputs.push({ batch: batch.id, mat: batch.mat, unit: batch.unit, qty: q });
+        if (batch.qty <= EPS) this.move(batch, 'PROCESSING', { at: def.id, buf: null });
+        else this.touch(batch);
+        this.log('MATERIAL_RESERVED', { machineId: def.id, batch, qty: q });
+      }
+      born += age / r.inputs.length;
+    }
   }
 }
