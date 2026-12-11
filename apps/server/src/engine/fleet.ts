@@ -1241,6 +1241,7 @@ export class Fleet {
         stopped: 0,
         unsafe: 0,
         held: 0,
+        released: 0,
       const pending = new Map<VehicleRt, Start>();
       for (const v of this.all) {
         const ahead = v.steps.some((step) =>
