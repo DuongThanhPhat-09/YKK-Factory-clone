@@ -314,3 +314,24 @@ describe('production jobs', () => {
     }
   });
 });
+
+describe('transport', () => {
+  it('takes time, then delivers to the stock it was sent to', () => {
+    const e = steady();
+    until(e, () => !!flow(e).transports.some((t) => t.mode === 'CART' && t.left > 1));
+    const tr = flow(e).transports.find((t) => t.mode === 'CART' && t.left > 1)!;
+    const batch = flow(e).batches[tr.batch]!;
+    expect(batch.status).toBe('IN_TRANSIT');
+    expect(flow(e).lots[batch.buf!]).not.toContain(batch.id);
+    const start = e.state.t;
+    e.drainEvents();
+    until(e, () => !flow(e).transports.includes(tr));
+    expect(e.state.t - start).toBeGreaterThan(0.5);
+    expect(e.state.t - start).toBeLessThan(15);
+    const done = e
+      .drainEvents()
+      .flow.filter((x) => x.type === 'TRANSPORT_COMPLETED' && x.batchId === batch.id);
+    expect(done).toHaveLength(1);
+    expect(done[0]!.machineId).toBe(tr.to);
+  });
+});
