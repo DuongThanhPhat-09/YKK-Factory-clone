@@ -152,4 +152,5 @@ function Balance({ list }: { list: BalanceLive[] }) {
 
 export default function Bottlenecks() {
   const list = useLive((s) => s.live?.flow.bottlenecks) ?? [];
+  const balance = useLive((s) => s.live?.flow.balance) ?? [];
 }
