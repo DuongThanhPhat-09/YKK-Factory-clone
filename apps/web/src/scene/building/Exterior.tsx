@@ -251,4 +251,8 @@ export function Exterior({ b }: { b: BuildingDef }) {
   const alarms = useLive((s) => s.live?.kpis.buildings[b.id]?.activeAlarms ?? 0);
   const [hover, setHover] = useState(false);
   const height = b.floors.length * b.floorHeight + 1.4;
+  const edges = useMemo(
+    () => new THREE.EdgesGeometry(new THREE.BoxGeometry(b.width + 1.6, height, b.depth + 1.6)),
+    [b, height],
+  );
 }
