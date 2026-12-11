@@ -651,3 +651,16 @@ export interface FlowStats {
   /** Share rejected at inspection over the last 60 minutes. */
   rejectRate: number;
 }
+
+export interface FlowEventDto {
+  id: string;
+  simMinute: number;
+  type: FlowEventType;
+  machineId: string | null;
+  batchId: string | null;
+  quantity: number | null;
+  unit: string | null;
+  /** Other batches involved. */
+  related: string[];
+  note: string | null;
+}
