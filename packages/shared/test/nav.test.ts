@@ -122,3 +122,13 @@ describe('vehicles and cargo', () => {
     }
   });
 });
+
+describe('ground navigation', () => {
+  it('keeps every route on the ground and clear of walls and machines', () => {
+    expect(pairs.length).toBeGreaterThan(50);
+    for (const [from, to] of pairs) {
+      const path = transportRoute(from, to).legs.flatMap((l) => l.path);
+      expect(checkPath(path), `${from} > ${to}`).toEqual([]);
+    }
+  });
+});
