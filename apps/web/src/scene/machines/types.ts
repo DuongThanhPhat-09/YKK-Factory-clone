@@ -48,3 +48,15 @@ export interface Flow {
   /** Moves one place per machine cycle instead. */
   stepped?: boolean;
 }
+
+export interface MachineModel {
+  fixed: Part[];
+  moving: MovingPart[];
+  flows: Flow[];
+  /** Where the status light stands. */
+  beacon: V3;
+  /** Machine cycles in one job, for models with presses and other parts that follow the job. */
+  cycles?: number;
+  /** Vertical indicator showing batch progress, if the machine has one. `pos` is its bottom. */
+  progress?: { pos: V3; height: number };
+}
