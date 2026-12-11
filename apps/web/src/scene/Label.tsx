@@ -192,4 +192,23 @@ export function LabelLayer() {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, []);
+
+  return (
+    <div ref={layer} className="pointer-events-none absolute inset-0 isolate overflow-hidden">
+      {Object.entries(labels).map(([id, l]) => (
+        <div
+          key={id}
+          data-label
+          ref={(el) => {
+            if (el) elements.set(id, el);
+            else elements.delete(id);
+          }}
+          className={`absolute top-0 left-0 transition-opacity duration-150 ${l.interactive ? 'pointer-events-auto' : ''}`}
+          style={{ zIndex: l.z, transform: 'translate(-200vw,0)' }}
+        >
+          {l.node}
+        </div>
+      ))}
+    </div>
+  );
 }
