@@ -26,3 +26,4 @@ import { noRaycast, Parts } from '../Parts';
  * the wall, in front of it, never through it.
  */
 const W = DOOR_WIDTH;
+const BASE = FLOOR_Y;
