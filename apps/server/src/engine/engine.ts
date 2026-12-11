@@ -745,5 +745,6 @@ export class SimulationEngine {
     const mode = p.faults[Math.min(p.faults.length - 1, Math.floor(Math.abs(pick) * p.faults.length))]!;
     m.fault = mode;
     m.until = until;
+    m.scenarioFault = scenario;
   }
 }
