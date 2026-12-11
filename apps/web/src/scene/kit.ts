@@ -395,5 +395,6 @@ export class Builder {
       }
       this.fine(() => this.box('metal', '#8f9aa6', [0.04, 0.04, width], [x, cy * 0.35, z]));
     }
+    return this;
   }
 }
