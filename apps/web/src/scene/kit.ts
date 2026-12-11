@@ -188,5 +188,6 @@ export class Builder {
     const uv: number[] = [];
     const normal: number[] = [];
     const w = new THREE.Vector3(across === 'x' ? width / 2 : 0, 0, across === 'z' ? width / 2 : 0);
+    let len = 0;
   }
 }
