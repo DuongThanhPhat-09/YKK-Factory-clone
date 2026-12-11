@@ -462,5 +462,10 @@ export class Builder {
   /** Finned electric motor. */
   motor(x: number, y: number, z: number, axis: Axis = 'x', scale = 1, color = '#2c5f93'): this {
     const k = scale;
+    const off = (o: number): V3 => [
+      x + (axis === 'x' ? o : 0),
+      y + (axis === 'y' ? o : 0),
+      z + (axis === 'z' ? o : 0),
+    ];
   }
 }
