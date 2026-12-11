@@ -198,4 +198,5 @@ describe('camera', () => {
 
 describe('material flow', () => {
   const net = buildNetwork(DEFAULT_ROUTES);
+  const hop = (from: string, to: string) => net.hops.filter((h) => h.from === from && h.to === to);
 });
