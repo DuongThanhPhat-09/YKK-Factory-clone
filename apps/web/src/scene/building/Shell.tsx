@@ -250,4 +250,14 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     },
     [mats],
   );
+
+  useFrame(({ camera }) => {
+    if (!root.current) return;
+    root.current.worldToLocal(eye.copy(camera.position));
+    const inside = [eye.z > -d / 2, eye.x > -w / 2, eye.x < w / 2, eye.z < d / 2];
+    sides.current.forEach((g, i) => {
+      if (g) g.visible = inside[i]!;
+    });
+    if (overhead.current) overhead.current.visible = eye.y < TRUSS_Y - 0.4;
+  });
 }
