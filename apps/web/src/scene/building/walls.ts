@@ -26,3 +26,4 @@ export function wallGeometry(
   const half = len / 2;
   const shape = new THREE.Shape();
   shape.moveTo(-half, 0);
+  for (const n of [...notches].sort((a, b) => a.at - b.at)) {
