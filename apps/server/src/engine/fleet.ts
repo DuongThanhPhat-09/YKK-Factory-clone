@@ -656,5 +656,6 @@ export class Fleet {
     const rise = Math.abs(y1 - y0);
     const rides = this.rides(id).filter((r) => r.v !== v);
     const on = rides.some((r) => r.step.t0 <= this.clock);
+    const empty = on ? 0 : (LIFT_MIN * Math.abs(lift.y - y0)) / rise;
   }
 }
