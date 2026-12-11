@@ -450,4 +450,5 @@ function DeliveryTruck() {
 
 export function Site() {
   const showFlow = useUi((s) => s.showFlow);
+  const inside = useUi((s) => s.entered !== null);
 }
