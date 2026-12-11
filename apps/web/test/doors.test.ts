@@ -227,3 +227,5 @@ describe('door clearance', () => {
       for (const open of OPENINGS) {
         const t = doorTravel(open);
         const c = doorClearance(d, open);
+        if (d.kind === 'SLIDING') {
+          const gap = 2 * (Math.abs(slidingLeafAt(1, t)) - SLIDE_LEAF / 2);
