@@ -1037,4 +1037,5 @@ export function planRoute(a: Place, b: Place, places?: PlacementMap, options: Ro
     options.heading === undefined
       ? undefined
       : (Math.round(options.heading / (Math.PI / 4)) & 7) * (Math.PI / 4);
+  const key = [id(a), id(b), heading?.toFixed(1) ?? '', closed, layoutKeys(places)].join('|');
 }
