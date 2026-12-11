@@ -664,3 +664,8 @@ export interface FlowEventDto {
   related: string[];
   note: string | null;
 }
+
+export interface FlowLive {
+  /** Batches outside the storage racks. */
+  batches: BatchDto[];
+}
