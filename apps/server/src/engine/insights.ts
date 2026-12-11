@@ -20,3 +20,13 @@ const sum = (list: Counters[]): Counters => {
   for (const x of list) addCounters(c, x);
   return c;
 };
+const oeeOf = (m: MachineDef, c: Counters) =>
+  aggregateOee([
+    {
+      plannedMin: c.planned,
+      operatingMin: c.operating,
+      idealCycleMin: 1 / m.idealRate,
+      totalCount: c.total,
+      goodCount: c.good,
+    },
+  ]).oee;
