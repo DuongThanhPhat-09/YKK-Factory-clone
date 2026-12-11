@@ -304,3 +304,18 @@ function Woodland() {
     />
   );
 }
+
+/** Grounds beyond the site. Fog blends them into the horizon. */
+function Surroundings() {
+  return (
+    <mesh
+      rotation={[-Math.PI / 2, 0, 0]}
+      position={[0, -0.06, 0]}
+      material={lawnMaterial}
+      raycast={noRaycast}
+      renderOrder={-1}
+    >
+      <planeGeometry args={[1400, 1400]} />
+    </mesh>
+  );
+}
