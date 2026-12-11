@@ -55,3 +55,13 @@ export interface Shown {
   /** At most two: one put down and the next picked up. */
   loads: Load[];
 }
+
+interface Part {
+  /** The message, or later news that came while it was played: the same moment, with nothing moved. */
+  flow: FlowLive;
+  samples: number;
+  /** The vehicles as the message told their moves, the doors their opening, and the time that covers. */
+  moves: VehicleLive[];
+  doors: DoorLive[];
+  window: FlowLive['window'];
+}
