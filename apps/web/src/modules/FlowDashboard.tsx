@@ -182,4 +182,12 @@ export default function FlowDashboard() {
   const [table, setTable] = useState(false);
   const { data, error } = useResource<FlowSample[]>(`/flow/history?range=${range}`, 5000);
   const latest = data?.at(-1);
+  const jobMin = useMemo(
+    () =>
+      MAKERS.flatMap((d) => {
+        const v = (data ?? []).flatMap((s) => s.jobMin[d.id] ?? []);
+        return v.length > 0 ? [{ name: d.short, value: v.reduce((a, b) => a + b, 0) / v.length }] : [];
+      }),
+    [data],
+  );
 }
