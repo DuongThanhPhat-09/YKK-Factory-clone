@@ -67,3 +67,5 @@ const MIN_THROTTLE = 0.35;
 
 /** Department whose output represents a building (and the site). */
 const HEADLINE_DEPARTMENT: Record<string, string> = { F1: 'SLD', F2: 'DYE', F3: 'PCK', site: 'PCK' };
+
+const machinesByStage = new Map<string, MachineDef[]>();
