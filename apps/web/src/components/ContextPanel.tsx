@@ -244,4 +244,5 @@ const KIND = { SLIDING: 'Sliding', ROLLING: 'Rolling shutter', SECTIONAL: 'Secti
 
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
   const b = buildingById.get(building)!;
+  const d = departmentId ? departmentById.get(departmentId)! : null;
 }
