@@ -329,4 +329,6 @@ function putCargo(
 ): void {
   // What was put down before this message stands there already.
   const n = c.unloading ? c.before : c.containers;
+  // Containers are the same either way round, so they never turn more than a quarter.
+  const yaw = ((((-m.heading + Math.PI / 2) % Math.PI) + Math.PI) % Math.PI) - Math.PI / 2;
 }
