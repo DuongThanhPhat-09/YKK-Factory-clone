@@ -10,3 +10,4 @@ const runtime = new Runtime(db, (message, error) => {
   console.error(message, error);
 });
 await seedStructure(db);
+await runtime.reset();
