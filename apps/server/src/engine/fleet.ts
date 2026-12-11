@@ -1860,4 +1860,15 @@ export class Fleet {
   get window(): { from: number; to: number } {
     return { from: this.pieces.size > 0 ? this.windowFrom : this.clock, to: this.clock };
   }
+
+  /** What a vehicle did since the last broadcast, as small as it can be told. */
+  private motion(v: VehicleRt): MotionPiece[] {
+    const list = this.pieces.get(v.id);
+    if (!list || (list.length === 1 && list[0]!.step === null)) return [];
+    const b = this.bodies.get(v.id)!;
+    return list.map((p, i): MotionPiece => {
+      const until = list[i + 1]?.from ?? this.clock;
+      return { from: round4(p.from), step: this.told(p, b, until) };
+    });
+  }
 }
