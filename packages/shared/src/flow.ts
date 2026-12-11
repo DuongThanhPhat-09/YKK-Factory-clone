@@ -684,4 +684,6 @@ export interface FlowLive {
   /** Supply and demand per department. */
   balance: BalanceLive[];
   stats: FlowStats;
+  /** The shipping truck: pallets loaded, and how far it has driven once it leaves. */
+  truck: { loaded: number; capacity: number; progress: number | null; totalMin: number };
 }
