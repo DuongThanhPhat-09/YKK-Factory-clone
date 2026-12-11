@@ -211,4 +211,15 @@ const poolMaterial = new THREE.ShaderMaterial({
 /** Lamp light on the ground at night. Cheaper than real lights, which would each be computed for every pixel. */
 function LightPools() {
   const ref = useRef<THREE.InstancedMesh>(null);
+  useEffect(() => {
+    const o = new THREE.Object3D();
+    o.rotation.x = -Math.PI / 2;
+    POOLS.forEach(([x, z, r], i) => {
+      o.position.set(x, 0.05, z);
+      o.scale.setScalar(r * 2);
+      o.updateMatrix();
+      ref.current!.setMatrixAt(i, o.matrix);
+    });
+    ref.current!.instanceMatrix.needsUpdate = true;
+  }, []);
 }
