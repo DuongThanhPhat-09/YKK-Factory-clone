@@ -249,4 +249,5 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
   const { enter, overview, setFloor } = useUi.getState();
   const k = useLive((s) => (d ? s.live?.kpis.departments[d.id] : s.live?.kpis.buildings[b.id]));
   const store = useLive((s) => (d ? s.live?.warehouses.find((w) => w.id === d.id) : undefined));
+  if (!k) return null;
 }
