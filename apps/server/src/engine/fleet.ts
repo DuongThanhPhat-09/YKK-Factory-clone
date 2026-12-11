@@ -1297,6 +1297,7 @@ export class Fleet {
           v.trip = null;
         }
       }
+      this.giveUp(v);
     };
   }
 }
