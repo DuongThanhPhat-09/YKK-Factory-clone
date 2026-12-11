@@ -382,4 +382,6 @@ export interface TransportLive {
   /** 0..1 */
   progress: number;
   totalMin: number;
+  /** Minutes of progress per simulated minute. 0 while it cannot move. */
+  pace: number;
 }
