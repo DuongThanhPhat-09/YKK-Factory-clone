@@ -205,4 +205,10 @@ export function roofParts(b: BuildingDef): Part[] {
     for (const i of range(Math.round(w / 2)))
       k.box('paint', '#878f96', [0.06, 0.1, d - 0.8], [-hw + 1 + i * 2, 0.49, 0]);
   });
+  for (const s of [-1, 1]) {
+    k.box('paint', PANEL, [w + 0.9, 1.0, 0.35], [0, 0.5, s * (hd + 0.25)]);
+    k.box('paint', PANEL, [0.35, 1.0, d + 0.9], [s * (hw + 0.25), 0.5, 0]);
+    k.box('metal', '#9aa5b1', [w + 1.0, 0.06, 0.45], [0, 1.02, s * (hd + 0.25)]);
+    k.box('metal', '#9aa5b1', [0.45, 0.06, d + 1.0], [s * (hw + 0.25), 1.02, 0]);
+  }
 }
