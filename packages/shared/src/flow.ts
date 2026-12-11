@@ -506,3 +506,15 @@ export interface LiftLive {
   /** Share of the time it was in use lately, 0..1. */
   use: number;
 }
+
+export interface JobLive {
+  id: string;
+  batchId: string;
+  material: MaterialType;
+  product: ProductId | null;
+  quantity: number;
+  progress: number;
+  rejected: number;
+  startedAt: number;
+  inputs: { batchId: string; material: MaterialType; quantity: number; unit: string }[];
+}
