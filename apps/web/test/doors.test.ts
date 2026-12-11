@@ -129,3 +129,9 @@ function area(g: THREE.BufferGeometry): number {
     const [a, b, c] = [0, 1, 2].map((k) => at(idx ? idx.getX(i + k) : i + k));
     sum += new THREE.Triangle(a, b, c).getArea();
   }
+  return sum;
+}
+
+describe('door leaves', () => {
+  it('sliding: two leaves that part from an overlap in the middle and leave the opening clear, at constant size', () => {
+    for (const side of [-1, 1] as const) {
