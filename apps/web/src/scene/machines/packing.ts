@@ -306,3 +306,12 @@ export function finishing(): MachineModel {
     ],
   };
 }
+
+/**
+ * Case packer: a gantry takes a bag from the rear belt, lifts it, and lowers it into the carton that has stopped in
+ * front of it. Beam, gripper and bag move on the same times, so the bag stays under the gripper.
+ */
+export function packer(): MachineModel {
+  /** Pick and place position, and the two belts. */
+  const gx = -0.18;
+}
