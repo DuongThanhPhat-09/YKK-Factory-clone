@@ -323,6 +323,15 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
         ))}
       </>
     );
+  return d.kind === 'ROLLING' ? (
+    <Copies parts={parts.slat} count={slats} meshes={copies} />
+  ) : (
+    <Copies parts={parts.section} count={SECTIONS} meshes={copies} />
+  );
+}
+
+/** Beacons inside and out, lit and blinking with the state the server gives. */
+function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
     const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
