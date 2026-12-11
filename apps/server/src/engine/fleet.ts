@@ -1603,4 +1603,9 @@ export class Fleet {
     const [x, y, z] = toWorld(bay(v.id));
     return Math.abs(v.pos[0] - x) < 0.5 && Math.abs(v.pos[2] - z) < 0.5 && Math.abs(v.pos[1] - y) < 1;
   }
+
+  /** Puts a vehicle where it is at this time. */
+  private place(v: VehicleRt): void {
+    v.speed = 0;
+  }
 }
