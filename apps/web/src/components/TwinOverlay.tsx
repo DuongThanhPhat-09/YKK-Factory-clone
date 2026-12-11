@@ -238,3 +238,8 @@ function Toolbar() {
     </div>
   );
 }
+
+/** Everything that floats over the 3D view. The view comes first: nothing here stays open unless it is wanted. */
+export function TwinOverlay() {
+  const [explorer, setExplorer] = useState(false);
+}
