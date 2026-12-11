@@ -223,3 +223,8 @@ function metalCalibrator(): MachineModel {
     flows: [],
   };
 }
+
+/** Vislon line: rotary cutters trim the runner, then the two sides are zipped together. */
+function vislonTrimmer(): MachineModel {
+  const z = 0.25;
+}
