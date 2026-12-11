@@ -65,4 +65,5 @@ function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.Buff
     }
   });
   const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
 }
