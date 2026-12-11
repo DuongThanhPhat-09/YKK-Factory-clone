@@ -36,4 +36,10 @@ describe('OEE', () => {
     ).toEqual({ availability: 0, performance: 0, quality: 0, oee: 0 });
     expect(aggregateOee([]).oee).toBe(0);
   });
+
+  it('aggregates machines with different units by planned time', () => {
+    const a = { plannedMin: 60, operatingMin: 60, idealCycleMin: 0.01, totalCount: 6000, goodCount: 6000 }; // OEE 1
+    const b = { plannedMin: 60, operatingMin: 30, idealCycleMin: 10, totalCount: 3, goodCount: 3 }; // OEE 0.5
+    expect(aggregateOee([a, b]).oee).toBeCloseTo(0.75);
+  });
 });
