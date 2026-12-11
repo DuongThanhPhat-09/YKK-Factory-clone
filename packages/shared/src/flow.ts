@@ -375,4 +375,6 @@ export interface TransportLive {
   material: MaterialType;
   product: ProductId | null;
   quantity: number;
+  /** Machine ids; "DOCK" for the shipping dock. */
+  from: string;
 }
