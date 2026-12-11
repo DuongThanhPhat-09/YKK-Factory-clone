@@ -1128,5 +1128,6 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
           : `Equipment leaves no way across the floor (${where})`,
       );
     }
+    line.push(...path.map((p) => worldOf(cur.floorId, p)));
   };
 }
