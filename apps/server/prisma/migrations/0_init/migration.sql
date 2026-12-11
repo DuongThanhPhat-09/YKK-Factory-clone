@@ -226,3 +226,7 @@ CREATE INDEX "Alarm_simMinute_idx" ON "Alarm"("simMinute");
 
 -- CreateIndex
 CREATE INDEX "MaintenanceTask_machineId_idx" ON "MaintenanceTask"("machineId");
+
+-- CreateIndex
+CREATE INDEX "WarehouseMovement_warehouseId_simMinute_idx" ON "WarehouseMovement"("warehouseId", "simMinute");
+
