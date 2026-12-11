@@ -423,5 +423,10 @@ export class Builder {
     const [cx, , cz] = pos;
     const t = 0.055;
     const posts = (along: number) => Math.max(1, Math.round(along / 1.5));
+    for (const z of [-1, 1]) {
+      const n = posts(w);
+      for (const i of range(n + 1))
+        this.box('metal', frame, [t, h, t], [cx - w / 2 + (w * i) / n, y0 + h / 2, cz + (z * d) / 2]);
+    }
   }
 }
