@@ -150,6 +150,12 @@ function motorHousing(b: Builder, d: DoorDef): void {
   for (const s of [-1, 1])
     b.cyl('dark', '#2b323b', 0.06, 0.7, [FACE - 0.05, H + TRACK_R + 0.32, s * 0.6], 'z', 12);
   b.box('metal', '#8e99a6', [FACE - x1, 0.05, 0.1], [(FACE + x1) / 2, y1 + 0.15, 0]);
+  b.motor(x1 - 0.2, y1 + 0.12, 0, 'x', 0.6);
+}
+
+/** Photo eyes inside and out, the radars that detect vehicles, bollards, and the control box with its cable. */
+function safetySensors(b: Builder, d: DoorDef): void {
+  const H = d.height;
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
       b.box(
         'glow',
