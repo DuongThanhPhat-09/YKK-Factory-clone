@@ -10,3 +10,5 @@ import { categoryColor } from '../scene/flow/where';
 import { useUi } from '../store/ui';
 import { quantityOf } from './batch';
 import { Button } from './ui';
+
+const COL = 196;
