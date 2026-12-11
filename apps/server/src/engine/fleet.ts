@@ -70,3 +70,5 @@ export const SUBSTEPS = 8;
 const PIVOT = 16;
 /** Minutes between one vehicle leaving a place and the next one getting there, at least twice this. */
 const GAP = 0.02;
+/** Air on either side of a vehicle. */
+const PAD = 0.05;
