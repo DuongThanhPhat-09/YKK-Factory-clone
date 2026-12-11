@@ -322,3 +322,11 @@ export async function loadSnapshot(db: Db): Promise<string | null> {
   const run = await db.simulationRun.findUnique({ where: { id: LIVE_RUN } });
   return run?.snapshot ?? null;
 }
+
+/**
+ * Makes the database agree with a restored engine after an unclean stop. Rows newer than the snapshot come from
+ * a future the engine is about to simulate again; open alarms and tasks the engine does not know are stale.
+ */
+export async function reconcile(db: Db, engine: SimulationEngine): Promise<void> {
+  const { t, alarms, tasks } = engine.state;
+}
