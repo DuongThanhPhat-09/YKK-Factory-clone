@@ -189,5 +189,6 @@ export class Playback {
       }
       if (this.queue.length === 0) this.at = 0;
     }
+    this.pose(dt);
   }
 }
