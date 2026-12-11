@@ -374,4 +374,8 @@ export class SimulationEngine {
     }
     return good;
   }
+
+  private explainIdle(def: MachineDef, stage: StageDef): void {
+    const m = this.machine(def.id);
+  }
 }
