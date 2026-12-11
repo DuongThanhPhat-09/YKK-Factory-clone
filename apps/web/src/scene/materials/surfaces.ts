@@ -179,3 +179,10 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
 
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
 export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
+
+/** Independent copy of a surface material, for parts that fade on their own. */
+export function cloneSurface(s: Surface): THREE.Material {
+  const m = MATERIALS[s].clone();
+  const p = MATERIALS[s].userData['patch'] as Patch | undefined;
+  return p ? patch(m, p) : m;
+}
