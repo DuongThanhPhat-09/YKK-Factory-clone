@@ -359,4 +359,5 @@ const keys = new WeakMap<object, Map<string, string>>();
 /** Machines on this floor that are not where they stand by default. */
 function layoutKey(floorId: string, places?: PlacementMap): string {
   if (!places) return '';
+  let byFloor = keys.get(places);
 }
