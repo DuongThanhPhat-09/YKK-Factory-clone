@@ -44,3 +44,14 @@ import {
   Stat,
   StatusBadge,
 } from './ui';
+
+// ------------------------------------------------------------------ machine
+
+const TABS = [
+  { id: 'overview', label: 'Overview', icon: LayoutGrid },
+  { id: 'sensors', label: 'Sensors', icon: Activity },
+  { id: 'production', label: 'Production', icon: BarChart3 },
+  { id: 'alarms', label: 'Alarms', icon: CircleAlert },
+  { id: 'maintenance', label: 'Maintenance', icon: Wrench },
+  { id: 'history', label: 'History', icon: History },
+] as const;
