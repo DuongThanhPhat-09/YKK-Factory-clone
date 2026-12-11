@@ -195,3 +195,12 @@ describe('maintenance', () => {
     expect(e.state.tasks[task.id]).toBeUndefined();
   });
 });
+
+describe('scenario lab', () => {
+  it('leaves the live engine untouched', () => {
+    const e = fresh();
+    const before = JSON.stringify(e.state);
+    compareScenario(e, 'weaving-failure', {});
+    expect(JSON.stringify(e.state)).toBe(before);
+  });
+});
