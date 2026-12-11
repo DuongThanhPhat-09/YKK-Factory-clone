@@ -120,3 +120,6 @@ function doorsIn(a: Area): number {
   }
   return bits;
 }
+
+export const newDoors = (): DoorRt[] =>
+  DOORS.map((d) => ({ id: d.id, open: 0, state: 'CLOSED', fault: false, vehicle: null, passes: [] }));
