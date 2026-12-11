@@ -196,3 +196,4 @@ const steamMaterial = new THREE.MeshBasicMaterial({
     c.fillRect(0, 0, 64, 64);
   }),
 });
+const obj = new THREE.Object3D();
