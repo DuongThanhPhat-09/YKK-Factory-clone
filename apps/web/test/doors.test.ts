@@ -78,3 +78,5 @@ describe('door walls', () => {
         const inv = m.clone().invert();
         const local = new THREE.Vector3(d.x, 0, d.z).applyMatrix4(inv);
         if (Math.abs(local.z) > 1e-6) return false;
+        // No triangle of the wall covers any point of the doorway.
+        const pos = geometry.attributes['position']!;
