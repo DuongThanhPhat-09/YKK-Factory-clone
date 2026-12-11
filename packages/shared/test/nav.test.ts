@@ -131,4 +131,17 @@ describe('ground navigation', () => {
       expect(checkPath(path), `${from} > ${to}`).toEqual([]);
     }
   });
+
+  it('starts and ends at the stops and has no gaps', () => {
+    for (const [from, to] of pairs) {
+      const { legs, length } = transportRoute(from, to);
+      const path = legs.flatMap((l) => l.path);
+      const near = (p: readonly number[], q: readonly number[]) =>
+        expect(Math.hypot(...p.map((v, i) => v - q[i]!))).toBeLessThan(0.01);
+      near(path[0]!, toWorld(stopPlace(from, 'out')));
+      near(path.at(-1)!, toWorld(stopPlace(to, 'in')));
+      legs.slice(1).forEach((l, i) => near(l.path[0]!, legs[i]!.path.at(-1)!));
+      expect(length).toBeCloseTo(pathLength(path), 1);
+    }
+  });
 });
