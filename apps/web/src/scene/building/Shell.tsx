@@ -133,4 +133,5 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
 function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
   const s = new Builder();
   const bays = Math.max(3, Math.round(w / 8));
+  const step = (w - 0.8) / bays;
 }
