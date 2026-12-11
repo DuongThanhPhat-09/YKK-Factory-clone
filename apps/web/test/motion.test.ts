@@ -524,3 +524,5 @@ describe('loom', () => {
           new THREE.Line3(a, b).closestPointToPoint(new THREE.Vector3(a.x, eye, WARP.eye), true, p);
           expect(Math.hypot(p.y - eye, p.z - WARP.eye), `${t} ${k}`).toBeLessThan(0.008);
         }
+        // The ends stay fixed at the lease rod and at the fell.
+        expect(place(back!, k, t, [0, 0, 0]).toArray()).toEqual(back!.at[k]);
