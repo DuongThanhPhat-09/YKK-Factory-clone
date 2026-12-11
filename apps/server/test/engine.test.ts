@@ -104,4 +104,22 @@ describe('failure and recovery', () => {
     expect(alarmsFor(e, 'WVG-01')[0]!.status).toBe('ACKNOWLEDGED');
     expect(() => e.acknowledgeAlarm(alarm.id)).toThrow(/already acknowledged/);
   });
+
+  it('recovery resumes output, resolves the alarm and closes downtime', () => {
+    const e = fresh();
+    e.failMachine('WVG-01');
+    e.runFor(10);
+    e.drainEvents();
+    e.recoverMachine('WVG-01');
+    const before = e.machine('WVG-01').tot.total;
+    e.runFor(3);
+    expect(e.machine('WVG-01').tot.total).toBeGreaterThan(before);
+    expect(alarmsFor(e, 'WVG-01').filter((a) => a.severity === 'CRITICAL')).toEqual([]);
+    const ev = e.drainEvents();
+    expect([...ev.alarms.values()].some((a) => a.machineId === 'WVG-01' && a.status === 'RESOLVED')).toBe(
+      true,
+    );
+    const closed = [...ev.downtime.values()].find((d) => d.machineId === 'WVG-01')!;
+    expect(closed.endMinute! - closed.startMinute).toBeCloseTo(10);
+  });
 });
