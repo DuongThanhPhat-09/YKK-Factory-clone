@@ -36,4 +36,5 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export function aggregateOee(inputs: readonly OeeInput[]): OeeResult {
   let planned = 0;
   let operating = 0;
+  let idealTotal = 0;
 }
