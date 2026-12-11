@@ -346,3 +346,8 @@ describe('door faults, interlock and sensors', () => {
         }
       });
     }
+    expect(checked).toBeGreaterThan(50);
+  });
+
+  it('never closes on a vehicle in the doorway', () => {
+    const e = fresh();
