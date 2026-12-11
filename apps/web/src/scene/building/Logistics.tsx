@@ -115,4 +115,5 @@ const GATE_LIFT = 2.2;
 export function shaftParts(front: readonly [number, number], above: number | null): Part[] {
   const b = new Builder();
   const height = above ?? CAGE + 1.4;
+  const h = LIFT_HALF + 0.1;
 }
