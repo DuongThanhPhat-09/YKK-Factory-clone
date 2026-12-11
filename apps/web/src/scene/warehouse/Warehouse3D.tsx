@@ -169,3 +169,4 @@ const palletGeometry = (() => {
   return b.build()[0]!.geometry;
 })();
 const loadMaterial = new THREE.MeshStandardMaterial({ roughness: 0.75, vertexColors: true });
+const matrix = new THREE.Matrix4();
