@@ -6,6 +6,7 @@ import { machineModel, type ModelType, variantOf } from '../src/scene/machines/i
 import { poseMotion } from '../src/scene/machines/MachineBatch';
 import { dialAngle, feedStep, PRESS, pressStroke, rollerSpeed, trackAt } from '../src/scene/machines/motion';
 import type { MovingPart, PressMotion } from '../src/scene/machines/types';
+import { loom, PICK_HZ, EYE_LAP, SHED_AMP, SHED_HZ, TAPE_SPEED, WARP } from '../src/scene/machines/weaving';
 import {
   BED_Y,
   craneAt,
