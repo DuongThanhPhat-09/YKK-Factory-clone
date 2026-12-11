@@ -176,7 +176,7 @@ describe('automatic doors', () => {
     expect(blocked.length).toBeGreaterThan(0);
     expect(doors(e)[k]!.state).toBe('FAULT');
 
-    e.setDoorFault(id, false);
+    e.setDoorFault(id, null);
     const back = e.state.flow.clock;
     e.runFor(15);
     expect(doors(e)[k]!.passes.filter((t) => t > back).length).toBeGreaterThan(0);
