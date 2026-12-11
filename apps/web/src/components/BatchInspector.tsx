@@ -43,4 +43,5 @@ export function BatchBody({ id }: { id: string }) {
     const at = live?.machineId ? s.live?.flow.machines[live.machineId]?.job : null;
     return at?.batchId === id ? at : null;
   });
+  const now = useLive((s) => s.live?.t ?? 0);
 }
