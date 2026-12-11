@@ -79,3 +79,8 @@ export function matches(
     (!f.search || b.id.includes(f.search.trim().toUpperCase()))
   );
 }
+
+// ------------------------------------------------------------------ stands
+
+/** Containers on one stand: along, across, and on top of each other. */
+const STACK = [2, 2, 4] as const;
