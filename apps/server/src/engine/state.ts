@@ -41,3 +41,13 @@ export interface Counters {
   good: number;
   energy: number;
 }
+
+export const newCounters = (): Counters => ({
+  planned: 0,
+  operating: 0,
+  downtime: 0,
+  idle: 0,
+  total: 0,
+  good: 0,
+  energy: 0,
+});
