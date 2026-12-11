@@ -78,4 +78,25 @@ export function Nav() {
   const module = useUi((s) => s.module);
   const setModule = useUi((s) => s.setModule);
   const current = sectionOf(module).id;
+  return (
+    <nav
+      aria-label="Main"
+      className="z-30 flex shrink-0 gap-1 border-t border-line bg-[#0b1220] px-1.5 py-1 md:w-[76px] md:flex-col md:border-t-0 md:border-r md:py-2"
+    >
+      {SECTIONS.map((s) =>
+        s.id === 'more' ? (
+          <More key={s.id} section={s} on={current === s.id} />
+        ) : (
+          <button
+            key={s.id}
+            aria-current={current === s.id ? 'page' : undefined}
+            onClick={() => setModule(s.pages[0]!.id)}
+            className={item(current === s.id)}
+          >
+            <s.icon size={20} aria-hidden /> {s.label}
+          </button>
+        ),
+      )}
+    </nav>
+  );
 }
