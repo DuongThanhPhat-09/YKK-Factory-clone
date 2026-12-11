@@ -73,3 +73,12 @@ for (const m of MACHINES) machinesByStage.set(m.stageId, [...(machinesByStage.ge
 const machinesByDept = new Map(
   DEPARTMENTS.map((d) => [d.id, MACHINES.filter((m) => m.departmentId === d.id)]),
 );
+
+export class SimulationError extends Error {
+  constructor(
+    message: string,
+    readonly statusCode = 400,
+  ) {
+    super(message);
+  }
+}
