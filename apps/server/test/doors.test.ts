@@ -213,3 +213,4 @@ describe('door faults, interlock and sensors', () => {
       for (let i = 0; i < 7; i++) e.step();
       e.setDoorFault('F2-E', kind);
       const door = () => doors(e)[k]!;
+      expect(door().fault).toBe(kind);
