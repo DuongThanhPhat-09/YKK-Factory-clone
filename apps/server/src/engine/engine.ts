@@ -177,4 +177,8 @@ export class SimulationEngine {
     };
     return new SimulationEngine(state as EngineState);
   }
+
+  static fromState(state: EngineState): SimulationEngine {
+    return new SimulationEngine(state);
+  }
 }
