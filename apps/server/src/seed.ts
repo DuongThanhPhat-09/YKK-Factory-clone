@@ -11,3 +11,9 @@ const runtime = new Runtime(db, (message, error) => {
 });
 await seedStructure(db);
 await runtime.reset();
+const [machines, records, alarms, movements] = await Promise.all([
+  db.machine.count(),
+  db.productionRecord.count(),
+  db.alarm.count(),
+  db.warehouseMovement.count(),
+]);
