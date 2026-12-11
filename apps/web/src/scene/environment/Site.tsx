@@ -363,4 +363,14 @@ function Trees() {
 function Cars() {
   const body = useRef<THREE.InstancedMesh>(null);
   const cabin = useRef<THREE.InstancedMesh>(null);
+  const cars = useMemo(() => {
+    const r = seeded(77);
+    const out: [number, number, string][] = [];
+    const colors = ['#c9d1d9', '#39424d', '#6c7783', '#7a2f35', '#2c4a73', '#e4e9ee'];
+    for (const x0 of [-72, 22])
+      for (let i = 0; i < 16; i++)
+        for (const z of [53.7, 67.7])
+          if (r() > 0.35) out.push([x0 + 1.55 + i * 3.1, z, colors[Math.floor(r() * colors.length)]!]);
+    return out;
+  }, []);
 }
