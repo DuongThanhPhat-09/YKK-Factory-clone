@@ -201,4 +201,47 @@ function Storage({ w }: { w: WarehouseDef }) {
   const shown = useRef({ slots: null as number[] | null, taken: -1, item: '' });
   const clock = useMemo(() => new CraneClock(), []);
   const pose = useMemo(newPose, []);
+
+  useFrame((_, rawDt) => {
+    const [l, p] = [loads.current, pallets.current];
+    const live = useLive.getState().live?.warehouses.find((x) => x.id === w.id);
+    if (!l || !p || !live || !mast.current || !carriage.current || !stage.current || !blades.current) return;
+    const status = statusOf(w.machineId);
+    clock.advance(live, Math.min(rawDt, 0.1), simRunning() && !STOPPED.has(status));
+    const move = clock.move;
+    if (move) craneAt(w, move, clock.p, pose);
+
+    mast.current.position.z = pose.z;
+    carriage.current.position.y = pose.y;
+    stage.current.position.x = pose.x / 2;
+    blades.current.position.x = pose.x;
+
+    // The pallet under way is drawn on its own, so its slot is empty until it has been put there.
+    const s = shown.current;
+    const moving = move !== null && clock.p < 1;
+    const taken = moving ? move.slot : -1;
+    if (live.slots !== s.slots || taken !== s.taken) {
+      live.slots.forEach((v, i) => {
+        const item = i === taken ? undefined : w.items[v];
+        const at = slotPosition(w, i);
+        const m = item ? matrix.makeTranslation(at.x, at.y, at.z) : HIDDEN;
+        l.setMatrixAt(i, m);
+        p.setMatrixAt(i, m);
+        l.setColorAt(i, loadColor(item?.color ?? '#000000'));
+      });
+      s.slots = live.slots;
+      s.taken = taken;
+      if (l.instanceColor) l.instanceColor.needsUpdate = true;
+    }
+    const m = moving ? matrix.makeTranslation(...pose.load) : HIDDEN;
+    l.setMatrixAt(n, m);
+    p.setMatrixAt(n, m);
+    if (move && move.itemId !== s.item) {
+      s.item = move.itemId ?? '';
+      l.setColorAt(n, loadColor(w.items.find((i) => i.id === s.item)?.color ?? '#888888'));
+      if (l.instanceColor) l.instanceColor.needsUpdate = true;
+    }
+    l.instanceMatrix.needsUpdate = true;
+    p.instanceMatrix.needsUpdate = true;
+  });
 }
