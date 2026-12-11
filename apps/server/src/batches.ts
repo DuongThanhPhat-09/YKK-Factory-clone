@@ -155,4 +155,5 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
   ]);
   const level = new Map<string, number>([[key, 0]]);
   for (const [x, n] of back.levels) level.set(x, -n);
+  for (const [x, n] of forward.levels) if (!level.has(x)) level.set(x, n);
 }
