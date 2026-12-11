@@ -117,3 +117,5 @@ const perProduct = (
 });
 
 const CHAIN_BUFFER: Record<ProductId, string> = { coil: 'col-line', vislon: 'vis-line', metal: 'met-line' };
+/** Metres of chain per zipper (illustrative). */
+export const CHAIN_PER_ZIPPER = 0.25;
