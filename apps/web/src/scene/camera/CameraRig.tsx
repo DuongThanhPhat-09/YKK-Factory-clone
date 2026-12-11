@@ -74,4 +74,16 @@ export function CameraRig() {
     c.normalizeRotations();
     void c.setLookAt(...v, !still());
   }, [tick, closeUp, camera]);
+
+  return (
+    <CameraControls
+      ref={ref}
+      makeDefault
+      draggingSmoothTime={0.12}
+      minDistance={entered ? 2.6 : 6}
+      maxDistance={entered ? 110 : 380}
+      maxPolarAngle={1.5}
+      dollySpeed={0.6}
+    />
+  );
 }
