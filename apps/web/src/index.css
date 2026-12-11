@@ -49,3 +49,7 @@ textarea {
   scrollbar-width: thin;
   scrollbar-color: #2b3a55 transparent;
 }
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
