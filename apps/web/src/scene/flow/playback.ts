@@ -258,3 +258,8 @@ export class Playback {
     this.shown = this.latest = null;
   }
 }
+
+/** Whether a message goes on from where the one before it ended. */
+function follows(last: FlowLive, flow: FlowLive): boolean {
+  if (last.vehicles.length !== flow.vehicles.length) return false;
+}
