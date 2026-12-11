@@ -131,3 +131,9 @@ CREATE TABLE "MaterialInventory" (
     "batches" INTEGER NOT NULL,
     "simMinute" REAL NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "FlowSample" (
+    "simMinute" REAL NOT NULL PRIMARY KEY,
+    "data" TEXT NOT NULL
+);
