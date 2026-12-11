@@ -160,5 +160,8 @@ export class StatusMarkers {
     const { def, beacon } = this.items[i]!;
     const base = this.base[i]!;
     const off = status === 'OFFLINE' ? 0 : 1;
+    m.makeScale(off, off, off)
+      .setPosition(beacon[0], beacon[1] + 0.08 + LENS[status] * 0.13, beacon[2])
+      .premultiply(base);
   }
 }
