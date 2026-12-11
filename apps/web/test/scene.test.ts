@@ -155,3 +155,20 @@ describe('machine animation', () => {
     expect(run(d, 5)).toBe(0);
   });
 });
+
+describe('camera', () => {
+  it('never stands inside a machine or below the floor', () => {
+    for (const m of MACHINES)
+      for (const closeUp of [false, true]) {
+        const v = machineView(m.id, {}, closeUp);
+        expect(v.every(Number.isFinite), m.id).toBe(true);
+        expect(v[1], m.id).toBeGreaterThan(1);
+        for (const o of MACHINES.filter((x) => x.floorId === m.floorId && x.type !== 'asrs')) {
+          const r = footprintRect({ machineId: o.id, x: o.x, z: o.z, rotation: o.rotation });
+          const inside =
+            v[0] > r.x0 && v[0] < r.x1 && v[2] > r.z0 && v[2] < r.z1 && v[1] < PROFILES[o.type].height;
+          expect(inside, `${m.id} camera inside ${o.id}`).toBe(false);
+        }
+      }
+  });
+});
