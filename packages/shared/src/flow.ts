@@ -280,4 +280,5 @@ export function dependents(buffer: string): string[] {
 export function stagesAfter(buffer: string): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
+  let layer = [buffer];
 }
