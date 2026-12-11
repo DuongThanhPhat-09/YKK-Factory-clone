@@ -133,4 +133,21 @@ function Legend() {
     for (const m of Object.values(s.live?.machines ?? {})) c[m.status] = (c[m.status] ?? 0) + 1;
     return MACHINE_STATUSES.map((x) => c[x] ?? 0).join();
   }).split(',');
+  return (
+    <ul
+      aria-label="Machines by status"
+      data-occluder
+      className="glass pointer-events-auto hidden items-center gap-2.5 rounded-xl px-3 py-2 text-xs lg:flex"
+    >
+      {MACHINE_STATUSES.map((s, i) => (
+        <li key={s} className={counts[i] === '0' ? 'opacity-45' : ''}>
+          <Tip label={STATUS[s].label}>
+            <span className="tnum flex items-center gap-1">
+              <StatusIcon status={s} size={13} /> {counts[i]}
+            </span>
+          </Tip>
+        </li>
+      ))}
+    </ul>
+  );
 }
