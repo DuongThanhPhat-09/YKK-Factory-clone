@@ -94,3 +94,5 @@ describe('door walls', () => {
           }
         return true;
       });
+      expect(hit, d.id).toHaveLength(1);
+    }
