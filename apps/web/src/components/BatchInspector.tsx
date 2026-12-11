@@ -58,4 +58,5 @@ export function BatchBody({ id }: { id: string }) {
         .map((n) => stageName(n.batch.stage)),
     ),
   ];
+  const progress = trip?.progress ?? job?.progress ?? null;
 }
