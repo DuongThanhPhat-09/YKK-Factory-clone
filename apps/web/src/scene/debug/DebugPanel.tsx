@@ -93,6 +93,7 @@ function DoorRows() {
           max={100}
           step={25}
           disabled={!doorHold}
+          value={Math.round((doorHold?.open ?? 0) * 100)}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
