@@ -1369,6 +1369,7 @@ export class Fleet {
       return false;
     }
     this.giveUp(v);
+    this.hold(v);
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
