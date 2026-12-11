@@ -41,4 +41,15 @@ describe('labels', () => {
     const again = placeLabels([label('far', 100, 100, 0, 50), label('near', 120, 105, 0, 5)], []);
     expect([...again]).toEqual(['near']);
   });
+
+  it('keep a small gap between those that show, and decide the same way every time', () => {
+    const a = label('a', 100, 100);
+    const touching = label('b', 100 + 80 + LABEL_GAP - 1, 100);
+    const apart = label('c', 100, 100 + 20 + LABEL_GAP + 1);
+    expect([...placeLabels([a, touching, apart], [])].sort()).toEqual(['a', 'c']);
+    const list = Array.from({ length: 40 }, (_, i) =>
+      label(`m${i}`, (i * 37) % 700, (i * 53) % 400, i % 3, i),
+    );
+    expect([...placeLabels(list, [])]).toEqual([...placeLabels([...list].reverse(), [])]);
+  });
 });
