@@ -344,4 +344,8 @@ export class Builder {
     this.cone('paint', '#3f6f8f', r * 0.28, r * 0.34, h + 0.08, pos, 8);
     return this;
   }
+  /** Belt conveyor along x with a belt that moves. `y` is the carrying surface. */
+  conveyor(x0: number, x1: number, z: number, y: number, width: number, color = '#2b323b'): this {
+    const r = 0.06;
+  }
 }
