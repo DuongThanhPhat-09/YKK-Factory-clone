@@ -145,4 +145,8 @@ export async function analytics(
   const output = sumBy(series, (p) => p.output);
   const target = targetRate * span;
   const oee = aggregateOee(rows.filter(producing).map(oeeInput));
+  const statusCounts = Object.fromEntries(MACHINE_STATUSES.map((s) => [s, 0])) as Record<
+    MachineStatus,
+    number
+  >;
 }
