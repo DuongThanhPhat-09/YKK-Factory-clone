@@ -116,4 +116,6 @@ export async function analytics(
            SUM(totalCount) AS total, SUM(goodCount) AS good, SUM(energyKwh) AS energy
     FROM ProductionRecord WHERE simMinute > ${from} AND simMinute <= ${end}
     GROUP BY slot, machineId`;
+
+  const ids = new Set(scope.machines.map((m) => m.id));
 }
