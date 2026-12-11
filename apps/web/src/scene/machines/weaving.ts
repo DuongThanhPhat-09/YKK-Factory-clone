@@ -105,6 +105,7 @@ export function loom(): MachineModel {
       for (const dy of [-0.025, 0.025])
         b.rod('metal', CHROME, 0.012, [-1.9, WARP.y + dy, WARP.lease], [1.9, WARP.y + dy, WARP.lease]);
       for (const s of [-1, 1])
+        b.box('paint', PAINT.slate, [0.06, 0.16, 0.08], [s * 1.92, WARP.y, WARP.lease]);
 
       // ---- one weaving head per tape
       for (const x of lanes) {
