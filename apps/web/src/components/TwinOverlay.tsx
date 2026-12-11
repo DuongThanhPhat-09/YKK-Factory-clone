@@ -162,4 +162,5 @@ const FLOORS = BUILDINGS.flatMap((b) =>
 
 function Toolbar() {
   const ui = useUi();
+  const { preset, entered, building, floorId, showShell, showFlow, showBottlenecks, showLabels } = ui;
 }
