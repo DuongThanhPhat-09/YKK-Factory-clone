@@ -60,4 +60,9 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   const asrs = m.type === 'asrs';
   const r = (asrs ? 25 : Math.max(7, Math.hypot(w, d) * 1.18 + h * 0.55)) * (closeUp ? 0.62 : 1);
   const target = [p.x, h * (asrs ? 0.3 : 0.42), p.z] as const;
+
+  const others: Obstacle[] = MACHINES.filter((x) => x.floorId === m.floorId && x.id !== id).map((x) => {
+    const q = placements[x.id] ?? { machineId: x.id, x: x.x, z: x.z, rotation: x.rotation };
+    return { ...footprintRect(q), h: PROFILES[x.type].height + 0.4 };
+  });
 }
