@@ -236,3 +236,11 @@ describe('door clearance', () => {
           expect(c.width).toBe(DOOR_WIDTH);
         } else {
           expect(c.height).toBeLessThanOrEqual(sectionalPoses(t, d.height)[0]!.y + 1e-9);
+          expect(c.width).toBe(DOOR_WIDTH);
+        }
+      }
+  });
+
+  it('asks for room either side of a vehicle and above its load', () => {
+    for (const type of VEHICLE_TYPE_IDS) {
+      const c = clearanceFor(type);
