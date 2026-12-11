@@ -436,4 +436,16 @@ export async function buildApp(
       return parseRoute(row);
     },
   );
+  app.delete<{ Params: Params }>('/api/routes/:id', async (req) => {
+    const base = DEFAULT_ROUTES.find((r) => r.id === req.params.id);
+    if (!base) throw new SimulationError('Unknown route', 404);
+    const row = await db.productRoute.update({
+      where: { id: base.id },
+      data: {
+        isCustom: false,
+        definition: JSON.stringify({ streams: base.streams, tail: base.tail, color: base.color }),
+      },
+    });
+    return parseRoute(row);
+  });
 }
