@@ -219,5 +219,20 @@ export class MachineBatch {
     const step = feedStep(phaseOf(cycle));
     // Wrapped to keep shader precision on long runs.
     this.scroll.array[i] = t % 900;
+    for (const { part, meshes } of this.moving) {
+      const n = part.at.length;
+      for (let k = 0; k < n; k++) {
+        poseMotion(
+          local,
+          part.at[k]!,
+          part.motion,
+          t * (1 + part.jitter * spread(k)),
+          part.stagger * k,
+          cycle,
+        );
+        world.multiplyMatrices(base, local);
+        for (const m of meshes) m.setMatrixAt(i * n + k, world);
+      }
+    }
   }
 }
