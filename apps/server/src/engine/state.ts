@@ -257,7 +257,8 @@ export interface DoorRt {
   /** How far open, 0..1. */
   open: number;
   state: DoorState;
-  /** Out of service, as simulated from the door card. */
+  /** Out of service, as simulated from the door card: which fault. Saved states from before V3.4 hold true or false. */
+  fault: DoorFault | null;
   fault: boolean;
   vehicle: string | null;
   /** Fleet clock times at which vehicles left the doorway, over the last hour. */
