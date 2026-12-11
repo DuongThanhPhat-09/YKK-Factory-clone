@@ -256,4 +256,6 @@ export class Fleet {
   private crossings: (Crossing & { v: VehicleRt })[] = [];
   /** Vehicles that stand in a doorway, by door. */
   private standing_ = new Map<number, string>();
+  /** Door openings since the last broadcast: t, open, ... */
+  private readonly doorTrail = new Map<number, number[]>();
 }
