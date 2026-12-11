@@ -501,5 +501,6 @@ export class Fleet {
     b: Body = this.bodies.get(v.id)!,
   ): StepRt[] | null {
     const poses: Pose[] = [];
+    const make: ((t: { arrive: number[]; leave: number[] }) => StepRt[])[] = [];
   }
 }
