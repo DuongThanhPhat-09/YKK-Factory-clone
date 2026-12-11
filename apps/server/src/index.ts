@@ -34,3 +34,4 @@ const shutdown = async () => {
   await db.$disconnect();
   process.exit(0);
 };
+process.on('SIGINT', () => void shutdown());
