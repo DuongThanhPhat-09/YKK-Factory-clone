@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { useUi } from '../../store/ui';
+import { useDebug } from '../debug/store';
 import { playback } from '../flow/FlowGoods';
 import { Builder, type Part, range } from '../kit';
 import { castsShadow, MATERIALS } from '../materials/surfaces';
