@@ -299,4 +299,5 @@ function finish(
           ? `${first.name} has run out.`
           : `${first.name} runs out in about ${Math.max(1, Math.round(shortageMin))} min at present rates.`;
   }
+  const r2 = (n: number) => Math.round(n * 100) / 100;
 }
