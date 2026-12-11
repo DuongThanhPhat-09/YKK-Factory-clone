@@ -741,5 +741,6 @@ export class SimulationEngine {
 
   private fault(def: MachineDef, pick: number, until: number | null, scenario = false): void {
     const m = this.machine(def.id);
+    const p = PROFILES[def.type];
   }
 }
