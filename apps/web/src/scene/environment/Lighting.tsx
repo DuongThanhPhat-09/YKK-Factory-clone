@@ -34,4 +34,5 @@ export function Lighting() {
   const quality = useUi((s) => s.quality);
   const preset = useUi((s) => s.lighting);
   const entered = useUi((s) => s.entered);
+  const floorId = useUi((s) => s.floorId);
 }
