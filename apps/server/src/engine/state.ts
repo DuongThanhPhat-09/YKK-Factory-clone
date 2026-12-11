@@ -273,4 +273,5 @@ export interface FlowRt {
   lots: Record<string, string[]>;
   jobs: Record<string, JobRt>;
   transports: TransportRt[];
+  vehicles: VehicleRt[];
 }
