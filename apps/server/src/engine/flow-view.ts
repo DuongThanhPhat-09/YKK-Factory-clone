@@ -379,4 +379,5 @@ export function flowStats(e: SimulationEngine, deps: readonly DependencyLive[]):
 
 export function queueLive(e: SimulationEngine, machineId: string): QueueLive {
   const m = e.machine(machineId);
+  const job = e.flow.job(machineId);
 }
