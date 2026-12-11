@@ -49,4 +49,5 @@ export const BUFFERS: BufferDef[] = [
   buf('greige-rolled', 'Collected tape', 'm', 2600),
   buf('greige-ok', 'Inspected tape', 'm', 3000),
   buf('dyed', 'Dyed tape', 'm', 2600),
+  buf('dried', 'Dried tape', 'm', 2400),
 ];
