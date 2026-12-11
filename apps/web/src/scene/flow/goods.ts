@@ -60,4 +60,5 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     }
   },
   WOVEN_TAPE: (b) => rolls(b, '#8a6a44', '#eee6d2'),
+  DYED_TAPE: (b) => rolls(b, '#4d5b6b', '#ffffff'),
 };
