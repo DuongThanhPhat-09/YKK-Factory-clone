@@ -357,4 +357,12 @@ describe('3D toolbar', () => {
       expect(ui().quality).toBe(id);
     }
   });
+
+  it('a menu closes with Escape, without dropping the selection', () => {
+    act(() => ui().selectMachine('WVG-03'));
+    click(button('Lighting', bar()));
+    press('Escape', button('Night', bar()));
+    expect(buttons(bar()).map(nameOf)).not.toContain('Night');
+    expect(ui().machineId).toBe('WVG-03');
+  });
 });
