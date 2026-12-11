@@ -11,3 +11,4 @@ beforeAll(() => {
   warm.drainEvents();
 });
 const fresh = () => warm.clone();
+const of = (e: SimulationEngine, id: string) => flowLive(e).balance.find((b) => b.departmentId === id)!;
