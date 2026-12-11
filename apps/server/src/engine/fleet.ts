@@ -1906,5 +1906,6 @@ export class Fleet {
     let i1 = knots.length - 1;
     while (i1 > i0 && knots[i1 - 1]![0] >= tb) i1--;
     const part = knots.slice(i0, i1 + 1);
+    const s0 = Math.max(0, part[0]![1] - b.axle - 0.6);
   }
 }
