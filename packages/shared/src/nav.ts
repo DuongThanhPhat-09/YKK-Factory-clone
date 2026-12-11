@@ -661,4 +661,6 @@ function search(
   const X = (id: number) => cols[id % nx]!.at;
   const Z = (id: number) => rows[Math.floor(id / nx)]!.at;
   const allowed = plan.zones.map((q) => ends.some(([x, z]) => holds(q.rect, x, z)));
+  // A vehicle that has to make room may wait in any zone but the front of a lift.
+  const enter = (k: number) => k < 0 || allowed[k]!;
 }
