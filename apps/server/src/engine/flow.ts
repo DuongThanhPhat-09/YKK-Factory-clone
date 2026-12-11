@@ -243,5 +243,6 @@ export class FlowLedger {
       related: x.related ?? [],
       note: x.note ?? null,
     };
+    this.f.recent.unshift(e);
   }
 }
