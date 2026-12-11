@@ -17,3 +17,4 @@ import {
   FLOOR_Y,
   OUTWARD,
   SLIDE_LEAF,
+  VEHICLE_TYPE_IDS,
