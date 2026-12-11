@@ -90,3 +90,22 @@ interface TimeProps<T extends { t: number }> {
   limit?: { y: number; label: string };
   time?: (v: number) => string;
 }
+
+/** Line or area over simulated time, with crosshair tooltip. One y-axis only. */
+export function TimeChart<T extends { t: number }>({
+  data,
+  series,
+  height = 200,
+  format = (v) => num(v),
+  area,
+  domain = [0, 'auto'],
+  limit,
+  time = formatSimTime,
+}: TimeProps<T>) {
+  if (data.length < 2)
+    return (
+      <div className="grid place-items-center text-xs text-ink-3" style={{ height }}>
+        Collecting data…
+      </div>
+    );
+}
