@@ -44,3 +44,12 @@ export interface CranePose {
   /** The pallet has been put down where it was going. */
   placed: boolean;
 }
+
+export const newPose = (): CranePose => ({
+  z: 0,
+  y: BASE,
+  x: 0,
+  load: [0, 0, 0],
+  carrying: false,
+  placed: false,
+});
