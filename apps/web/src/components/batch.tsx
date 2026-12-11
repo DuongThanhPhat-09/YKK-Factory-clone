@@ -50,3 +50,5 @@ export const EVENT_LABEL: Record<FlowEventType, string> = {
   INVENTORY_SHORTAGE: 'Inventory shortage',
   TRANSPORT_BLOCKED: 'Transport blocked',
 };
+
+export const productName = (id: string | null) => PRODUCTS.find((p) => p.id === id)?.name ?? 'All';
