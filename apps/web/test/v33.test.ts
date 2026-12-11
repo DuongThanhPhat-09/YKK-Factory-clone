@@ -26,4 +26,19 @@ describe('labels', () => {
     );
     expect([...shown]).toEqual(['clear']);
   });
+
+  it('never overlap: the more important one stays, then the nearer one', () => {
+    const shown = placeLabels(
+      [
+        label('far', 100, 100, 0, 50),
+        label('near', 120, 105, 0, 5),
+        label('fault', 140, 110, 2, 80),
+        label('alone', 600, 400),
+      ],
+      [],
+    );
+    expect([...shown].sort()).toEqual(['alone', 'fault']);
+    const again = placeLabels([label('far', 100, 100, 0, 50), label('near', 120, 105, 0, 5)], []);
+    expect([...again]).toEqual(['near']);
+  });
 });
