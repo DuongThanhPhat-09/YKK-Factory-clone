@@ -151,5 +151,6 @@ export class MachineBatch {
     const m = new THREE.InstancedMesh(geometry, MATERIALS[p.surface], count);
     m.castShadow = castsShadow(p.surface);
     m.receiveShadow = p.surface !== 'glow';
+    for (let i = 0; i < count; i++) m.setMatrixAt(i, IDENTITY);
   }
 }
