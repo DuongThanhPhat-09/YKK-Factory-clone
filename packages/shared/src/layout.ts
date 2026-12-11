@@ -29,3 +29,7 @@ export function footprintRect(p: MachinePlacement): Rect {
 
 export const rectsOverlap = (a: Rect, b: Rect): boolean =>
   a.x0 < b.x1 && a.x1 > b.x0 && a.z0 < b.z1 && a.z1 > b.z0;
+
+export function validateLayout(placements: readonly MachinePlacement[]): LayoutIssue[] {
+  const issues: LayoutIssue[] = [];
+}
