@@ -941,5 +941,11 @@ export class Fleet {
     } catch (error) {
       if (!(error instanceof RouteError)) throw error;
     }
+    // Two that stand side by side may each need to turn first, into the other. A little way straight on is enough;
+    // one stopped in a corner, at an angle, goes a little way along an aisle instead, the one nearest to straight on.
+    const aisles = [0, 1, 2, 3]
+      .map((k) => (k * Math.PI) / 2)
+      .filter((a) => Math.abs(wrap(a - start.heading)) < Math.PI / 2 - 0.05)
+      .sort((a, b) => Math.abs(wrap(a - start.heading)) - Math.abs(wrap(b - start.heading)));
   }
 }
