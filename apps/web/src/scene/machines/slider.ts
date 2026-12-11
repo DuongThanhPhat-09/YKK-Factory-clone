@@ -308,3 +308,11 @@ export function surfaceLine(): MachineModel {
     flows: [],
   };
 }
+
+/**
+ * Rotary assembly: a dial that turns one nest at a time under four press stations. The stations stand over nests, and
+ * strike while the dial is still.
+ */
+export function rotaryAssembly(): MachineModel {
+  const stations = range(4).map((i): V3 => [Math.cos((i * PI) / 2) * 0.85, 0, Math.sin((i * PI) / 2) * 0.85]);
+}
