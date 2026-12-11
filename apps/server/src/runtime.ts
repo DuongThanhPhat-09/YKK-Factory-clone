@@ -197,4 +197,12 @@ export class Runtime {
     );
     return JSON.stringify({ type, data } satisfies ServerMessage);
   }
+
+  broadcast(type: ServerMessage['type']): void {
+    if (this.listeners.size > 0) {
+      const message = this.message(type);
+      for (const send of this.listeners) send(message);
+    }
+    this.engine.flow.fleet.clearTrails();
+  }
 }
