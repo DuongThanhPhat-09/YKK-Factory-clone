@@ -164,4 +164,13 @@ export function liftRide(
   const shut = LIFT_BOARD_MIN + LIFT_DOOR_MIN;
   const up = shut + LIFT_MIN;
   const out = up + LIFT_DOOR_MIN;
+  if (t < shut) {
+    const u = clamp01(t / LIFT_BOARD_MIN);
+    const way = [p0, p1, p2];
+    const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) + Math.hypot(p2[0] - p1[0], p2[2] - p1[2]);
+    const p = along(way, len * smoothStep(u), spot);
+    const turn = heading + wrapAngle(p.heading - heading) * clamp01(u * 5);
+    const h = wrapAngle(turn + wrapAngle(inward - turn) * clamp01(u * 3 - 1.4));
+    return { pos: [p.x, p0[1], p.z], heading: h, y: p0[1], phase: u < 1 ? 'BOARDING' : 'MOVING' };
+  }
 }
