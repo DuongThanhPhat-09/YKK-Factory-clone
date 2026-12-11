@@ -61,3 +61,27 @@ export function addCounters(a: Counters, b: Counters): void {
   a.good += b.good;
   a.energy += b.energy;
 }
+
+export interface MachineRt {
+  status: MachineStatus;
+  reason: string | null;
+  statusSince: number;
+  rng: number;
+  health: number;
+  temperature: number;
+  vibration: number;
+  power: number;
+  rate: number;
+  load: number;
+  fault: FaultMode | null;
+  /** Minute at which FAULT / WARNING / MAINTENANCE ends by itself. null: until an operator recovers it. */
+  until: number | null;
+  scenarioFault: boolean;
+  idleKind: 'starved' | 'blocked' | null;
+  taskId: string | null;
+  lastMaintenance: number;
+  cur: Counters;
+  win: Counters[];
+  day: Counters;
+  tot: Counters;
+}
