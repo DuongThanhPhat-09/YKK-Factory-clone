@@ -542,3 +542,4 @@ describe('loom', () => {
       expect(place(heddles, 0, beat, [0, 0, 0]).y).toBeCloseTo(WARP.y - 0.07, 6);
       expect(angle(reed, beat).x).toBeCloseTo((reed.motion as { amp: number }).amp, 6);
       const open = (n + 0.5) / PICK_HZ;
+      expect(Math.abs(place(heddles, 0, open, [0, 0, 0]).y - (WARP.y - 0.07))).toBeCloseTo(SHED_AMP, 6);
