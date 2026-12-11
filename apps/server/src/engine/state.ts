@@ -126,3 +126,29 @@ export type Modifier =
   | { kind: 'transport'; factor: number; until: number }
   | { kind: 'demand'; factor: number; until: number }
   | { kind: 'noSupply'; itemId: string; until: number };
+
+/** A lot of one material. The engine keeps it until it is used up, shipped or scrapped. */
+export interface BatchRt {
+  id: string;
+  mat: MaterialType;
+  prod: ProductId | null;
+  unit: string;
+  /** Available quantity. */
+  qty: number;
+  /** Quantity reserved by jobs that have not finished. */
+  held: number;
+  qty0: number;
+  rejected: number;
+  status: BatchStatus;
+  /** Machine or crane it is at, or was last seen at. */
+  at: string | null;
+  /** Where it is being taken. */
+  dest: string | null;
+  buf: string | null;
+  slot: number | null;
+  stage: string | null;
+  created: number;
+  updated: number;
+  /** Mean minute at which its raw material left storage. */
+  born: number;
+}
