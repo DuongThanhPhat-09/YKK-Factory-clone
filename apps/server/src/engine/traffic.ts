@@ -11,3 +11,15 @@ export {
   type Spot,
   stretch,
 } from '@twin/shared';
+
+/** Floor held by a vehicle for a while: everything within `r` of a stretch. */
+export interface Slot {
+  level: number;
+  x0: number;
+  z0: number;
+  x1: number;
+  z1: number;
+  r: number;
+  from: number;
+  to: number;
+}
