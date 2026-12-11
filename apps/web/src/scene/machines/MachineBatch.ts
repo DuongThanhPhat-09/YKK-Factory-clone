@@ -10,3 +10,4 @@ import type { Flow, MachineModel, Motion, MovingPart } from './types';
 const IDENTITY = new THREE.Matrix4();
 const local = new THREE.Matrix4();
 const world = new THREE.Matrix4();
+const noRaycast = () => null;
