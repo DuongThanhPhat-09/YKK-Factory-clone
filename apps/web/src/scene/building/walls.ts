@@ -94,3 +94,4 @@ export function storeyFaces(
     }));
     return {
       geometry: wallGeometry(f.len, h, notches, 8),
+      position: [f.position[0], 0, f.position[2]] as [number, number, number],
