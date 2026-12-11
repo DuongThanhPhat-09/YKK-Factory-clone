@@ -143,3 +143,7 @@ const ease = (u: number) => u * u * (3 - 2 * u);
 const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
 const placeNow = (v: VehicleRt) => placeAt(v.pos);
 const levelOf = (y: number) => (y > 4 ? 2 : 1);
+const bay = (id: string): Place => {
+  const { floorId, x, z } = fleetById.get(id)!;
+  return { floorId, x, z };
+};
