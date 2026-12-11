@@ -1842,4 +1842,13 @@ export class Fleet {
     }
     list.push(round4(t), a);
   }
+
+  clearTrails(): void {
+    this.doorTrail.clear();
+    this.pieces.clear();
+    this.cargo.clear();
+    this.samples = 0;
+    this.lastSample = this.clock;
+    this.windowFrom = this.clock;
+  }
 }
