@@ -305,5 +305,6 @@ export class Builder {
       );
       this.box('paint', '#eef2f5', [0.2, 0.07, 0.01], [x - w * 0.24, h * 0.86, f + 0.006]);
     });
+    return this;
   }
 }
