@@ -34,3 +34,4 @@ const webPath = (z: number, reelX = 2.05, reelY = 1.8, r = 0.46): V3[] => [
   ...arcZ(z, 1.5, 1.17, 0.07, PI * 1.5, PI * 2, 4),
   ...arcZ(z, reelX, reelY, r, PI, PI * 0.5, 5),
 ];
+const DECK = 1.1;
