@@ -397,4 +397,8 @@ export class Builder {
     }
     return this;
   }
+  /** Bed of rollers along z (static). */
+  rollerBed(x: number, z0: number, z1: number, y: number, width: number): this {
+    const len = z1 - z0;
+  }
 }
