@@ -209,3 +209,9 @@ function Copies({
 }
 
 const pose = new THREE.Object3D();
+/** The two warning beacons of a door, on both faces: one mesh, lit with the door's state. */
+const BEACONS = (H: number) =>
+  mergeGeometries(
+    [0.4, -0.5].map((x) => new THREE.SphereGeometry(0.09, 12, 8).translate(x, BASE + H + 0.42, W / 2 + 0.1)),
+    false,
+  )!;
