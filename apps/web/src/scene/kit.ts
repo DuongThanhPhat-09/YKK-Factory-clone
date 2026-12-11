@@ -350,5 +350,17 @@ export class Builder {
     const cx = (x0 + x1) / 2;
     const len = x1 - x0;
     const cy = y - r;
+    this.ribbon(
+      'belt',
+      color,
+      [
+        [x0, y, z],
+        ...arcZ(z, x1, cy, r, Math.PI / 2, -Math.PI / 2, 5),
+        [x0, cy - r, z],
+        ...arcZ(z, x0, cy, r, -Math.PI / 2, (-3 * Math.PI) / 2, 5),
+      ],
+      width * 0.84,
+      'z',
+    );
   }
 }
