@@ -160,3 +160,21 @@ describe('demonstration journey', () => {
     await call('POST', '/api/machines/WVG-04/actions', { action: 'recover' }, 409);
   });
 });
+
+describe('doors', () => {
+  it('simulates a door fault and its recovery, and refuses what makes no sense', async () => {
+    const down = await call<{ id: string; state: string }>('POST', '/api/doors/F1-E/actions', {
+      action: 'fault',
+    });
+    expect(down).toMatchObject({ id: 'F1-E', state: 'FAULT' });
+    await call('POST', '/api/doors/F1-E/actions', { action: 'fault' }, 409);
+    const flow = await call<LiveState['flow']>('GET', '/api/flow');
+    expect(flow.doors.find((d) => d.id === 'F1-E')!.state).toBe('FAULT');
+    expect(flow.balance.length).toBeGreaterThan(0);
+    const up = await call<{ state: string }>('POST', '/api/doors/F1-E/actions', { action: 'recover' });
+    expect(up.state).not.toBe('FAULT');
+    await call('POST', '/api/doors/F1-E/actions', { action: 'recover' }, 409);
+    await call('POST', '/api/doors/NOPE/actions', { action: 'fault' }, 404);
+    await call('POST', '/api/doors/F1-E/actions', { action: 'open' }, 400);
+  });
+});
