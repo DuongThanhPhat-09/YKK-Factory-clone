@@ -34,3 +34,19 @@ export const BATCH_STATUS: Record<BatchStatus, { label: string; color: string }>
   REJECTED: { label: 'Rejected', color: CATEGORY.rejected },
   BLOCKED: { label: 'Blocked', color: CATEGORY.waiting },
 };
+
+export const EVENT_LABEL: Record<FlowEventType, string> = {
+  MATERIAL_RECEIVED: 'Material received',
+  MATERIAL_RESERVED: 'Material reserved',
+  TRANSPORT_STARTED: 'Transport started',
+  TRANSPORT_COMPLETED: 'Transport completed',
+  PROCESS_STARTED: 'Process started',
+  PROCESS_COMPLETED: 'Process completed',
+  MATERIAL_CONSUMED: 'Material consumed',
+  MATERIAL_PRODUCED: 'Material produced',
+  QUALITY_REJECTED: 'Rejected at inspection',
+  MACHINE_BLOCKED: 'Machine blocked',
+  MACHINE_RECOVERED: 'Machine recovered',
+  INVENTORY_SHORTAGE: 'Inventory shortage',
+  TRANSPORT_BLOCKED: 'Transport blocked',
+};
