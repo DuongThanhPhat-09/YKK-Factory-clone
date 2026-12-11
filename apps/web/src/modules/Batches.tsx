@@ -26,4 +26,5 @@ function Batches() {
   if (f.departmentId) query.set('departmentId', f.departmentId);
   if (all) query.set('all', 'true');
   const { data, error } = useResource<BatchPage>(`/batches?${query.toString()}`, 4000);
+  const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
 }
