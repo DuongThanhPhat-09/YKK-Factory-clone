@@ -79,4 +79,7 @@ function Kpis() {
   const openDashboard = useUi((s) => s.openDashboard);
   const output = useLive((s) => s.live?.kpis.site.output ?? 0);
   const oee = useLive((s) => Math.round((s.live?.kpis.site.oee ?? 0) * 100));
+  const running = useLive(
+    (s) => Object.values(s.live?.machines ?? {}).filter((m) => m.status === 'RUNNING').length,
+  );
 }
