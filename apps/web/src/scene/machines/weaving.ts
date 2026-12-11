@@ -101,6 +101,8 @@ export function loom(): MachineModel {
             [x + dx, WARP.y, WARP.lease],
           ]);
         }
+      // lease rods, and their brackets
+      for (const dy of [-0.025, 0.025])
 
       // ---- one weaving head per tape
       for (const x of lanes) {
