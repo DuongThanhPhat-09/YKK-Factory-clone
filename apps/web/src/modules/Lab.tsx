@@ -128,4 +128,5 @@ function Results({ r }: { r: ScenarioResult }) {
 
 export default function Lab() {
   const [id, setId] = useState(SCENARIOS[0]!.id);
+  const [params, setParams] = useState<Record<string, Params>>({});
 }
