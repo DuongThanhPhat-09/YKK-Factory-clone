@@ -63,3 +63,7 @@ const OUTPUT: Record<string, string> = {
   MET: 'Metal chain',
   PCK: 'Packed zippers',
 };
+const materialOf = (step: string) => {
+  const node = processNodeById.get(step)!;
+  return OUTPUT[node.departmentId] ?? node.label;
+};
