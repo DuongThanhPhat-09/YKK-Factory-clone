@@ -136,4 +136,6 @@ function productionBalance(
   const making = all.filter((m) => m.stageId === outputStage);
   const stage = stageById.get(outputStage)!;
   const outputs = [...new Set(stage.recipes.map((r) => r.output))];
+
+  const outputRate = sumBy(making, (m) => safeDiv(e.window(m.id).good, windowMinutes(e, m.id)));
 }
