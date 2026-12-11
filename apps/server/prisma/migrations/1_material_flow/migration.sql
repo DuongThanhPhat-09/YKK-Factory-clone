@@ -140,3 +140,6 @@ CREATE TABLE "FlowSample" (
 
 -- CreateIndex
 CREATE INDEX "MaterialBatch_status_updatedMinute_idx" ON "MaterialBatch"("status", "updatedMinute");
+
+-- CreateIndex
+CREATE INDEX "MaterialBatch_material_idx" ON "MaterialBatch"("material");
