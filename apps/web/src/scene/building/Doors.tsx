@@ -30,3 +30,4 @@ const BASE = FLOOR_Y;
 /** Inside face of the wall, where the leaves run. */
 const FACE = -0.34;
 const SLAT = 0.2;
+const SECTIONS = 5;
