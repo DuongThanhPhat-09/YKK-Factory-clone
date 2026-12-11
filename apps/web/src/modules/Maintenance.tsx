@@ -141,4 +141,5 @@ export default function Maintenance() {
   const { data, reload, error } = useResource<MaintenanceTaskDto[]>('/maintenance', 3000);
   const now = useLive((s) => s.live?.t ?? 0);
   const machines = useLive((s) => s.live?.machines);
+  const selectMachine = useUi((s) => s.selectMachine);
 }
