@@ -222,7 +222,7 @@ export function liftRide(
     const p = along([p0, p1, p2], liftDrive(t, ph.board, ph.on), spot);
     const turn = heading + wrapAngle(p.heading - heading) * clamp01(u * 5);
     const h = wrapAngle(turn + wrapAngle(inward - turn) * clamp01(u * 3 - 1.4));
-    return { pos: [p.x, p0[1], p.z], heading: h, y: p0[1], phase: u < 1 ? 'BOARDING' : 'MOVING' };
+    return { pos: [p.x, p0[1], p.z], heading: h, y: p0[1], phase: 'BOARDING' };
   }
   if (t < out) {
     // Starts and stops gently, and turns the vehicle so that it can drive out.
