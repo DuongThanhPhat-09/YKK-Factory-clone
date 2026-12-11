@@ -151,3 +151,20 @@ model Alarm {
   @@index([status])
   @@index([simMinute])
 }
+
+model MaintenanceTask {
+  id          String  @id
+  machineId   String
+  title       String
+  type        String
+  status      String
+  dueMinute   Float
+  durationMin Float
+  autoStart   Boolean @default(false)
+  startedAt   Float?
+  completedAt Float?
+  notes       String  @default("")
+  machine     Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([machineId])
+}
