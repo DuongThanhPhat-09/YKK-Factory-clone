@@ -93,4 +93,8 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
   }
   if (d.work >= d.target || !simRunning() || STOPPED.has(statusOf(id))) return false;
   d.work = Math.min(d.target, d.work + d.rate * dt);
+  if (d.work >= 1) {
+    d.work -= 1;
+    d.target -= 1;
+  }
 }
