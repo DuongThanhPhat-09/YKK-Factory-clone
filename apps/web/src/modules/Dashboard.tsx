@@ -84,4 +84,27 @@ function ScopeSelect() {
 function StatusDistribution({ counts }: { counts: AnalyticsDto['statusCounts'] }) {
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const present = MACHINE_STATUSES.filter((s) => counts[s] > 0);
+  return (
+    <div>
+      <div className="mb-4 flex h-6 gap-0.5 overflow-hidden rounded">
+        {present.map((s) => (
+          <div
+            key={s}
+            title={`${STATUS[s].label}: ${counts[s]}`}
+            style={{ background: STATUS_COLORS[s], width: `${(counts[s] / total) * 100}%` }}
+          />
+        ))}
+      </div>
+      <ul className="space-y-1.5 text-xs">
+        {MACHINE_STATUSES.map((s) => (
+          <li key={s} className="flex items-center gap-2">
+            <StatusIcon status={s} size={13} />
+            <span className="text-ink-2">{STATUS[s].label}</span>
+            <span className="tnum ml-auto">{counts[s]}</span>
+            <span className="tnum w-12 text-right text-ink-3">{pct(counts[s] / Math.max(1, total), 0)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
