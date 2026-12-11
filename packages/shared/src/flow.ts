@@ -152,3 +152,14 @@ export const BATCH_QTY: Record<string, number> = {
 };
 /** A job starts with at least this share of a full batch. */
 export const MIN_BATCH = 0.5;
+
+/** Stages that inspect. What they reject becomes a batch of its own; elsewhere it is process scrap. */
+export const INSPECTION_STAGES: readonly string[] = [
+  'wvg-insp',
+  'dye-insp',
+  'sld-insp',
+  'col-insp',
+  'vis-insp',
+  'met-insp',
+  'pck-sort',
+];
