@@ -301,4 +301,15 @@ export async function saveSnapshot(db: Db, engine: SimulationEngine): Promise<vo
       await db.inventoryItem.upsert({ where: { id: item.id }, create: { id: item.id, ...row }, update: row });
     }
   }
+  const stock = BUFFERS.map((b) => ({
+    id: b.id,
+    name: b.name,
+    material: bufferMaterial.get(b.id)!,
+    unit: b.unit,
+    quantity: s.buffers[b.id]!,
+    inTransit: engine.flow.inTransit(b.id),
+    capacity: b.capacity,
+    batches: s.flow.lots[b.id]!.length,
+    simMinute: s.t,
+  }));
 }
