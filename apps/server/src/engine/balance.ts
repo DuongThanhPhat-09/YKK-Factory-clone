@@ -138,4 +138,5 @@ function productionBalance(
   const outputs = [...new Set(stage.recipes.map((r) => r.output))];
 
   const outputRate = sumBy(making, (m) => safeDiv(e.window(m.id).good, windowMinutes(e, m.id)));
+  const capacity = chainCapacity(e, departmentId, outputStage);
 }
