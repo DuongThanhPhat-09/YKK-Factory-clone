@@ -515,6 +515,7 @@ export class Fleet {
       if (diff < 0.02) return;
       const [x, y, z] = at;
       const from = heading;
+      const i = push(b.ramp, { areas: this.pivot(b, at, from, to) });
     };
   }
 }
