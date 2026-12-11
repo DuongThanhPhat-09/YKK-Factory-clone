@@ -170,4 +170,36 @@ describe('cargo', () => {
     }
     expect(split).toBeGreaterThan(0);
   });
+
+  it('is loaded at the source, stays on board and is unloaded at the destination', () => {
+    const e = fresh();
+    until(e, () => flow(e).transports.some((t) => t.mode === 'CART' && t.trips[0]!.state === 'WAITING'));
+    const tr = flow(e).transports.find((t) => t.mode === 'CART' && t.trips[0]!.state === 'WAITING')!;
+    const trip = tr.trips[0]!;
+    const seen: string[] = [];
+    const at = (side: 'from' | 'to') =>
+      toWorld(stopPlace(tr[side], side === 'from' ? 'out' : 'in', e.state.layout));
+    until(e, () => {
+      const live = flowLive(e).vehicles.find((x) => x.id === trip.vehicle);
+      if (trip.vehicle && live?.transportId === tr.id) {
+        if (seen.at(-1) !== live.status) seen.push(live.status);
+        // Quicker than an engine step: it may already be over.
+        const work = e.state.flow.vehicles
+          .find((x) => x.id === trip.vehicle)!
+          .steps.find((x) => x.kind === 'work' && x.tr === tr.id && x.done);
+        if (work?.kind === 'work' && !seen.includes(`${work.what}ING`)) seen.push(`${work.what}ING`);
+        const near = (p: readonly number[]) => Math.hypot(...live.position.map((v, i) => v - p[i]!)) < 0.02;
+        if (live.status === 'LOADING') expect(near(at('from'))).toBe(true);
+        if (live.status === 'UNLOADING') expect(near(at('to'))).toBe(true);
+        if (trip.state === 'ASSIGNED' && live.status !== 'LOADING') expect(live.aboard).toBe(0);
+        if (trip.state === 'LOADED' && live.status !== 'UNLOADING') expect(live.aboard).toBe(trip.n);
+      }
+      return !flow(e).transports.includes(tr);
+    });
+    expect(seen).toContain('LOADING');
+    expect(trip.state).toBe('DONE');
+    if (seen.includes('UNLOADING')) expect(seen.indexOf('LOADING')).toBeLessThan(seen.indexOf('UNLOADING'));
+    // Empty again, and free for the next load.
+    expect(flowLive(e).vehicles.find((x) => x.id === trip.vehicle)!.aboard).toBe(0);
+  });
 });
