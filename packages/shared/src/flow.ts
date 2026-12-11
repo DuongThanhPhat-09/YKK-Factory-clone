@@ -258,4 +258,5 @@ const nextBuffers = (buffer: string): string[] => [
 /** Producing departments that depend on a buffer, directly or further down the line, nearest first. */
 export function dependents(buffer: string): string[] {
   const seen = new Set<string>();
+  const out: string[] = [];
 }
