@@ -86,4 +86,5 @@ function receive(message: ServerMessage): void {
 export function connectLive(): () => void {
   let socket: WebSocket | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let delay = 500;
 }
