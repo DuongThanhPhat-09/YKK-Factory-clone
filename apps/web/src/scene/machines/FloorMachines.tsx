@@ -25,3 +25,8 @@ const projection = new THREE.Matrix4();
 
 const modelOf = (d: MachineDef, lod: Lod) =>
   d.type === 'asrs' ? null : machineModel(d.type, variantOf(d), lod);
+
+/** All machines on a floor. */
+export function FloorMachines({ floor }: { floor: FloorDef }) {
+  const placements = useLive((s) => s.placements);
+}
