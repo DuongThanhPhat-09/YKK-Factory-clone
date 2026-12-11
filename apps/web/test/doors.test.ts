@@ -212,3 +212,5 @@ describe('door clearance', () => {
         const c = doorClearance(d, k / 100);
         expect(c.width).toBeGreaterThanOrEqual(was.width);
         expect(c.height).toBeGreaterThanOrEqual(was.height);
+        was = c;
+      }
