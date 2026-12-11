@@ -210,8 +210,8 @@ export function staticParts(d: DoorDef): Part[] {
   return b.build();
 }
 
-/** One leaf, slat or section: the moving parts, as built at their place when closed. */
-function leafParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] } {
+/** One leaf, slat or section: the moving parts, built at the origin of their own pose. */
+function panelParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] } {
   const H = d.height;
   const leaf = new Builder();
   // steel leaf with a vision panel and a rubber edge where the two meet
