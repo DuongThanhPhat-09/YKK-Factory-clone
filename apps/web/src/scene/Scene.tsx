@@ -19,3 +19,4 @@ import { LabelLayer } from './Label';
 import { driveOf } from './machines/drive';
 
 const Effects = lazy(() => import('./effects/PostProcessing'));
+const DebugScene = import.meta.env.DEV ? lazy(() => import('./debug/DebugScene')) : null;
