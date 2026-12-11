@@ -210,5 +210,6 @@ export class Builder {
       }
       len += step;
     }
+    const g = new THREE.BufferGeometry();
   }
 }
