@@ -638,5 +638,6 @@ export class FlowLedger {
       this.log('TRANSPORT_STARTED', { machineId: batch.at, batch, note: 'shipped' });
       this.retire(batch);
     }
+    return qty;
   }
 }
