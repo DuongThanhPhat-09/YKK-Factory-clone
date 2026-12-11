@@ -284,4 +284,6 @@ export interface FlowRt {
   /** Delivered raw material waiting to be put away, per warehouse item. */
   dock: Record<string, string[]>;
   truck: { loaded: string[]; left: number | null };
+  /** Minute since which a machine has had nothing to do. */
+  waiting: Record<string, number>;
 }
