@@ -965,5 +965,6 @@ export class Fleet {
         if (steps) break;
       }
     if (steps) this.commit(v, steps);
+    v.blocked = blocked;
   }
 }
