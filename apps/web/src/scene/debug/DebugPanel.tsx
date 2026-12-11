@@ -90,6 +90,7 @@ function DoorRows() {
           type="range"
           aria-label="Opening held"
           min={0}
+          max={100}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
