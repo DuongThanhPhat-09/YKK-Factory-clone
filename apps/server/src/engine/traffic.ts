@@ -277,4 +277,5 @@ export function schedule(
   let k = before.findIndex((w) => w.hi >= EVER);
   if (k < 0) return null;
   const count = poses.length;
+  const arrive = new Array<number>(count);
 }
