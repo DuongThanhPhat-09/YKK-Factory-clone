@@ -435,3 +435,28 @@ describe('quality', () => {
     expect(rate(30)).toBeGreaterThan(rate(100) * 1.2);
   });
 });
+
+describe('traceability', () => {
+  it('links a packed pallet back to yarn, dyed tape, elements and sliders', () => {
+    const e = createWarmEngine(11);
+    const ev = e.drainEvents();
+    const parents = new Map<string, string[]>();
+    for (const l of ev.links) parents.set(l.childId, [...(parents.get(l.childId) ?? []), l.parentId]);
+    const pallet = [...ev.batches.values()].filter((b) => b.mat === 'PACKAGED_ZIPPER').at(-1)!;
+    const seen = new Set<string>();
+    const mats = new Set<MaterialType>();
+    const visit = (id: string) => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      mats.add(ev.batches.get(id)!.mat);
+      parents.get(id)?.forEach(visit);
+    };
+    visit(pallet.id);
+    for (const m of ['YARN', 'WOVEN_TAPE', 'DYED_TAPE', 'ZIPPER_CHAIN', 'SLIDER', 'SLIDER_COMPONENTS'])
+      expect([...mats], m).toContain(m);
+    // Inputs come first, and nothing is its own ancestor.
+    for (const l of ev.links)
+      expect(ev.batches.get(l.parentId)!.created).toBeLessThanOrEqual(ev.batches.get(l.childId)!.created);
+    expect([...parents.values()].some((p) => p.length > 1)).toBe(true);
+  });
+});
