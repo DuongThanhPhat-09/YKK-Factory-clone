@@ -60,3 +60,5 @@ export function transportPath(
 export const LIFT_MIN = 0.32;
 export const LIFT_BOARD_MIN = 0.15;
 export const LIFT_DOOR_MIN = 0.03;
+/** A whole ride, once the lift has come. */
+export const LIFT_TOTAL_MIN = LIFT_MIN + 2 * (LIFT_BOARD_MIN + LIFT_DOOR_MIN);
