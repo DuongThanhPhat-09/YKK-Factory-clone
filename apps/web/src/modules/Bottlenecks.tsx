@@ -149,3 +149,7 @@ function Balance({ list }: { list: BalanceLive[] }) {
     </Card>
   );
 }
+
+export default function Bottlenecks() {
+  const list = useLive((s) => s.live?.flow.bottlenecks) ?? [];
+}
