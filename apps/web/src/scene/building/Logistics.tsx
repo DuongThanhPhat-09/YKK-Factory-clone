@@ -107,3 +107,11 @@ export function bayParts(floorId: string): Part[] {
 const CAGE = 3.4;
 /** How far a gate is raised to let a vehicle in. */
 const GATE_LIFT = 2.2;
+
+/**
+ * The fixed part of a lift on one floor, around the middle of its platform. `front` is the way out. Where the platform
+ * goes on to a floor above, the shaft is open up to `above`; the hoist stands over the last floor only.
+ */
+export function shaftParts(front: readonly [number, number], above: number | null): Part[] {
+  const b = new Builder();
+}
