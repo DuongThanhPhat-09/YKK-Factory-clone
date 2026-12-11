@@ -219,4 +219,29 @@ export class FlowLedger {
       this.retire(batch);
     }
   }
+
+  // ---------------------------------------------------------------- events
+
+  log(
+    type: FlowEventType,
+    x: {
+      machineId?: string | null;
+      batch?: BatchRt | null;
+      qty?: number;
+      related?: string[];
+      note?: string;
+    } = {},
+  ): void {
+    const e = {
+      id: `EV-${String(this.f.seq.event++).padStart(7, '0')}`,
+      simMinute: this.s.t,
+      type,
+      machineId: x.machineId ?? null,
+      batchId: x.batch?.id ?? null,
+      quantity: x.qty ?? x.batch?.qty ?? null,
+      unit: x.batch?.unit ?? null,
+      related: x.related ?? [],
+      note: x.note ?? null,
+    };
+  }
 }
