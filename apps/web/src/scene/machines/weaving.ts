@@ -443,7 +443,7 @@ export function tapeCollector(): MachineModel {
           [0, 2.15, -0.88],
           [0, 1.7, -0.14],
         ],
-        { kind: 'spin', axis: 'x', speed: 3.6 },
+        { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED, 0.08) },
         (b) => {
           b.cyl('metal', '#d6dde4', 0.08, 3.6, [0, 0, 0], 'x', 16);
           b.box('dark', IRON, [3.5, 0.02, 0.164], [0, 0, 0]);
