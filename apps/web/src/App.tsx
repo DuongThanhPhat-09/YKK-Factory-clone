@@ -133,4 +133,5 @@ export function App() {
   useEffect(() => connectLive(), []);
   useTraceLoader();
   const Module = MODULES[module];
+  const twin = module === 'twin';
 }
