@@ -144,4 +144,14 @@ function productionBalance(
   const demand = sumBy(outputs, (b) => useOf(e, nextOf.get(b) ?? b)) * share;
 
   let inventory = 0;
+  for (const b of outputs) {
+    inventory += e.flow.level(b) + e.flow.inTransit(b);
+    const stored = storedFrom.get(b);
+    if (stored) {
+      const rt = e.state.warehouses[stored.w.id]!;
+      inventory += sumBy(rt.slots, (x) => (x?.item === stored.item.id ? x.qty : 0));
+      const line = nextOf.get(b)!;
+      if (!line.startsWith('ship:')) inventory += e.flow.level(line) + e.flow.inTransit(line);
+    }
+  }
 }
