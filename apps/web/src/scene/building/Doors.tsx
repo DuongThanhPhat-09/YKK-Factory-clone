@@ -205,16 +205,7 @@ export function staticParts(d: DoorDef): Part[] {
   const b = new Builder();
   structuralFrame(b, d);
   guideRails(b, d);
-        );
-      }
-      b.cyl('metal', '#9aa5b1', 0.035, W + 0.3, [FACE - 0.08, top + 0.28, 0], 'z', 10);
-      for (const s of [-1, 1])
-        b.cyl('dark', '#2b323b', 0.06, 0.7, [FACE - 0.08, top + 0.28, s * 0.6], 'z', 12);
-      b.box('metal', '#8e99a6', [H + 0.4, 0.05, 0.1], [FACE - TRACK_R - H / 2, top + TRACK_R + 0.15, 0]);
-      b.motor(FACE - TRACK_R - H - 0.2, top + TRACK_R + 0.12, 0, 'x', 0.6);
-    }
-  }
-  // floor: hatched doorway, and the line where vehicles are detected, on both sides
+  motorHousing(b, d);
   for (let i = 0; i < 7; i++)
     b.box(
       'paint',
