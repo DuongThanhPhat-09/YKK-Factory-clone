@@ -600,3 +600,18 @@ describe('time', () => {
     expect(picture(b)).toBe(picture(a));
   });
 });
+
+describe('the overview', () => {
+  it('adds up', () => {
+    const e = fresh();
+    for (let i = 0; i < 100; i++) {
+      e.step();
+      const { logistics: l, vehicles, lifts } = flowLive(e);
+      expect(l.active + l.waiting + l.blocked + l.idle).toBe(l.vehicles);
+      expect(l.vehicles).toBe(vehicles.length);
+      expect(l.floors.reduce((n, f) => n + f.moving + f.waiting, 0)).toBe(l.vehicles - l.idle);
+      for (const f of l.floors) expect(f.congestion >= 0 && f.congestion <= 1).toBe(true);
+      for (const x of lifts) expect(x.use >= 0 && x.use <= 1).toBe(true);
+    }
+  });
+});
