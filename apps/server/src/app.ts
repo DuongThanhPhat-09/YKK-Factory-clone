@@ -105,4 +105,5 @@ export async function buildApp(
   app.get('/api/buildings', async () => BUILDINGS);
   app.get('/api/floors', async () => BUILDINGS.flatMap((b) => b.floors));
   app.get('/api/departments', async () => DEPARTMENTS);
+  app.get('/api/lines', async () => LINES);
 }
