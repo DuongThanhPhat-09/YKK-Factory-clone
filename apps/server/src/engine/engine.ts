@@ -871,4 +871,12 @@ export class SimulationEngine {
       throw new SimulationError('Machine is under maintenance', 409);
     this.fault(def, 0, null);
   }
+
+  warnMachine(id: string): void {
+    const def = this.def(id);
+    const st = this.machine(id).status;
+    if (st !== 'RUNNING' && st !== 'IDLE')
+      throw new SimulationError(`Cannot simulate a warning while ${st}`, 409);
+    this.warn(def, null);
+  }
 }
