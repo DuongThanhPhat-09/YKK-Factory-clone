@@ -194,4 +194,10 @@ export class FlowLedger {
         });
     return batch;
   }
+
+  /** Marks a batch for saving. */
+  touch(batch: BatchRt): void {
+    batch.updated = this.s.t;
+    if (this.record) this.events().batches.set(batch.id, { ...batch });
+  }
 }
