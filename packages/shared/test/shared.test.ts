@@ -84,3 +84,22 @@ describe('plant model', () => {
     expect(new Set(DEFAULT_ROUTES.map((r) => r.streams[1]!.steps.join())).size).toBe(3);
   });
 });
+
+describe('layout validation', () => {
+  const base = MACHINES.map((m) => ({ machineId: m.id, x: m.x, z: m.z, rotation: m.rotation }));
+  const move = (id: string, x: number, z: number) =>
+    validateLayout(base.map((p) => (p.machineId === id ? { ...p, x, z } : p)));
+
+  it('accepts the default layout', () => expect(validateLayout(base)).toEqual([]));
+
+  it('rejects out-of-bounds, overlapping and restricted placements', () => {
+    expect(move('WVG-01', 60, 0).some((i) => i.kind === 'BOUNDARY')).toBe(true);
+    const overlaps = move('WVG-01', -2.5, -12).filter((i) => i.kind === 'OVERLAP');
+    expect(overlaps.map((i) => i.machineId).sort()).toEqual(['WVG-01', 'WVG-02']);
+    expect(move('WVG-01', -20, 15).some((i) => i.kind === 'RESTRICTED')).toBe(true);
+  });
+
+  it('ignores machines on other floors', () => {
+    expect(move('WVG-01', -9.5, -12).filter((i) => i.message.includes('Dyeing'))).toEqual([]);
+  });
+});
