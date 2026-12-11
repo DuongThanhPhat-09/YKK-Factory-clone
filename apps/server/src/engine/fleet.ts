@@ -216,3 +216,5 @@ interface Candidate {
   start: Start;
   floorId: string;
 }
+
+type Round = NonNullable<RouteOptions['avoid']>[number];
