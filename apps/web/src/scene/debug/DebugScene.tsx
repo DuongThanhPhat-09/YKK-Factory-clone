@@ -193,6 +193,13 @@ function Vehicles() {
   return <lineSegments ref={ref} material={material} frustumCulled={false} renderOrder={99} />;
 }
 
+/**
+ * Each door in its own frame: origin and axes, the bounds of the door, the hole in the wall, which way the panels
+ * move, the opening they leave now (green if it clears every vehicle, amber otherwise) against the largest vehicle's
+ * needs, the doorway the traffic coordinator reserves, and the zones where vehicles are sensed coming and going.
+ */
+function Doors() {
+  const ref = useRef<THREE.LineSegments>(null);
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
