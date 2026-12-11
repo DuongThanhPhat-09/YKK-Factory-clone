@@ -189,4 +189,12 @@ export class Runtime {
     send(this.message('snapshot'));
     return () => this.listeners.delete(send);
   }
+
+  private message(type: ServerMessage['type']): string {
+    const data = this.engine.live(
+      { running: this.running, speed: this.speed },
+      type === 'snapshot' ? 180 : 3,
+    );
+    return JSON.stringify({ type, data } satisfies ServerMessage);
+  }
 }
