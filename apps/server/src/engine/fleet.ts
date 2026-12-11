@@ -1283,5 +1283,6 @@ export class Fleet {
       const wait = attempt([{ kind: 'stay', min: STAY_MIN, goal: 'HOME' }]);
       if (wait && !(wait instanceof RouteError)) steps = wait;
     }
+    if (!steps) return null;
   }
 }
