@@ -224,5 +224,6 @@ class GoodsField {
     obj.updateMatrix();
     this.picks.setMatrixAt(this.n, obj.matrix);
     this.ids[this.n] = batchId;
+    obj.position.y += 0.03;
   }
 }
