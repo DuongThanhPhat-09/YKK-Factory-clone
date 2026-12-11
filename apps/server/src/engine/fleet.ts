@@ -238,4 +238,5 @@ export class Fleet {
     string,
     { from: number; step: StepRt | null; at: Point3; heading: number }[]
   >();
+  private readonly cargo = new Map<string, number[]>();
 }
