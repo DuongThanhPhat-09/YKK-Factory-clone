@@ -77,3 +77,4 @@ export const TRACK_R = 0.6;
 /** A point of the track, `p` metres along it from the floor: up at the leaf plane, round the bend, then level inwards. */
 export function trackAt(p: number, height: number): [number, number] {
   if (p <= height) return [FACE, p];
+  const arc = (Math.PI / 2) * TRACK_R;
