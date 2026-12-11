@@ -387,3 +387,24 @@ export function Card({
     </section>
   );
 }
+
+export function Stat({
+  label,
+  value,
+  sub,
+  tone,
+}: {
+  label: string;
+  value: ReactNode;
+  sub?: ReactNode;
+  tone?: 'ok' | 'warn' | 'crit' | undefined;
+}) {
+  const color =
+    tone === 'ok'
+      ? 'text-emerald-400'
+      : tone === 'warn'
+        ? 'text-amber-400'
+        : tone === 'crit'
+          ? 'text-red-400'
+          : 'text-ink';
+}
