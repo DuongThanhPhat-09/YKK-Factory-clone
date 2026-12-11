@@ -138,4 +138,19 @@ describe('where goods stand', () => {
     expect(count(1)).toBe(1);
     expect(count(PER_CONTAINER.YARN * 3)).toBe(3);
   });
+
+  it('stacks containers on stands without overlap, and limits how many are drawn', () => {
+    const b = Array.from({ length: 60 }, (_, i) => batch(`B${i}`, { quantity: PER_CONTAINER.YARN * 4 }));
+    const spots = standing(flowOf(b, { 'WVG-01': queue(b.map((x) => x.id)) }), {}, every).flatMap(
+      (s) => s.spots,
+    );
+    expect(spots.length).toBeLessThanOrEqual(STAND_CAPACITY * (standCount('WVG-01') - 1));
+    expect(spots.length).toBeGreaterThan(STAND_CAPACITY);
+    expect(new Set(spots.map((p) => p.map((v) => v.toFixed(2)).join())).size).toBe(spots.length);
+    for (const [x, y, z] of spots)
+      expect(
+        Math.abs(y - 8.25 - DECK_Y) < 1e-6 ||
+          spots.some((p) => p[0] === x && p[2] === z && Math.abs(y - p[1] - CONTAINER.height) < 1e-6),
+      ).toBe(true);
+  });
 });
