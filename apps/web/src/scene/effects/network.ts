@@ -26,3 +26,15 @@ export const LANE = { z: LANE_Z, width: 3.4, roof: 4.6 } as const;
 
 /** Height at which lines are drawn above the floor. */
 const ABOVE = 0.6;
+
+export interface NetworkHop {
+  key: string;
+  from: string;
+  to: string;
+  /** What is carried. */
+  material: string;
+  products: ProductId[];
+  /** Corner points in scene coordinates. */
+  path: Point[];
+  length: number;
+}
