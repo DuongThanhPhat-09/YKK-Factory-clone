@@ -296,7 +296,7 @@ describe('collisions', () => {
     for (const id of ['F2-E', 'F1-E', 'F3-S']) {
       const e = fresh();
       for (let i = 0; i < 12; i++) e.step();
-      e.setDoorFault(id, true);
+      e.setDoorFault(id, 'MOTOR_FAILURE');
       expect(watch(e, 120), id).toBe(0);
       e.setDoorFault(id, false);
       expect(watch(e, 120), id).toBe(0);
