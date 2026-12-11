@@ -29,3 +29,11 @@ vi.hoisted(() => {
 const models = [
   ...new Map(MACHINES.filter((m) => m.type !== 'asrs').map((m) => [`${m.type}:${variantOf(m)}`, m])).values(),
 ].map((m) => ({ type: m.type, model: machineModel(m.type as ModelType, variantOf(m), 1) }));
+const boxOf = (part: Pick<MovingPart, 'parts'>) => {
+  const box = new THREE.Box3();
+  for (const p of part.parts) {
+    p.geometry.computeBoundingBox();
+    box.union(p.geometry.boundingBox!);
+  }
+  return box;
+};
