@@ -36,4 +36,5 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
   // kick wall with a capping rail and a crash barrier
   run('#8d969d', 0.575, 0.07, 1.15, 0.14);
   run('#a5adb3', 1.18, 0.1, 0.06, 0.2);
+  run('#5d666e', 0.07, 0.09, 0.14, 0.16);
 }
