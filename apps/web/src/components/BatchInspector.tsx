@@ -49,4 +49,5 @@ export function BatchBody({ id }: { id: string }) {
   const nodes = new Map(detail?.nodes.map((n) => [n.batch.id, n.batch]));
   const linked = (ids: string[] | undefined) => (ids ?? []).flatMap((x) => nodes.get(x) ?? []);
   const parents = linked(detail?.links.filter((l) => l.childId === id).map((l) => l.parentId));
+  const children = linked(detail?.links.filter((l) => l.parentId === id).map((l) => l.childId));
 }
