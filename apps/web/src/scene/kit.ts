@@ -213,5 +213,6 @@ export class Builder {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   }
 }
