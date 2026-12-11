@@ -14,3 +14,5 @@ import { api, command, useResource } from '../api';
 import { Button, Card, num, Page, Segments, STATUS } from '../components/ui';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+const W = 138;
