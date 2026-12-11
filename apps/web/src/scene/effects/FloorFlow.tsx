@@ -97,4 +97,13 @@ function Ribbons({ links, color }: { links: Link[]; color: string | null }) {
     }
     on.needsUpdate = true;
   });
+  return (
+    <mesh
+      geometry={geometry}
+      material={flowMaterial}
+      position={[0, 0.035, 0]}
+      raycast={noRaycast}
+      renderOrder={1}
+    />
+  );
 }
