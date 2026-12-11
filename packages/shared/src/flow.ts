@@ -702,4 +702,5 @@ export interface FlowSample {
   processing: number;
   blockedMachines: number;
   shortages: number;
+  throughput: number;
 }
