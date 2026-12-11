@@ -98,3 +98,7 @@ describe('machine models', () => {
     expect(machineModel('loom', '', 0)).not.toBe(machineModel('loom', '', 1));
   });
 });
+
+describe('machine animation', () => {
+  const ID = 'WVG-01';
+});
