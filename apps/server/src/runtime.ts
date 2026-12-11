@@ -176,4 +176,11 @@ export class Runtime {
     });
     if (hasWork) void this.enqueue(() => persistEvents(this.db, events));
   }
+
+  /** Database writes run strictly in order. A failed write is logged and does not block later ones. */
+  private enqueue(job: () => Promise<void>): Promise<void> {
+    const run = this.writes.then(job);
+    this.writes = run.catch((error: unknown) => this.log('database write failed', error));
+    return run.catch(() => undefined);
+  }
 }
