@@ -94,4 +94,18 @@ describe('presses on the machines', () => {
       new Set(['formingPress', 'rotaryAssembly', 'metalElement', 'molding', 'finishing', 'labeler']),
     );
   });
+
+  it.each(presses.map((p) => [p.type, p] as const))(
+    '%s moves along one axis only, and does not turn',
+    (_, p) => {
+      const axis = p.motion.axis;
+      for (const k of p.part.at.keys())
+        for (const s of steps) {
+          const { pos, turned } = pose(p.part, k, 7 + s);
+          expect(turned).toBe(false);
+          for (const other of (['x', 'y', 'z'] as const).filter((a) => a !== axis))
+            expect(pos[other]).toBe(p.part.at[k]!['xyz'.indexOf(other) as 0 | 1 | 2]);
+        }
+    },
+  );
 });
