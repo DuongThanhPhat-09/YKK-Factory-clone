@@ -121,4 +121,21 @@ describe('machine animation', () => {
   it('runs only in RUNNING and WARNING', () => {
     for (const s of MACHINE_STATUSES) expect(PACE[s] > 0).toBe(s === 'RUNNING' || s === 'WARNING');
   });
+
+  it('follows the live status: slower on a warning, stopped on a fault, resumed on recovery', () => {
+    const d = { ...driveOf(ID) };
+    run(d, 5);
+    const normal = run(d, 5);
+    set('WARNING');
+    run(d, 5);
+    expect(run(d, 5)).toBeLessThan(normal * 0.7);
+    for (const s of ['FAULT', 'IDLE', 'MAINTENANCE', 'OFFLINE'] as const) {
+      set(s);
+      run(d, 5);
+      expect(run(d, 5), s).toBe(0);
+    }
+    set('RUNNING');
+    run(d, 5);
+    expect(run(d, 5)).toBeCloseTo(normal, 1);
+  });
 });
