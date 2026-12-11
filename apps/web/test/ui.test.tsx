@@ -38,3 +38,4 @@ const { useUi } = await import('../src/store/ui');
 
 let warm: SimulationEngine;
 let engine: SimulationEngine;
+let root: Root;
