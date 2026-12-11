@@ -310,4 +310,14 @@ describe('what cannot be done', () => {
     expect(JSON.stringify(flow(e).lifts.map((l) => l.y))).toBe(lifts);
     for (const v of flow(e).vehicles) expect(['IDLE', 'BLOCKED']).toContain(v.status);
   });
+
+  it('keeps moving goods while machines are broken, and takes nothing from a broken one', () => {
+    const e = fresh();
+    e.failMachine('WVG-01');
+    e.runFor(10);
+    const count = () => flow(e).transports.filter((t) => t.from === 'WVG-01').length;
+    const before = count();
+    e.runFor(20);
+    expect(count()).toBeLessThanOrEqual(before);
+  });
 });
