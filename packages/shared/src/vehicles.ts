@@ -54,3 +54,21 @@ export const capacityOf = (type: VehicleType): number => VEHICLES[type].slots.re
 
 /** A standard container. It is the unit of load of every vehicle, whatever is inside. */
 export const CONTAINER = { length: 0.54, width: 0.4, height: 0.34 } as const;
+
+/** Quantity of one material in a full container, in the unit of the material. */
+export const PER_CONTAINER: Record<MaterialType, number> = {
+  YARN: 8,
+  WOVEN_TAPE: 100,
+  DYED_TAPE: 100,
+  PLASTIC_MATERIAL: 3,
+  COIL_ELEMENTS: 15,
+  VISLON_ELEMENTS: 15,
+  METAL_MATERIAL: 5,
+  METAL_ELEMENTS: 13,
+  SLIDER_COMPONENTS: 250,
+  SLIDER: 250,
+  ZIPPER_CHAIN: 30,
+  ASSEMBLED_ZIPPER: 100,
+  INSPECTED_ZIPPER: 100,
+  PACKAGED_ZIPPER: 100,
+};
