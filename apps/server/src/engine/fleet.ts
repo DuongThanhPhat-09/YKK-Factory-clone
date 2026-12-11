@@ -832,4 +832,11 @@ export class Fleet {
       if (this.table) this.hold(v);
     }
   }
+
+  /** When a vehicle is going to load or unload what its trip is about. */
+  private due(v: VehicleRt, what: 'LOAD' | 'UNLOAD') {
+    return v.steps.find(
+      (x): x is WorkRt => x.kind === 'work' && x.what === what && !x.done && x.tr === v.trip?.tr,
+    );
+  }
 }
