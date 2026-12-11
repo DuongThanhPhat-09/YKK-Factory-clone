@@ -102,3 +102,20 @@ export interface CraneTask {
   slot: number;
   remaining: number;
 }
+
+export interface WarehouseRt {
+  slots: (SlotRt | null)[];
+  current: CraneTask | null;
+  lastSlot: number;
+  /** The crane stands at the output station rather than at `lastSlot`. */
+  atStation?: boolean;
+  queue: number;
+  inboundToday: number;
+  outboundToday: number;
+  /** Purchase orders on the way. */
+  arrivals: { itemId: string; at: number; pallets: number }[];
+  /** Pallets delivered but not yet put away. */
+  receiving: Record<string, number>;
+  recent: MovementDto[];
+  rng: number;
+}
