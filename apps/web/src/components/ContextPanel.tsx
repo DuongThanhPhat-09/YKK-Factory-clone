@@ -286,4 +286,25 @@ function BatchCard({ id }: { id: string }) {
   const live = useLive((s) => s.live?.flow.batches.find((x) => x.id === id) ?? null);
   const select = useUi((s) => s.selectBatch);
   const b = live ?? traced;
+  return (
+    <Frame
+      id={b ? materialById.get(b.material)!.name : 'Batch'}
+      name={id}
+      badge={b && <BatchStatusBadge status={b.status} />}
+      onClose={() => select(null)}
+      facts={
+        b && (
+          <p className="truncate px-3 pb-2 text-xs text-ink-2" title={b.location}>
+            {quantityOf(b.quantity, b.unit)} · {b.location}
+          </p>
+        )
+      }
+      actions={
+        <Button disabled={!b} onClick={() => b && showIn3d(b)}>
+          <Crosshair size={14} aria-hidden /> Locate
+        </Button>
+      }
+      details={<BatchDetails key={id} id={id} />}
+    />
+  );
 }
