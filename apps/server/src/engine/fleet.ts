@@ -802,5 +802,6 @@ export class Fleet {
   /** Loading and unloading that begins or ends by now. */
   private work(v: VehicleRt): void {
     if (v.steps.length === 0) return;
+    const now = this.clock + 1e-9;
   }
 }
