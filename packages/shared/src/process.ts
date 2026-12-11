@@ -367,3 +367,4 @@ export const PROCESS_NODES: ProcessNode[] = [
   { id: 'warehouse', label: 'Warehouse', departmentId: 'WH3' },
   { id: 'shipping', label: 'Shipping', departmentId: 'WH3' },
 ];
+export const processNodeById: ReadonlyMap<string, ProcessNode> = new Map(PROCESS_NODES.map((n) => [n.id, n]));
