@@ -654,4 +654,13 @@ export class FlowLedger {
     (this.f.dock[item.id] ??= []).push(batch.id);
     this.log('MATERIAL_RECEIVED', { machineId, batch, note: item.name });
   }
+
+  /** Picks up the pallet a crane is about to store. Loose stock is gathered into a new pallet. */
+  pickInbound(machineId: string, item: WarehouseItemDef, slot: number): string {
+    if (item.source.kind === 'supplier') {
+      const id = this.f.dock[item.id]!.shift()!;
+      this.move(this.get(id), 'IN_TRANSIT', { slot });
+      return id;
+    }
+  }
 }
