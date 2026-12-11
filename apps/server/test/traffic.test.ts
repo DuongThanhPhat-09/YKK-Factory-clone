@@ -453,4 +453,22 @@ describe('lifts', () => {
         v.steps.flatMap((x) => (x.kind === 'lift' && x.buildingId === id ? [{ v, step: x }] : [])),
       )
       .sort((p, q) => p.step.t0 - q.step.t0);
+
+  it('are booked for one vehicle after the other, with time to get to the right floor', () => {
+    const e = fresh();
+    let pairs = 0;
+    for (let i = 0; i < 300; i++) {
+      e.step();
+      for (const id of ['F2', 'F3']) {
+        const list = rides(e, id).filter((r) => r.step.t1 > flow(e).clock);
+        for (let k = 1; k < list.length; k++) {
+          const [a, b] = [list[k - 1]!.step, list[k]!.step];
+          const empty = Math.abs(a.path[4]![1] - b.path[0]![1]) > 0.1 ? LIFT_MIN : 0;
+          expect(b.t0 - a.t1).toBeGreaterThanOrEqual(empty - 1e-6);
+          pairs++;
+        }
+      }
+    }
+    expect(pairs).toBeGreaterThan(100);
+  });
 });
