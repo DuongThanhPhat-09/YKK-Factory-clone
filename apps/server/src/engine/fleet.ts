@@ -1305,7 +1305,7 @@ export class Fleet {
         log.released++;
       }
       this.faultLog.push(log);
-      // only replaced by one that is free. No new one goes through the door until it is back in service.
+      if (this.faultLog.length > 50) this.faultLog.shift();
     }
     this.plotCrossings();
     if (door.fault) door.state = 'FAULT';
