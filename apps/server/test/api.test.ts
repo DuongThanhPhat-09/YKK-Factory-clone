@@ -334,3 +334,17 @@ describe('material flow', () => {
     expect(await db.billOfMaterials.count()).toBeGreaterThan(30);
   });
 });
+
+describe('simulation control', () => {
+  it('moves no material while paused', async () => {
+    await call('POST', '/api/simulation', { action: 'pause' });
+    const before = JSON.stringify(runtime.engine.state);
+    runtime.start();
+    await new Promise((r) => setTimeout(r, 1300));
+    expect(JSON.stringify(runtime.engine.state)).toBe(before);
+    await call('POST', '/api/simulation', { action: 'resume' });
+    await new Promise((r) => setTimeout(r, 1300));
+    await runtime.stop();
+    expect(JSON.stringify(runtime.engine.state)).not.toBe(before);
+  });
+});
