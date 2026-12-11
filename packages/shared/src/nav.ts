@@ -440,4 +440,6 @@ function lineUp(
   });
   const out = [...lanes];
   for (const x of ends) if (far(x, out, 0.002)) out.push({ at: x, dir: 0, cost: COST.access });
+  for (const x of edges)
+    if (x >= lo && x <= hi && far(x, out, 0.3)) out.push({ at: x, dir: 0, cost: COST.plain });
 }
