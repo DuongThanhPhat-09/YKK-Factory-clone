@@ -105,5 +105,6 @@ export class MachineBatch {
     this.base = defs.map(() => new THREE.Matrix4());
     this.drives = defs.map((d) => driveOf(d.id));
     this.stale = defs.map(() => true);
+    this.scroll = new THREE.InstancedBufferAttribute(new Float32Array(n), 1).setUsage(THREE.DynamicDrawUsage);
   }
 }
