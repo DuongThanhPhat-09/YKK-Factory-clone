@@ -106,3 +106,4 @@ export function storeyFaces(
 export function storeyShell(b: BuildingDef, level: number): THREE.BufferGeometry {
   const faces = storeyFaces(b, level).map(({ geometry, position, rotation }) => {
     const g = geometry.index ? geometry.toNonIndexed() : geometry;
+    if (g !== geometry) geometry.dispose();
