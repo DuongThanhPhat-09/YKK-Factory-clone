@@ -215,3 +215,12 @@ export interface MovementDto {
   slot: number;
   simMinute: number;
 }
+
+export interface DowntimeDto {
+  id: string;
+  machineId: string;
+  category: string;
+  reason: string;
+  startMinute: number;
+  endMinute: number | null;
+}
