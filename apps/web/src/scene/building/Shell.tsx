@@ -13,3 +13,8 @@ export const WALL_H = 6.6;
 const TRUSS_Y = 5.6;
 
 const disposeParts = (parts: Part[]) => parts.forEach((p) => p.geometry.dispose());
+
+/** One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. */
+function wallParts(len: number, seed: number, solid: boolean, door: number | null): Part[] {
+  const b = new Builder();
+}
