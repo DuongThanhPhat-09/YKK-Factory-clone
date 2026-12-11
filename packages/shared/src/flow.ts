@@ -420,4 +420,5 @@ export interface VehicleLive {
   goal: 'SOURCE' | 'DEST' | 'HOME' | null;
   from: string | null;
   to: string | null;
+  transportId: string | null;
 }
