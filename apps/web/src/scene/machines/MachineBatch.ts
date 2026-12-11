@@ -6,3 +6,5 @@ import { castsShadow, isWeb, MATERIALS } from '../materials/surfaces';
 import { advanceDrive, type Drive, driveOf } from './drive';
 import { dialAngle, feedStep, phaseOf, pressStroke, shaftAngle, trackAt } from './motion';
 import type { Flow, MachineModel, Motion, MovingPart } from './types';
+
+const IDENTITY = new THREE.Matrix4();
