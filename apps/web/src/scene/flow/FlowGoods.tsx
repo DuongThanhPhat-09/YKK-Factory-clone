@@ -293,4 +293,5 @@ function putStanding(field: GoodsField, s: Standing, models: boolean, far: boole
     pose(x, y, z, 0, 0);
     field.container(s.kind, s.batchId, s.product);
   }
+  const y = floorOf(s.floorId);
 }
