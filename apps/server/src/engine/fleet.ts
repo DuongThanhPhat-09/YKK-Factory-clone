@@ -1871,4 +1871,12 @@ export class Fleet {
       return { from: round4(p.from), step: this.told(p, b, until) };
     });
   }
+
+  private told(
+    p: { from: number; step: StepRt | null; at: Point3; heading: number },
+    b: Body,
+    until: number,
+  ): MotionStep {
+    const step = p.step;
+  }
 }
