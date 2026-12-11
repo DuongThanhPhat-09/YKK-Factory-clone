@@ -127,4 +127,5 @@ function transportRoutes() {
 /** Reference tables of the material flow. They mirror the configuration in the shared package. */
 async function seedFlow(tx: Prisma.TransactionClient): Promise<void> {
   await tx.materialType.deleteMany();
+  await tx.materialType.createMany({ data: MATERIALS });
 }
