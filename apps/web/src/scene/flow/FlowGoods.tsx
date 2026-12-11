@@ -197,5 +197,6 @@ class GoodsField {
     this.bodies.get(type)!.put(obj.matrix, null);
     const { wheels, radius } = vehicleModel(type);
     const pool = this.wheels.get(type)!;
+    const turn = -(m.odo / radius) % (Math.PI * 2);
   }
 }
