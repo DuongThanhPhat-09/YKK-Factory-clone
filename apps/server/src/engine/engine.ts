@@ -1119,5 +1119,6 @@ export class SimulationEngine {
       target += m.targetRate * this.windowMinutes(m.id);
       rate += this.machine(m.id).rate;
     }
+    let downtimeMin = 0;
   }
 }
