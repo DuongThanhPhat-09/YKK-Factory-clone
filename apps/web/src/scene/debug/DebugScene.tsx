@@ -26,4 +26,10 @@ class Lines {
   readonly pos: number[] = [];
   readonly col: number[] = [];
   private readonly c = new THREE.Color();
+
+  seg(a: V3, b: V3, color: string): void {
+    this.pos.push(...a, ...b);
+    this.c.set(color);
+    for (let i = 0; i < 2; i++) this.col.push(this.c.r, this.c.g, this.c.b);
+  }
 }
