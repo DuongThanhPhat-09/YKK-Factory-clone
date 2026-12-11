@@ -725,5 +725,6 @@ export class SimulationEngine {
       resolvedAt: null,
     };
     s.alarms[key] = alarm;
+    s.alarmsRaised++;
   }
 }
