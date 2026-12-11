@@ -246,4 +246,5 @@ export class Fleet {
   /** Worked out from the state when needed. */
   private table: Timetable | null = null;
   private readonly bodies = new Map<string, Body>();
+  private readonly spot: Spot = newSpot();
 }
