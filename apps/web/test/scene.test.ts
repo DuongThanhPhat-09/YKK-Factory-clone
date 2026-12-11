@@ -180,4 +180,18 @@ describe('camera', () => {
     const moved = machineView('WVG-01', { 'WVG-01': { machineId: 'WVG-01', x: 3, z: 4, rotation: 90 } });
     expect([moved[3], moved[5]]).toEqual([3, 4]);
   });
+
+  it('views the upper floor from higher up, and leaves a free camera alone', () => {
+    const s: ViewState = {
+      machineId: null,
+      focusId: null,
+      entered: 'F2',
+      floorId: 'F2-1',
+      departmentId: null,
+      preset: 'F2',
+      closeUp: false,
+    };
+    expect(viewFor({ ...s, floorId: 'F2-2' }, {})![4]).toBeGreaterThan(viewFor(s, {})![4]);
+    expect(viewFor({ ...s, entered: null, preset: 'free' }, {})).toBeNull();
+  });
 });
