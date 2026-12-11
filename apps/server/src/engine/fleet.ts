@@ -1715,6 +1715,7 @@ export class Fleet {
       const v = this.all.find((x) => x.id === trip.vehicle)!;
       const find = (what: string) =>
         v.steps.find((x) => x.kind === 'work' && x.what === what && x.tr === tr.id);
+      const at = (s: StepRt | undefined) => (s ? clamp01((this.clock - s.t0) / (s.t1 - s.t0)) : 0);
     };
   }
 }
