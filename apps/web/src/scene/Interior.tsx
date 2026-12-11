@@ -18,4 +18,5 @@ function DepartmentLabel({ id }: { id: string }) {
   const d = departmentById.get(id)!;
   const selected = useUi((s) => s.departmentId === id);
   const select = useUi((s) => s.selectDepartment);
+  const oee = useLive((s) => Math.round((s.live?.kpis.departments[id]?.oee ?? 0) * 100));
 }
