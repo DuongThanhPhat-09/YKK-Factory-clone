@@ -112,3 +112,4 @@ const storedItem = new Map(
     ),
   ),
 );
+const affectedBy = new Map(BUFFERS.map((b) => [b.id, dependents(b.id)]));
