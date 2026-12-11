@@ -845,3 +845,13 @@ function inLane(floorId: string, [x, z]: Point2, dx: number, dz: number, places?
   if (Math.abs(dx) < 0.02) return on(cols, x, Math.sign(dz));
   return false;
 }
+
+/** What stands in the way of a vehicle at a point, floor-local. */
+export function obstacleAt(
+  floorId: string,
+  [x, z]: Point2,
+  places?: PlacementMap,
+  margin = 0.45,
+): string | null {
+  return planOf(floorId, places).obstacles.find((o) => holds(grow(o.rect, margin), x, z))?.name ?? null;
+}
