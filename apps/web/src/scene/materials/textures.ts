@@ -14,4 +14,5 @@ export function canvasTexture(
   draw(canvas.getContext('2d')!);
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
 }
