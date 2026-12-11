@@ -105,4 +105,30 @@ export function Lighting() {
     };
   }, [gl]);
   const frame = useRef(0);
+
+  useFrame((_, dt) => {
+    if (frame.current++ % 2 === 0) gl.shadowMap.needsUpdate = true;
+    // three uploads instances once per frame number, and counts on only after it has collected what to draw. What cast
+    // a shadow in the last frame is then taken for done, and would be drawn one frame late whenever shadows are kept.
+    gl.info.render.frame++;
+    const w = wanted.current;
+    if (!hemi.current || !sun.current || !fill.current) return;
+    const k = started.current ? 1 - Math.exp(-dt * 3) : 1;
+    started.current = true;
+    const near = (from: number, to: number) => from + (to - from) * k;
+    hemi.current.intensity = near(hemi.current.intensity, w.hemi[2]);
+    hemi.current.color.lerp(colorTarget.set(w.hemi[0]), k);
+    hemi.current.groundColor.lerp(colorTarget.set(w.hemi[1]), k);
+    sun.current.intensity = near(sun.current.intensity, w.sun[1]);
+    sun.current.color.lerp(colorTarget.set(w.sun[0]), k);
+    sun.current.shadow.intensity = near(sun.current.shadow.intensity, w.shadow);
+    fill.current.intensity = near(fill.current.intensity, w.fill[1]);
+    fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
+    scene.environmentIntensity = near(scene.environmentIntensity, w.env);
+    (sky.uniforms['uTop']!.value as THREE.Color).lerp(colorTarget.set(w.sky[0]), k);
+    (sky.uniforms['uHorizon']!.value as THREE.Color).lerp(colorTarget.set(w.sky[1]), k);
+    (sky.uniforms['uGround']!.value as THREE.Color).lerp(colorTarget.set(w.sky[2]), k);
+    fog.color.lerp(colorTarget.set(w.sky[1]), k);
+    uniforms.uNight.value = near(uniforms.uNight.value, w.night);
+  });
 }
