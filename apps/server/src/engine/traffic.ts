@@ -304,4 +304,5 @@ const marks = new WeakMap<readonly Point3[], Map<number, { s: number; spot: Spot
 export function marksOf(path: readonly Point3[], axle: number): { s: number; spot: Spot }[] {
   let byAxle = marks.get(path);
   if (!byAxle) marks.set(path, (byAxle = new Map()));
+  let out = byAxle.get(axle);
 }
