@@ -102,4 +102,10 @@ function moveNumber(live: WarehouseLive, n: number): CraneMove | null {
   const done = recent[crane.move - 1 - n];
   const before = recent[crane.move - n];
   if (!done) return null;
+  return {
+    slot: done.slot,
+    inbound: done.direction === 'INBOUND',
+    itemId: done.itemId,
+    start: before?.direction === 'INBOUND' ? before.slot : null,
+  };
 }
