@@ -43,4 +43,5 @@ interface UiStore {
   preset: CameraPreset;
   /** Changes whenever the camera should move. */
   cameraTick: number;
+  quality: Quality;
 }
