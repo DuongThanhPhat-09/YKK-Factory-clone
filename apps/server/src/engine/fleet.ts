@@ -1646,5 +1646,6 @@ export class Fleet {
   /** Runs a lift: with a vehicle, or to where the next one is going to need it. */
   private run(lift: LiftRt, rides: readonly Ride[], dt: number): void {
     const now = this.clock;
+    const next = rides.find((r) => r.step.t1 > now);
   }
 }
