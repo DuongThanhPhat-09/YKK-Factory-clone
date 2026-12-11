@@ -159,4 +159,5 @@ export function shaftParts(front: readonly [number, number], above: number | nul
     CAGE + 0.5,
     fz * (h + 0.085),
   ]);
+  return b.build();
 }
