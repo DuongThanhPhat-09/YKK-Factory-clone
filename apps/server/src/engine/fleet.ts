@@ -624,5 +624,6 @@ export class Fleet {
     const reach = { pose: 0 };
     const times = schedule(this.floor, b.i, poses, start.time, GAP, reach);
     const a = poses[reach.pose]!.areas[0]!;
+    this.reached = times ? null : placeAt([(a.x0 + a.x1) / 2, a.level > 1 ? 8 : 0.25, (a.z0 + a.z1) / 2]);
   }
 }
