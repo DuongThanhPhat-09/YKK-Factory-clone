@@ -174,4 +174,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Final assembly and finishing, sorting, packing and labelling.',
   },
+  {
+    id: 'WH3',
+    name: 'Shipping Warehouse',
+    short: 'Shipping',
+    buildingId: 'F3',
+    floorId: 'F3-1',
+    color: '#9887ef',
+    zone: { x0: 18.5, z0: -19, x1: 29, z1: 19 },
+    unit: 'loc',
+    outputStage: null,
+    source: 'reference',
+    description: 'Automated finished goods storage and shipping.',
+  },
 ];
