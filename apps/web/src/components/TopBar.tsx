@@ -125,3 +125,7 @@ function Kpis() {
     </div>
   );
 }
+
+function Reset({ disabled }: { disabled: boolean }) {
+  const [busy, setBusy] = useState(false);
+}
