@@ -64,4 +64,5 @@ interface UiStore {
   dashboardScope: { type: string; id: string };
 
   setModule: (m: ModuleId) => void;
+  setPreset: (p: CameraPreset) => void;
 }
