@@ -65,4 +65,24 @@ export function yardParts(): Part[] {
     for (const s of [-1, 1])
       b.box('paint', '#dba91b', size(RAMP_LENGTH, 0.3, 0.08), at(RAMP_LENGTH / 2, 0.15, s * (w + 0.04)));
   }
+
+  for (const { from, to } of LANES) {
+    const cx = (from + to) / 2;
+    const len = to - from;
+    // lane: surface, edges, centre line
+    b.box('paint', '#565c62', [len, 0.012, 3.4], [cx, 0.006, LANE_Z]);
+    for (const z of [-1.7, 1.7]) b.box('paint', '#dba91b', [len, 0.016, 0.12], [cx, 0.008, LANE_Z + z]);
+    for (let x = from + 1; x < to - 0.5; x += 1.6)
+      b.box('paint', '#e6ecf1', [0.8, 0.016, 0.1], [x + 0.4, 0.009, LANE_Z]);
+    // canopy, glazed so that the vehicles under it can be seen from above
+    b.box('glass', '#9fd8f0', [len, 0.08, 4.6], [cx, LANE_ROOF, LANE_Z]);
+    for (const z of [-2.2, 2.2]) {
+      b.box('paint', '#59636f', [len, 0.22, 0.16], [cx, LANE_ROOF - 0.1, LANE_Z + z]);
+      for (const x of [from + 3.2, cx, to - 3.2])
+        b.box('paint', '#59636f', [0.18, LANE_ROOF, 0.18], [x, LANE_ROOF / 2, LANE_Z + z]);
+    }
+    for (let x = from + 0.8; x < to; x += 2.2)
+      b.box('metal', '#8e99a6', [0.12, 0.14, 4.6], [x, LANE_ROOF, LANE_Z]);
+    b.box('glow', '#fff0d6', [len - 2, 0.03, 0.1], [cx, LANE_ROOF - 0.2, LANE_Z]);
+  }
 }
