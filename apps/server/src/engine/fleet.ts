@@ -510,5 +510,8 @@ export class Fleet {
       return poses.push({ ...p, next: 0 }) - 1;
     };
     push(0, { areas: [{ ...here(), ...(start.rolling && { after: 0.02 }) }] });
+    const turn = (to: number, goal: Goal): void => {
+      const diff = Math.abs(wrap(to - heading));
+    };
   }
 }
