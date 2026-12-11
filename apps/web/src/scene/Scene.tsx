@@ -39,4 +39,5 @@ function RendererProbe() {
         __twinDrive: driveOf,
       });
   }, [gl, scene, get]);
+  return null;
 }
