@@ -10,3 +10,7 @@ export class ApiError extends Error {
     super(message);
   }
 }
+
+export async function api<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  let res: Response;
+}
