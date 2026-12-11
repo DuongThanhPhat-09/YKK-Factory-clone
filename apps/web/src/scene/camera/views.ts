@@ -125,4 +125,20 @@ export function viewFor(s: ViewState, placements: Placements): View | null {
     const r = Math.max(b.width, b.depth * 1.4);
     return [bx + r * 0.16, y + r * 0.6, bz + r * 0.72, bx, y, bz - 1];
   }
+  switch (s.preset) {
+    case 'iso':
+      return [150, 130, 150, 2, 0, 6];
+    case 'top':
+      return [2, 250, 6.1, 2, 0, 6];
+    case 'F1':
+    case 'F2':
+    case 'F3': {
+      const b = buildingById.get(s.preset)!;
+      return [b.position[0] - 34, 34, b.position[1] + 66, b.position[0], 6, b.position[1]];
+    }
+    case 'free':
+      return null;
+    default:
+      return [-46, 98, 158, 2, 0, 8];
+  }
 }
