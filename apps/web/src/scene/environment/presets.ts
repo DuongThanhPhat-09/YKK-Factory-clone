@@ -66,4 +66,12 @@ const INSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
     shadow: 0.95,
     night: 1,
   },
+  INSPECTION: {
+    hemi: ['#ffffff', '#9c9c98', 1.1],
+    sun: ['#ffffff', 1.05],
+    fill: ['#ffffff', 0.75],
+    env: 0.75,
+    shadow: 0.4,
+    night: 0,
+  },
 };
