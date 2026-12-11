@@ -325,3 +325,7 @@ export const FLOW_EVENTS = [
   'TRANSPORT_BLOCKED',
 ] as const;
 export type FlowEventType = (typeof FLOW_EVENTS)[number];
+
+/** What a machine is doing from the material point of view. */
+export type FlowState =
+  'IDLE' | 'WAITING_FOR_MATERIAL' | 'PROCESSING' | 'BLOCKED' | 'FAULT' | 'MAINTENANCE' | 'OFFLINE';
