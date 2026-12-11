@@ -73,3 +73,10 @@ export function clearanceFor(type: VehicleType): Clearance {
   const loaded = DECK_Y + spec.slots[2] * CONTAINER.height;
   return {
     width: spec.size[1] + 2 * DOOR_MARGIN.side,
+    height: Math.max(spec.size[2], loaded) + DOOR_MARGIN.top,
+  };
+}
+
+/** Whether a door open this far leaves room for a vehicle of this type. */
+export function clears(d: DoorDef, open: number, type: VehicleType): boolean {
+  const have = doorClearance(d, open);
