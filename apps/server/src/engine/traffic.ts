@@ -150,5 +150,16 @@ export class Timetable {
     const stamp = ++this.stamp;
     const [x0, z0] = [Math.min(a.x0, a.x1) - a.r, Math.min(a.z0, a.z1) - a.r];
     const [x1, z1] = [Math.max(a.x0, a.x1) + a.r, Math.max(a.z0, a.z1) + a.r];
+    cellsOf(a, (cell) => {
+      const list = this.cells[cell];
+      if (!list) return;
+      for (let k = 0; k < list.length; k++) {
+        const h = list[k]!;
+        if (h.seen === stamp || h.to < now || h.v === v) continue;
+        h.seen = stamp;
+        if (h.bx0 >= x1 || h.bx1 <= x0 || h.bz0 >= z1 || h.bz1 <= z0) continue;
+        if (touches(h, a)) found(h.from, h.to, h.v);
+      }
+    });
   }
 }
