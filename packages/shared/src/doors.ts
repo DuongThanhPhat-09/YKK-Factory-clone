@@ -40,3 +40,11 @@ export const SLIDE_TRAVEL = DOOR_WIDTH / 2 + 0.06;
 export const SLIDE_OVERLAP = 0.02;
 /** Width of one sliding leaf. */
 export const SLIDE_LEAF = DOOR_WIDTH / 2 + 0.08;
+/** Sectional door: how far beyond the top of the opening the bottom section is lifted when fully open. */
+export const SECTIONAL_OVERTRAVEL = 0.35;
+
+/** How far the leaves have moved, 0..1, for how far the door is open: they speed up and slow down. */
+export const doorTravel = (open: number) => smoothStep(Math.min(1, Math.max(0, open)));
+
+export interface Clearance {
+  width: number;
