@@ -1,0 +1,8 @@
+/**
+ * Where a vehicle is at a time, given what it is doing. The server plans with these functions and the web app draws
+ * with them, so that what is drawn is exactly where the vehicle is: on its way, never across a corner.
+ */
+import type { Point3 } from './nav';
+import type { VehicleLive } from './flow';
+import { LIFT_BOARD_MIN, LIFT_DOOR_MIN, LIFT_MIN } from './transport';
+import { VEHICLES, type VehicleType } from './vehicles';
