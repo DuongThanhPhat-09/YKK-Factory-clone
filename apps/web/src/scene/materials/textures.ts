@@ -67,3 +67,16 @@ export const claddingTexture = canvasTexture(
   },
   [1, 1],
 );
+
+export function signTexture(text: string, sub: string): THREE.CanvasTexture {
+  return canvasTexture(1024, 192, (c) => {
+    c.clearRect(0, 0, 1024, 192);
+    c.fillStyle = '#f3f8ff';
+    c.textBaseline = 'middle';
+    c.font = '700 104px "Inter Variable", Arial, sans-serif';
+    c.fillText(text, 12, 70);
+    c.fillStyle = '#7fe3ff';
+    c.font = '500 46px "Inter Variable", Arial, sans-serif';
+    c.fillText(sub, 16, 156);
+  });
+}
