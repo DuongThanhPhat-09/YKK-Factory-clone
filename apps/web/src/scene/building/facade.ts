@@ -13,3 +13,17 @@ const DOCKS: Record<string, number[]> = {
   F3: [-24, -18.5, -13, -7.5, -2],
 };
 const ENTRANCE: Record<string, number> = { F1: -14, F2: 2, F3: 16 };
+
+/** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
+function windows(
+  k: Builder,
+  axis: 'x' | 'z',
+  len: number,
+  y: number,
+  face: number,
+  sign: number,
+  seed: number,
+): void {
+  const at = (along: number, yy: number, out: number): V3 =>
+    axis === 'x' ? [along, yy, sign * (face + out)] : [sign * (face + out), yy, along];
+}
