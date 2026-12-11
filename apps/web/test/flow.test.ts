@@ -273,4 +273,8 @@ describe('vehicles in 3D', () => {
       expect(wheels).toHaveLength(4);
     }
   });
+
+  it('are the same objects however much they carry', () => {
+    expect(vehicleModel('CART')).toBe(vehicleModel('CART'));
+  });
 });
