@@ -306,3 +306,19 @@ model BatchLink {
   @@index([childId])
   @@index([simMinute])
 }
+
+model ProductionJob {
+  id          String @id
+  machineId   String
+  stageId     String
+  batchId     String
+  status      String
+  quantity    Float
+  good        Float
+  rejected    Float
+  startMinute Float
+  endMinute   Float?
+
+  @@index([machineId, startMinute])
+  @@index([startMinute])
+}
