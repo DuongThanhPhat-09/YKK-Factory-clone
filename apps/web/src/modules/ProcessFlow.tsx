@@ -281,4 +281,5 @@ export default function ProcessFlow() {
   const overview = useUi((s) => s.overview);
   const route = data?.find((r) => r.id === id);
   const shown: ProductRouteDto | undefined = route && draft ? { ...route, ...draft } : route;
+  const used = new Set(draft ? [...draft.streams.flatMap((s) => s.steps), ...draft.tail] : []);
 }
