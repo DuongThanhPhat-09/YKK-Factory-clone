@@ -708,5 +708,6 @@ export class Fleet {
         found = { x: p.x, z: p.z, r: 0.8, level: levelOf(p.y), goal: step.goal };
       });
     }
+    return found;
   }
 }
