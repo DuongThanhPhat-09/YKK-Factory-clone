@@ -701,4 +701,14 @@ export class FlowLedger {
   pickOutbound(id: string): void {
     this.move(this.get(id), 'IN_TRANSIT');
   }
+
+  /** A pallet leaves storage for the line that needs it, or for the dock. */
+  release(id: string, machineId: string, item: WarehouseItemDef): void {
+    const batch = this.get(id);
+    if (item.source.kind === 'supplier') batch.born = this.s.t;
+    if (item.sink.kind === 'buffer') {
+      batch.buf = item.sink.buffer;
+      this.send(batch, machineId, this.consumer(item.sink.buffer, machineId, batch.qty));
+    } else this.send(batch, machineId, 'DOCK');
+  }
 }
