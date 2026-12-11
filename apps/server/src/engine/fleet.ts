@@ -851,5 +851,6 @@ export class Fleet {
         step.what = 'STAY';
         delete step.tr;
       }
+    delete v.next;
   }
 }
