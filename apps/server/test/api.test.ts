@@ -251,3 +251,11 @@ describe('routes', () => {
     expect((await call<{ isCustom: boolean }>('DELETE', '/api/routes/coil')).isCustom).toBe(false);
   });
 });
+
+describe('material flow', () => {
+  const firstOf = async (query: string) => {
+    const page = await call<BatchPage>('GET', `/api/batches?${query}`);
+    expect(page.batches.length).toBeGreaterThan(0);
+    return page.batches[0]!;
+  };
+});
