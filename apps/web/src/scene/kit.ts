@@ -216,4 +216,16 @@ export class Builder {
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     return this.add(surface, color, g);
   }
+
+  // ---- recurring industrial details
+
+  /** Levelling feet under a rectangular base. */
+  feet(w: number, d: number): this {
+    for (const x of [-1, 1])
+      for (const z of [-1, 1]) {
+        this.cyl('dark', '#2a313a', 0.11, 0.05, [(x * w) / 2, 0.025, (z * d) / 2], 'y', 14);
+        this.cyl('metal', '#8c97a4', 0.04, 0.16, [(x * w) / 2, 0.1, (z * d) / 2], 'y', 8);
+      }
+    return this;
+  }
 }
