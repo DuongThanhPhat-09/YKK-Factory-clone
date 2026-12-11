@@ -31,6 +31,7 @@ function Diagnostics() {
 function DoorRows() {
   const live = useLive((s) => s.live?.flow.doors) ?? [];
   const { doorHold, holdDoor } = useDebug();
+  const [, tick] = useState(0);
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
