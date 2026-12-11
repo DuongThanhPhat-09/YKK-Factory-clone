@@ -53,4 +53,16 @@ describe('production balance', () => {
       expect(b.outputRate * 60).toBeLessThanOrEqual(c.good + 1);
     }
   });
+
+  it('follows a shortage down the line', () => {
+    const e = fresh();
+    e.applyScenario('material-shortage', 'x', { itemId: 'raw-yarn', stockPct: 0, durationMin: 480 });
+    e.runFor(150);
+    const weaving = of(e, 'WVG');
+    expect(weaving.flags).toContain('SHORTAGE');
+    expect(weaving.inputs.find((i) => i.buffer === 'yarn-line')!.shortageMin).toBe(0);
+    e.runFor(60);
+    expect(of(e, 'WVG').flags).toContain('STARVED');
+    expect(of(e, 'DYE').flags).toContain('STARVED');
+  });
 });
