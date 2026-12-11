@@ -36,4 +36,24 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     () => WAREHOUSES.filter((w: WarehouseDef) => machineById.get(w.machineId)?.floorId === floor.id),
     [floor.id],
   );
+
+  const scene = useMemo(() => {
+    const groups = new Map<string, MachineDef[]>();
+    for (const d of machines) {
+      if (d.type === 'asrs' || MODEL_OVERRIDES[d.type]) continue;
+      const key = `${d.type}:${variantOf(d)}`;
+      groups.set(key, [...(groups.get(key) ?? []), d]);
+    }
+    const batches = [...groups.values()].map(
+      (defs) => new MachineBatch(defs, machineModel(defs[0]!.type as ModelType, variantOf(defs[0]!), lod)),
+    );
+    const marked: Marked[] = machines.map((def) => ({
+      def,
+      beacon: modelOf(def, lod)?.beacon ?? asrsBeacon(stores.find((w) => w.machineId === def.id)!),
+    }));
+    const markers = new StatusMarkers(marked);
+    const root = new THREE.Group();
+    root.add(markers.group, ...batches.map((b) => b.group));
+    return { root, batches, markers };
+  }, [machines, stores, lod]);
 }
