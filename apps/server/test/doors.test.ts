@@ -281,3 +281,4 @@ describe('door faults, interlock and sensors', () => {
             const was = order.get(key) ?? [];
             if (was.at(-1) !== zone) order.set(key, [...was, zone]);
           }
+        if (door.sensors.threshold.length > 0) expect(['OPEN', 'OPENING']).toContain(door.state);
