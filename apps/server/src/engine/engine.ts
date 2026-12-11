@@ -1138,5 +1138,6 @@ export class SimulationEngine {
         };
       }),
     );
+    const ids = new Set(machines.map((m) => m.id));
   }
 }
