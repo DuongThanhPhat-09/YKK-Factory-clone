@@ -380,4 +380,15 @@ describe('storage crane', () => {
         expect(Math.abs(c.x)).toBeLessThanOrEqual(RACK_X + 1e-9);
       }
   });
+
+  it('travels only with the forks drawn in', () => {
+    for (const m of moves) {
+      let last = craneAt(w, m, 0, newPose());
+      for (const p of steps.slice(1)) {
+        const c = craneAt(w, m, p, newPose());
+        if (Math.abs(c.z - last.z) > 1e-9) expect(Math.abs(c.x)).toBeLessThan(1e-9);
+        last = c;
+      }
+    }
+  });
 });
