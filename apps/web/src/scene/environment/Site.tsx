@@ -14,3 +14,8 @@ import { noRaycast, Parts } from '../Parts';
 
 const SITE = { w: 290, d: 190 };
 const LAWN = '#3f5231';
+
+/** Grounds in one texture: asphalt, lawns, roads, markings, parking bays. */
+function groundTexture(): THREE.CanvasTexture {
+  const S = 2048 / SITE.w;
+}
