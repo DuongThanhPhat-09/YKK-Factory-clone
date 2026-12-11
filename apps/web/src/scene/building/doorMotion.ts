@@ -49,3 +49,9 @@ export function rollingSlat(i: number, travel: number, height: number): Pose2 {
   const theta = (-DRUM_R + Math.sqrt(DRUM_R * DRUM_R + 2 * DRUM_GROWTH * on)) / DRUM_GROWTH;
   const r = DRUM_R + DRUM_GROWTH * theta;
   const [cx, cy] = drumAt(height);
+  return { x: cx + r * Math.cos(theta), y: cy + r * Math.sin(theta), tilt: theta };
+}
+
+/** How far out the wound curtain reaches from the middle of the drum, fully open: for the housing to hold it. */
+export function drumReach(height: number): number {
+  const top = rollingSlat(slatsOf(height) - 1, 1, height);
