@@ -457,4 +457,5 @@ export function Site() {
     groundMaterial.needsUpdate = true;
   }, []);
   const parts = useMemo(surroundings, []);
+  const yard = useMemo(yardParts, []);
 }
