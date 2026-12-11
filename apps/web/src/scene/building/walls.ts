@@ -82,3 +82,9 @@ export function storeyFaces(
   const faces = FACES_OUT(b.width, b.depth);
   const walls = (Object.keys(faces) as (keyof typeof faces)[]).map((side) => {
     const f = faces[side];
+    const notches = holesIn(b.id, level, side).map((hole) => ({
+      at: alongFace(
+        side,
+        side === 'south' || side === 'north' ? hole.at - b.position[0] : 0,
+        side === 'east' || side === 'west' ? hole.at - b.position[1] : 0,
+      ),
