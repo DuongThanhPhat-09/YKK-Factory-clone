@@ -77,4 +77,5 @@ function Kpi({
 function Kpis() {
   const setModule = useUi((s) => s.setModule);
   const openDashboard = useUi((s) => s.openDashboard);
+  const output = useLive((s) => s.live?.kpis.site.output ?? 0);
 }
