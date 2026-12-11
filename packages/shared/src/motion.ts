@@ -67,4 +67,5 @@ export function along(path: readonly Point3[], s: number, out: Spot): Spot {
   }
   const a = path[lo - 1]!;
   const b = path[lo]!;
+  const len = cum[lo]! - cum[lo - 1]!;
 }
