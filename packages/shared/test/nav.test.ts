@@ -112,4 +112,13 @@ describe('vehicles and cargo', () => {
         expect(driveDistance(length, speed, total)).toBe(length);
       }
   });
+
+  it('gives every vehicle its own bay on a free floor', () => {
+    expect(new Set(FLEET.map((v) => v.id)).size).toBe(FLEET.length);
+    for (const v of FLEET) {
+      expect(checkPoint(toWorld(v))).toBeNull();
+      for (const u of FLEET)
+        if (u !== v && u.floorId === v.floorId) expect(Math.hypot(u.x - v.x, u.z - v.z)).toBeGreaterThan(1.5);
+    }
+  });
 });
