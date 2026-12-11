@@ -16,4 +16,5 @@ export function CameraRig() {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
   const ref = useRef<CameraControls>(null);
+  const tick = useUi((s) => s.cameraTick);
 }
