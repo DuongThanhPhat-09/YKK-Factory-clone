@@ -1,0 +1,24 @@
+/**
+ * Production balance: per department, what it makes against what it could make and what the departments after it
+ * could use, and how its inputs and outputs stand. Read only: nothing here changes the simulation, and every figure
+ * is taken from it.
+ */
+import {
+  BASE_DEMAND,
+  type BalanceFlag,
+  type BalanceInput,
+  type BalanceLive,
+  bufferById,
+  DEPARTMENTS,
+  type DependencyLive,
+  MACHINES,
+  PRODUCTS,
+  safeDiv,
+  slotCount,
+  STAGES,
+  stageById,
+  WAREHOUSES,
+} from '@twin/shared';
+import type { SimulationEngine } from './engine';
+import { isDown, SHORTAGE_SOON_MIN } from './flow-view';
+import { BUCKET_MIN, WINDOW_BUCKETS } from './state';
