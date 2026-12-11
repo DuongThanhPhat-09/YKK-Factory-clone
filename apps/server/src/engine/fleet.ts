@@ -977,4 +977,8 @@ export class Fleet {
   private get doors(): DoorRt[] {
     return (this.s.flow.doors ??= newDoors());
   }
+
+  closedDoors(): string[] {
+    return this.doors.flatMap((d) => (d.fault ? [d.id] : []));
+  }
 }
