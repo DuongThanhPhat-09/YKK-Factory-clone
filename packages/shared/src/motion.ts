@@ -163,4 +163,5 @@ export function liftRide(
   const inward = Math.atan2(p2[2] - p1[2], p2[0] - p1[0]);
   const shut = LIFT_BOARD_MIN + LIFT_DOOR_MIN;
   const up = shut + LIFT_MIN;
+  const out = up + LIFT_DOOR_MIN;
 }
