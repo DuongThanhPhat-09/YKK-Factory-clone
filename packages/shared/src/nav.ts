@@ -484,4 +484,12 @@ function buildGrid(
     ...rects.map((r) => grow(r, 0.5)),
     ...plan.stops.map(([x, z]) => at('', x, z, 1.3, 0.6).rect),
   ];
+  for (let id = 0; id < n; id++) {
+    const x = cols[id % nx]!.at;
+    const z = rows[Math.floor(id / nx)]!.at;
+    grid.node[id] = rects.some((r) => holds(r, x, z)) ? 2 : near.some((r) => holds(r, x, z)) ? 1 : 0;
+    const k = plan.zones.findIndex((q) => holds(q.rect, x, z) && Math.abs((q.x ?? x) - x) < 0.0015);
+    grid.zone[id] = k;
+    if (k < 0 && plan.zones.some((q) => holds(q.rect, x, z))) grid.node[id] = 2;
+  }
 }
