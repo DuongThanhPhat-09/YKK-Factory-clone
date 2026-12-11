@@ -8,3 +8,5 @@ import { useUi } from '../../store/ui';
 import { visualSpeed } from '../machines/drive';
 import { noRaycast } from '../Parts';
 import { buildLinks, type Link, onRoute, routeDepartments } from './routes';
+
+const WIDTH = 0.5;
