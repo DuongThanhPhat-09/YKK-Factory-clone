@@ -502,5 +502,6 @@ export class Fleet {
   ): StepRt[] | null {
     const poses: Pose[] = [];
     const make: ((t: { arrive: number[]; leave: number[] }) => StepRt[])[] = [];
+    let { at, heading } = start;
   }
 }
