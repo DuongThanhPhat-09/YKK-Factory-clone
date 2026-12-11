@@ -352,3 +352,5 @@ interface Plan {
   special: Map<string, Grid>;
   paths: Map<string, Point2[] | null>;
 }
+
+const plans = new Map<string, Plan>();
