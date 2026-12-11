@@ -67,3 +67,5 @@ interface Part {
 }
 
 const whole = (n: number) => Math.ceil(n - 1e-6);
+
+type Sample = readonly [x: number, y: number, z: number, heading: number, aboard: number];
