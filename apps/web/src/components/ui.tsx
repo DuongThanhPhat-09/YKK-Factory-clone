@@ -461,4 +461,5 @@ export function Page({
   children?: ReactNode;
 }) {
   const module = useUi((s) => s.module);
+  const setModule = useUi((s) => s.setModule);
 }
