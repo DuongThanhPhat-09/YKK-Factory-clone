@@ -569,5 +569,6 @@ export class SimulationEngine {
     const p = PROFILES[def.type];
     const active = m.status === 'RUNNING' || m.status === 'WARNING';
     const load = active ? Math.min(1.1, m.load) : 0;
+    const wear = (100 - m.health) / 100;
   }
 }
