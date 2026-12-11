@@ -7,3 +7,9 @@ export interface WheelDef {
   x: number;
   z: number;
 }
+export interface VehicleModel {
+  body: Part[];
+  wheel: Part[];
+  radius: number;
+  wheels: WheelDef[];
+}
