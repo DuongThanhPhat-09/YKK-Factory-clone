@@ -191,5 +191,10 @@ export class MachineBatch {
         changed = true;
       }
     }
+    if (changed) {
+      for (const g of this.moving) for (const m of g.meshes) m.instanceMatrix.needsUpdate = true;
+      for (const g of this.flows) for (const m of g.meshes) m.instanceMatrix.needsUpdate = true;
+      if (this.hasWeb) this.scroll.needsUpdate = true;
+    }
   }
 }
