@@ -186,4 +186,5 @@ export async function analytics(
       : scope.machines.map((m) => ({ id: m.id, name: m.id, unit: m.unit, machines: [m] }));
 
   const alarms = Object.values(engine.state.alarms);
+  const depts = new Set(scope.machines.map((m) => m.departmentId));
 }
