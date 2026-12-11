@@ -231,6 +231,12 @@ export class Playback {
       if (Math.abs(p[0] - x) > 0.5 || Math.abs(p[2] - z) > 0.5) continue;
       return liftRide(step.path, step.heading, t - step.t0).phase;
     }
+    return null;
+  }
+
+  /** What the sensors of a door see at the time shown: with the vehicles and the door as they are drawn. */
+  doorSensors(i: number): DoorSensors | null {
+    const d = this.queue[0]?.doors[i] ?? this.shown?.doors?.[i];
   /** Simulated time being shown. */
   get time(): number {
     const part = this.queue[0];
