@@ -1959,5 +1959,6 @@ export class Fleet {
   /** How transport is doing as a whole. */
   logistics(): LogisticsLive {
     const f = this.s.flow;
+    const count = (...list: VehicleRt['status'][]) => this.all.filter((v) => list.includes(v.status)).length;
   }
 }
