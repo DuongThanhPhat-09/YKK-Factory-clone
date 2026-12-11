@@ -36,3 +36,17 @@ function Tiles() {
     </div>
   );
 }
+
+/** Which stage held up production most, over time. One row per stage. */
+function Timeline({ data }: { data: FlowSample[] }) {
+  const rows = useMemo(() => {
+    const count = new Map<string, { name: string; n: number }>();
+    for (const s of data)
+      if (s.bottleneck) {
+        const row = count.get(s.bottleneck.stageId) ?? { name: s.bottleneck.stage, n: 0 };
+        row.n++;
+        count.set(s.bottleneck.stageId, row);
+      }
+    return [...count].sort((a, b) => b[1].n - a[1].n).slice(0, 6);
+  }, [data]);
+}
