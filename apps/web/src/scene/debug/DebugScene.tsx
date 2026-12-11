@@ -204,6 +204,8 @@ function Doors() {
     width: Math.max(a.width, b.width),
     height: Math.max(a.height, b.height),
   }));
+  useFrame(() => {
+    const mesh = ref.current;
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
