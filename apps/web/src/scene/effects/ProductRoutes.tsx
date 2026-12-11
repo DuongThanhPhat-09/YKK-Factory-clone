@@ -233,4 +233,5 @@ function DepartmentLabel({
 }) {
   const select = useUi((s) => s.selectDepartment);
   const [x, y, z] = departmentPoint(id);
+  const d = departmentById.get(id)!;
 }
