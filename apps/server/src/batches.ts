@@ -21,3 +21,4 @@ const MAX_DEPTH = 24;
 /** Batches followed per step. Every branch keeps its largest contributor before any gets a second one. */
 const MAX_PER_STEP = 14;
 const FINAL = ['COMPLETED', 'REJECTED'];
+const CHUNK = 400;
