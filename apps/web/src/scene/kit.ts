@@ -211,5 +211,6 @@ export class Builder {
       len += step;
     }
     const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   }
 }
