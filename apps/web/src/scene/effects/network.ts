@@ -79,4 +79,5 @@ export function feeds(from: string, to: string): boolean {
     for (const i of w.items)
       if (i.source.kind === 'buffer' && i.sink.kind === 'buffer' && made.has(i.source.buffer))
         made.add(i.sink.buffer);
+  return recipes(to).some((r) => r.inputs.some((i) => made.has(i.buffer)));
 }
