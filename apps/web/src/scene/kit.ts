@@ -410,4 +410,16 @@ export class Builder {
         this.box('paint', '#5f6b79', [0.08, y, 0.08], [x + (s * width) / 2, y / 2, z]);
     return this;
   }
+  /** Aluminium safety enclosure: glazed or mesh panels on a base at `y0`. */
+  guard(
+    w: number,
+    h: number,
+    d: number,
+    pos: V3,
+    y0 = 0,
+    fill: 'glass' | 'mesh' = 'glass',
+    frame = '#c8d0d9',
+  ): this {
+    const [cx, , cz] = pos;
+  }
 }
