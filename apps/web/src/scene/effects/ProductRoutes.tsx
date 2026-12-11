@@ -295,4 +295,5 @@ function LaneLabel({
 /** How goods travel between departments, seen from outside. A view only: it never affects the simulation. */
 export function ProductRoutes() {
   const chosen = useUi((s) => s.route);
+  const { data } = useResource<ProductRouteDto[]>('/routes');
 }
