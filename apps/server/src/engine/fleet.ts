@@ -1349,4 +1349,12 @@ export class Fleet {
     if (step?.kind !== 'work' || step.t1 - this.clock > SOON_MIN) return null;
     return { steps: v.steps.slice(0, k + 1), time: step.t1, at: step.at, heading: step.heading };
   }
+
+  /**
+   * Gives waiting loads to vehicles that are free. The nearest ones first, for no vehicle to drive far with nothing on
+   * board, but the longer a load has been waiting, the further a vehicle comes for it.
+   */
+  private dispatch(): void {
+    const t = this.s.t;
+  }
 }
