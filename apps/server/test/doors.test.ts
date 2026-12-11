@@ -289,3 +289,5 @@ describe('door faults, interlock and sensors', () => {
     // Each pass goes approach, threshold, exit, in that order (a pass may start or end outside the run).
     const rank = { approach: 0, threshold: 1, exit: 2 };
     let full = 0;
+    for (const zones of order.values()) {
+      const passes: string[][] = [[]];
