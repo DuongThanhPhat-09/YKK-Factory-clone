@@ -208,3 +208,5 @@ describe('door clearance', () => {
   it('grows with the opening, from nothing closed to enough for every vehicle open', () => {
     for (const d of DOORS) {
       let was = { width: -1, height: -1 };
+      for (let k = 0; k <= 100; k++) {
+        const c = doorClearance(d, k / 100);
