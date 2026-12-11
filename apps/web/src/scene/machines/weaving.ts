@@ -299,6 +299,9 @@ function shedEnds(lanes: number[], ends: number, endX: (k: number) => number, sp
           0.004,
         );
   };
+  // Two copies, the second one end further along for the odd ends, half a cycle later.
+  const at = (z: number): V3[] => [
+    [0, WARP.y, z],
 /** Spool rack that feeds prepared yarn to the looms. */
 export function yarnCreel(): MachineModel {
   const spools = range(9).flatMap((c) => [0.62, 1.4, 2.18, 2.9].map((y): V3 => [0, y, -3.8 + c * 0.85]));
