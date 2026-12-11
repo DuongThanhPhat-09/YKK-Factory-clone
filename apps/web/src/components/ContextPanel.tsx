@@ -270,6 +270,7 @@ function DoorCard({ id }: { id: string }) {
                 {DOOR_FAULTS[f].label}
               </Button>
             ))}
+          </div>
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
