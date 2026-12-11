@@ -18,3 +18,7 @@ const crate = (b: Builder, color: string, h: number = H) => {
     b.box('dark', '#1c232b', [0.012, 0.04, 0.12], [s * (l / 2), h * 0.72, 0]);
   }
 };
+/** Small loose pieces heaped in a crate. */
+const heap = (b: Builder, color: string) => {
+  b.box('metal', color, [L - 0.06, 0.03, W - 0.06], [0, H - 0.1, 0]);
+};
