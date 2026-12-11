@@ -227,4 +227,5 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
     [parts, beacons],
   );
   const selected = useUi((s) => s.doorId === d.id);
+  const selectDoor = useUi((s) => s.selectDoor);
 }
