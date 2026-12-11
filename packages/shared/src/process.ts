@@ -21,3 +21,17 @@ export interface BufferDef {
   capacity: number;
   initial: number;
 }
+
+const buf = (
+  id: string,
+  name: string,
+  unit: string,
+  capacity: number,
+  initial = capacity * 0.45,
+): BufferDef => ({
+  id,
+  name,
+  unit,
+  capacity,
+  initial,
+});
