@@ -315,4 +315,12 @@ describe('navigation', () => {
     ui().resetView();
     expect([ui().machineId, ui().closeUp]).toEqual(['WVG-03', false]);
   });
+
+  it('shows the flow when a product is chosen, and remembers the lighting', () => {
+    expect(ui().showFlow).toBe(false);
+    ui().setRoute('metal');
+    expect(ui().showFlow).toBe(true);
+    ui().setLighting('NIGHT');
+    expect(localStorage.getItem('twin.lighting')).toBe('NIGHT');
+  });
 });
