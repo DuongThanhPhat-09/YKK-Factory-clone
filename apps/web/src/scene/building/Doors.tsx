@@ -354,6 +354,7 @@ function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
 
 /** One door, placed and turned once: only its panels move. */
 function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
+  const selected = useUi((s) => s.doorId === d.id);
   const pick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     if (e.delta < 6) selectDoor(d.id);
