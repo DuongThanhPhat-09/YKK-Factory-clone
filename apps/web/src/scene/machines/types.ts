@@ -13,3 +13,16 @@ export type Motion =
   | { kind: 'track'; keys: Key[] }
   /** Rotation from place to place. */
   | { kind: 'dial'; axis: 'x' | 'y' | 'z'; steps: number };
+
+/**
+ * Tool on guides. The pivot is the working face of the tool at its upper limit, so the geometry lies behind it, and
+ * the face meets the workpiece exactly at the end of the stroke. See `press`.
+ */
+export interface PressMotion {
+  kind: 'press';
+  axis: 'x' | 'y' | 'z';
+  /** Travel along the axis; the sign is the direction of the working stroke. */
+  stroke: number;
+  /** Coordinate of the frame or cylinder the ram comes out of. It has to reach it at any point of the stroke. */
+  guide: number;
+}
