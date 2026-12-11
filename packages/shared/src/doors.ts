@@ -29,3 +29,5 @@ export const DOORWAY_R = 0.25;
 /** Where the leaves run, metres out of the wall plane: just inside it, within the reserved doorway. */
 export const DOOR_LEAF_PLANE = -0.14;
 export const DOOR_LEAF_THICKNESS = 0.06;
+/** Middle of each jamb, out from the middle of the opening. */
+export const DOOR_JAMB = DOOR_WIDTH / 2 + 0.12;
