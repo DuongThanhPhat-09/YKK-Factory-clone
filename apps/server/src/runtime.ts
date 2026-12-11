@@ -166,4 +166,14 @@ export class Runtime {
     await this.enqueue(() => saveSnapshot(this.db, this.engine));
     this.broadcast('tick');
   }
+
+  private flush(): void {
+    const events = this.engine.drainEvents();
+    const empty = newEvents();
+    const hasWork = (Object.keys(empty) as (keyof typeof empty)[]).some((k) => {
+      const v = events[k];
+      return v instanceof Map ? v.size > 0 : v.length > 0;
+    });
+    if (hasWork) void this.enqueue(() => persistEvents(this.db, events));
+  }
 }
