@@ -91,4 +91,8 @@ export class Runtime {
     readonly db: Db,
     private readonly log: (message: string, error?: unknown) => void = () => {},
   ) {}
+
+  async init(): Promise<void> {
+    await seedStructure(this.db);
+  }
 }
