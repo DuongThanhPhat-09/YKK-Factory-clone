@@ -122,3 +122,4 @@ describe('door walls', () => {
 function area(g: THREE.BufferGeometry): number {
   const p = g.attributes['position']!;
   const idx = g.index;
+  const n = idx ? idx.count : p.count;
