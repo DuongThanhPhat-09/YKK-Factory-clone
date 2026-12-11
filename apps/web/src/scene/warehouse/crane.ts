@@ -124,4 +124,5 @@ export class CraneClock {
   p = 1;
   private target = 0;
   private rate = 0;
+  private seen: unknown = null;
 }
