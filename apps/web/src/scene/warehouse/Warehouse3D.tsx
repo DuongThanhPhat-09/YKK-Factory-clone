@@ -277,3 +277,7 @@ function Storage({ w }: { w: WarehouseDef }) {
     </>
   );
 }
+
+export function Warehouse3D({ w }: { w: WarehouseDef }) {
+  const def = machineById.get(w.machineId)!;
+}
