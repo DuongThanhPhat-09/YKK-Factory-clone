@@ -345,4 +345,29 @@ describe('old snapshots', () => {
     );
     until(old, () => ids.every((id) => !flow(old).transports.some((t) => t.id === id)));
   });
+
+  it('from before there were timetables send vehicles off from their bays, with what they had on board', () => {
+    const e = fresh();
+    until(e, () => flow(e).transports.some((t) => t.trips.some((x) => x.state === 'LOADED')));
+    const state = JSON.parse(JSON.stringify(e.state)) as EngineState;
+    const raw = state.flow as unknown as Record<string, unknown> & { vehicles: Record<string, unknown>[] };
+    delete raw['clock'];
+    for (const v of raw.vehicles) {
+      delete v['steps'];
+      delete v['next'];
+      Object.assign(v, { legs: [], odo: 1, goal: null, work: null });
+    }
+    // In that version, a vehicle had one trip at a time.
+    const carried = new Set(state.flow.vehicles.flatMap((v) => (v.trip ? [`${v.trip.tr}:${v.trip.n}`] : [])));
+    for (const t of state.flow.transports)
+      t.trips.forEach((x, n) => {
+        if (x.state === 'ASSIGNED' && !carried.has(`${t.id}:${n}`))
+          Object.assign(x, { state: 'WAITING', vehicle: null });
+      });
+    const ids = state.flow.transports.map((t) => t.id);
+    const old = SimulationEngine.fromState(state);
+    for (const v of flow(old).vehicles)
+      expect(Math.abs(v.pos[0] - toWorld(fleetById.get(v.id)!)[0])).toBeLessThan(0.01);
+    until(old, () => ids.every((id) => !flow(old).transports.some((t) => t.id === id)));
+  });
 });
