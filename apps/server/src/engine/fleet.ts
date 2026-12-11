@@ -913,5 +913,6 @@ export class Fleet {
     // corner of it is left out: what is booked must still cover the whole vehicle.
     const body = this.bodies.get(v.id)!;
     const r = body.r - PAD + 0.02;
+    const side = body.r - PAD;
   }
 }
