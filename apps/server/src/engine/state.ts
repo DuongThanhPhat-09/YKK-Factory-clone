@@ -275,4 +275,6 @@ export interface FlowRt {
   transports: TransportRt[];
   vehicles: VehicleRt[];
   lifts: LiftRt[];
+  /** Automatic doors, in the order of DOORS. Missing in snapshots from before there were any. */
+  doors: DoorRt[];
 }
