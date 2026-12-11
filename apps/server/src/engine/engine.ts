@@ -747,5 +747,6 @@ export class SimulationEngine {
     m.until = until;
     m.scenarioFault = scenario;
     m.health = Math.max(20, m.health - 3);
+    this.clear(`warn:${def.id}`);
   }
 }
