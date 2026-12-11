@@ -153,4 +153,10 @@ describe('demonstration journey', () => {
     expect(after.alarms.find((a) => a.id === open.id)!.status).toBe('RESOLVED');
     expect(after.downtime[0]!.endMinute! - after.downtime[0]!.startMinute).toBeCloseTo(20);
   });
+
+  it('rejects invalid commands', async () => {
+    await call('POST', '/api/machines/WVG-02/actions', { action: 'explode' }, 400);
+    await call('POST', '/api/machines/NOPE/actions', { action: 'fail' }, 404);
+    await call('POST', '/api/machines/WVG-04/actions', { action: 'recover' }, 409);
+  });
 });
