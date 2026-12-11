@@ -607,4 +607,8 @@ export class SimulationEngine {
       c.energy += (m.power * dt) / 60;
     }
   }
+
+  private updateTrend(good: Record<string, number>): void {
+    const s = this.state;
+  }
 }
