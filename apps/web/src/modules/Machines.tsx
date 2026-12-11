@@ -3,3 +3,7 @@ import { useState } from 'react';
 import { Empty, num, Page, pct, Segments, STATUS, StatusIcon } from '../components/ui';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+function Tile({ m }: { m: MachineDef }) {
+  const status = useLive((s) => s.live?.machines[m.id]?.status ?? 'OFFLINE');
+}
