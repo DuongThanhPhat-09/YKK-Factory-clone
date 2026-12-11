@@ -565,3 +565,8 @@ describe('loom', () => {
     const warp = [speedAt(0.8, -1.42) * 0.36, speedAt(1.66, -1.42) * 0.31, speedAt(1.44, -0.98) * 0.06];
     for (const w of warp) expect(w).toBeCloseTo(warp[0]!, 9);
     expect(warp[0]).toBeGreaterThan(TAPE_SPEED);
+    expect(rollerSpeed(1, 0.5)).toBe(2);
+  });
+
+  it('stops every part together: nothing moves while machine time stands still', () => {
+    const at = 12.34;
