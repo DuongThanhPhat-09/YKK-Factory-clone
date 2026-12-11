@@ -42,3 +42,4 @@ export const drumAt = (height: number): [number, number] => [FACE - DRUM_R, heig
  */
 export function rollingSlat(i: number, travel: number, height: number): Pose2 {
   const s = i * SLAT + travel * height;
+  const straight = height + DRUM_RISE;
