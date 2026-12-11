@@ -237,3 +237,4 @@ describe('door faults, interlock and sensors', () => {
     for (const [d, def] of DOORS.entries())
       for (const kind of DOOR_FAULT_IDS)
         for (const off of [0, 5]) {
+          const e = fresh();
