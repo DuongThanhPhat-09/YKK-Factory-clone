@@ -114,4 +114,8 @@ export function FloorFlow({ floor }: { floor: FloorDef }) {
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
   const { data } = useResource<ProductRouteDto[]>('/routes');
+  const links = useMemo(
+    () => buildLinks(floor.id, placements).filter((l) => l.path.length > 1 && l.length > 0.2),
+    [floor.id, placements],
+  );
 }
