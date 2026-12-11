@@ -564,3 +564,4 @@ describe('loom', () => {
     // warp beams and guide rollers: the warp, the same for all
     const warp = [speedAt(0.8, -1.42) * 0.36, speedAt(1.66, -1.42) * 0.31, speedAt(1.44, -0.98) * 0.06];
     for (const w of warp) expect(w).toBeCloseTo(warp[0]!, 9);
+    expect(warp[0]).toBeGreaterThan(TAPE_SPEED);
