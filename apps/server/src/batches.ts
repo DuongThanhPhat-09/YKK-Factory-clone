@@ -96,4 +96,41 @@ async function trace(
   const links: TraceLink[] = [];
   let layer = [id];
   let truncated = false;
+  for (let depth = 1; layer.length > 0; depth++) {
+    const found = (
+      await Promise.all(
+        Array.from({ length: Math.ceil(layer.length / CHUNK) }, (_, i) => {
+          const ids = { in: layer.slice(i * CHUNK, (i + 1) * CHUNK) };
+          return db.batchLink.findMany({
+            where: direction === 'back' ? { childId: ids } : { parentId: ids },
+            orderBy: { quantity: 'desc' },
+          });
+        }),
+      )
+    ).flat();
+    if (found.length > 0 && depth > MAX_DEPTH) {
+      truncated = true;
+      break;
+    }
+    const next: string[] = [];
+    const taken = new Map<string, number>();
+    const ranked = found.map((l) => {
+      const near = direction === 'back' ? l.childId : l.parentId;
+      const rank = taken.get(near) ?? 0;
+      taken.set(near, rank + 1);
+      return { l, rank, other: direction === 'back' ? l.parentId : l.childId };
+    });
+    for (const { l, other } of ranked.sort((a, b) => a.rank - b.rank)) {
+      if (!levels.has(other) && other !== id) {
+        if (next.length >= MAX_PER_STEP) {
+          truncated = true;
+          continue;
+        }
+        levels.set(other, depth);
+        next.push(other);
+      }
+      links.push({ parentId: l.parentId, childId: l.childId, quantity: l.quantity });
+    }
+    layer = next;
+  }
 }
