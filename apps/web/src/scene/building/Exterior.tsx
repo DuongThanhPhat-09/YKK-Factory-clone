@@ -43,3 +43,4 @@ function fadeSet(parts: Part[], extra: THREE.Material[]) {
     },
   };
 }
+type FadeSet = ReturnType<typeof fadeSet>;
