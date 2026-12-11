@@ -395,4 +395,45 @@ export async function buildApp(
     const order = DEFAULT_ROUTES.map((r) => r.id);
     return rows.map(parseRoute).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   });
+  app.put<{ Params: Params; Body: Pick<ProductRouteDto, 'streams' | 'tail'> }>(
+    '/api/routes/:id',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['streams', 'tail'],
+          additionalProperties: false,
+          properties: {
+            streams: {
+              type: 'array',
+              minItems: 1,
+              maxItems: 6,
+              items: {
+                type: 'object',
+                required: ['name', 'steps'],
+                additionalProperties: false,
+                properties: { name: str, steps: { type: 'array', minItems: 1, maxItems: 12, items: str } },
+              },
+            },
+            tail: { type: 'array', minItems: 1, maxItems: 12, items: str },
+          },
+        },
+      },
+    },
+    async (req) => {
+      const base = DEFAULT_ROUTES.find((r) => r.id === req.params.id);
+      if (!base) throw new SimulationError('Unknown route', 404);
+      const { streams, tail } = req.body;
+      const steps = [...streams.flatMap((s) => s.steps), ...tail];
+      const bad = steps.find((s) => !processNodeById.has(s));
+      if (bad) throw new SimulationError(`Unknown process step ${bad}`);
+      if (new Set(steps).size !== steps.length)
+        throw new SimulationError('A process step may appear only once');
+      const row = await db.productRoute.update({
+        where: { id: base.id },
+        data: { isCustom: true, definition: JSON.stringify({ streams, tail, color: base.color }) },
+      });
+      return parseRoute(row);
+    },
+  );
 }
