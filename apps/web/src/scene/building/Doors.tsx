@@ -276,4 +276,34 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
     e.stopPropagation();
     if (e.delta < 6) selectDoor(d.id);
   };
+  return (
+    <group position={[d.x, 0, d.z]} rotation={[0, ROTATION[d.side], 0]}>
+      {d.kind === 'SLIDING' &&
+        [-1, 1].map((s, i) => (
+          <group
+            key={s}
+            ref={(x) => {
+              leaves.current[i] = x;
+            }}
+            position={[FACE, BASE, s * (W / 4 + 0.02)]}
+          >
+            <Parts parts={parts.leaf} />
+          </group>
+        ))}
+      {d.kind === 'ROLLING' && <Copies parts={parts.slat} count={slats} meshes={copies} />}
+      {d.kind === 'SECTIONAL' && <Copies parts={parts.section} count={SECTIONS} meshes={copies} />}
+      <mesh geometry={beacons} material={lamp} raycast={noRaycast} />
+      {/* what can be clicked: the opening */}
+      <mesh position={[-0.05, BASE + H / 2, 0]} onClick={pick}>
+        <boxGeometry args={[1.2, H, W + 0.6]} />
+        <meshBasicMaterial visible={false} />
+      </mesh>
+      {selected && (
+        <mesh position={[-0.05, BASE + H / 2, 0]}>
+          <boxGeometry args={[1.25, H + 0.1, W + 0.7]} />
+          <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.6} />
+        </mesh>
+      )}
+    </group>
+  );
 }
