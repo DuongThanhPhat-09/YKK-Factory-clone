@@ -104,3 +104,21 @@ model SensorReading {
 }
 
 /// One row per machine per 5-minute bucket. Stores the raw OEE inputs, so OEE is always re-derivable.
+model ProductionRecord {
+  id            Int     @id @default(autoincrement())
+  machineId     String
+  simMinute     Float
+  plannedMin    Float
+  operatingMin  Float
+  downtimeMin   Float
+  idleMin       Float
+  /// Minutes per unit at ideal speed.
+  idealCycleMin Float
+  totalCount    Float
+  goodCount     Float
+  energyKwh     Float
+  machine       Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([simMinute])
+  @@index([machineId, simMinute])
+}
