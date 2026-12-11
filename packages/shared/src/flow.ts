@@ -83,4 +83,5 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['tape-', 'DYED_TAPE'],
   ['sld-parts', 'SLIDER_COMPONENTS'],
   ['sld-surfaced', 'SLIDER_COMPONENTS'],
+  ['sld-', 'SLIDER'],
 ];
