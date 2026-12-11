@@ -155,4 +155,8 @@ function productionBalance(
     }
   }
   inventory *= share;
+  const bufferUse = safeDiv(
+    sumBy(outputs, (b) => e.flow.level(b)),
+    sumBy(outputs, (b) => bufferById.get(b)!.capacity),
+  );
 }
