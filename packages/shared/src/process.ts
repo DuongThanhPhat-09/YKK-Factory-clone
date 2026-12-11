@@ -86,3 +86,10 @@ export const BUFFERS: BufferDef[] = [
 ];
 
 export const bufferById: ReadonlyMap<string, BufferDef> = new Map(BUFFERS.map((b) => [b.id, b]));
+
+export interface Recipe {
+  productId?: ProductId;
+  weight: number;
+  inputs: { buffer: string; perUnit: number }[];
+  output: string;
+}
