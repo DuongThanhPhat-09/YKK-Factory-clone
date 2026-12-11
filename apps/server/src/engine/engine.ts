@@ -897,4 +897,14 @@ export class SimulationEngine {
     m.until = null;
     this.setStatus(def, 'OFFLINE', 'Taken offline by operator');
   }
+
+  acknowledgeAlarm(id: string): AlarmDto {
+    const alarm = Object.values(this.state.alarms).find((a) => a.id === id);
+    if (!alarm) throw new SimulationError('Alarm is not open', 404);
+    if (alarm.status !== 'ACTIVE') throw new SimulationError('Alarm is already acknowledged', 409);
+    alarm.status = 'ACKNOWLEDGED';
+    alarm.acknowledgedAt = this.state.t;
+    this.events.alarms.set(alarm.id, { ...alarm });
+    return { ...alarm };
+  }
 }
