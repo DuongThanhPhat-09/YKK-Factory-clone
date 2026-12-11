@@ -41,4 +41,6 @@ interface UiStore {
   doorId: string | null;
   selectDoor: (id: string | null) => void;
   preset: CameraPreset;
+  /** Changes whenever the camera should move. */
+  cameraTick: number;
 }
