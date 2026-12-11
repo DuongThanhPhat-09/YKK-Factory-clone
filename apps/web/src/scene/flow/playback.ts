@@ -149,5 +149,6 @@ export class Playback {
     if (flow === this.latest) return;
     const last = this.latest;
     this.latest = flow;
+    void now;
   }
 }
