@@ -111,4 +111,5 @@ function Ribbons({ links, color }: { links: Link[]; color: string | null }) {
 /** Material moving between the machines of one floor. */
 export function FloorFlow({ floor }: { floor: FloorDef }) {
   const placements = useLive((s) => s.placements);
+  const showFlow = useUi((s) => s.showFlow);
 }
