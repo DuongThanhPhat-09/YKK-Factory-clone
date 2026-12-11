@@ -44,3 +44,5 @@ function fadeSet(parts: Part[], extra: THREE.Material[]) {
   };
 }
 type FadeSet = ReturnType<typeof fadeSet>;
+
+const ease = (t: number) => t * t * (3 - 2 * t);
