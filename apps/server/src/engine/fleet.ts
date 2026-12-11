@@ -424,4 +424,8 @@ export class Fleet {
     if (step.kind === 'lift') return { at: step.path[4]!, heading: this.outward(step.path) };
     return { at: step.at, heading: step.kind === 'turn' ? step.to : step.heading };
   }
+
+  private outward(path: readonly Point3[]): number {
+    return Math.atan2(path[4]![2] - path[3]![2], path[4]![0] - path[3]![0]);
+  }
 }
