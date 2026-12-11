@@ -191,3 +191,11 @@ model WarehouseMovement {
 
   @@index([warehouseId, simMinute])
 }
+
+model ProductRoute {
+  id         String  @id
+  name       String
+  disclaimer String
+  isCustom   Boolean @default(false)
+  definition String
+}
