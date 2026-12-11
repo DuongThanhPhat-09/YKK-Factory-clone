@@ -163,4 +163,11 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
     }
   }
   const starved = new Map<string, MachineDef[]>();
+  for (const def of MACHINES) {
+    const m = engine.machine(def.id);
+    if (m.status === 'IDLE' && m.idleKind === 'starved' && s.t - m.statusSince >= 2) {
+      const key = m.reason ?? '';
+      starved.set(key, [...(starved.get(key) ?? []), def]);
+    }
+  }
 }
