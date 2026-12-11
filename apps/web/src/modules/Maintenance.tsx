@@ -143,4 +143,9 @@ export default function Maintenance() {
   const machines = useLive((s) => s.live?.machines);
   const selectMachine = useUi((s) => s.selectMachine);
   const [form, setForm] = useState<Form | null>(null);
+
+  const act = async (id: string, action: string, message: string) => {
+    await command(() => api(`/maintenance/${id}/${action}`, { method: 'POST' }), message);
+    await reload();
+  };
 }
