@@ -215,4 +215,5 @@ function Deliveries() {
 export default function Logistics() {
   const l = useLive((s) => s.live?.flow.logistics);
   const lifts = useLive((s) => s.live?.flow.lifts);
+  if (!l || !lifts) return <Page title="Logistics" />;
 }
