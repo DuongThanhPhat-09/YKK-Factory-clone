@@ -46,3 +46,6 @@ const local = new THREE.Matrix4();
 const vehicleMatrix = new THREE.Matrix4();
 const point = new THREE.Vector3();
 const tint = new THREE.Color();
+
+/** Where each batch was last drawn, in scene coordinates. Rebuilt all the time; for markers and the camera. */
+export const drawnAt = new Map<string, THREE.Vector3>();
