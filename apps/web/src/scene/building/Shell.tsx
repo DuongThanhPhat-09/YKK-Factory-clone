@@ -77,7 +77,7 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
   }
   for (const i of range(bays)) {
     const x = -h + 0.4 + (i + 0.5) * step;
-    if (solid) {
+    if (solid && (door === null || Math.abs(x - door) > step * 0.33 + DOOR_HOLE_HALF + 0.2)) {
       // window: frame, panes and mullions
       const ww = step * 0.66;
       b.box('paint', '#4a535d', [ww + 0.2, 1.7, 0.1], [x, 4.15, 0.05]);
