@@ -241,6 +241,7 @@ function Doors() {
         playback.doorState(i) === 'FAULT' ? '#ff4040' : '#ffffff',
       );
     });
+    mesh.geometry.dispose();
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
