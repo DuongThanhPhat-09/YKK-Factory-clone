@@ -61,6 +61,7 @@ function DoorRows() {
                 <td className="tnum pl-1 text-right">
                   {c.width.toFixed(1)}×{c.height.toFixed(1)}
                 </td>
+                <td className="max-w-[72px] truncate pl-1" title={l?.vehicleId ?? undefined}>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
