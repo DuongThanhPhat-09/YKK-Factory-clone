@@ -117,4 +117,8 @@ function surroundings() {
   );
   // utility yard behind Factory 2
   for (const x of [-12, -6, 0]) b.body('#8f9ba8', [4, 3, 3], [x, 1.5, -27], 0.1);
+  for (const x of [10, 16]) {
+    b.cyl('paint', '#c9d1d9', 2, 4, [x, 2, -27], 'y', 30);
+    b.cyl('dark', '#1b2129', 1.8, 0.1, [x, 4.05, -27], 'y', 30);
+  }
 }
