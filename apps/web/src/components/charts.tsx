@@ -62,4 +62,20 @@ function TooltipBox({
 
 function Legend({ series }: { series: SeriesDef[] }) {
   if (series.length < 2) return null;
+  return (
+    <div className="mb-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-2">
+      {series.map((s, i) => (
+        <span key={s.key} className="flex items-center gap-1.5">
+          <i
+            className="w-4 border-t-2"
+            style={{
+              borderColor: s.color ?? SERIES[i % SERIES.length]!,
+              borderStyle: s.dashed ? 'dashed' : 'solid',
+            }}
+          />
+          {s.name}
+        </span>
+      ))}
+    </div>
+  );
 }
