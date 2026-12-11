@@ -468,5 +468,11 @@ export class Fleet {
     const from = step.knots.findLastIndex((k) => k[0] < now - b.ramp);
     const knots: Knot[] = [...step.knots.slice(Math.max(0, from)).filter((k) => k[0] < t), [t, s]];
     const cut: StepRt = { ...step, knots, t1: t + b.ramp };
+    return {
+      steps: [...before, cut],
+      time: t,
+      rolling: s - distanceAt(step.knots, now) > 0.5,
+      ...this.endOf(b, cut),
+    };
   }
 }
