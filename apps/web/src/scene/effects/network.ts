@@ -249,3 +249,9 @@ function mergeSegments(hops: NetworkHop[]): Segment[] {
   }
   return out;
 }
+
+/** Hops that use a lane, whichever way. */
+export function hopsOnLane(hops: readonly NetworkHop[], lane: (typeof LANES)[number]): NetworkHop[] {
+  const mid = (lane.from + lane.to) / 2;
+  return hops.filter((h) => h.path.some((p, i) => i > 0 && (p[0] - mid) * (h.path[i - 1]![0] - mid) < 0));
+}
