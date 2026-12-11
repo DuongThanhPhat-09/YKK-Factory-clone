@@ -208,3 +208,21 @@ export interface BarRow {
   /** Extra detail shown in the tooltip. */
   note?: string;
 }
+
+/** Horizontal bars with the value at the tip. */
+export function BarList({
+  data,
+  format = compact,
+  unit = '',
+  max,
+  reference,
+}: {
+  data: BarRow[];
+  format?: (v: number) => string;
+  unit?: string;
+  max?: number;
+  reference?: number;
+}) {
+  if (data.length === 0)
+    return <div className="grid h-32 place-items-center text-xs text-ink-3">No data in this period</div>;
+}
