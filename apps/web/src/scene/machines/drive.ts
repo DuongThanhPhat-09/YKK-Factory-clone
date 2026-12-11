@@ -36,3 +36,14 @@ export interface Drive {
   seen: unknown;
   at: number;
 }
+
+export const newDrive = (time = 0): Drive => ({
+  time,
+  pace: 0,
+  work: 0,
+  job: null,
+  target: 0,
+  rate: 0,
+  seen: null,
+  at: -Infinity,
+});
