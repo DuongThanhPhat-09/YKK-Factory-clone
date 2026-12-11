@@ -11,3 +11,5 @@ import { canvasTexture } from '../materials/textures';
 
 export const WALL_H = 6.6;
 const TRUSS_Y = 5.6;
+
+const disposeParts = (parts: Part[]) => parts.forEach((p) => p.geometry.dispose());
