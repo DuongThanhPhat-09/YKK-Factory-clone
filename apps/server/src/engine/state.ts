@@ -259,7 +259,11 @@ export interface DoorRt {
   state: DoorState;
   /** Out of service, as simulated from the door card: which fault. Saved states from before V3.4 hold true or false. */
   fault: DoorFault | null;
-  fault: boolean;
+  /**
+   * Vehicles that could not stop short of the door when it failed, and that its opening then did not clear: it opens
+   * for them as far as it goes, and holds. Absent in states saved before V3.4.
+   */
+  release?: string[];
   vehicle: string | null;
   /** Fleet clock times at which vehicles left the doorway, over the last hour. */
   passes: number[];
