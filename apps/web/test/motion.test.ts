@@ -426,4 +426,15 @@ describe('storage crane', () => {
       }
     }
   });
+
+  it('starts each movement where the last one ended', () => {
+    const out = craneAt(w, { slot: 7, inbound: true, start: null, itemId: null }, 1, newPose());
+    const next = craneAt(w, { slot: 2, inbound: false, start: 7, itemId: null }, 0, newPose());
+    expect(next.z).toBeCloseTo(out.z, 9);
+    expect(next.y).toBeCloseTo(out.y, 9);
+    const back = craneAt(w, { slot: 2, inbound: false, start: 7, itemId: null }, 1, newPose());
+    const third = craneAt(w, { slot: 9, inbound: true, start: null, itemId: null }, 0, newPose());
+    expect(third.z).toBeCloseTo(back.z, 9);
+    expect(third.y).toBeCloseTo(back.y, 9);
+  });
 });
