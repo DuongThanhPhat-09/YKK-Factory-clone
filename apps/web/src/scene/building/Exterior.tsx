@@ -244,4 +244,5 @@ export function Exterior({ b }: { b: BuildingDef }) {
   );
   const select = useUi((s) => s.selectBuilding);
   const enter = useUi((s) => s.enter);
+  const showLabels = useUi((s) => s.showLabels);
 }
