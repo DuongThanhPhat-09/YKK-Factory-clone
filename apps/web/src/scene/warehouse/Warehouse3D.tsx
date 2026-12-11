@@ -136,3 +136,9 @@ const carriageParts = () => {
   b.box('glow', '#2fa37a', [0.06, 0.06, 0.02], [0, 0.6, 0.75]);
   return b.build();
 };
+/** Telescopic forks: the middle stage goes half the way, the blades all of it. They fit between the pallet runners. */
+const stageParts = () => {
+  const b = new Builder();
+  for (const s of [-1, 1]) b.box('metal', '#aeb9c4', [1.25, 0.04, 0.16], [0, -0.015, s * 0.28]);
+  return b.build();
+};
