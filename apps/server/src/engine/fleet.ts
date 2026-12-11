@@ -306,4 +306,9 @@ export class Fleet {
     }
     return this.table;
   }
+
+  /** Notes in the timetable what a vehicle is going to do. */
+  private hold(v: VehicleRt): void {
+    this.floor.set(this.bodies.get(v.id)!.i, this.slots(v));
+  }
 }
