@@ -337,3 +337,7 @@ export function bottlenecks(e: SimulationEngine): BottleneckLive[] {
   }
   return out.sort((a, b) => b.score - a.score).slice(0, 10);
 }
+
+export function flowStats(e: SimulationEngine, deps: readonly DependencyLive[]): FlowStats {
+  const { f } = e.flow;
+}
