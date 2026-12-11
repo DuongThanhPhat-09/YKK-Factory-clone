@@ -50,3 +50,20 @@ const mat = (id: MaterialType, name: string, unit: Unit, kind: MaterialDef['kind
   unit,
   kind,
 });
+
+export const MATERIALS: MaterialDef[] = [
+  mat('YARN', 'Yarn', 'kg', 'raw'),
+  mat('WOVEN_TAPE', 'Woven tape', 'm', 'intermediate'),
+  mat('DYED_TAPE', 'Dyed tape', 'm', 'intermediate'),
+  mat('PLASTIC_MATERIAL', 'Plastic material', 'kg', 'raw'),
+  mat('COIL_ELEMENTS', 'Coil elements', 'm', 'intermediate'),
+  mat('VISLON_ELEMENTS', 'Vislon elements', 'm', 'intermediate'),
+  mat('METAL_MATERIAL', 'Metal material', 'kg', 'raw'),
+  mat('METAL_ELEMENTS', 'Metal elements', 'm', 'intermediate'),
+  mat('SLIDER_COMPONENTS', 'Slider components', 'pcs', 'intermediate'),
+  mat('SLIDER', 'Sliders', 'pcs', 'intermediate'),
+  mat('ZIPPER_CHAIN', 'Zipper chain', 'm', 'intermediate'),
+  mat('ASSEMBLED_ZIPPER', 'Assembled zippers', 'pcs', 'intermediate'),
+  mat('INSPECTED_ZIPPER', 'Inspected zippers', 'pcs', 'intermediate'),
+  mat('PACKAGED_ZIPPER', 'Packaged zippers', 'pcs', 'finished'),
+];
