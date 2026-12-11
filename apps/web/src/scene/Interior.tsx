@@ -47,4 +47,5 @@ export function Interior({ floor }: { floor: FloorDef }) {
   // Labels of other departments only distract from a machine close-up.
   const machineOpen = useUi((s) => s.machineId !== null);
   const placements = useLive((s) => s.placements);
+  const { width, depth } = b;
 }
