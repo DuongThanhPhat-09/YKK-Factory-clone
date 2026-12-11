@@ -531,6 +531,7 @@ describe('lifts', () => {
           expect(t < ph.board || t + dt > ph.open).toBe(true);
         expect(a.pos[1]).toBe(a.y);
       }
+      expect(top).toBeLessThanOrEqual(VEHICLES[type].speed * 1.001);
 });
 
 describe('who carries what', () => {
