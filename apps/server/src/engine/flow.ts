@@ -697,4 +697,8 @@ export class FlowLedger {
     this.move(batch, 'IN_STORAGE', { slot });
     this.log('TRANSPORT_COMPLETED', { machineId, batch, note: 'stored' });
   }
+
+  pickOutbound(id: string): void {
+    this.move(this.get(id), 'IN_TRANSIT');
+  }
 }
