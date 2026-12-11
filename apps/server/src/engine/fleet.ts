@@ -1545,5 +1545,20 @@ export class Fleet {
         const [px, , pz] = toWorld(to);
         return Math.hypot(px - x.at[0], pz - x.at[2]) > 0.05;
       });
+    const stuck = this.all.filter(wrong).filter((v) => {
+      try {
+        const tr = v.trip && this.transport(v);
+        const tasks = tr ? this.tasks(v, tr, this.trip(v).state === 'LOADED') : this.homeTasks(v);
+        this.giveUp(v);
+        const steps = this.draft(v, this.startFor(v), tasks);
+        if (steps && !steps.some((x) => x.kind === 'drive' && checkPath(x.path, layout).length > 0)) {
+          this.commit(v, steps);
+          return false;
+        }
+      } catch (error) {
+        if (!(error instanceof RouteError)) throw error;
+      }
+      return true;
+    });
   }
 }
