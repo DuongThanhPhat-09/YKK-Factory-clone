@@ -68,3 +68,17 @@ CREATE TABLE "BatchLink" (
 
     PRIMARY KEY ("parentId", "childId")
 );
+
+-- CreateTable
+CREATE TABLE "ProductionJob" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "machineId" TEXT NOT NULL,
+    "stageId" TEXT NOT NULL,
+    "batchId" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
+    "quantity" REAL NOT NULL,
+    "good" REAL NOT NULL,
+    "rejected" REAL NOT NULL,
+    "startMinute" REAL NOT NULL,
+    "endMinute" REAL
+);
