@@ -20,3 +20,8 @@ import { machineModel, type ModelType, variantOf } from '../machines/index';
 import { LAYERS, useDebug } from './store';
 
 const material = new THREE.LineBasicMaterial({ vertexColors: true, depthTest: false, transparent: true });
+
+/** Collects line segments in scene coordinates. */
+class Lines {
+  readonly pos: number[] = [];
+}
