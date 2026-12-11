@@ -140,3 +140,7 @@ export function BatchBody({ id }: { id: string }) {
     </div>
   );
 }
+
+export function BatchDetails({ id }: { id: string }) {
+  const setModule = useUi((s) => s.setModule);
+}
