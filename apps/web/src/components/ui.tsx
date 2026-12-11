@@ -462,4 +462,5 @@ export function Page({
 }) {
   const module = useUi((s) => s.module);
   const setModule = useUi((s) => s.setModule);
+  const section = sectionOf(module);
 }
