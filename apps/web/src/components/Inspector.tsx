@@ -100,4 +100,9 @@ function Gauge({
 
 function Actions({ id, live }: { id: string; live: MachineLive }) {
   const [busy, setBusy] = useState(false);
+  const act = async (action: string, message: string) => {
+    setBusy(true);
+    await command(() => api(`/machines/${id}/actions`, { method: 'POST', body: { action } }), message);
+    setBusy(false);
+  };
 }
