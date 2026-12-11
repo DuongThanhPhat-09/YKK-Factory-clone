@@ -278,4 +278,5 @@ export function pathOf(
     paths.clear();
     pathsFor = places;
   }
+  const key = `${t.from}>${t.to}`;
 }
