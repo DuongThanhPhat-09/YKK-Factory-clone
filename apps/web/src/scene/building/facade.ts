@@ -222,4 +222,7 @@ export function roofParts(b: BuildingDef): Part[] {
     k.cyl('metal', '#aeb9c4', 0.35, 0.6, [x, 0.75, -hd + 3], 'y', 18);
     k.dome('metal', '#c3ccd5', 0.5, [x, 1.05, -hd + 3], undefined, 0.8);
   }
+  const hvac = (x: number, z: number) => {
+    k.body('#b9c2c9', [4, 1.6, 2.6], [x, 1.4, z], 0.08);
+  };
 }
