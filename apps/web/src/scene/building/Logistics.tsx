@@ -167,4 +167,5 @@ function platformParts(front: readonly [number, number]): Part[] {
   const s = LIFT_HALF * 2 - 0.06;
   // Its top is the floor: y = 0.
   b.box('metal', '#7d8894', [s, 0.1, s], [0, -0.042, 0]);
+  b.box('dark', '#39424d', [s - 0.2, 0.16, s - 0.2], [0, -0.16, 0]);
 }
