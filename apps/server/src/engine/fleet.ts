@@ -1472,5 +1472,22 @@ export class Fleet {
     const due = v && this.due(v, 'UNLOAD');
     if (!v || !due) return;
     v.tried = this.clock + RETRY_MIN;
+    try {
+      const tr = this.transport(v);
+      const then = v.next && this.s.flow.transports.find((t) => t.id === v.next!.tr)!;
+      const first = this.tasks(v, tr, this.trip(v).state === 'LOADED');
+      const last = first.findIndex((x) => x.kind === 'work' && x.what === 'UNLOAD');
+      const tasks = then ? [...first.slice(0, last + 1), ...this.tasks(v, then, false)] : first;
+      const start = this.startFor(v);
+      // Not even straight there at full speed would it unload sooner: nothing to look for.
+      if (this.soonest(start, due.at, v) >= due.t1 - 0.3) return;
+      const steps = this.draft(v, start, tasks);
+      const sooner = steps?.find(
+        (x) => x.kind === 'work' && x.what === 'UNLOAD' && x.tr === tr.id && !x.done,
+      );
+      if (steps && sooner!.t1 < due.t1 - 0.3) this.commit(v, steps);
+    } catch (error) {
+      if (!(error instanceof RouteError)) throw error;
+    }
   }
 }
