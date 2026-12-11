@@ -91,5 +91,6 @@ export class Builder {
     const list = this.parts.get(surface) ?? [];
     list.push(g);
     this.parts.set(surface, list);
+    return this;
   }
 }
