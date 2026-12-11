@@ -104,3 +104,11 @@ export function rates(
     minutes,
   };
 }
+
+const storedItem = new Map(
+  WAREHOUSES.flatMap((w) =>
+    w.items.flatMap((item) =>
+      item.sink.kind === 'buffer' ? [[item.sink.buffer, { w, item }] as const] : [],
+    ),
+  ),
+);
