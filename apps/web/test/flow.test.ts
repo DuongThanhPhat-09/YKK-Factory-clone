@@ -583,3 +583,7 @@ describe('playback', () => {
     expect(p.vehicles.get(id)!.loads).toEqual([]);
   });
 });
+
+describe('batch selection', () => {
+  const ui = () => useUi.getState();
+});
