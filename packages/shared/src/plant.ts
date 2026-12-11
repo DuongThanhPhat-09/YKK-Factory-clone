@@ -109,4 +109,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     description:
       'Illustrative tape dyeing, drying and inspection. No real recipes or formulations are modelled.',
   },
+  {
+    id: 'WH2',
+    name: 'Tape & Chain Storage',
+    short: 'Tape Storage',
+    buildingId: 'F2',
+    floorId: 'F2-1',
+    color: '#9887ef',
+    zone: { x0: 12, z0: -18, x1: 23, z1: 17 },
+    unit: 'loc',
+    outputStage: null,
+    source: 'reference',
+    description: 'Automated storage for dyed tape and zipper chain.',
+  },
 ];
