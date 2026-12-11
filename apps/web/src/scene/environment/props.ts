@@ -32,4 +32,5 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
   );
   b.valve([x, 0.6, z + r + 0.3], 'z', false, 0.07);
   b.gauge([x + 0.2, 1.3, z + r + 0.01], 0.12);
+  b.fine(() => b.ladder([x - r * 0.5, 0.1, z + r * 0.9], 0.7 + h, 0.4));
 }
