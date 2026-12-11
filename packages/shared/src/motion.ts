@@ -194,6 +194,12 @@ export function liftDrive(t: number, time: number, length: number): number {
   const u = Math.min(time, Math.max(0, t));
   if (u < a) return (v * u * u) / (2 * a);
   if (u <= time - a) return (v * a) / 2 + v * (u - a);
+  return length - (v * (time - u) ** 2) / (2 * a);
+}
+
+/** Top speed driving on or off the lift, metres a minute. */
+export function liftTopSpeed(path: readonly Point3[]): number {
+  const p = liftPhases(path);
  * platform above, the gate above.
  */
 export function liftRide(
