@@ -25,3 +25,4 @@ const LINE = {
   metal: { accent: '#6b7683', trim: PAINT.orange, tape: '#2d3f5c', surface: 'chainMetal' as Surface },
   vislon: { accent: PAINT.white, trim: '#2f8f4a', tape: '#2c6e57', surface: 'chain' as Surface },
 };
+export type Line = keyof typeof LINE;
