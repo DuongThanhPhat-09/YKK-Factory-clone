@@ -73,3 +73,4 @@ function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[
   simple.set(parts, out);
   return out;
 }
+const SMALL: readonly Surface[] = ['paint', 'dark'];
