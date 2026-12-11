@@ -192,7 +192,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
   b.body('#c3ccd6', [0.16, 0.42, 0.32], [x, 1.45, along], 0.02);
   b.cyl('glow', '#35c46a', 0.03, 0.02, [x - 0.09, 1.55, along], 'x', 12);
   b.cyl('glow', '#e2483d', 0.03, 0.02, [x - 0.09, 1.45, along], 'x', 12);
-  b.cyl('metal', '#9aa5b1', 0.025, 0.02, [FACE - 0.19, 1.33, W / 2 + 0.6], 'x', 10);
+  b.cyl('metal', '#9aa5b1', 0.025, 0.02, [x - 0.09, 1.33, along], 'x', 10);
   b.cable('#20262e', 0.015, [
     [FACE - 0.1, 1.66, W / 2 + 0.6],
     [FACE - 0.1, top + 0.05, W / 2 + 0.6],
