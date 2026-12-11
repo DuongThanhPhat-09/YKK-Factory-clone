@@ -291,4 +291,6 @@ export interface FlowRt {
   io: Record<string, { cur: Io; win: Io[] }>;
   /** Inspected and rejected quantity per closed bucket, then the open one. */
   inspected: { cur: [number, number]; win: [number, number][] };
+  /** Job durations since the last sample, per department: total minutes, count. */
+  jobMin: Record<string, [number, number]>;
 }
