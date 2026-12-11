@@ -293,3 +293,8 @@ export function schedule(
     }
   return { arrive, leave };
 }
+
+// ------------------------------------------------------------------ geometry of a way
+
+/** Distance between them, in metres. */
+export const MARK = 1.2;
