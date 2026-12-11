@@ -14,3 +14,7 @@ const RANGES = [
   { id: 1440, label: '24 h' },
 ];
 const MAKERS = DEPARTMENTS.filter((d) => d.outputStage !== null);
+
+function Tiles() {
+  const s = useLive((x) => x.live?.flow.stats);
+}
