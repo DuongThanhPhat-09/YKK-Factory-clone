@@ -254,4 +254,22 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       });
     }
   }
+
+  // 8. Declining health without planned maintenance.
+  for (const def of MACHINES) {
+    const m = engine.machine(def.id);
+    const planned = Object.values(s.tasks).some((t) => t.machineId === def.id);
+    if (m.health < 70 && !planned) {
+      add({
+        rule: 'health',
+        title: `${def.name} has no maintenance planned`,
+        severity: 'INFO',
+        machineIds: [def.id],
+        departmentId: def.departmentId,
+        evidence: [`Machine health ${m.health.toFixed(0)}%`, 'No open maintenance task'],
+        possibleCause: 'Normal wear since the last service.',
+        suggestion: 'Create a preventive maintenance task.',
+      });
+    }
+  }
 }
