@@ -172,4 +172,5 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
 function MaterialSection({ id }: { id: string }) {
   const q = useLive((s) => s.live?.flow.machines[id]);
   const batches = useLive((s) => s.live?.flow.batches);
+  if (!q) return null;
 }
