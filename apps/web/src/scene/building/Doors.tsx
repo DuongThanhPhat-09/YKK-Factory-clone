@@ -380,8 +380,9 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
   );
 }
 
-/** Where a door's own frame is in the site. */
-const placeOf = (d: DoorDef) => new THREE.Matrix4().makeRotationY(ROTATION[d.side]).setPosition(d.x, 0, d.z);
+/** Where a door's own frame is in the scene. */
+const placeOf = (d: DoorDef) =>
+  new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]).setPosition(d.x, FLOOR_Y, d.z);
 
 /** The frames of all the doors shown, which do not move: one mesh per surface for all of them. */
 function Frames({ shown }: { shown: DoorDef[] }) {
