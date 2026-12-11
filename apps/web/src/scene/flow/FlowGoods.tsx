@@ -238,4 +238,10 @@ class GoodsField {
     this.n = this.fixed = 0;
     for (const p of this.pools()) p.clear();
   }
+  /** What has been put so far stays until the next clear. */
+  markFixed(): void {
+    this.fixed = this.n;
+    this.fixedIds = [...drawnAt.keys()];
+    for (const p of this.pools()) p.markFixed();
+  }
 }
