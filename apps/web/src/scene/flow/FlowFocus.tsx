@@ -85,4 +85,12 @@ function ActivePaths() {
     }
     return [...seen].sort().join();
   });
+  const strokes = useMemo(
+    () =>
+      routes.split(',').flatMap((r): Stroke[] => {
+        const [from, to, color] = r.split('>');
+        return from && to && color ? [{ path: pathOf({ from, to }, placements).path, color }] : [];
+      }),
+    [routes, placements],
+  );
 }
