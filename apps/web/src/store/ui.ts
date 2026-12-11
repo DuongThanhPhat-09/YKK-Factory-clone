@@ -46,4 +46,6 @@ interface UiStore {
   quality: Quality;
   showLabels: boolean;
   showFlow: boolean;
+  /** Keeps the walls of an open building as a transparent shell. */
+  showShell: boolean;
 }
