@@ -10,4 +10,7 @@ function Diagnostics() {
     const problem = checkPoint(v.position, placements);
     return problem ? [`${v.id}: ${problem}`] : [];
   });
+  const blocked = vehicles
+    .filter((v) => v.status === 'BLOCKED')
+    .map((v) => `${v.id}: ${v.note ?? 'blocked'}`);
 }
