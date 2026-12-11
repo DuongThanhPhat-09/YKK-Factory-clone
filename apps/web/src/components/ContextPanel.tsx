@@ -266,6 +266,10 @@ function DoorCard({ id }: { id: string }) {
                     `${def.name}: simulated ${DOOR_FAULTS[f].label.toLowerCase()}`,
                   );
                 }}
+              >
+                {DOOR_FAULTS[f].label}
+              </Button>
+            ))}
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
