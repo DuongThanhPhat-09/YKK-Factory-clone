@@ -47,3 +47,6 @@ export const newDrive = (time = 0): Drive => ({
   seen: null,
   at: -Infinity,
 });
+
+/** Seconds between live messages: a step of the job is drawn over this long. */
+const STEP = 0.55;
