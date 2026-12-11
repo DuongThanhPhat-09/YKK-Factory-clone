@@ -52,3 +52,4 @@ describe('door frame', () => {
       expect(z.z).toBeCloseTo(along[2] - d.z, 9);
       // Out of the building: further from its middle than the doorway is.
       const b = buildingById.get(d.buildingId)!;
+      const [ox, , oz] = doorToScene(d, 1, 0, 0);
