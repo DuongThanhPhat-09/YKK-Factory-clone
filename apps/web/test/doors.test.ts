@@ -158,3 +158,5 @@ describe('door leaves', () => {
       const poses = Array.from({ length: n }, (_, i) => rollingSlat(i, t, H));
       // The bottom slat is as high as the travel: the opening below it is clear.
       expect(poses[0]!.y).toBeCloseTo(t * H, 9);
+      for (let i = 1; i < n; i++) {
+        const [a, b] = [poses[i - 1]!, poses[i]!];
