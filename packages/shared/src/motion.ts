@@ -191,6 +191,7 @@ export function liftDrive(t: number, time: number, length: number): number {
   if (time <= 0) return length;
   const a = Math.min(LIFT_ACCEL_MIN, time / 2);
   const v = length / (time - a);
+  const u = Math.min(time, Math.max(0, t));
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
  */
