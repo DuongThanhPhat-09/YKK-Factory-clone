@@ -258,4 +258,16 @@ describe('material flow', () => {
         expect(x > wall.x0 && x < wall.x1 && z > wall.z0 && z < wall.z1).toBe(false);
       }
   });
+
+  it('links the machines of every floor', () => {
+    for (const floorId of new Set(MACHINES.map((m) => m.floorId))) {
+      const links = buildLinks(floorId, {});
+      expect(links.length, floorId).toBeGreaterThan(0);
+      for (const l of links) {
+        expect(l.path.length).toBeGreaterThan(1);
+        expect(l.from.floorId).toBe(floorId);
+        expect(l.to.floorId).toBe(floorId);
+      }
+    }
+  });
 });
