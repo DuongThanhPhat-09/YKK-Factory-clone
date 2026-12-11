@@ -368,5 +368,41 @@ export class Fleet {
     }
     const begin = this.startOf(b, first);
     rest(begin.at, begin.heading, -EVER, first.t0);
+    v.steps.forEach((step, k) => {
+      const until = v.steps[k + 1]?.t0 ?? EVER;
+      const end = this.endOf(b, step);
+      if (step.kind === 'drive') {
+        const s0 = step.knots[0]![1];
+        const s1 = step.knots.at(-1)![1];
+        const level = levelOf(step.path[0]![1]);
+        const marks = marksOf(step.path, b.axle);
+        const list = marks.filter((m) => m.s >= s0 - MARK && m.s <= s1 + MARK);
+        // Where it waits counts too: the points of a way that was added to another one are not where they were.
+        step.knots.forEach(([t, s], i) => {
+          const next = step.knots[i + 1];
+          if (!next || next[1] - s > 0.01 || next[0] - t < 0.01) return;
+          if (list.some((m) => Math.abs(m.s - s) < 1e-6)) return;
+          const k = list.findIndex((m) => m.s > s);
+          const spot = { ...pose(step.path, s, b.axle, this.spot) };
+          list.splice(k < 0 ? list.length : k, 0, { s, spot });
+        });
+        const times = list.map((m) => timesAt(step.knots, m.s));
+        list.forEach((m, i) => {
+          const [came, left] = times[i]!;
+          const from = i > 0 && m.s > s0 ? (times[i - 1]![1] + came) / 2 : step.t0;
+          const to = i < list.length - 1 && m.s < s1 ? (times[i + 1]![0] + left) / 2 : step.t1;
+          add(this.under(b, m.spot.x, m.spot.z, m.spot.heading, level), from, to);
+        });
+        rest(end.at, end.heading, step.t1, until);
+      } else if (step.kind === 'turn') {
+        for (const a of this.pivot(b, step.at, step.heading, step.to)) add(a, step.t0, step.t1);
+        rest(end.at, end.heading, step.t1, until);
+      } else if (step.kind === 'lift') {
+        const on = LIFT_BOARD_MIN + LIFT_DOOR_MIN;
+        for (const a of this.liftWay(b, step.path, 'BOARD')) add(a, step.t0, step.t0 + on);
+        for (const a of this.liftWay(b, step.path, 'LEAVE')) add(a, step.t1 - on, step.t1);
+        rest(end.at, end.heading, step.t1 - on, until);
+      } else rest(end.at, end.heading, step.t0, until);
+    });
   }
 }
