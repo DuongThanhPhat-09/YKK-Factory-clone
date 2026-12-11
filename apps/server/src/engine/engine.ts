@@ -1121,5 +1121,10 @@ export class SimulationEngine {
     }
     let downtimeMin = 0;
     let energyKwh = 0;
+    for (const m of machines) {
+      const c = this.window(m.id);
+      downtimeMin += c.downtime;
+      energyKwh += c.energy;
+    }
   }
 }
