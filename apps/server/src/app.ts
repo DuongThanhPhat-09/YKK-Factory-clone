@@ -219,4 +219,6 @@ export async function buildApp(
       oee: k.oee,
     };
   });
+
+  app.get('/api/insights', async () => generateInsights(runtime.engine));
 }
