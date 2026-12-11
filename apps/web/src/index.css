@@ -133,3 +133,6 @@ textarea {
 }
 
 .recharts-surface:focus,
+.recharts-sector:focus {
+  outline: none;
+}
