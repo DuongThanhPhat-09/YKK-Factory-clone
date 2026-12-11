@@ -133,4 +133,5 @@ function productionBalance(
   deps: ReadonlyMap<string, DependencyLive>,
 ): BalanceLive {
   const all = machinesOf.get(departmentId)!;
+  const making = all.filter((m) => m.stageId === outputStage);
 }
