@@ -203,6 +203,14 @@ function useDrawnDoor(i: number, live: Pick<DoorLive, 'state' | 'open' | 'sensor
   useEffect(() => {
     const timer = setInterval(() => {
       const next = read();
+      setDrawn((was) =>
+        was.state === next.state &&
+        Math.round(was.open * 100) === Math.round(next.open * 100) &&
+        JSON.stringify(was.sensors) === JSON.stringify(next.sensors)
+          ? was
+          : next,
+      );
+    }, 200);
 /** An automatic door: what it is doing, and where it leads. Its fault is simulated, and affects nothing real. */
 function DoorCard({ id }: { id: string }) {
   const def = doorById.get(id)!;
