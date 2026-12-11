@@ -144,3 +144,26 @@ const bays = (
     }
   return out;
 };
+
+/** The fleet and where each vehicle parks. Fictional. */
+export const FLEET: FleetEntry[] = [
+  ...bays('F1-1', 17.2, -16, [
+    ['CART', 8],
+    ['TUGGER', 3],
+  ]),
+  ...bays('F2-1', 17.2, -17.4, [
+    ['CART', 6],
+    ['TUGGER', 6],
+  ]),
+  ...bays('F2-2', 17.2, -15, [['CART', 11]]),
+  ...bays('F3-1', 18.2, -27, [
+    ['CART', 8],
+    ['TUGGER', 2],
+  ]),
+  ...bays('F3-1', 18.2, 4, [
+    ['FORKLIFT', 2],
+    ['CART', 3],
+    ['TUGGER', 3],
+  ]),
+  ...bays('F3-2', 18.2, -18, [['CART', 8]]),
+];
