@@ -1303,4 +1303,16 @@ export class Fleet {
     };
     return { steps: found, make };
   }
+
+  doorsLive(): DoorLive[] {
+    return this.doors.map((door, d) => ({
+      id: door.id,
+      state: door.state,
+      open: round3(door.open),
+      vehicleId: door.vehicle,
+      queue: [...this.waitingAt.values()].filter((x) => x === d).length,
+      motion: this.doorTrail.get(d) ?? [],
+      passes: door.passes.length,
+    }));
+  }
 }
