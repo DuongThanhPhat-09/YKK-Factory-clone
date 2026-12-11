@@ -86,3 +86,5 @@ export interface LiftDef {
   /** Where a vehicle comes out. */
   gate: Point2;
 }
+/** Half the size of a lift platform. */
+export const LIFT_HALF = 1.4;
