@@ -31,4 +31,5 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
         : `Request failed (${res.status})`;
     throw new ApiError(message, res.status, body);
   }
+  return body as T;
 }
