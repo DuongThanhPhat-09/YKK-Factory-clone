@@ -30,3 +30,6 @@ import type { SimulationEngine } from './engine';
 import { SUBSTEPS } from './fleet';
 import { departmentAt, TRUCK_MIN, TRUCK_PALLETS } from './flow';
 import { type BatchRt, BUCKET_MIN, type Io, TICK_MIN } from './state';
+
+const nameOf = (id: string | null) =>
+  id === 'DOCK' ? 'Shipping dock' : id ? (machineById.get(id)?.name ?? id) : 'Unknown';
