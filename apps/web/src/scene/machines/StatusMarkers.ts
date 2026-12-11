@@ -81,4 +81,5 @@ export class StatusMarkers {
   private readonly strips: THREE.InstancedMesh;
   private readonly shadows: THREE.InstancedMesh;
   private readonly base: THREE.Matrix4[];
+  private readonly shown: string[];
 }
