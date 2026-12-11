@@ -1356,5 +1356,8 @@ export class Fleet {
    */
   private dispatch(): void {
     const t = this.s.t;
+    const open = this.s.flow.transports.filter(
+      (tr) => (tr.retry === null || t >= tr.retry) && tr.trips.some((x) => x.state === 'WAITING'),
+    );
   }
 }
