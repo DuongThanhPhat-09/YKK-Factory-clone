@@ -43,4 +43,6 @@ export const BUFFERS: BufferDef[] = [
   buf('mono-line', 'Monofilament (line side)', 'kg', 80, 50),
   buf('pom-line', 'Molding pellets (line side)', 'kg', 80, 50),
   buf('wire-line', 'Metal wire (line side)', 'kg', 150, 90),
+  // weaving / dyeing
+  buf('yarn-ready', 'Prepared yarn', 'kg', 60),
 ];
