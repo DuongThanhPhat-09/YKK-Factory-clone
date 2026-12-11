@@ -406,4 +406,17 @@ describe('playback', () => {
     // Straight from the first point to the last would have passed 1.5 m off the corner.
     expect(most).toBeLessThan(axle);
   });
+
+  it('turns the short way round', () => {
+    const p = begin(vehicle({ heading: 3 }));
+    const turn: MotionPiece = {
+      from: 0,
+      step: { kind: 'turn', at: [0, 8.25, 0], heading: 3, to: -3, t0: 0, t1: 0.1 },
+    };
+    p.receive(message(0, 0.25, 8, vehicle({ heading: -3, motion: [turn] })), 0);
+    for (let t = 0; t < 0.7; t += 1 / 60) {
+      p.tick(t, 1 / 60, true);
+      expect(Math.abs(p.vehicles.get(id)!.heading)).toBeGreaterThan(2.9);
+    }
+  });
 });
