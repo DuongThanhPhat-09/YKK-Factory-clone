@@ -343,5 +343,17 @@ export class Fleet {
   private slots(v: VehicleRt): Slot[] {
     const b = this.bodies.get(v.id)!;
     const out: Slot[] = [];
+    const add = (a: Area, from: number, to: number) => {
+      out.push({
+        level: a.level,
+        x0: a.x0,
+        z0: a.z0,
+        x1: a.x1,
+        z1: a.z1,
+        r: a.r,
+        from: from - GAP,
+        to: to + GAP,
+      });
+    };
   }
 }
