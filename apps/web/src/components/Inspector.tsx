@@ -501,4 +501,5 @@ export function ScopeDetails({
   const b = buildingById.get(building)!;
   const k = useLive((s) => (dept ? s.live?.kpis.departments[dept.id] : s.live?.kpis.buildings[b.id]));
   if (!k) return null;
+  const storage = dept && !dept.outputStage;
 }
