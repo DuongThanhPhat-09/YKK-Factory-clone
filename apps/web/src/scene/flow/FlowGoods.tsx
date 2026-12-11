@@ -223,5 +223,6 @@ class GoodsField {
     obj.scale.set(...size);
     obj.updateMatrix();
     this.picks.setMatrixAt(this.n, obj.matrix);
+    this.ids[this.n] = batchId;
   }
 }
