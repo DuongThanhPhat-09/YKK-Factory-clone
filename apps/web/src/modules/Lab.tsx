@@ -147,5 +147,6 @@ export default function Lab() {
       });
       setResults((x) => ({ ...x, [id]: r }));
     });
+    setBusy(false);
   };
 }
