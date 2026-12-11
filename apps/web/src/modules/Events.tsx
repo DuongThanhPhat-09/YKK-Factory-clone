@@ -9,4 +9,8 @@ const cell = 'px-2 py-1.5';
 
 export default function Events() {
   const [type, setType] = useState('');
+  const { data, error } = useResource<FlowEventDto[]>(
+    `/flow/events?limit=120${type ? `&type=${type}` : ''}`,
+    3000,
+  );
 }
