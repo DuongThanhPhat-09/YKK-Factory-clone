@@ -911,4 +911,30 @@ function inside(d: DoorDef, dir: 1 | -1): Point2 {
 /** Rounds the corners of a line: less where a long vehicle, that cuts them some more, would touch something. */
 function rounded(line: Point2[], free: (p: Point2) => boolean): Point2[] {
   const out: Point2[] = [line[0]!];
+  for (let i = 1; i < line.length - 1; i++) {
+    const [a, p, b] = [line[i - 1]!, line[i]!, line[i + 1]!];
+    const la = Math.hypot(p[0] - a[0], p[1] - a[1]);
+    const lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    let r = Math.min(CORNER, la / 2, lb / 2);
+    const [ix, iz] = [(a[0] - p[0]) / la + (b[0] - p[0]) / lb, (a[1] - p[1]) / la + (b[1] - p[1]) / lb];
+    const inner = Math.hypot(ix, iz);
+    if (inner > 0.1) {
+      const cut = r * 0.25 + 0.28 / inner;
+      if (!free([p[0] + ix * cut, p[1] + iz * cut])) r = Math.min(r, 0.2);
+    }
+    if (r < 0.05) {
+      out.push(p);
+      continue;
+    }
+    const s: Point2 = [p[0] + ((a[0] - p[0]) * r) / la, p[1] + ((a[1] - p[1]) * r) / la];
+    const e: Point2 = [p[0] + ((b[0] - p[0]) * r) / lb, p[1] + ((b[1] - p[1]) * r) / lb];
+    for (let k = 0; k <= 4; k++) {
+      const t = k / 4;
+      const u = 1 - t;
+      out.push([
+        u * u * s[0] + 2 * u * t * p[0] + t * t * e[0],
+        u * u * s[1] + 2 * u * t * p[1] + t * t * e[1],
+      ]);
+    }
+  }
 }
