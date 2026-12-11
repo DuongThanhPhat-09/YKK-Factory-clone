@@ -291,3 +291,15 @@ export function pathOf(
   }
   return hit;
 }
+
+/** Whether a point lies on an open floor, between its surface and its ceiling. */
+export function onFloor(p: { x: number; y: number; z: number }, floorId: string): boolean {
+  const b = BUILDINGS.find((x) => x.floors.some((f) => f.id === floorId))!;
+  const y = floorY(b.id, floorId);
+  return (
+    Math.abs(p.x - b.position[0]) <= b.width / 2 &&
+    Math.abs(p.z - b.position[1]) <= b.depth / 2 &&
+    p.y >= y - 0.1 &&
+    p.y < y + b.floorHeight - 1
+  );
+}
