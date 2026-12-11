@@ -139,3 +139,23 @@ describe('configuration', () => {
           }
   });
 });
+
+describe('units', () => {
+  const weave = stageById.get('wvg-weave')!.recipes[0]!;
+  it('converts output to input by the bill of materials', () => {
+    expect(inputFor(weave, 'yarn-ready', 150)).toBeCloseTo(3);
+    expect(inputFor(weave, 'yarn-ready', 150, 'm')).toBeCloseTo(3);
+    expect(BOM.find((b) => b.stageId === 'wvg-weave')).toMatchObject({ inputUnit: 'kg', outputUnit: 'm' });
+  });
+  it('rejects a wrong unit, input or quantity', () => {
+    expect(() => inputFor(weave, 'yarn-ready', 150, 'pcs')).toThrow(UnitError);
+    expect(() => inputFor(weave, 'zinc-line', 150)).toThrow(UnitError);
+    expect(() => inputFor(weave, 'yarn-ready', -1)).toThrow(UnitError);
+    expect(() => inputFor(weave, 'yarn-ready', NaN)).toThrow(UnitError);
+  });
+  it('rounds to what a unit is counted in', () => {
+    expect(roundQty(10.6, 'pcs')).toBe(11);
+    expect(roundQty(10.6, 'pcs', 'floor')).toBe(10);
+    expect(roundQty(1.23456, 'kg')).toBe(1.235);
+  });
+});
