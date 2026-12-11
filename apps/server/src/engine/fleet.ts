@@ -1649,5 +1649,6 @@ export class Fleet {
     const next = rides.find((r) => r.step.t1 > now);
     lift.vehicle = null;
     lift.phase = 'IDLE';
+    if (!next) return;
   }
 }
