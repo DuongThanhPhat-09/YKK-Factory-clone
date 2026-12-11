@@ -289,5 +289,6 @@ export class SimulationEngine {
       m.rng = r.state;
       u.push(r.value);
     }
+    const [hazard, detail, noise] = u as [number, number, number];
   }
 }
