@@ -931,5 +931,15 @@ export class Fleet {
       v.blocked = { note: error.message, retry: Math.floor(this.s.t) + 1 };
       return;
     }
+    try {
+      steps ??= go(bay(v.id), this.standing(v));
+      // Not all the way: a part of it may be enough for somebody else to get past.
+      if (!steps && reached && v.waited > 0.5) {
+        const [x, , z] = toWorld(reached);
+        if (Math.hypot(x - start.at[0], z - start.at[2]) > 1) steps = square(go(reached));
+      }
+    } catch (error) {
+      if (!(error instanceof RouteError)) throw error;
+    }
   }
 }
