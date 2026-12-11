@@ -2030,5 +2030,6 @@ export class Fleet {
     f.clock = 0;
     f.jam = {};
     const trips = new Map(f.vehicles.map((v) => [v.id, v.trip]));
+    f.vehicles = newFleet();
   }
 }
