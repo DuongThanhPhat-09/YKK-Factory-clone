@@ -171,4 +171,13 @@ describe('camera', () => {
         }
       }
   });
+
+  it('moves closer for a close-up and looks at the machine', () => {
+    const far = machineView('WVG-01', {});
+    const near = machineView('WVG-01', {}, true);
+    const dist = (v: number[]) => Math.hypot(v[0]! - v[3]!, v[1]! - v[4]!, v[2]! - v[5]!);
+    expect(dist(near)).toBeLessThan(dist(far));
+    const moved = machineView('WVG-01', { 'WVG-01': { machineId: 'WVG-01', x: 3, z: 4, rotation: 90 } });
+    expect([moved[3], moved[5]]).toEqual([3, 4]);
+  });
 });
