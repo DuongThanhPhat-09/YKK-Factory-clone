@@ -130,4 +130,8 @@ export class StatusMarkers {
     this.highlight = departmentId;
     this.shown.fill('');
   }
+
+  update(time: number): void {
+    const fault = 1.1 + 0.6 * Math.sin(time * 5);
+  }
 }
