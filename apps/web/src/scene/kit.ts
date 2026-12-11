@@ -142,5 +142,13 @@ export class Builder {
       vb.clone().sub(va).normalize(),
     );
     const e = new THREE.Euler().setFromQuaternion(q);
+    const g = new THREE.CylinderGeometry(
+      r,
+      r,
+      va.distanceTo(vb),
+      seg <= 4 ? seg : this.seg(seg),
+      1,
+      seg <= 4,
+    );
   }
 }
