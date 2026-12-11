@@ -1185,5 +1185,14 @@ export class SimulationEngine {
     const m = this.machine(id);
     const job = this.flow.job(id);
     const c = this.window(id);
+    const oee = aggregateOee([
+      {
+        plannedMin: c.planned,
+        operatingMin: c.operating,
+        idealCycleMin: 1 / def.idealRate,
+        totalCount: c.total,
+        goodCount: c.good,
+      },
+    ]);
   }
 }
