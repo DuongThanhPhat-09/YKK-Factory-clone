@@ -1263,16 +1263,15 @@ export class Fleet {
       }
     };
     let blocked: { note: string; retry: number } | undefined;
-    let steps: StepRt[] | null | RouteError = null;
+    let steps: StepRt[] | null = null;
     let lost: RouteError | null = null;
     const loaded = v.trip !== null && this.trip(v).state === 'LOADED';
     if (v.trip) {
-      steps = attempt(this.tasks(v, this.transport(v), loaded));
-      if (steps instanceof RouteError) {
-        lost = steps;
-        if (loaded) blocked = { note: steps.message, retry: Math.floor(this.s.t) + 1 };
-        steps = null;
-      }
+      const onward = attempt(this.tasks(v, this.transport(v), loaded));
+      if (onward instanceof RouteError) {
+        lost = onward;
+        if (loaded) blocked = { note: onward.message, retry: Math.floor(this.s.t) + 1 };
+      } else steps = onward;
     }
     if (!steps) {
       const home = attempt(this.homeTasks(v));
