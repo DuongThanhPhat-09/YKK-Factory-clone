@@ -967,4 +967,8 @@ export class Fleet {
     if (steps) this.commit(v, steps);
     v.blocked = blocked;
   }
+
+  private rank(v: VehicleRt): number {
+    return v.trip ? (this.transport(v).urgent ? 2 : 1) : 0;
+  }
 }
