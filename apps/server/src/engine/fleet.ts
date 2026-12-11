@@ -1054,5 +1054,6 @@ export class Fleet {
     let out = this.crossed.get(step);
     if (out) return out;
     out = [];
+    this.crossed.set(step, out);
   }
 }
