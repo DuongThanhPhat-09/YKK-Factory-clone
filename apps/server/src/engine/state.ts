@@ -194,3 +194,29 @@ export interface TripRt {
 }
 
 export type Goal = 'SOURCE' | 'DEST' | 'HOME';
+
+/** A part of the timetable of a vehicle, from t0 to t1 on the clock of the fleet. In between, it waits. */
+export type StepRt = { t0: number; t1: number; goal: Goal } & (
+  | {
+      kind: 'drive';
+      path: Point3[];
+      /** Metres along the path by time. */
+      knots: [t: number, s: number][];
+      /** When it was planned. */
+      since?: number;
+    }
+  /** On the spot, from one direction to another. */
+  | { kind: 'turn'; at: Point3; heading: number; to: number }
+  | {
+      kind: 'work';
+      what: 'LOAD' | 'UNLOAD' | 'STAY';
+      /** Transport that this is for. */
+      tr?: string;
+      at: Point3;
+      heading: number;
+      begun?: boolean;
+      done?: boolean;
+    }
+  /** The path is as in a RouteLeg. */
+  | { kind: 'lift'; buildingId: BuildingId; path: Point3[]; heading: number }
+);
