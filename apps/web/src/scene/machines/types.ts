@@ -101,3 +101,10 @@ export function moving(
   const pivots = (Array.isArray(at[0]) ? at : [at]) as V3[];
   return { at: pivots, motion, parts: loose(f), stagger, jitter };
 }
+
+export const flow = (path: V3[], count: number, speed: number, f: (b: Builder) => unknown): Flow => ({
+  path,
+  count,
+  speed,
+  parts: loose(f),
+});
