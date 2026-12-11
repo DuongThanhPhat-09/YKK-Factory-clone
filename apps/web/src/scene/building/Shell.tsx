@@ -144,4 +144,5 @@ function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
   s.cyl('metal', '#aab4bd', 0.45, w - 6, [0, TRUSS_Y + 0.9, -d / 2 + 6], 'x', 20);
   for (const i of range(bays))
     s.box('metal', '#8e99a6', [0.9, 0.14, 0.5], [-w / 2 + (i + 0.5) * step, TRUSS_Y + 0.42, -d / 2 + 6]);
+  const l = new Builder();
 }
