@@ -37,4 +37,8 @@ export default function LayoutEditor() {
   const floor = FLOORS.find((f) => f.id === floorId)!;
   const b = buildingById.get(floor.buildingId)!;
   const all = useMemo(() => ({ ...saved, ...edits }), [saved, edits]);
+  const issues = useMemo(
+    () => validateLayout(Object.values(all).filter((p) => machineById.has(p.machineId))),
+    [all],
+  );
 }
