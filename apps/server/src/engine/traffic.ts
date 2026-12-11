@@ -345,4 +345,13 @@ export function timesAt(knots: readonly Knot[], s: number): [number, number] {
   const n = knots.length;
   let first = knots[n - 1]![0];
   let last = first;
+  for (let i = 0; i < n; i++) {
+    const b = knots[i]!;
+    if (b[1] < s - 1e-6) continue;
+    const a = knots[i - 1];
+    first = a && b[1] > a[1] ? a[0] + ((b[0] - a[0]) * Math.max(0, s - a[1])) / (b[1] - a[1]) : b[0];
+    last = first;
+    for (let j = i; j < n && knots[j]![1] <= s + 1e-6; j++) last = knots[j]![0];
+    break;
+  }
 }
