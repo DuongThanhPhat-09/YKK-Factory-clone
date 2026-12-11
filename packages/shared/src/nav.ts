@@ -877,3 +877,8 @@ export interface RouteLeg {
   /** Lift used, and the floors. */
   lift?: { buildingId: BuildingId; from: string; to: string };
 }
+
+export interface Route {
+  legs: RouteLeg[];
+  length: number;
+}
