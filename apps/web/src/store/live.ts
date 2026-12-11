@@ -24,3 +24,12 @@ interface LiveStore {
 const defaults: Placements = Object.fromEntries(
   MACHINES.map((m) => [m.id, { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation }]),
 );
+
+export const useLive = create<LiveStore>((set) => ({
+  live: null,
+  trend: [],
+  connection: 'connecting',
+  placements: defaults,
+  setPlacements: (rows) =>
+    set({ placements: { ...defaults, ...Object.fromEntries(rows.map((r) => [r.machineId, r])) } }),
+}));
