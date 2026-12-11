@@ -1322,4 +1322,14 @@ export class Fleet {
   private far(from: Point3, [x, y, z]: Point3): number {
     return Math.abs(from[0] - x) + Math.abs(from[2] - z) + (Math.abs(from[1] - y) > 1 ? 40 : 0);
   }
+
+  private serves(v: VehicleRt, tr: TransportRt, source: Place, here: string): boolean {
+    const spec = fleetById.get(v.id)!;
+    if (spec.type !== vehicleFor(tr.mode)) return false;
+    // Carts serve the floor they park on. Away from it, they only take what goes back there.
+    const goal = machineById.get(tr.to)?.floorId;
+    return (
+      spec.type !== 'CART' || (here === source.floorId && (here === spec.floorId || spec.floorId === goal))
+    );
+  }
 }
