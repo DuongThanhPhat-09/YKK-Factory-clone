@@ -211,4 +211,8 @@ export class MachineBatch {
     });
     this.gauge!.instanceMatrix.needsUpdate = true;
   }
+
+  private pose(i: number): void {
+    const base = this.base[i]!;
+  }
 }
