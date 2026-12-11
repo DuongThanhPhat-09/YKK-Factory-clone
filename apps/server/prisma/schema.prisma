@@ -55,3 +55,27 @@ model ProductionLine {
   department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
   machines     Machine[]
 }
+
+model Machine {
+  id               String              @id
+  name             String
+  type             String
+  stageId          String
+  buildingId       String
+  floorId          String
+  departmentId     String
+  lineId           String
+  /// Ideal rate in output units per simulated minute (fictional).
+  idealRate        Float
+  targetRate       Float
+  unit             String
+  department       Department          @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  line             ProductionLine      @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  states           MachineState[]
+  readings         SensorReading[]
+  production       ProductionRecord[]
+  downtime         DowntimeEvent[]
+  maintenanceTasks MaintenanceTask[]
+}
+
+/// Status transition log.
