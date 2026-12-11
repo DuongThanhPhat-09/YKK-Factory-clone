@@ -160,3 +160,20 @@ export interface MachineLive {
   batch: number | null;
   alarms: number;
 }
+
+export interface KpiSet {
+  unit: string;
+  rate: number;
+  output: number;
+  target: number;
+  achievement: number;
+  oee: number;
+  availability: number;
+  performance: number;
+  quality: number;
+  defectRate: number;
+  downtimeMin: number;
+  energyKwh: number;
+  utilization: number;
+  activeAlarms: number;
+}
