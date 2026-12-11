@@ -44,7 +44,8 @@ const reels = (z: number, color: string, width: number): MovingPart =>
       [-2.05, 1.8, z],
       [2.05, 1.8, z],
     ],
-    { kind: 'spin', axis: 'z', speed: -0.66 },
+    // unwinding on the left, winding on the right, at the speed of the web
+    { kind: 'spin', axis: 'z', speed: -rollerSpeed(WEB_SPEED.chain, 0.45) },
     (b) => {
       b.reel(color, 0.45, width, [0, 0, 0], 'z', '#7d8996');
       b.cyl('metal', IRON, 0.05, width + 0.5, [0, 0, -0.2], 'z', 12);
