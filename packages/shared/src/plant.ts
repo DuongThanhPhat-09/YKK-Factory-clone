@@ -346,4 +346,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('PCK-F1', 'Jam / blockage', 'Packaging conveyor blockage'), f('PCK-F2', 'Electrical', 'Packing machine sealer fault')],
     warning: w('PCK-W', 'vibration', 'Packing drive vibration high'),
   },
+  labeler: {
+    label: 'Labeling Station', size: [4.2, 2.6, 2.4], temp: [32, 48], vib: [1, 2.8], power: [1, 3.5], rel: [2400, 8], defect: 0.002,
+    faults: [f('LBL-F1', 'Jam / blockage', 'Label web jam')],
+    warning: w('LBL-W', 'vibration', 'Label head vibration high'),
+  },
 };
