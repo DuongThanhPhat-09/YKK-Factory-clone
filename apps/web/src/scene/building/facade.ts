@@ -45,6 +45,7 @@ function spans(half: number, gaps: readonly [number, number][]): [number, number
     if (a > from) out.push([from, Math.min(a, half)]);
     from = Math.max(from, b);
   }
+  if (from < half) out.push([from, half]);
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
