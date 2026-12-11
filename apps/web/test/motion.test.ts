@@ -165,4 +165,14 @@ describe('presses on the machines', () => {
     for (const type of ['formingPress', 'metalElement', 'rotaryAssembly'])
       expect(Math.abs(down(type)), type).toBeLessThan(0.015);
   });
+
+  it('strikes nests, not the gaps between them', () => {
+    const model = machineModel('rotaryAssembly');
+    const part = model.moving.find((m) => m.motion.kind === 'press')!;
+    for (const [x, , z] of part.at) {
+      const turn = Math.atan2(z, x) / (Math.PI / 4);
+      expect(Math.abs(turn - Math.round(turn))).toBeLessThan(1e-9);
+      expect(Math.hypot(x, z)).toBeCloseTo(0.85, 9);
+    }
+  });
 });
