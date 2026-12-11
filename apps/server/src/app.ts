@@ -248,4 +248,7 @@ export async function buildApp(
     await runtime.commit();
     return alarm;
   });
+
+  // ------------------------------------------------------------ maintenance
+  app.get('/api/maintenance', async () => db.maintenanceTask.findMany({ orderBy: { dueMinute: 'asc' } }));
 }
