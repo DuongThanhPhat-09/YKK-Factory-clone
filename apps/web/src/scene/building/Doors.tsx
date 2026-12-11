@@ -279,8 +279,7 @@ export function openOf(index: number, id: string): number {
 function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
   const parts = useMemo(() => panelParts(d), [d]);
   useEffect(
-    () => () => {
-      [parts.leaf, parts.slat, parts.section].flat().forEach((p) => p.geometry.dispose());
+    () => () => [parts.leaf, parts.slat, parts.section].flat().forEach((p) => p.geometry.dispose()),
       beacons.dispose();
     },
     [parts, beacons],
