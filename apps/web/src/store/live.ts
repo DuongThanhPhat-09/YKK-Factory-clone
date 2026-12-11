@@ -105,5 +105,11 @@ export function connectLive(): () => void {
     ws.onmessage = (e: MessageEvent<string>) => {
       if (socket === ws) receive(JSON.parse(e.data) as ServerMessage);
     };
+    ws.onclose = () => {
+      if (closed || socket !== ws) return;
+      useLive.setState((s) => ({ connection: s.live ? 'lost' : 'connecting' }));
+      timer = setTimeout(open, delay);
+      delay = Math.min(5000, delay * 1.7);
+    };
   };
 }
