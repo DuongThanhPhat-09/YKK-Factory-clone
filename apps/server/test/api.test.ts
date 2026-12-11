@@ -22,3 +22,4 @@ import { Runtime } from '../src/runtime';
 
 const dir = mkdtempSync(join(tmpdir(), 'twin-'));
 const url = `file:${join(dir, 'test.db').replaceAll('\\', '/')}`;
+let db: Db;
