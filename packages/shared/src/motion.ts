@@ -43,4 +43,12 @@ const lengths = new WeakMap<readonly Point3[], Float64Array>();
 /** Distance of each point of a path from its start. */
 function measure(path: readonly Point3[]): Float64Array {
   let cum = lengths.get(path);
+  if (!cum) {
+    cum = new Float64Array(path.length);
+    for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1]!, path[i]!];
+      cum[i] = cum[i - 1]! + Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    }
+    lengths.set(path, cum);
+  }
 }
