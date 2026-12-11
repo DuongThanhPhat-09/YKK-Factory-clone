@@ -89,3 +89,6 @@ export function storeyFaces(
         side === 'east' || side === 'west' ? hole.at - b.position[1] : 0,
       ),
       half: hole.half,
+      // From the foot of the storey, which stands a little below the floor.
+      top: hole.top + FLOOR_Y - STOREY_BASE,
+    }));
