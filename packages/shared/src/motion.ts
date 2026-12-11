@@ -148,3 +148,16 @@ export function smoothDistance(knots: readonly Knot[], t: number, w: number): nu
 // ------------------------------------------------------------------ lifts
 
 export type RidePhase = 'BOARDING' | 'MOVING' | 'LEAVING';
+
+/**
+ * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
+ * platform above, the gate above.
+ */
+export function liftRide(
+  path: readonly Point3[],
+  heading: number,
+  t: number,
+  spot: Spot = newSpot(),
+): { pos: Point3; heading: number; y: number; phase: RidePhase } {
+  const [p0, p1, p2, p3, p4] = path as [Point3, Point3, Point3, Point3, Point3];
+}
