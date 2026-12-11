@@ -179,3 +179,5 @@ function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
     </group>
   );
 }
+
+const steamGeometry = new THREE.PlaneGeometry(2.6, 2.6);
