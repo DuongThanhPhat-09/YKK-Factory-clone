@@ -6,3 +6,5 @@ import type { Point3 } from './nav';
 import type { VehicleLive } from './flow';
 import { LIFT_BOARD_MIN, LIFT_DOOR_MIN, LIFT_MIN } from './transport';
 import { VEHICLES, type VehicleType } from './vehicles';
+
+export type Knot = [t: number, s: number];
