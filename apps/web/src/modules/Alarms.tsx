@@ -33,4 +33,14 @@ export default function Alarms() {
   );
   const selectMachine = useUi((s) => s.selectMachine);
   const selectDepartment = useUi((s) => s.selectDepartment);
+
+  const list = (
+    filter === 'RESOLVED' ? (resolved ?? []) : open.filter((a) => filter === 'OPEN' || a.status === filter)
+  )
+    .filter((a) => severity === 'ALL' || a.severity === severity)
+    .sort((a, b) =>
+      filter === 'RESOLVED'
+        ? b.simMinute - a.simMinute
+        : SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || b.simMinute - a.simMinute,
+    );
 }
