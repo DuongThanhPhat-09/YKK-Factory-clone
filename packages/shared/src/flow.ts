@@ -589,4 +589,6 @@ export interface BalanceLive {
    * where that does not apply.
    */
   demand: number | null;
+  /** Its output that waits to be used: in its output buffers, on the way and in storage. */
+  inventory: number;
 }
