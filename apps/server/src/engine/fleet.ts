@@ -1461,4 +1461,9 @@ export class Fleet {
       idle.splice(idle.indexOf(best.c), 1);
     }
   }
+
+  /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
+  private hurry(): void {
+    let v: VehicleRt | null = null;
+  }
 }
