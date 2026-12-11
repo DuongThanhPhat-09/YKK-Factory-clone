@@ -61,4 +61,6 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
     last = now;
   }
   engine.drainEvents();
+
+  const delta = (id: string, key: keyof Counters) => engine.machine(id).tot[key] - start[id]![key];
 }
