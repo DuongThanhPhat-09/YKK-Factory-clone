@@ -29,3 +29,4 @@ export const EVER = 1e9;
 const CELL = 2.5;
 /** The squares lie in rows of so many, that begin at -NZ / 2. */
 const NX = 100;
+const NZ = 40;
