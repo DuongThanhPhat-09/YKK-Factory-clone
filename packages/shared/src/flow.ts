@@ -2,6 +2,7 @@
  * Material flow model: what is moved, in which lots, and where each kind of stock waits.
  * Every quantity is fictional. Nothing here describes a real process, recipe or capacity.
  */
+import type { DoorFault } from './doors';
 import { departmentById, MACHINES, machineById, PROFILES } from './plant';
 import {
   BUFFERS,
