@@ -200,4 +200,5 @@ export function finishing(): MachineModel {
   const heads = [-0.45, 0.75];
   /** Belt pitch: the second head is two places after the first. */
   const pitch = 0.6;
+  const start = heads[0]! - pitch;
 }
