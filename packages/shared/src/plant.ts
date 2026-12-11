@@ -122,4 +122,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Automated storage for dyed tape and zipper chain.',
   },
+  {
+    id: 'WVG',
+    name: 'Weaving',
+    short: 'Weaving',
+    buildingId: 'F2',
+    floorId: 'F2-2',
+    color: '#00a888',
+    zone: { x0: -23, z0: -18, x1: 23, z1: 12.5 },
+    unit: 'm',
+    outputStage: 'wvg-insp',
+    source: 'reference',
+    description: 'Yarn supply, narrow-fabric weaving machines, tape collection and inspection.',
+  },
 ];
