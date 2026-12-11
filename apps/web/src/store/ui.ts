@@ -52,4 +52,5 @@ interface UiStore {
   /** Camera moved in close on the selected machine. */
   closeUp: boolean;
   route: ProductId | null;
+  flowMode: FlowMode;
 }
