@@ -296,3 +296,7 @@ describe('lighting', () => {
     }
   });
 });
+
+describe('navigation', () => {
+  const ui = () => useUi.getState();
+});
