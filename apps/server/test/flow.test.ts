@@ -389,4 +389,19 @@ describe('transport', () => {
     until(e, () => !flow(e).transports.includes(tr));
     expect(batch.status).toBe('WAITING');
   });
+
+  it('does not order the same shortage twice', () => {
+    const e = fresh();
+    for (let i = 0; i < 600; i++) {
+      e.step();
+      for (const w of WAREHOUSES)
+        for (const item of w.items)
+          if (item.sink.kind === 'buffer') {
+            const b = item.sink.buffer;
+            expect(e.state.buffers[b]! + e.flow.inTransit(b)).toBeLessThanOrEqual(
+              bufferById.get(b)!.capacity + 1e-6,
+            );
+          }
+    }
+  });
 });
