@@ -81,4 +81,5 @@ interface UiStore {
   setLighting: (l: LightingPreset) => void;
   toggle: (key: 'showLabels' | 'showFlow' | 'showShell' | 'showBottlenecks') => void;
   setFlowMode: (m: FlowMode) => void;
+  setFlowFilter: (f: Partial<FlowFilter>) => void;
 }
