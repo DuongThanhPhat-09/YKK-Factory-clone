@@ -532,6 +532,8 @@ describe('lifts', () => {
         expect(a.pos[1]).toBe(a.y);
       }
       expect(top).toBeLessThanOrEqual(VEHICLES[type].speed * 1.001);
+      // Starts where it waits, ends at the gate above facing out.
+      const [s, f] = [liftRide(path, heading, 0), liftRide(path, heading, ph.total)];
 });
 
 describe('who carries what', () => {
