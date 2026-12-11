@@ -95,5 +95,15 @@ export class FlowLedger {
   /** Gives a batch identity to stock that has none: a new plant, or a snapshot from before batches existed. */
   adoptStock(): void {
     const s = this.s;
+    for (const b of BUFFERS) {
+      const level = s.buffers[b.id]!;
+      s.buffers[b.id] = 0;
+      const users = bufferUsers.get(b.id)!;
+      const lot = roundQty(level / users.length, b.unit, 'floor');
+      for (const at of users) {
+        if (lot <= 0) continue;
+        this.store(b.id, this.create({ ...this.kindOf(b.id), qty: lot, status: 'WAITING', at }));
+      }
+    }
   }
 }
