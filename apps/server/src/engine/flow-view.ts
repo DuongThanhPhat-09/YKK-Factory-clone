@@ -308,4 +308,31 @@ export function bottlenecks(e: SimulationEngine): BottleneckLive[] {
       evidence: worst.evidence,
     });
   }
+  for (const w of WAREHOUSES) {
+    const m = e.machine(w.machineId);
+    const queue = e.state.warehouses[w.id]!.queue;
+    const down = isDown(m.status);
+    if (!down && queue < 4) continue;
+    const c = e.window(w.machineId);
+    out.push({
+      stageId: w.id,
+      stage: w.name,
+      machineId: w.machineId,
+      machineIds: [w.machineId],
+      departmentId: w.id,
+      cause: down ? 'FAILURE' : 'QUEUE',
+      score: down ? 0.7 : 0.45,
+      queue,
+      queueCapacity: w.items.length * 2,
+      utilization: Math.min(1, safeDiv(c.total * w.cycleMin, c.planned)),
+      throughput: m.rate,
+      capacity: 1 / w.cycleMin,
+      unit: 'mov',
+      waitMin: queue * w.cycleMin,
+      downstream: [
+        ...new Set(w.items.flatMap((i) => (i.sink.kind === 'buffer' ? affectedBy.get(i.sink.buffer)! : []))),
+      ],
+      evidence: down ? (m.reason ?? 'Crane stopped') : `${queue} pallet movements waiting`,
+    });
+  }
 }
