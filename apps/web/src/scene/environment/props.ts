@@ -57,3 +57,6 @@ function stairs(b: Builder, x0: number, z0: number, x1: number, z1: number): voi
       );
   }
 }
+function bench(b: Builder, x: number, z: number): void {
+  b.body('#9a7c55', [2.2, 0.07, 0.9], [x, 0.9, z], 0.01, 'fabric');
+}
