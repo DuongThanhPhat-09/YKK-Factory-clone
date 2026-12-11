@@ -80,6 +80,8 @@ function DoorRows() {
           className="bg-transparent"
         >
           <option value="">none</option>
+          {DOORS.map((d) => (
+            <option key={d.id} value={d.id}>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
