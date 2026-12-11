@@ -75,4 +75,12 @@ export async function findBatches(db: Db, q: BatchQuery): Promise<BatchPage> {
       ? { machineId: { in: MACHINES.filter((m) => m.departmentId === q.departmentId).map((m) => m.id) } }
       : {}),
   };
+  const [total, rows] = await Promise.all([
+    db.materialBatch.count({ where }),
+    db.materialBatch.findMany({
+      where,
+      orderBy: [{ updatedMinute: 'desc' }, { id: 'desc' }],
+      take: q.limit ?? 60,
+    }),
+  ]);
 }
