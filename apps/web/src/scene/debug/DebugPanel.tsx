@@ -86,6 +86,8 @@ function DoorRows() {
             </option>
           ))}
         </select>
+        <input
+          type="range"
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
