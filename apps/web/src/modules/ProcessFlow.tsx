@@ -205,3 +205,21 @@ interface Draft {
   streams: { name: string; steps: string[] }[];
   tail: string[];
 }
+
+function StepList({
+  title,
+  steps,
+  unused,
+  onChange,
+}: {
+  title: string;
+  steps: string[];
+  unused: string[];
+  onChange: (s: string[]) => void;
+}) {
+  const swap = (i: number, j: number) => {
+    const next = [...steps];
+    [next[i], next[j]] = [next[j]!, next[i]!];
+    onChange(next);
+  };
+}
