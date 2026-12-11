@@ -84,4 +84,5 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     crate(b, '#2f5f8f');
     heap(b, '#e0bb62');
   },
+  ZIPPER_CHAIN: (b) => rolls(b, '#39424d', '#ffffff', '#c5ced7'),
 };
