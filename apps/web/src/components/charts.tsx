@@ -108,4 +108,7 @@ export function TimeChart<T extends { t: number }>({
         Collecting data…
       </div>
     );
+  const axes: ReactNode = [
+    <CartesianGrid key="g" stroke={GRID} vertical={false} />,
+  ];
 }
