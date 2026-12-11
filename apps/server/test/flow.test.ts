@@ -277,4 +277,14 @@ describe('production jobs', () => {
     expect(flowLive(e).machines['WVG-01']!.state).toBe('WAITING_FOR_MATERIAL');
     expect(yarn()).toBeGreaterThanOrEqual(0);
   });
+
+  it('do not start when there is no room for the output', () => {
+    const e = steady();
+    e.failMachine('DIN-01');
+    e.runFor(120);
+    expect(e.state.buffers['dried']!).toBeLessThanOrEqual(bufferById.get('dried')!.capacity + 1e-6);
+    expect(flowLive(e).machines['DRY-01']!.state).toBe('BLOCKED');
+    expect(e.machine('DRY-01').reason).toContain('Dried tape');
+    checkInvariants(e);
+  });
 });
