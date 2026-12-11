@@ -475,5 +475,6 @@ export class FlowLedger {
       qty: job.qty,
       related: job.inputs.map((i) => i.batch),
     });
+    this.log('MATERIAL_PRODUCED', { machineId: def.id, batch: out });
   }
 }
