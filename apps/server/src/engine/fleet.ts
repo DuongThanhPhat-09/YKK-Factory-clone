@@ -1231,7 +1231,7 @@ export class Fleet {
         if (tr.note === said) this.flow.blockTransport(tr, null);
       }
       for (const v of this.all)
-        if (v.blocked?.note === said) delete v.blocked;
+        if (v.blocked?.note === said || v.blocked?.note === this.stopNote(d)) delete v.blocked;
         else if (v.blocked) v.blocked.retry = 0;
     } else {
       const pending = new Map<VehicleRt, Start>();
