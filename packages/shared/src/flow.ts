@@ -515,6 +515,8 @@ export function sensorsAt(zones: readonly DoorZone[], standing: string | null, t
             : t <= c.gone
               ? 'exit'
               : null;
+    if (zone && !out[zone].includes(c.v)) out[zone].push(c.v);
+  }
 }
 
 /** How transport is doing as a whole. */
