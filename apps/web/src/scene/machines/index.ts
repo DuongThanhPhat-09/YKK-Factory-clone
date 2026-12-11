@@ -8,3 +8,5 @@ import { type MachineModel, TAPE } from './types';
 import { loom, tapeCollector, yarnCreel } from './weaving';
 
 export type { Flow, MachineModel, Motion, MovingPart } from './types';
+
+export type ModelType = Exclude<MachineType, 'asrs'>;
