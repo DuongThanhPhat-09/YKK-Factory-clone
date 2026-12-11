@@ -6,3 +6,10 @@ import { BarList, TimeChart } from '../components/charts';
 import { Button, Card, compact, duration, Empty, num, Page, Segments, Stat } from '../components/ui';
 import { CAUSE } from '../scene/flow/where';
 import { useLive } from '../store/live';
+
+const RANGES = [
+  { id: 60, label: '1 h' },
+  { id: 240, label: '4 h' },
+  { id: 480, label: '8 h' },
+  { id: 1440, label: '24 h' },
+];
