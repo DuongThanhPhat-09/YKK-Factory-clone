@@ -143,4 +143,17 @@ describe('timetables', () => {
     const times = ways.map((w, i) => book(table, i, w));
     for (let i = 0; i < 4; i++) expect(times[i]!.arrive.at(-1)).toBeLessThan(10);
   });
+
+  it('make a vehicle wait until a stop is free, and say no if that is never', () => {
+    const table = new Timetable();
+    const to = way(...line(0, 0, 8, 0));
+    const here = { level: 1, x0: 8, z0: 0, x1: 8, z1: 0, r: R };
+    table.set(1, [{ ...here, from: -EVER, to: 5 }]);
+    const t = schedule(table, 0, to, 0, 0)!;
+    expect(t.arrive.at(-1)).toBeGreaterThanOrEqual(5);
+    // It drives up and waits there, not at the start.
+    expect(t.arrive[5]).toBeLessThan(1);
+    table.set(1, [{ ...here, from: -EVER, to: EVER }]);
+    expect(schedule(table, 0, to, 0, 0)).toBeNull();
+  });
 });
