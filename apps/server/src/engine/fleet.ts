@@ -1262,5 +1262,6 @@ export class Fleet {
         return error;
       }
     };
+    let blocked: { note: string; retry: number } | undefined;
   }
 }
