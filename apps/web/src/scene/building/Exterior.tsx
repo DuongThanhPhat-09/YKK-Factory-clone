@@ -1,5 +1,5 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
-import type { BuildingDef } from '@twin/shared';
+import { type BuildingDef } from '@twin/shared';
 import { Bell, DoorOpen } from 'lucide-react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
