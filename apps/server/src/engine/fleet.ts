@@ -1126,7 +1126,7 @@ export class Fleet {
       for (const step of v.steps)
         if (step.t1 >= now - 1)
           for (const c of this.crossingsOf(v, step))
-            if (c.leave + DOORS[c.door]!.holdMin >= now) this.crossings.push({ ...c, v });
+            if (Math.max(c.leave + DOORS[c.door]!.holdMin, c.gone) >= now) this.crossings.push({ ...c, v });
       const step = this.current(v);
       if (step && step.kind === 'drive' && step.t1 > now) continue;
       const b = this.bodies.get(v.id)!;
