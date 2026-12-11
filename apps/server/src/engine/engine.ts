@@ -218,4 +218,10 @@ export class SimulationEngine {
     const steps = Math.round(minutes / TICK_MIN);
     for (let i = 0; i < steps; i++) this.step();
   }
+
+  // ---------------------------------------------------------------- step
+
+  step(): void {
+    const s = this.state;
+  }
 }
