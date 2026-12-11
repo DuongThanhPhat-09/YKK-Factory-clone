@@ -320,4 +320,5 @@ export function roofParts(b: BuildingDef): Part[] {
   for (const i of range(bays + 1)) truss(k, -hw + 0.4 + (i * (w - 0.8)) / bays, d - 1, -1.5, -0.15);
   for (const i of range(7))
     k.box('paint', '#59636d', [w - 1, 0.14, 0.1], [0, -0.08, -hd + 1 + (i * (d - 2)) / 6]);
+  return k.build();
 }
