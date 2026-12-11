@@ -1010,5 +1010,52 @@ export class SimulationEngine {
         this.fault(def, 0, until, true);
       });
     const add = (mod: Modifier) => s.mods.push(mod);
+    switch (id) {
+      case 'weaving-failure':
+        breakMachines('wvg-weave');
+        break;
+      case 'dyeing-downtime':
+        breakMachines('dye-dye');
+        break;
+      case 'slider-failure':
+        breakMachines('sld-assy');
+        break;
+      case 'coil-bottleneck':
+        add({ kind: 'stageRate', stageIds: ['col-form'], factor: Number(params['ratePct']) / 100, until });
+        break;
+      case 'packing-congestion':
+        add({ kind: 'stageRate', stageIds: ['pck-pack'], factor: Number(params['ratePct']) / 100, until });
+        break;
+      case 'warehouse-delay':
+        add({
+          kind: 'crane',
+          warehouseId: String(params['warehouseId']),
+          factor: Number(params['slowdown']),
+          until,
+        });
+        break;
+      case 'transport-interruption':
+        add({ kind: 'transport', factor: Number(params['ratePct']) / 100, until });
+        break;
+      case 'demand-increase':
+        add({ kind: 'demand', factor: 1 + Number(params['demandPct']) / 100, until });
+        break;
+      case 'material-shortage': {
+        const itemId = String(params['itemId']);
+        add({ kind: 'noSupply', itemId, until });
+        const rt = s.warehouses['WH1']!;
+        rt.receiving[itemId] = 0;
+        for (const id of this.flow.f.dock[itemId]?.splice(0) ?? []) this.flow.remove(id);
+        const stored = rt.slots.flatMap((x, i) => (x?.item === itemId ? [i] : []));
+        const keep = Math.round(stored.length * (Number(params['stockPct']) / 100));
+        for (const i of stored.slice(keep)) {
+          this.flow.remove(rt.slots[i]!.batch);
+          rt.slots[i] = null;
+        }
+        break;
+      }
+      default:
+        throw new SimulationError(`Unknown scenario ${id}`, 404);
+    }
   }
 }
