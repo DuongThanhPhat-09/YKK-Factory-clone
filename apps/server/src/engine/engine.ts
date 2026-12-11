@@ -379,5 +379,15 @@ export class SimulationEngine {
     const m = this.machine(def.id);
     const starved = this.flow.starved(stage);
     let reason: string;
+    if (starved) {
+      const inputs = stage.recipes.flatMap((r) => r.inputs);
+      const scarcest = inputs.reduce((a, b) =>
+        this.state.buffers[a.buffer]! / a.perUnit <= this.state.buffers[b.buffer]! / b.perUnit ? a : b,
+      );
+      reason = `Waiting for material: ${bufferById.get(scarcest.buffer)!.name}`;
+    } else {
+      const ready = stage.recipes.find((r) => this.flow.inputLimit(r) >= BATCH_QTY[stage.id]! * MIN_BATCH)!;
+      reason = `Blocked: ${bufferById.get(ready.output)!.name} is full`;
+    }
   }
 }
