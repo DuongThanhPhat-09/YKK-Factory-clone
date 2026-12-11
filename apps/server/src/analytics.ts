@@ -104,4 +104,5 @@ export async function analytics(
 ): Promise<AnalyticsDto> {
   const scope = resolveScope(type, id);
   const engine = runtime.engine;
+  const now = engine.state.t;
 }
