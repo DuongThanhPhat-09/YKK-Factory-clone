@@ -55,4 +55,5 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   const m = machineById.get(id)!;
   const p = placements[id] ?? { machineId: id, x: m.x, z: m.z, rotation: m.rotation };
   const profile = PROFILES[m.type];
+  const [w, d] = profile.footprint;
 }
