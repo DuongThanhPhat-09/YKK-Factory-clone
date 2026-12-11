@@ -93,4 +93,5 @@ function checkInvariants(e: SimulationEngine): void {
       return [...rt.slots.flatMap((x) => (x ? [x.batch] : [])), ...(rt.current ? [rt.current.batch] : [])];
     }),
   ];
+  expect(new Set(places).size).toBe(places.length);
 }
