@@ -204,4 +204,9 @@ function Deliveries() {
     return JSON.stringify([...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8));
   });
   const data = (JSON.parse(rows) as [string, number][]).map(([name, value]) => ({ name, value }));
+  return (
+    <Card title="Deliveries to">
+      <BarList data={data} format={(v) => num(v)} />
+    </Card>
+  );
 }
