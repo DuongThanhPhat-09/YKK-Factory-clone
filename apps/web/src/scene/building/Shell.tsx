@@ -215,6 +215,7 @@ function panelTexture(): THREE.CanvasTexture {
 function doorAt(b: BuildingDef, floor: FloorDef, side: DoorDef['side']): Doorway | null {
   const d = floor.level === 1 ? DOORS.find((x) => x.buildingId === b.id && x.side === side) : undefined;
   if (!d) return null;
+  const at = side === 'south' ? b.position[0] - d.x : (d.z - b.position[1]) * (side === 'west' ? -1 : 1);
   return side === 'south' ? b.position[0] - d.x : (d.z - b.position[1]) * (side === 'west' ? -1 : 1);
 }
 
