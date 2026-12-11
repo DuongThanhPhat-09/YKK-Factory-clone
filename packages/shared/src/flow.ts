@@ -118,3 +118,4 @@ export function bufferProduct(id: string): ProductId | null {
 const itemBuffer = (item: WarehouseItemDef): string =>
   item.sink.kind === 'buffer' ? item.sink.buffer : item.source.kind === 'buffer' ? item.source.buffer : '';
 export const itemMaterial = (item: WarehouseItemDef): MaterialType => bufferMaterial.get(itemBuffer(item))!;
+export const itemProduct = (item: WarehouseItemDef): ProductId | null => bufferProduct(itemBuffer(item));
