@@ -98,8 +98,7 @@ export function loom(): MachineModel {
           b.thread(YARN, [
             [x + dx * 1.5, low ? 1.1 : 1.9, low ? -1.2 : -1.28],
             [x + dx * 1.3, low ? 1.5 : 2.06, -0.98],
-            [x + dx, low ? 1.48 : 1.64, -0.36],
-            [x + dx * 0.95, 1.5, 0.24],
+            [x + dx, WARP.y, WARP.lease],
           ]);
         }
 
