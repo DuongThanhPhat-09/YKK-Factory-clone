@@ -9,4 +9,5 @@ const item = (on: boolean) =>
 /** Everything that is not needed all the time. */
 function More({ section, on }: { section: SectionDef; on: boolean }) {
   const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
 }
