@@ -351,3 +351,5 @@ describe('door faults, interlock and sensors', () => {
 
   it('never closes on a vehicle in the doorway', () => {
     const e = fresh();
+    for (let i = 0; i < 240; i++) {
+      const before = doors(e).map((d) => d.open);
