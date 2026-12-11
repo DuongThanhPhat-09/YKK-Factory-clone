@@ -83,4 +83,8 @@ export class StatusMarkers {
   private readonly base: THREE.Matrix4[];
   private readonly shown: string[];
   private highlight: string | null = null;
+
+  constructor(private readonly items: Marked[]) {
+    const n = items.length;
+  }
 }
