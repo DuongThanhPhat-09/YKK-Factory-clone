@@ -216,8 +216,7 @@ export function liftRide(
 ): { pos: Point3; heading: number; y: number; phase: RidePhase } {
   const [p0, p1, p2, p3, p4] = path as [Point3, Point3, Point3, Point3, Point3];
   const inward = Math.atan2(p2[2] - p1[2], p2[0] - p1[0]);
-  const shut = LIFT_BOARD_MIN + LIFT_DOOR_MIN;
-  const up = shut + LIFT_MIN;
+  const ph = liftPhases(path);
   const out = up + LIFT_DOOR_MIN;
   if (t < shut) {
     const u = clamp01(t / LIFT_BOARD_MIN);
