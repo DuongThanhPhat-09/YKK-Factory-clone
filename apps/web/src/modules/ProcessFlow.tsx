@@ -64,4 +64,36 @@ function Node({
   const [status, l1, l2] = useLive(nodeState(id)).split('|') as [MachineStatus, string, string];
   const n = processNodeById.get(id)!;
   const select = useUi((s) => s.selectDepartment);
+  return (
+    <g
+      transform={`translate(${x},${y})`}
+      opacity={active ? 1 : 0.35}
+      role="button"
+      tabIndex={0}
+      aria-label={`${n.label}: ${STATUS[status].label}. Open in 3D`}
+      className="outline-none [&:focus-visible>rect]:stroke-[#00d4ff]"
+      onClick={() => select(n.departmentId)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && select(n.departmentId)}
+    >
+      <title>{`${n.label}: ${STATUS[status].label}`}</title>
+      <rect
+        width={W}
+        height={H}
+        rx={8}
+        fill="#141f33"
+        stroke={active ? color : '#2b3a55'}
+        strokeWidth={1.5}
+      />
+      <rect width={4} height={H - 16} y={8} x={6} rx={2} fill={STATUS_COLORS[status]} />
+      <text x={18} y={21} fill="#e6edf7" fontSize={12.5} fontWeight={600}>
+        {n.label}
+      </text>
+      <text x={18} y={38} fill="#9fb0c8" fontSize={11}>
+        {l1}
+      </text>
+      <text x={18} y={53} fill="#7486a2" fontSize={10.5}>
+        {status === 'RUNNING' ? l2 : STATUS[status].label}
+      </text>
+    </g>
+  );
 }
