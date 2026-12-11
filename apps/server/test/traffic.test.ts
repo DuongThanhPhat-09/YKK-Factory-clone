@@ -11,6 +11,7 @@ import {
   stopPlace,
   toWorld,
   VEHICLES,
+  type VehicleType,
   sampleTimes,
   vehicleAt,
 } from '@twin/shared';
