@@ -206,4 +206,6 @@ function queueOf(
   stage: StageDef,
 ): { length: number; capacity: number; coverMin: number } {
   const nominal = BATCH_QTY[stage.id]!;
+  // The scarcest input of each recipe decides how much work is really waiting.
+  const units = sumBy(stage.recipes, (r) => e.flow.inputLimit(r));
 }
