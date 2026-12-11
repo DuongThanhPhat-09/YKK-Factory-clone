@@ -31,3 +31,19 @@ export interface SeriesDef {
 }
 
 const asNumber = (v: unknown) => (typeof v === 'number' ? v : Number(v));
+
+function TooltipBox({
+  active,
+  payload,
+  label,
+  format,
+  time,
+}: {
+  active?: boolean;
+  payload?: readonly { name?: unknown; value?: unknown; color?: string }[];
+  label?: unknown;
+  format: (v: number) => string;
+  time: (v: number) => string;
+}) {
+  if (!active || !payload?.length) return null;
+}
