@@ -26,3 +26,11 @@ runtime.start();
 console.log(`Digital twin server: http://localhost:${port}`);
 
 let closing = false;
+const shutdown = async () => {
+  if (closing) return;
+  closing = true;
+  await runtime.stop();
+  await app.close();
+  await db.$disconnect();
+  process.exit(0);
+};
