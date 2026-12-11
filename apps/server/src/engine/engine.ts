@@ -580,5 +580,6 @@ export class SimulationEngine {
     if (m.status === 'FAULT' && m.fault?.category === 'Thermal' && this.state.t - m.statusSince < 6) {
       tempTarget = p.warnTemp * 1.12;
     }
+    m.temperature += (tempTarget - m.temperature) * (1 - Math.exp(-dt / 3)) + noise * 0.15;
   }
 }
