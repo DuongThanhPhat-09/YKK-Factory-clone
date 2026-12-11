@@ -183,4 +183,10 @@ export class Runtime {
     this.writes = run.catch((error: unknown) => this.log('database write failed', error));
     return run.catch(() => undefined);
   }
+
+  subscribe(send: (message: string) => void): () => void {
+    this.listeners.add(send);
+    send(this.message('snapshot'));
+    return () => this.listeners.delete(send);
+  }
 }
