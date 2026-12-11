@@ -50,4 +50,5 @@ function Timeline({ data }: { data: FlowSample[] }) {
     return [...count].sort((a, b) => b[1].n - a[1].n).slice(0, 6);
   }, [data]);
   if (data.length < 2) return <Empty>Collecting…</Empty>;
+  if (rows.length === 0) return <Empty>None</Empty>;
 }
