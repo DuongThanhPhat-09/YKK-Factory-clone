@@ -249,8 +249,8 @@ function DoorCard({ id }: { id: string }) {
         </Facts>
       }
       actions={
-        live.state === 'FAULT' ? (
-          <Button variant="ok" onClick={() => act('recover', `${def.name} recovered`)}>
+        faulted ? (
+          <Button variant="ok" onClick={() => act({ action: 'recover' }, `${def.name} recovered`)}>
             <RotateCw size={14} aria-hidden /> Recover
           </Button>
         ) : (
