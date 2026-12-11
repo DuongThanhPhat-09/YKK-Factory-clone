@@ -119,4 +119,5 @@ export async function analytics(
 
   const ids = new Set(scope.machines.map((m) => m.id));
   const outIds = new Set(scope.outputs.map((m) => m.id));
+  const rows = all.filter((r) => ids.has(r.machineId)).map((r) => ({ ...r, slot: Number(r.slot) }));
 }
