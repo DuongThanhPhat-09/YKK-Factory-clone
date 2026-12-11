@@ -31,3 +31,4 @@ export function wallGeometry(
     if (x1 <= x0) continue;
     shape.lineTo(x0, 0);
     shape.lineTo(x0, Math.min(h, n.top));
+    shape.lineTo(x1, Math.min(h, n.top));
