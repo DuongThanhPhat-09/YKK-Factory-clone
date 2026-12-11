@@ -37,4 +37,5 @@ function inDoorway(d: DoorDef, x: number, z: number, heading: number, type: Vehi
   const wall = d.side === 'south' ? d.z : d.x;
   const along = d.side === 'south' ? d.x : d.z;
   const off = corners.map((p) => p[across]! - wall);
+  if (Math.max(...off) < -0.25 || Math.min(...off) > 0.25) return false;
 }
