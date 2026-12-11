@@ -21,4 +21,52 @@ function rackParts(w: WarehouseDef) {
   const b = new Builder(true);
   const len = w.bays * BAY;
   const h = BASE + w.levels * LEVEL;
+  for (const side of [-1, 1]) {
+    const cx = side * RACK_X;
+    for (const i of range(w.bays + 1)) {
+      const z = -len / 2 + i * BAY;
+      for (const e of [-1, 1]) {
+        const x = cx + (e * RACK_D) / 2;
+        b.box('paint', BLUE, [0.1, h + 0.66, 0.1], [x, (h + 0.66) / 2, z]);
+        b.box('dark', '#39424d', [0.22, 0.03, 0.22], [x, 0.015, z]);
+        // upright protectors
+        b.box('paint', '#dba91b', [0.14, 0.45, 0.14], [x, 0.24, z]);
+      }
+      for (const l of range(w.levels))
+        b.box(
+          'paint',
+          BLUE,
+          [RACK_D, 0.04, 0.04],
+          [cx, BASE + l * LEVEL + 0.5, z],
+          [0, 0, l % 2 ? 0.55 : -0.55],
+        );
+    }
+    for (const l of range(w.levels)) {
+      for (const e of [-1, 1]) {
+        b.box('paint', ORANGE, [0.07, 0.13, len], [cx + (e * RACK_D) / 2, BASE + l * LEVEL - 0.09, 0]);
+        b.fine(() => {
+          for (const i of range(w.bays))
+            b.box(
+              'paint',
+              '#eef2f5',
+              [0.01, 0.07, 0.24],
+              [cx + (e * RACK_D) / 2 + e * 0.042, BASE + l * LEVEL - 0.09, -len / 2 + (i + 0.5) * BAY],
+            );
+        });
+      }
+      b.fine(() => {
+        for (const i of range(w.bays))
+          for (const dz of [-0.45, 0.45])
+            b.box(
+              'metal',
+              '#9aa5b1',
+              [RACK_D, 0.04, 0.06],
+              [cx, BASE + l * LEVEL - 0.03, -len / 2 + (i + 0.5) * BAY + dz],
+            );
+      });
+    }
+    for (const e of [-1, 1]) b.box('paint', ORANGE, [0.07, 0.1, len], [cx + (e * RACK_D) / 2, h + 0.15, 0]);
+    // mesh on the outer face keeps goods in
+    b.screen('#8f9aa6', len, h, [cx + side * (RACK_D / 2 + 0.06), h / 2 + 0.1, 0], 'x');
+  }
 }
