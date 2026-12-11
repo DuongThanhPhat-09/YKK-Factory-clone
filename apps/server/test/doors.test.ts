@@ -299,3 +299,8 @@ describe('door faults, interlock and sensors', () => {
       }
       full += passes.filter((p) => p.join() === 'approach,threshold,exit').length;
     }
+    expect(full).toBeGreaterThan(5);
+  });
+
+  it('opens again when a vehicle comes up while it is closing', () => {
+    const e = fresh();
