@@ -113,4 +113,7 @@ export async function seedStructure(db: Db): Promise<void> {
 function transportRoutes() {
   const pairs = new Map<string, { fromId: string; toId: string }>();
   const add = (fromId: string, toId: string) => pairs.set(`${fromId}>${toId}`, { fromId, toId });
+  for (const s of STAGES)
+    for (const m of MACHINES.filter((x) => x.stageId === s.id))
+      for (const r of s.recipes) for (const to of bufferUsers.get(r.output)!) add(m.id, to);
 }
