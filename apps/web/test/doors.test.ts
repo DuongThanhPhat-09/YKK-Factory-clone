@@ -53,3 +53,4 @@ describe('door frame', () => {
       // Out of the building: further from its middle than the doorway is.
       const b = buildingById.get(d.buildingId)!;
       const [ox, , oz] = doorToScene(d, 1, 0, 0);
+      const far = (x: number, z: number) => Math.hypot(x - b.position[0], z - b.position[1]);
