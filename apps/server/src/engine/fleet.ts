@@ -824,5 +824,12 @@ export class Fleet {
       delete v.next;
       this.flow.deliver(id);
     }
+    if (v.steps.at(-1)!.t1 <= now) {
+      const end = this.endOf(this.bodies.get(v.id)!, v.steps.at(-1)!);
+      v.pos = end.at;
+      v.heading = end.heading;
+      v.steps = [];
+      if (this.table) this.hold(v);
+    }
   }
 }
