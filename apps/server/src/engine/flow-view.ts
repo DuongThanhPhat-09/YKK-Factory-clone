@@ -81,3 +81,6 @@ export function batchDto(b: BatchFields): BatchDto {
     rejected: b.rejected,
   };
 }
+
+/** Minutes covered by the rolling in/out counters of the buffers. */
+const ioMinutes = (e: SimulationEngine, win: Io[]) => win.length * BUCKET_MIN + (e.state.t % BUCKET_MIN);
