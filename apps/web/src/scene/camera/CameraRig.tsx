@@ -28,4 +28,13 @@ export function CameraRig() {
   const covered = details && size.width > 1000 ? DETAILS : 0;
   const shift = useRef({ now: 0, w: 0, h: 0 });
   aspect.current = (size.width - covered) / size.height;
+  useFrame((_, dt) => {
+    const { width: w, height: h } = size;
+    const s = shift.current;
+    if (s.now === covered / 2 && s.w === w && s.h === h) return;
+    const gap = covered / 2 - s.now;
+    s.now = Math.abs(gap) < 0.5 || still() ? covered / 2 : s.now + gap * Math.min(1, dt * 10);
+    Object.assign(s, { w, h });
+    camera.setViewOffset(w, h, s.now, 0, w, h);
+  });
 }
