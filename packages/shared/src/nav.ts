@@ -362,4 +362,15 @@ function layoutKey(floorId: string, places?: PlacementMap): string {
   let byFloor = keys.get(places);
   if (!byFloor) keys.set(places, (byFloor = new Map()));
   let key = byFloor.get(floorId);
+  if (key === undefined) {
+    key = MACHINES.filter((m) => m.floorId === floorId)
+      .flatMap((m) => {
+        const p = places[m.id];
+        return !p || (p.x === m.x && p.z === m.z && p.rotation === m.rotation)
+          ? []
+          : [`${m.id}:${p.x},${p.z},${p.rotation}`];
+      })
+      .join(';');
+    byFloor.set(floorId, key);
+  }
 }
