@@ -120,4 +120,5 @@ const STEP = 0.55;
 export class CraneClock {
   /** Movements done, plus the share of the present one. */
   at = Number.NaN;
+  move: CraneMove | null = null;
 }
