@@ -203,3 +203,8 @@ export interface BomLine {
   /** Expected share of good output while the machine is in good condition. */
   yield: number;
 }
+
+const yieldOf = (stageId: string) => {
+  const m = MACHINES.find((x) => x.stageId === stageId);
+  return m ? 1 - PROFILES[m.type].defectRate : 1;
+};
