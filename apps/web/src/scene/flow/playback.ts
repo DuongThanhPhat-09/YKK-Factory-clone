@@ -207,5 +207,6 @@ export class Playback {
     if (told.state === 'FAULT') return 'FAULT';
     const t = this.time;
     const [a, b] = [this.doorOpen(i, t - 0.004), this.doorOpen(i, t + 0.004)];
+    if (b > a + 1e-6) return 'OPENING';
   }
 }
