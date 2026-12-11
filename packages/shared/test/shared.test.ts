@@ -75,4 +75,12 @@ describe('plant model', () => {
       }
     }
   });
+
+  it('keeps every route step valid, with a distinct chain stream per product', () => {
+    for (const r of DEFAULT_ROUTES) {
+      for (const s of [...r.streams.flatMap((x) => x.steps), ...r.tail])
+        expect(processNodeById.has(s)).toBe(true);
+    }
+    expect(new Set(DEFAULT_ROUTES.map((r) => r.streams[1]!.steps.join())).size).toBe(3);
+  });
 });
