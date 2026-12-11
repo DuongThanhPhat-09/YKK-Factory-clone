@@ -270,3 +270,5 @@ export const FIXTURES: Record<string, Obstacle[]> = {
     { name: 'Stairs', rect: { x0: -30, z0: 14.5, x1: -23, z1: 20 } },
   ],
 };
+
+const grow = (r: Rect, m: number): Rect => ({ x0: r.x0 - m, z0: r.z0 - m, x1: r.x1 + m, z1: r.z1 + m });
