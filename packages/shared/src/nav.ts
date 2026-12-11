@@ -1172,4 +1172,44 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     });
     start = cur;
   };
+
+  if (a.floorId !== b.floorId || a.floorId === YARD) {
+    const target = b.floorId === YARD ? 'F3' : (b.floorId.slice(0, 2) as BuildingId);
+    if (a.floorId === YARD && b.floorId === YARD) {
+      line.push([a.x, a.z], [b.x, b.z]);
+      finish(b);
+      return { legs, length: legs.reduce((n, l) => n + l.length, 0) };
+    }
+    if (a.floorId === YARD) {
+      const door = through(doorFrom(a, target));
+      const dir = door.side === 'west' ? 1 : -1;
+      const [x, z] = inside(door, dir);
+      const [wx, wz] = worldOf(`${door.buildingId}-1`, [x, z]);
+      line.push([a.x, a.z]);
+      // Onto the lane first.
+      if (door.side === 'south') {
+        if (a.z - door.z > 3) line.push([wx, Math.max(door.z + 1.5, a.z - 2)]);
+      } else if (Math.abs(a.z - wz) > 0.02 && Math.abs(a.x - door.x) > 3.5) line.push([a.x + dir * 2, wz]);
+      line.push([wx, wz]);
+      cur = { floorId: `${door.buildingId}-1`, x, z };
+    } else if (levelOf(a.floorId) > 1) ride(`${a.floorId.slice(0, 2)}-1`);
+
+    for (let i = ORDER.indexOf(cur.floorId.slice(0, 2) as BuildingId); ORDER[i] !== target;) {
+      const step = ORDER.indexOf(target) > i ? 1 : -1;
+      const [leave, enter] = step > 0 ? (['east', 'west'] as const) : (['west', 'east'] as const);
+      walk(inside(through(doorOf(ORDER[i]!, leave)), step));
+      i += step;
+      const [x, z] = inside(through(doorOf(ORDER[i]!, enter)), step);
+      cur = { floorId: `${ORDER[i]}-1`, x, z };
+      facing = step > 0 ? 0 : Math.PI;
+    }
+    if (b.floorId === YARD) {
+      const door = through(doorOf('F3', 'south'));
+      walk(inside(door, 1));
+      line.push([door.x - LANE_HALF, b.z - 2], [b.x, b.z]);
+      finish(b);
+      return { legs, length: legs.reduce((n, l) => n + l.length, 0) };
+    }
+    if (levelOf(b.floorId) > 1) ride(b.floorId);
+  }
 }
