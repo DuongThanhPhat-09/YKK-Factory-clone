@@ -251,4 +251,23 @@ function watch(e: SimulationEngine, ticks: number, perMessage = 1): number {
   const fleet = e.flow.fleet;
   fleet.clearTrails();
   let hits = 0;
+  for (let i = 0; i < ticks; i += perMessage) {
+    const before = new Map(flow(e).vehicles.map((v) => [v.id, [...v.pos, v.heading]]));
+    for (let k = 0; k < perMessage; k++) e.step();
+    const live = flowLive(e);
+    for (const t of sampleTimes(live)) {
+      const at = live.vehicles.map((v): [string, number[]] => [
+        v.id,
+        v.motion.length > 0 ? vehicleAt(v, t).slice(0, 4) : before.get(v.id)!,
+      ]);
+      for (let a = 0; a < at.length; a++)
+        for (let b = a + 1; b < at.length; b++) {
+          const [p, q] = [at[a]![1], at[b]![1]];
+          if (Math.abs(p[0]! - q[0]!) > 3.5 || Math.abs(p[2]! - q[2]!) > 3.5 || Math.abs(p[1]! - q[1]!) > 1.8)
+            continue;
+          if (overlap(at[a]!, at[b]!)) hits++;
+        }
+    }
+    fleet.clearTrails();
+  }
 }
