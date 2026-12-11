@@ -90,4 +90,15 @@ function bollards(b: Builder, points: [number, number][]): void {
 function shelf(b: Builder, x: number, z: number): void {
   for (const dx of [-1.1, 1.1])
     for (const dz of [-0.28, 0.28]) b.box('paint', '#59636f', [0.06, 2.1, 0.06], [x + dx, 1.05, z + dz]);
+  for (const i of range(4)) {
+    b.box('metal', '#aeb9c4', [2.3, 0.04, 0.66], [x, 0.15 + i * 0.6, z]);
+    if (i < 3)
+      for (const k of range(4))
+        b.body(
+          ['#2f6db0', '#c8692a', '#3c7457', '#8f9ba8'][(i + k) % 4]!,
+          [0.42, 0.26, 0.5],
+          [x - 0.8 + k * 0.53, 0.31 + i * 0.6, z],
+          0.03,
+        );
+  }
 }
