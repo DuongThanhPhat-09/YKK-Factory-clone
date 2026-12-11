@@ -1647,5 +1647,6 @@ export class Fleet {
   private run(lift: LiftRt, rides: readonly Ride[], dt: number): void {
     const now = this.clock;
     const next = rides.find((r) => r.step.t1 > now);
+    lift.vehicle = null;
   }
 }
