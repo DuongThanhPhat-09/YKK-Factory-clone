@@ -20,3 +20,4 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'ACKNOWLEDGED', label: 'Acknowledged' },
   { id: 'RESOLVED', label: 'Resolved' },
 ];
+const SEVERITY_ORDER: Record<Severity, number> = { CRITICAL: 0, WARNING: 1, INFO: 2 };
