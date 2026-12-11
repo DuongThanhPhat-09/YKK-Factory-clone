@@ -112,4 +112,5 @@ function wasteBins(b: Builder, x: number, z: number): void {
 /** Fixed equipment only. Goods are drawn from the simulation, so none stand around as decoration. */
 export function floorProps(floor: FloorDef, w: number, d: number): Part[] {
   const b = new Builder(true);
+  const [hw, hd] = [w / 2, d / 2];
 }
