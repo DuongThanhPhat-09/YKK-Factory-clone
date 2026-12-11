@@ -519,4 +519,30 @@ describe('failure, buffers and recovery', () => {
     checkInvariants(e);
     expect(flowLive(e).stats.throughput).toBeGreaterThan(0);
   });
+
+  it('runs on an empty plant without going negative, and starts once material arrives', () => {
+    const e = SimulationEngine.create(3);
+    const f = flow(e);
+    for (const b of BUFFERS) {
+      for (const id of f.lots[b.id]!) delete f.batches[id];
+      f.lots[b.id] = [];
+      e.state.buffers[b.id] = 0;
+    }
+    for (const w of WAREHOUSES) {
+      const rt = e.state.warehouses[w.id]!;
+      rt.slots.forEach((x, i) => {
+        if (x) e.flow.remove(x.batch);
+        rt.slots[i] = null;
+      });
+    }
+    e.runFor(30);
+    checkInvariants(e);
+    expect(MACHINES.filter((m) => m.stageId !== 'wh').every((m) => e.machine(m.id).tot.total === 0)).toBe(
+      true,
+    );
+    e.runFor(600);
+    checkInvariants(e);
+    expect(e.machine('WVG-01').tot.total).toBeGreaterThan(0);
+    expect(e.machine('LBL-01').tot.total).toBeGreaterThan(0);
+  });
 });
