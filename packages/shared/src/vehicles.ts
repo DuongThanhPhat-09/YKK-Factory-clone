@@ -22,3 +22,6 @@ export interface VehicleSpec {
   /** Metres per simulated minute. Chosen so that movements can be followed on screen. */
   speed: number;
 }
+
+/** Height of the deck of every vehicle, and of the stands it loads from, so that containers only slide sideways. */
+export const DECK_Y = 0.34;
