@@ -545,4 +545,15 @@ describe('failure, buffers and recovery', () => {
     expect(e.machine('WVG-01').tot.total).toBeGreaterThan(0);
     expect(e.machine('LBL-01').tot.total).toBeGreaterThan(0);
   });
+
+  it('raises no bottleneck for a stage that runs well', () => {
+    const e = steady();
+    e.runFor(60);
+    for (const b of bottlenecks(e)) {
+      expect(b.evidence.length).toBeGreaterThan(0);
+      if (b.cause === 'FAILURE')
+        expect(['FAULT', 'MAINTENANCE', 'OFFLINE']).toContain(e.machine(b.machineId).status);
+    }
+    expect(bottlenecks(e).some((b) => b.cause === 'FAILURE')).toBe(false);
+  });
 });
