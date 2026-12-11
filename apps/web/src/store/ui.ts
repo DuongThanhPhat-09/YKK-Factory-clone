@@ -59,4 +59,6 @@ interface UiStore {
   details: boolean;
   /** Selected batch. */
   batchId: string | null;
+  /** Machine the camera looks at without opening its details. */
+  focusId: string | null;
 }
