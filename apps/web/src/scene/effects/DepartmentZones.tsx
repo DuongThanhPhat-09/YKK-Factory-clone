@@ -15,4 +15,5 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const product = useUi((s) => s.route);
   const { data } = useResource<ProductRouteDto[]>('/routes');
   const route = showFlow && product ? data?.find((r) => r.id === product) : undefined;
+  const marked = useMemo(() => new Set(route ? routeDepartments(route) : []), [route]);
 }
