@@ -523,6 +523,7 @@ describe('lifts', () => {
         if (t >= ph.shut && t + dt <= ph.open) {
           expect(flat).toBe(0);
           expect(b.heading).toBe(a.heading);
+          expect(a.pos[1]).toBe(a.y);
 });
 
 describe('who carries what', () => {
