@@ -78,4 +78,5 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
   m.customProgramCacheKey = () => p.key;
   // Kept so that a clone can be patched again: three.js does not copy shader hooks.
   m.userData['patch'] = p;
+  return m;
 }
