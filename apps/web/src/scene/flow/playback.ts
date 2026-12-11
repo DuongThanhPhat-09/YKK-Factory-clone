@@ -132,4 +132,6 @@ export class Playback {
   private queue: Part[] = [];
   private at = 0;
   private latest: FlowLive | null = null;
+  /** How much faster than the simulation it played last, for those who want to know. */
+  rate = 1;
 }
