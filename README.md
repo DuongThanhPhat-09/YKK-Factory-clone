@@ -230,3 +230,13 @@ The toolbar at the bottom of the 3D view has, from the left: reset camera, top v
 Goods are coloured blue (raw), cyan (intermediate), green (finished), orange (waiting or blocked) or red (rejected) while material flow is on; hover over the colours for their meaning. These are views only. They do not change production.
 
 Machine status is always shown as an icon with a word: Running (green), Idle (yellow), Warning (orange), Fault (red), Maintenance (blue), Offline (grey).
+
+### Graphics presets
+
+| Preset | What changes |
+|---|---|
+| LOW | No shadows, simpler models and surfaces, lower resolution |
+| MEDIUM (default) | Soft shadows |
+| HIGH | Adds ambient occlusion, bloom, sharper shadows and the most detailed models |
+
+Measured on one computer (Intel integrated graphics, 1600 x 900 window, headless Edge), across the overview, every floor, live tracking and a machine close-up: LOW 98 to 137 frames per second, MEDIUM 71 to 114, HIGH 37 to 51. These were taken before vehicles, lifts and cranes were reworked; measured side by side on the overview, the weaving floor and the packing floor, the present version was 0 to 10% slower. One MEDIUM run dropped to 49 on the weaving floor. Another program was using most of the graphics processor at the time, so these are probably low. If HIGH is not smooth, use MEDIUM.
