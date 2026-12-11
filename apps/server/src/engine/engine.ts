@@ -1126,5 +1126,17 @@ export class SimulationEngine {
       downtimeMin += c.downtime;
       energyKwh += c.energy;
     }
+    const oee = aggregateOee(
+      producing.map((m) => {
+        const c = this.window(m.id);
+        return {
+          plannedMin: c.planned,
+          operatingMin: c.operating,
+          idealCycleMin: 1 / m.idealRate,
+          totalCount: c.total,
+          goodCount: c.good,
+        };
+      }),
+    );
   }
 }
