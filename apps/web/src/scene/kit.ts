@@ -489,4 +489,15 @@ export class Builder {
       );
     return this;
   }
+  /** Centrifugal pump driven by a motor along x. */
+  pump(x: number, y: number, z: number, scale = 1): this {
+    const k = scale;
+    this.motor(x - 0.4 * k, y, z, 'x', 1.15 * k, '#2f6e5a');
+    this.cyl('paint', '#2d6f9f', 0.3 * k, 0.2 * k, [x + 0.15 * k, y, z], 'x', 24);
+    this.cyl('paint', '#2d6f9f', 0.12 * k, 0.3 * k, [x + 0.32 * k, y, z], 'x', 16);
+    this.cyl('metal', '#aeb9c4', 0.18 * k, 0.04 * k, [x + 0.46 * k, y, z], 'x', 18);
+    this.cyl('paint', '#2d6f9f', 0.1 * k, 0.4 * k, [x + 0.15 * k, y + 0.3 * k, z], 'y', 14);
+    this.box('dark', '#39424d', [1.3 * k, 0.08, 0.5 * k], [x - 0.1 * k, Math.max(0.04, y - 0.3 * k), z]);
+    return this;
+  }
 }
