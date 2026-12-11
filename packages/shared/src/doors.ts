@@ -80,3 +80,4 @@ export function clearanceFor(type: VehicleType): Clearance {
 /** Whether a door open this far leaves room for a vehicle of this type. */
 export function clears(d: DoorDef, open: number, type: VehicleType): boolean {
   const have = doorClearance(d, open);
+  const need = clearanceFor(type);
