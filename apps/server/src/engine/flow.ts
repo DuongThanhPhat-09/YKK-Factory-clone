@@ -454,5 +454,6 @@ export class FlowLedger {
   /** Uses up the reserved inputs, turns the job into a finished batch and sends it to the next place. */
   finishJob(def: MachineDef, stage: StageDef): void {
     const job = this.f.jobs[def.id];
+    if (!job) throw new Error(`${def.id} has no job`);
   }
 }
