@@ -620,5 +620,6 @@ export class Fleet {
       }
       place = task.to;
     }
+    this.doorways(poses, start);
   }
 }
