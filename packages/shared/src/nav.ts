@@ -609,3 +609,4 @@ export interface PathOptions {
 }
 
 let cost = new Float64Array(0);
+let before = new Int32Array(0);
