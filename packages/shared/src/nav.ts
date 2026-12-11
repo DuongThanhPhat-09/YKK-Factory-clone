@@ -683,5 +683,14 @@ function search(
       }
     }
     out.sort((p, q) => p.far - q.far || p.id - q.id);
+    const clear = ({ id }: { id: number }) => {
+      const k = Math.ceil(Math.hypot(X(id) - x, Z(id) - z) / 0.2);
+      for (let s = 0; s <= k; s++) {
+        const px = x + ((X(id) - x) * s) / k;
+        const pz = z + ((Z(id) - z) * s) / k;
+        if (rects.some((r) => holds(r, px, pz))) return false;
+      }
+      return true;
+    };
   };
 }
