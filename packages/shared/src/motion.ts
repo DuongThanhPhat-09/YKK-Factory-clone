@@ -263,3 +263,14 @@ export function cargoAt(cargo: readonly number[], t: number, otherwise: number):
   }
   return cargo[2 * n - 1]!;
 }
+
+/** A part of a path, from `s0` to `s1` metres along it: distances along the part are those along the path less `s0`. */
+export function slicePath(path: readonly Point3[], s0: number, s1: number): Point3[] {
+  const cum = measure(path);
+  const end = (s: number): Point3 => {
+    const p = along(path, s, newSpot());
+    return [p.x, p.y, p.z];
+  };
+  const inner = path.filter((_, i) => cum[i]! > s0 + 1e-9 && cum[i]! < s1 - 1e-9);
+  return [s0 <= 0 ? path[0]! : end(s0), ...inner, s1 >= lengthOf(path) ? path.at(-1)! : end(s1)];
+}
