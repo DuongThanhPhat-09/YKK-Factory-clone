@@ -69,4 +69,5 @@ export const BUFFERS: BufferDef[] = [
   buf('pom-ready', 'Dried pellets', 'kg', 12),
   buf('vis-wip1', 'Molded stringer', 'm', 420),
   buf('vis-wip2', 'Vislon chain (uninspected)', 'm', 420),
+  buf('vis-out', 'Vislon chain (to storage)', 'm', 600, 100),
 ];
