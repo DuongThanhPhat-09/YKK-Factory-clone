@@ -23,6 +23,8 @@ export const REED_PHASE = PI / 2;
 export const NEEDLE_PHASE = PI / 2;
 /** How far each heddle frame lifts and lowers its warp ends. */
 export const SHED_AMP = 0.11;
+/** Speed of the woven tape, as the tape is drawn scrolling, and of the warp, a little more for the crimp. */
+export const TAPE_SPEED = WEB_SPEED.tape;
 /** Narrow-tape loom: warp beams at the back, heddles and reed in the middle, take-up and reels in front. */
 export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
