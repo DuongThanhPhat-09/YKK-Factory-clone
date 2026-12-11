@@ -128,4 +128,23 @@ function BatchFocus({ id }: { id: string }) {
   );
   const batch = live ?? detail?.batch ?? null;
   const group = useRef<THREE.Group>(null);
+
+  const strokes = useMemo(() => {
+    const out: Stroke[] = [];
+    const seen = new Set<string>();
+    const byId = new Map(detail?.nodes.map((n) => [n.batch.id, n]));
+    for (const l of detail?.links ?? []) {
+      const a = byId.get(l.parentId);
+      const b = byId.get(l.childId);
+      const from = a?.batch.machineId;
+      const to = b?.batch.machineId;
+      if (!a || !b || !from || !to || from === to || !machineById.has(from) || !machineById.has(to)) continue;
+      const key = `${from}>${to}`;
+      if (seen.has(key) || seen.size > 60) continue;
+      seen.add(key);
+      out.push({ path: pathOf({ from, to }, placements).path, color: b.level > 0 ? NEXT : PAST });
+    }
+    if (trip) out.push({ path: pathOf(trip, placements).path, color: '#ffffff' });
+    return out;
+  }, [detail, trip, placements]);
 }
