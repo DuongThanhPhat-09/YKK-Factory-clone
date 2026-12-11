@@ -202,5 +202,6 @@ class GoodsField {
       local.makeRotationZ(turn).setPosition(w.x, radius, w.z);
       pool.put(child.multiplyMatrices(obj.matrix, local), null);
     }
+    return obj.matrix;
   }
 }
