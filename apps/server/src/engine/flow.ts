@@ -322,5 +322,9 @@ export class FlowLedger {
       if (id && queued.has(id)) queued.set(id, queued.get(id)! + q);
     };
     for (const id of this.f.lots[buffer]!) add(this.f.batches[id]!.at, this.f.batches[id]!.qty);
+    for (const t of this.f.transports) {
+      const b = this.f.batches[t.batch]!;
+      if (b.buf === buffer) add(t.to, b.qty);
+    }
   }
 }
