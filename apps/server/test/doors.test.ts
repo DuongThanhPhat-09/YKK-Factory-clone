@@ -241,3 +241,4 @@ describe('door faults, interlock and sensors', () => {
           for (let i = 0; i < off; i++) e.step();
           e.setDoorFault(def.id, kind);
           flowLive(e);
+          e.flow.fleet.clearTrails();
