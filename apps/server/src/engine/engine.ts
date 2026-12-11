@@ -105,5 +105,31 @@ export class SimulationEngine {
 
   static create(seed = 20260105): SimulationEngine {
     const machines: Record<string, MachineRt> = {};
+    for (const m of MACHINES) {
+      const p = PROFILES[m.type];
+      const rng = hashString(m.id, seed);
+      machines[m.id] = {
+        status: 'RUNNING',
+        reason: null,
+        statusSince: 0,
+        rng,
+        health: 82 + (Math.abs(rng) % 17),
+        temperature: p.nominalTemp,
+        vibration: p.nominalVib,
+        power: p.powerRun,
+        rate: 0,
+        load: 0,
+        fault: null,
+        until: null,
+        scenarioFault: false,
+        idleKind: null,
+        taskId: null,
+        lastMaintenance: -((Math.abs(rng) % 28) + 2) * DAY_MIN,
+        cur: newCounters(),
+        win: [],
+        day: newCounters(),
+        tot: newCounters(),
+      };
+    }
   }
 }
