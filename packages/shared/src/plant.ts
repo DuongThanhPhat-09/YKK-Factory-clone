@@ -161,4 +161,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Metal element processing and chain assembly.',
   },
+  {
+    id: 'PCK',
+    name: 'Packing',
+    short: 'Packing',
+    buildingId: 'F3',
+    floorId: 'F3-1',
+    color: '#338ced',
+    zone: { x0: -4, z0: -19, x1: 17.5, z1: 9 },
+    unit: 'pcs',
+    outputStage: 'pck-label',
+    source: 'reference',
+    description: 'Final assembly and finishing, sorting, packing and labelling.',
+  },
 ];
