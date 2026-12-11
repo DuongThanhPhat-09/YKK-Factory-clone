@@ -27,4 +27,10 @@ const doors = (e: SimulationEngine) => e.state.flow.doors!;
 function inDoorway(d: DoorDef, x: number, z: number, heading: number, type: VehicleType): boolean {
   const [L, W] = VEHICLES[type].size;
   const [c, s] = [Math.cos(heading), Math.sin(heading)];
+  const corners = [
+    [L / 2, W / 2],
+    [L / 2, -W / 2],
+    [-L / 2, W / 2],
+    [-L / 2, -W / 2],
+  ].map(([a, b]) => [x + a! * c - b! * s, z + a! * s + b! * c] as const);
 }
