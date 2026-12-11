@@ -236,4 +236,75 @@ export function loom(): MachineModel {
 /** Spool rack that feeds prepared yarn to the looms. */
 export function yarnCreel(): MachineModel {
   const spools = range(9).flatMap((c) => [0.62, 1.4, 2.18, 2.9].map((y): V3 => [0, y, -3.8 + c * 0.85]));
+  return {
+    beacon: [1.2, 3.5, 3.95],
+    fixed: build((b) => {
+      const frame = '#2a5f9c';
+      for (const z of [-4.1, -2.05, 0, 2.05, 3.45]) {
+        for (const x of [-0.95, 0.95]) {
+          b.box('paint', frame, [0.1, 3.25, 0.1], [x, 1.62, z]);
+          b.box('dark', '#39424d', [0.24, 0.03, 0.24], [x, 0.015, z]);
+        }
+        b.box('paint', frame, [1.9, 0.08, 0.08], [0, 3.22, z]);
+      }
+      for (const x of [-0.95, 0.95])
+        for (const y of [0.25, 0.62, 1.4, 2.18, 2.9, 3.22])
+          b.box('paint', frame, [0.06, 0.06, 7.65], [x, y, -0.33]);
+      // yarns leave each spool for the guide board, then bundle into the collector head
+      const board = 3.65;
+      for (const x of [-1.05, 1.05]) b.box('metal', STEEL, [0.08, 2.9, 0.1], [x, 1.45, board]);
+      for (const i of range(5)) b.box('metal', STEEL, [2.1, 0.05, 0.05], [0, 0.65 + i * 0.5, board]);
+      spools.forEach(([, y, z], i) => {
+        for (const s of [-1, 1])
+          b.thread(YARNS[i % 4]!, [
+            [s * 0.75, y + 0.2, z],
+            [s * 1.12, y + 0.08, z + 0.4],
+            [s * (1.0 - (i % 4) * 0.12), 0.75 + (i % 9) * 0.22, board],
+          ]);
+      });
+      b.fine(() =>
+        range(48).forEach((i) =>
+          b.ring('metal', '#eef2f5', 0.03, 0.01, [
+            -0.95 + (i % 12) * 0.172,
+            0.68 + Math.floor(i / 12) * 0.5,
+            board + 0.03,
+          ]),
+        ),
+      );
+      range(24).forEach((i) =>
+        b.thread(YARNS[i % 4]!, [
+          [-0.9 + (i % 12) * 0.16, 0.68 + (i % 4) * 0.5, board + 0.03],
+          [-0.15 + (i % 12) * 0.027, 1.36, 4.02],
+        ]),
+      );
+      b.body(PAINT.white, [1.0, 1.2, 0.36], [0, 0.62, 3.98], 0.06);
+      b.body(PAINT.teal, [1.04, 0.12, 0.4], [0, 1.2, 3.98], 0.03);
+      b.panel(-1.15, 3.9, -0.2);
+      b.hazard([1.0, 0.06, 0.02], [0, 0.3, 4.17]);
+    }),
+    moving: [
+      moving(
+        spools,
+        { kind: 'spin', axis: 'x', speed: 1.7 },
+        (b) => {
+          b.cyl('metal', '#7f8b98', 0.025, 1.85, [0, 0, 0], 'x', 8);
+          for (const [i, x] of [-0.58, 0, 0.58].entries())
+            b.reel(YARNS[i]!, 0.27, 0.42, [x, 0, 0], 'x', '#5f6b79');
+        },
+        { jitter: 0.5 },
+      ),
+      moving(
+        [
+          [-0.22, 1.32, 4.02],
+          [0.22, 1.32, 4.02],
+        ],
+        { kind: 'spin', axis: 'y', speed: 6 },
+        (b) => {
+          b.cyl('metal', CHROME, 0.1, 0.12, [0, 0, 0], 'y', 16);
+          b.box('dark', IRON, [0.2, 0.125, 0.03], [0, 0, 0]);
+        },
+      ),
+    ],
+    flows: [],
+  };
 }
