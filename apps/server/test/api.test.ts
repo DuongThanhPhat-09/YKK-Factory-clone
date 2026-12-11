@@ -370,4 +370,11 @@ describe('simulation control', () => {
     expect(b.data.flow.batches.length).toBeGreaterThan(50);
     expect(b.data.flow.transports.every((t) => t.progress >= 0 && t.progress <= 1)).toBe(true);
   });
+
+  it('pauses, resumes and changes speed', async () => {
+    expect(await call('POST', '/api/simulation', { action: 'pause' })).toMatchObject({ running: false });
+    expect(await call('POST', '/api/simulation', { action: 'resume' })).toMatchObject({ running: true });
+    expect(await call('POST', '/api/simulation', { action: 'speed', speed: 5 })).toMatchObject({ speed: 5 });
+    await call('POST', '/api/simulation', { action: 'speed', speed: 50 }, 400);
+  });
 });
