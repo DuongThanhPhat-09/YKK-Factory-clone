@@ -79,3 +79,19 @@ CREATE TABLE "SensorReading" (
     "power" REAL NOT NULL,
     CONSTRAINT "SensorReading_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "ProductionRecord" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "machineId" TEXT NOT NULL,
+    "simMinute" REAL NOT NULL,
+    "plannedMin" REAL NOT NULL,
+    "operatingMin" REAL NOT NULL,
+    "downtimeMin" REAL NOT NULL,
+    "idleMin" REAL NOT NULL,
+    "idealCycleMin" REAL NOT NULL,
+    "totalCount" REAL NOT NULL,
+    "goodCount" REAL NOT NULL,
+    "energyKwh" REAL NOT NULL,
+    CONSTRAINT "ProductionRecord_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
