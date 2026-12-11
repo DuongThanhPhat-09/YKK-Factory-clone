@@ -141,5 +141,12 @@ export class MachineBatch {
 
   private mesh(p: Part, count: number, dynamic: boolean): THREE.InstancedMesh {
     let geometry = p.geometry;
+    if (isWeb(p.surface) && !dynamic) {
+      // Webs scroll with the machine, which takes one extra value per instance.
+      geometry = p.geometry.clone();
+      geometry.setAttribute('aScroll', this.scroll);
+      this.ownGeometry.push(geometry);
+      this.hasWeb = true;
+    }
   }
 }
