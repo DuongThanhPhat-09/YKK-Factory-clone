@@ -565,3 +565,13 @@ export type BalanceFlag =
   | 'EXCESS_WIP'
   /** An input runs out soon, or already has. */
   | 'SHORTAGE';
+
+export interface BalanceInput {
+  buffer: string;
+  name: string;
+  unit: string;
+  level: number;
+  inRate: number;
+  outRate: number;
+  shortageMin: number | null;
+}
