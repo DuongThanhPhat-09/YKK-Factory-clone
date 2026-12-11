@@ -334,4 +334,19 @@ describe('transport', () => {
     expect(done).toHaveLength(1);
     expect(done[0]!.machineId).toBe(tr.to);
   });
+
+  it('is delivered once, however often delivery is asked for', () => {
+    const e = steady();
+    until(e, () => !(flow(e).transports.length === 0));
+    const tr = flow(e).transports[0]!;
+    e.flow.deliver(tr.id); // still on the way
+    expect(flow(e).transports).toContain(tr);
+    const buffer = flow(e).batches[tr.batch]!.buf;
+    until(e, () => !flow(e).transports.includes(tr));
+    const level = buffer ? e.state.buffers[buffer] : 0;
+    e.flow.deliver(tr.id);
+    e.flow.deliver('TR-999999');
+    expect(buffer ? e.state.buffers[buffer] : 0).toBe(level);
+    checkInvariants(e);
+  });
 });
