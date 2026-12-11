@@ -18,3 +18,22 @@ export interface ScenarioDef {
   departmentId: string;
   params: ScenarioParam[];
 }
+
+const num = (
+  key: string,
+  label: string,
+  min: number,
+  max: number,
+  step: number,
+  unit: string,
+  def: number,
+): ScenarioParam => ({
+  key,
+  label,
+  kind: 'number',
+  min,
+  max,
+  step,
+  unit,
+  default: def,
+});
