@@ -188,3 +188,6 @@ function crownGeometry(detail: number, count = 5): THREE.BufferGeometry {
   lobes.forEach((g) => g.dispose());
   return merged;
 }
+
+/** Where lamps reach the ground at night: x, z, radius. */
+const POOLS: [number, number, number][] = [];
