@@ -37,3 +37,10 @@ export const placeOf = (id: string, places?: PlacementMap): MachinePlacement => 
   return places?.[id] ?? { machineId: id, x: m.x, z: m.z, rotation: m.rotation };
 };
 const isStore = (id: string) => machineById.get(id)!.type === 'asrs';
+
+/** Stands in front of a machine: one for output, the rest for input. */
+export function standCount(id: string): number {
+  if (isStore(id)) return 4;
+  const w = PROFILES[machineById.get(id)!.type].footprint[0];
+  return Math.min(6, Math.max(4, Math.floor((w + 1.4) / STAND.pitch)));
+}
