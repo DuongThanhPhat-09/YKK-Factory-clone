@@ -1141,5 +1141,20 @@ export class SimulationEngine {
     const ids = new Set(machines.map((m) => m.id));
     const depts = new Set(machines.map((m) => m.departmentId));
     const busy = machines.filter((m) => ['RUNNING', 'WARNING'].includes(this.machine(m.id).status)).length;
+    return {
+      unit: dept?.unit ?? outputs[0]?.unit ?? '',
+      rate,
+      output,
+      target,
+      achievement: safeDiv(output, target),
+      ...oee,
+      defectRate: oee.quality > 0 ? 1 - oee.quality : 0,
+      downtimeMin,
+      energyKwh,
+      utilization: safeDiv(busy, machines.length),
+      activeAlarms: Object.values(this.state.alarms).filter((a) =>
+        a.machineId ? ids.has(a.machineId) : depts.has(a.departmentId),
+      ).length,
+    };
   }
 }
