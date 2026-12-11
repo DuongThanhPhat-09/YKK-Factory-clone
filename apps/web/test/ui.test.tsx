@@ -47,3 +47,4 @@ const pristine = useUi.getState();
 const publish = () =>
   act(() => useLive.setState({ live: engine.live({ running: true, speed: 1 }, 10), connection: 'open' }));
 const ui = () => useUi.getState();
+const settle = () => act(async () => void (await new Promise((r) => setTimeout(r, 30))));
