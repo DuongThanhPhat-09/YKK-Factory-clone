@@ -166,4 +166,8 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
 
 function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
   const lod = useLod();
+  const res = useMemo(() => {
+    const parts = withLod(lod, () => roofParts(b));
+    return { parts, set: fadeSet(parts, []) };
+  }, [b, lod]);
 }
