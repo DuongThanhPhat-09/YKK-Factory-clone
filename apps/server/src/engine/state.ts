@@ -192,3 +192,5 @@ export interface TripRt {
   vehicle: string | null;
   state: 'WAITING' | 'ASSIGNED' | 'LOADED' | 'DONE';
 }
+
+export type Goal = 'SOURCE' | 'DEST' | 'HOME';
