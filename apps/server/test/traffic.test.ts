@@ -250,4 +250,5 @@ function overlap(a: [string, number[]], b: [string, number[]]): boolean {
 function watch(e: SimulationEngine, ticks: number, perMessage = 1): number {
   const fleet = e.flow.fleet;
   fleet.clearTrails();
+  let hits = 0;
 }
