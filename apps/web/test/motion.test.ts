@@ -42,3 +42,6 @@ interface Press {
   part: MovingPart;
   motion: PressMotion;
 }
+const presses: Press[] = models.flatMap(({ type, model }) =>
+  model.moving.flatMap((part) => (part.motion.kind === 'press' ? [{ type, part, motion: part.motion }] : [])),
+);
