@@ -74,4 +74,20 @@ describe('doors as shown', () => {
       machines: {},
       transports: [],
     }) as unknown as FlowLive;
+
+  it('open and close as the server says, at the time shown, and say so', () => {
+    const pb = new Playback();
+    pb.receive(message(0, 0.25, [door('CLOSED', [], 0)]), 0);
+    pb.receive(message(0.25, 0.5, [door('OPEN', [0.25, 0, 0.35, 1, 0.5, 1], 1)]), 0);
+    pb.receive(message(0.5, 0.75, [door('CLOSED', [0.5, 1, 0.6, 1, 0.7, 0, 0.75, 0], 0)]), 0);
+    const seen: string[] = [];
+    for (let k = 0; k < 120; k++) {
+      pb.tick(0, 0.0125, true);
+      const s = pb.doorState(0)!;
+      if (seen.at(-1) !== s) seen.push(s);
+      expect(pb.doorOpen(0)).toBeGreaterThanOrEqual(0);
+      expect(pb.doorOpen(0)).toBeLessThanOrEqual(1);
+    }
+    expect(seen).toEqual(['OPENING', 'OPEN', 'CLOSING', 'CLOSED']);
+  });
 });
