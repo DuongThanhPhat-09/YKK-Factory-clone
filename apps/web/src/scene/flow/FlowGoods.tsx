@@ -70,4 +70,5 @@ function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[
     );
     out = [...parts.filter((p) => !same.includes(p)), { surface: 'paint', geometry }];
   }
+  simple.set(parts, out);
 }
