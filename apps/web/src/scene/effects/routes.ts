@@ -82,4 +82,5 @@ export function floorPath(a: Rect, b: Rect, others: readonly Rect[] = []): [numb
       if (cost < best.cost) best = { cost, path };
     }
   }
+  if (best.path.length > 1) return best.path;
 }
