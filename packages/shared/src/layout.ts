@@ -32,4 +32,9 @@ export const rectsOverlap = (a: Rect, b: Rect): boolean =>
 
 export function validateLayout(placements: readonly MachinePlacement[]): LayoutIssue[] {
   const issues: LayoutIssue[] = [];
+  const items = placements.map((p) => {
+    const m = machineById.get(p.machineId);
+    if (!m) throw new Error(`Unknown machine ${p.machineId}`);
+    return { m, rect: footprintRect(p) };
+  });
 }
