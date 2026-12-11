@@ -418,4 +418,5 @@ export interface VehicleLive {
   /** Containers on board over that time: t, n, t, n, ... between which the number changes evenly. Empty if it did not change. */
   cargo: number[];
   goal: 'SOURCE' | 'DEST' | 'HOME' | null;
+  from: string | null;
 }
