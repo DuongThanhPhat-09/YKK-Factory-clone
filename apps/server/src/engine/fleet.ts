@@ -1898,5 +1898,7 @@ export class Fleet {
         t1: round4(step.t1),
       };
     if (step.kind === 'work') return { kind: 'rest', at: point(step.at), heading: round4(step.heading) };
+    // Only the knots that matter between these times, and the part of the way they cover, with room for the axles.
+    const { knots } = step;
   }
 }
