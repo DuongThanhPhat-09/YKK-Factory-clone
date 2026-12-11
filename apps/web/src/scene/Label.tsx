@@ -67,4 +67,16 @@ export function Label({
     },
     [id],
   );
+
+  useFrame(({ camera, size }) => {
+    if (!anchor.current) return;
+    camera.updateMatrixWorld();
+    anchor.current.getWorldPosition(v).project(camera);
+    let spot = spots.get(id);
+    if (!spot) spots.set(id, (spot = { x: 0, y: 0, depth: 0, inView: false }));
+    spot.inView = v.z <= 1;
+    spot.x = ((v.x + 1) / 2) * size.width;
+    spot.y = ((1 - v.y) / 2) * size.height;
+    spot.depth = v.z;
+  });
 }
