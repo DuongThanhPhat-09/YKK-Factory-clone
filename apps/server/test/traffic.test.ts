@@ -526,6 +526,9 @@ describe('lifts', () => {
           expect(a.pos[1]).toBe(a.y);
           expect(a.phase).toBe('MOVING');
         }
+        // It turns round only once the platform has stopped and the gate is open.
+        if (Math.abs(Math.atan2(Math.sin(b.heading - a.heading), Math.cos(b.heading - a.heading))) > 1e-9)
+          expect(t < ph.board || t + dt > ph.open).toBe(true);
 });
 
 describe('who carries what', () => {
