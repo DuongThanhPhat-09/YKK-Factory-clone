@@ -37,3 +37,6 @@ export const useLive = create<LiveStore>((set) => ({
 /** Non-reactive status lookup for animation loops. */
 export const statusOf = (id: string): MachineStatus =>
   useLive.getState().live?.machines[id]?.status ?? 'OFFLINE';
+/** Whether the machine is working on a production job. */
+export const processing = (id: string): boolean =>
+  useLive.getState().live?.flow.machines[id]?.state === 'PROCESSING';
