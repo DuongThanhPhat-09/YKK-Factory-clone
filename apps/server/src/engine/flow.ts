@@ -543,5 +543,6 @@ export class FlowLedger {
     this.move(batch, 'IN_TRANSIT', { at: from, dest: to, slot: null });
     this.log('TRANSPORT_STARTED', { machineId: from, batch, note: `to ${to}` });
     this.saveTransport(tr, batch, null);
+    return tr;
   }
 }
