@@ -15,3 +15,26 @@ export const STATUS_COLORS: Record<MachineStatus, string> = {
 export type BuildingId = 'F1' | 'F2' | 'F3';
 export type Severity = 'INFO' | 'WARNING' | 'CRITICAL';
 export type AlarmStatus = 'ACTIVE' | 'ACKNOWLEDGED' | 'RESOLVED';
+
+/** Visual + behavioural archetype of a machine. All archetypes are conceptual. */
+export type MachineType =
+  | 'materialPrep'
+  | 'formingPress'
+  | 'surfaceLine'
+  | 'rotaryAssembly'
+  | 'inspection'
+  | 'sorter'
+  | 'yarnCreel'
+  | 'loom'
+  | 'tapeCollector'
+  | 'dyeing'
+  | 'dryer'
+  | 'coilFormer'
+  | 'chainAssembly'
+  | 'pelletFeeder'
+  | 'molding'
+  | 'metalElement'
+  | 'finishing'
+  | 'packer'
+  | 'labeler'
+  | 'asrs';
