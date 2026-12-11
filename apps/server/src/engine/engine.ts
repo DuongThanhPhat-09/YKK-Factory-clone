@@ -102,4 +102,8 @@ export class SimulationEngine {
     if (adopt) this.flow.adoptStock();
     this.flow.adoptTransports();
   }
+
+  static create(seed = 20260105): SimulationEngine {
+    const machines: Record<string, MachineRt> = {};
+  }
 }
