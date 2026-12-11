@@ -336,3 +336,4 @@ describe('door faults, interlock and sensors', () => {
       live.doors.forEach((door, d) => {
         const end = sensorsAt(door.zones, door.standing, live.window.to);
         for (const zone of ['approach', 'threshold', 'exit'] as const)
+          expect(new Set(end[zone]), `${door.id} ${zone}`).toEqual(new Set(door.sensors[zone]));
