@@ -51,6 +51,7 @@ function DoorRows() {
         <tbody>
           {DOORS.map((d, i) => {
             const open = openOf(i, d.id);
+            const c = doorClearance(d, open);
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
