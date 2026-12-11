@@ -68,4 +68,5 @@ function Fade({
   children: ReactNode;
 }) {
   const ref = useRef<THREE.Group>(null);
+  const k = useRef(show ? 1 : 0);
 }
