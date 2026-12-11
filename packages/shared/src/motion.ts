@@ -107,4 +107,5 @@ export function pose(path: readonly Point3[], s: number, axle: number, out: Spot
   const heading = out.heading;
   beyond(path, s + axle, front);
   beyond(path, s - axle, out);
+  const dx = front.x - out.x;
 }
