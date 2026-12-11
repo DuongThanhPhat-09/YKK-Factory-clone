@@ -69,3 +69,8 @@ export function BatchStatusBadge({ status }: { status: BatchStatus }) {
     </span>
   );
 }
+
+/** A batch id that opens the batch. */
+export function BatchChip({ id, material }: { id: string; material?: MaterialType | undefined }) {
+  const select = useUi((s) => s.selectBatch);
+}
