@@ -405,3 +405,21 @@ describe('transport', () => {
     }
   });
 });
+
+describe('quality', () => {
+  it('keeps rejects out of the flow', () => {
+    const e = fresh();
+    e.drainEvents();
+    e.runFor(240);
+    const ev = e.drainEvents();
+    const bad = [...ev.batches.values()].filter((b) => b.status === 'REJECTED');
+    expect(bad.length).toBeGreaterThan(10);
+    const parents = new Set(ev.links.map((l) => l.parentId));
+    for (const b of bad) expect(parents.has(b.id), b.id).toBe(false);
+    expect(batches(e).filter((b) => b.status === 'REJECTED').length).toBeLessThan(60);
+    for (const q of ev.quality) {
+      expect(q.good + q.rejected).toBeCloseTo(q.inspected);
+      expect(q.defectRate).toBeCloseTo(q.rejected / q.inspected);
+    }
+  });
+});
