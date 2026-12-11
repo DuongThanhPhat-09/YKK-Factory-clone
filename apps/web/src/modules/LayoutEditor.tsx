@@ -31,4 +31,5 @@ export default function LayoutEditor() {
   const [edits, setEdits] = useState<Placements>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const svg = useRef<SVGSVGElement>(null);
 }
