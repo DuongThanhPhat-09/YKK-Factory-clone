@@ -81,4 +81,5 @@ class Pool {
   readonly meshes: THREE.InstancedMesh[];
   private n = 0;
   private fixed = 0;
+  private dirty = true;
 }
