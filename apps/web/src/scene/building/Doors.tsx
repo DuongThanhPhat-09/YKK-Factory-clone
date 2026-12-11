@@ -74,6 +74,7 @@ const groundAt = (x: number) => (x <= 0 ? 0 : x < RAMP_LENGTH ? -(FLOOR_Y * x) /
 /** Jambs with hazard stripes, the lintel over the opening, the hatched threshold and the detection lines. */
 function structuralFrame(b: Builder, d: DoorDef): void {
   const H = d.height;
+  const top = H;
   const top = BASE + H;
   // steel jambs, with hazard stripes facing out
   for (const s of [-1, 1]) {
