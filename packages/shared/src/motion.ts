@@ -125,4 +125,9 @@ export function distanceAt(knots: readonly Knot[], t: number): number {
   if (t >= knots[n - 1]![0]) return knots[n - 1]![1];
   let lo = 1;
   let hi = n - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (knots[mid]![0] < t) lo = mid + 1;
+    else hi = mid;
+  }
 }
