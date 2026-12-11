@@ -248,4 +248,5 @@ export interface WarehouseLive {
     /** Counts movements, so that each can be told from the next. */
     move: number;
   };
+  recent: MovementDto[];
 }
