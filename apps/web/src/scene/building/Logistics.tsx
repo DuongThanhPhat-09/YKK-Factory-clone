@@ -23,3 +23,8 @@ import { Builder, type Part, range } from '../kit';
 import { Parts } from '../Parts';
 
 export const LANE_ROOF = 4.6;
+
+/** Ramps and the covered lane between the buildings. Conceptual: no real site is laid out like this. */
+export function yardParts(): Part[] {
+  const b = new Builder();
+}
