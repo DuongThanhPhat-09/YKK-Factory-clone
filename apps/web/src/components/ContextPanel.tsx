@@ -226,6 +226,7 @@ function DoorCard({ id }: { id: string }) {
   const drawn = useDrawnDoor(i, live);
   const [choosing, setChoosing] = useState(false);
   if (!live) return null;
+  const act = (body: { action: 'fault' | 'recover'; fault?: DoorFault }, done: string) =>
   const act = (action: 'fault' | 'recover', done: string) =>
     void command(() => api(`/doors/${id}/actions`, { method: 'POST', body: { action } }), done);
   return (
