@@ -19,3 +19,14 @@ export const AISLE: Record<string, { z: number; x0: number; x1: number }> = {
 };
 
 const FONT = '"Inter Variable", Arial, sans-serif';
+
+/** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
+export function floorTexture(
+  floor: FloorDef,
+  w: number,
+  d: number,
+  placements: Record<string, MachinePlacement>,
+  maxWidth: number,
+): THREE.CanvasTexture {
+  const S = maxWidth / w;
+}
