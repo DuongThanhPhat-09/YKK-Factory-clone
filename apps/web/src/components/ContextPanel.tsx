@@ -192,4 +192,50 @@ function DoorCard({ id }: { id: string }) {
   if (!live) return null;
   const act = (action: 'fault' | 'recover', done: string) =>
     void command(() => api(`/doors/${id}/actions`, { method: 'POST', body: { action } }), done);
+  return (
+    <Frame
+      id={def.id}
+      name={def.name}
+      badge={<DoorBadge state={live.state} />}
+      onClose={() => select(null)}
+      facts={
+        <Facts>
+          <Fact label="Building" value={def.buildingId} />
+          <div className="col-span-2">
+            <Fact label="Connects" value={<span title={def.connects}>{def.connects}</span>} />
+          </div>
+        </Facts>
+      }
+      actions={
+        live.state === 'FAULT' ? (
+          <Button variant="ok" onClick={() => act('recover', `${def.name} recovered`)}>
+            <RotateCw size={14} aria-hidden /> Recover
+          </Button>
+        ) : (
+          <Button
+            title="Simulated: only the simulated factory is affected"
+            onClick={() => act('fault', `${def.name}: simulated fault`)}
+          >
+            <OctagonAlert size={14} aria-hidden /> Simulate fault
+          </Button>
+        )
+      }
+      details={
+        <dl className="grid grid-cols-2 gap-3 overflow-auto p-3 text-xs">
+          <Fact label="Type" value={KIND[def.kind]} />
+          <Fact label="Opening" value={`${Math.round(live.open * 100)} %`} />
+          <Fact label="Opens in" value={`${Math.round(def.openMin * 60)} s`} />
+          <Fact label="Closes in" value={`${Math.round(def.closeMin * 60)} s`} />
+          <Fact label="Stays open" value={`${Math.round(def.holdMin * 60)} s`} />
+          <Fact label="Through, last hour" value={live.passes} />
+          <Fact label="Waiting" value={live.queue} tone={live.queue > 0 ? 'warn' : undefined} />
+          <Fact label="Vehicle" value={live.vehicleId ?? '–'} />
+          <p className="col-span-2 text-[11px] text-ink-3">
+            Simulated door. A fault stops it where it is: vehicles stop short and wait or take another way,
+            and one already too close to stop goes through first.
+          </p>
+        </dl>
+      }
+    />
+  );
 }
