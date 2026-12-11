@@ -214,3 +214,20 @@ export const DEPARTMENTS: DepartmentDef[] = [
     description: 'Conceptual moulded-plastic zipper chain line.',
   },
 ];
+
+export const LINES: LineDef[] = [
+  { id: 'L-SLD-A', name: 'Slider Line A', departmentId: 'SLD' },
+  { id: 'L-WH1', name: 'ASRS 1', departmentId: 'WH1' },
+  { id: 'L-WVG-A', name: 'Weaving Line A', departmentId: 'WVG' },
+  { id: 'L-WVG-B', name: 'Weaving Line B', departmentId: 'WVG' },
+  { id: 'L-WVG-C', name: 'Yarn & Tape Handling', departmentId: 'WVG' },
+  { id: 'L-DYE-A', name: 'Dyeing Line A', departmentId: 'DYE' },
+  { id: 'L-DYE-B', name: 'Drying & Inspection', departmentId: 'DYE' },
+  { id: 'L-WH2', name: 'ASRS 2', departmentId: 'WH2' },
+  { id: 'L-COL-1', name: 'Coil Line 1', departmentId: 'COL1' },
+  { id: 'L-MET-1', name: 'Metal Line 1', departmentId: 'MET' },
+  { id: 'L-PCK-1', name: 'Packing Line 1', departmentId: 'PCK' },
+  { id: 'L-WH3', name: 'ASRS 3', departmentId: 'WH3' },
+  { id: 'L-COL-2', name: 'Coil Line 2', departmentId: 'COL2' },
+  { id: 'L-VIS-1', name: 'Vislon Line 1', departmentId: 'VIS' },
+];
