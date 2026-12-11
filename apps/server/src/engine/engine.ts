@@ -181,4 +181,9 @@ export class SimulationEngine {
   static fromState(state: EngineState): SimulationEngine {
     return new SimulationEngine(state);
   }
+
+  /** A copy. Copies for what-if runs need not record the material flow. */
+  clone(record = true): SimulationEngine {
+    return new SimulationEngine(structuredClone(this.state), record);
+  }
 }
