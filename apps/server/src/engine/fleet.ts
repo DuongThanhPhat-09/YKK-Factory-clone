@@ -1048,4 +1048,9 @@ export class Fleet {
       p.areas.push(...extra);
     });
   }
+
+  /** Where a step takes a vehicle through doors. */
+  private crossingsOf(v: VehicleRt, step: StepRt): Crossing[] {
+    let out = this.crossed.get(step);
+  }
 }
