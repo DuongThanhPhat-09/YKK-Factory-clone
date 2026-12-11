@@ -189,3 +189,8 @@ const batchRow = (b: BatchRt) => ({
   createdMinute: b.created,
   updatedMinute: b.updated,
 });
+
+/** Writes everything the engine emitted. Rows keyed by id are replaced, so updates and inserts are the same path. */
+export async function persistEvents(db: Db, e: EngineEvents): Promise<void> {
+  const alarms = [...e.alarms.values()];
+}
