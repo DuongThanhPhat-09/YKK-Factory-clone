@@ -1285,5 +1285,18 @@ export class Fleet {
     }
     if (!steps) return null;
     const found = steps;
+    const make = () => {
+      if (lost && v.trip) {
+        const tr = this.transport(v);
+        this.flow.blockTransport(tr, lost.message);
+        if (!loaded) {
+          // Somebody else may collect it once there is a way.
+          this.trip(v).state = 'WAITING';
+          this.trip(v).vehicle = null;
+          tr.retry = Math.floor(this.s.t) + 1;
+          v.trip = null;
+        }
+      }
+    };
   }
 }
