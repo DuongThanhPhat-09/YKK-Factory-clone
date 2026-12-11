@@ -227,3 +227,15 @@ const tank = (x: number, z: number, r: number): Obstacle => ({
   name: 'Tank',
   rect: { x0: x - r - 0.1, z0: z - r - 0.1, x1: x + r + 0.1, z1: z + r + 0.75 },
 });
+
+/** Fixed equipment other than machines. The scene draws it at the same coordinates. */
+export const FIXTURES: Record<string, Obstacle[]> = {
+  'F1-1': [
+    at('Drums', -23.8, 9.5, 2.1, 0.4),
+    bench(0, 9),
+    bench(4, 9),
+    at('Shelf', 7.6, 8.8, 1.2, 0.4),
+    at('Waste bins', -17.35, 9.4, 1.0, 0.4),
+    ...bollards(11.3, [-10, -4, 2, 8]),
+  ],
+};
