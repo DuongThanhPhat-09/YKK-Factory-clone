@@ -123,4 +123,5 @@ export const itemProduct = (item: WarehouseItemDef): ProductId | null => bufferP
 /** Output quantity of one production job, in the output unit of the stage. */
 export const BATCH_QTY: Record<string, number> = {
   'wvg-yarn': 15,
+  'wvg-weave': 150,
 };
