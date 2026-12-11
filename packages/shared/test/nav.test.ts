@@ -296,4 +296,13 @@ describe('routes', () => {
         }
       }
   });
+
+  it('have no way through a door that is out of service', () => {
+    const from = stopPlace('WVG-01', 'out');
+    const to = stopPlace('PCK-01', 'in');
+    expect(() => planRoute(from, to, undefined, { closed: ['F2-E'] })).toThrow(
+      `${doorById.get('F2-E')!.name} is out of service`,
+    );
+    expect(planRoute(from, to).legs.length).toBeGreaterThan(0);
+  });
 });
