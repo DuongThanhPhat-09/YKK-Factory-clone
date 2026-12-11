@@ -250,3 +250,18 @@ model ProcessStage {
 }
 
 /// One input of one output. Ratios are fictional.
+model BillOfMaterials {
+  id           String  @id
+  stageId      String
+  productId    String?
+  inputType    String
+  inputBuffer  String
+  inputUnit    String
+  perUnit      Float
+  outputType   String
+  outputBuffer String
+  outputUnit   String
+  yield        Float
+}
+
+/// Conceptual transport between machines. Not a real route.
