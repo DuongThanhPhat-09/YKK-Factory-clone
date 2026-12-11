@@ -53,3 +53,11 @@ export const newPose = (): CranePose => ({
   carrying: false,
   placed: false,
 });
+
+/**
+ * Crane and pallet at share `p` of a movement. A pure function of the two: the crane travels with the forks drawn in,
+ * reaches under the pallet, lifts, draws back, carries, reaches, lowers and draws back.
+ */
+export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose): CranePose {
+  const end = (w.bays * BAY) / 2;
+}
