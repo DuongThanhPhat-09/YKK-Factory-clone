@@ -255,3 +255,12 @@ export function hopsOnLane(hops: readonly NetworkHop[], lane: (typeof LANES)[num
   const mid = (lane.from + lane.to) / 2;
   return hops.filter((h) => h.path.some((p, i) => i > 0 && (p[0] - mid) * (h.path[i - 1]![0] - mid) < 0));
 }
+
+/** Writes the point at a distance along a path to `out`. */
+export function pointAlong(
+  path: readonly Point[],
+  distance: number,
+  out: { set: (x: number, y: number, z: number) => void },
+): void {
+  let left = distance;
+}
