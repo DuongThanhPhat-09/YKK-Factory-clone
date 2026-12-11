@@ -10,3 +10,11 @@ export interface ScenarioParam {
   options?: { value: string; label: string }[];
   default: number | string;
 }
+
+export interface ScenarioDef {
+  id: string;
+  name: string;
+  description: string;
+  departmentId: string;
+  params: ScenarioParam[];
+}
