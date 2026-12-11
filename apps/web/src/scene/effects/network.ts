@@ -38,3 +38,11 @@ export interface NetworkHop {
   path: Point[];
   length: number;
 }
+
+/** A straight stretch. Stretches used by several hops appear once. */
+export interface Segment {
+  a: Point;
+  b: Point;
+  products: ProductId[];
+  hops: string[];
+}
