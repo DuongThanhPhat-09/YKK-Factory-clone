@@ -350,4 +350,5 @@ export interface BatchDto {
   /** Quantity still there. 0 once everything has been used. */
   quantity: number;
   initialQuantity: number;
+  unit: string;
 }
