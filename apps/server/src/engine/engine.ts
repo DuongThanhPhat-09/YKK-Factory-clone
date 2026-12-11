@@ -932,4 +932,13 @@ export class SimulationEngine {
     this.events.tasks.set(task.id, { ...task });
     return { ...task };
   }
+
+  updateTask(
+    id: string,
+    patch: Partial<
+      Pick<MaintenanceTaskDto, 'title' | 'type' | 'dueMinute' | 'durationMin' | 'autoStart' | 'notes'>
+    >,
+  ): MaintenanceTaskDto {
+    const task = this.openTask(id);
+  }
 }
