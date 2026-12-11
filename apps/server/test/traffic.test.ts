@@ -40,3 +40,9 @@ const line = (x0: number, z0: number, x1: number, z1: number): [number, number][
 type Times = { arrive: number[]; leave: number[] };
 const slots = (poses: Pose[], t: Times): Slot[] =>
   poses.map((p, i) => ({ ...p.areas[0]!, from: t.arrive[i]! - STEP_MIN, to: t.leave[i]! + STEP_MIN }));
+const book = (table: Timetable, v: number, poses: Pose[], start = 0): Times => {
+  const t = schedule(table, v, poses, start, 0);
+  expect(t).not.toBeNull();
+  table.set(v, slots(poses, t!));
+  return t!;
+};
