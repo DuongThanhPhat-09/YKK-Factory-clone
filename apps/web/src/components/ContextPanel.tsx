@@ -239,3 +239,5 @@ function DoorCard({ id }: { id: string }) {
     />
   );
 }
+
+const KIND = { SLIDING: 'Sliding', ROLLING: 'Rolling shutter', SECTIONAL: 'Sectional' } as const;
