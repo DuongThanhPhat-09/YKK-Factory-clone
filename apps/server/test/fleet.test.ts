@@ -30,3 +30,4 @@ beforeAll(() => {
 });
 const fresh = () => warm.clone();
 const flow = (e: SimulationEngine) => e.state.flow;
+const specOf = (v: VehicleRt) => VEHICLES[fleetById.get(v.id)!.type];
