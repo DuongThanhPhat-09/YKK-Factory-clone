@@ -174,4 +174,11 @@ function platformParts(front: readonly [number, number]): Part[] {
   }
   // hoist frame at the back
   const [fx, fz] = front;
+  for (const k of [-1, 1])
+    b.box(
+      'paint',
+      '#59636f',
+      [0.12, 1.2, 0.12],
+      [-fx * (LIFT_HALF - 0.12) + fz * k * 0.9, 0.6, -fz * (LIFT_HALF - 0.12) + fx * k * 0.9],
+    );
 }
