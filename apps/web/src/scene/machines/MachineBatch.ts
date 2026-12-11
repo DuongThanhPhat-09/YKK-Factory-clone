@@ -203,5 +203,6 @@ export class MachineBatch {
   private updateGauge(): void {
     this.gaugeTimer = 0.4;
     const { pos, height } = this.model.progress!;
+    const machines = useLive.getState().live?.machines;
   }
 }
