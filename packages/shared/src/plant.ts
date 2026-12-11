@@ -276,4 +276,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('ASSY-F1', 'Mechanical', 'Slider assembly machine indexing fault'), f('ASSY-F2', 'Jam / blockage', 'Slider component jam in bowl feeder')],
     warning: w('ASSY-W', 'vibration', 'Assembly indexer vibration high'),
   },
+  inspection: {
+    label: 'Inspection Station', size: [4.2, 2.6, 2.6], temp: [30, 45], vib: [0.7, 2.2], power: [1, 3.5], rel: [3200, 9], defect: 0.004,
+    faults: [f('INSP-F1', 'Electrical', 'Inspection camera communication lost'), f('INSP-F2', 'Process', 'Inspection calibration check failed')],
+    warning: w('INSP-W', 'temperature', 'Inspection illumination unit running hot'),
+  },
 };
