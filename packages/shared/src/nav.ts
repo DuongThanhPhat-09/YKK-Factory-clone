@@ -174,3 +174,5 @@ export const DOORS: DoorDef[] = [
   ),
 ];
 export const doorById = new Map(DOORS.map((d) => [d.id, d]));
+const doorOf = (b: BuildingId, side: DoorDef['side']) =>
+  DOORS.find((d) => d.buildingId === b && d.side === side)!;
