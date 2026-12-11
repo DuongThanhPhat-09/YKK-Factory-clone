@@ -112,3 +112,5 @@ export function sectionalPoses(travel: number, height: number): Pose2[] {
     const q = (lo + hi) / 2;
     const [nx, ny] = trackAt(q, height);
     out.push({ x, y, tilt: Math.atan2(-(nx - x), ny - y) });
+    [p, x, y] = [q, nx, ny];
+  }
