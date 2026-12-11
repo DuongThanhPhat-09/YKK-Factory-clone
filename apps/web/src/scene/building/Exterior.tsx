@@ -22,4 +22,5 @@ const XRAY = 0.06;
 function fadeSet(parts: Part[], extra: THREE.Material[]) {
   const surfaces = parts.map((p) => cloneSurface(p.surface));
   const all = [...surfaces, ...extra];
+  const base = all.map((m) => ({ opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 }
