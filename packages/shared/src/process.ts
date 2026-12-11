@@ -177,4 +177,5 @@ export const STAGES: StageDef[] = [
   one('vis-feed', 'Pellet Feeding', [['pom-line', 1]], 'pom-ready'),
   one('sld-sort', 'Slider Sorting', [['sld-ok', 1]], 'sld-out'),
   one('sld-insp', 'Slider Inspection', [['sld-asm', 1]], 'sld-ok'),
+  one('sld-assy', 'Slider Assembly', [['sld-surfaced', 1]], 'sld-asm'),
 ];
