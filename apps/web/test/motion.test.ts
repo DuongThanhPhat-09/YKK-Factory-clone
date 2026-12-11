@@ -17,3 +17,11 @@ import {
 } from '../src/scene/warehouse/crane';
 import { BASE, BAY, RACK_X, slotPosition } from '../src/scene/warehouse/slots';
 import { useLive } from '../src/store/live';
+
+vi.hoisted(() => {
+  const kept = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (k: string) => kept.get(k) ?? null,
+    setItem: (k: string, v: string) => kept.set(k, v),
+  });
+});
