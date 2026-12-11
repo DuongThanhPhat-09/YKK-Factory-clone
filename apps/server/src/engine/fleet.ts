@@ -1332,4 +1332,11 @@ export class Fleet {
       spec.type !== 'CART' || (here === source.floorId && (here === spec.floorId || spec.floorId === goal))
     );
   }
+
+  /** Whether a vehicle has nothing to do, or is only on its way back. */
+  private free(v: VehicleRt): boolean {
+    if (v.trip || v.blocked || this.clock < (v.tried ?? 0)) return false;
+    const now = v.steps.find((x) => x.t0 <= this.clock && x.t1 > this.clock);
+    return now?.kind !== 'lift' && placeNow(v).floorId !== YARD;
+  }
 }
