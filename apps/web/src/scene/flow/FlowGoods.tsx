@@ -51,3 +51,4 @@ const tint = new THREE.Color();
 export const drawnAt = new Map<string, THREE.Vector3>();
 /** What is on screen. The lifts and the debug view share it. */
 export const playback = new Playback();
+export const motions = playback.vehicles;
