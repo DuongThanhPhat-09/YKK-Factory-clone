@@ -12,4 +12,5 @@ export function canvasTexture(
   canvas.width = w;
   canvas.height = h;
   draw(canvas.getContext('2d')!);
+  const t = new THREE.CanvasTexture(canvas);
 }
