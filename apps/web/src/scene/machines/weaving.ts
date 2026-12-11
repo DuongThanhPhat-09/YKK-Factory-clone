@@ -275,6 +275,17 @@ export function loom(): MachineModel {
   };
 }
 
+/**
+ * The warp ends in the shed. Each end is two straight lengths: from the lease rod to the heddle eye, turning about the
+ * rod, and from the eye to the fell, turning about the fell. Both turn with the heddle that carries the end, so that
+ * they cross at its eye however far it has lifted: the eye of a heddle that slides SHED_AMP sin(...) is reached by a
+ * length L turned by asin(SHED_AMP sin(...) / L), which for these small angles is SHED_AMP / L sin(...).
+ */
+/** Each length runs a little through the eye, so that they still meet where the turns take them apart along the warp. */
+export const EYE_LAP = 0.02;
+
+function shedEnds(lanes: number[], ends: number, endX: (k: number) => number, spacing: number) {
+  const back = WARP.eye - WARP.lease;
 /** Spool rack that feeds prepared yarn to the looms. */
 export function yarnCreel(): MachineModel {
   const spools = range(9).flatMap((c) => [0.62, 1.4, 2.18, 2.9].map((y): V3 => [0, y, -3.8 + c * 0.85]));
