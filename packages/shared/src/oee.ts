@@ -37,4 +37,5 @@ export function aggregateOee(inputs: readonly OeeInput[]): OeeResult {
   let planned = 0;
   let operating = 0;
   let idealTotal = 0;
+  let idealGood = 0;
 }
