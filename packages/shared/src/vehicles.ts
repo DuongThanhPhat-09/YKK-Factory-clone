@@ -173,3 +173,11 @@ export const fleetById: ReadonlyMap<string, FleetEntry> = new Map(FLEET.map((v) 
 export const HANDLING_MIN = 0.15;
 /** Minutes a vehicle takes to reach its normal speed, and to stop. */
 export const ACCEL_MIN = 0.2;
+
+/** Minutes for a stretch that starts and ends at rest. */
+export function driveMinutes(length: number, speed: number): number {
+  // Too short to reach full speed: accelerate half way, brake the other half.
+  return length < speed * ACCEL_MIN
+    ? 2 * Math.sqrt((Math.max(0, length) * ACCEL_MIN) / speed)
+    : length / speed + ACCEL_MIN;
+}
