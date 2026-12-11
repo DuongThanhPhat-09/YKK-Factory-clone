@@ -407,5 +407,7 @@ export class FlowLedger {
       inputs,
       started: this.s.t,
     };
+    // Quality varies from job to job. The seed and the job decide it, so a run can be repeated.
+    job.qf = 0.4 + 1.2 * nextRandom(hashString(job.id, this.s.seed)).value;
   }
 }
