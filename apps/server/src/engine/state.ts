@@ -289,4 +289,6 @@ export interface FlowRt {
   /** Output so far per stage and product, to share capacity between products. */
   made: Record<string, number>;
   io: Record<string, { cur: Io; win: Io[] }>;
+  /** Inspected and rejected quantity per closed bucket, then the open one. */
+  inspected: { cur: [number, number]; win: [number, number][] };
 }
