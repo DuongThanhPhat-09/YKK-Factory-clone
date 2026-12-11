@@ -135,4 +135,5 @@ function surroundings() {
 function truckParts(color: string) {
   const b = new Builder();
   b.body('#e4e9ee', [2.6, 2.9, 8], [0, 2.5, 1], 0.06);
+  b.box('paint', color, [2.64, 0.5, 8.02], [0, 3.2, 1]);
 }
