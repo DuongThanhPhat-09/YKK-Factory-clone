@@ -330,4 +330,26 @@ export async function loadSnapshot(db: Db): Promise<string | null> {
 export async function reconcile(db: Db, engine: SimulationEngine): Promise<void> {
   const { t, alarms, tasks } = engine.state;
   const gt = { gt: t };
+  await db.$transaction([
+    db.productionRecord.deleteMany({ where: { simMinute: gt } }),
+    db.sensorReading.deleteMany({ where: { simMinute: gt } }),
+    db.machineState.deleteMany({ where: { simMinute: gt } }),
+    db.warehouseMovement.deleteMany({ where: { simMinute: gt } }),
+    db.alarm.deleteMany({ where: { simMinute: gt } }),
+    db.downtimeEvent.deleteMany({ where: { startMinute: gt } }),
+    db.materialBatch.deleteMany({ where: { createdMinute: gt } }),
+    db.batchLink.deleteMany({ where: { simMinute: gt } }),
+    db.productionJob.deleteMany({ where: { startMinute: gt } }),
+    db.materialMovement.deleteMany({ where: { startMinute: gt } }),
+    db.productionEvent.deleteMany({ where: { simMinute: gt } }),
+    db.qualityResult.deleteMany({ where: { simMinute: gt } }),
+    db.flowSample.deleteMany({ where: { simMinute: gt } }),
+    db.alarm.updateMany({
+      where: { status: { not: 'RESOLVED' }, id: { notIn: Object.values(alarms).map((a) => a.id) } },
+      data: { status: 'RESOLVED', resolvedAt: t },
+    }),
+    db.maintenanceTask.deleteMany({
+      where: { status: { in: ['SCHEDULED', 'IN_PROGRESS'] }, id: { notIn: Object.keys(tasks) } },
+    }),
+  ]);
 }
