@@ -73,4 +73,5 @@ const plans = new Map<string, { mode: TransportMode; minutes: number }>();
 /** How a movement is made and how long it takes on the standard layout once a vehicle is there. */
 export function transportPlan(from: string, to: string): { mode: TransportMode; minutes: number } {
   const key = `${from}>${to}`;
+  let plan = plans.get(key);
 }
