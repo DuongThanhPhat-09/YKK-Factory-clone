@@ -620,4 +620,21 @@ export class SimulationEngine {
     if (s.trend.length > TREND_POINTS) s.trend.shift();
     s.trendAcc = {};
   }
+
+  private closeBucket(): void {
+    for (const def of MACHINES) {
+      const m = this.machine(def.id);
+      this.events.buckets.push({
+        machineId: def.id,
+        simMinute: this.state.t,
+        counters: m.cur,
+        temperature: m.temperature,
+        vibration: m.vibration,
+        power: m.power,
+      });
+      m.win.push(m.cur);
+      if (m.win.length > WINDOW_BUCKETS) m.win.shift();
+      m.cur = newCounters();
+    }
+  }
 }
