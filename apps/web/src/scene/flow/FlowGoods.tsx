@@ -144,4 +144,5 @@ class GoodsField {
   readonly group = new THREE.Group();
   private goods = new Map<GoodsKind, Pool>();
   private bodies = new Map<VehicleType, Pool>();
+  private wheels = new Map<VehicleType, Pool>();
 }
