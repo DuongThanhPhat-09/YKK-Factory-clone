@@ -208,3 +208,23 @@ describe('maintenance', () => {
     );
   });
 });
+
+describe('layout', () => {
+  it('saves a valid move, rejects an overlap, resets', async () => {
+    const get = async (id: string) =>
+      (await call<{ machineId: string; x: number }[]>('GET', '/api/layout')).find((p) => p.machineId === id)!
+        .x;
+    await call('PUT', '/api/layout', { placements: [{ machineId: 'WVG-06', x: 6.5, z: -2, rotation: 0 }] });
+    expect(await get('WVG-06')).toBe(6.5);
+    const bad = await call<{ issues: { kind: string }[] }>(
+      'PUT',
+      '/api/layout',
+      { placements: [{ machineId: 'WVG-06', x: -2.5, z: -2, rotation: 0 }] },
+      422,
+    );
+    expect(bad.issues[0]!.kind).toBe('OVERLAP');
+    expect(await get('WVG-06')).toBe(6.5);
+    await call('DELETE', '/api/layout?floorId=F2-2');
+    expect(await get('WVG-06')).toBe(6);
+  });
+});
