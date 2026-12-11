@@ -459,4 +459,14 @@ describe('traceability', () => {
       expect(ev.batches.get(l.parentId)!.created).toBeLessThanOrEqual(ev.batches.get(l.childId)!.created);
     expect([...parents.values()].some((p) => p.length > 1)).toBe(true);
   });
+
+  it('gives every batch its own id', () => {
+    const e = fresh();
+    const before = new Set(batches(e).map((b) => b.id));
+    e.drainEvents();
+    e.runFor(60);
+    const ids = [...e.drainEvents().batches.keys()];
+    expect(ids.every((id) => /^BATCH-\d{4}-\d{6}$/.test(id))).toBe(true);
+    expect(ids.filter((id) => !before.has(id)).length).toBeGreaterThan(100);
+  });
 });
