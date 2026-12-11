@@ -143,6 +143,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
       res.set.dispose();
       res.sign.dispose();
       res.map.dispose();
+      res.shell.dispose();
     },
     [res],
   );
