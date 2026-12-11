@@ -306,4 +306,5 @@ export interface EngineState {
   seq: number;
   machines: Record<string, MachineRt>;
   buffers: Record<string, number>;
+  warehouses: Record<string, WarehouseRt>;
 }
