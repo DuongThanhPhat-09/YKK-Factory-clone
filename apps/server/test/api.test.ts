@@ -377,4 +377,21 @@ describe('simulation control', () => {
     expect(await call('POST', '/api/simulation', { action: 'speed', speed: 5 })).toMatchObject({ speed: 5 });
     await call('POST', '/api/simulation', { action: 'speed', speed: 50 }, 400);
   });
+
+  it('streams a snapshot over WebSocket', async () => {
+    await app.ready();
+    let resolve!: (m: ServerMessage) => void;
+    const first = new Promise<ServerMessage>((r) => (resolve = r));
+    const ws = await app.injectWS(
+      '/ws',
+      {},
+      { onInit: (s) => s.on('message', (d: Buffer) => resolve(JSON.parse(d.toString()) as ServerMessage)) },
+    );
+    const message = await first;
+    expect(message.type).toBe('snapshot');
+    const data: LiveState = message.data;
+    expect(Object.keys(data.machines)).toHaveLength(50);
+    expect(data.trend.length).toBeGreaterThan(100);
+    ws.terminate();
+  });
 });
