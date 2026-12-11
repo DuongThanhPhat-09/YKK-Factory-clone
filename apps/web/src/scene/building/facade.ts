@@ -94,4 +94,11 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
       k.box('glow', '#ffe2b0', [0.22, 0.03, 0.22], [x, h * 0.865, s * (hd + 0.18)]);
     }
   }
+  if (top) {
+    for (const s of [-1, 1]) {
+      k.box('paint', accent, [w + 0.3, 0.8, 0.2], [0, h - 0.5, s * (hd + 0.1)]);
+      k.box('paint', accent, [0.2, 0.8, d + 0.3], [s * (hw + 0.1), h - 0.5, 0]);
+    }
+    k.body('#141d28', [13.6, 2.2, 0.24], [-hw + 8.4, h - 2.05, hd + 0.25], 0.05, 'dark');
+  }
 }
