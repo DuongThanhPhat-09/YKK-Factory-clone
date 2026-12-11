@@ -375,5 +375,6 @@ export class Builder {
         );
       });
     }
+    for (const x of [x0, x1]) this.cyl('metal', '#8c97a4', r * 0.95, width * 0.9, [x, cy, z], 'z', 14);
   }
 }
