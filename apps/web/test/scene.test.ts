@@ -215,4 +215,18 @@ describe('material flow', () => {
     ] as const)
       expect(hop('DYE', to).map((h) => h.products)).toEqual([[product]]);
   });
+
+  it('runs along the axes, and between buildings only on a lane at ground level', () => {
+    for (const h of net.hops)
+      for (let i = 1; i < h.path.length; i++) {
+        const [a, b] = [h.path[i - 1]!, h.path[i]!];
+        expect(a.filter((v, k) => Math.abs(v - b[k]!) > 0.01).length, h.key).toBe(1);
+        for (const g of LANES)
+          if (Math.min(a[0], b[0]) < g.to && Math.max(a[0], b[0]) > g.from) {
+            expect(a[1]).toBeLessThan(1);
+            expect(Math.abs(a[2] - LANE.z)).toBeLessThan(LANE.width / 2);
+          }
+      }
+    for (const g of LANES) expect(hopsOnLane(net.hops, g).length).toBeGreaterThan(0);
+  });
 });
