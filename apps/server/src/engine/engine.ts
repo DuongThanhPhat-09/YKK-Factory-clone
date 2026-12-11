@@ -1099,4 +1099,9 @@ export class SimulationEngine {
     }
     return safeDiv(output, target);
   }
+
+  private windowMinutes(id: string, buckets = WINDOW_BUCKETS): number {
+    const open = this.state.t % BUCKET_MIN;
+    return Math.min(buckets, this.machine(id).win.length) * BUCKET_MIN + open;
+  }
 }
