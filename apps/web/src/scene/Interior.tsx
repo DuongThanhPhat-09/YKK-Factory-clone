@@ -19,4 +19,5 @@ function DepartmentLabel({ id }: { id: string }) {
   const selected = useUi((s) => s.departmentId === id);
   const select = useUi((s) => s.selectDepartment);
   const oee = useLive((s) => Math.round((s.live?.kpis.departments[id]?.oee ?? 0) * 100));
+  const alarms = useLive((s) => s.live?.kpis.departments[id]?.activeAlarms ?? 0);
 }
