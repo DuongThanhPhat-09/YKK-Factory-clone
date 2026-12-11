@@ -217,4 +217,8 @@ describe('scenario lab', () => {
     ['warehouse-delay', { slowdown: 10, durationMin: 480 }],
     ['material-shortage', { itemId: 'raw-yarn', stockPct: 0, durationMin: 480 }],
   ];
+  it.each(worse)('%s reduces packed output', (id, params) => {
+    const r = compareScenario(fresh(), id, { ...params, horizonMin: 600 });
+    expect(r.scenario.packed).toBeLessThan(r.baseline.packed * 0.98);
+  });
 });
