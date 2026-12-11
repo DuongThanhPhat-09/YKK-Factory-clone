@@ -342,3 +342,8 @@ export interface AnalyticsDto {
     achievement: number;
   }[];
 }
+
+export interface RouteStream {
+  name: string;
+  steps: string[];
+}
