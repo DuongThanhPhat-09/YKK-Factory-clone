@@ -691,3 +691,7 @@ export interface FlowLive {
   /** Latest events, newest first. */
   events: FlowEventDto[];
 }
+
+export interface FlowSample {
+  t: number;
+}
