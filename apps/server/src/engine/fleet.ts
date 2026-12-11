@@ -1482,6 +1482,7 @@ export class Fleet {
       queue: [...this.waitingAt.values()].filter((x) => x === d).length,
       motion: this.doorTrail.get(d) ?? [],
       passes: door.passes.length,
+      fault: door.fault,
     }));
   }
 
