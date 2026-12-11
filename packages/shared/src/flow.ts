@@ -428,4 +428,6 @@ export interface VehicleLive {
   containers: number;
   /** Containers on board. Not whole while one is being handed over. */
   aboard: number;
+  /** What is not on board has been delivered, rather than not yet collected. */
+  unloading: boolean;
 }
