@@ -1607,5 +1607,6 @@ export class Fleet {
   /** Puts a vehicle where it is at this time. */
   private place(v: VehicleRt): void {
     v.speed = 0;
+    const now = this.clock;
   }
 }
