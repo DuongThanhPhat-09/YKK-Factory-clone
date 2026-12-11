@@ -33,3 +33,7 @@ beforeAll(() => {
   warm.drainEvents();
 });
 const fresh = () => warm.clone();
+/** A plant in which machines do not break down by themselves. */
+const steady = () => {
+  const e = fresh();
+};
