@@ -198,4 +198,10 @@ export function floorProps(floor: FloorDef, w: number, d: number): Part[] {
       stairs(b, -30, 14.5, -23, 20);
       break;
   }
+  // crash barriers where the aisle meets the walls
+  for (const s of [-1, 1]) {
+    b.box('paint', '#dba91b', [0.1, 0.18, 4], [s * (hw - 0.5), 0.4, hd - 3]);
+    for (const z of [hd - 4.8, hd - 3, hd - 1.2])
+      b.box('paint', '#59636f', [0.1, 0.5, 0.1], [s * (hw - 0.5), 0.25, z]);
+  }
 }
