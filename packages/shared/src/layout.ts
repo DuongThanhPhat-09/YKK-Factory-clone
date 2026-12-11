@@ -68,4 +68,5 @@ export function validateLayout(placements: readonly MachinePlacement[]): LayoutI
       }
     }
   });
+  return issues;
 }
