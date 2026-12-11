@@ -140,3 +140,5 @@ describe('door leaves', () => {
       expect(Math.abs(shut) - SLIDE_LEAF / 2).toBeLessThan(0);
       expect(Math.abs(shut) + SLIDE_LEAF / 2).toBeGreaterThan(DOOR_WIDTH / 2);
       let was = Math.abs(shut);
+      for (const t of OPENINGS.slice(1)) {
+        const now = Math.abs(slidingLeafAt(side, t));
