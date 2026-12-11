@@ -145,4 +145,40 @@ describe('automatic doors', () => {
     expect(doors(e).map((d) => d.open)).toEqual(open);
     expect(e.state.flow.vehicles.map((v) => [...v.pos])).toEqual(where);
   });
+
+  it('out of service: nobody goes through, the transports that need it say so, and it works again once recovered', () => {
+    const e = fresh();
+    const id = 'F2-E';
+    const k = DOORS.findIndex((d) => d.id === id);
+    for (let i = 0; i < 20; i++) e.step();
+    const at = e.state.flow.clock;
+    const planned = () => through(e, k);
+    const before = planned();
+    e.setDoorFault(id, true);
+    expect(doors(e)[k]!.state).toBe('FAULT');
+    // Most stop short and find another way. Vehicles cannot back up: one with nowhere to stop where it would not block
+    // another for good passes as planned. Nobody else does.
+    const after = planned();
+    expect(before.size).toBeGreaterThan(2);
+    expect(after.size).toBeLessThan(before.size);
+    const last = Math.max(at, ...after.values());
+    e.runFor(30);
+    const passed = doors(e)[k]!.passes.filter((t) => t > at + 1e-6);
+    expect(passed.length).toBeLessThanOrEqual(after.size);
+    // A pass is counted at the end of the part of a tick it falls in.
+    expect(passed.filter((t) => t > last + 0.05)).toEqual([]);
+    expect(planned().size).toBe(0);
+    const blocked = e.state.flow.transports.filter((t) => t.note?.includes('out of service'));
+    expect(blocked.length).toBeGreaterThan(0);
+    expect(doors(e)[k]!.state).toBe('FAULT');
+
+    e.setDoorFault(id, false);
+    const back = e.state.flow.clock;
+    e.runFor(15);
+    expect(doors(e)[k]!.passes.filter((t) => t > back).length).toBeGreaterThan(0);
+    expect(e.state.flow.transports.filter((t) => t.note?.includes('out of service'))).toEqual([]);
+    // No vehicle is left marked as having no way: one that went home meanwhile takes loads again.
+    e.runFor(15);
+    expect(e.state.flow.vehicles.filter((v) => v.blocked?.note.includes('out of service'))).toEqual([]);
+  });
 });
