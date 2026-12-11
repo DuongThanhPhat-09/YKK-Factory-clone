@@ -668,4 +668,5 @@ export interface FlowEventDto {
 export interface FlowLive {
   /** Batches outside the storage racks. */
   batches: BatchDto[];
+  transports: TransportLive[];
 }
