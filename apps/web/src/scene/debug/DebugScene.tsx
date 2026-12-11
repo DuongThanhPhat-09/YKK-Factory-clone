@@ -235,6 +235,8 @@ function Doors() {
       l.box([-DOOR_SENSE_M, 0, -DOOR_WIDTH / 2], [-DOORWAY_R, 0.03, DOOR_WIDTH / 2], m, LAYERS.doors.color);
       // progress, as a bar over the lintel
       const t = doorTravel(open);
+      l.seg(
+        at([0.3, H + 0.75, -1]),
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
