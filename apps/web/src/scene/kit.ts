@@ -703,5 +703,7 @@ export class Builder {
     const link: V3 = axis === 'x' ? [0.06, 0.04, width] : [width, 0.04, 0.06];
     const n = Math.max(2, Math.round(length / 0.065));
     for (const i of range(n)) this.box('dark', '#2a313a', link, off((i + 0.5) * (length / n), 0));
+    for (const i of range(Math.round(n * 0.6)))
+      this.box('dark', '#2a313a', link, off((i + 0.5) * (length / n), 2 * r));
   }
 }
