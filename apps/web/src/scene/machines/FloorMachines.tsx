@@ -56,4 +56,12 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     root.add(markers.group, ...batches.map((b) => b.group));
     return { root, batches, markers };
   }, [machines, stores, lod]);
+
+  useEffect(
+    () => () => {
+      scene.batches.forEach((b) => b.dispose());
+      scene.markers.dispose();
+    },
+    [scene],
+  );
 }
