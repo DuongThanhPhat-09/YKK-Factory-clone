@@ -285,4 +285,5 @@ function BatchCard({ id }: { id: string }) {
   const traced = useTrace((s) => (s.detail?.batch.id === id ? s.detail.batch : null));
   const live = useLive((s) => s.live?.flow.batches.find((x) => x.id === id) ?? null);
   const select = useUi((s) => s.selectBatch);
+  const b = live ?? traced;
 }
