@@ -269,4 +269,14 @@ export async function buildApp(
       return reply.status(201).send(task);
     },
   );
+  app.patch<{ Params: Params; Body: Partial<TaskBody> }>(
+    '/api/maintenance/:id',
+    { schema: { body: { type: 'object', additionalProperties: false, properties: taskProps } } },
+    async (req) => {
+      const { machineId: _ignored, ...patch } = req.body;
+      const task = runtime.engine.updateTask(req.params.id, patch);
+      await runtime.commit();
+      return task;
+    },
+  );
 }
