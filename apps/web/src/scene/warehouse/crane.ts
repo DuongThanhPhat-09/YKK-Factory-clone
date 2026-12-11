@@ -122,4 +122,5 @@ export class CraneClock {
   at = Number.NaN;
   move: CraneMove | null = null;
   p = 1;
+  private target = 0;
 }
