@@ -218,6 +218,12 @@ export class Playback {
     return told.state === 'BLOCKED' ? 'BLOCKED' : b >= 0.999 ? 'OPEN' : told.state;
   }
 
+  /**
+   * The part of its ride a vehicle is in, at the time shown, in the lift whose platform stands at (x, z), or null if
+   * nobody rides it: so that its gates shut and open with the ride as drawn.
+   */
+  liftPhase(x: number, z: number): RidePhase | null {
+    const t = this.time;
   /** Simulated time being shown. */
   get time(): number {
     const part = this.queue[0];
