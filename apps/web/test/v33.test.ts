@@ -64,4 +64,14 @@ describe('doors as shown', () => {
     motion,
     passes: 0,
   });
+  const message = (from: number, to: number, doors: DoorLive[]) =>
+    ({
+      vehicles: [],
+      samples: 8,
+      window: { from, to },
+      doors,
+      batches: [],
+      machines: {},
+      transports: [],
+    }) as unknown as FlowLive;
 });
