@@ -590,4 +590,9 @@ export class FlowLedger {
       this.log('TRANSPORT_BLOCKED', { machineId: tr.from, batch, note });
     } else if (!tr.held) this.move(batch, 'IN_TRANSIT');
   }
+
+  /** Whether the destination has room for the batch. If not, the batch is held outside. */
+  accepts(tr: TransportRt): boolean {
+    if (tr.to === 'DOCK') return true;
+  }
 }
