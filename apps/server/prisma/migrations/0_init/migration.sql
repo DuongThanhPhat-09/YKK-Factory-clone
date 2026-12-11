@@ -14,3 +14,12 @@ CREATE TABLE "Building" (
     "focus" TEXT NOT NULL,
     CONSTRAINT "Building_factoryId_fkey" FOREIGN KEY ("factoryId") REFERENCES "Factory" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "Floor" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "buildingId" TEXT NOT NULL,
+    "level" INTEGER NOT NULL,
+    "name" TEXT NOT NULL,
+    CONSTRAINT "Floor_buildingId_fkey" FOREIGN KEY ("buildingId") REFERENCES "Building" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
