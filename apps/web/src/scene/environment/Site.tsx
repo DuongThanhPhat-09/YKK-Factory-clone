@@ -163,4 +163,25 @@ const trees = (() => {
 /** Several overlapping lobes with rough surfaces read as foliage; a single ball does not. */
 function crownGeometry(detail: number, count = 5): THREE.BufferGeometry {
   const r = seeded(3);
+  const lobes = [
+    [0, 0.1, 0, 1.25],
+    [0.75, -0.35, 0.2, 0.85],
+    [-0.6, -0.25, 0.55, 0.9],
+    [-0.15, -0.4, -0.8, 0.85],
+    [0.25, 0.75, -0.1, 0.8],
+  ]
+    .slice(0, count)
+    .map(([x, y, z, s]) => {
+      const g = new THREE.IcosahedronGeometry(s!, detail);
+      const p = g.attributes['position'] as THREE.BufferAttribute;
+      const bump = new Map<string, number>();
+      for (let i = 0; i < p.count; i++) {
+        const key = [p.getX(i), p.getY(i), p.getZ(i)].map((n) => n.toFixed(3)).join();
+        if (!bump.has(key)) bump.set(key, 0.84 + r() * 0.3);
+        const k = bump.get(key)!;
+        p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k);
+      }
+      g.computeVertexNormals();
+      return g.translate(x!, y!, z!);
+    });
 }
