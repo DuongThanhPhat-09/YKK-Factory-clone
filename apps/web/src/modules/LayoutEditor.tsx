@@ -33,4 +33,6 @@ export default function LayoutEditor() {
   const [confirmReset, setConfirmReset] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ id: string; dx: number; dz: number } | null>(null);
+
+  const floor = FLOORS.find((f) => f.id === floorId)!;
 }
