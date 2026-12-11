@@ -109,3 +109,8 @@ export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: s
     flows: [],
   };
 }
+
+/** Sorting conveyor with scanner arches and swing diverters. Carries loose sliders or bagged zippers. */
+export function sorter(load: 'slider' | 'bag'): MachineModel {
+  const bins = range(3).map((i) => -1.6 + i * 1.8);
+}
