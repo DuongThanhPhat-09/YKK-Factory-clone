@@ -215,4 +215,9 @@ function queueOf(
     MACHINES.filter((m) => m.stageId === stage.id),
     (m) => (isDown(e.machine(m.id).status) ? 0 : m.idealRate),
   );
+  return {
+    length: Math.floor(units / nominal + 1e-6),
+    capacity: Math.floor(most / nominal + 1e-6),
+    coverMin: safeDiv(units, speed),
+  };
 }
