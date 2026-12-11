@@ -119,4 +119,5 @@ const beamGeometry = new THREE.CylinderGeometry(0.018, 0.018, 2.6, 8).translate(
 function BatchFocus({ id }: { id: string }) {
   const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
   const placements = useLive((s) => s.placements);
+  const live = useLive((s) => s.live?.flow.batches.find((b) => b.id === id) ?? null);
 }
