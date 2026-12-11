@@ -11,4 +11,5 @@ import { onRoute, routeDepartments } from './routes';
 export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const depts = useMemo(() => departmentsOnFloor(floor.id), [floor.id]);
   const selected = useUi((s) => (s.machineId ? null : s.departmentId));
+  const showFlow = useUi((s) => s.showFlow);
 }
