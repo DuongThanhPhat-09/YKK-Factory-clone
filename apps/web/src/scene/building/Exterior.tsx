@@ -221,4 +221,12 @@ function Steam({ y }: { y: number }) {
     }
     ref.current.instanceMatrix.needsUpdate = true;
   });
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[steamGeometry, steamMaterial, 42]}
+      frustumCulled={false}
+      raycast={noRaycast}
+    />
+  );
 }
