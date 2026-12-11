@@ -35,4 +35,5 @@ function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.Buff
   const pos: number[] = [];
   const uv: number[] = [];
   const col: number[] = [];
+  const owner: number[] = [];
 }
