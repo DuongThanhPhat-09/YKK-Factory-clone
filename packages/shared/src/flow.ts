@@ -404,4 +404,6 @@ export interface VehicleLive {
   note: string | null;
   /** Floor it is on, or YARD. */
   floorId: string;
+  /** Scene coordinates of the point on the floor under its middle. */
+  position: [number, number, number];
 }
