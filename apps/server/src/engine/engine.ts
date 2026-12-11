@@ -193,4 +193,12 @@ export class SimulationEngine {
     this.events = newEvents();
     return e;
   }
+
+  /** Tells the engine where machines stand, which decides where vehicles can drive. */
+  setLayout(placements: readonly MachinePlacement[]): void {
+    const moved = placements.filter((p) => {
+      const m = this.def(p.machineId);
+      return p.x !== m.x || p.z !== m.z || p.rotation !== m.rotation;
+    });
+  }
 }
