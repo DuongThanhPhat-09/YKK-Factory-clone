@@ -377,4 +377,5 @@ export interface TransportLive {
   quantity: number;
   /** Machine ids; "DOCK" for the shipping dock. */
   from: string;
+  to: string;
 }
