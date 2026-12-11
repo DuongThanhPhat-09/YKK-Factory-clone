@@ -1,5 +1,6 @@
 import { checkPoint, DOOR_FAULTS, doorClearance, DOORS } from '@twin/shared';
 import { useEffect, useState } from 'react';
+import { openOf } from '../building/Doors';
 import { checkPoint } from '@twin/shared';
 import { useLive } from '../../store/live';
 import { type Layer, LAYERS, useDebug } from './store';
