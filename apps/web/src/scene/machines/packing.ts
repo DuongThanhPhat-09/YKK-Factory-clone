@@ -100,7 +100,7 @@ export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: s
           [-1.15, 1.1, 0],
           [1.15, 1.1, 0],
         ],
-        { kind: 'spin', axis: 'z', speed: 4.6 },
+        { kind: 'spin', axis: 'z', speed: rollerSpeed(WEB_SPEED.tape, 0.056) },
         (b) => {
           b.cyl('metal', CHROME, 0.056, 1.3, [0, 0, 0], 'z', 14);
           b.box('dark', IRON, [0.114, 0.015, 1.25], [0, 0, 0]);
