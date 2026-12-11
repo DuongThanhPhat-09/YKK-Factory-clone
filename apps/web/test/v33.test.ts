@@ -53,3 +53,15 @@ describe('labels', () => {
     expect([...placeLabels(list, [])]).toEqual([...placeLabels([...list].reverse(), [])]);
   });
 });
+
+describe('doors as shown', () => {
+  const door = (state: DoorLive['state'], motion: number[], open: number): DoorLive => ({
+    id: 'F2-E',
+    state,
+    open,
+    vehicleId: null,
+    queue: 0,
+    motion,
+    passes: 0,
+  });
+});
