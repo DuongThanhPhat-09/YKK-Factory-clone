@@ -406,4 +406,5 @@ function Cars() {
 /** Waits at the shipping dock until the simulation sends it off with finished goods. */
 function DeliveryTruck() {
   const ref = useRef<THREE.Group>(null);
+  const parts = useMemo(() => truckParts('#2f7fd0'), []);
 }
