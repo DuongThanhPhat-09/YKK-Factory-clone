@@ -202,4 +202,23 @@ const obj = new THREE.Object3D();
 function Steam({ y }: { y: number }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const t = useRef(0);
+  useFrame(({ camera }, dt) => {
+    if (!ref.current) return;
+    obj.quaternion.copy(camera.quaternion);
+    const rate = useLive.getState().live?.kpis.departments['DYE']?.rate ?? 0;
+    if (simRunning() && rate > 1) t.current += Math.min(dt, 0.1) * 0.22;
+    for (let i = 0; i < 42; i++) {
+      const f = (t.current + i / 14) % 1;
+      const stack = i % 3;
+      obj.position.set(
+        8 + stack * 3 + f * 4 + Math.sin(i * 2.1 + t.current) * 0.5 * f,
+        y + 7.3 + f * 9,
+        -12 + Math.cos(i) * f,
+      );
+      obj.scale.setScalar((0.4 + f * 1.7) * Math.min(1, (1 - f) * 3));
+      obj.updateMatrix();
+      ref.current.setMatrixAt(i, obj.matrix);
+    }
+    ref.current.instanceMatrix.needsUpdate = true;
+  });
 }
