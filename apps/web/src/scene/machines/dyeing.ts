@@ -173,3 +173,8 @@ export function dyeing(): MachineModel {
     flows: [],
   };
 }
+/** x, z, radius, height. */
+const SIDE_TANKS = [
+  [-2.2, 1.5, 0.36, 1.0],
+  [-2.1, -1.55, 0.34, 0.9],
+] as const;
