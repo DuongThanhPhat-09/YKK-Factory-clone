@@ -106,3 +106,7 @@ export const DOOR_STATUS: Record<DoorState, { label: string; icon: LucideIcon; c
   BLOCKED: { label: 'Held open', icon: Hand, color: '#f2a516' },
   FAULT: { label: 'Fault', icon: OctagonAlert, color: '#ef4444' },
 };
+
+export function DoorBadge({ state }: { state: DoorState }) {
+  const { label, icon: Icon, color } = DOOR_STATUS[state];
+}
