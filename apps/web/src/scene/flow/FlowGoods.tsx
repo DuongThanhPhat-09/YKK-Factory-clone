@@ -159,5 +159,6 @@ class GoodsField {
       MARKS,
     );
     this.marks.raycast = noRaycast;
+    this.marks.frustumCulled = false;
   }
 }
