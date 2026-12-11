@@ -103,3 +103,12 @@ function spotOf(b: Pick<BatchDto, 'machineId'>, places: PlacementMap): [number, 
   const [x, z] = handover(m.id, 'in', places);
   return [x + bx, floorY(m.buildingId, m.floorId), z + bz];
 }
+
+const ringMaterial = new THREE.MeshBasicMaterial({
+  color: '#ffffff',
+  toneMapped: false,
+  depthTest: false,
+  transparent: true,
+  opacity: 0.95,
+  side: THREE.DoubleSide,
+});
