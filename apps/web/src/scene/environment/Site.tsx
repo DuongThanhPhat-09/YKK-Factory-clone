@@ -144,3 +144,18 @@ function truckParts(color: string) {
   for (const x of [-0.8, 0.8]) b.box('glow', '#ffeccb', [0.4, 0.18, 0.05], [x, 1.1, -5.56]);
   return b.build();
 }
+
+const trees = (() => {
+  const r = seeded(42);
+  const list: [number, number, number][] = [];
+  const put = (x: number, z: number) => list.push([x + r() * 2 - 1, z + r() * 2 - 1, 0.8 + r() * 0.6]);
+  for (let x = -120; x <= 124; x += 7) put(x, -56);
+  for (let z = -44; z <= 72; z += 8) {
+    put(-119.5, z);
+    put(124.5, z);
+  }
+  for (let x = -110; x <= 110; x += 8)
+    if (Math.abs(x - 2) > 12 && Math.abs(Math.abs(x - 2) - 46) > 30) put(x, 60);
+  for (let x = -140; x <= 140; x += 9) if (Math.abs(x - 6) > 18) put(x, 73.5);
+  return list;
+})();
