@@ -1287,3 +1287,11 @@ function palletCount(rt: WarehouseRt, itemId: string): number {
   for (const x of rt.slots) if (x?.item === itemId) n++;
   return n;
 }
+
+function pickFreeSlot(rt: WarehouseRt): number {
+  const free = rt.slots.flatMap((x, i) => (x === null ? [i] : []));
+  if (free.length === 0) return -1;
+  const r = nextRandom(rt.rng);
+  rt.rng = r.state;
+  return free[Math.floor(r.value * free.length)]!;
+}
