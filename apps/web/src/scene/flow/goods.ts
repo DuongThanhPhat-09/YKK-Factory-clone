@@ -30,3 +30,10 @@ const heap = (b: Builder, color: string) => {
       [0, i * 1.3, (i % 3) * 0.2],
     );
 };
+/** A roll or reel lying across the crate. */
+const roll = (b: Builder, color: string, x: number, flange?: string) => {
+  const r = flange ? 0.11 : 0.125;
+  b.cyl('fabric', color, r, 0.28, [x, 0.19, 0], 'z', 16);
+  b.cyl('dark', '#a08a66', r * 0.3, 0.3, [x, 0.19, 0], 'z', 8);
+  if (flange) for (const z of [-0.14, 0.14]) b.cyl('metal', flange, 0.128, 0.015, [x, 0.19, z], 'z', 16);
+};
