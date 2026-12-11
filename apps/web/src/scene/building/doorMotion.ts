@@ -16,3 +16,4 @@ export const slidingLeafAt = (side: -1 | 1, travel: number): number =>
 export interface Pose2 {
   /** Out of the building, and up from the floor, of the bottom edge of the part. */
   x: number;
+  y: number;
