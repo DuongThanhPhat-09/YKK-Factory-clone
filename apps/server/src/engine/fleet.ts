@@ -38,6 +38,7 @@ import {
   type DoorLive,
   type DoorSensors,
   type DoorZone,
+  sensorsAt,
   DOORS,
 } from '@twin/shared';
 import type { FlowLedger } from './flow';
