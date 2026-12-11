@@ -53,3 +53,14 @@ function cellsOf(a: Omit<Slot, 'from' | 'to'>, each: (cell: number) => void): vo
   const j1 = Math.floor((Math.max(a.z0, a.z1) + a.r) / CELL);
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) each(key(a.level, i, j));
 }
+
+/** Squared distance of a point from a stretch. */
+function toStretch(x: number, z: number, x0: number, z0: number, x1: number, z1: number): number {
+  const dx = x1 - x0;
+  const dz = z1 - z0;
+  const len = dx * dx + dz * dz;
+  const t = len > 0 ? Math.min(1, Math.max(0, ((x - x0) * dx + (z - z0) * dz) / len)) : 0;
+  const ex = x - x0 - dx * t;
+  const ez = z - z0 - dz * t;
+  return ex * ex + ez * ez;
+}
