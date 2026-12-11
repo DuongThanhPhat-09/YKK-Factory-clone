@@ -109,4 +109,8 @@ class Pool {
     this.n++;
     this.dirty = true;
   }
+  clear(): void {
+    this.n = this.fixed = 0;
+    this.dirty = true;
+  }
 }
