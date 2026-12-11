@@ -260,4 +260,23 @@ export class Fleet {
   private readonly doorTrail = new Map<number, number[]>();
   /** Doors vehicles are waiting at, by vehicle. */
   private readonly waitingAt = new Map<string, number>();
+
+  constructor(
+    private readonly s: EngineState,
+    private readonly flow: FlowLedger,
+    private readonly record: boolean,
+  ) {
+    FLEET.forEach((f, i) => {
+      const { size, speed } = VEHICLES[f.type];
+      this.bodies.set(f.id, {
+        i,
+        half: size[0] / 2,
+        axle: (size[0] / 2) * AXLE,
+        r: size[1] / 2 + PAD,
+        turn: Math.hypot(size[0], size[1]) / 2 + 0.02,
+        top: speed,
+        ramp: rampOf(speed),
+      });
+    });
+  }
 }
