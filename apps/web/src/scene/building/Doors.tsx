@@ -145,6 +145,8 @@ function motorHousing(b: Builder, d: DoorDef): void {
     return;
   }
   const [x1, y1] = trackAt(trackLength(H), H);
+  // spring shaft above the bend of the tracks, out of the way of the sections
+  b.cyl('metal', '#9aa5b1', 0.035, W + 0.3, [FACE - 0.05, H + TRACK_R + 0.32, 0], 'z', 10);
     for (const x of [0.32, -0.42]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
       b.box(
