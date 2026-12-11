@@ -318,4 +318,14 @@ export class Fleet {
     const dz = Math.sin(heading) * (b.half + LONG);
     return { level, x0: x - dx, z0: z - dz, x1: x + dx, z1: z + dz, r: b.r };
   }
+
+  /**
+   * Floor a vehicle sweeps when it turns on the spot. Turned only a little, it needs little more than where it stands
+   * before and after; the corners swing out by less than the air around it.
+   */
+  private pivot(b: Body, [x, y, z]: Point3, from: number, to: number): Area[] {
+    const level = levelOf(y);
+    if (Math.abs(wrap(to - from)) > SMALL_TURN) return [{ level, x0: x, z0: z, x1: x, z1: z, r: b.turn }];
+    return [this.under(b, x, z, from, level), this.under(b, x, z, to, level)];
+  }
 }
