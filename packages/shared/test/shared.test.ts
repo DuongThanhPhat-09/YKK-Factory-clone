@@ -103,3 +103,14 @@ describe('layout validation', () => {
     expect(move('WVG-01', -9.5, -12).filter((i) => i.message.includes('Dyeing'))).toEqual([]);
   });
 });
+
+describe('scenario parameters', () => {
+  it('fills defaults and clamps', () => {
+    const def = SCENARIOS.find((s) => s.id === 'weaving-failure')!;
+    expect(normalizeParams(def, { count: 99, durationMin: 'x' })).toEqual({
+      count: 6,
+      durationMin: 180,
+      horizonMin: 480,
+    });
+  });
+});
