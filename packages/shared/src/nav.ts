@@ -882,3 +882,5 @@ export interface Route {
   legs: RouteLeg[];
   length: number;
 }
+
+export class RouteError extends Error {}
