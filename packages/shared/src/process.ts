@@ -272,4 +272,15 @@ const fg = (
   initialPallets: number,
 ): WarehouseItemDef => {
   const product = PRODUCTS.find((x) => x.id === p)!;
+  return {
+    id: `fg-${p}`,
+    name: `${product.name}s`,
+    unit: 'pcs',
+    color: product.color,
+    palletQty,
+    maxPallets,
+    initialPallets,
+    source: { kind: 'buffer', buffer: `fg-${p}` },
+    sink: { kind: 'shipping', productId: p },
+  };
 };
