@@ -295,3 +295,15 @@ export function stagesAfter(buffer: string): string[] {
 
 export const stageOf = (machineId: string): StageDef | undefined =>
   STAGES.find((s) => s.id === machineById.get(machineId)?.stageId);
+
+// ------------------------------------------------------------------ live data
+
+export const BATCH_STATUSES = [
+  'IN_STORAGE',
+  'WAITING',
+  'IN_TRANSIT',
+  'PROCESSING',
+  'COMPLETED',
+  'REJECTED',
+  'BLOCKED',
+] as const;
