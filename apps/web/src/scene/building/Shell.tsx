@@ -236,8 +236,12 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
         const lengths = [w, d, d, w];
         return {
           walls: doors.map((door, i) => wallParts(lengths[i]!, floor.level + [1, 3, 2, 0][i]!, true, door)),
-          wallParts(d, floor.level + 2, true, doorAt(b, floor, 'east')),
-          wallParts(w, floor.level, true, doorAt(b, floor, 'south')),
+          // The panels themselves, facing in, with real openings for the doors.
+          faces: doors.map((door, i) =>
+            wallGeometry(
+              lengths[i]!,
+              WALL_H,
+              door ? [{ at: door.at, half: DOOR_HOLE_HALF, top: DOOR_HOLE_TOP }] : [],
         ],
         over: overheadParts(w, d),
       })),
