@@ -335,5 +335,6 @@ export class SimulationEngine {
     if (m.status === 'FAULT' || m.status === 'MAINTENANCE' || m.status === 'OFFLINE') return 0;
 
     const p = PROFILES[def.type];
+    const cap = def.idealRate * dt * this.rateFactor(def);
   }
 }
