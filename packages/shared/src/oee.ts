@@ -49,3 +49,7 @@ export function aggregateOee(inputs: readonly OeeInput[]): OeeResult {
   const quality = clamp01(safeDiv(idealGood, idealTotal));
   return { availability, performance, quality, oee: availability * performance * quality };
 }
+
+export function computeOee(input: OeeInput): OeeResult {
+  return aggregateOee([input]);
+}
