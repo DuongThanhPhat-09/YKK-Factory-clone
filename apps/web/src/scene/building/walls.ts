@@ -109,3 +109,4 @@ export function storeyShell(b: BuildingDef, level: number): THREE.BufferGeometry
     if (g !== geometry) geometry.dispose();
     return g.applyMatrix4(new THREE.Matrix4().makeRotationY(rotation[1]).setPosition(...position));
   });
+  const merged = mergeGeometries(faces, false)!;
