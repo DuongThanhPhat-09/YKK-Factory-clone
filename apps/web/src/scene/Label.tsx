@@ -99,3 +99,6 @@ export interface Candidate {
   z: number;
   depth: number;
 }
+
+const overlaps = (a: Box, b: Box, gap: number) =>
+  a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;
