@@ -282,4 +282,8 @@ export class FlowLedger {
     }
     return n;
   }
+
+  room(buffer: string): number {
+    return Math.max(0, bufferById.get(buffer)!.capacity - this.level(buffer) - this.pending(buffer));
+  }
 }
