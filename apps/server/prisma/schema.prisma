@@ -219,3 +219,13 @@ model SimulationRun {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }
+
+model FactoryLayout {
+  machineId String  @id
+  x         Float
+  z         Float
+  rotation  Float
+  isCustom  Boolean @default(false)
+}
+
+// ---------------------------------------------------------------- material flow
