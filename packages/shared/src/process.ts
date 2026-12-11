@@ -327,3 +327,5 @@ export const WAREHOUSES: WarehouseDef[] = [
     items: [fg('coil', 1200, 40, 18), fg('vislon', 800, 32, 15), fg('metal', 800, 32, 15)],
   },
 ];
+
+export const warehouseById: ReadonlyMap<string, WarehouseDef> = new Map(WAREHOUSES.map((x) => [x.id, x]));
