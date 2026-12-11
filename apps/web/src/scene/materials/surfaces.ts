@@ -80,3 +80,16 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
   m.userData['patch'] = p;
   return m;
 }
+
+/** Uneven wear: broad changes in tone and sheen, without textures. */
+const worn = (key: string, scale: number, tint: number, rough: number, brushed = false): Patch => ({
+  key,
+  color: `
+    float tn = .5;
+    if (uDetail > .5) {
+      tn = tNoise(vObj * ${scale.toFixed(2)});
+      ${brushed ? 'tn = tn * .55 + tNoise(vObj * vec3(3., 55., 55.)) * .45;' : ''}
+    }
+    diffuseColor.rgb *= 1. + (tn - .5) * ${tint.toFixed(2)};`,
+  rough: `roughnessFactor = clamp(roughnessFactor + (tn - .5) * ${rough.toFixed(2)}, .06, 1.);`,
+});
