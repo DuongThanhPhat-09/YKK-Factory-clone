@@ -56,4 +56,15 @@ export function Label({
   useLayoutEffect(() => {
     useLabels.setState((s) => ({ labels: { ...s.labels, [id]: { node: children, z, interactive } } }));
   });
+  useLayoutEffect(
+    () => () => {
+      useLabels.setState((s) => {
+        const labels = { ...s.labels };
+        delete labels[id];
+        return { labels };
+      });
+      spots.delete(id);
+    },
+    [id],
+  );
 }
