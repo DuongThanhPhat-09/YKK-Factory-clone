@@ -67,4 +67,6 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   });
 
   let best: { cost: number; pos: [number, number, number] } | null = null;
+  // Machines turned by 180 degrees still face the viewer best from the open side of the building.
+  const front = (-p.rotation * Math.PI) / 180;
 }
