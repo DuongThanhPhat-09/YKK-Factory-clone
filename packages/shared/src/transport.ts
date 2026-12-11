@@ -69,6 +69,8 @@ export const LIFT_TOTAL_MIN = LIFT_MIN + 2 * (LIFT_BOARD_MIN + LIFT_DOOR_MIN);
  */
 export const LIFT_TRAVEL_MIN = 0.2;
 export const LIFT_TURN_MIN = 0.05;
+/** Minutes to reach speed, and to stop, driving on or off. */
+export const LIFT_ACCEL_MIN = 0.015;
 
 export const routeMinutes = (route: Route, type: VehicleType): number =>
   route.legs.reduce(
