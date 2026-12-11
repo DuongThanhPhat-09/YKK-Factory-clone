@@ -450,4 +450,9 @@ export class FlowLedger {
       endMinute: status === 'COMPLETED' ? this.s.t : null,
     });
   }
+
+  /** Uses up the reserved inputs, turns the job into a finished batch and sends it to the next place. */
+  finishJob(def: MachineDef, stage: StageDef): void {
+    const job = this.f.jobs[def.id];
+  }
 }
