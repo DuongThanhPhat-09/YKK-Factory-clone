@@ -62,4 +62,5 @@ function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[
   const known = simple.get(parts);
   if (known) return known;
   const same = parts.filter((p) => surfaces.includes(p.surface));
+  let out = [...parts];
 }
