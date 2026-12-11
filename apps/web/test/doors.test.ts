@@ -114,3 +114,4 @@ describe('door walls', () => {
   it('take away exactly the area of the hole', () => {
     const full = area(wallGeometry(20, 6, [], 4));
     const cut = area(wallGeometry(20, 6, [{ at: 3, half: DOOR_HOLE_HALF, top: 3.56 }], 4));
+    expect(full).toBeCloseTo(120, 6);
