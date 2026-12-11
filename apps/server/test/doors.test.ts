@@ -181,4 +181,12 @@ describe('automatic doors', () => {
     e.runFor(15);
     expect(e.state.flow.vehicles.filter((v) => v.blocked?.note.includes('out of service'))).toEqual([]);
   });
+
+  it('refuse commands that make no sense', () => {
+    const e = fresh();
+    expect(() => e.setDoorFault('NOPE', true)).toThrow('Unknown door');
+    expect(() => e.setDoorFault('F1-E', false)).toThrow('in service');
+    e.setDoorFault('F1-E', true);
+    expect(() => e.setDoorFault('F1-E', true)).toThrow('already');
+  });
 });
