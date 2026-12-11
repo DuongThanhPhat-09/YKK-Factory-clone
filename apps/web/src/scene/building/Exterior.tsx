@@ -242,4 +242,5 @@ export function Exterior({ b }: { b: BuildingDef }) {
   const level = useUi((s) =>
     s.entered === b.id ? (b.floors.find((f) => f.id === s.floorId)?.level ?? 1) : 0,
   );
+  const select = useUi((s) => s.selectBuilding);
 }
