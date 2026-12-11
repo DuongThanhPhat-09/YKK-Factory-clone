@@ -75,4 +75,5 @@ interface Taken {
 export class FlowLedger {
   /** Detailed rows (events, jobs, transports) before this minute are not recorded. */
   logFrom = 0;
+  readonly fleet: Fleet;
 }
