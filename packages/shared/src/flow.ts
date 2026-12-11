@@ -67,3 +67,4 @@ export const MATERIALS: MaterialDef[] = [
   mat('INSPECTED_ZIPPER', 'Inspected zippers', 'pcs', 'intermediate'),
   mat('PACKAGED_ZIPPER', 'Packaged zippers', 'pcs', 'finished'),
 ];
+export const materialById: ReadonlyMap<string, MaterialDef> = new Map(MATERIALS.map((m) => [m.id, m]));
