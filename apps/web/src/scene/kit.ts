@@ -47,4 +47,7 @@ export const arcZ = (z: number, cx: number, cy: number, r: number, a0: number, a
 export class Builder {
   private parts = new Map<Surface, THREE.BufferGeometry[]>();
   readonly lod = currentLod;
+
+  /** `grounded` geometry stands on the floor, so its lower part is darkened like a contact shadow. */
+  constructor(private readonly grounded = false) {}
 }
