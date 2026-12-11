@@ -140,5 +140,12 @@ export default function Lab() {
 
   const compare = async () => {
     setBusy(true);
+    await command(async () => {
+      const r = await api<ScenarioResult>(`/scenarios/${id}/compare`, {
+        method: 'POST',
+        body: { params: p },
+      });
+      setResults((x) => ({ ...x, [id]: r }));
+    });
   };
 }
