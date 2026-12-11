@@ -258,6 +258,7 @@ function DoorCard({ id }: { id: string }) {
             {DOOR_FAULT_IDS.map((f) => (
               <Button
                 key={f}
+                title={DOOR_FAULTS[f].note}
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
