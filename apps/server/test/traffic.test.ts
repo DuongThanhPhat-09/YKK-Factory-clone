@@ -26,3 +26,4 @@ import { EVER, type Pose, schedule, type Slot, Timetable, touches } from '../src
 // ------------------------------------------------------------------ the rules, on their own
 
 const R = 0.5;
+const STEP_MIN = 0.1;
