@@ -135,3 +135,6 @@ export function Tip({ label, side = 'top', children }: { label: string; side?: S
     </span>
   );
 }
+
+const iconButton = (on: boolean) =>
+  `grid size-9 place-items-center rounded-lg transition-colors duration-150 disabled:opacity-35 ${on ? 'bg-accent/15 text-accent' : 'text-ink-2 enabled:hover:bg-white/8 enabled:hover:text-ink'}`;
