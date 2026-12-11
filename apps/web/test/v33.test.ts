@@ -66,6 +66,7 @@ describe('doors as shown', () => {
     fault: null,
     release: [],
     sensors: { approach: [], threshold: [], exit: [] },
+    zones: [],
   });
   const message = (from: number, to: number, doors: DoorLive[]) =>
     ({
