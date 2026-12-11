@@ -234,4 +234,5 @@ export interface WarehouseLive {
   occupied: number;
   queue: number;
   inboundToday: number;
+  outboundToday: number;
 }
