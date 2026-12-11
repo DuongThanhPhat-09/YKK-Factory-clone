@@ -961,4 +961,10 @@ export class SimulationEngine {
     this.events.tasks.set(id, { ...task });
     return { ...task };
   }
+
+  completeTask(id: string): void {
+    const task = this.openTask(id);
+    if (task.status !== 'IN_PROGRESS') throw new SimulationError('Task has not started', 409);
+    this.restore(this.def(task.machineId));
+  }
 }
