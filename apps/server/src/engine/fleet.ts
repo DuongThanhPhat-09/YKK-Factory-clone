@@ -642,5 +642,6 @@ export class Fleet {
     const s0 = Math.max(0, a.knots[0]![1] - 2);
     const s1 = a.knots.at(-1)![1];
     const path = [...stretch(a.path, s0, s1), ...b.path.slice(1)];
+    const shift = lengthOf(path) - lengthOf(b.path);
   }
 }
