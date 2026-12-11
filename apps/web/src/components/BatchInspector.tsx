@@ -59,4 +59,84 @@ export function BatchBody({ id }: { id: string }) {
     ),
   ];
   const progress = trip?.progress ?? job?.progress ?? null;
+  return (
+    <div className="space-y-3">
+      {progress !== null && (
+        <div>
+          <div className="mb-1 flex justify-between text-xs">
+            <span className="text-ink-3">
+              {trip
+                ? trip.held
+                  ? `Held before ${placeName(trip.to)}`
+                  : `To ${placeName(trip.to)}`
+                : 'Being made'}
+            </span>
+            <span className="tnum">{pct(progress, 0)}</span>
+          </div>
+          <Meter value={progress} color={trip?.held ? '#f97316' : '#22d3ee'} label="Progress" />
+          {trip?.note && <p className="mt-1 text-[11px] text-amber-300">{trip.note}</p>}
+        </div>
+      )}
+      <div>
+        <Row k="Product" v={productName(b.product)} />
+        <Row
+          k="Quantity"
+          v={`${quantityOf(b.quantity, b.unit)} / ${quantityOf(b.initialQuantity, b.unit)}`}
+        />
+        <Row k="Location" v={b.location} />
+        {b.machineId && machineById.has(b.machineId) && (
+          <Row
+            k="Floor"
+            v={machineById.get(b.machineId)!.floorId.replace(/F(\d)-(\d)/, 'Factory $1, floor $2')}
+          />
+        )}
+        {trip && (
+          <>
+            <Row k="Containers" v={`${trip.containers} · ${trip.delivered} delivered`} />
+            <Row k="Transport" v={trip.vehicles.length > 0 ? 'On its way' : 'Waiting'} />
+          </>
+        )}
+        {b.destination && <Row k="Destination" v={placeName(b.destination)} />}
+        <Row k="Made by" v={b.stage ? stageName(b.stage) : 'Supplier'} />
+        <Row k="Created" v={`${duration(Math.max(0, now - b.createdAt))} ago`} />
+        {b.rejected > 0 && <Row k="Rejected" v={quantityOf(b.rejected, b.unit)} />}
+        {detail?.quality && (
+          <Row k="Inspection" v={`${num(detail.quality.good)} / ${num(detail.quality.inspected)} passed`} />
+        )}
+      </div>
+      {past.length > 0 && (
+        <p className="text-[11px] text-ink-2">
+          <span className="text-ink-3">Done: </span>
+          {past.join(', ')}
+        </p>
+      )}
+      {detail && detail.nextStages.length > 0 && b.status !== 'REJECTED' && (
+        <Row k="Next" v={detail.nextStages[0]} />
+      )}
+      {detail && detail.nextStages.length > 1 && b.status !== 'REJECTED' && (
+        <p className="text-[11px] text-ink-3">Then: {detail.nextStages.slice(1).join(' → ')}</p>
+      )}
+      <Chips title="Made from" list={parents} />
+      <Chips title="Went into" list={children} />
+      <div>
+        <div className="mb-1 text-xs font-semibold">History</div>
+        {detail?.history.length ? (
+          <ol className="space-y-1 border-l border-line pl-3 text-[11px]">
+            {detail.history.slice(-30).map((e) => (
+              <li key={e.id}>
+                <span className="tnum text-ink-3">{formatSimTime(e.simMinute)}</span>{' '}
+                <b className="font-medium">{EVENT_LABEL[e.type]}</b>
+                {e.quantity !== null && e.unit && (
+                  <span className="text-ink-2">, {quantityOf(e.quantity, e.unit)}</span>
+                )}
+                {e.machineId && <div className="text-ink-3">{placeName(e.machineId)}</div>}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="text-[11px] text-ink-3">No events</p>
+        )}
+      </div>
+    </div>
+  );
 }
