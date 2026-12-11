@@ -281,3 +281,7 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
     await tx.flowSample.createMany({ data: c.map((x) => ({ simMinute: x.t, data: JSON.stringify(x) })) });
   }
 }
+
+export async function saveSnapshot(db: Db, engine: SimulationEngine): Promise<void> {
+  const s = engine.state;
+}
