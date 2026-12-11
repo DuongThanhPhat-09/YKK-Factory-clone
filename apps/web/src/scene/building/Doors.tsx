@@ -144,3 +144,8 @@ function frameParts(d: DoorDef): Part[] {
   }
   return b.build();
 }
+
+/** One leaf, slat or section: the moving parts, as built at their place when closed. */
+function leafParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] } {
+  const H = d.height;
+}
