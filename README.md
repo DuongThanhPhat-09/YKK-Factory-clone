@@ -132,3 +132,18 @@ apps/web            React interface and 3D scene
 - **Material really flows.** Stages pull from finite buffers. A stopped loom starves dyeing only once the buffers between them run out.
 - **Nothing moves by itself in 3D.** The server drives every vehicle, lift, crane and job. The browser only fills in between two messages, and stops when the simulation does.
 - **Connection loss is visible.** The app keeps the last state, stops all motion, shows a banner and reconnects by itself.
+
+### How material is modelled
+
+| Thing | Meaning |
+|---|---|
+| Batch | A quantity of one material, with a status and a place. Fourteen material types, from yarn to packaged zippers |
+| Job | One machine making one batch. It starts when at least half a batch of input is there and the output has room. The input is reserved at the start and used up at the end |
+| Transport | A batch on its way between two machines, in as many trips as its containers need. It takes simulated time, and waits if its destination is full |
+| Vehicle | One of 60 carts, yard shuttles and forklifts, with a fixed size and capacity. It drives on floors and the ground, and changes floors only in a goods lift |
+| Buffer | The stock between two stages. It is the sum of its batches, so the two can never disagree |
+| Link | How much of one batch went into another. Tracing follows these links |
+
+In every step of 15 simulated seconds the engine updates machines, then transports, then the jobs of each stage, then cranes and the truck. Inputs are taken oldest first, though a machine prefers those already beside it. Nothing is made without input, no stock goes below zero, and a machine that is faulty or in maintenance makes no progress. The same seed always gives the same result.
+
+Recipes, batch sizes and stocks are in [process.ts](packages/shared/src/process.ts) and [flow.ts](packages/shared/src/flow.ts); transport times are in [transport.ts](packages/shared/src/transport.ts).
