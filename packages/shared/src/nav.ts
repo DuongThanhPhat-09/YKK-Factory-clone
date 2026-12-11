@@ -9,3 +9,4 @@ import type { BuildingId, MachinePlacement, Rect } from './types';
 import { BAY_PITCH, FLEET, VEHICLES } from './vehicles';
 
 export type Point2 = [number, number];
+export type Point3 = [number, number, number];
