@@ -619,4 +619,8 @@ export class Builder {
       );
     return this;
   }
+  /** Rating plate on a face looking toward +z. */
+  plate(pos: V3, w = 0.36): this {
+    this.box('metal', '#d6dde4', [w, w * 0.45, 0.008], pos);
+  }
 }
