@@ -168,4 +168,73 @@ function Toolbar() {
     if (entered) toggle('showShell');
     else if (building) enter(building);
   };
+  return (
+    <div
+      role="toolbar"
+      aria-label="3D view"
+      data-occluder
+      className="glass pointer-events-auto flex items-center rounded-xl p-1"
+    >
+      <IconButton label="Reset camera" icon={RotateCcw} onClick={resetView} />
+      <IconButton label="Top view" icon={Grid2x2} on={preset === 'top'} onClick={() => setPreset('top')} />
+      <IconButton label="Isometric view" icon={Box} on={preset === 'iso'} onClick={() => setPreset('iso')} />
+      {rule}
+      <Popover label="Floor" icon={Layers} on={entered !== null}>
+        {(close) => (
+          <Choices
+            label="Floor"
+            value={floorId}
+            options={FLOORS}
+            onPick={(id) => {
+              enter(id.slice(0, 2) as 'F1', id);
+              close();
+            }}
+          />
+        )}
+      </Popover>
+      <IconButton
+        label="Building cutaway"
+        icon={SquareDashed}
+        on={entered !== null && showShell}
+        disabled={!building}
+        onClick={cutaway}
+      />
+      {rule}
+      <IconButton label="Material flow" icon={Workflow} on={showFlow} onClick={() => toggle('showFlow')} />
+      <IconButton
+        label="Bottlenecks"
+        icon={TriangleAlert}
+        on={showBottlenecks}
+        onClick={() => toggle('showBottlenecks')}
+      />
+      <IconButton label="Labels" icon={Tag} on={showLabels} onClick={() => toggle('showLabels')} />
+      {rule}
+      <Popover label="Lighting" icon={Sun}>
+        {(close) => (
+          <Choices<LightingPreset>
+            label="Lighting"
+            value={lighting}
+            options={LIGHTING_PRESETS.map((id) => ({ id, label: title(id) }))}
+            onPick={(id) => {
+              setLighting(id);
+              close();
+            }}
+          />
+        )}
+      </Popover>
+      <Popover label="Graphics quality" icon={Gauge}>
+        {(close) => (
+          <Choices<Quality>
+            label="Graphics quality"
+            value={quality}
+            options={QUALITIES.map((id) => ({ id, label: title(id) }))}
+            onPick={(id) => {
+              setQuality(id);
+              close();
+            }}
+          />
+        )}
+      </Popover>
+    </div>
+  );
 }
