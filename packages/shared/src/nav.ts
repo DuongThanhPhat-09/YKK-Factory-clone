@@ -1141,4 +1141,7 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
     for (const piece of splitAtReversals(way)) legs.push(driveLeg(piece, start, end, places));
     start = end;
   };
+  const ride = (to: string) => {
+    const b = buildingAt(to);
+  };
 }
