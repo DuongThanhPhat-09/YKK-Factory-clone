@@ -505,4 +505,31 @@ export class SimulationEngine {
     }
     return out.sort((a, b) => b.urgency - a.urgency || a.item.id.localeCompare(b.item.id));
   }
+
+  private startMove(
+    w: WarehouseDef,
+    rt: WarehouseRt,
+    item: WarehouseItemDef,
+    direction: 'INBOUND' | 'OUTBOUND',
+  ): void {
+    if (direction === 'INBOUND') {
+      const slot = pickFreeSlot(rt);
+      if (item.source.kind === 'supplier') rt.receiving[item.id]! -= 1;
+      const batch = this.flow.pickInbound(w.machineId, item, slot);
+      rt.current = { itemId: item.id, direction, qty: item.palletQty, slot, remaining: w.cycleMin, batch };
+    } else {
+      let slot = -1;
+      let oldest = Infinity;
+      rt.slots.forEach((x, i) => {
+        if (x?.item === item.id && x.seq < oldest) {
+          oldest = x.seq;
+          slot = i;
+        }
+      });
+      const { qty, batch } = rt.slots[slot]!;
+      rt.current = { itemId: item.id, direction, qty, slot, remaining: w.cycleMin, batch };
+      rt.slots[slot] = null;
+      this.flow.pickOutbound(batch);
+    }
+  }
 }
