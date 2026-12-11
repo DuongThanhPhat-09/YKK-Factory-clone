@@ -38,4 +38,10 @@ export function aggregateOee(inputs: readonly OeeInput[]): OeeResult {
   let operating = 0;
   let idealTotal = 0;
   let idealGood = 0;
+  for (const i of inputs) {
+    planned += i.plannedMin;
+    operating += i.operatingMin;
+    idealTotal += i.idealCycleMin * i.totalCount;
+    idealGood += i.idealCycleMin * i.goodCount;
+  }
 }
