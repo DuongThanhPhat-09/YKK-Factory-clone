@@ -99,4 +99,5 @@ export function bayParts(floorId: string): Part[] {
       b.box('paint', '#2f8fb5', [0.06, 0.008, l * 2], [v.x + s * 0.7, 0.006, v.z]);
     }
   }
+  return b.build();
 }
