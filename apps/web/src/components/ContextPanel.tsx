@@ -188,4 +188,5 @@ function DoorCard({ id }: { id: string }) {
   const def = doorById.get(id)!;
   const i = DOORS.indexOf(def);
   const live = useLive((s) => s.live?.flow.doors?.[i]);
+  const select = useUi((s) => s.selectDoor);
 }
