@@ -428,5 +428,9 @@ export class Builder {
       for (const i of range(n + 1))
         this.box('metal', frame, [t, h, t], [cx - w / 2 + (w * i) / n, y0 + h / 2, cz + (z * d) / 2]);
     }
+    for (const y of [y0 + 0.03, y0 + h]) {
+      for (const z of [-1, 1]) this.box('metal', frame, [w, t, t], [cx, y, cz + (z * d) / 2]);
+      for (const x of [-1, 1]) this.box('metal', frame, [t, t, d], [cx + (x * w) / 2, y, cz]);
+    }
   }
 }
