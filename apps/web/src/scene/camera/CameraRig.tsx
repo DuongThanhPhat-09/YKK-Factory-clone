@@ -22,4 +22,5 @@ export function CameraRig() {
   const floorId = useUi((s) => s.floorId);
   const details = useUi((s) => s.details);
   const first = useRef(true);
+  const aspect = useRef(1.6);
 }
