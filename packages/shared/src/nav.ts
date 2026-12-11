@@ -754,4 +754,5 @@ function search(
     }
   }
   if (found < 0) return null;
+  const path: Point2[] = [];
 }
