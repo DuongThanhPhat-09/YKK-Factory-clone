@@ -135,4 +135,5 @@ function productionBalance(
   const all = machinesOf.get(departmentId)!;
   const making = all.filter((m) => m.stageId === outputStage);
   const stage = stageById.get(outputStage)!;
+  const outputs = [...new Set(stage.recipes.map((r) => r.output))];
 }
