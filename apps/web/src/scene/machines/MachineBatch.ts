@@ -115,5 +115,16 @@ export class MachineBatch {
         return mesh;
       }),
     }));
+    this.flows = model.flows.map((flow) => {
+      const points = flow.path.map((p) => new THREE.Vector3(...p));
+      const lengths = points.slice(1).map((p, i) => p.distanceTo(points[i]!));
+      return {
+        flow,
+        points,
+        lengths,
+        total: lengths.reduce((a, b) => a + b, 0),
+        meshes: flow.parts.map((p) => this.mesh(p, n * flow.count, true)),
+      };
+    });
   }
 }
