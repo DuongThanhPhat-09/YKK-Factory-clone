@@ -23,3 +23,4 @@ const app = await buildApp(runtime, {
 // Loopback only: this is a local demonstration without authentication.
 await app.listen({ port, host: '127.0.0.1' });
 runtime.start();
+console.log(`Digital twin server: http://localhost:${port}`);
