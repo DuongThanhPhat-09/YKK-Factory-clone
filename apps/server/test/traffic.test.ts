@@ -234,4 +234,6 @@ function overlap(a: [string, number[]], b: [string, number[]]): boolean {
     return { x: x!, z: z!, c: Math.cos(h!), s: Math.sin(h!), l: size[0] / 2, w: size[1] / 2 };
   };
   const [p, q] = [box(a), box(b)];
+  const ext = (o: typeof p, ux: number, uz: number) =>
+    o.l * Math.abs(o.c * ux + o.s * uz) + o.w * Math.abs(o.c * uz - o.s * ux);
 }
