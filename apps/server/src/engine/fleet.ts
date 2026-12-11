@@ -1389,4 +1389,13 @@ export class Fleet {
     if (this.s.tick % 4 === 0) this.reassign();
     for (let i = 0; i < HURRY_TRIES; i++) this.hurry();
   }
+
+  /**
+   * The earliest a vehicle could have done something at a place on its own floor: driving straight there at full
+   * speed, with nobody in the way. Never later than any timetable can make it.
+   */
+  private soonest(start: Start, [x, y, z]: Point3, v: VehicleRt, work = HANDLING_MIN): number {
+    if (Math.abs(start.at[1] - y) > 1) return -EVER;
+    return start.time + Math.hypot(x - start.at[0], z - start.at[2]) / this.bodies.get(v.id)!.top + work;
+  }
 }
