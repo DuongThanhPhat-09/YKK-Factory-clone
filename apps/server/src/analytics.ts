@@ -122,4 +122,6 @@ export async function analytics(
   const rows = all.filter((r) => ids.has(r.machineId)).map((r) => ({ ...r, slot: Number(r.slot) }));
   const producing = (r: Row) => machineById.get(r.machineId)!.stageId !== 'wh';
   const targetRate = sumBy(scope.outputs, (m) => m.targetRate);
+
+  const slots = [...new Set(rows.map((r) => r.slot))].sort((a, b) => a - b);
 }
