@@ -1908,5 +1908,12 @@ export class Fleet {
     const part = knots.slice(i0, i1 + 1);
     const s0 = Math.max(0, part[0]![1] - b.axle - 0.6);
     const s1 = Math.min(lengthOf(step.path), part.at(-1)![1] + b.axle + 0.6);
+    return {
+      kind: 'drive',
+      path: slicePath(step.path, s0, s1).map(point),
+      knots: part.map(([t, s]): Knot => [round4(t), round3(s - s0)]),
+      t0: round4(step.t0),
+      t1: round4(step.t1),
+    };
   }
 }
