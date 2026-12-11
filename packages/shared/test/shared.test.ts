@@ -43,3 +43,14 @@ describe('OEE', () => {
     expect(aggregateOee([a, b]).oee).toBeCloseTo(0.75);
   });
 });
+
+describe('plant model', () => {
+  it('has unique machine ids with valid references', () => {
+    expect(new Set(MACHINES.map((m) => m.id)).size).toBe(MACHINES.length);
+    for (const m of MACHINES) {
+      expect(DEPARTMENTS.some((d) => d.id === m.departmentId)).toBe(true);
+      expect(PROFILES[m.type]).toBeDefined();
+      expect(m.stageId === 'wh' || STAGES.some((s) => s.id === m.stageId)).toBe(true);
+    }
+  });
+});
