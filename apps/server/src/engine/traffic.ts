@@ -227,4 +227,50 @@ export function schedule(
     lo[k] = x;
     hi[k] = to + early;
   };
+  for (let i = 0; i < poses.length; i++) {
+    const p = poses[i]!;
+    const came = i > 0 ? poses[i - 1]!.next : 0;
+    let soonest = start;
+    if (i > 0) {
+      soonest = EVER;
+      for (const w of before) if (w.lo + came < soonest) soonest = w.lo + came;
+    }
+    n = 0;
+    early = 0;
+    late = 0;
+    if (p.closed) for (const [from, to] of p.closed) taken(from, to);
+    for (const a of p.areas) {
+      early = pad + (a.before ?? came);
+      late = pad + (a.after ?? p.next);
+      table.query(v, a, soonest - early, taken);
+    }
+    const now: Window[] = [];
+    const add = (from: number, to: number) => {
+      if (to - from < 1e-6) return;
+      if (i === 0) {
+        if (from <= start + 1e-6) now.push({ lo: start, hi: to, back: -1 });
+        return;
+      }
+      let at = EVER;
+      let back = -1;
+      for (let k = 0; k < before.length; k++) {
+        const w = before[k]!;
+        const t = Math.max(w.lo + came, from);
+        if (t > to || t - came > w.hi + 1e-9 || t >= at) continue;
+        at = t;
+        back = k;
+      }
+      if (back >= 0) now.push({ lo: at, hi: p.pass ? Math.min(to, before[back]!.hi + came) : to, back });
+    };
+    let free = soonest;
+    for (let k = 0; k < n; k++) {
+      if (lo[k]! > free) add(free, lo[k]!);
+      if (hi[k]! > free) free = hi[k]!;
+    }
+    if (free < EVER / 2) add(free, EVER);
+    if (now.length === 0) return null;
+    if (reach && now.some((w) => w.hi >= EVER)) reach.pose = i;
+    windows.push(now);
+    before = now;
+  }
 }
