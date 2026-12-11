@@ -106,4 +106,5 @@ export async function analytics(
   const engine = runtime.engine;
   const now = engine.state.t;
   const step = rangeMin <= 120 ? BUCKET_MIN : rangeMin <= 480 ? 15 : 30;
+  const end = Math.floor(now / BUCKET_MIN) * BUCKET_MIN;
 }
