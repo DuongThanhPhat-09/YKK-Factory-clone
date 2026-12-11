@@ -346,4 +346,5 @@ export const PROCESS_NODES: ProcessNode[] = [
   { id: 'weaving', label: 'Weaving', departmentId: 'WVG', stageId: 'wvg-weave' },
   { id: 'dyeing', label: 'Dyeing', departmentId: 'DYE', stageId: 'dye-dye' },
   { id: 'drying', label: 'Drying', departmentId: 'DYE', stageId: 'dye-dry' },
+  { id: 'tape', label: 'Tape Preparation', departmentId: 'DYE', stageId: 'dye-insp' },
 ];
