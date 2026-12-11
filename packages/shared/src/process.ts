@@ -317,4 +317,13 @@ export const WAREHOUSES: WarehouseDef[] = [
       wip('chain-metal', 'Metal chain', 'm', '#e76624', 'met-out', 'met-line', 200, 420, 11, 6),
     ],
   },
+  {
+    id: 'WH3',
+    name: 'Shipping Warehouse (Factory 3)',
+    machineId: 'ASRS-03',
+    bays: 12,
+    levels: 5,
+    cycleMin: 1,
+    items: [fg('coil', 1200, 40, 18), fg('vislon', 800, 32, 15), fg('metal', 800, 32, 15)],
+  },
 ];
