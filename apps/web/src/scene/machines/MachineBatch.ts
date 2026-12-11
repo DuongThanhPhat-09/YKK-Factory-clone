@@ -199,4 +199,8 @@ export class MachineBatch {
     this.gaugeTimer -= dt;
     if (this.gauge && (changed || this.gaugeTimer <= 0)) this.updateGauge();
   }
+
+  private updateGauge(): void {
+    this.gaugeTimer = 0.4;
+  }
 }
