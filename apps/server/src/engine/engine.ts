@@ -947,5 +947,6 @@ export class SimulationEngine {
 
   startTask(id: string): MaintenanceTaskDto {
     const task = this.openTask(id);
+    if (task.status !== 'SCHEDULED') throw new SimulationError('Task is already in progress', 409);
   }
 }
