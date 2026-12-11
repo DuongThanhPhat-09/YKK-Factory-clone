@@ -225,4 +225,28 @@ function Lift({ def }: { def: LiftDef }) {
   const gates = useRef<(THREE.Group | null)[]>([]);
   const y = useRef(top(def)[0]!);
   const [wx, wz] = [b.position[0] + def.x, b.position[1] + def.z];
+
+  useFrame((_, dt) => {
+    const lift = (f: FlowLive | null) => f?.lifts.find((l) => l.buildingId === def.buildingId);
+    const [was, is] = [lift(playback.shown), lift(playback.playing)];
+    if (!was || !is || !platform.current) return;
+    let rider = null;
+    for (const m of motions.values())
+      if (Math.abs(m.x - wx) < LIFT_HALF - 0.2 && Math.abs(m.z - wz) < LIFT_HALF - 0.2) rider = m;
+    if (rider) y.current = rider.y;
+    else {
+      const gap = was.y + (is.y - was.y) * playback.progress - y.current;
+      y.current += Math.sign(gap) * Math.min(Math.abs(gap), dt * 30);
+    }
+    platform.current.position.y = y.current;
+    // Seen for as long as what it carries.
+    platform.current.visible = !floorId || onFloor({ x: wx, y: y.current, z: wz }, floorId);
+    gates.current.forEach((g, i) => {
+      if (!g) return;
+      // Raised while the platform is there.
+      const open = Math.abs(y.current - top(def)[i]!) < 0.05 && !(rider && is.phase === 'MOVING');
+      const gap = (open ? GATE_LIFT : 0) - g.position.y;
+      g.position.y += Math.sign(gap) * Math.min(Math.abs(gap), dt * 6);
+    });
+  });
 }
