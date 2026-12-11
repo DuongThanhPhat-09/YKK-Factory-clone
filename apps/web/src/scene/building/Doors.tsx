@@ -70,4 +70,14 @@ function frameParts(d: DoorDef): Part[] {
   }
   // lintel and the radar that detects vehicles, on both faces
   b.body('#59636f', [0.7, 0.32, W + 0.6], [-0.05, top + 0.16, 0], 0.04);
+  for (const x of [0.33, -0.43]) {
+    b.box('dark', '#1b2129', [0.14, 0.1, 0.22], [x, top - 0.05, 0], [0, 0, Math.sign(x) * -0.5]);
+    b.box(
+      'glow',
+      '#7fd0ff',
+      [0.012, 0.04, 0.12],
+      [x + Math.sign(x) * 0.07, top - 0.08, 0],
+      [0, 0, Math.sign(x) * -0.5],
+    );
+  }
 }
