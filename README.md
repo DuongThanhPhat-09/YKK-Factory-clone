@@ -38,3 +38,15 @@ NODE_OPTIONS=--use-system-ca npm run setup
 The flag needs Node 22.15, 23.8 or newer. It is only needed once.
 
 </details>
+
+## A five-minute tour
+
+The 3D view takes most of the screen. Five items on the left lead everywhere else: **Factory**, **Production**, **Logistics**, **Analytics** and **More**. Hover over any icon for its name.
+
+1. Click **Factory 2** in the scene, then **Enter**.
+2. Choose **Floor 2** in the location bar at the top left, then **Weaving**.
+3. Click a weaving machine. A small card shows its status, OEE, rate and alarm. **Details** opens the rest in six tabs.
+4. Press **Fail**. The machine stops moving, its beacon turns red, and a critical alarm appears at the top.
+5. Watch its rate drop to zero and its OEE fall. Buffers hide a short stop from downstream departments; a longer one reaches them.
+6. Open **More > Alarms** and press **Locate** to return to the machine.
+7. Press **Recover** on the card. Production resumes and the alarm resolves. **Esc** closes the details, then the card.
