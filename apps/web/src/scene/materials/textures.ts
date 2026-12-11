@@ -40,4 +40,10 @@ export function speckle(
   seed = 7,
 ): void {
   const r = seeded(seed);
+  for (let i = 0; i < count; i++) {
+    const v = r() > 0.5 ? 255 : 0;
+    c.fillStyle = `rgba(${v},${v},${v},${alpha * r()})`;
+    const s = 1 + r() * 2;
+    c.fillRect(r() * w, r() * h, s, s);
+  }
 }
