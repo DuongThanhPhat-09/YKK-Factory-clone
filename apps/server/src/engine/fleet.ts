@@ -459,5 +459,10 @@ export class Fleet {
     const end = step.knots.at(-1)![1];
     let t = now + 2 * b.ramp;
     let s = distanceAt(step.knots, t);
+    // Not in a corner: there, it would be close to something.
+    while (!atOnce && s < end - 0.3 && !this.straight(step.path, s, b.axle)) {
+      s += 0.25;
+      t = timesAt(step.knots, s)[0];
+    }
   }
 }
