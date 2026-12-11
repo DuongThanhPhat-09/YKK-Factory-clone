@@ -121,4 +121,5 @@ function transportRoutes() {
       if (i.sink.kind === 'shipping') add(w.machineId, 'DOCK');
       else for (const to of bufferUsers.get(i.sink.buffer)!) add(w.machineId, to);
     }
+  return [...pairs].map(([id, p]) => ({ id, ...p, ...transportPlan(p.fromId, p.toId) }));
 }
