@@ -36,3 +36,4 @@ export function wallGeometry(
   }
   shape.lineTo(half, 0);
   shape.lineTo(half, h);
+  shape.lineTo(-half, h);
