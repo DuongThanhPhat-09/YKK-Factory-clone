@@ -172,4 +172,5 @@ export const STAGES: StageDef[] = [
     ],
     'met-wip',
   ),
+  one('col-form', 'Coil Forming', [['mono-line', 0.012]], 'col-elem'),
 ];
