@@ -227,3 +227,14 @@ export const BOM: BomLine[] = STAGES.flatMap((s) =>
     })),
   ),
 );
+
+const usersOf = (buffer: string): string[] => {
+  const stages = STAGES.filter((s) => s.recipes.some((r) => r.inputs.some((i) => i.buffer === buffer)));
+  const stores = WAREHOUSES.filter((w) =>
+    w.items.some((i) => i.source.kind === 'buffer' && i.source.buffer === buffer),
+  );
+  return [
+    ...MACHINES.filter((m) => stages.some((s) => s.id === m.stageId)).map((m) => m.id),
+    ...stores.map((w) => w.machineId),
+  ];
+};
