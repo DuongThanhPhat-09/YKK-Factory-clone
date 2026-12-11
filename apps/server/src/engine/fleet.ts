@@ -137,6 +137,8 @@ interface Crossing {
   sense: number;
   enter: number;
   leave: number;
+  /** When it is DOOR_SENSE_M past the doorway, out of reach of the sensors on the other side. */
+  gone: number;
   /** Metres along its way of the last point before the doorway. */
   clear: number;
 }
