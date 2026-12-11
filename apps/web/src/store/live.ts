@@ -46,3 +46,5 @@ export const simRunning = (): boolean => {
   return s.connection === 'open' && (s.live?.running ?? false);
 };
 export const simSpeed = (): number => useLive.getState().live?.speed ?? 1;
+
+const POINTS = 180;
