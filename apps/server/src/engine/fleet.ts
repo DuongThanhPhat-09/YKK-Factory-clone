@@ -354,6 +354,8 @@ export class Fleet {
         from: from - GAP,
         to: to + GAP,
       });
+      // One vehicle in a doorway at a time.
+      const bits = doorsIn(a);
     };
   }
 }
