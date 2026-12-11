@@ -46,3 +46,10 @@ const steady = () => {
   };
   return e;
 };
+/** Steps until something holds, for at most a simulated day. */
+function until(e: SimulationEngine, done: () => boolean): void {
+  for (let i = 0; !done(); i++) {
+    if (i > 5760) throw new Error('It did not happen within a simulated day');
+    e.step();
+  }
+}
