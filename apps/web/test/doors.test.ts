@@ -29,3 +29,4 @@ import {
   rollingHousing,
   rollingSlat,
   sectionalPoses,
+  SECTIONS,
