@@ -93,4 +93,5 @@ export class MachineBatch {
   private readonly ownGeometry: THREE.BufferGeometry[] = [];
   private readonly gauge: THREE.InstancedMesh | null = null;
   private readonly sphere = new THREE.Sphere();
+  private hasWeb = false;
 }
