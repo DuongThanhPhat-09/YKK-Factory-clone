@@ -336,4 +336,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('MEL-F1', 'Mechanical', 'Element punch fault'), f('MEL-F2', 'Jam / blockage', 'Wire feed jam')],
     warning: w('MEL-W', 'vibration', 'Element machine vibration high'),
   },
+  finishing: {
+    label: 'Zipper Finishing Machine', size: [4.8, 2.8, 2.8], temp: [38, 54], vib: [2, 4.2], power: [2, 8], rel: [1400, 11], defect: 0.007,
+    faults: [f('FIN-F1', 'Mechanical', 'Slider mounting head fault'), f('FIN-F2', 'Jam / blockage', 'Finishing infeed jam')],
+    warning: w('FIN-W', 'vibration', 'Finishing head vibration high'),
+  },
 };
