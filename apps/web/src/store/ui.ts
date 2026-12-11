@@ -94,3 +94,7 @@ interface UiStore {
 }
 
 const QUALITY_KEY = 'twin.quality';
+const savedQuality = (): Quality => {
+  const q = localStorage.getItem(QUALITY_KEY);
+  return q === 'LOW' || q === 'HIGH' ? q : 'MEDIUM';
+};
