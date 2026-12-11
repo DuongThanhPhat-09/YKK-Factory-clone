@@ -1194,5 +1194,22 @@ export class SimulationEngine {
         goodCount: c.good,
       },
     ]);
+    return {
+      status: m.status,
+      reason: m.reason,
+      rate: m.rate,
+      temperature: m.temperature,
+      vibration: m.vibration,
+      power: m.power,
+      health: m.health,
+      ...oee,
+      goodToday: m.day.good,
+      totalToday: m.day.total,
+      downtimeToday: m.day.downtime,
+      energyToday: m.day.energy,
+      lastMaintenance: m.lastMaintenance,
+      batch: def.type === 'dyeing' ? (job ? job.done / job.qty : 0) : null,
+      alarms: Object.values(this.state.alarms).filter((a) => a.machineId === id).length,
+    };
   }
 }
