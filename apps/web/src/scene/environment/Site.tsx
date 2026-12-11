@@ -344,4 +344,18 @@ function Trees() {
     crowns.current!.instanceMatrix.needsUpdate = true;
     if (crowns.current!.instanceColor) crowns.current!.instanceColor.needsUpdate = true;
   }, []);
+  return (
+    <>
+      <instancedMesh ref={trunks} args={[undefined, undefined, trees.length]} raycast={noRaycast}>
+        <cylinderGeometry args={[0.14, 0.2, 2.4, 6]} />
+        <meshStandardMaterial color="#5a4a3c" roughness={1} />
+      </instancedMesh>
+      <instancedMesh
+        ref={crowns}
+        args={[crown, crownMaterial, trees.length]}
+        castShadow
+        raycast={noRaycast}
+      />
+    </>
+  );
 }
