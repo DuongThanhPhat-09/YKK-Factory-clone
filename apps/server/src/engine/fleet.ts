@@ -1505,6 +1505,9 @@ export class Fleet {
         if (step.t1 >= from - 1)
           for (const c of this.crossingsOf(v, step))
             if (c.door === d && c.gone >= from && c.sense <= to) out.push(zoneOf(c, v.id));
+    return out;
+  }
+
   // ---------------------------------------------------------------- who carries what
 
   /** Roughly how far it is to a place, in metres. A change of floor counts as some more. */
