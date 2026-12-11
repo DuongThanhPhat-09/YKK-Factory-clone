@@ -59,4 +59,13 @@ export const quantityOf = (q: number, unit: string) =>
 
 export function BatchStatusBadge({ status }: { status: BatchStatus }) {
   const s = BATCH_STATUS[status];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-ink"
+      style={{ background: `${s.color}26` }}
+    >
+      <i className="size-2 rounded-full" style={{ background: s.color }} />
+      {s.label}
+    </span>
+  );
 }
