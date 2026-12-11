@@ -22,3 +22,6 @@ export type Surface =
   | 'chain'
   | 'chainMetal'
   | 'belt';
+
+/** Web speed in metres per second at normal machine pace. */
+export const WEB_SPEED = { tape: 0.34, chain: 0.3, chainMetal: 0.3, belt: 0.5 } as const;
