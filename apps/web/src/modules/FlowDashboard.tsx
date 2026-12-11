@@ -17,4 +17,5 @@ const MAKERS = DEPARTMENTS.filter((d) => d.outputStage !== null);
 
 function Tiles() {
   const s = useLive((x) => x.live?.flow.stats);
+  if (!s) return null;
 }
