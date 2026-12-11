@@ -308,4 +308,22 @@ export function ProductRoutes() {
   const marked = useMemo(() => (chosen ? new Set(order) : null), [chosen, order]);
   if (!net) return null;
   const border = chosen ? colorFor([chosen], chosen) : 'rgba(90,112,150,.6)';
+  return (
+    <>
+      <Plan marked={marked} />
+      {net.segments.length > 0 && <Lines net={net} chosen={chosen} />}
+      {order.map((id, i) => (
+        <DepartmentLabel
+          key={id}
+          id={id}
+          n={chosen ? i + 1 : null}
+          border={border}
+          sends={chosen ? lit.filter((h) => h.from === id && buildingOf(h.to) === buildingOf(id)) : []}
+        />
+      ))}
+      {LANES.map((b) => (
+        <LaneLabel key={b.from} hops={lit} lane={b} chosen={chosen} />
+      ))}
+    </>
+  );
 }
