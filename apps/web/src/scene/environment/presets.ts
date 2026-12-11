@@ -75,3 +75,8 @@ const INSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
     night: 0,
   },
 };
+
+export const setupFor = (preset: LightingPreset, inside: boolean): LightSetup => ({
+  sky: SKY[preset],
+  ...(inside ? INSIDE : OUTSIDE)[preset],
+});
