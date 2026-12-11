@@ -54,4 +54,10 @@ export class Builder {
   private seg(n: number): number {
     return this.lod === 0 ? Math.max(6, Math.round(n * 0.5)) : this.lod === 2 ? Math.round(n * 1.35) : n;
   }
+
+  /** Detail left out of the LOW preset. */
+  fine(f: (b: this) => unknown): this {
+    if (this.lod > 0) f(this);
+    return this;
+  }
 }
