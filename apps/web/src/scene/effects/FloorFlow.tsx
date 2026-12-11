@@ -118,4 +118,10 @@ export function FloorFlow({ floor }: { floor: FloorDef }) {
     () => buildLinks(floor.id, placements).filter((l) => l.path.length > 1 && l.length > 0.2),
     [floor.id, placements],
   );
+  const shown = useMemo(() => {
+    const r = data?.find((x) => x.id === product);
+    if (!r) return links;
+    const depts = new Set(routeDepartments(r));
+    return links.filter((l) => onRoute(depts, l.from.departmentId) && onRoute(depts, l.to.departmentId));
+  }, [links, data, product]);
 }
