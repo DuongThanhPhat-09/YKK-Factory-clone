@@ -519,6 +519,9 @@ describe('lifts', () => {
         const [a, b] = [liftRide(path, heading, t), liftRide(path, heading, t + dt)];
         const flat = Math.hypot(b.pos[0] - a.pos[0], b.pos[2] - a.pos[2]) / dt;
         top = Math.max(top, flat);
+        // Carried: from the gate shutting to its opening, it stands on the platform and only the platform moves.
+        if (t >= ph.shut && t + dt <= ph.open) {
+          expect(flat).toBe(0);
 });
 
 describe('who carries what', () => {
