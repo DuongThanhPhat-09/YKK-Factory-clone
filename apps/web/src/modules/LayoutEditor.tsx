@@ -56,4 +56,19 @@ export default function LayoutEditor() {
   const update = (id: string, patch: Partial<MachinePlacement>) =>
     setEdits((x) => ({ ...x, [id]: { ...(x[id] ?? saved[id]!), ...patch } }));
   const rotate = (id: string) => update(id, { rotation: (all[id]!.rotation + 90) % 360 });
+
+  const save = async () => {
+    await command(
+      async () =>
+        setPlacements(
+          await api<MachinePlacement[]>('/layout', {
+            method: 'PUT',
+            body: {
+              placements: changed.map(({ machineId, x, z, rotation }) => ({ machineId, x, z, rotation })),
+            },
+          }),
+        ),
+      'Layout saved',
+    );
+  };
 }
