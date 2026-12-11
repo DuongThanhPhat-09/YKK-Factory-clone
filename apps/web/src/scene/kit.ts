@@ -447,4 +447,8 @@ export class Builder {
     });
     return this;
   }
+  /** Yellow/black caution strip. */
+  hazard(size: V3, pos: V3): this {
+    const n = Math.max(3, Math.round(size[0] / (this.lod === 0 ? 0.4 : 0.16)));
+  }
 }
