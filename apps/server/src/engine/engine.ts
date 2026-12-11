@@ -59,3 +59,4 @@ const LINE_SPEED = 0.92;
 /** Demo pacing: failures and defects arrive a little more often than the profile values. */
 const FAILURE_PACE = 1.4;
 const DEFECT_SCALE = 1.7;
+const TREND_POINTS = 180;
