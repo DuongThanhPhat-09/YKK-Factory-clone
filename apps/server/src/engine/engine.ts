@@ -69,3 +69,4 @@ const MIN_THROTTLE = 0.35;
 const HEADLINE_DEPARTMENT: Record<string, string> = { F1: 'SLD', F2: 'DYE', F3: 'PCK', site: 'PCK' };
 
 const machinesByStage = new Map<string, MachineDef[]>();
+for (const m of MACHINES) machinesByStage.set(m.stageId, [...(machinesByStage.get(m.stageId) ?? []), m]);
