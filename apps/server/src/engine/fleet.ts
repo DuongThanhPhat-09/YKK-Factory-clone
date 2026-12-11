@@ -98,3 +98,5 @@ const RETRY_MIN = 1;
 /** Minutes of delay for which another way is looked for, and of standing after which that is reported. */
 const DETOUR_MIN = 1.5;
 const JAM_MIN = 10;
+/** Minutes over which lift use and congestion are averaged. */
+const WINDOW_MIN = 20;
