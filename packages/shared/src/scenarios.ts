@@ -105,4 +105,28 @@ export const SCENARIOS: ScenarioDef[] = [
     description: 'Carts, lifts and yard shuttles slow down or stop, so goods arrive late.',
     params: [num('ratePct', 'Transport speed', 0, 90, 10, '% of normal', 20), duration(120), horizon],
   },
+  {
+    id: 'material-shortage',
+    name: 'Material Shortage',
+    departmentId: 'WH1',
+    description: 'Deliveries of one raw material stop and its stock is cut.',
+    params: [
+      {
+        key: 'itemId',
+        label: 'Material',
+        kind: 'select',
+        default: 'raw-yarn',
+        options: [
+          { value: 'raw-yarn', label: 'Yarn' },
+          { value: 'raw-mono', label: 'Monofilament' },
+          { value: 'raw-pom', label: 'Molding pellets' },
+          { value: 'raw-wire', label: 'Metal wire' },
+          { value: 'raw-zinc', label: 'Slider alloy' },
+        ],
+      },
+      num('stockPct', 'Stock remaining', 0, 100, 5, '%', 10),
+      duration(360),
+      horizon,
+    ],
+  },
 ];
