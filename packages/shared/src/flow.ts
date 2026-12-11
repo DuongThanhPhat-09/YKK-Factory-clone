@@ -340,3 +340,5 @@ export function flowStateOf(
   if (idleKind === 'starved') return 'WAITING_FOR_MATERIAL';
   return idleKind === 'blocked' ? 'BLOCKED' : 'IDLE';
 }
+
+export type TransportMode = 'CART' | 'LIFT' | 'YARD' | 'CRANE' | 'DOCK' | 'TRUCK';
