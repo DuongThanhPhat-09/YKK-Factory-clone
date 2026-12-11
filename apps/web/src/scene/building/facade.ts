@@ -224,5 +224,6 @@ export function roofParts(b: BuildingDef): Part[] {
   }
   const hvac = (x: number, z: number) => {
     k.body('#b9c2c9', [4, 1.6, 2.6], [x, 1.4, z], 0.08);
+    k.box('dark', '#59636f', [4.2, 0.2, 2.8], [x, 0.55, z]);
   };
 }
