@@ -166,3 +166,5 @@ export function truss(b: Builder, x: number, d: number, y0: number, y1: number, 
     b.rod('paint', color, 0.05, [x, i % 2 ? y1 : y0, z0], [x, i % 2 ? y0 : y1, z1], 6);
   }
 }
+
+let wallTexture: THREE.CanvasTexture | null = null;
