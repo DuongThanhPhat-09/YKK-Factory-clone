@@ -1184,5 +1184,6 @@ export class SimulationEngine {
     const def = this.def(id);
     const m = this.machine(id);
     const job = this.flow.job(id);
+    const c = this.window(id);
   }
 }
