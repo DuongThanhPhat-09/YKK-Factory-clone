@@ -407,3 +407,66 @@ export function rotaryAssembly(): MachineModel {
     ],
   };
 }
+
+/** Vision inspection of loose sliders on a glass disc. */
+export function sliderInspection(): MachineModel {
+  return {
+    beacon: [1.9, 2.5, -1],
+    fixed: build((b) => {
+      b.feet(3.6, 1.9);
+      b.body(PAINT.white, [3.8, 0.8, 2.2], [0, 0.52, 0], 0.07);
+      b.body(PAINT.blue, [3.84, 0.08, 2.24], [0, 0.95, 0], 0.03);
+      b.cyl('metal', STEEL, 0.95, 0.06, [0.1, 1.02, 0], 'y', 40);
+      // feeder bowl and chute
+      b.cyl('paint', PAINT.slate, 0.34, 0.2, [-1.4, 1.1, -0.3], 'y', 22);
+      b.cone('metal', STEEL, 0.46, 0.34, 0.3, [-1.4, 1.34, -0.3], 28);
+      b.ring('metal', CHROME, 0.45, 0.03, [-1.4, 1.49, -0.3], [PI / 2, 0, 0]);
+      b.box('metal', ALLOY, [0.7, 0.04, 0.12], [-0.85, 1.22, 0.1], [0, -0.5, -0.12]);
+      // cameras on brackets
+      for (const [x, z] of [
+        [0.5, -0.75],
+        [0.9, 0.35],
+        [-0.1, 0.85],
+      ] as const) {
+        b.box('metal', IRON, [0.07, 1.0, 0.07], [x * 1.25, 1.5, z * 1.2]);
+        b.body(DARK, [0.2, 0.34, 0.22], [x, 1.8, z], 0.02, 'dark');
+        b.cyl('metal', '#8e99a6', 0.08, 0.14, [x, 1.58, z], 'y', 16);
+        b.ring('glow', '#e6f3ff', 0.16, 0.02, [x, 1.42, z], [PI / 2, 0, 0]);
+      }
+      // accept and reject bins
+      b.body('#2f9e6b', [0.6, 0.45, 0.5], [1.5, 1.2, -0.6], 0.03);
+      b.body('#b8352f', [0.6, 0.45, 0.5], [1.5, 1.2, 0.4], 0.03);
+      b.box('dark', '#161a20', [0.52, 0.02, 0.42], [1.5, 1.43, -0.6]);
+      b.box('dark', '#161a20', [0.52, 0.02, 0.42], [1.5, 1.43, 0.4]);
+      b.guard(3.7, 1.35, 2.15, [0, 0, 0], 1.0);
+      b.pendant(1.95, 1.15, 2.2, -0.3, 0);
+    }),
+    moving: [
+      moving([0.1, 1.06, 0], { kind: 'spin', axis: 'y', speed: -0.9 }, (b) => {
+        b.cyl('glass', '#cfeaf5', 0.9, 0.02, [0, 0.02, 0], 'y', 40);
+        for (const i of range(18)) {
+          const a = (i * PI) / 9;
+          b.box(
+            'metal',
+            GOLD,
+            [0.12, 0.05, 0.08],
+            [Math.cos(a) * 0.76, 0.055, Math.sin(a) * 0.76],
+            [0, -a, 0],
+          );
+        }
+        b.cyl('metal', IRON, 0.16, 0.12, [0, 0.04, 0], 'y', 18);
+      }),
+      moving([-1.4, 1.45, -0.3], { kind: 'swing', axis: 'y', amp: 0.07, hz: 8 }, (b) => {
+        for (const i of range(16))
+          b.box(
+            'metal',
+            GOLD,
+            [0.08, 0.05, 0.1],
+            [Math.cos(i * 1.9) * 0.25, 0, Math.sin(i * 1.9) * 0.25],
+            [0, i, 0],
+          );
+      }),
+    ],
+    flows: [],
+  };
+}
