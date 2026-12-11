@@ -374,5 +374,6 @@ export class FlowLedger {
       }
     });
     if (pick < 0) return null;
+    const r = stage.recipes[pick]!;
   }
 }
