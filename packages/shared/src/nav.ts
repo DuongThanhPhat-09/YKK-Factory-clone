@@ -626,3 +626,16 @@ function distanceTo(x: number, z: number, p: Point2, q: Point2): number {
   const t = len > 0 ? Math.min(1, Math.max(0, ((x - p[0]) * dx + (z - p[1]) * dz) / len)) : 0;
   return Math.hypot(x - p[0] - dx * t, z - p[1] - dz * t);
 }
+
+/**
+ * Cheapest way from `a` to `b`, or to the nearest node for which `b` returns true. Ends that are on no line are
+ * joined to the nodes around them.
+ */
+function search(
+  plan: Plan,
+  a: Point2,
+  b: Point2 | ((x: number, z: number) => boolean),
+  { heading, avoid = [] }: PathOptions,
+): Point2[] | null {
+  const to = typeof b === 'function' ? null : b;
+}
