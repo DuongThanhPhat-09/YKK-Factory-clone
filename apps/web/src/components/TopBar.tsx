@@ -154,4 +154,5 @@ export function TopBar() {
   const running = useLive((s) => s.live?.running ?? false);
   const speed = useLive((s) => s.live?.speed ?? 1);
   const clock = useLive((s) => (s.live ? formatSimTime(s.live.t) : '--'));
+  const started = useLive((s) => (s.live?.t ?? 0) > 1440);
 }
