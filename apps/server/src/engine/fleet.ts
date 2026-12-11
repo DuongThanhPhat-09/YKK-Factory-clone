@@ -1219,5 +1219,8 @@ export class Fleet {
   /** Places further on where a vehicle could stop before it reaches a door, as it drives, on the way it was to go. */
   private later(v: VehicleRt, d: number): Start[] {
     let enter = EVER;
+    for (const step of v.steps)
+      for (const c of this.crossingsOf(v, step))
+        if (c.door === d && c.enter > this.clock) enter = Math.min(enter, c.enter);
   }
 }
