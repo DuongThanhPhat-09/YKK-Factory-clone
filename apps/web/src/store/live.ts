@@ -112,4 +112,5 @@ export function connectLive(): () => void {
       delay = Math.min(5000, delay * 1.7);
     };
   };
+  open();
 }
