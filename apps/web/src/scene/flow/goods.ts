@@ -155,4 +155,5 @@ export function tintOf(
   if (kind === 'DYED_TAPE') return out.set(DYES[hash(batchId) % DYES.length]!);
   if (kind === 'ZIPPER_CHAIN' || kind.endsWith('_ZIPPER'))
     return out.set(PRODUCT_TINT[product ?? ''] ?? '#ffffff');
+  return out.set('#ffffff');
 }
