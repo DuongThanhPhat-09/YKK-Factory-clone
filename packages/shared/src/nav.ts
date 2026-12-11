@@ -973,4 +973,24 @@ function offLanes(
 /** Puts a line on the ground. Points are added where a ramp begins and ends. */
 function onGround(line: Point2[]): Point3[] {
   const out: Point3[] = [];
+  line.forEach((q, i) => {
+    const p = line[i - 1];
+    const cuts: number[] = [];
+    if (p)
+      for (const d of DOORS) {
+        const k = d.side === 'south' ? 1 : 0;
+        const s = d.side === 'west' ? -1 : 1;
+        for (const edge of [0, RAMP_LENGTH]) {
+          const t = ((k === 0 ? d.x : d.z) + s * edge - p[k]) / (q[k] - p[k]);
+          if (!(t > 1e-4 && t < 1 - 1e-4)) continue;
+          const across = k === 0 ? p[1] + (q[1] - p[1]) * t - d.z : p[0] + (q[0] - p[0]) * t - d.x;
+          if (Math.abs(across) <= DOOR_WIDTH / 2) cuts.push(t);
+        }
+      }
+    for (const t of cuts.sort((x, y) => x - y)) {
+      const [x, z] = [p![0] + (q[0] - p![0]) * t, p![1] + (q[1] - p![1]) * t];
+      out.push([x, groundY(x, z), z]);
+    }
+    out.push([q[0], groundY(q[0], q[1]), q[1]]);
+  });
 }
