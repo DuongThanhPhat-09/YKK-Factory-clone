@@ -365,4 +365,6 @@ export interface BatchDto {
   slot: number | null;
   createdAt: number;
   updatedAt: number;
+  /** Quantity rejected while it was made. */
+  rejected: number;
 }
