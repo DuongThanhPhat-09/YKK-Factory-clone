@@ -37,4 +37,5 @@ export function Lighting() {
   const floorId = useUi((s) => s.floorId);
   const scene = useThree((s) => s.scene);
   const gl = useThree((s) => s.gl);
+  const hemi = useRef<THREE.HemisphereLight>(null);
 }
