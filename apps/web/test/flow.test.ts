@@ -37,3 +37,11 @@ import { shaftParts } from '../src/scene/building/Logistics';
 import { FASTEST, MESSAGE_S, Playback } from '../src/scene/flow/playback';
 import { onBoard, vehicleModel } from '../src/scene/flow/vehicles';
 import { useUi } from '../src/store/ui';
+
+vi.hoisted(() => {
+  const kept = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (k: string) => kept.get(k) ?? null,
+    setItem: (k: string, v: string) => kept.set(k, v),
+  });
+});
