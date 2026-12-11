@@ -29,3 +29,9 @@ export interface PageDef {
   label: string;
   icon: LucideIcon;
 }
+export interface SectionDef {
+  id: 'factory' | 'production' | 'logistics' | 'analytics' | 'more';
+  label: string;
+  icon: LucideIcon;
+  pages: PageDef[];
+}
