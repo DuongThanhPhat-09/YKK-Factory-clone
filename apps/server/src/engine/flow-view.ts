@@ -57,3 +57,5 @@ export function locationOf(b: Pick<BatchFields, 'status' | 'at' | 'dest' | 'slot
       return `Last seen at ${at}`;
   }
 }
+
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
