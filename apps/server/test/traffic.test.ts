@@ -380,4 +380,20 @@ describe('stops', () => {
     }
     expect(seen).toBeGreaterThan(100);
   });
+
+  it('keep their order: nobody is served before who was expected earlier', () => {
+    const e = fresh();
+    for (let i = 0; i < 200; i++) {
+      const due = new Map(e.flow.fleet.stations().map((s) => [s.id, s]));
+      e.step();
+      for (const s of e.flow.fleet.stations()) {
+        const was = due.get(s.id);
+        if (!s.vehicleId || !was || was.vehicleId === s.vehicleId || !was.expected.includes(s.vehicleId))
+          continue;
+        const ahead = was.expected.slice(0, was.expected.indexOf(s.vehicleId));
+        // Those that were ahead have been served, or go somewhere else now.
+        for (const id of ahead) expect(s.queue.slice(1)).not.toContain(id);
+      }
+    }
+  });
 });
