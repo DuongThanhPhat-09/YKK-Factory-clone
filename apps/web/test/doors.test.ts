@@ -3,3 +3,4 @@ import {
   clearanceFor,
   doorClearance,
   DOOR_FAULT_IDS,
+  DOOR_FAULTS,
