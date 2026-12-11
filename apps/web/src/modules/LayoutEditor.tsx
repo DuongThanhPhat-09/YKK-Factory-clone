@@ -35,4 +35,5 @@ export default function LayoutEditor() {
   const drag = useRef<{ id: string; dx: number; dz: number } | null>(null);
 
   const floor = FLOORS.find((f) => f.id === floorId)!;
+  const b = buildingById.get(floor.buildingId)!;
 }
