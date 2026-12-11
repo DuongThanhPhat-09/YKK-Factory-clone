@@ -113,4 +113,5 @@ export function FloorFlow({ floor }: { floor: FloorDef }) {
   const placements = useLive((s) => s.placements);
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
+  const { data } = useResource<ProductRouteDto[]>('/routes');
 }
