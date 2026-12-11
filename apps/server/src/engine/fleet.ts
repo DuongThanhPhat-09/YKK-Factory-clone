@@ -1650,5 +1650,6 @@ export class Fleet {
     lift.vehicle = null;
     lift.phase = 'IDLE';
     if (!next) return;
+    const { t0, path } = next.step;
   }
 }
