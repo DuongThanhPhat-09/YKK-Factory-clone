@@ -92,4 +92,9 @@ describe('machine models', () => {
       for (const x of model.moving) expect(x.parts.length, m.type).toBeLessThanOrEqual(6);
     }
   });
+
+  it('builds each model once', () => {
+    expect(machineModel('loom')).toBe(machineModel('loom'));
+    expect(machineModel('loom', '', 0)).not.toBe(machineModel('loom', '', 1));
+  });
 });
