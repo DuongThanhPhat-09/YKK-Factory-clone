@@ -158,5 +158,6 @@ class GoodsField {
       new THREE.MeshBasicMaterial({ toneMapped: false }),
       MARKS,
     );
+    this.marks.raycast = noRaycast;
   }
 }
