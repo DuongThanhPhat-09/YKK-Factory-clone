@@ -183,4 +183,89 @@ const SIDE_TANKS = [
 export function dryer(): MachineModel {
   const lanes = [-0.54, -0.18, 0.18, 0.54];
   const chambers = range(4).map((i) => -1.95 + i * 1.3);
+  return {
+    beacon: [3.0, 2.95, 1.2],
+    fixed: build((b) => {
+      b.feet(5.1, 2.1);
+      b.box('dark', '#4b5765', [5.3, 0.16, 2.3], [0, 0.24, 0]);
+      for (const x of chambers) {
+        b.body('#d7dcdf', [1.27, 1.75, 2.3], [x, 1.2, 0], 0.05);
+        // access door with window and latch
+        b.body('#c3cad0', [1.08, 1.3, 0.06], [x, 1.16, 1.17], 0.03);
+        b.box('dark', '#1c232c', [0.62, 0.34, 0.02], [x, 1.45, 1.205]);
+        b.box('glow', '#c9682a', [0.54, 0.26, 0.012], [x, 1.45, 1.212]);
+        b.box('metal', STEEL, [0.04, 0.42, 0.06], [x + 0.46, 1.0, 1.23]);
+        b.fine(() => {
+          for (const yy of [0.7, 1.6]) b.cyl('metal', '#8f9ba8', 0.03, 0.12, [x - 0.53, yy, 1.21], 'y', 8);
+          b.louvre(0.7, 0.2, [x, 0.75, 1.205]);
+        });
+        // roof fan housing and burner box
+        b.cyl('metal', '#9aa5b1', 0.42, 0.2, [x, 2.18, 0.3], 'y', 28);
+        b.ring('dark', DARK, 0.42, 0.035, [x, 2.28, 0.3], [PI / 2, 0, 0]);
+        b.body(PAINT.orange, [0.7, 0.4, 0.6], [x, 2.28, -0.65], 0.05);
+        b.cyl('metal', '#b4bec8', 0.12, 0.3, [x, 2.6, -0.65], 'y', 14);
+      }
+      b.box('paint', PAINT.orange, [5.24, 0.1, 2.34], [0, 2.05, 0]);
+      // exhaust header and stack
+      b.cyl('metal', '#b4bec8', 0.18, 4.6, [0, 2.78, -0.65], 'x', 22);
+      b.cyl('metal', '#b4bec8', 0.2, 0.6, [2.1, 2.95, -0.65], 'y', 22);
+      b.fine(() =>
+        b.pipe(
+          '#c9a227',
+          0.045,
+          [
+            [-2.5, 2.5, -1.02],
+            [2.75, 2.5, -1.02],
+            [2.75, 0.1, -1.25],
+          ],
+          'paint',
+        ),
+      );
+      // entry and exit roller stands
+      for (const s of [-1, 1]) {
+        for (const zz of [-0.95, 0.95]) {
+          b.box('paint', PAINT.slate, [0.12, 1.5, 0.12], [s * 3.1, 0.75, zz]);
+          b.box('paint', PAINT.slate, [0.55, 0.08, 0.08], [s * 2.85, 1.45, zz]);
+        }
+        b.box('dark', '#0c0f13', [0.04, 0.34, 1.6], [s * 2.6, 1.22, 0]);
+        b.body(PAINT.slate, [0.5, 0.3, 1.7], [s * 3.1, 0.2, 0], 0.04);
+        b.box('fabric', '#a8476f', [0.4, 0.12, 1.5], [s * 3.1, 0.38, 0]);
+      }
+      for (const z of lanes)
+        for (const s of [-1, 1]) {
+          const path: V3[] = [
+            [s * 2.6, 1.22, z],
+            [s * 3.0, 1.3, z],
+            ...arcZ(z, s * 3.1, 1.22, 0.08, PI / 2, s > 0 ? 0 : PI),
+            [s * 3.18, 0.4, z],
+          ];
+          b.ribbon('tape', '#b8517f', s < 0 ? [...path].reverse() : path, 0.26, 'z');
+        }
+      b.panel(3.0, 1.3, 0.1);
+    }),
+    moving: [
+      moving(
+        chambers.map((x): V3 => [x, 2.31, 0.3]),
+        { kind: 'spin', axis: 'y', speed: 9 },
+        (b) => {
+          for (const k of range(3))
+            b.box('metal', '#e0e6ec', [0.74, 0.02, 0.13], [0, 0, 0], [0.3, (k * PI) / 3, 0]);
+          b.cyl('dark', DARK, 0.1, 0.06, [0, 0, 0], 'y', 12);
+        },
+        { jitter: 0.2 },
+      ),
+      moving(
+        [
+          [-3.1, 1.22, 0],
+          [3.1, 1.22, 0],
+        ],
+        { kind: 'spin', axis: 'z', speed: -4 },
+        (b) => {
+          b.cyl('metal', '#d6dde4', 0.075, 1.8, [0, 0, 0], 'z', 16);
+          b.box('dark', IRON, [0.152, 0.02, 1.75], [0, 0, 0]);
+        },
+      ),
+    ],
+    flows: [],
+  };
 }
