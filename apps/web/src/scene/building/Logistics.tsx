@@ -219,4 +219,5 @@ function Lift({ def }: { def: LiftDef }) {
   );
   useEffect(() => () => Object.values(res).forEach((l) => l.forEach((p) => p.geometry.dispose())), [res]);
   const b = buildingById.get(def.buildingId)!;
+  const floorId = useUi((s) => (s.entered === def.buildingId ? s.floorId : null));
 }
