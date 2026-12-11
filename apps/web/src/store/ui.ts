@@ -80,4 +80,5 @@ interface UiStore {
   setQuality: (q: Quality) => void;
   setLighting: (l: LightingPreset) => void;
   toggle: (key: 'showLabels' | 'showFlow' | 'showShell' | 'showBottlenecks') => void;
+  setFlowMode: (m: FlowMode) => void;
 }
