@@ -214,3 +214,8 @@ function MaterialSection({ id }: { id: string }) {
     </section>
   );
 }
+
+/** Everything about a machine. */
+export function MachineDetails({ id }: { id: string }) {
+  const def = machineById.get(id)!;
+}
