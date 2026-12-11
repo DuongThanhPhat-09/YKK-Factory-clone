@@ -755,5 +755,28 @@ export class Fleet {
     if (this.pieces.size === 0) this.lastSample = this.clock;
     const busy =
       f.transports.length > 0 || this.all.some((v) => v.steps.length > 0 || v.trip || !this.atHome(v));
+    if (busy && pace > 0) {
+      if (this.s.tick % 8 === 0) this.table?.tidy(this.clock - 1);
+      for (const tr of f.transports) tr.urgent = f.waiting[tr.to] !== undefined;
+      this.resume();
+      this.dispatch();
+      const from = f.clock;
+      const rides = f.lifts.map((l) => this.rides(l.buildingId));
+      this.plotCrossings();
+      for (let k = 1; k <= SUBSTEPS; k++) {
+        f.clock = from + (dt * pace * k) / SUBSTEPS;
+        for (const v of this.all) this.work(v);
+        f.lifts.forEach((l, i) => this.run(l, rides[i]!, (dt * pace) / SUBSTEPS));
+        this.runDoors((dt * pace) / SUBSTEPS);
+        if (this.record && !this.past) this.sample();
+      }
+      for (const v of this.all) this.place(v);
+    } else {
+      if (pace > 0) this.plotCrossings();
+      for (let k = 0; k < SUBSTEPS; k++) {
+        if (pace > 0) this.runDoors((dt * pace) / SUBSTEPS);
+        this.sample();
+      }
+    }
   }
 }
