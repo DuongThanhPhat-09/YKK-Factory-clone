@@ -42,4 +42,5 @@ export default function LayoutEditor() {
     [all],
   );
   const bad = new Set(issues.map((i) => i.machineId));
+  const machines = MACHINES.filter((m) => m.floorId === floorId);
 }
