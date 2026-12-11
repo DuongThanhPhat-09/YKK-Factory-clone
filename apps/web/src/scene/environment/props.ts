@@ -59,4 +59,6 @@ function stairs(b: Builder, x0: number, z0: number, x1: number, z1: number): voi
 }
 function bench(b: Builder, x: number, z: number): void {
   b.body('#9a7c55', [2.2, 0.07, 0.9], [x, 0.9, z], 0.01, 'fabric');
+  for (const dx of [-1, 1])
+    for (const dz of [-0.35, 0.35]) b.box('paint', '#5f6b79', [0.07, 0.88, 0.07], [x + dx, 0.44, z + dz]);
 }
