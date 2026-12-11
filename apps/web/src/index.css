@@ -136,3 +136,9 @@ textarea {
 .recharts-sector:focus {
   outline: none;
 }
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
