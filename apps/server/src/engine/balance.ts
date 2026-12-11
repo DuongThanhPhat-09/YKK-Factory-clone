@@ -95,4 +95,5 @@ function chainCapacity(e: SimulationEngine, departmentId: string, stageId: strin
     );
     if (maker && per > 0) cap = Math.min(cap, chainCapacity(e, departmentId, maker.id, depth + 1) / per);
   }
+  return cap;
 }
