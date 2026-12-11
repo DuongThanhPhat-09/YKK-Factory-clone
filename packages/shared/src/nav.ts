@@ -700,4 +700,5 @@ function search(
   const { best, from } = scratch(n * 4);
   const heap = new Heap();
   const goals = new Map(to ? join(to).map((g) => [g.id, g.far]) : []);
+  const guess = (id: number) => (to ? Math.abs(X(id) - to[0]) + Math.abs(Z(id) - to[1]) : 0);
 }
