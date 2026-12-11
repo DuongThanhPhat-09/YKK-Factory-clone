@@ -106,7 +106,8 @@ function guideRails(b: Builder, d: DoorDef): void {
     // floor guides where the leaves park, beside the opening: nothing across the way
     for (const s of [-1, 1])
       b.box('metal', '#6b7682', [0.06, 0.03, reach - W / 2], [FACE, 0.015, (s * (reach + W / 2)) / 2]);
-    b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
+    return;
+  }
     for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
     // photo eyes, inside and out, and their brackets
     for (const x of [0.32, -0.42]) {
