@@ -97,5 +97,6 @@ export class SimulationEngine {
   ) {
     // Snapshots from before batch tracking keep their stock, which becomes the first batches.
     const adopt = !(state as Partial<EngineState>).flow;
+    if (adopt) state.flow = newFlow();
   }
 }
