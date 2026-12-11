@@ -17,3 +17,5 @@ import { Goods, motions, playback } from './flow/FlowGoods';
 import { Interior } from './Interior';
 import { LabelLayer } from './Label';
 import { driveOf } from './machines/drive';
+
+const Effects = lazy(() => import('./effects/PostProcessing'));
