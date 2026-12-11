@@ -776,3 +776,8 @@ function tidy(path: Point2[]): Point2[] {
   }
   return out;
 }
+
+/** A line cut where it turns back on itself (by more than 120 degrees), so that no piece has such a turn. */
+export function splitAtReversals(line: Point2[]): Point2[][] {
+  const out: Point2[][] = [];
+}
