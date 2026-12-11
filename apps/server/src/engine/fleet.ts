@@ -1486,6 +1486,7 @@ export class Fleet {
       release: door.release ?? [],
       sensors: this.sensorsOf(d),
       zones: this.zonesOf(d),
+      standing: this.standing_.get(d) ?? null,
     }));
   }
 
