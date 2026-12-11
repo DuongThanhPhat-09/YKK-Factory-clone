@@ -111,4 +111,40 @@ export async function buildApp(
   app.get('/api/machines', async () =>
     MACHINES.map((m) => ({ ...m, live: runtime.engine.machineLive(m.id) })),
   );
+
+  app.get<{ Params: Params }>('/api/machines/:id', async (req): Promise<MachineDetailDto> => {
+    const machine = machineById.get(req.params.id);
+    if (!machine) throw new SimulationError('Unknown machine', 404);
+    const machineId = machine.id;
+    const since = { gt: runtime.engine.state.t - 480 };
+    const [production, sensors, alarms, maintenance, states, downtime] = await Promise.all([
+      db.productionRecord.findMany({ where: { machineId, simMinute: since }, orderBy: { simMinute: 'asc' } }),
+      db.sensorReading.findMany({ where: { machineId, simMinute: since }, orderBy: { simMinute: 'asc' } }),
+      db.alarm.findMany({ where: { machineId }, orderBy: { simMinute: 'desc' }, take: 30 }),
+      db.maintenanceTask.findMany({ where: { machineId }, orderBy: { dueMinute: 'desc' }, take: 30 }),
+      db.machineState.findMany({ where: { machineId }, orderBy: { id: 'desc' }, take: 40 }),
+      db.downtimeEvent.findMany({ where: { machineId }, orderBy: { startMinute: 'desc' }, take: 30 }),
+    ]);
+    return {
+      machine,
+      live: runtime.engine.machineLive(machineId),
+      production: production.map((p) => ({
+        t: p.simMinute,
+        good: p.goodCount,
+        total: p.totalCount,
+        energy: p.energyKwh,
+        oee: Math.min(1, safeDiv(p.goodCount * p.idealCycleMin, p.plannedMin)),
+      })),
+      sensors: sensors.map((x) => ({
+        t: x.simMinute,
+        temperature: x.temperature,
+        vibration: x.vibration,
+        power: x.power,
+      })),
+      alarms: alarms as MachineDetailDto['alarms'],
+      maintenance: maintenance as MachineDetailDto['maintenance'],
+      states: states.map((x) => ({ t: x.simMinute, status: x.status, reason: x.reason })),
+      downtime,
+    };
+  });
 }
