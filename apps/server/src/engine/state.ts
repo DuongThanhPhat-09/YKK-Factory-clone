@@ -268,4 +268,5 @@ export type Io = [inQty: number, outQty: number];
 
 export interface FlowRt {
   seq: { batch: number; job: number; transport: number; event: number };
+  batches: Record<string, BatchRt>;
 }
