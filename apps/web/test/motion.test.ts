@@ -360,3 +360,7 @@ describe('cycle and job on the server', () => {
     expect(advanceDrive(newDrive(), ID, 1 / 60)).toBe(true);
   });
 });
+
+describe('storage crane', () => {
+  const w = WAREHOUSES[0]!;
+});
