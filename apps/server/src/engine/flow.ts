@@ -632,5 +632,11 @@ export class FlowLedger {
     const ids = truck.loaded.splice(0, TRUCK_PALLETS);
     truck.left = TRUCK_MIN;
     let qty = 0;
+    for (const id of ids) {
+      const batch = this.get(id);
+      qty += batch.qty;
+      this.log('TRANSPORT_STARTED', { machineId: batch.at, batch, note: 'shipped' });
+      this.retire(batch);
+    }
   }
 }
