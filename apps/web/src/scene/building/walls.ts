@@ -32,3 +32,5 @@ export function wallGeometry(
     shape.lineTo(x0, 0);
     shape.lineTo(x0, Math.min(h, n.top));
     shape.lineTo(x1, Math.min(h, n.top));
+    shape.lineTo(x1, 0);
+  }
