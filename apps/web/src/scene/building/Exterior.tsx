@@ -121,7 +121,8 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
   const lod = useLod();
   const res = useMemo(() => {
     const map = claddingTexture.clone();
-    map.repeat.set(b.width / 8, 1);
+    // The walls repeat it every 8 m along themselves (see storeyFaces).
+    map.repeat.set(1, 1);
     map.needsUpdate = true;
     const wall = new THREE.MeshStandardMaterial({ color: '#c6cdd3', map, roughness: 0.55, metalness: 0.2 });
     const sign = signTexture(b.name.toUpperCase(), b.focus);
