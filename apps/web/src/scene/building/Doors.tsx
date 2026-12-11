@@ -268,6 +268,9 @@ const beaconGeometry = (H: number) =>
     false,
   )!;
 
+/** How far a door is open as drawn: from the server, unless held for inspection in the debug view (development). */
+export function openOf(index: number, id: string): number {
+  const held = useDebug.getState().doorHold;
 function Door({ d, index }: { d: DoorDef; index: number }) {
   const parts = useMemo(() => leafParts(d), [d]);
   const beacons = useMemo(() => BEACONS(d.height), [d]);
