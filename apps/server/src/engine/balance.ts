@@ -257,4 +257,5 @@ function finish(
       const rt = e.machine(m.id);
       return rt.status === 'IDLE' && rt.idleKind === kind && e.state.t - rt.statusSince >= IDLE_MIN;
     });
+  const starved = idle('starved');
 }
