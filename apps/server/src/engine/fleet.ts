@@ -1484,6 +1484,7 @@ export class Fleet {
       passes: door.passes.length,
       fault: door.fault,
       release: door.release ?? [],
+      sensors: this.sensorsOf(d),
     }));
   }
 
