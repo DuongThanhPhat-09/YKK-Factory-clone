@@ -75,3 +75,4 @@ describe('door walls', () => {
         const m = new THREE.Matrix4()
           .makeRotationY(rotation[1])
           .setPosition(position[0] + b.position[0], 0, position[2] + b.position[1]);
+        const inv = m.clone().invert();
