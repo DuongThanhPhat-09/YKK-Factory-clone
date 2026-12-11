@@ -96,3 +96,10 @@ function joinsAt(r: ProductRouteDto, stream: string[]): string[] {
     .find((x) => feeds(dept(last), dept(x)));
   return other ? [other] : r.tail.slice(0, 1);
 }
+
+interface RawHop {
+  from: string;
+  to: string;
+  material: string;
+  products: Set<ProductId>;
+}
