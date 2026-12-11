@@ -173,3 +173,7 @@ CREATE INDEX "ProductionEvent_batchId_idx" ON "ProductionEvent"("batchId");
 
 -- CreateIndex
 CREATE INDEX "ProductionEvent_type_simMinute_idx" ON "ProductionEvent"("type", "simMinute");
+
+-- CreateIndex
+CREATE INDEX "QualityResult_simMinute_idx" ON "QualityResult"("simMinute");
+
