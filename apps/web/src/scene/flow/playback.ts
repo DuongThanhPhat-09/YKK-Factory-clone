@@ -7,6 +7,7 @@ import {
   type MaterialType,
   liftRide,
   newSpot,
+  pieceAt,
   type ProductId,
   vehicleAt,
   type VehicleLive,
