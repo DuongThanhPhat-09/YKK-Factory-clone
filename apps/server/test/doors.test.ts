@@ -223,3 +223,4 @@ describe('door faults, interlock and sensors', () => {
         if (kind !== 'SENSOR_FAILURE' && !door().release?.length) expect(door().open).toBe(was);
         was = door().open;
       }
+      if (kind === 'SENSOR_FAILURE') expect(door().open).toBe(1);
