@@ -277,4 +277,10 @@ describe('vehicles in 3D', () => {
   it('are the same objects however much they carry', () => {
     expect(vehicleModel('CART')).toBe(vehicleModel('CART'));
   });
+
+  it('move containers one after another', () => {
+    expect([0, 1, 2, 3].map((i) => onBoard(i, 0))).toEqual([0, 0, 0, 0]);
+    expect([0, 1, 2, 3].map((i) => onBoard(i, 1.5))).toEqual([1, 0.5, 0, 0]);
+    expect([0, 1, 2, 3].map((i) => onBoard(i, 4))).toEqual([1, 1, 1, 1]);
+  });
 });
