@@ -16,3 +16,7 @@ const ORANGE = '#d9732a';
 
 /** Where the status light of a storage system stands. */
 export const asrsBeacon = (w: WarehouseDef): V3 => [3.5, 2.3, (w.bays * BAY) / 2 + 0.6];
+
+function rackParts(w: WarehouseDef) {
+  const b = new Builder(true);
+}
