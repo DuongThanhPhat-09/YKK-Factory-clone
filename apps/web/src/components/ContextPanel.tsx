@@ -189,6 +189,13 @@ function MachineCard({ id }: { id: string }) {
   );
 }
 
+/**
+ * A door as it is drawn: its state and opening at the moment the scene shows, which the vehicles around it share. The
+ * live message runs a little ahead of what is drawn; the card follows the picture.
+ */
+function useDrawnDoor(i: number, live: Pick<DoorLive, 'state' | 'open' | 'sensors'> | undefined) {
+  const read = () => ({
+    state: playback.doorState(i) ?? live?.state ?? 'CLOSED',
 /** An automatic door: what it is doing, and where it leads. Its fault is simulated, and affects nothing real. */
 function DoorCard({ id }: { id: string }) {
   const def = doorById.get(id)!;
