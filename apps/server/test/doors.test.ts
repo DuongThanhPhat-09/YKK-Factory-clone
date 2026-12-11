@@ -306,3 +306,5 @@ describe('door faults, interlock and sensors', () => {
     const e = fresh();
     let reopened = 0;
     let prev = doors(e).map((d) => d.state);
+    for (let i = 0; i < 400; i++) {
+      e.step();
