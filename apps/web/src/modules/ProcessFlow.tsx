@@ -19,3 +19,6 @@ const W = 138;
 const H = 64;
 const GAP_X = 34;
 const GAP_Y = 44;
+
+/** Worst status first: one bad machine should colour the node. */
+const RANK: MachineStatus[] = ['FAULT', 'WARNING', 'IDLE', 'MAINTENANCE', 'OFFLINE', 'RUNNING'];
