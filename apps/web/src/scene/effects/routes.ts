@@ -13,3 +13,5 @@ import {
   stopSpot,
   WAREHOUSES,
 } from '@twin/shared';
+
+const deptOf = (step: string) => processNodeById.get(step)!.departmentId;
