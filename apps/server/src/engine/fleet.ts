@@ -441,4 +441,14 @@ export class Fleet {
       )
       .sort((p, q) => p.step.t0 - q.step.t0);
   }
+
+  // ---------------------------------------------------------------- planning
+
+  /**
+   * Where a vehicle can start something new. It finishes what it is about; if it is driving, it stops soon. Or the same
+   * at a later time, as planned: what it does until then is part of it.
+   */
+  private startFor(v: VehicleRt, atOnce = false, now = this.clock): Start {
+    const b = this.bodies.get(v.id)!;
+  }
 }
