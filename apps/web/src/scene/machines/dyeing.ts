@@ -261,7 +261,7 @@ export function dryer(): MachineModel {
           [-3.1, 1.22, 0],
           [3.1, 1.22, 0],
         ],
-        { kind: 'spin', axis: 'z', speed: -4 },
+        { kind: 'spin', axis: 'z', speed: -rollerSpeed(WEB_SPEED.tape, 0.075) },
         (b) => {
           b.cyl('metal', '#d6dde4', 0.075, 1.8, [0, 0, 0], 'z', 16);
           b.box('dark', IRON, [0.152, 0.02, 1.75], [0, 0, 0]);
