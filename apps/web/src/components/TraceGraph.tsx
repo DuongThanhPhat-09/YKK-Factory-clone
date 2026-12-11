@@ -32,4 +32,16 @@ export function traceColumns(nodes: readonly TraceNode[], direction: Direction):
     (n) => n.level === 0 || (direction !== 'forward' && n.level < 0) || (direction !== 'back' && n.level > 0),
   );
   const levels = [...new Set(kept.map((n) => n.level))].sort((a, b) => a - b);
+  return levels.map((level) => {
+    const all = kept
+      .filter((n) => n.level === level)
+      .sort(
+        (a, b) => a.batch.material.localeCompare(b.batch.material) || a.batch.id.localeCompare(b.batch.id),
+      );
+    // Every material keeps at least one place before the list is cut off.
+    const first = all.filter((n, i) => all.findIndex((x) => x.batch.material === n.batch.material) === i);
+    const rest = all.filter((n) => !first.includes(n));
+    const picked = new Set([...first, ...rest].slice(0, PER_COLUMN));
+    return { level, shown: all.filter((n) => picked.has(n)), more: all.length - picked.size };
+  });
 }
