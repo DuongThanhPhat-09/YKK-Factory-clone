@@ -190,4 +190,5 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
       k.box('metal', '#8e99a6', [1.6, 0.08, 1.4], [x, h - 0.1, z - 8]);
     }
   }
+  return k.build();
 }
