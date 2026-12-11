@@ -11,6 +11,7 @@ import {
   DOOR_SENSE_M,
   DOOR_WIDTH,
   DOORS,
+  doorClearance,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
