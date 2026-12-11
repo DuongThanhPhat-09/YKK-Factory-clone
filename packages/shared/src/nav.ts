@@ -1252,3 +1252,11 @@ export interface GroundIssue {
   at: Point3;
   problem: string;
 }
+
+/**
+ * Checks that a path stays on the ground: on a floor, on a ramp, in the yard, or on a lift platform; never through a
+ * wall, a machine or the air. Returns nothing when it does.
+ */
+export function checkPath(path: readonly Point3[], places?: PlacementMap): GroundIssue[] {
+  const issues: GroundIssue[] = [];
+}
