@@ -134,4 +134,5 @@ export default function Lab() {
   const active = useLive((s) => s.live?.scenario ?? null);
   const now = useLive((s) => s.live?.t ?? 0);
   const selectDepartment = useUi((s) => s.selectDepartment);
+  const def = SCENARIOS.find((s) => s.id === id)!;
 }
