@@ -544,3 +544,5 @@ export function takeSample(e: SimulationEngine): FlowSample {
       : null,
   };
 }
+
+const round = (n: number) => Math.round(n * 100) / 100;
