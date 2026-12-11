@@ -35,3 +35,5 @@ import {
   standing,
   type Stands,
 } from './where';
+
+const MARKS = 512;
