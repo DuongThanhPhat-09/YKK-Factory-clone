@@ -50,4 +50,26 @@ export function Outline({ parts, kind }: { parts: Part[]; kind: keyof typeof MAT
     () => parts.filter((p) => p.surface === 'paint' || p.surface === 'metal' || p.surface === 'dark'),
     [parts],
   );
+  return (
+    <>
+      {solid.map((p) => (
+        <mesh
+          key={p.surface}
+          geometry={p.geometry}
+          material={maskMaterial}
+          renderOrder={90}
+          raycast={noRaycast}
+        />
+      ))}
+      {solid.map((p) => (
+        <mesh
+          key={`e${p.surface}`}
+          geometry={p.geometry}
+          material={MATERIALS[kind]}
+          renderOrder={91}
+          raycast={noRaycast}
+        />
+      ))}
+    </>
+  );
 }
