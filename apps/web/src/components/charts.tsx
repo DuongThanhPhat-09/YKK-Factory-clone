@@ -153,4 +153,50 @@ export function TimeChart<T extends { t: number }>({
       />
     ) : null,
   ];
+  return (
+    <div>
+      <Legend series={series} />
+      <ResponsiveContainer width="100%" height={height}>
+        {area ? (
+          <AreaChart data={data} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
+            {axes}
+            {series.map((s, i) => {
+              const c = s.color ?? SERIES[i % SERIES.length]!;
+              return (
+                <Area
+                  key={s.key}
+                  dataKey={s.key}
+                  name={s.name}
+                  stroke={c}
+                  fill={c}
+                  fillOpacity={s.dashed ? 0 : 0.12}
+                  strokeWidth={2}
+                  {...(s.dashed ? { strokeDasharray: '5 4' } : {})}
+                  dot={false}
+                  isAnimationActive={false}
+                />
+              );
+            })}
+          </AreaChart>
+        ) : (
+          <LineChart data={data} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
+            {axes}
+            {series.map((s, i) => (
+              <Line
+                key={s.key}
+                dataKey={s.key}
+                name={s.name}
+                stroke={s.color ?? SERIES[i % SERIES.length]!}
+                strokeWidth={2}
+                {...(s.dashed ? { strokeDasharray: '5 4' } : {})}
+                dot={false}
+                activeDot={{ r: 4 }}
+                isAnimationActive={false}
+              />
+            ))}
+          </LineChart>
+        )}
+      </ResponsiveContainer>
+    </div>
+  );
 }
