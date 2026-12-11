@@ -127,3 +127,4 @@ export interface Hole {
   door: string;
   /** Scene x for a north or south wall, scene z for an east or west one. */
   at: number;
+  half: number;
