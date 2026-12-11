@@ -55,9 +55,8 @@ import {
  *     StatusIndicators beacons, lit by the state from the server
  */
 const W = DOOR_WIDTH;
-const BASE = FLOOR_Y;
-/** Inside face of the wall, where the leaves run. */
-const FACE = -0.34;
+/** Jambs and lintel stand in front of the leaves, from just outside the leaf plane to outside the wall. */
+const FRAME_IN = FACE + 0.06;
 const SLAT = 0.2;
 const SECTIONS = 5;
 const TRACK_R = 0.42;
