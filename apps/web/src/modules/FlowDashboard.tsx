@@ -180,4 +180,5 @@ function Table({ data }: { data: FlowSample[] }) {
 export default function FlowDashboard() {
   const [range, setRange] = useState(240);
   const [table, setTable] = useState(false);
+  const { data, error } = useResource<FlowSample[]>(`/flow/history?range=${range}`, 5000);
 }
