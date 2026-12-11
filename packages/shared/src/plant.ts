@@ -438,4 +438,5 @@ const ROWS: Row[] = [
   ['FIN-02', 'Zipper Finishing 02', 'finishing', 'pck-finish', 'PCK', 'L-PCK-1', 164, 'pcs', 0, -9.5],
   ['PSR-01', 'Product Sorting 01', 'sorter', 'pck-sort', 'PCK', 'L-PCK-1', 345, 'pcs', 10.5, -12.2],
   ['PCK-01', 'Packing Machine 01', 'packer', 'pck-pack', 'PCK', 'L-PCK-1', 172, 'pcs', 11, -5.5],
+  ['PCK-02', 'Packing Machine 02', 'packer', 'pck-pack', 'PCK', 'L-PCK-1', 172, 'pcs', 11, 0],
 ];
