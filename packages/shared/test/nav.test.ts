@@ -154,4 +154,28 @@ describe('ground navigation', () => {
           expect(dot, `${from} > ${to}`).toBeGreaterThan(-1e-6);
         }
   });
+
+  it('changes floors only in a goods lift', () => {
+    let rides = 0;
+    for (const [from, to] of pairs) {
+      const { legs } = transportRoute(from, to);
+      for (const l of legs) {
+        if (l.kind === 'lift') {
+          rides++;
+          const [queue, gate, inside, out, end] = l.path as [number, number, number][];
+          // Past the gate and in, straight up or down on the platform, straight out.
+          expect([queue![1], gate![1]]).toEqual([inside![1], inside![1]]);
+          expect([inside![0], inside![2]]).toEqual([out![0], out![2]]);
+          expect(out![1]).toBe(end![1]);
+          expect([end![0], end![2]]).toEqual([gate![0], gate![2]]);
+        } else
+          for (let i = 1; i < l.path.length; i++)
+            expect(Math.abs(l.path[i]![1] - l.path[i - 1]![1])).toBeLessThanOrEqual(0.25 + 1e-9);
+      }
+      if (transportMode(from, to) === 'LIFT')
+        expect(legs.map((l) => l.kind)).toEqual(['drive', 'lift', 'drive']);
+      if (transportMode(from, to) === 'CART') expect(legs.map((l) => l.kind)).toEqual(['drive']);
+    }
+    expect(rides).toBeGreaterThan(0);
+  });
 });
