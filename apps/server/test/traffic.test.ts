@@ -493,6 +493,9 @@ describe('lifts', () => {
     }
     expect([...phases].sort()).toEqual(expect.arrayContaining(['BOARDING', 'IDLE', 'LEAVING', 'MOVING']));
   });
+
+  it('are driven on and off no faster than the vehicle drives, and the vehicle stands still on the moving platform', () => {
+    const e = fresh();
 });
 
 describe('who carries what', () => {
