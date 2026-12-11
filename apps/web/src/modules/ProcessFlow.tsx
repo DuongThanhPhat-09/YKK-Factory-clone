@@ -97,3 +97,21 @@ function Node({
     </g>
   );
 }
+
+function FlowPath({ d, color, active }: { d: string; color: string; active: boolean }) {
+  return (
+    <>
+      <path d={d} fill="none" stroke="#2b3a55" strokeWidth={3} />
+      {active && (
+        <path
+          d={d}
+          fill="none"
+          stroke={color}
+          strokeWidth={2.5}
+          className="flow-line"
+          markerEnd="url(#arrow)"
+        />
+      )}
+    </>
+  );
+}
