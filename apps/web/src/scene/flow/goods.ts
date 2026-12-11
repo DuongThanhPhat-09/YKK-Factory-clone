@@ -144,3 +144,13 @@ function hash(id: string): number {
 }
 
 const PRODUCT_TINT: Record<string, string> = { coil: '#5aa2ee', vislon: '#38bd9f', metal: '#e58a52' };
+
+/** Colour of the fabric parts of a batch. */
+export function tintOf(
+  kind: GoodsKind,
+  batchId: string,
+  product: string | null,
+  out: THREE.Color,
+): THREE.Color {
+  if (kind === 'DYED_TAPE') return out.set(DYES[hash(batchId) % DYES.length]!);
+}
