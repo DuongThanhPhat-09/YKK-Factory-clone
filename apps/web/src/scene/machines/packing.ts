@@ -431,4 +431,56 @@ export function labeler(): MachineModel {
   /** Side of a carton on the belt, and the front of the cabinet the tamp comes out of. */
   const side = 0.45 - 0.21;
   const cabinet = -0.5;
+  return {
+    beacon: [1.9, 2.3, -1.05],
+    cycles: 3,
+    fixed: build((b) => {
+      b.conveyor(-2.05, 2.05, 0.45, 0.75, 0.75);
+      b.body(PAINT.white, [1.1, 1.55, 0.7], [0.1, 0.8, -0.85], 0.06);
+      b.body(PAINT.teal, [1.14, 0.1, 0.74], [0.1, 1.5, -0.85], 0.03);
+      b.body(PAINT.teal, [0.8, 0.75, 0.16], [0.1, 1.9, -0.6], 0.04);
+      b.ribbon(
+        'tape',
+        '#f3f5f7',
+        [
+          [-0.1, 1.74, -0.42],
+          [-0.12, 1.4, -0.42],
+          [0.3, 1.36, -0.42],
+          [0.46, 1.7, -0.42],
+        ],
+        0.12,
+        'z',
+      );
+      b.screenUnit([-1.3, 1.2, -0.7], 0);
+      b.cyl('metal', IRON, 0.08, 0.06, [tx, ty, cabinet + 0.02], 'z', 16);
+      // scanner arch
+      for (const z of [0.0, 0.9]) b.box('metal', STEEL, [0.07, 1.7, 0.07], [-1.1, 0.85, z]);
+      b.body(PAINT.white, [0.22, 0.2, 1.0], [-1.1, 1.72, 0.45], 0.04);
+      b.box('glow', '#d94a4a', [0.015, 0.01, 0.7], [-1.1, 1.615, 0.45]);
+      b.panel(1.75, 1.1, 0.2);
+      b.cabinet(-1.3, -0.95, 0.7, 1.5, 0.4);
+    }),
+    moving: [
+      moving([-0.1, 1.95, -0.44], { kind: 'spin', axis: 'z', speed: 1.6 }, (b) =>
+        b.reel('#f3f5f7', 0.26, 0.12, [0, 0, 0], 'z'),
+      ),
+      moving([0.48, 1.8, -0.44], { kind: 'spin', axis: 'z', speed: 2.4 }, (b) =>
+        b.reel('#d5dbe1', 0.14, 0.12, [0, 0, 0], 'z'),
+      ),
+      press([tx, ty, side], { axis: 'z', stroke: 0.42, guide: cabinet }, (b) => {
+        b.box('dark', DARK, [0.2, 0.14, 0.05], [0, 0, -0.025]);
+        b.cyl('metal', CHROME, 0.035, 0.8, [0, 0, -0.44], 'z', 10);
+      }),
+    ],
+    flows: [
+      stepped(
+        [
+          [tx - 2, 0.752, 0.45],
+          [tx + 2, 0.752, 0.45],
+        ],
+        4,
+        (b) => carton(b),
+      ),
+    ],
+  };
 }
