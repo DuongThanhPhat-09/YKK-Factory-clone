@@ -358,3 +358,14 @@ export interface ProductRouteDto {
   streams: RouteStream[];
   tail: string[];
 }
+
+export interface MachineDetailDto {
+  machine: MachineDef;
+  live: MachineLive;
+  production: { t: number; good: number; total: number; oee: number; energy: number }[];
+  sensors: { t: number; temperature: number; vibration: number; power: number }[];
+  alarms: AlarmDto[];
+  maintenance: MaintenanceTaskDto[];
+  states: { t: number; status: string; reason: string | null }[];
+  downtime: DowntimeDto[];
+}
