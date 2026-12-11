@@ -45,3 +45,4 @@ describe('door frame', () => {
     for (const d of DOORS) {
       const m = new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]);
       const x = new THREE.Vector3(1, 0, 0).applyMatrix4(m);
+      expect([x.x, x.z].map((v) => Math.round(v * 1e9) / 1e9 + 0)).toEqual([...OUTWARD[d.side]]);
