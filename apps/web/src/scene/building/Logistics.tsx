@@ -101,3 +101,7 @@ export function bayParts(floorId: string): Part[] {
   }
   return b.build();
 }
+
+// ------------------------------------------------------------------ goods lifts
+
+const CAGE = 3.4;
