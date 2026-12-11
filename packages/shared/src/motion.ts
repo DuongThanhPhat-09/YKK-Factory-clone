@@ -254,4 +254,5 @@ export function motionAt(
 export function cargoAt(cargo: readonly number[], t: number, otherwise: number): number {
   const n = cargo.length / 2;
   if (n === 0) return otherwise;
+  if (t <= cargo[0]!) return cargo[1]!;
 }
