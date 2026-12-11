@@ -172,3 +172,14 @@ export function handlingSpot(
   if (machineId === 'DOCK') return onDock(stands.dock, j);
   return stands.spot(machineId, side === 'LOAD' ? [0] : inputStands(machineId, material), j);
 }
+
+/** Everything that stands still: queues, work in progress, loads waiting for a vehicle, rejects, and the dock. */
+export function standing(
+  flow: FlowLive,
+  places: PlacementMap,
+  keep: (b: BatchDto) => boolean,
+  /** Containers that are drawn with their vehicle, by transport. */
+  handled: ReadonlyMap<string, number> = new Map(),
+): { goods: Standing[]; stands: Stands } {
+  const goods: Standing[] = [];
+}
