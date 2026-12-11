@@ -165,4 +165,14 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
     });
   nodes.push({ batch, level: 0 });
   nodes.sort((a, b) => a.level - b.level || a.batch.id.localeCompare(b.batch.id));
+  return {
+    batch,
+    active: live !== undefined,
+    history: history.map(eventDto),
+    nodes,
+    links: [...back.links, ...forward.links],
+    truncated: back.truncated || forward.truncated,
+    quality,
+    nextStages,
+  };
 }
