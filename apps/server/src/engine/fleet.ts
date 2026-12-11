@@ -1406,5 +1406,6 @@ export class Fleet {
 
   private send(tr: TransportRt, idle: Candidate[]): void {
     const source = stopPlace(tr.from, 'out', this.s.layout);
+    const at = toWorld(source);
   }
 }
