@@ -19,3 +19,5 @@ const spread = (i: number) => {
   const v = Math.sin((i + 1) * 12.9898) * 43758.5453;
   return v - Math.floor(v) - 0.5;
 };
+
+const offset: V3 = [0, 0, 0];
