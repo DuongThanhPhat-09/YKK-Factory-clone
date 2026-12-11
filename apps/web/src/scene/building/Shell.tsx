@@ -145,4 +145,12 @@ function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
   for (const i of range(bays))
     s.box('metal', '#8e99a6', [0.9, 0.14, 0.5], [-w / 2 + (i + 0.5) * step, TRUSS_Y + 0.42, -d / 2 + 6]);
   const l = new Builder();
+  for (const i of range(bays))
+    for (const k of range(4)) {
+      const x = -w / 2 + 0.4 + (i + 0.5) * step;
+      const z = -d / 2 + ((k + 0.5) * d) / 4;
+      l.cyl('dark', '#39424d', 0.02, 1.2, [x, TRUSS_Y + 0.85, z], 'y', 6);
+      l.cone('dark', '#59636f', 0.12, 0.38, 0.26, [x, TRUSS_Y + 0.15, z], 18);
+      l.cyl('glow', '#fff4dd', 0.33, 0.03, [x, TRUSS_Y + 0.02, z], 'y', 18);
+    }
 }
