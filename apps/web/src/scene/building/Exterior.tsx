@@ -94,4 +94,5 @@ function Fade({
     g.visible = opacity > 0.01;
     g.position.y = (1 - e) * lift;
   });
+  return <group ref={ref}>{children}</group>;
 }
