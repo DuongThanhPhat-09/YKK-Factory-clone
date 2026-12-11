@@ -48,3 +48,9 @@ export const doorTravel = (open: number) => smoothStep(Math.min(1, Math.max(0, o
 
 export interface Clearance {
   width: number;
+  height: number;
+}
+
+/** The free opening that the leaves leave, in metres, for how far the door is open. */
+export function doorClearance(d: DoorDef, open: number): Clearance {
+  const t = doorTravel(open);
