@@ -16,3 +16,9 @@ export interface LightSetup {
   /** 1 turns on night-time windows and light pools. */
   night: number;
 }
+
+const SKY: Record<LightingPreset, LightSetup['sky']> = {
+  DAY: ['#6f9cc9', '#c3d2dd', '#8d9a93'],
+  NIGHT: ['#04070e', '#14223a', '#0a111c'],
+  INSPECTION: ['#8f98a1', '#bcc3c9', '#8f969c'],
+};
