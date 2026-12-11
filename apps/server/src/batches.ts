@@ -140,4 +140,7 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
   const key = id.trim().toUpperCase();
   if (!/^BATCH-\d{4}-\d{6,}$/.test(key)) throw new SimulationError('Not a valid batch id', 400);
   const row = await db.materialBatch.findUnique({ where: { id: key } });
+  // The simulation runs on while the database is read, and may use the batch up. So everything it knows about the
+  // batch is read here, in one go.
+  const live = engine.state.flow.batches[key];
 }
