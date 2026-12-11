@@ -100,3 +100,6 @@ export function sectionalPoses(travel: number, height: number): Pose2[] {
   const out: Pose2[] = [];
   let p = travel * (height + SECTIONAL_OVERTRAVEL);
   let [x, y] = trackAt(p, height);
+  for (let i = 0; i < SECTIONS; i++) {
+    // Next hinge: one section's height away, in a straight line, further along the track.
+    let [lo, hi] = [p + ph * 0.5, p + ph * 1.6];
