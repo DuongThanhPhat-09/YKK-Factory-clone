@@ -148,4 +148,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Plastic coil fastener chain, ground-floor line.',
   },
+  {
+    id: 'MET',
+    name: 'Metal Fasteners',
+    short: 'Metal',
+    buildingId: 'F3',
+    floorId: 'F3-1',
+    color: '#e76624',
+    zone: { x0: -29, z0: -5.5, x1: -5, z1: 9 },
+    unit: 'm',
+    outputStage: 'met-insp',
+    source: 'reference',
+    description: 'Metal element processing and chain assembly.',
+  },
 ];
