@@ -949,4 +949,22 @@ function offLanes(
 ): [number, number][] {
   const out: [number, number][] = [];
   let d = 0;
+  for (let i = 1; i < path.length; i++) {
+    const [p, q] = [path[i - 1]!, path[i]!];
+    const len = lengthOf([p, q]);
+    if (len < 1e-9) continue;
+    const [x, z] = [(p[0] + q[0]) / 2, (p[2] + q[2]) / 2];
+    const over = buildingOver(x, z);
+    const [dx, dz] = [(q[0] - p[0]) / len, (q[2] - p[2]) / len];
+    const lane = over
+      ? inLane(upstairs ?? over.floors[0]!.id, [x - over.position[0], z - over.position[1]], dx, dz, places)
+      : Math.abs(dz) < 0.02 || Math.abs(dx) < 0.02;
+    if (!lane) {
+      const last = out.at(-1);
+      // A short piece of lane between two such stretches is no place to wait.
+      if (last && d - last[1] < 1.5) last[1] = d + len;
+      else out.push([d, d + len]);
+    }
+    d += len;
+  }
 }
