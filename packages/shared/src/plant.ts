@@ -187,4 +187,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Automated finished goods storage and shipping.',
   },
+  {
+    id: 'COL2',
+    name: 'Coil Fasteners (Floor 2)',
+    short: 'Coil 2',
+    buildingId: 'F3',
+    floorId: 'F3-2',
+    color: '#d28e05',
+    zone: { x0: -29, z0: -17, x1: -2, z1: 10 },
+    unit: 'm',
+    outputStage: 'col-insp',
+    source: 'reference',
+    description: 'Plastic coil fastener chain, upper-floor line.',
+  },
 ];
