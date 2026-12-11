@@ -69,5 +69,12 @@ export class Builder {
     rot: V3 = [0, 0, 0],
   ): this {
     const g = geometry.index ? geometry.toNonIndexed() : geometry;
+    g.applyMatrix4(
+      new THREE.Matrix4().compose(
+        new THREE.Vector3(...pos),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)),
+        new THREE.Vector3(1, 1, 1),
+      ),
+    );
   }
 }
