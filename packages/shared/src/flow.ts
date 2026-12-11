@@ -603,4 +603,6 @@ export interface BalanceLive {
   /** Earliest an input runs out at present rates: 0 when one has. Null when none is running out. */
   shortageMin: number | null;
   flags: BalanceFlag[];
+  /** What the figures say, in a sentence. */
+  note: string;
 }
