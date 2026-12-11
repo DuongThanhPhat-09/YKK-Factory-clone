@@ -108,3 +108,8 @@ function wasteBins(b: Builder, x: number, z: number): void {
     b.body(c, [0.58, 0.08, 0.64], [x + i * 0.65, 0.98, z], 0.03);
   }
 }
+
+/** Fixed equipment only. Goods are drawn from the simulation, so none stand around as decoration. */
+export function floorProps(floor: FloorDef, w: number, d: number): Part[] {
+  const b = new Builder(true);
+}
