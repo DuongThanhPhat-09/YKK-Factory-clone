@@ -201,7 +201,12 @@ export function liftDrive(t: number, time: number, length: number): number {
 export function liftTopSpeed(path: readonly Point3[]): number {
   const p = liftPhases(path);
   const a = Math.min(LIFT_ACCEL_MIN, p.board / 2);
- * platform above, the gate above.
+  return p.on / (p.board - a);
+}
+
+/**
+ * What a ride looks like `t` minutes after it began. The vehicle drives on, the gate shuts, the platform carries it up
+ * or down without its moving on the platform, the gate opens, the vehicle turns round on the platform and drives off.
  */
 export function liftRide(
   path: readonly Point3[],
