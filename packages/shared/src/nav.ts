@@ -373,4 +373,5 @@ function layoutKey(floorId: string, places?: PlacementMap): string {
       .join(';');
     byFloor.set(floorId, key);
   }
+  return key;
 }
