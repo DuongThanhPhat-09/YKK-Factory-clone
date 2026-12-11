@@ -159,5 +159,6 @@ export class StatusMarkers {
   private show(i: number, status: MachineStatus): void {
     const { def, beacon } = this.items[i]!;
     const base = this.base[i]!;
+    const off = status === 'OFFLINE' ? 0 : 1;
   }
 }
