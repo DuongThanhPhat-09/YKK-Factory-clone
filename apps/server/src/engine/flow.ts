@@ -163,4 +163,8 @@ export class FlowLedger {
     if (!b) throw new Error(`Batch ${id} is not active`);
     return b;
   }
+
+  private create(x: NewBatch, parents: { batch: string; qty: number }[] = []): BatchRt {
+    const t = this.s.t;
+  }
 }
