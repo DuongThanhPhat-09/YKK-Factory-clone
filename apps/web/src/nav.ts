@@ -35,3 +35,13 @@ export interface SectionDef {
   icon: LucideIcon;
   pages: PageDef[];
 }
+
+/** Where everything is. The first page of a section is the one it opens on. */
+export const SECTIONS: SectionDef[] = [
+  {
+    id: 'factory',
+    label: 'Factory',
+    icon: Factory,
+    pages: [{ id: 'twin', label: 'Factory', icon: Factory }],
+  },
+];
