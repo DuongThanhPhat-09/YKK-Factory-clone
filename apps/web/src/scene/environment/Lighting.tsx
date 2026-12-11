@@ -78,4 +78,21 @@ export function Lighting() {
 
   // The shadow frustum follows the area being looked at, so resolution goes where it is needed.
   const size = quality === 'HIGH' ? 4096 : 2048;
+  useEffect(() => {
+    const l = sun.current;
+    if (!l) return;
+    const b = entered ? buildingById.get(entered)! : null;
+    const y = b && floorId ? (Number(floorId.slice(-1)) - 1) * b.floorHeight : 0;
+    const c = b ? b.position : ([2, 8] as const);
+    target.position.set(c[0], y, c[1]);
+    l.position.set(c[0] - (b ? 18 : 80), y + (b ? 60 : 110), c[1] + (b ? 26 : 70));
+    const cam = l.shadow.camera;
+    const r = b ? 38 : 130;
+    cam.left = cam.bottom = -r;
+    cam.right = cam.top = r;
+    cam.near = 1;
+    cam.far = b ? 140 : 360;
+    cam.updateProjectionMatrix();
+    target.updateMatrixWorld();
+  }, [entered, floorId, target, size]);
 }
