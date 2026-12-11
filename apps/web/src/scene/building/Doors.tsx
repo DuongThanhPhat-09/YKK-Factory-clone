@@ -206,17 +206,7 @@ export function staticParts(d: DoorDef): Part[] {
   structuralFrame(b, d);
   guideRails(b, d);
   motorHousing(b, d);
-  for (let i = 0; i < 7; i++)
-    b.box(
-      'paint',
-      i % 2 ? '#20262e' : '#e0b021',
-      [0.5, 0.012, W / 7 - 0.01],
-      [-0.05, BASE + 0.006, -W / 2 + (i + 0.5) * (W / 7)],
-    );
-  for (const x of [-DOOR_SENSE_M + 0.5, DOOR_SENSE_M * 0.5]) {
-    const y = x < 0 ? BASE + 0.007 : 0.02;
-    b.box('paint', '#e6ecf1', [0.1, 0.012, W], [x, y, 0]);
-  }
+  safetySensors(b, d);
   return b.build();
 }
 
