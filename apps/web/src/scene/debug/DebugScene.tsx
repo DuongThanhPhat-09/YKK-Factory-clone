@@ -15,6 +15,7 @@ import {
   doorTravel,
   DOORWAY_R,
   FLOOR_Y,
+  VEHICLE_TYPE_IDS,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
