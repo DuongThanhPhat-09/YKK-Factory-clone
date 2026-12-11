@@ -522,3 +522,5 @@ describe('loom', () => {
         for (const [a, b] of segs) {
           const p = new THREE.Vector3();
           new THREE.Line3(a, b).closestPointToPoint(new THREE.Vector3(a.x, eye, WARP.eye), true, p);
+          expect(Math.hypot(p.y - eye, p.z - WARP.eye), `${t} ${k}`).toBeLessThan(0.008);
+        }
