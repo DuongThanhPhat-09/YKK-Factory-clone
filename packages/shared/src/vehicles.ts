@@ -171,3 +171,5 @@ export const fleetById: ReadonlyMap<string, FleetEntry> = new Map(FLEET.map((v) 
 
 /** Minutes to move a load between a vehicle and a stand. */
 export const HANDLING_MIN = 0.15;
+/** Minutes a vehicle takes to reach its normal speed, and to stop. */
+export const ACCEL_MIN = 0.2;
