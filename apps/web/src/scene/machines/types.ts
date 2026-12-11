@@ -79,3 +79,10 @@ export const DARK = '#252c35';
 export const CHROME = '#e1e7ed';
 export const TAPE = '#f1ebdd';
 export const PI = Math.PI;
+
+/** Geometry that stands on the floor. */
+export const build = (f: (b: Builder) => unknown): Part[] => {
+  const b = new Builder(true);
+  f(b);
+  return b.build();
+};
