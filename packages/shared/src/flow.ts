@@ -240,3 +240,17 @@ const usersOf = (buffer: string): string[] => {
 };
 /** Machines that draw on each buffer. Stock waits beside one of them. */
 export const bufferUsers: ReadonlyMap<string, string[]> = new Map(BUFFERS.map((b) => [b.id, usersOf(b.id)]));
+
+/** Buffers that a stage or a store fills from this one. */
+const nextBuffers = (buffer: string): string[] => [
+  ...STAGES.flatMap((s) =>
+    s.recipes.filter((r) => r.inputs.some((i) => i.buffer === buffer)).map((r) => r.output),
+  ),
+  ...WAREHOUSES.flatMap((w) =>
+    w.items.flatMap((i) =>
+      i.source.kind === 'buffer' && i.source.buffer === buffer && i.sink.kind === 'buffer'
+        ? [i.sink.buffer]
+        : [],
+    ),
+  ),
+];
