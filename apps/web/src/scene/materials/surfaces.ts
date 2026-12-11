@@ -100,3 +100,11 @@ const std = (o: THREE.MeshStandardMaterialParameters) =>
 const WEB_VERTEX = {
   vertexHead: 'attribute float aScroll; varying vec2 vWeb;',
 };
+const web = (key: WebSurface, color: string, rough = ''): Patch => ({
+  key: `web-${key}`,
+  ...WEB_VERTEX,
+  vertexBody: `vWeb = vec2(uv.x - aScroll * ${WEB_SPEED[key].toFixed(2)}, uv.y);`,
+  fragmentHead: 'varying vec2 vWeb;',
+  color: `float fw = max(fwidth(vWeb.x), 1e-4);\n${color}`,
+  rough,
+});
