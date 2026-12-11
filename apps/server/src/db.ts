@@ -28,3 +28,5 @@ export const createDb = (url?: string): Db => new PrismaClient(url ? { datasourc
 
 const LIVE_RUN = 'LIVE';
 const RETAIN_MIN = 2 * 1440;
+/** Jobs, transports and flow events are many, so they are kept for a shorter time. */
+export const FLOW_RETAIN_MIN = 480;
