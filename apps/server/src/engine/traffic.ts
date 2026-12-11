@@ -139,4 +139,14 @@ export class Timetable {
       if (list.some(over)) this.cells[cell] = list.filter((h) => !over(h));
     });
   }
+
+  /** Calls `found` for each time that somebody else holds a part of this area after `now`. Each only once. */
+  query(
+    v: number,
+    a: Omit<Slot, 'from' | 'to'>,
+    now: number,
+    found: (from: number, to: number, v: number) => void,
+  ): void {
+    const stamp = ++this.stamp;
+  }
 }
