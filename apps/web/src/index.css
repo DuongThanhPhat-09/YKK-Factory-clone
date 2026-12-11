@@ -92,3 +92,6 @@ textarea {
   line-height: 1.4;
   transition: opacity 0.12s;
 }
+.tip:empty {
+  display: none;
+}
