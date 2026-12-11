@@ -25,3 +25,6 @@ export function pressStroke(p: number): number {
   if (p < PRESS.lift) return during(p, PRESS.start, PRESS.bottom);
   return 1 - during(p, PRESS.lift, PRESS.top);
 }
+
+/** Conveyors and dials advance one place while the tool is clear. */
+export const feedStep = (p: number): number => during(p, PRESS.feed, 1);
