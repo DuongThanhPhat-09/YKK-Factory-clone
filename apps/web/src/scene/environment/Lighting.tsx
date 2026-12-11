@@ -36,4 +36,5 @@ export function Lighting() {
   const entered = useUi((s) => s.entered);
   const floorId = useUi((s) => s.floorId);
   const scene = useThree((s) => s.scene);
+  const gl = useThree((s) => s.gl);
 }
