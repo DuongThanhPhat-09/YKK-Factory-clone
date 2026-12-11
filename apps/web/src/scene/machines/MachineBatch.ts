@@ -234,5 +234,21 @@ export class MachineBatch {
         for (const m of meshes) m.setMatrixAt(i * n + k, world);
       }
     }
+    for (const f of this.flows) {
+      const n = f.flow.count;
+      for (let k = 0; k < n; k++) {
+        let d = f.flow.stepped
+          ? ((k + step) * f.total) / n
+          : (t * f.flow.speed + (k * f.total) / n) % f.total;
+        let s = 0;
+        while (s < f.lengths.length - 1 && d > f.lengths[s]!) d -= f.lengths[s++]!;
+        const a = f.points[s]!;
+        const b = f.points[s + 1]!;
+        const u = d / f.lengths[s]!;
+        local.makeTranslation(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, a.z + (b.z - a.z) * u);
+        world.multiplyMatrices(base, local);
+        for (const m of f.meshes) m.setMatrixAt(i * n + k, world);
+      }
+    }
   }
 }
