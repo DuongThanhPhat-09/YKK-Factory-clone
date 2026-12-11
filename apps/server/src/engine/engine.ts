@@ -811,5 +811,6 @@ export class SimulationEngine {
         );
       } else if (m.status !== 'IDLE') this.clear(key);
     }
+    if (Math.abs(s.t % 1) > 1e-9) return;
   }
 }
