@@ -27,4 +27,8 @@ export default function Alarms() {
   const [severity, setSeverity] = useState<Severity | 'ALL'>('ALL');
   const open = useLive((s) => s.live?.alarms ?? []);
   const now = useLive((s) => s.live?.t ?? 0);
+  const { data: resolved } = useResource<AlarmDto[]>(
+    filter === 'RESOLVED' ? '/alarms?status=RESOLVED&limit=150' : null,
+    4000,
+  );
 }
