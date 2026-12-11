@@ -207,3 +207,10 @@ export function groundY(x: number, z: number): number {
   }
   return 0;
 }
+
+// ------------------------------------------------------------------ obstacles
+
+export interface Obstacle {
+  name: string;
+  rect: Rect;
+}
