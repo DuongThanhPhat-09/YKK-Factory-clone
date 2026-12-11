@@ -1080,4 +1080,8 @@ export function planRefuge(
 ): RouteLeg | null {
   if (a.floorId === YARD) return null;
   const [bx, bz] = buildingAt(a.floorId).position;
+  const path = findRefuge(a.floorId, [a.x, a.z], (x, z) => suits(x + bx, z + bz), places, {
+    heading: options.heading,
+    avoid: localRounds(a.floorId, options.avoid),
+  });
 }
