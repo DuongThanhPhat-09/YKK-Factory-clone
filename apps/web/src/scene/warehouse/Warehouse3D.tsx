@@ -197,4 +197,6 @@ function Storage({ w }: { w: WarehouseDef }) {
   const carriage = useRef<THREE.Group>(null);
   const stage = useRef<THREE.Group>(null);
   const blades = useRef<THREE.Group>(null);
+  /** What the instances show: the item in each slot, and the pallet the crane moves as the last one. */
+  const shown = useRef({ slots: null as number[] | null, taken: -1, item: '' });
 }
