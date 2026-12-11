@@ -564,4 +564,8 @@ export class FlowLedger {
   transportPace(): number {
     return this.s.mods.reduce((p, m) => (m.kind === 'transport' ? p * m.factor : p), 1);
   }
+
+  moveTransports(dt: number): void {
+    for (const tr of [...this.f.transports]) this.deliver(tr.id);
+  }
 }
