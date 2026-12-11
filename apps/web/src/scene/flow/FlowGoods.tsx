@@ -52,3 +52,9 @@ export const drawnAt = new Map<string, THREE.Vector3>();
 /** What is on screen. The lifts and the debug view share it. */
 export const playback = new Playback();
 export const motions = playback.vehicles;
+
+/**
+ * Goods and vehicles are small, so on these the dark and painted surfaces look alike: one mesh draws both. Bare metal
+ * stays apart on goods, where it is what they are made of.
+ */
+const simple = new WeakMap<readonly Part[], Part[]>();
