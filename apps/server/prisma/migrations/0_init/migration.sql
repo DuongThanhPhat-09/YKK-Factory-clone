@@ -177,3 +177,16 @@ CREATE TABLE "SimulationScenario" (
     "description" TEXT NOT NULL,
     "definition" TEXT NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "SimulationRun" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "kind" TEXT NOT NULL,
+    "scenarioId" TEXT,
+    "seed" INTEGER NOT NULL,
+    "simMinute" REAL NOT NULL,
+    "snapshot" TEXT,
+    "result" TEXT,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL
+);
