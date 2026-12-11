@@ -148,5 +148,10 @@ export class StatusMarkers {
         colors = true;
       }
     }
+    if (matrices) {
+      this.lenses.instanceMatrix.needsUpdate = true;
+      this.strips.instanceMatrix.needsUpdate = true;
+      this.strips.instanceColor!.needsUpdate = true;
+    }
   }
 }
