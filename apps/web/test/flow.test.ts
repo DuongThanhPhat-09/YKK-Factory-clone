@@ -326,4 +326,8 @@ describe('playback', () => {
       step: { kind: 'drive', path, knots, t0: knots[0]![0], t1: knots.at(-1)![0] + motionBody('CART').ramp },
     },
   ];
+  const end = (v: VehicleLive, t = 1e6): Pick<VehicleLive, 'position' | 'heading'> => {
+    const [x, y, z, heading] = vehicleAt(v, t);
+    return { position: [x, y, z], heading };
+  };
 });
