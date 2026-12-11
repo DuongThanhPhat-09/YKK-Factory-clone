@@ -152,3 +152,4 @@ describe('door leaves', () => {
 
   it('rolling: slats keep their size, run up the guides and wind onto the drum inside the housing', () => {
     const n = slatsOf(H);
+    expect(n * SLAT).toBeGreaterThanOrEqual(H);
