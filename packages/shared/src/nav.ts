@@ -1159,5 +1159,6 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
       [x, y1, z],
       [gx, y1, gz],
     ];
+    cur = { floorId: to, x: lift.gate[0], z: lift.gate[1] };
   };
 }
