@@ -156,6 +156,7 @@ function motorHousing(b: Builder, d: DoorDef): void {
 /** Photo eyes inside and out, the radars that detect vehicles, bollards, and the control box with its cable. */
 function safetySensors(b: Builder, d: DoorDef): void {
   const H = d.height;
+  for (const s of [-1, 1]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
       b.box(
         'glow',
