@@ -87,4 +87,5 @@ export function machineView(id: string, placements: Placements, closeUp = false)
     }
     if (!best || cost < best.cost) best = { cost, pos };
   });
+  return [...best!.pos, ...target];
 }
