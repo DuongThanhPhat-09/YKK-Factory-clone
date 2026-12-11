@@ -467,4 +467,17 @@ describe('storage crane', () => {
     for (let i = 0; i < 60; i++) c.advance(next, 1 / 60, true);
     expect(c.at).toBe(10.5);
   });
+
+  it('finishes a movement before it begins the next', () => {
+    const c = new CraneClock();
+    c.advance(live({ progress: 0.75 }), 1 / 60, true);
+    const next = live({ progress: 0.25, move: 11, slot: 8, direction: 'OUTBOUND' }, [
+      { slot: 4, direction: 'INBOUND', itemId: 'x' },
+    ]);
+    c.advance(next, 1 / 60, true);
+    expect(c.move).toMatchObject({ slot: 4, inbound: true });
+    for (let i = 0; i < 60; i++) c.advance(next, 1 / 60, true);
+    expect(c.move).toMatchObject({ slot: 8, inbound: false });
+    expect(c.p).toBeCloseTo(0.25, 9);
+  });
 });
