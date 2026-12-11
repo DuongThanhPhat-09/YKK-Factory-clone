@@ -272,10 +272,7 @@ function DoorCard({ id }: { id: string }) {
             ))}
           </div>
         ) : (
-          <Button
-            title="Simulated: only the simulated factory is affected"
-            onClick={() => act('fault', `${def.name}: simulated fault`)}
-          >
+          <Button title="Simulated: only the simulated factory is affected" onClick={() => setChoosing(true)}>
             <OctagonAlert size={14} aria-hidden /> Simulate fault
           </Button>
         )
