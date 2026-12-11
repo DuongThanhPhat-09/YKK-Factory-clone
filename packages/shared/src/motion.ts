@@ -201,3 +201,33 @@ export interface MotionPiece {
   from: number;
   step: MotionStep;
 }
+
+/** Where a vehicle is at a time while it does one thing. */
+export function stepPose(step: MotionStep, t: number, body: MotionBody, out: Spot): Spot {
+  switch (step.kind) {
+    case 'drive': {
+      const s = t >= step.t1 ? step.knots.at(-1)![1] : smoothDistance(step.knots, t, body.ramp);
+      return pose(step.path, s, body.axle, out);
+    }
+    case 'turn': {
+      const [x, y, z] = step.at;
+      const k = t >= step.t1 ? 1 : smoothStep(clamp01((t - step.t0) / (step.t1 - step.t0)));
+      const heading = k >= 1 ? step.to : wrapAngle(step.heading + wrapAngle(step.to - step.heading) * k);
+      return Object.assign(out, { x, y, z, heading });
+    }
+    case 'lift': {
+      if (t >= step.t1) {
+        const [p3, p4] = [step.path[3]!, step.path[4]!];
+        const heading = Math.atan2(p4[2] - p3[2], p4[0] - p3[0]);
+        return Object.assign(out, { x: p4[0], y: p4[1], z: p4[2], heading });
+      }
+      const on = liftRide(step.path, step.heading, Math.max(0, t - step.t0), out);
+      const [x, y, z] = on.pos;
+      return Object.assign(out, { x, y, z, heading: on.heading });
+    }
+    case 'rest': {
+      const [x, y, z] = step.at;
+      return Object.assign(out, { x, y, z, heading: step.heading });
+    }
+  }
+}
