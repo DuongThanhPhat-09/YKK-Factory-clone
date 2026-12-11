@@ -364,12 +364,7 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
   return (
     <group position={[d.x, FLOOR_Y, d.z]} rotation={[0, DOOR_ROTATION[d.side], 0]} name={`door-${d.id}`}>
       <MovingPanels d={d} index={index} />
-            <Parts parts={parts.leaf} />
-          </group>
-        ))}
-      {d.kind === 'ROLLING' && <Copies parts={parts.slat} count={slats} meshes={copies} />}
-      {d.kind === 'SECTIONAL' && <Copies parts={parts.section} count={SECTIONS} meshes={copies} />}
-      <mesh geometry={beacons} material={lamp} raycast={noRaycast} />
+      <StatusIndicators d={d} index={index} />
       {/* what can be clicked: the opening */}
       <mesh position={[-0.05, BASE + H / 2, 0]} onClick={pick}>
         <boxGeometry args={[1.2, H, W + 0.6]} />
