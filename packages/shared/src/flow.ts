@@ -575,3 +575,7 @@ export interface BalanceInput {
   outRate: number;
   shortageMin: number | null;
 }
+
+export interface BalanceLive {
+  departmentId: string;
+}
