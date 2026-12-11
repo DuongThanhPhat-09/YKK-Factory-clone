@@ -89,3 +89,13 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   });
   return [...best!.pos, ...target];
 }
+
+export interface ViewState {
+  machineId: string | null;
+  focusId: string | null;
+  entered: BuildingId | null;
+  floorId: string | null;
+  departmentId: string | null;
+  preset: string;
+  closeUp: boolean;
+}
