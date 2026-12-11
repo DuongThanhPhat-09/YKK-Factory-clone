@@ -247,4 +247,8 @@ export class FlowLedger {
     if (this.f.recent.length > RECENT_EVENTS) this.f.recent.length = RECENT_EVENTS;
     if (this.record && this.s.t >= this.logFrom) this.events().flow.push(e);
   }
+
+  // ---------------------------------------------------------------- buffers
+
+  level = (buffer: string): number => this.s.buffers[buffer]!;
 }
