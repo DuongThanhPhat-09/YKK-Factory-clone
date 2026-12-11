@@ -484,6 +484,11 @@ export interface DoorLive {
    * sensors see at any moment of the message (see sensorsAt), so that they can be shown with the door as it is drawn.
    */
   zones: DoorZone[];
+  standing: string | null;
+}
+
+export interface DoorSensors {
+  approach: string[];
 }
 
 /** How transport is doing as a whole. */
