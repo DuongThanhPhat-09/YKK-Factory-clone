@@ -24,3 +24,5 @@ const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
 
 /** Where the axles are, between the middle of a vehicle and its ends. */
 export const AXLE = 0.4;
+/** Half the time a vehicle takes to get up to speed, or to stop. Less for a fast one, so that it keeps to its timetable. */
+export const rampOf = (speed: number) => Math.min(0.06, 1.8 / speed);
