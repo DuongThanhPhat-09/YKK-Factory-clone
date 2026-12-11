@@ -1062,6 +1062,8 @@ export class Fleet {
         const a = p.areas[0]!;
         extra.push({ ...DOORWAYS[d]!, before: a.before, after: a.after });
         const door = this.doors[d]!;
+        // Where it stands it may stay. On from there, through the doorway, only if the door leaves it room.
+        if (i === 0) continue;
         const def = DOORS[d]!;
         const now = start.time <= this.clock + 1e-6;
         const until = door.fault ? EVER : start.time + def.openMin * (1 - (now ? door.open : 0));
