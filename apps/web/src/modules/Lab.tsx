@@ -12,3 +12,5 @@ import { SERIES, TimeChart } from '../components/charts';
 import { Button, Card, duration, num, Page, pct } from '../components/ui';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+type Params = Record<string, number | string>;
