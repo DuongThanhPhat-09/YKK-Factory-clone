@@ -126,3 +126,9 @@ export interface DoorDef {
 /** Metres before a doorway at which a vehicle is detected, and the door asked to open. */
 export const DOOR_SENSE_M = 4;
 export const DOOR_HEIGHT = 3.4;
+/** Fictional timings: a fast sliding door, a rolling shutter and a sectional loading door. */
+const DOOR_TIMES: Record<DoorKind, { openMin: number; closeMin: number }> = {
+  SLIDING: { openMin: 0.07, closeMin: 0.08 },
+  ROLLING: { openMin: 0.12, closeMin: 0.14 },
+  SECTIONAL: { openMin: 0.15, closeMin: 0.17 },
+};
