@@ -42,4 +42,5 @@ export function Lighting() {
   const fill = useRef<THREE.DirectionalLight>(null);
   const target = useMemo(() => new THREE.Object3D(), []);
   const inside = entered !== null;
+  const setup = setupFor(preset, inside);
 }
