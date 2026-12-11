@@ -12,4 +12,223 @@ const FLANGE = '#4f7f9a';
 /** Narrow-tape loom: warp beams at the back, heddles and reed in the middle, take-up and reels in front. */
 export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
+  return {
+    beacon: [2.12, 2.95, -1.05],
+    fixed: build((b) => {
+      // ---- end frames: cast bodies with covers, inspection plates and vents
+      for (const s of [-1, 1]) {
+        b.body(PAINT.white, [0.36, 1.4, 2.5], [s * 2.08, 0.9, 0.05], 0.1);
+        b.body(PAINT.white, [0.32, 0.6, 1.3], [s * 2.08, 1.78, -0.15], 0.1);
+        b.body(PAINT.teal, [0.39, 0.16, 2.52], [s * 2.08, 1.3, 0.05], 0.04);
+        b.body(DARK, [0.4, 0.22, 2.4], [s * 2.08, 0.2, 0.05], 0.03, 'dark');
+        b.fine(() => {
+          b.body(PAINT.grey, [0.02, 0.5, 0.8], [s * 2.27, 0.75, 0.5], 0.008);
+          for (const k of range(6))
+            b.box('dark', DARK, [0.02, 0.018, 0.5], [s * 2.27, 0.6 + k * 0.06, -0.55]);
+          b.bolts([s * 2.28, 0.75, 0.5], 0.3, 6, 'x', 0.022);
+        });
+      }
+      b.feet(4.15, 2.3);
+      for (const z of [-1.05, 1.0]) b.box('paint', PAINT.slate, [4.0, 0.2, 0.16], [0, 0.34, z]);
+      b.box('metal', STEEL, [3.9, 0.04, 1.5], [0, 0.22, 0.1]); // drip tray
+      b.box('paint', PAINT.slate, [3.9, 0.14, 0.5], [0, 1.14, 0.42]); // breast beam
+
+      // ---- arch that carries the heddle frames
+      for (const s of [-1, 1]) {
+        b.box('paint', PAINT.slate, [0.12, 0.95, 0.85], [s * 1.9, 1.9, -0.36]);
+        b.box('metal', STEEL, [0.08, 1.15, 0.08], [s * 1.95, 2.4, 0.28]);
+      }
+      b.body(PAINT.teal, [3.95, 0.24, 0.7], [0, 2.4, -0.36], 0.06);
+      b.box('glow', '#e8f4ff', [3.2, 0.03, 0.06], [0, 2.265, -0.06]); // work light
+      b.plate([-1.3, 2.42, 0.0], 0.4);
+      b.fine(() => b.box('glow', '#cfeaf2', [0.9, 0.05, 0.008], [1.1, 2.42, -0.005]));
+
+      // ---- weft creel on top
+      for (const z of [-0.75, 0.28]) b.box('metal', STEEL, [4.0, 0.06, 0.06], [0, 2.95, z]);
+      for (const s of [-1, 1]) {
+        b.box('metal', STEEL, [0.06, 0.5, 0.06], [s * 1.95, 2.72, -0.75]);
+        b.box('metal', STEEL, [0.06, 0.06, 1.0], [s * 1.95, 2.95, -0.24]);
+      }
+      b.screen('#aab4bf', 3.95, 1.0, [0, 2.94, -0.24], 'y');
+      lanes.forEach((x, i) => {
+        for (const z of [-0.52, 0.0]) {
+          b.bobbin(YARNS[(i + (z < -0.3 ? 1 : 0)) % 3]!, [x, 3.12, z], 0.14, 0.3);
+          b.thread('#f7f3ea', [
+            [x, 3.29, z],
+            [x + 0.03, 2.78, 0.36],
+            [x + 0.14, 1.62, 0.3],
+          ]);
+        }
+      });
+      b.rod('metal', '#d6dde4', 0.02, [-1.95, 2.78, 0.36], [1.95, 2.78, 0.36]);
+      b.fine(() => lanes.forEach((x) => b.ring('metal', CHROME, 0.03, 0.008, [x + 0.03, 2.75, 0.36])));
+
+      // ---- warp: from the beams, over the guide rollers, through heddles and reed
+      const ends = [4, 8, 11][b.lod]!;
+      for (const x of lanes)
+        for (const k of range(ends)) {
+          const dx = -0.11 + (0.22 * k) / (ends - 1);
+          const low = k % 2 === 0;
+          b.thread(YARN, [
+            [x + dx * 1.5, low ? 1.1 : 1.9, low ? -1.2 : -1.28],
+            [x + dx * 1.3, low ? 1.5 : 2.06, -0.98],
+            [x + dx, low ? 1.48 : 1.64, -0.36],
+            [x + dx * 0.95, 1.5, 0.24],
+          ]);
+        }
+
+      // ---- one weaving head per tape
+      for (const x of lanes) {
+        b.body(PAINT.navy, [0.3, 0.2, 0.34], [x, 1.24, 0.42], 0.03);
+        b.box('metal', STEEL, [0.34, 0.03, 0.3], [x, 1.36, 0.45]);
+        b.fine(() => {
+          b.cyl('metal', CHROME, 0.035, 0.2, [x + 0.16, 1.45, 0.36], 'y', 10);
+          b.box('glow', '#37c08c', [0.03, 0.03, 0.01], [x - 0.1, 1.27, 0.595]);
+          b.box('paint', '#b8352f', [0.04, 0.02, 0.01], [x + 0.06, 1.27, 0.595]);
+        });
+      }
+      // ---- woven tapes: fell, front roller, take-up nip, then down to the reels
+      for (const x of lanes)
+        b.ribbon(
+          'tape',
+          TAPE,
+          [
+            [x, 1.5, 0.28],
+            [x, 1.44, 0.82],
+            ...arcX(x, 1.32, 0.94, 0.078, PI * 0.75, -PI * 0.1),
+            [x, 1.1, 0.92],
+            ...arcX(x, 1.02, 1.0, 0.088, PI, PI * 1.6),
+            [x, 0.86, 1.26],
+            ...arcX(x, 0.58, 1.34, 0.232, PI * 0.6, PI * 0.1),
+          ],
+          0.22,
+          'x',
+        );
+
+      // ---- safety: hinged front shields and light curtains
+      for (const s of [-1, 1]) {
+        b.box('metal', STEEL, [0.03, 0.75, 0.03], [s * 1.86, 1.95, 0.72]);
+        b.body(PAINT.yellow, [0.09, 0.95, 0.12], [s * 2.1, 1.75, 1.2], 0.02);
+        b.box('dark', '#10161e', [0.1, 0.8, 0.03], [s * 2.06, 1.75, 1.26]);
+      }
+      b.box('glass', '#b9dfee', [3.7, 0.66, 0.012], [0, 1.95, 0.72]);
+      for (const y of [1.6, 2.3]) b.box('metal', STEEL, [3.75, 0.03, 0.03], [0, y, 0.72]);
+
+      // ---- drive: motor, belt guard, gearbox, lint extraction
+      b.motor(-2.1, 0.5, -1.42, 'z', 1.15);
+      b.body(PAINT.yellow, [0.08, 0.9, 0.62], [-2.3, 0.82, -0.95], 0.03);
+      b.body(PAINT.slate, [0.3, 0.45, 0.4], [2.08, 0.6, -1.4], 0.05);
+      b.pipe('#aab4bf', 0.12, [
+        [-1.9, 2.62, -1.0],
+        [2.2, 2.62, -1.0],
+        [2.2, 2.62, -1.68],
+        [2.2, 0.06, -1.68],
+      ]);
+      b.fine(() => lanes.forEach((x) => b.rod('metal', '#aab4bf', 0.035, [x, 2.6, -1.0], [x, 2.2, -0.75])));
+
+      // ---- bearings of the front reels and of the upper yarn roller
+      for (const s of [-1, 1]) {
+        b.body(PAINT.slate, [0.18, 0.26, 0.4], [s * 1.98, 0.58, 1.28], 0.03);
+        b.box('paint', PAINT.slate, [0.12, 0.14, 0.42], [s * 1.9, 2.0, -0.87]);
+      }
+
+      // ---- beam stands
+      for (const x of [-1.98, 0, 1.98]) {
+        b.box('paint', PAINT.slate, [0.09, 1.95, 0.12], [x, 0.98, -1.75]);
+        b.box('paint', PAINT.slate, [0.09, 0.1, 0.4], [x, 0.78, -1.58]);
+        b.box('paint', PAINT.slate, [0.09, 0.1, 0.4], [x, 1.66, -1.58]);
+      }
+      b.pendant(2.12, 0.9, 2.35, 0.2, 0.5);
+      b.cable('#20262e', 0.025, [
+        [2.2, 0.5, 1.0],
+        [2.4, 0.2, 1.3],
+        [2.42, 0.03, 0.2],
+        [2.35, 0.03, -1.6],
+      ]);
+    }),
+    moving: [
+      // warp beams, two rows
+      moving([0, 0.8, -1.42], { kind: 'spin', axis: 'x', speed: 0.55 }, (b) => {
+        b.cyl('metal', IRON, 0.05, 4.0, [0, 0, 0], 'x', 12);
+        for (const x of [-1.46, -0.49, 0.49, 1.46]) b.reel(YARN, 0.36, 0.82, [x, 0, 0], 'x', FLANGE);
+      }),
+      moving([0, 1.66, -1.42], { kind: 'spin', axis: 'x', speed: 0.7 }, (b) => {
+        b.cyl('metal', IRON, 0.05, 4.0, [0, 0, 0], 'x', 12);
+        for (const x of [-1.46, -0.49, 0.49, 1.46]) b.reel('#f6f1e6', 0.31, 0.82, [x, 0, 0], 'x', FLANGE);
+      }),
+      // yarn guide rollers
+      moving(
+        [
+          [0, 1.44, -0.98],
+          [0, 2.0, -0.98],
+        ],
+        { kind: 'spin', axis: 'x', speed: 3 },
+        (b) => {
+          b.cyl('metal', '#d6dde4', 0.06, 3.85, [0, 0, 0], 'x', 14);
+          b.box('dark', IRON, [3.6, 0.02, 0.124], [0, 0, 0]);
+        },
+      ),
+      // heddle frames, alternating
+      moving(
+        range(6).map((i): V3 => [0, 1.56, -0.62 + i * 0.105]),
+        { kind: 'slide', axis: 'y', amp: 0.11, hz: 1.5 },
+        (b) => {
+          for (const y of [-0.36, 0.5]) b.box('metal', '#d9dfe5', [3.6, 0.06, 0.03], [0, y, 0]);
+          for (const s of [-1, 1]) b.box('metal', '#d9dfe5', [0.05, 0.92, 0.03], [s * 1.8, 0.07, 0]);
+          for (const x of lanes)
+            for (const k of range([2, 5, 6][b.lod]!))
+              b.box('metal', '#8f9ba8', [0.008, 0.84, 0.008], [x - 0.1 + k * 0.04, 0.07, 0]);
+        },
+        { stagger: PI },
+      ),
+      // reed, beating up the weft
+      moving([0, 0.95, 0.1], { kind: 'swing', axis: 'x', amp: 0.09, hz: 3 }, (b) => {
+        for (const s of [-1, 1]) b.box('metal', IRON, [0.06, 0.6, 0.08], [s * 1.86, 0.3, 0]);
+        b.box('metal', CHROME, [3.78, 0.06, 0.05], [0, 0.74, 0]);
+        b.box('metal', IRON, [3.78, 0.1, 0.08], [0, 0.44, 0]);
+        for (const x of lanes)
+          for (const k of range([3, 7, 9][b.lod]!))
+            b.box('metal', CHROME, [0.008, 0.28, 0.03], [x - 0.12 + k * 0.03, 0.6, 0]);
+      }),
+      // weft needles
+      moving(
+        lanes.map((x): V3 => [x + 0.2, 1.53, 0.4]),
+        { kind: 'swing', axis: 'y', amp: 0.55, hz: 3, phase: PI / 2 },
+        (b) => {
+          b.cyl('metal', CHROME, 0.03, 0.08, [0, 0, 0], 'y', 10);
+          b.box('metal', '#f3f5f7', [0.24, 0.015, 0.02], [-0.12, 0, -0.06], [0, 0.45, 0]);
+        },
+      ),
+      // take-up rollers
+      moving(
+        [
+          [0, 1.32, 0.94],
+          [0, 1.02, 1.0],
+        ],
+        { kind: 'spin', axis: 'x', speed: 3.8 },
+        (b) => {
+          b.cyl('dark', '#3f4650', 0.07, 3.84, [0, 0, 0], 'x', 16);
+          for (const x of lanes) b.box('metal', '#8f9ba8', [0.02, 0.142, 0.03], [x + 0.2, 0, 0]);
+        },
+      ),
+      // collection reels
+      moving([0, 0.58, 1.34], { kind: 'spin', axis: 'x', speed: 1.5 }, (b) => {
+        b.cyl('metal', IRON, 0.045, 3.85, [0, 0, 0], 'x', 12);
+        for (const x of lanes) b.reel(TAPE, 0.225, 0.26, [x, 0, 0], 'x', FLANGE);
+      }),
+      // drive pulleys outside the belt guard
+      moving(
+        [
+          [-2.37, 1.06, -0.95],
+          [-2.37, 0.62, -0.95],
+        ],
+        { kind: 'spin', axis: 'x', speed: 8 },
+        (b) => {
+          b.cyl('metal', IRON, 0.18, 0.05, [0, 0, 0], 'x', 18);
+          b.box('metal', CHROME, [0.06, 0.32, 0.05], [0, 0, 0]);
+        },
+      ),
+    ],
+    flows: [],
+  };
 }
