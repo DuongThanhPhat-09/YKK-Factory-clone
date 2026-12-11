@@ -362,4 +362,31 @@ describe('transport', () => {
     for (const [id] of list) expect(flow(e).transports.some((t) => t.id === id)).toBe(false);
     checkInvariants(e);
   });
+
+  it('waits outside a full destination', () => {
+    const e = steady();
+    const suitable = (t: (typeof e.state.flow.transports)[number]) =>
+      t.mode === 'CART' && t.trips.every((x) => x.state === 'ASSIGNED');
+    until(e, () => flow(e).transports.some(suitable));
+    const tr = flow(e).transports.find(suitable)!;
+    const batch = flow(e).batches[tr.batch]!;
+    const buffer = bufferById.get(batch.buf!)!;
+    const capacity = buffer.capacity;
+    buffer.capacity = 0;
+    try {
+      until(e, () => tr.held);
+      expect(batch.status).toBe('BLOCKED');
+      const v = flow(e).vehicles.find((x) => x.trip?.tr === tr.id)!;
+      // There, or at home if somebody else needs the place. With its load in either case.
+      e.runFor(6);
+      expect(v.status).toBe('WAITING');
+      expect(v.note).toBe('Destination full');
+      expect(v.trip?.tr).toBe(tr.id);
+      expect(flow(e).transports).toContain(tr);
+    } finally {
+      buffer.capacity = capacity;
+    }
+    until(e, () => !flow(e).transports.includes(tr));
+    expect(batch.status).toBe('WAITING');
+  });
 });
