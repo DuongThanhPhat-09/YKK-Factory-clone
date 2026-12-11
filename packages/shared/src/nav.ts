@@ -1084,4 +1084,5 @@ export function planRefuge(
     heading: options.heading,
     avoid: localRounds(a.floorId, options.avoid),
   });
+  if (!path || path.length < 2) return null;
 }
