@@ -75,4 +75,5 @@ export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose
     dst.x * (during(p, STEPS.carry, STEPS.set) - during(p, STEPS.down, STEPS.home));
 
   out.carrying = p >= STEPS.reach && p < STEPS.down;
+  out.placed = p >= STEPS.down;
 }
