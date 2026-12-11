@@ -1793,4 +1793,9 @@ export class Fleet {
     for (let k = v.steps.length - 1; k >= 0; k--) if (v.steps[k]!.t0 <= now) return v.steps[k]!;
     return null;
   }
+
+  /** Notes what everybody is doing, for the web app to draw. */
+  private sample(): void {
+    if (!this.record || this.past) return;
+  }
 }
