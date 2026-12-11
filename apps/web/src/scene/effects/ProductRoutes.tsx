@@ -52,3 +52,22 @@ const underWay = (): Set<string> =>
         t.pace > 0 ? [`${machineById.get(t.from)?.departmentId}>${machineById.get(t.to)?.departmentId}`] : [],
       ),
   );
+
+const lineMaterial = new THREE.ShaderMaterial({
+  toneMapped: false,
+  vertexShader: `attribute vec3 aColor; attribute float aLength; attribute float aScroll;
+    varying vec3 vC; varying float vS; varying float vLit;
+    void main(){
+      vC = aColor;
+      vS = (position.z + .5) * aLength - aScroll;
+      vLit = .72 + .28 * normal.y;
+      gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.);
+    }`,
+  fragmentShader: `varying vec3 vC; varying float vS; varying float vLit;
+    void main(){
+      float f = fract(vS / 3.2);
+      float pulse = smoothstep(0., .45, f) * (1. - smoothstep(.5, .55, f));
+      gl_FragColor = vec4(vC * vLit * (.62 + .5 * pulse), 1.);
+      #include <colorspace_fragment>
+    }`,
+});
