@@ -59,4 +59,5 @@ export const BUFFERS: BufferDef[] = [
   buf('sld-asm', 'Assembled sliders', 'pcs', 5400),
   buf('sld-ok', 'Inspected sliders', 'pcs', 5400),
   buf('sld-out', 'Sorted sliders (to storage)', 'pcs', 4500, 600),
+  buf('sld-line', 'Sliders (line side)', 'pcs', 9000, 6000),
 ];
