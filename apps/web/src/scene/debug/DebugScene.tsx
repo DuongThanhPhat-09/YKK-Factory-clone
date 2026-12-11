@@ -57,3 +57,7 @@ class Lines {
     return g;
   }
 }
+
+function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
+  const [routes, setRoutes] = useState<{ id: string; path: Point3[] }[]>([]);
+}
