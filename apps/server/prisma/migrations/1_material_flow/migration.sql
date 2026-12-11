@@ -94,3 +94,16 @@ CREATE TABLE "MaterialMovement" (
     "startMinute" REAL NOT NULL,
     "endMinute" REAL
 );
+
+-- CreateTable
+CREATE TABLE "ProductionEvent" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "simMinute" REAL NOT NULL,
+    "type" TEXT NOT NULL,
+    "machineId" TEXT,
+    "batchId" TEXT,
+    "quantity" REAL,
+    "unit" TEXT,
+    "related" TEXT NOT NULL DEFAULT '',
+    "note" TEXT
+);
