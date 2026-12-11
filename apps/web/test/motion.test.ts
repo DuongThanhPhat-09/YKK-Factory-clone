@@ -341,4 +341,11 @@ describe('cycle and job on the server', () => {
     run(1);
     expect(d.work).toBeCloseTo(progress, 9);
   });
+
+  it('starts again from the server after being out of view', () => {
+    set(0.9);
+    now += 60_000;
+    run(1 / 60);
+    expect(d.work).toBe(0.9);
+  });
 });
