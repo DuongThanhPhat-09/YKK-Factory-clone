@@ -25,3 +25,4 @@ export type CameraPreset = 'overview' | 'iso' | 'top' | 'F1' | 'F2' | 'F3' | 'fr
 export type Quality = 'LOW' | 'MEDIUM' | 'HIGH';
 /** Material flow view: the whole network, one product's route, or the actual batches. */
 export type FlowMode = 'overview' | 'route' | 'live';
+export const QUALITIES: Quality[] = ['LOW', 'MEDIUM', 'HIGH'];
