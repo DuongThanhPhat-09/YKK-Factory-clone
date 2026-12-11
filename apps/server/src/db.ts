@@ -27,3 +27,4 @@ export type Db = PrismaClient;
 export const createDb = (url?: string): Db => new PrismaClient(url ? { datasourceUrl: url } : undefined);
 
 const LIVE_RUN = 'LIVE';
+const RETAIN_MIN = 2 * 1440;
