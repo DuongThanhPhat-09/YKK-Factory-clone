@@ -44,3 +44,4 @@ describe('door frame', () => {
   it('turns the frame of each door so that +x leads out of its building and +z runs along the wall', () => {
     for (const d of DOORS) {
       const m = new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]);
+      const x = new THREE.Vector3(1, 0, 0).applyMatrix4(m);
