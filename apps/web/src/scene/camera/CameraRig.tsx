@@ -19,4 +19,5 @@ export function CameraRig() {
   const tick = useUi((s) => s.cameraTick);
   const closeUp = useUi((s) => s.closeUp);
   const entered = useUi((s) => s.entered);
+  const floorId = useUi((s) => s.floorId);
 }
