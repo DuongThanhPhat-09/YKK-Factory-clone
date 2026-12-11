@@ -52,3 +52,11 @@ const LENS: Record<MachineStatus, number> = {
   FAULT: 2,
   OFFLINE: 1,
 };
+const WIDTH: Record<MachineStatus, number> = {
+  RUNNING: 0.05,
+  IDLE: 0.08,
+  OFFLINE: 0.05,
+  MAINTENANCE: 0.14,
+  WARNING: 0.15,
+  FAULT: 0.2,
+};
