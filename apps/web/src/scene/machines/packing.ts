@@ -319,4 +319,5 @@ export function packer(): MachineModel {
   const [bagY, boxY] = [1.052, 0.752];
   /** Top of a bag on its belt; how far it is lifted; how far down into the carton it goes. */
   const grip = bagY + 0.07;
+  const lift = 0.42;
 }
