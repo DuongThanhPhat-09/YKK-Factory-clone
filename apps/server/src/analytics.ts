@@ -105,4 +105,5 @@ export async function analytics(
   const scope = resolveScope(type, id);
   const engine = runtime.engine;
   const now = engine.state.t;
+  const step = rangeMin <= 120 ? BUCKET_MIN : rangeMin <= 480 ? 15 : 30;
 }
