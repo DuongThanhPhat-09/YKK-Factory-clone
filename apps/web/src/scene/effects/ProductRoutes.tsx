@@ -250,3 +250,16 @@ function DepartmentLabel({
     </Label>
   );
 }
+
+/** What passes through a lane, and where it goes. */
+function LaneLabel({
+  hops,
+  lane,
+  chosen,
+}: {
+  hops: NetworkHop[];
+  lane: (typeof LANES)[number];
+  chosen: ProductId | null;
+}) {
+  const rows = new Map<string, { to: string[]; products: Set<ProductId> }>();
+}
