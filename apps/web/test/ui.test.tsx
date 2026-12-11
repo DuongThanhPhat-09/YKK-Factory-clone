@@ -48,3 +48,6 @@ const publish = () =>
   act(() => useLive.setState({ live: engine.live({ running: true, speed: 1 }, 10), connection: 'open' }));
 const ui = () => useUi.getState();
 const settle = () => act(async () => void (await new Promise((r) => setTimeout(r, 30))));
+
+/** A visible control by its name, as a screen reader would give it. */
+const nameOf = (e: Element) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim();
