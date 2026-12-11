@@ -505,3 +505,86 @@ export function metalElement(): MachineModel {
     flows: [],
   };
 }
+
+/** Pellet dryer and feeder for the moulding machines. */
+export function pelletFeeder(): MachineModel {
+  return {
+    beacon: [1.45, 2.6, 1.35],
+    fixed: build((b) => {
+      b.box('dark', '#59636f', [3.1, 0.08, 3.1], [0, 0.04, 0]);
+      for (const x of [-1, 1])
+        for (const z of [-1, 1]) {
+          b.box('paint', PAINT.slate, [0.14, 2.35, 0.14], [x * 0.8, 1.2, z * 0.8]);
+          b.box('dark', '#39424d', [0.3, 0.04, 0.3], [x * 0.8, 0.1, z * 0.8]);
+        }
+      for (const z of [-0.8, 0.8]) b.box('paint', PAINT.slate, [1.6, 0.1, 0.1], [0, 2.2, z]);
+      for (const x of [-0.8, 0.8]) b.box('paint', PAINT.slate, [0.1, 0.1, 1.6], [x, 2.2, 0]);
+      b.cone('metal', '#dbe2e9', 0.95, 0.18, 1.1, [0, 1.7, 0], 30);
+      b.cyl('metal', '#dbe2e9', 0.95, 1.4, [0, 2.95, 0], 'y', 32);
+      b.dome('metal', '#dbe2e9', 0.95, [0, 3.65, 0], undefined, 0.45);
+      for (const y of [2.35, 3.55]) b.ring('metal', '#9aa5b1', 0.955, 0.035, [0, y, 0], [PI / 2, 0, 0]);
+      // level glass with pellets
+      b.box('dark', '#20262e', [0.32, 1.0, 0.1], [0, 2.95, 0.93]);
+      b.box('paint', '#e7edf1', [0.22, 0.62, 0.02], [0, 2.78, 0.985]);
+      b.box('glass', '#bfe6f5', [0.24, 0.9, 0.02], [0, 2.95, 0.99]);
+      // vacuum loader
+      b.cyl('metal', '#aab4bf', 0.28, 0.4, [0.35, 4.1, 0], 'y', 22);
+      b.pipe(
+        '#8fb7d6',
+        0.07,
+        [
+          [0.35, 4.15, 0.2],
+          [0.35, 4.15, 1.35],
+          [-1.15, 4.15, 1.35],
+          [-1.15, 0.9, 1.35],
+        ],
+        'glass',
+      );
+      b.pipe('#b9c4ce', 0.08, [
+        [0, 1.1, 0],
+        [0, 0.6, 0],
+        [1.5, 0.6, 0],
+        [1.5, 1.6, 0],
+        [1.5, 1.6, -1.5],
+      ]);
+      b.valve([0.7, 0.6, 0], 'x', true, 0.08);
+      // desiccant dryer unit
+      b.body(PAINT.navy, [0.8, 1.15, 0.8], [1.15, 0.65, -1.1], 0.05);
+      b.cyl('metal', '#dbe2e9', 0.18, 0.9, [1.0, 1.65, -1.1], 'y', 18);
+      b.cyl('metal', '#dbe2e9', 0.18, 0.9, [1.38, 1.65, -1.1], 'y', 18);
+      // bag station
+      b.body('#c9d1d8', [0.8, 0.8, 0.7], [-1.15, 0.5, 1.2], 0.05);
+      for (const [x, z, y] of [
+        [-1.15, -1.0, 0.2],
+        [-1.15, -1.0, 0.42],
+        [-1.1, -0.98, 0.64],
+      ] as const)
+        b.body('#e9edf0', [0.7, 0.2, 0.5], [x, y + 0.02, z], 0.08, 'fabric');
+      b.ladder([-0.4, 0.08, 1.05], 3.4, 0.4);
+      b.panel(1.35, 1.3, 0);
+    }),
+    moving: [
+      moving([0, 1.15, 0], { kind: 'spin', axis: 'y', speed: 3 }, (b) => {
+        b.cyl('paint', PAINT.orange, 0.2, 0.1, [0, 0, 0], 'y', 16);
+        b.box('paint', PAINT.orange, [0.5, 0.08, 0.1], [0, 0, 0]);
+      }),
+      moving([1.19, 1.25, -0.82], { kind: 'spin', axis: 'y', speed: 9 }, (b) => {
+        for (const k of range(3))
+          b.box('metal', STEEL, [0.22, 0.02, 0.05], [0, 0, 0], [0.3, (k * PI) / 3, 0]);
+      }),
+    ],
+    flows: [
+      flow(
+        [
+          [-1.15, 1.0, 1.35],
+          [-1.15, 4.15, 1.35],
+          [0.35, 4.15, 1.35],
+          [0.35, 4.15, 0.25],
+        ],
+        14,
+        1.1,
+        (b) => b.box('paint', '#f3f7fa', [0.05, 0.06, 0.05], [0, 0, 0]),
+      ),
+    ],
+  };
+}
