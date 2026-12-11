@@ -94,4 +94,9 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     for (const i of range(3)) b.box('fabric', '#ffffff', [0.13, 0.09, 0.3], [-0.16 + i * 0.16, H - 0.06, 0]);
     b.box('glow', '#39c98b', [0.14, 0.08, 0.006], [0, 0.18, W / 2]);
   },
+  PACKAGED_ZIPPER: (b) => {
+    b.box('paint', '#b78f5d', [L - 0.01, H, W - 0.01], [0, H / 2, 0]);
+    b.box('fabric', '#ffffff', [L, H + 0.002, 0.07], [0, H / 2, 0]);
+    b.box('paint', '#eef2f5', [0.13, 0.09, 0.005], [0.15, 0.2, W / 2 - 0.003]);
+  },
 };
