@@ -390,5 +390,6 @@ export class SimulationEngine {
       reason = `Blocked: ${bufferById.get(ready.output)!.name} is full`;
     }
     m.idleKind = starved ? 'starved' : 'blocked';
+    this.setStatus(def, 'IDLE', reason);
   }
 }
