@@ -87,4 +87,5 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['col-elem', 'COIL_ELEMENTS'],
   ['vis-wip1', 'VISLON_ELEMENTS'],
   ['met-elem', 'METAL_ELEMENTS'],
+  ['col-', 'ZIPPER_CHAIN'],
 ];
