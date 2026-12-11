@@ -168,4 +168,8 @@ function platformParts(front: readonly [number, number]): Part[] {
   // Its top is the floor: y = 0.
   b.box('metal', '#7d8894', [s, 0.1, s], [0, -0.042, 0]);
   b.box('dark', '#39424d', [s - 0.2, 0.16, s - 0.2], [0, -0.16, 0]);
+  for (const k of [-1, 1]) {
+    b.box('paint', '#dba91b', [s, 0.012, 0.1], [0, 0.01, k * (s / 2 - 0.06)]);
+    b.box('paint', '#dba91b', [0.1, 0.012, s], [k * (s / 2 - 0.06), 0.01, 0]);
+  }
 }
