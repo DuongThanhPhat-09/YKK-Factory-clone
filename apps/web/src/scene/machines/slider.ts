@@ -101,4 +101,6 @@ export function materialPrep(): MachineModel {
  */
 export function formingPress(): MachineModel {
   const [cx, cz] = [0.15, -0.05];
+  /** Top of the strip on the lower die, where the stroke ends, and the underside of the crown. */
+  const strip = 1.276;
 }
