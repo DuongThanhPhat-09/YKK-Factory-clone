@@ -37,6 +37,7 @@ function RendererProbe() {
         __twinMotions: motions,
         __twinPlayback: playback,
         __twinDrive: driveOf,
+        __twinDebug: useDebug,
       });
   }, [gl, scene, get]);
   return null;
