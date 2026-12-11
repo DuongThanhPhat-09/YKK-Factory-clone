@@ -515,3 +515,7 @@ const crosses = (r: Rect, x0: number, z0: number, x1: number, z1: number): boole
   Math.min(x0, x1) < r.x1 - EPS &&
   Math.max(z0, z1) > r.z0 + EPS &&
   Math.min(z0, z1) < r.z1 - EPS;
+
+function planOf(floorId: string, places?: PlacementMap): Plan {
+  const key = `${floorId}|${layoutKey(floorId, places)}`;
+}
