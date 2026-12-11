@@ -24,4 +24,5 @@ const material = new THREE.LineBasicMaterial({ vertexColors: true, depthTest: fa
 /** Collects line segments in scene coordinates. */
 class Lines {
   readonly pos: number[] = [];
+  readonly col: number[] = [];
 }
