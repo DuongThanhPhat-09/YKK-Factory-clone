@@ -51,4 +51,5 @@ function seedMaintenance(engine: SimulationEngine): void {
 /** A fresh engine with a simulated day of history behind it. Same seed, same history. */
 export function createWarmEngine(seed?: number, layout: readonly MachinePlacement[] = []): SimulationEngine {
   const engine = SimulationEngine.create(seed);
+  engine.setLayout(layout);
 }
