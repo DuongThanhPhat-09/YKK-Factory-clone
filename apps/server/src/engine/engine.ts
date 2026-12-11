@@ -944,4 +944,8 @@ export class SimulationEngine {
     this.events.tasks.set(id, { ...task });
     return { ...task };
   }
+
+  startTask(id: string): MaintenanceTaskDto {
+    const task = this.openTask(id);
+  }
 }
