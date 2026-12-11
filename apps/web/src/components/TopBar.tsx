@@ -158,4 +158,63 @@ export function TopBar() {
   const scenario = useLive((s) => s.live?.scenario ?? null);
   const setModule = useUi((s) => s.setModule);
   const offline = connection !== 'open';
+
+  return (
+    <header className="relative z-40 flex h-13 shrink-0 items-center gap-1 border-b border-line bg-[#0b1220] px-1.5 sm:gap-3 sm:px-3">
+      <Logo />
+      <h1 className="hidden truncate text-xs font-bold tracking-wide xl:block">
+        YKK NHON TRACH DIGITAL TWIN
+      </h1>
+      <span aria-hidden className="hidden h-6 w-px bg-line xl:block" />
+      <Kpis />
+      <span className="flex-1" />
+      {scenario && (
+        <Tip label="Scenario running" side="bottom">
+          <button
+            onClick={() => setModule('lab')}
+            className="hidden max-w-44 items-center gap-1.5 truncate rounded-full border border-warn/40 bg-warn/10 px-2.5 py-1 text-xs text-amber-300 lg:flex"
+          >
+            <FlaskConical size={14} aria-hidden /> <span className="truncate">{scenario.name}</span>
+          </button>
+        </Tip>
+      )}
+      <div className="flex items-center gap-1" role="group" aria-label="Simulation">
+        <span
+          className="tnum hidden px-1 font-mono text-xs text-ink-2 sm:block"
+          title="Simulated day and time"
+        >
+          {clock}
+        </span>
+        <IconButton
+          label={running ? 'Pause' : started ? 'Resume' : 'Start'}
+          icon={running ? Pause : Play}
+          side="bottom"
+          disabled={offline}
+          onClick={() => void control({ action: running ? 'pause' : started ? 'resume' : 'start' })}
+        />
+        <Segments
+          label="Speed"
+          value={speed}
+          disabled={offline}
+          options={[1, 2, 5].map((x) => ({ id: x, label: `${x}×` }))}
+          onPick={(x) => void control({ action: 'speed', speed: x })}
+        />
+        <span className="hidden sm:block">
+          <Reset disabled={offline} />
+        </span>
+      </div>
+      <Tip
+        label={connection === 'open' ? 'Live' : connection === 'lost' ? 'Reconnecting' : 'Connecting'}
+        side="left"
+      >
+        <span
+          role="status"
+          className={offline ? 'text-amber-400' : 'text-emerald-400'}
+          aria-label={connection === 'open' ? 'Live' : 'Not connected'}
+        >
+          {offline ? <WifiOff size={16} aria-hidden /> : <Wifi size={16} aria-hidden />}
+        </span>
+      </Tip>
+    </header>
+  );
 }
