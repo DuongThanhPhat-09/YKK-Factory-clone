@@ -428,4 +428,17 @@ function DeliveryTruck() {
       ),
     [],
   );
+  useFrame((_, dt) => {
+    if (!ref.current) return;
+    const truck = useLive.getState().live?.flow.truck;
+    if (!truck) return;
+    const target = truck.progress ?? 0;
+    // Back at the dock: the return journey is not simulated, so it is not shown.
+    if (target < shown.current) shown.current = target;
+    else shown.current += (target - shown.current) * Math.min(1, dt * 2);
+    const p = curve.getPointAt(shown.current);
+    const d = curve.getTangentAt(shown.current);
+    ref.current.position.copy(p);
+    ref.current.rotation.y = Math.atan2(-d.x, -d.z);
+  });
 }
