@@ -201,4 +201,9 @@ export function finishing(): MachineModel {
   /** Belt pitch: the second head is two places after the first. */
   const pitch = 0.6;
   const start = heads[0]! - pitch;
+  const zip = (b: Builder, slider: boolean) => {
+    b.box('fabric', '#8a4168', [0.46, 0.012, 0.22], [0, 0, 0]);
+    b.box('metal', '#e1e7ed', [0.46, 0.025, 0.035], [0, 0.008, 0]);
+    if (slider) b.box('metal', '#d6b25a', [0.1, 0.05, 0.07], [0, 0.03, 0]);
+  };
 }
