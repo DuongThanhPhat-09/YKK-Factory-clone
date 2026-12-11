@@ -111,4 +111,11 @@ const DOORWAYS: Area[] = DOORS.map((d) =>
 function doorsIn(a: Area): number {
   if (a.level !== 1) return 0;
   let bits = 0;
+  for (let i = 0; i < DOORWAYS.length; i++) {
+    const w = DOORWAYS[i]!;
+    const r = w.r + a.r;
+    if (Math.max(a.x0, a.x1) < w.x0 - r || Math.min(a.x0, a.x1) > w.x1 + r) continue;
+    if (Math.max(a.z0, a.z1) < w.z0 - r || Math.min(a.z0, a.z1) > w.z1 + r) continue;
+    if (touches(w, a)) bits |= 1 << i;
+  }
 }
