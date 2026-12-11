@@ -26,3 +26,6 @@ export function footprintRect(p: MachinePlacement): Rect {
   const hd = (quarter ? w : d) / 2;
   return { x0: p.x - hw, z0: p.z - hd, x1: p.x + hw, z1: p.z + hd };
 }
+
+export const rectsOverlap = (a: Rect, b: Rect): boolean =>
+  a.x0 < b.x1 && a.x1 > b.x0 && a.z0 < b.z1 && a.z1 > b.z0;
