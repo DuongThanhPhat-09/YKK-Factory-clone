@@ -129,4 +129,5 @@ function surroundings() {
       b.box('metal', '#59636f', [0.1, 0.1, 1.6], [x, 7, z + (z < 40 ? 0.7 : -0.7)]);
       b.box('glow', '#ffe0b0', [0.3, 0.06, 0.8], [x, 6.94, z + (z < 40 ? 1.2 : -1.2)]);
     }
+  return b.build();
 }
