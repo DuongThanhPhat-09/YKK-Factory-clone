@@ -363,11 +363,7 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
   };
   return (
     <group position={[d.x, FLOOR_Y, d.z]} rotation={[0, DOOR_ROTATION[d.side], 0]} name={`door-${d.id}`}>
-            ref={(x) => {
-              leaves.current[i] = x;
-            }}
-            position={[FACE, BASE, s * (W / 4 + 0.02)]}
-          >
+      <MovingPanels d={d} index={index} />
             <Parts parts={parts.leaf} />
           </group>
         ))}
