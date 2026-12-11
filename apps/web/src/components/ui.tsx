@@ -82,3 +82,7 @@ export function StatusIcon({ status, size = 14 }: { status: MachineStatus; size?
     />
   );
 }
+
+export function StatusBadge({ status }: { status: MachineStatus }) {
+  const { label, icon: Icon } = STATUS[status];
+}
