@@ -9,6 +9,7 @@ import {
   LIFT_MIN,
   LIFT_TOTAL_MIN,
   LIFTS,
+  liftPhases,
   liftRide,
   type LogisticsLive,
   type MotionPiece,
