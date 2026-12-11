@@ -139,4 +139,10 @@ describe('movement', () => {
     }
     expect(rides).toBeGreaterThan(10);
   });
+
+  it('stands still while the simulation is not stepped', () => {
+    const e = fresh();
+    const a = JSON.stringify(flowLive(e).vehicles);
+    expect(JSON.stringify(flowLive(e).vehicles)).toBe(a);
+  });
 });
