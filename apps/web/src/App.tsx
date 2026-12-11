@@ -78,4 +78,50 @@ function Toasts() {
   const { list, dismiss } = useToasts();
   // Never over the page's own controls: those are at the top of a page and at the bottom of the 3D view.
   const place = useUi((s) => (s.module === 'twin' ? 'top-14' : 'bottom-20 md:bottom-4'));
+  return (
+    <div
+      className={`pointer-events-none fixed ${place} left-1/2 z-50 flex w-[26rem] max-w-[90vw] -translate-x-1/2 flex-col items-center gap-2`}
+      role="status"
+      aria-live="polite"
+    >
+      <AnimatePresence>
+        {list.map((t) => (
+          <motion.div
+            key={t.id}
+            layout
+            initial={{ opacity: 0, y: -14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            className={`pointer-events-auto flex max-w-full items-center gap-2.5 rounded-xl border bg-[#0d1525] px-3 py-2 shadow-2xl ${TOAST[t.kind]}`}
+          >
+            {(t.kind === 'critical' || t.kind === 'warn') && (
+              <TriangleAlert
+                size={16}
+                aria-hidden
+                className={`shrink-0 ${t.kind === 'critical' ? 'text-red-400' : 'text-amber-400'}`}
+              />
+            )}
+            <div className="min-w-0 flex-1 text-xs">
+              <div className="font-semibold">{t.title}</div>
+              {t.text && <div className="text-ink-2">{t.text}</div>}
+            </div>
+            {t.action && (
+              <button
+                className="rounded bg-panel-2 px-2 py-1 text-xs font-semibold text-accent"
+                onClick={() => {
+                  t.action!.run();
+                  dismiss(t.id);
+                }}
+              >
+                {t.action.label}
+              </button>
+            )}
+            <button aria-label="Dismiss" onClick={() => dismiss(t.id)} className="text-ink-3 hover:text-ink">
+              <X size={14} />
+            </button>
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
+  );
 }
