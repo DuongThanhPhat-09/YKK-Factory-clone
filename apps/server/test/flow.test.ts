@@ -80,4 +80,17 @@ function checkInvariants(e: SimulationEngine): void {
       expect(x.mat).toBe(bufferMaterial.get(b.id));
     }
   }
+  // No batch is in two places.
+  const places = [
+    ...Object.values(f.lots).flat(),
+    ...f.transports.map((t) => t.batch),
+    ...Object.values(f.jobs).map((j) => j.out),
+    ...Object.values(f.dock).flat(),
+    ...f.truck.loaded,
+    ...f.rejects.map((r) => r.id),
+    ...WAREHOUSES.flatMap((w) => {
+      const rt = e.state.warehouses[w.id]!;
+      return [...rt.slots.flatMap((x) => (x ? [x.batch] : [])), ...(rt.current ? [rt.current.batch] : [])];
+    }),
+  ];
 }
