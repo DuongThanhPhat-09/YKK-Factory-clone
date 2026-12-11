@@ -87,5 +87,6 @@ export class Builder {
       const k = shade ? 0.6 + 0.4 * Math.min(1, Math.max(0, p.getY(i) / 0.8)) : 1;
       colors.set([c.r * k, c.g * k, c.b * k], i * 3);
     }
+    g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   }
 }
