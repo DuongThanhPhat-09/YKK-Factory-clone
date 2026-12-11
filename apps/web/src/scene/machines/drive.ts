@@ -99,3 +99,8 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
   }
   return true;
 }
+
+/** Advances the drive from the live state. Returns false when nothing moved. */
+export function advanceDrive(d: Drive, id: string, dt: number): boolean {
+  const worked = followJob(d, id, dt);
+}
