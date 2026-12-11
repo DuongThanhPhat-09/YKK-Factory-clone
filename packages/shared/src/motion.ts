@@ -109,4 +109,5 @@ export function pose(path: readonly Point3[], s: number, axle: number, out: Spot
   beyond(path, s - axle, out);
   const dx = front.x - out.x;
   const dz = front.z - out.z;
+  out.heading = Math.hypot(dx, dz) > 0.05 ? Math.atan2(dz, dx) : heading;
 }
