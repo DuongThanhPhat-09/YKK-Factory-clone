@@ -1159,7 +1159,8 @@ export class Fleet {
           (door.release?.length ?? 0) > 0 &&
           this.crossings.some((c) => c.door === d && c.leave >= now && door.release!.includes(c.v.id));
         if (!releasing && door.release?.length) door.release = [];
-        if (first) door.open = Math.min(1, door.open + dt / def.openMin);
+        if (DOOR_FAULTS[door.fault].leaves === 'OPEN' || releasing)
+          door.open = Math.min(1, door.open + dt / def.openMin);
         door.state = 'FAULT';
       } else if (wanted || standing) {
         door.open = Math.min(1, door.open + dt / def.openMin);
