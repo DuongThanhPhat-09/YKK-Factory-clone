@@ -343,4 +343,18 @@ describe('3D toolbar', () => {
     click(button('Building cutaway', bar()));
     expect(ui().entered).toBe('F3');
   });
+
+  it('keeps the lighting and graphics presets', () => {
+    click(button('Lighting', bar()));
+    click(button('Night', bar()));
+    expect(ui().lighting).toBe('NIGHT');
+    for (const [name, id] of [
+      ['Low', 'LOW'],
+      ['High', 'HIGH'],
+    ] as const) {
+      click(button('Graphics quality', bar()));
+      click(button(name, bar()));
+      expect(ui().quality).toBe(id);
+    }
+  });
 });
