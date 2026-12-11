@@ -108,4 +108,12 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
     onStages(
       STAGES.filter((s) => s.recipes.some((r) => r.inputs.some((i) => i.buffer === buffer))).map((s) => s.id),
     );
+  for (const s of STAGES)
+    for (const r of s.recipes) {
+      const from = producers(r.output);
+      const to = consumers(r.output);
+      if (from.length === 0 || to.length === 0) continue;
+      for (const m of from) pair(m, nearest(m, to));
+      for (const m of to) pair(nearest(m, from), m);
+    }
 }
