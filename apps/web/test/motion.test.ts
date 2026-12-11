@@ -25,3 +25,7 @@ vi.hoisted(() => {
     setItem: (k: string, v: string) => kept.set(k, v),
   });
 });
+
+const models = [
+  ...new Map(MACHINES.filter((m) => m.type !== 'asrs').map((m) => [`${m.type}:${variantOf(m)}`, m])).values(),
+].map((m) => ({ type: m.type, model: machineModel(m.type as ModelType, variantOf(m), 1) }));
