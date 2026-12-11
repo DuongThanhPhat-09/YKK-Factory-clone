@@ -1107,5 +1107,6 @@ export class SimulationEngine {
 
   kpis(machines: readonly MachineDef[], headlineDepartment: string | null): KpiSet {
     const producing = machines.filter((m) => m.stageId !== 'wh');
+    const dept = headlineDepartment ? departmentById.get(headlineDepartment)! : null;
   }
 }
