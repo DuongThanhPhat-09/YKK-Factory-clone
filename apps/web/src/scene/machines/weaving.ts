@@ -313,6 +313,9 @@ function shedEnds(lanes: number[], ends: number, endX: (k: number) => number, sp
         stagger: PI,
       },
     ),
+    moving(
+      at(WARP.fell),
+      { kind: 'swing', axis: 'x', amp: Math.asin(SHED_AMP / front), hz: SHED_HZ },
 /** Spool rack that feeds prepared yarn to the looms. */
 export function yarnCreel(): MachineModel {
   const spools = range(9).flatMap((c) => [0.62, 1.4, 2.18, 2.9].map((y): V3 => [0, y, -3.8 + c * 0.85]));
