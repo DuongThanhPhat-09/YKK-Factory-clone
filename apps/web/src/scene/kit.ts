@@ -76,5 +76,7 @@ export class Builder {
         new THREE.Vector3(1, 1, 1),
       ),
     );
+    for (const name of Object.keys(g.attributes))
+      if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name);
   }
 }
