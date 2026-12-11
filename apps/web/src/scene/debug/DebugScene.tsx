@@ -229,6 +229,8 @@ function Doors() {
       const ok = c.width >= widest.width && c.height >= widest.height;
       l.box([x - 0.02, 0, -c.width / 2], [x + 0.02, c.height, c.width / 2], m, ok ? '#38d9a9' : '#ffa94d');
       l.box([-0.03, 0, -widest.width / 2], [0.03, widest.height, widest.width / 2], m, '#e599f7');
+      // the doorway that is reserved, and the sensing zones each side
+      l.box([-DOORWAY_R, 0, -DOOR_WIDTH / 2], [DOORWAY_R, 0.05, DOOR_WIDTH / 2], m, '#74c0fc');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
