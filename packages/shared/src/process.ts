@@ -142,4 +142,5 @@ export const STAGES: StageDef[] = [
     output: `zip-${p}`,
   })),
   one('col-insp', 'Coil Chain Inspection', [['col-wip', 1]], 'col-out'),
+  one('vis-insp', 'Vislon Chain Inspection', [['vis-wip2', 1]], 'vis-out'),
 ];
