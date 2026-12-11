@@ -579,4 +579,15 @@ export class FlowLedger {
       return false;
     });
   }
+
+  /** Records why a transport cannot go on, or with null that it can. */
+  blockTransport(tr: TransportRt, note: string | null): void {
+    if (tr.note === note) return;
+    tr.note = note;
+    const batch = this.get(tr.batch);
+    if (note) {
+      this.move(batch, 'BLOCKED');
+      this.log('TRANSPORT_BLOCKED', { machineId: tr.from, batch, note });
+    } else if (!tr.held) this.move(batch, 'IN_TRANSIT');
+  }
 }
