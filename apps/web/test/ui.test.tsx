@@ -366,3 +366,7 @@ describe('3D toolbar', () => {
     expect(ui().machineId).toBe('WVG-03');
   });
 });
+
+describe('material flow', () => {
+  const panel = () => host.querySelector<HTMLElement>('section[aria-label="Material flow"]');
+});
