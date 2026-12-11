@@ -26,4 +26,20 @@ function Diagnostics() {
 
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
+  return (
+    <section
+      aria-label="Debug"
+      className="pointer-events-auto absolute bottom-20 left-3 z-40 w-64 rounded-lg border border-line bg-[#0d1525] p-3 text-xs shadow-2xl"
+    >
+      <p className="mb-1.5 font-semibold text-ink">Debug (development only)</p>
+      {(Object.keys(LAYERS) as Layer[]).map((l) => (
+        <label key={l} className="flex items-center gap-2 py-0.5 text-ink-2">
+          <input type="checkbox" checked={on[l]} onChange={() => toggle(l)} />
+          <i className="size-2 rounded-sm" style={{ background: LAYERS[l].color }} />
+          {LAYERS[l].label}
+        </label>
+      ))}
+      <Diagnostics />
+    </section>
+  );
 }
