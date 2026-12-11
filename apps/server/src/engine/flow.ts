@@ -691,4 +691,10 @@ export class FlowLedger {
     }
     return pallet.id;
   }
+
+  stored(id: string, machineId: string, slot: number): void {
+    const batch = this.get(id);
+    this.move(batch, 'IN_STORAGE', { slot });
+    this.log('TRANSPORT_COMPLETED', { machineId, batch, note: 'stored' });
+  }
 }
