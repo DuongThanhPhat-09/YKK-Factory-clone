@@ -272,4 +272,6 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       });
     }
   }
+
+  return out.sort((a, b) => RANK[a.severity] - RANK[b.severity] || a.id.localeCompare(b.id));
 }
