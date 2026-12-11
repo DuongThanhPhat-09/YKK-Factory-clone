@@ -411,3 +411,14 @@ function doorLanes(floorId: string): { cols: Line[]; rows: Line[] } {
   }
   return out;
 }
+
+function lineUp(
+  lo: number,
+  hi: number,
+  given: Line[],
+  stops: number[],
+  ends: number[],
+  edges: number[],
+): Line[] {
+  const lanes: Line[] = given.map((g) => ({ ...g }));
+}
