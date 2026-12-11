@@ -1880,5 +1880,14 @@ export class Fleet {
     const step = p.step;
     const point = (q: Point3): Point3 => [round3(q[0]), round3(q[1]), round3(q[2])];
     if (!step) return { kind: 'rest', at: point(p.at), heading: round4(p.heading) };
+    if (step.kind === 'turn')
+      return {
+        kind: 'turn',
+        at: point(step.at),
+        heading: round4(step.heading),
+        to: round4(step.to),
+        t0: round4(step.t0),
+        t1: round4(step.t1),
+      };
   }
 }
