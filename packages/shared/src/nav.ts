@@ -822,4 +822,5 @@ export function findPath(
     if (plan.paths.size > 2000) plan.paths.clear();
     plan.paths.set(key, path);
   }
+  return path;
 }
