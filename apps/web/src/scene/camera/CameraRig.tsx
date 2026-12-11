@@ -15,4 +15,5 @@ const box = new THREE.Box3();
 export function CameraRig() {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
+  const ref = useRef<CameraControls>(null);
 }
