@@ -87,3 +87,34 @@ function Batches() {
     </div>
   );
 }
+
+function Line({ b, on, select }: { b: BatchDto; on: boolean; select: (id: string) => void }) {
+  return (
+    <tr
+      onClick={() => select(b.id)}
+      className={`cursor-pointer border-t border-line/60 ${on ? 'bg-accent/10' : 'hover:bg-panel-2'}`}
+    >
+      <td className={cell}>
+        <button className="font-mono whitespace-nowrap" onClick={() => select(b.id)}>
+          {b.id}
+        </button>
+      </td>
+      <td className={`${cell} whitespace-nowrap`}>
+        <i
+          className="mr-1.5 inline-block size-2 rounded-sm"
+          style={{ background: categoryColor(b.material, 'PROCESSING') }}
+        />
+        {materialById.get(b.material)!.name}
+      </td>
+      <td className={cell}>{b.product ? productName(b.product) : 'Shared'}</td>
+      <td className={`${cell} tnum whitespace-nowrap`}>
+        {quantityOf(b.status === 'COMPLETED' ? b.initialQuantity : b.quantity, b.unit)}
+      </td>
+      <td className={cell}>{b.location}</td>
+      <td className={cell}>
+        <BatchStatusBadge status={b.status} />
+      </td>
+      <td className={`${cell} tnum whitespace-nowrap`}>{formatSimTime(b.createdAt)}</td>
+    </tr>
+  );
+}
