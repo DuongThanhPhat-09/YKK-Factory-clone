@@ -18,3 +18,5 @@ import { motions } from '../flow/FlowGoods';
 import type { V3 } from '../kit';
 import { machineModel, type ModelType, variantOf } from '../machines/index';
 import { LAYERS, useDebug } from './store';
+
+const material = new THREE.LineBasicMaterial({ vertexColors: true, depthTest: false, transparent: true });
