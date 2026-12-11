@@ -228,4 +228,14 @@ export class Builder {
       }
     return this;
   }
+  /** Operator terminal on a post. `facing` is a rotation about y. */
+  panel(x: number, z: number, facing = 0): this {
+    const s = Math.sin(facing);
+    const c = Math.cos(facing);
+    const at = (dx: number, y: number, dz: number): V3 => [x + dx * c + dz * s, y, z - dx * s + dz * c];
+    this.box('dark', '#39424d', [0.34, 0.03, 0.34], at(0, 0.015, 0), [0, facing, 0]);
+    this.box('metal', '#9aa5b1', [0.08, 1.15, 0.08], at(0, 0.6, 0), [0, facing, 0]);
+    this.screenUnit(at(0, 1.38, 0.02), facing);
+    return this;
+  }
 }
