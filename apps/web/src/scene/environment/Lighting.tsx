@@ -75,4 +75,7 @@ export function Lighting() {
   useEffect(() => {
     uniforms.uDetail.value = quality === 'LOW' ? 0 : 1;
   }, [quality]);
+
+  // The shadow frustum follows the area being looked at, so resolution goes where it is needed.
+  const size = quality === 'HIGH' ? 4096 : 2048;
 }
