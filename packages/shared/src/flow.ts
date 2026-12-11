@@ -187,3 +187,19 @@ export function inputFor(
   if (!line) throw new UnitError(`${out.name} is not made from ${buffer}`);
   return qty * line.perUnit;
 }
+
+export interface BomLine {
+  id: string;
+  stageId: string;
+  productId: ProductId | null;
+  input: MaterialType;
+  inputBuffer: string;
+  inputUnit: string;
+  /** Input quantity per output unit. */
+  perUnit: number;
+  output: MaterialType;
+  outputBuffer: string;
+  outputUnit: string;
+  /** Expected share of good output while the machine is in good condition. */
+  yield: number;
+}
