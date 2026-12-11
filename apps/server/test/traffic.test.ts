@@ -524,6 +524,8 @@ describe('lifts', () => {
           expect(flat).toBe(0);
           expect(b.heading).toBe(a.heading);
           expect(a.pos[1]).toBe(a.y);
+          expect(a.phase).toBe('MOVING');
+        }
 });
 
 describe('who carries what', () => {
