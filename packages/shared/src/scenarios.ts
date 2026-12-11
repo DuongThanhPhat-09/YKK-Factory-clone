@@ -62,4 +62,11 @@ export const SCENARIOS: ScenarioDef[] = [
     description: 'Coil forming runs at reduced speed.',
     params: [num('ratePct', 'Coil forming speed', 5, 95, 5, '% of normal', 40), duration(240), horizon],
   },
+  {
+    id: 'slider-failure',
+    name: 'Slider Assembly Failure',
+    departmentId: 'SLD',
+    description: 'Slider assembly machines stop, starving final assembly of sliders.',
+    params: [num('count', 'Failed assembly machines', 1, 2, 1, 'machines', 2), duration(180), horizon],
+  },
 ];
