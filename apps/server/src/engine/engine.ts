@@ -654,5 +654,6 @@ export class SimulationEngine {
     const before = m.status;
     m.status = status;
     m.reason = reason;
+    if (status !== 'IDLE') m.idleKind = null;
   }
 }
