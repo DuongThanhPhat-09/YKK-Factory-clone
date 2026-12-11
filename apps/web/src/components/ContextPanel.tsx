@@ -293,8 +293,8 @@ function DoorCard({ id }: { id: string }) {
             value={`${drawn.sensors.approach.length} near · ${drawn.sensors.threshold.length} in · ${drawn.sensors.exit.length} out`}
           />
           <p className="col-span-2 text-[11px] text-ink-3">
-            Simulated door. A fault stops it where it is: vehicles stop short and wait or take another way,
-            and one already too close to stop goes through first.
+            Simulated door. In a fault nobody new goes through. One that cannot stop passes only through an
+            opening that clears it; the interlock opens for it otherwise.
           </p>
         </dl>
       }
