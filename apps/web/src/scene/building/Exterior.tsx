@@ -137,4 +137,29 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
     [res],
   );
   const h = b.floorHeight;
+  return (
+    <group position={[0, 0.2 + (level - 1) * h, 0]}>
+      <Fade key={lod} show={show} ghost={ghost} set={res.set} seconds={1.1}>
+        <mesh
+          position={[0, h / 2, 0]}
+          material={res.wall}
+          userData={{ casts: true }}
+          receiveShadow
+          raycast={noRaycast}
+        >
+          <boxGeometry args={[b.width, h, b.depth]} />
+        </mesh>
+        <FadeParts parts={res.parts} set={res.set} />
+        {level === b.floors.length && (
+          <mesh
+            position={[-b.width / 2 + 8.6, h - 2.05, b.depth / 2 + 0.39]}
+            material={res.signMat}
+            raycast={noRaycast}
+          >
+            <planeGeometry args={[12.8, 2.1]} />
+          </mesh>
+        )}
+      </Fade>
+    </group>
+  );
 }
