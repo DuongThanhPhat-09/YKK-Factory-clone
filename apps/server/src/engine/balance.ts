@@ -259,4 +259,8 @@ function finish(
     });
   const starved = idle('starved');
   const blocked = idle('blocked');
+  const waitingMin = Math.max(
+    0,
+    ...[...starved, ...blocked].map((m) => e.state.t - e.machine(m.id).statusSince),
+  );
 }
