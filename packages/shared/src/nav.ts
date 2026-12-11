@@ -132,3 +132,4 @@ const DOOR_TIMES: Record<DoorKind, { openMin: number; closeMin: number }> = {
   ROLLING: { openMin: 0.12, closeMin: 0.14 },
   SECTIONAL: { openMin: 0.15, closeMin: 0.17 },
 };
+const SIDE_NAMES = { west: 'West', east: 'East', south: 'South' } as const;
