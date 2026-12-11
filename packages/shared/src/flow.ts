@@ -448,3 +448,9 @@ export interface StationLive {
 }
 
 export type LiftPhase = 'IDLE' | 'CALLED' | 'BOARDING' | 'MOVING' | 'LEAVING';
+
+/**
+ * An automatic door. BLOCKED: held open because something stands in the doorway. FAULT: out of service, as simulated
+ * from the door card; it stays where it is, and no vehicle is sent through it.
+ */
+export type DoorState = 'CLOSED' | 'OPENING' | 'OPEN' | 'CLOSING' | 'BLOCKED' | 'FAULT';
