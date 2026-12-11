@@ -296,4 +296,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('WVG-F1', 'Process', 'Weaving machine stopped: yarn break detected'), f('WVG-F2', 'Mechanical', 'Weaving machine stopped: drive fault')],
     warning: w('WVG-W', 'vibration', 'Weaving machine vibration high'),
   },
+  tapeCollector: {
+    label: 'Tape Collection Station', size: [4.2, 2.6, 2.6], temp: [34, 50], vib: [1.6, 3.6], power: [1.5, 6], rel: [2400, 9], defect: 0.002,
+    faults: [f('TAPE-F1', 'Mechanical', 'Collection roller drive fault')],
+    warning: w('TAPE-W', 'vibration', 'Collection roller vibration high'),
+  },
 };
