@@ -493,5 +493,15 @@ export class FlowLedger {
   private inspect(def: MachineDef, stage: StageDef, job: JobRt, out: BatchRt, rejected: number): void {
     this.f.inspected.cur[0] += 1;
     this.f.inspected.cur[1] += rejected / job.qty;
+    if (this.record && this.s.t >= this.logFrom)
+      this.events().quality.push({
+        batchId: out.id,
+        machineId: def.id,
+        simMinute: this.s.t,
+        inspected: job.qty,
+        good: job.qty - rejected,
+        rejected,
+        defectRate: rejected / job.qty,
+      });
   }
 }
