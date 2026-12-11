@@ -273,4 +273,13 @@ export class FlowLedger {
     }
     return n + this.inTransit(buffer);
   }
+
+  inTransit(buffer: string): number {
+    let n = 0;
+    for (const t of this.f.transports) {
+      const b = this.f.batches[t.batch]!;
+      if (b.buf === buffer) n += b.qty;
+    }
+    return n;
+  }
 }
