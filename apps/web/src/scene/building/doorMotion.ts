@@ -105,3 +105,4 @@ export function sectionalPoses(travel: number, height: number): Pose2[] {
     let [lo, hi] = [p + ph * 0.5, p + ph * 1.6];
     for (let k = 0; k < 30; k++) {
       const mid = (lo + hi) / 2;
+      const [mx, my] = trackAt(mid, height);
