@@ -116,4 +116,17 @@ describe('navigation', () => {
     click(button('Logistics', region('Main')!));
     expect(current()).toEqual(['Logistics']);
   });
+
+  it('More opens, closes with Escape, and gives the focus back', () => {
+    const nav = region('Main')!;
+    const more = button('More', nav);
+    expect(more.getAttribute('aria-expanded')).toBe('false');
+    click(more);
+    expect(more.getAttribute('aria-expanded')).toBe('true');
+    const list = nav.querySelector('ul')!;
+    expect(list).not.toBeNull();
+    press('Escape', list.querySelector('button')!);
+    expect(more.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(more);
+  });
 });
