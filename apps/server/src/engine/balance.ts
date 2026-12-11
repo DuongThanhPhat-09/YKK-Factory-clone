@@ -300,4 +300,27 @@ function finish(
           : `${first.name} runs out in about ${Math.max(1, Math.round(shortageMin))} min at present rates.`;
   }
   const r2 = (n: number) => Math.round(n * 100) / 100;
+  return {
+    departmentId,
+    unit: f.unit,
+    outputRate: r2(f.outputRate),
+    capacity: r2(f.capacity),
+    demand: f.demand === null ? null : r2(f.demand),
+    inventory: Math.round(f.inventory),
+    bufferUse: r2(f.bufferUse),
+    inputs: f.inputs.map((i) => ({
+      ...i,
+      level: r2(i.level),
+      inRate: r2(i.inRate),
+      outRate: r2(i.outRate),
+      shortageMin: i.shortageMin === null ? null : r2(i.shortageMin),
+    })),
+    machines: all.length,
+    starved: starved.length,
+    blocked: blocked.length,
+    waitingMin: r2(waitingMin),
+    shortageMin: shortageMin === null ? null : r2(shortageMin),
+    flags,
+    note,
+  };
 }
