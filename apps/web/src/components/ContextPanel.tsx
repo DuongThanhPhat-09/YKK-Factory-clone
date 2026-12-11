@@ -240,7 +240,11 @@ function DoorCard({ id }: { id: string }) {
         <Facts>
           <Fact label="Building" value={def.buildingId} />
           <div className="col-span-2">
-            <Fact label="Connects" value={<span title={def.connects}>{def.connects}</span>} />
+            {live.fault ? (
+              <Fact label="Fault" value={DOOR_FAULTS[live.fault].label} tone="crit" />
+            ) : (
+              <Fact label="Connects" value={<span title={def.connects}>{def.connects}</span>} />
+            )}
           </div>
         </Facts>
       }
