@@ -131,4 +131,5 @@ export function goodsModel(kind: GoodsKind): Part[] {
     parts = b.build();
     cache.set(kind, parts);
   }
+  return parts;
 }
