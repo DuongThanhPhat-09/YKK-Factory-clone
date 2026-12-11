@@ -602,4 +602,9 @@ export async function buildApp(
       return { scenario: runtime.engine.state.scenario, department: departmentById.get(def.departmentId) };
     },
   );
+  app.delete('/api/scenarios/active', async () => {
+    runtime.engine.clearScenario();
+    await runtime.commit();
+    return { scenario: null };
+  });
 }
