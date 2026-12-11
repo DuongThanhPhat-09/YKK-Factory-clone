@@ -16,4 +16,5 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
     b.box('dark', '#39424d', [0.24, 0.03, 0.24], [px, 0.015, pz]);
   }
   b.cyl('metal', '#c9d1d8', r, h, [x, 0.7 + h / 2, z], 'y', 30);
+  b.dome('metal', '#c9d1d8', r, [x, 0.7 + h, z], undefined, 0.45);
 }
