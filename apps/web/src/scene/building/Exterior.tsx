@@ -256,4 +256,12 @@ export function Exterior({ b }: { b: BuildingDef }) {
     [b, height],
   );
   useEffect(() => () => edges.dispose(), [edges]);
+
+  useEffect(() => {
+    if (!hover) return;
+    document.body.style.cursor = 'pointer';
+    return () => {
+      document.body.style.cursor = '';
+    };
+  }, [hover]);
 }
