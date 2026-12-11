@@ -125,3 +125,7 @@ function Toasts() {
     </div>
   );
 }
+
+export function App() {
+  const module = useUi((s) => s.module);
+}
