@@ -399,4 +399,6 @@ export function coilFormer(): MachineModel {
 export function metalElement(): MachineModel {
   const tz = 0.45;
   const px = 0.35;
+  /** Top of the tape on the die, and the underside of the press head. */
+  const tape = 1.322;
 }
