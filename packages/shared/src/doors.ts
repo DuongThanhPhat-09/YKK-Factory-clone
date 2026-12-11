@@ -33,3 +33,7 @@ export const DOOR_LEAF_THICKNESS = 0.06;
 export const DOOR_JAMB = DOOR_WIDTH / 2 + 0.12;
 /** The hole in the wall: to the middle of each jamb, and up to the middle of the lintel. */
 export const DOOR_HOLE_HALF = DOOR_JAMB;
+export const DOOR_HOLE_TOP = DOOR_HEIGHT + 0.16;
+
+/** Sliding door: how far each of the two leaves travels, and by how much they overlap when closed. */
+export const SLIDE_TRAVEL = DOOR_WIDTH / 2 + 0.06;
