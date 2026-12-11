@@ -170,3 +170,28 @@ describe('failure and recovery', () => {
     expect(() => e.failMachine('NOPE')).toThrow(/Unknown/);
   });
 });
+
+describe('maintenance', () => {
+  it('runs scheduled work automatically and restores health', () => {
+    const e = fresh();
+    e.machine('DYE-01').health = 50;
+    const task = e.createTask({
+      machineId: 'DYE-01',
+      title: 'Service',
+      type: 'PREVENTIVE',
+      dueMinute: e.state.t + 5,
+      durationMin: 15,
+      autoStart: true,
+      notes: '',
+    });
+    e.runFor(8);
+    expect(e.machine('DYE-01').status).toBe('MAINTENANCE');
+    const planned = e.machine('DYE-01').tot.planned;
+    e.runFor(5);
+    expect(e.machine('DYE-01').tot.planned).toBe(planned); // planned stops do not count against availability
+    e.runFor(10);
+    expect(e.machine('DYE-01').status).not.toBe('MAINTENANCE');
+    expect(e.machine('DYE-01').health).toBeGreaterThan(99);
+    expect(e.state.tasks[task.id]).toBeUndefined();
+  });
+});
