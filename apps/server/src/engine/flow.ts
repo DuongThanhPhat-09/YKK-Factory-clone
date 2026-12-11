@@ -332,4 +332,10 @@ export class FlowLedger {
     const cost = (id: string) => queued.get(id)! + (machineById.get(id)!.floorId === floor ? 0 : qty * 1.5);
     return (able.length > 0 ? able : users).reduce((a, b) => (cost(b) < cost(a) ? b : a));
   }
+
+  // ---------------------------------------------------------------- jobs
+
+  job(machineId: string): JobRt | undefined {
+    return this.f.jobs[machineId];
+  }
 }
