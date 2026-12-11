@@ -32,3 +32,7 @@ const ROWS: {
   { label: 'Energy', get: (s) => s.energyKwh, format: (v) => `${num(v)} kWh`, better: 'down' },
   { label: 'Alarms', get: (s) => s.alarms, format: (v) => num(v), better: 'down' },
 ];
+
+function Delta({ base, value, better }: { base: number; value: number; better: 'up' | 'down' }) {
+  const d = value - base;
+}
