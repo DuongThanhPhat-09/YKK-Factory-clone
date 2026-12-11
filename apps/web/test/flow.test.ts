@@ -367,4 +367,9 @@ describe('playback', () => {
   const run = (p: Playback, from: number, seconds: number, running = true) => {
     for (let t = 0; t < seconds; t += 1 / 60) p.tick(from + t, 1 / 60, running);
   };
+  const ride = () => {
+    const p = begin(start(corner));
+    p.receive(message(0, 0.25, 8, corner), 0);
+    return p;
+  };
 });
