@@ -25,3 +25,11 @@ void main(){
 
 const skyGeometry = new THREE.SphereGeometry(1, 32, 24);
 const colorTarget = new THREE.Color();
+
+/**
+ * One fixed set of lights whose values move smoothly between presets. The number of lights never changes, so
+ * switching a preset does not recompile any shader.
+ */
+export function Lighting() {
+  const quality = useUi((s) => s.quality);
+}
