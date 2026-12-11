@@ -315,4 +315,17 @@ describe('cycle and job on the server', () => {
       expect(d.work).toBeCloseTo(0.4, 9);
     }
   });
+
+  it('finishes one job before the next begins, and returns to rest when there is none', () => {
+    set(0.95);
+    run(1);
+    set(0.1, { job: 'JOB-2' });
+    run(0.1);
+    expect(d.work).toBeGreaterThan(0.9);
+    run(1);
+    expect(d.work).toBeCloseTo(0.1, 9);
+    set(null);
+    run(1);
+    expect(d.work).toBeCloseTo(0, 9);
+  });
 });
