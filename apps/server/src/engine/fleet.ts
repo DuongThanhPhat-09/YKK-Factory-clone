@@ -505,5 +505,9 @@ export class Fleet {
     let { at, heading } = start;
     let place = placeAt(at);
     const here = (): Area => this.under(b, at[0], at[2], heading, levelOf(at[1]));
+    const push = (minutes: number, p: Omit<Pose, 'next'>): number => {
+      if (poses.length > 0) poses.at(-1)!.next = minutes;
+      return poses.push({ ...p, next: 0 }) - 1;
+    };
   }
 }
