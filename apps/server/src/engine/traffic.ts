@@ -337,4 +337,5 @@ export function thin(knots: readonly Knot[]): Knot[] {
     }
     out.push(k);
   }
+  return out;
 }
