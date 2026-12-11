@@ -261,6 +261,8 @@ function DoorCard({ id }: { id: string }) {
                 title={DOOR_FAULTS[f].note}
                 onClick={() => {
                   setChoosing(false);
+                  act(
+                    { action: 'fault', fault: f },
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
