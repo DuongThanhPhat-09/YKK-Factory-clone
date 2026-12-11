@@ -208,6 +208,8 @@ function Doors() {
     const mesh = ref.current;
     if (!mesh) return;
     const l = new Lines();
+    DOORS.forEach((d, i) => {
+      const m = new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]).setPosition(d.x, FLOOR_Y, d.z);
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
