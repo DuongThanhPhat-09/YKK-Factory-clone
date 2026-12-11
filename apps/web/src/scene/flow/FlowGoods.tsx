@@ -279,3 +279,5 @@ function pose(x: number, y: number, z: number, yaw: number, pitch: number): void
   obj.scale.setScalar(1);
   obj.updateMatrix();
 }
+
+const floorOf = (floorId: string | null) => (floorId ? floorY(floorId.slice(0, 2) as 'F1', floorId) : 0);
