@@ -17,3 +17,8 @@ import { roofParts, storeyParts } from './facade';
 const GHOST = 0.14;
 /** Fainter still when the point is to see what moves inside. */
 const XRAY = 0.06;
+
+/** Meshes owned by one part of one building, so that it can fade without touching anything else. */
+function fadeSet(parts: Part[], extra: THREE.Material[]) {
+  const surfaces = parts.map((p) => cloneSurface(p.surface));
+}
