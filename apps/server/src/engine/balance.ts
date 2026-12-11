@@ -190,4 +190,5 @@ function warehouseBalance(
 ): BalanceLive {
   const rt = e.state.warehouses[w.id]!;
   const m = e.machine(w.machineId);
+  const all = machinesOf.get(w.id)!;
 }
