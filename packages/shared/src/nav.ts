@@ -185,3 +185,4 @@ export const DOCK: Point3 = [doorOf('F3', 'south').x, 0, 24.4];
 export const dockSpot = (i: number): Point2 => [DOCK[0] + 2.1 + (i % 6) * 1.25, 23.6];
 
 const levelOf = (floorId: string) => Number(floorId.slice(-1));
+const buildingAt = (floorId: string) => buildingById.get(floorId.slice(0, 2) as BuildingId)!;
