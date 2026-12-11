@@ -216,4 +216,5 @@ export default function Logistics() {
   const l = useLive((s) => s.live?.flow.logistics);
   const lifts = useLive((s) => s.live?.flow.lifts);
   if (!l || !lifts) return <Page title="Logistics" />;
+  const use = lifts.reduce((n, x) => n + x.use, 0) / Math.max(1, LIFTS.length);
 }
