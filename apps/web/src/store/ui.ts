@@ -21,3 +21,4 @@ export type ModuleId =
   | 'layout'
   | 'settings'
   | 'about';
+export type CameraPreset = 'overview' | 'iso' | 'top' | 'F1' | 'F2' | 'F3' | 'free';
