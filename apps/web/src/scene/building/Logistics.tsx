@@ -188,4 +188,6 @@ function gateParts(front: readonly [number, number]): Part[] {
   const b = new Builder();
   const h = LIFT_HALF;
   const at = front[0] !== 0;
+  for (const y of [0.15, 0.6, 1.1])
+    b.box('paint', '#c9302c', at ? [0.06, 0.08, h * 2] : [h * 2, 0.08, 0.06], [0, y, 0]);
 }
