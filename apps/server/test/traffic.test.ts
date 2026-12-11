@@ -309,4 +309,10 @@ describe('collisions', () => {
       ).toBe(true);
     }
   });
+
+  it('never happen while vehicles sort themselves out after machines were moved', () => {
+    const e = fresh();
+    e.setLayout([{ machineId: 'WVG-05', x: -2, z: -1, rotation: 0 }]);
+    expect(watch(e, 120)).toBe(0);
+  });
 });
