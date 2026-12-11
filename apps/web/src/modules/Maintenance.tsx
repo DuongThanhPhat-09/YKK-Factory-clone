@@ -171,4 +171,9 @@ export default function Maintenance() {
   const done = tasks
     .filter((t) => t.status === 'COMPLETED' || t.status === 'CANCELLED')
     .sort((a, b) => (b.completedAt ?? b.dueMinute) - (a.completedAt ?? a.dueMinute));
+  const worst = machines
+    ? MACHINES.map((m) => ({ m, health: machines[m.id]!.health }))
+        .sort((a, b) => a.health - b.health)
+        .slice(0, 8)
+    : [];
 }
