@@ -928,5 +928,6 @@ export class SimulationEngine {
       startedAt: null,
       completedAt: null,
     };
+    this.state.tasks[task.id] = task;
   }
 }
