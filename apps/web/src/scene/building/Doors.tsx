@@ -41,3 +41,8 @@ const LIGHT: Record<DoorState, { color: string; blink: boolean } | null> = {
   OPEN: { color: '#22c55e', blink: false },
   FAULT: { color: '#ef4444', blink: true },
 };
+
+/** What does not move: frame, rails, motor, control box, sensors, barriers and floor markings. */
+function frameParts(d: DoorDef): Part[] {
+  const b = new Builder();
+}
