@@ -224,3 +224,18 @@ interface Ride {
   v: VehicleRt;
   step: Extract<StepRt, { kind: 'lift' }>;
 }
+
+/**
+ * The vehicles that carry batches. Each follows a timetable that takes it to the load, on to the destination and back
+ * to its bay, and that fits with those of all the others (see Timetable). The web app only draws what happens here.
+ */
+export class Fleet {
+  /**
+   * What each vehicle did since the last broadcast: the things it did, from when on, and the containers on board as
+   * points between which the number changes evenly. Not part of the state.
+   */
+  private readonly pieces = new Map<
+    string,
+    { from: number; step: StepRt | null; at: Point3; heading: number }[]
+  >();
+}
