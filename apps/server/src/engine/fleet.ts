@@ -2010,4 +2010,14 @@ export class Fleet {
         v.steps.some((x) => x.kind === 'lift' && x.t0 > this.clock && x.buildingId === buildingId),
     ).length;
   }
+
+  /** The way still ahead of each vehicle, in scene coordinates. For inspection only. */
+  routes(): { id: string; path: Point3[] }[] {
+    return this.all.flatMap((v) => {
+      const path = v.steps.flatMap((x) =>
+        x.t1 > this.clock && (x.kind === 'drive' || x.kind === 'lift') ? x.path : [],
+      );
+      return path.length > 0 ? [{ id: v.id, path }] : [];
+    });
+  }
 }
