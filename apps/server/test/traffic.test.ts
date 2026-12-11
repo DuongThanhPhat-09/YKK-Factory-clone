@@ -2,6 +2,7 @@ import {
   fleetById,
   HANDLING_MIN,
   LIFT_MIN,
+  LIFT_TOTAL_MIN,
   machineById,
   type Point3,
   stopPlace,
