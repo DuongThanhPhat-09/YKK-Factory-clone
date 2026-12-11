@@ -546,5 +546,6 @@ export class SimulationEngine {
       if (item.sink.kind === 'shipping') s.owed[item.sink.productId]! -= task.qty;
       rt.outboundToday++;
     }
+    rt.lastSlot = task.slot;
   }
 }
