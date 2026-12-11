@@ -45,3 +45,18 @@ const rolls = (b: Builder, crateColor: string, color: string, flange?: string) =
       b.box('dark', '#39424d', [0.03, H, 0.03], [x * (L / 2 - 0.02), H / 2, z * (W / 2 - 0.02)]);
   for (const x of [-0.125, 0.125]) roll(b, color, x, flange);
 };
+
+/**
+ * Procedural models, all the size of one container and standing at the origin. They are never scaled. Fabric parts
+ * are white where the batch decides the colour. To use a model file instead, put its geometry in GOODS_OVERRIDES.
+ */
+const MODELS: Record<GoodsKind, (b: Builder) => void> = {
+  YARN: (b) => {
+    crate(b, '#8d99a8', 0.2);
+    for (const i of range(6)) {
+      const [x, z] = [-0.165 + (i % 3) * 0.165, i < 3 ? -0.09 : 0.09];
+      b.cone('fabric', '#f2ead6', 0.05, 0.072, 0.26, [x, 0.16, z], 12);
+      b.cyl('dark', '#a08a66', 0.02, 0.05, [x, 0.31, z], 'y', 6);
+    }
+  },
+};
