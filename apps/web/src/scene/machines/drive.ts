@@ -111,4 +111,5 @@ export function advanceDrive(d: Drive, id: string, dt: number): boolean {
     d.pace = 0;
     return worked;
   }
+  d.time += dt * d.pace;
 }
