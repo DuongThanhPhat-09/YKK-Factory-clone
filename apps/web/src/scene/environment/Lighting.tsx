@@ -39,4 +39,5 @@ export function Lighting() {
   const gl = useThree((s) => s.gl);
   const hemi = useRef<THREE.HemisphereLight>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
+  const fill = useRef<THREE.DirectionalLight>(null);
 }
