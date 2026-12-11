@@ -123,4 +123,5 @@ function collect(routes: readonly ProductRouteDto[]): Map<string, RawHop> {
         out.set(key, hop);
       }
   }
+  return out;
 }
