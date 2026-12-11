@@ -209,3 +209,12 @@ export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
 }
 
 const dist = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+/** Splits overlapping stretches where lines join or part, so that each piece is drawn once. */
+function mergeSegments(hops: NetworkHop[]): Segment[] {
+  interface Span {
+    lo: number;
+    hi: number;
+    hop: NetworkHop;
+  }
+}
