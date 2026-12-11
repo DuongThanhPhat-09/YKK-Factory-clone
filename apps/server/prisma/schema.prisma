@@ -199,3 +199,12 @@ model ProductRoute {
   isCustom   Boolean @default(false)
   definition String
 }
+
+model SimulationScenario {
+  id          String @id
+  name        String
+  description String
+  definition  String
+}
+
+/// kind LIVE: the persisted live run (with engine snapshot). kind SCENARIO: a lab comparison result.
