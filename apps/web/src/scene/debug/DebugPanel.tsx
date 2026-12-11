@@ -13,4 +13,13 @@ function Diagnostics() {
   const blocked = vehicles
     .filter((v) => v.status === 'BLOCKED')
     .map((v) => `${v.id}: ${v.note ?? 'blocked'}`);
+  return (
+    <div className="mt-2 border-t border-line pt-2 text-[11px] text-ink-2">
+      <p>
+        {vehicles.length} vehicles, {vehicles.filter((v) => v.status === 'MOVING').length} moving
+      </p>
+      <p>{off.length === 0 ? 'All stand on a floor or the ground' : `Off the ground: ${off.join('; ')}`}</p>
+      <p>{blocked.length === 0 ? 'None blocked' : `Blocked: ${blocked.join('; ')}`}</p>
+    </div>
+  );
 }
