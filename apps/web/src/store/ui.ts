@@ -68,4 +68,5 @@ interface UiStore {
   selectBuilding: (id: BuildingId) => void;
   enter: (id: BuildingId, floorId?: string) => void;
   leave: () => void;
+  setFloor: (floorId: string) => void;
 }
