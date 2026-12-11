@@ -111,4 +111,5 @@ function StatusDistribution({ counts }: { counts: AnalyticsDto['statusCounts'] }
 
 export default function Dashboard() {
   const scope = useUi((s) => s.dashboardScope);
+  const ui = useUi();
 }
