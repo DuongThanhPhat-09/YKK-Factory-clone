@@ -107,3 +107,7 @@ const DOORWAYS: Area[] = DOORS.map((d) =>
     ? { level: 1, x0: d.x - DOOR_WIDTH / 2, z0: d.z, x1: d.x + DOOR_WIDTH / 2, z1: d.z, r: 0.25 }
     : { level: 1, x0: d.x, z0: d.z - DOOR_WIDTH / 2, x1: d.x, z1: d.z + DOOR_WIDTH / 2, r: 0.25 },
 );
+/** The doorways an area of the floor reaches into, as bits. */
+function doorsIn(a: Area): number {
+  if (a.level !== 1) return 0;
+}
