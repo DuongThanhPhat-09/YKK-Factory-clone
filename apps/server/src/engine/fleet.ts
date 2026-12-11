@@ -243,4 +243,6 @@ export class Fleet {
   /** Simulated time at which the pieces begin, and of the latest sample. */
   private windowFrom = 0;
   private lastSample = 0;
+  /** Worked out from the state when needed. */
+  private table: Timetable | null = null;
 }
