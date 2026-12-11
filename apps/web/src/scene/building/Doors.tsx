@@ -285,8 +285,7 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
   const leaves = useRef<(THREE.Group | null)[]>([]);
   const copies = useRef<THREE.InstancedMesh[]>([]);
   const H = d.height;
-  const slats = Math.ceil(H / SLAT);
-  const ph = H / SECTIONS;
+  const slats = slatsOf(H);
 
   useFrame(({ clock }) => {
     const open = smoothStep(Math.min(1, Math.max(0, playback.doorOpen(index))));
