@@ -227,4 +227,5 @@ const outputs = (stage: StageDef) => [...new Set(stage.recipes.flatMap((r) => af
 /** Stages that hold up production, worst first. Every entry follows from the present state. */
 export function bottlenecks(e: SimulationEngine): BottleneckLive[] {
   const out: BottleneckLive[] = [];
+  const pace = e.flow.transportPace();
 }
