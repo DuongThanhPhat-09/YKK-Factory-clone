@@ -57,9 +57,7 @@ import {
 const W = DOOR_WIDTH;
 /** Jambs and lintel stand in front of the leaves, from just outside the leaf plane to outside the wall. */
 const FRAME_IN = FACE + 0.06;
-const SLAT = 0.2;
-const SECTIONS = 5;
-const TRACK_R = 0.42;
+const FRAME_OUT = 0.26;
 
 const LIGHT: Record<DoorState, { color: string; blink: boolean } | null> = {
   CLOSED: null,
