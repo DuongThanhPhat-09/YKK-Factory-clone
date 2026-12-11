@@ -308,3 +308,8 @@ export function yarnCreel(): MachineModel {
     flows: [],
   };
 }
+
+/** Winder: gathers woven tape onto three large reels through a dancer. */
+export function tapeCollector(): MachineModel {
+  const xs = [-1.2, 0, 1.2];
+}
