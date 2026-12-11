@@ -444,4 +444,5 @@ const ROWS: Row[] = [
   // Factory 3, floor 2: coil, Vislon
   ['CFM-03', 'Coil Forming 03', 'coilFormer', 'col-form', 'COL2', 'L-COL-2', 11, 'm', -24, -10],
   ['CFM-04', 'Coil Forming 04', 'coilFormer', 'col-form', 'COL2', 'L-COL-2', 11, 'm', -24, -3],
+  ['CCH-02', 'Coil Chain Assembly 02', 'chainAssembly', 'col-chain', 'COL2', 'L-COL-2', 22, 'm', -15, -6.5],
 ];
