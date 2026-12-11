@@ -187,4 +187,22 @@ export function standing(
   const reserved = new Map<string, number>();
   for (const q of Object.values(flow.machines))
     for (const i of q.job?.inputs ?? []) reserved.set(i.batchId, (reserved.get(i.batchId) ?? 0) + i.quantity);
+
+  const add = (
+    b: BatchDto,
+    kind: GoodsKind,
+    floorId: string | null,
+    spots: Point3[],
+    status: BatchStatus = b.status,
+  ) => {
+    if (spots.length > 0 && keep(b))
+      goods.push({
+        batchId: b.id,
+        kind,
+        product: b.product,
+        floorId,
+        color: categoryColor(b.material, status),
+        spots,
+      });
+  };
 }
