@@ -395,6 +395,32 @@ describe('simulation control', () => {
     ws.terminate();
   });
 
+  it('opens the live feed only to pages from known addresses', async () => {
+    const hosted = await buildApp(runtime, { origins: ['https://twin.example.com'], compress: true });
+    await hosted.ready();
+    const visit = async (origin: string) => {
+      let resolve!: (result: string) => void;
+      const result = new Promise<string>((r) => (resolve = r));
+      const ws = await hosted.injectWS(
+        '/ws',
+        { headers: { origin } },
+        {
+          onInit: (s) => {
+            s.on('message', () => resolve('open'));
+            s.on('close', () => resolve('closed'));
+          },
+        },
+      );
+      const outcome = await result;
+      ws.terminate();
+      return outcome;
+    };
+    expect(await visit('https://twin.example.com')).toBe('open');
+    expect(await visit('http://localhost:4000')).toBe('open');
+    expect(await visit('https://twin.example.com.evil.test')).toBe('closed');
+    await hosted.close();
+  });
+
   it('survives a restart with the same state', async () => {
     runtime.engine.failMachine('CFM-01');
     await runtime.commit();

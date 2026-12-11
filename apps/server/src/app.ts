@@ -64,13 +64,19 @@ interface TaskBody {
 
 export async function buildApp(
   runtime: Runtime,
-  options: { logger?: boolean; webDist?: string } = {},
+  options: { logger?: boolean; webDist?: string; origins?: readonly string[]; compress?: boolean } = {},
 ): Promise<FastifyInstance> {
   const { db } = runtime;
+  const allowed = new Set(options.origins);
+  const isAllowed = (origin: string) => LOCAL_ORIGIN.test(origin) || allowed.has(origin);
   const app = Fastify({ logger: options.logger ? { level: 'warn' } : false });
 
-  await app.register(cors, { origin: LOCAL_ORIGIN, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] });
-  await app.register(websocket);
+  await app.register(cors, {
+    origin: [LOCAL_ORIGIN, ...allowed],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  });
+  // The live feed is repetitive JSON. Compressing it matters once it leaves this computer.
+  await app.register(websocket, { options: { perMessageDeflate: options.compress ?? false } });
 
   app.setErrorHandler((error: Error & { statusCode?: number }, _req, reply) => {
     const status = error instanceof SimulationError ? error.statusCode : (error.statusCode ?? 500);
@@ -81,7 +87,7 @@ export async function buildApp(
   // ------------------------------------------------------------ real time
   app.get('/ws', { websocket: true }, (socket, req) => {
     const origin = req.headers.origin;
-    if (origin && !LOCAL_ORIGIN.test(origin)) return socket.close(1008, 'origin not allowed');
+    if (origin && !isAllowed(origin)) return socket.close(1008, 'origin not allowed');
     // Skip frames for clients that cannot keep up instead of queueing without bound.
     const unsubscribe = runtime.subscribe((message) => {
       if (socket.readyState === socket.OPEN && socket.bufferedAmount < 1_000_000) socket.send(message);
