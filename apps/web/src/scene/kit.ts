@@ -214,5 +214,6 @@ export class Builder {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    return this.add(surface, color, g);
   }
 }
