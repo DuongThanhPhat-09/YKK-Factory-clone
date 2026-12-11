@@ -196,6 +196,7 @@ function MachineCard({ id }: { id: string }) {
 function useDrawnDoor(i: number, live: Pick<DoorLive, 'state' | 'open' | 'sensors'> | undefined) {
   const read = () => ({
     state: playback.doorState(i) ?? live?.state ?? 'CLOSED',
+    open: playback.doorOpen(i),
 /** An automatic door: what it is doing, and where it leads. Its fault is simulated, and affects nothing real. */
 function DoorCard({ id }: { id: string }) {
   const def = doorById.get(id)!;
