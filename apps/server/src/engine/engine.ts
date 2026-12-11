@@ -205,5 +205,6 @@ export class SimulationEngine {
       next[machineId] = { machineId, x, z, rotation };
     if (JSON.stringify(next) === JSON.stringify(this.state.layout ?? {})) return;
     this.state.layout = next;
+    this.flow.fleet.replan();
   }
 }
