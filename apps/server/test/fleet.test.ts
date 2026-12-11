@@ -21,3 +21,5 @@ import { SimulationEngine } from '../src/engine/engine';
 import { SUBSTEPS } from '../src/engine/fleet';
 import { flowLive } from '../src/engine/flow-view';
 import { type EngineState, TICK_MIN, type VehicleRt } from '../src/engine/state';
+
+let warm: SimulationEngine;
