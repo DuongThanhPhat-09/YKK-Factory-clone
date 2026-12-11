@@ -283,4 +283,5 @@ export interface FlowRt {
   jam: Record<string, number>;
   /** Delivered raw material waiting to be put away, per warehouse item. */
   dock: Record<string, string[]>;
+  truck: { loaded: string[]; left: number | null };
 }
