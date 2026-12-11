@@ -71,4 +71,6 @@ function Frame({
 }) {
   const open = useUi((s) => s.details);
   const setDetails = useUi((s) => s.setDetails);
+  const icon =
+    'grid size-7 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-white/8 hover:text-ink';
 }
