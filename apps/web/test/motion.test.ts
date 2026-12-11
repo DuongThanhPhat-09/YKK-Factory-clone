@@ -572,3 +572,5 @@ describe('loom', () => {
     const at = 12.34;
     const still = model.moving.map((p) => {
       poseMotion(m, p.at[0]!, p.motion, at, 0, 0);
+      return m.clone();
+    });
