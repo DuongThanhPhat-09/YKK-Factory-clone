@@ -85,6 +85,24 @@ The interface works from 1366 x 768 up. On narrower screens the navigation moves
 | `npm run typecheck` | Strict TypeScript check of all three packages |
 | `npm run lint` / `npm run format` | ESLint / Prettier |
 
+## Deploying to Render
+
+[render.yaml](render.yaml) describes the service. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint**, connect this repository and press **Deploy Blueprint**. Every push to `main` deploys again.
+
+Know before you share the address:
+
+- **There is no sign-in.** Anyone with the address can stop machines, change the layout and reset the simulation.
+- **The free plan forgets.** It sleeps after 15 minutes without visitors, and starts again from the data made during the build. [render.yaml](render.yaml) says how to keep the data on a paid plan.
+- **The free plan is slow.** With a tenth of a processor the simulation can fall behind real time, and the Simulation Lab or a reset can hold up the app for minutes. A plan with a whole processor should not have this problem.
+- **The live feed uses data:** about 70 kB a second for each open browser tab, compressed.
+
+| Variable | Purpose |
+|---|---|
+| `LISTEN_HOST` | Address to listen on. The default, `127.0.0.1`, only accepts connections from the same computer |
+| `PORT` | Port to listen on. The default is 4000, and Render sets its own |
+| `ALLOWED_ORIGINS` | More web addresses that may open the live feed, separated by commas, such as `https://twin.example.com`. Needed for a custom domain; Render's own address is let in already |
+| `DATABASE_URL` | Where the database is. The default is `file:./twin.db` in `apps/server/prisma` |
+
 ## Technology
 
 | Part | Built with |
