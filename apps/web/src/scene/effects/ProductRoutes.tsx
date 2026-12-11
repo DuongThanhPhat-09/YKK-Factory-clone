@@ -41,3 +41,5 @@ function colorFor(products: readonly ProductId[], chosen: ProductId | null): str
   if (chosen) return products.includes(chosen) ? PRODUCTS.find((p) => p.id === chosen)!.color : DIM;
   return products.length === 1 ? PRODUCTS.find((p) => p.id === products[0])!.color : SHARED_COLOR;
 }
+
+const isStore = (id: string) => departmentById.get(id)!.outputStage === null;
