@@ -628,5 +628,6 @@ export class FlowLedger {
   /** Sends the shipping truck off when it is full. Returns the quantity that left. */
   dispatchTruck(): number {
     const truck = this.f.truck;
+    if (truck.left !== null || truck.loaded.length < TRUCK_PALLETS) return 0;
   }
 }
