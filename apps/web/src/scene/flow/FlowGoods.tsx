@@ -361,4 +361,11 @@ const departmentOf = (id: string | null) => (id ? machineById.get(id)?.departmen
 /** Every visible batch and vehicle, drawn from what the server reports. Nothing here moves by itself. */
 export function Goods() {
   const field = useMemo(() => new GoodsField(), []);
+  useEffect(
+    () => () => {
+      field.dispose();
+      playback.clear();
+    },
+    [field],
+  );
 }
