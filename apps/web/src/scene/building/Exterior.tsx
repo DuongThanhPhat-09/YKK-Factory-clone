@@ -21,4 +21,5 @@ const XRAY = 0.06;
 /** Meshes owned by one part of one building, so that it can fade without touching anything else. */
 function fadeSet(parts: Part[], extra: THREE.Material[]) {
   const surfaces = parts.map((p) => cloneSurface(p.surface));
+  const all = [...surfaces, ...extra];
 }
