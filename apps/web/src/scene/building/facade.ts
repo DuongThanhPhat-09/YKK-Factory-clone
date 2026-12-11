@@ -196,4 +196,5 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
 /** Roof with its structure, y = 0 at roof level. The trusses underneath show when the roof lifts off. */
 export function roofParts(b: BuildingDef): Part[] {
   const k = new Builder();
+  const { width: w, depth: d } = b;
 }
