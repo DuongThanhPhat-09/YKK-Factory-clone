@@ -246,4 +246,19 @@ describe('selection', () => {
     click(buttons().find((b) => b.textContent!.includes('WVG-03'))!);
     expect(ui()).toMatchObject({ module: 'twin', entered: 'F2', floorId: 'F2-2', machineId: 'WVG-03' });
   });
+
+  it('a fault is shown in words and can be recovered from the card', async () => {
+    engine.failMachine('WVG-03');
+    publish();
+    act(() => ui().selectMachine('WVG-03'));
+    const panel = () => region('Selection')!;
+    expect(panel().textContent).toContain('Fault');
+    expect(panel().textContent).not.toContain('No alarm');
+    click(button('Recover', panel()));
+    await settle();
+    expect(sent).toEqual([{ path: '/api/machines/WVG-03/actions', body: { action: 'recover' } }]);
+    publish();
+    expect(panel().textContent).toContain('No alarm');
+    expect(buttons(panel()).map(nameOf)).not.toContain('Recover');
+  });
 });
