@@ -10,3 +10,4 @@
  */
 import { CONTAINER, DECK_Y, VEHICLES, type VehicleType } from './vehicles';
 import { DOOR_HEIGHT, DOOR_WIDTH, type DoorDef, DOORS, FLOOR_Y, OUTWARD } from './nav';
+import type { BuildingId } from './types';
