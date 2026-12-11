@@ -181,4 +181,5 @@ function platformParts(front: readonly [number, number]): Part[] {
       [0.12, 1.2, 0.12],
       [-fx * (LIFT_HALF - 0.12) + fz * k * 0.9, 0.6, -fz * (LIFT_HALF - 0.12) + fx * k * 0.9],
     );
+  return b.build();
 }
