@@ -33,3 +33,4 @@ const { App } = await import('../src/App');
 const { useToasts } = await import('../src/api');
 const { STATUS } = await import('../src/components/ui');
 const { SECTIONS } = await import('../src/nav');
+const { useLive } = await import('../src/store/live');
