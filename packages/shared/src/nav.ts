@@ -451,4 +451,5 @@ function buildGrid(
   own: readonly Point2[] = [],
 ): Grid {
   const { bounds } = plan;
+  const given = doorLanes(plan.floorId);
 }
