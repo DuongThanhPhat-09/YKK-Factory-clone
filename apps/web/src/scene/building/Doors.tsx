@@ -130,4 +130,12 @@ function frameParts(d: DoorDef): Part[] {
       b.motor(FACE - TRACK_R - H - 0.2, top + TRACK_R + 0.12, 0, 'x', 0.6);
     }
   }
+  // floor: hatched doorway, and the line where vehicles are detected, on both sides
+  for (let i = 0; i < 7; i++)
+    b.box(
+      'paint',
+      i % 2 ? '#20262e' : '#e0b021',
+      [0.5, 0.012, W / 7 - 0.01],
+      [-0.05, BASE + 0.006, -W / 2 + (i + 0.5) * (W / 7)],
+    );
 }
