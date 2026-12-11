@@ -15,3 +15,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const onOff = (on: boolean) => (on ? 'On' : 'Off');
+
+export default function Settings() {
+  const ui = useUi();
+}
