@@ -76,7 +76,7 @@ function structuralFrame(b: Builder, d: DoorDef): void {
   const H = d.height;
   const top = H;
   const depth = FRAME_OUT - FRAME_IN;
-  // steel jambs, with hazard stripes facing out
+  const mid = (FRAME_OUT + FRAME_IN) / 2;
   for (const s of [-1, 1]) {
     const z = s * (W / 2 + 0.12);
     b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
