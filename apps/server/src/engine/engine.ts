@@ -228,5 +228,7 @@ export class SimulationEngine {
     s.tick++;
     s.t = s.tick * dt;
     if (Math.floor(s.t / DAY_MIN) !== dayBefore) this.startDay();
+
+    this.expireModifiers();
   }
 }
