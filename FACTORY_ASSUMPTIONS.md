@@ -105,3 +105,29 @@ These simplify real manufacturing, and someone with process knowledge should ass
 - **Inspection.** Modelled as a chance of rejection that grows with machine wear and warnings. No real quality standard or defect type is represented. Seven stages inspect and set rejects aside as batches of their own; losses elsewhere count as scrap.
 - **Storage.** Rack sizes, crane speeds, reorder points and delivery times are placeholders.
 - **The chain warehouse (WH2) is often nearly empty.** This is how the invented figures behave, not an accounting error: over 24 simulated hours every pallet stored was taken out again (for example 171 of 171 coil chain pallets), and none was made up or lost. Chain is made about as fast as assembly uses it, because chain making is limited by dyed tape (2 m of tape per metre of chain), so each pallet goes on to the line soon after it is stored. Packing is not held up by it. The model shows this as it is instead of adding stock that was never made.
+
+## 6. Limitations
+
+**Do not use this for** capacity planning, investment, staffing, safety, environmental or maintenance decisions, or to describe the real site to anyone.
+
+The simulation leaves out:
+
+- People, shifts, breaks and skills.
+- Product variety beyond three categories, and changeovers between them.
+- Rework: rejected output is lost, and removed after 20 simulated minutes.
+- Utilities such as water, steam, air and waste treatment.
+- Cost, individual orders and delivery dates.
+- Drivers' judgement. Vehicles follow timetables that reserve floor space in advance, so that they do not meet; real traffic rules, sensors and right of way are not modelled.
+- Batteries, drivers and breakdowns of vehicles.
+- Forces. Speeds, strokes and turning follow set curves; there are no masses, friction or collisions.
+- Reversing. Vehicles only drive forwards and turn on the spot. When a door goes out of service, a vehicle that could only stop where another is planned to pass goes through the door first rather than block that one for good.
+- Lift timing. Getting on a goods lift takes a fixed 9 simulated seconds whatever the vehicle, over some 5.6 m from the queue to the middle of the car. A cart is therefore drawn up to about twice as fast as it drives while it boards. Lengthening this would lower how much the lifts can carry, and with it what the factory makes.
+- Parked trucks, which are scenery. The truck at the shipping dock is the exception: it leaves when the simulation sends it.
+
+Three features may appear to do more, or less, than they do:
+
+- **Moving a machine in the layout editor changes transport, but not the machine.** Vehicles plan new routes, which may take longer or be blocked. How fast the machine works stays the same.
+- **Showing material flow changes only the picture.** The rates beside it come from the simulation.
+- **Editing a product route changes only the diagram and the 3D overlay.** The simulation keeps its own process.
+
+There is no connection to production systems, and no facility for controlling equipment.
