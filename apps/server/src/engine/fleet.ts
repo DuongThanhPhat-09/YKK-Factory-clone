@@ -1057,5 +1057,6 @@ export class Fleet {
     this.crossed.set(step, out);
     if (step.kind !== 'drive' || levelOf(step.path[0]![1]) !== 1) return out;
     const b = this.bodies.get(v.id)!;
+    const marks = marksOf(step.path, b.axle);
   }
 }
