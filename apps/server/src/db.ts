@@ -112,4 +112,5 @@ export async function seedStructure(db: Db): Promise<void> {
 /** Movements the simulation can make: from each producer of a stock to each user of it. */
 function transportRoutes() {
   const pairs = new Map<string, { fromId: string; toId: string }>();
+  const add = (fromId: string, toId: string) => pairs.set(`${fromId}>${toId}`, { fromId, toId });
 }
