@@ -228,4 +228,50 @@ function metalCalibrator(): MachineModel {
 function vislonTrimmer(): MachineModel {
   const z = 0.25;
   const cutters = [-0.8, 0.1];
+  return {
+    beacon: [1.5, 2.6, -0.95],
+    fixed: build((b) => {
+      chainBench(b, 'vislon', z);
+      b.ribbon('chain', LINE.vislon.tape, webPath(z), 0.46, 'z');
+      for (const x of cutters) {
+        b.body(PAINT.white, [0.6, 1.25, 0.4], [x, 1.6, -0.6], 0.06);
+        b.body('#2f8f4a', [0.5, 0.2, 0.8], [x, 2.1, -0.15], 0.05);
+        b.motor(x, 2.02, z, 'y', 0.85, '#39424d');
+        b.ring('glass', '#bfe6f5', 0.26, 0.09, [x, 1.36, z], [PI / 2, 0, 0]);
+        b.box('metal', STEEL, [0.55, 0.05, 0.7], [x, 1.05, z]);
+      }
+      // joining wedge
+      b.body('#2f8f4a', [0.4, 0.3, 0.7], [0.95, 1.36, z], 0.05);
+      for (const dz of [-0.27, 0.27]) b.cyl('metal', CHROME, 0.06, 0.3, [0.95, 1.3, z + dz], 'y', 12);
+      // runner scrap chute and bin
+      b.box('metal', STEEL, [0.4, 0.03, 0.75], [-0.35, 0.9, 1.05], [0.5, 0, 0]);
+      b.body('#2c6e57', [0.6, 0.5, 0.36], [-0.35, 0.28, 1.2], 0.03);
+      b.guard(2.6, 0.9, 1.2, [-0.2, 0, z], 1.05);
+      b.pendant(1.55, 0.85, 2.0, 0.35, 0.3);
+    }),
+    moving: [
+      reels(z, LINE.vislon.tape, 0.5),
+      guideRollers(z, 0.7),
+      moving(
+        cutters.map((x): V3 => [x, 1.36, z]),
+        { kind: 'spin', axis: 'y', speed: 11 },
+        (b) => {
+          b.cyl('metal', CHROME, 0.045, 0.6, [0, 0.15, 0], 'y', 10);
+          for (const k of range(3))
+            b.box('metal', '#f3f5f7', [0.4, 0.05, 0.05], [0, -0.08, 0], [0, (k * PI) / 3, 0]);
+        },
+      ),
+    ],
+    flows: [
+      flow(
+        [
+          [-0.35, 1.05, 0.75],
+          [-0.35, 0.55, 1.2],
+        ],
+        3,
+        0.4,
+        (b) => b.box('paint', '#33c18f', [0.14, 0.03, 0.05], [0, 0, 0]),
+      ),
+    ],
+  };
 }
