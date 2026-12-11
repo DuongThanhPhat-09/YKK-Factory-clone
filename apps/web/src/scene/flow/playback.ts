@@ -237,6 +237,7 @@ export class Playback {
   /** What the sensors of a door see at the time shown: with the vehicles and the door as they are drawn. */
   doorSensors(i: number): DoorSensors | null {
     const d = this.queue[0]?.doors[i] ?? this.shown?.doors?.[i];
+    if (!d) return null;
   /** Simulated time being shown. */
   get time(): number {
     const part = this.queue[0];
