@@ -240,3 +240,50 @@ Machine status is always shown as an icon with a word: Running (green), Idle (ye
 | HIGH | Adds ambient occlusion, bloom, sharper shadows and the most detailed models |
 
 Measured on one computer (Intel integrated graphics, 1600 x 900 window, headless Edge), across the overview, every floor, live tracking and a machine close-up: LOW 98 to 137 frames per second, MEDIUM 71 to 114, HIGH 37 to 51. These were taken before vehicles, lifts and cranes were reworked; measured side by side on the overview, the weaving floor and the packing floor, the present version was 0 to 10% slower. One MEDIUM run dropped to 49 on the weaving floor. Another program was using most of the graphics processor at the time, so these are probably low. If HIGH is not smooth, use MEDIUM.
+
+## API
+
+Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suitable status code and `{ "error": "message" }`.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /health` | Server status and the simulated time |
+| `GET /factory` | The whole structure in one response |
+| `GET /buildings`, `/floors`, `/departments`, `/lines` | Parts of the structure |
+| `GET /machines`, `/machines/:id` | Machines with live state; one machine with its history |
+| `POST /machines/:id/actions` | `{ "action": "fail" \| "warn" \| "recover" \| "offline" }` |
+| `POST /doors/:id/actions` | `{ "action": "fault" \| "recover" }`, on the simulated door only. `409` if it is already in that state |
+| `GET /analytics?type=&id=&range=` | Dashboard data. `range` is 30 to 2880 minutes |
+| `GET /oee?type=&id=` | Current OEE |
+| `GET /insights` | Current findings |
+| `GET /alarms?status=&limit=` | `status` is `ACTIVE`, `ACKNOWLEDGED` or `RESOLVED` |
+| `POST /alarms/:id/acknowledge` | Acknowledge an alarm |
+| `GET`, `POST /maintenance` | List or create tasks |
+| `PATCH /maintenance/:id` | Edit a task |
+| `POST /maintenance/:id/start`, `/complete`, `/cancel` | Progress a task |
+| `GET /inventory`, `/inventory/movements`, `/warehouses` | Stock, crane movements, warehouse definitions |
+| `GET /flow` | Everything in motion: batches, transports, queues, stocks, doors, bottlenecks and the balance of each department |
+| `GET /flow/history?range=` | Samples for the flow charts. `range` is 30 to 2880 minutes |
+| `GET /flow/events?type=&machineId=&batchId=&limit=` | Production events, newest first |
+| `GET /flow/jobs?machineId=` | Recent production jobs |
+| `GET /batches?search=&status=&material=&product=&departmentId=&all=&limit=` | Find batches. `all=true` includes those that are used up |
+| `GET /batches/:id` | One batch with its history and trace |
+| `GET /vehicles` | The fleet, and the route each vehicle is following |
+| `GET /materials` | Material types and the bill of materials |
+| `GET /routes`, `PUT`, `DELETE /routes/:id` | Product routes. `DELETE` restores the default |
+| `GET`, `PUT`, `DELETE /layout` | Machine positions. `DELETE` restores defaults, optionally for one `?floorId=` |
+| `GET`, `POST /simulation` | `{ "action": "start" \| "pause" \| "resume" \| "reset" }` or `{ "action": "speed", "speed": 1 \| 2 \| 5 }` |
+| `GET /scenarios`, `/scenarios/runs` | Available scenarios; recent comparisons |
+| `POST /scenarios/:id/compare` | Calculate the effect without changing the live plant |
+| `POST /scenarios/:id/apply` | Run a scenario live |
+| `DELETE /scenarios/active` | Stop the live scenario |
+
+For example:
+
+```bash
+curl -X POST http://127.0.0.1:4000/api/machines/WVG-01/actions -H "content-type: application/json" -d '{"action":"fail"}'
+```
+
+**Live feed:** `ws://127.0.0.1:4000/ws` sends one `{ "type": "snapshot", "data": … }` on connection, then `{ "type": "tick", "data": … }` as the simulation advances. The shape of `data` is `LiveState` in [types.ts](packages/shared/src/types.ts).
+
+There is no sign-in, so the server accepts connections from your own computer only. Do not expose it to a network.
