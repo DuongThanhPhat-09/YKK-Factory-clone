@@ -424,5 +424,6 @@ export class FlowLedger {
         this.f.made[k] = Math.max(this.f.made[k] ?? 0, (most - BATCH_QTY[stage.id]! * 12) * x.weight);
       });
     }
+    this.log('PROCESS_STARTED', { machineId: def.id, batch: out, related: inputs.map((i) => i.batch) });
   }
 }
