@@ -51,4 +51,77 @@ function Results({ r }: { r: ScenarioResult }) {
     baseline: p.packed,
     scenario: r.scenario.series[i]?.packed ?? 0,
   }));
+  return (
+    <>
+      <Card title="Output, pcs/min">
+        <TimeChart
+          data={series}
+          series={[
+            { key: 'baseline', name: 'Baseline', color: SERIES[0] },
+            { key: 'scenario', name: 'Scenario', color: SERIES[1] },
+          ]}
+          height={230}
+          time={(v) => `+${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`}
+        />
+        {Math.abs(r.scenario.packed - r.baseline.packed) < r.baseline.packed * 0.005 && (
+          <p className="mt-2 text-xs text-ink-2">No effect on packing yet</p>
+        )}
+      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card title="Result" hint="Both runs use the same random events.">
+          <table className="tnum w-full text-right text-xs">
+            <thead className="text-ink-3">
+              <tr>
+                <th className="py-1.5 text-left font-medium">Metric</th>
+                <th className="font-medium">Baseline</th>
+                <th className="font-medium">Scenario</th>
+                <th className="font-medium">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((x) => (
+                <tr key={x.label} className="border-t border-line/60">
+                  <td className="py-1.5 text-left text-ink-2">{x.label}</td>
+                  <td>{x.format(x.get(r.baseline))}</td>
+                  <td className="font-semibold">{x.format(x.get(r.scenario))}</td>
+                  <td>
+                    <Delta base={x.get(r.baseline)} value={x.get(r.scenario)} better={x.better} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Card>
+        <Card title="Department output">
+          <table className="tnum w-full text-right text-xs">
+            <thead className="text-ink-3">
+              <tr>
+                <th className="py-1.5 text-left font-medium">Department</th>
+                <th className="font-medium">Baseline</th>
+                <th className="font-medium">Scenario</th>
+                <th className="font-medium">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(r.baseline.departments).map(([id, base]) => {
+                const d = departmentById.get(id)!;
+                return (
+                  <tr key={id} className="border-t border-line/60">
+                    <td className="py-1.5 text-left text-ink-2">{d.name}</td>
+                    <td>
+                      {num(base)} {d.unit}
+                    </td>
+                    <td className="font-semibold">{num(r.scenario.departments[id] ?? 0)}</td>
+                    <td>
+                      <Delta base={base} value={r.scenario.departments[id] ?? 0} better="up" />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </Card>
+      </div>
+    </>
+  );
 }
