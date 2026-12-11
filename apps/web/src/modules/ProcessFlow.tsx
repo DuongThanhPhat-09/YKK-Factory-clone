@@ -120,4 +120,5 @@ function Diagram({ route }: { route: ProductRouteDto }) {
   const running = useLive((s) => s.live?.running ?? false);
   const longest = Math.max(...route.streams.map((s) => s.steps.length));
   const xOf = (i: number) => 92 + i * (W + GAP_X);
+  const yOf = (r: number) => 24 + r * (H + GAP_Y);
 }
