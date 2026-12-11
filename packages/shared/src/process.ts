@@ -303,4 +303,18 @@ export const WAREHOUSES: WarehouseDef[] = [
       wip('slider', 'Finished sliders', 'pcs', '#e3b341', 'sld-out', 'sld-line', 1500, 6500, 14, 8),
     ],
   },
+  {
+    id: 'WH2',
+    name: 'Tape & Chain Storage (Factory 2)',
+    machineId: 'ASRS-02',
+    bays: 10,
+    levels: 4,
+    cycleMin: 0.75,
+    items: [
+      wip('tape', 'Finished tape', 'm', '#e24d8b', 'tape-out', 'tape-line', 1200, 5400, 18, 10),
+      wip('chain-coil', 'Coil chain', 'm', '#338ced', 'col-out', 'col-line', 300, 750, 14, 8),
+      wip('chain-vislon', 'Vislon chain', 'm', '#00a888', 'vis-out', 'vis-line', 200, 420, 11, 6),
+      wip('chain-metal', 'Metal chain', 'm', '#e76624', 'met-out', 'met-line', 200, 420, 11, 6),
+    ],
+  },
 ];
