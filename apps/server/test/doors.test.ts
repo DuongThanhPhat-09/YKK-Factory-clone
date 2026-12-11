@@ -356,3 +356,10 @@ describe('door faults, interlock and sensors', () => {
       e.step();
       const live = flowLive(e);
       e.flow.fleet.clearTrails();
+      live.doors.forEach((door, d) => {
+        if (door.sensors.threshold.length > 0)
+          expect(door.open, DOORS[d]!.id).toBeGreaterThanOrEqual(before[d]!);
+      });
+    }
+  });
+});
