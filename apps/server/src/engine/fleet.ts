@@ -1535,5 +1535,15 @@ export class Fleet {
     for (const tr of this.s.flow.transports) tr.retry = null;
     for (const v of this.all) if (v.blocked) v.blocked.retry = 0;
     const layout = this.s.layout;
+    const wrong = (v: VehicleRt) =>
+      v.steps.some((x) => {
+        if (x.t1 <= this.clock) return false;
+        if (x.kind === 'drive') return checkPath(x.path, layout).length > 0;
+        const tr = x.kind === 'work' && this.s.flow.transports.find((t) => t.id === x.tr);
+        if (x.kind !== 'work' || !tr) return false;
+        const to = x.what === 'LOAD' ? stopPlace(tr.from, 'out', layout) : stopPlace(tr.to, 'in', layout);
+        const [px, , pz] = toWorld(to);
+        return Math.hypot(px - x.at[0], pz - x.at[2]) > 0.05;
+      });
   }
 }
