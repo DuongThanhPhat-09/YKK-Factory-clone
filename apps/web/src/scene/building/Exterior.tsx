@@ -1,0 +1,14 @@
+import { type ThreeEvent, useFrame } from '@react-three/fiber';
+import type { BuildingDef } from '@twin/shared';
+import { Bell, DoorOpen } from 'lucide-react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { simRunning, useLive } from '../../store/live';
+import { useUi } from '../../store/ui';
+import { type Part, withLod } from '../kit';
+import { Label } from '../Label';
+import { LOD } from '../machines/FloorMachines';
+import { castsShadow, cloneSurface } from '../materials/surfaces';
+import { canvasTexture, claddingTexture, signTexture } from '../materials/textures';
+import { noRaycast } from '../Parts';
+import { roofParts, storeyParts } from './facade';
