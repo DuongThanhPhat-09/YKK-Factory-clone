@@ -301,4 +301,8 @@ export function ProductRoutes() {
     () => net?.hops.filter((h) => !chosen || h.products.includes(chosen)) ?? [],
     [net, chosen],
   );
+  const order = useMemo(() => {
+    const ids = chosen ? [chosen] : PRODUCT_IDS;
+    return [...new Set(ids.flatMap((id) => routeDepartments(data?.find((r) => r.id === id) ?? EMPTY)))];
+  }, [data, chosen]);
 }
