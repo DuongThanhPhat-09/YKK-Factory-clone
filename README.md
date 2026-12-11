@@ -59,3 +59,17 @@ The 3D view takes most of the screen. Five items on the left lead everywhere els
 4. Use **More > Simulation Lab** to run *Weaving Machine Failure* live with six machines, at 5x. Watch **Production > Stock**: the stocks behind weaving drain one after another, and the departments that rely on them stop in turn.
 5. Switch on **Bottlenecks** in the toolbar to see which stages hold up production and why.
 6. Stop the scenario and watch the stocks fill again.
+
+## What is in it
+
+| Section | Pages | What you can do |
+|---|---|---|
+| Factory | 3D view | Enter buildings, switch floors, select machines, show material flow and bottlenecks, change the camera, lighting and graphics |
+| Production | Flow, Machines, Batches, Stock, Events | Coil, Vislon and Metal routes with live status, every machine by status, batch tracking and tracing both ways, stocks that run short, the event log |
+| Logistics | Fleet, Storage | Totals for the fleet, traffic per floor, lifts and busy stations; rack occupancy, crane movements and stock for three automated stores |
+| Analytics | KPIs, Material, Bottlenecks | Output, OEE, downtime causes and energy over 1 to 24 hours; stocks, work in progress and lead time; the stages that hold up production, and the balance of each department: what it makes against what it could make and what the next one could use, its stock, waiting and time to a shortage |
+| More | Alarms, Maintenance, Insights, Simulation Lab, Layout Editor, Settings, About | Acknowledge and locate alarms, plan maintenance, rule-based findings (no AI service), nine what-if scenarios, move machines, simulation and display settings |
+
+The top bar shows output, OEE, running machines and active alarms, and starts, pauses, resets and speeds up the simulation. At 1x, one real second is 30 simulated seconds.
+
+The interface works from 1366 x 768 up. On narrower screens the navigation moves to the bottom and the machine card opens from below. Animations follow the system setting for reduced motion.
