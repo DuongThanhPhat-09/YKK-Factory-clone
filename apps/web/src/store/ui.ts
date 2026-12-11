@@ -45,4 +45,5 @@ interface UiStore {
   cameraTick: number;
   quality: Quality;
   showLabels: boolean;
+  showFlow: boolean;
 }
