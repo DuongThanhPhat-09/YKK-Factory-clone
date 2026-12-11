@@ -94,4 +94,5 @@ export class MachineBatch {
   private readonly gauge: THREE.InstancedMesh | null = null;
   private readonly sphere = new THREE.Sphere();
   private hasWeb = false;
+  private gaugeTimer = 0;
 }
