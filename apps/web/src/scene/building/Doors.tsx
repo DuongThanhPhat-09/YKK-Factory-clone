@@ -198,16 +198,11 @@ function safetySensors(b: Builder, d: DoorDef): void {
     [x, H + 0.05, along],
     [x, H + 0.3, W / 2 + 0.2],
   ]);
-  if (d.kind === 'SLIDING') {
-    // top rail over the opening and the wall on either side, with the drive at one end
-    b.box('metal', '#8e99a6', [0.1, 0.12, 2 * W + 0.6], [FACE - 0.06, top + 0.08, 0]);
-    b.box('dark', '#2b323b', [0.06, 0.04, 2 * W + 0.6], [FACE - 0.06, top - 0.0, 0]);
-    b.motor(FACE - 0.18, top + 0.12, W + 0.15, 'z', 0.55);
-    // floor guide
-    b.box('metal', '#6b7682', [0.06, 0.03, 2 * W + 0.4], [FACE + 0.06, BASE + 0.015, 0]);
-  } else {
-    // vertical guide channels
-    for (const s of [-1, 1])
+}
+
+/** Everything of a door that does not move. */
+export function staticParts(d: DoorDef): Part[] {
+  const b = new Builder();
       b.box('metal', '#7c8794', [0.12, H, 0.08], [FACE, BASE + H / 2, s * (W / 2 + 0.02)]);
     if (d.kind === 'ROLLING') {
       // drum housing with the motor on its end
