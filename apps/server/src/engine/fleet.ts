@@ -1264,6 +1264,7 @@ export class Fleet {
         }
         pending.set(v, cut);
       }
+      const before = pending.size;
       // One that finds no plan may find one once others, still booked to pass where it would stop, have a new one.
       for (let changed = true; changed && pending.size > 0;) {
         changed = false;
