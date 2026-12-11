@@ -204,5 +204,10 @@ export class MachineBatch {
     this.gaugeTimer = 0.4;
     const { pos, height } = this.model.progress!;
     const machines = useLive.getState().live?.machines;
+    this.defs.forEach((d, i) => {
+      const f = Math.min(1, Math.max(0.02, machines?.[d.id]?.batch ?? 0));
+      local.makeScale(1, f * height, 1).setPosition(...pos);
+      this.gauge!.setMatrixAt(i, world.multiplyMatrices(this.base[i]!, local));
+    });
   }
 }
