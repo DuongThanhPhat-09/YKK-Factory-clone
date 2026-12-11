@@ -173,3 +173,4 @@ export const DOORS: DoorDef[] = [
     'Shipping dock',
   ),
 ];
+export const doorById = new Map(DOORS.map((d) => [d.id, d]));
