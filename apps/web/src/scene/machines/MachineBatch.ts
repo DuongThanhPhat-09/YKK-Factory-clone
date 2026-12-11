@@ -90,4 +90,5 @@ export class MachineBatch {
   private readonly moving: { part: MovingPart; meshes: THREE.InstancedMesh[] }[];
   private readonly flows: FlowPath[];
   private readonly scroll: THREE.InstancedBufferAttribute;
+  private readonly ownGeometry: THREE.BufferGeometry[] = [];
 }
