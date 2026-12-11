@@ -305,4 +305,5 @@ export function ProductRoutes() {
     const ids = chosen ? [chosen] : PRODUCT_IDS;
     return [...new Set(ids.flatMap((id) => routeDepartments(data?.find((r) => r.id === id) ?? EMPTY)))];
   }, [data, chosen]);
+  const marked = useMemo(() => (chosen ? new Set(order) : null), [chosen, order]);
 }
