@@ -26,3 +26,5 @@ export function doorToScene(d: DoorDef, out: number, y: number, along: number): 
 
 /** Half the depth of the doorway that the traffic coordinator reserves, either side of the wall plane. */
 export const DOORWAY_R = 0.25;
+/** Where the leaves run, metres out of the wall plane: just inside it, within the reserved doorway. */
+export const DOOR_LEAF_PLANE = -0.14;
