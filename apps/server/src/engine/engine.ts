@@ -1167,4 +1167,16 @@ export class SimulationEngine {
     }
     return undefined;
   }
+
+  /** Unshipped demand beyond the pallet currently being accumulated. */
+  backlog(): number {
+    let n = 0;
+    for (const w of WAREHOUSES) {
+      for (const item of w.items) {
+        if (item.sink.kind === 'shipping')
+          n += Math.max(0, this.state.owed[item.sink.productId]! - item.palletQty);
+      }
+    }
+    return n;
+  }
 }
