@@ -1103,6 +1103,7 @@ export class Fleet {
         // Detected when it reaches the zone; if it was planned from inside it, when it was planned. Never after it
         // got to the doorway: a way that goes on from an earlier one may have reached it before it was planned.
         const sense = zone >= s0 ? timesAt(knots, zone)[0] : Math.min(step.since ?? step.t0, enter);
+        const beyond = after + DOOR_SENSE_M;
         out.push({
           door: d,
           sense: Math.min(sense, enter),
