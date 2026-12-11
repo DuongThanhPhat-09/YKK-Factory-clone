@@ -61,3 +61,9 @@ const region = (label: string) => host.querySelector<HTMLElement>(`[aria-label="
 const click = (e: Element) => act(() => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
 const press = (key: string, on: EventTarget = window) =>
   act(() => on.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })));
+async function waitFor(done: () => boolean): Promise<void> {
+  for (let i = 0; !done(); i++) {
+    if (i > 200) throw new Error(`Not shown: ${host.textContent?.slice(0, 300)}`);
+    await settle();
+  }
+}
