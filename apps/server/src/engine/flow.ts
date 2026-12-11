@@ -525,5 +525,19 @@ export class FlowLedger {
 
   private send(batch: BatchRt, from: string, to: string): TransportRt {
     const { mode, minutes } = transportPlan(from, to);
+    const tr: TransportRt = {
+      id: `TR-${String(this.f.seq.transport++).padStart(6, '0')}`,
+      batch: batch.id,
+      from,
+      to,
+      mode,
+      total: minutes,
+      left: minutes,
+      held: false,
+      started: this.s.t,
+      trips: newTrips({ mode }, batch.mat, batch.qty),
+      note: null,
+      retry: null,
+    };
   }
 }
