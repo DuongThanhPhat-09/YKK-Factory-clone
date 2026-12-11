@@ -245,4 +245,13 @@ export function roofParts(b: BuildingDef): Part[] {
         k.box('metal', '#9aa5b1', [2.05, 0.06, 0.06], [x, 0.82, z - len / 2 + i * 1.5]);
     });
   };
+  if (b.id === 'F1') {
+    for (const x of [-18, -6]) hvac(x, -8);
+    hvac(-12, 3);
+    for (const i of range(5)) skylight(8 + i * 4, 1, 9);
+    for (const x of [-22, -20]) {
+      k.cyl('metal', '#aeb9c4', 0.45, 5, [x, 2.8, 9], 'y', 20);
+      k.cone('metal', '#9aa5b1', 0.2, 0.6, 0.35, [x, 5.5, 9], 20);
+    }
+  }
 }
