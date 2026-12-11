@@ -950,5 +950,6 @@ export class SimulationEngine {
     if (task.status !== 'SCHEDULED') throw new SimulationError('Task is already in progress', 409);
     const m = this.machine(task.machineId);
     if (m.status === 'MAINTENANCE') throw new SimulationError('Machine is already under maintenance', 409);
+    const def = this.def(task.machineId);
   }
 }
