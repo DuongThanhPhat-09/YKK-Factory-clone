@@ -16,3 +16,4 @@ import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 
 const W = 138;
+const H = 64;
