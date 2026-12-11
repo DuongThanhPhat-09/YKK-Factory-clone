@@ -404,5 +404,26 @@ export class SimulationEngine {
     const s = this.state;
     const rt = s.warehouses[w.id]!;
     const m = this.machine(w.machineId);
+
+    for (const item of w.items) {
+      if (item.source.kind !== 'supplier') continue;
+      const blocked = s.mods.some((x) => x.kind === 'noSupply' && x.itemId === item.id);
+      const onOrder = rt.arrivals.filter((a) => a.itemId === item.id).reduce((n, a) => n + a.pallets, 0);
+      const have = palletCount(rt, item.id) + (rt.receiving[item.id] ?? 0) + onOrder;
+      if (!blocked && have <= item.source.reorderAt) {
+        rt.arrivals.push({
+          itemId: item.id,
+          at: s.t + item.source.leadMin,
+          pallets: item.source.orderUpTo - have,
+        });
+      }
+      for (const a of rt.arrivals) {
+        if (a.itemId === item.id && a.at <= s.t && !blocked) {
+          rt.receiving[item.id] = (rt.receiving[item.id] ?? 0) + a.pallets;
+          for (let i = 0; i < a.pallets; i++) this.flow.receive(w.machineId, item);
+          a.pallets = 0;
+        }
+      }
+    }
   }
 }
