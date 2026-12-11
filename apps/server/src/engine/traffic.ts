@@ -129,5 +129,11 @@ export class Timetable {
   /** Forgets what is over. */
   tidy(now: number): void {
     const over = (h: Held) => h.to < now;
+    for (const [v, list] of this.held)
+      if (list.some(over))
+        this.held.set(
+          v,
+          list.filter((h) => !over(h)),
+        );
   }
 }
