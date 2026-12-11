@@ -506,4 +506,17 @@ describe('failure, buffers and recovery', () => {
     expect(e.machine('DYE-01').status).not.toBe('IDLE');
     checkInvariants(e);
   });
+
+  it('copes with several failures at once', () => {
+    const e = fresh();
+    const ids = ['WVG-01', 'DYE-02', 'ASRS-02', 'FIN-01', 'SLD-ASSY-01', 'VMD-01'];
+    for (const id of ids) if (e.machine(id).status !== 'FAULT') e.failMachine(id);
+    e.runFor(180);
+    checkInvariants(e);
+    for (const id of ids) expect(e.machine(id).status).toBe('FAULT');
+    for (const id of ids) e.recoverMachine(id);
+    e.runFor(120);
+    checkInvariants(e);
+    expect(flowLive(e).stats.throughput).toBeGreaterThan(0);
+  });
 });
