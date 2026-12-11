@@ -75,3 +75,13 @@ export function along(path: readonly Point3[], s: number, out: Spot): Spot {
   out.heading = Math.atan2(b[2] - a[2], b[0] - a[0]);
   return out;
 }
+
+/** A part of a path. */
+export function stretch(path: readonly Point3[], s0: number, s1: number): Point3[] {
+  const cum = measure(path);
+  const end = (s: number): Point3 => {
+    const p = along(path, s, newSpot());
+    return [p.x, p.y, p.z];
+  };
+  return [end(s0), ...path.filter((_, i) => cum[i]! > s0 + 0.01 && cum[i]! < s1 - 0.01), end(s1)];
+}
