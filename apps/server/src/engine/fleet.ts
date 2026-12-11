@@ -1299,6 +1299,7 @@ export class Fleet {
       }
       this.giveUp(v);
       this.commit(v, found);
+      if (blocked) v.blocked = blocked;
     };
   }
 }
