@@ -118,4 +118,5 @@ function doorsIn(a: Area): number {
     if (Math.max(a.z0, a.z1) < w.z0 - r || Math.min(a.z0, a.z1) > w.z1 + r) continue;
     if (touches(w, a)) bits |= 1 << i;
   }
+  return bits;
 }
