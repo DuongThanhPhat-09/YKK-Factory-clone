@@ -44,3 +44,11 @@ function Delta({ base, value, better }: { base: number; value: number; better: '
     </span>
   );
 }
+
+function Results({ r }: { r: ScenarioResult }) {
+  const series = r.baseline.series.map((p, i) => ({
+    t: p.t,
+    baseline: p.packed,
+    scenario: r.scenario.series[i]?.packed ?? 0,
+  }));
+}
