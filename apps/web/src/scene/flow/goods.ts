@@ -21,4 +21,12 @@ const crate = (b: Builder, color: string, h: number = H) => {
 /** Small loose pieces heaped in a crate. */
 const heap = (b: Builder, color: string) => {
   b.box('metal', color, [L - 0.06, 0.03, W - 0.06], [0, H - 0.1, 0]);
+  for (const i of range(10))
+    b.box(
+      'metal',
+      color,
+      [0.06, 0.035, 0.08],
+      [-0.2 + (i % 5) * 0.1, H - 0.075 + ((i * 7) % 3) * 0.008, i < 5 ? -0.08 : 0.08],
+      [0, i * 1.3, (i % 3) * 0.2],
+    );
 };
