@@ -289,3 +289,17 @@ export interface Insight {
   possibleCause: string;
   suggestion: string;
 }
+
+export interface ScenarioResultSide {
+  packed: number;
+  shipped: number;
+  backlog: number;
+  oee: number;
+  availability: number;
+  quality: number;
+  downtimeMin: number;
+  energyKwh: number;
+  alarms: number;
+  departments: Record<string, number>;
+  series: { t: number; packed: number }[];
+}
