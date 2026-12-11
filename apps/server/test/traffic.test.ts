@@ -534,4 +534,23 @@ describe('who carries what', () => {
     expect(compared).toBeGreaterThan(50);
     expect(urgent).toBeGreaterThan(0);
   });
+
+  it('is given to a vehicle of the right kind, and to one that is near', () => {
+    const e = fresh();
+    let given = 0;
+    let far = 0;
+    for (let i = 0; i < 200; i++) {
+      const was = new Map(flow(e).vehicles.map((v) => [v.id, v.trip?.tr]));
+      e.step();
+      for (const v of flow(e).vehicles) {
+        if (!v.trip || was.get(v.id) === v.trip.tr) continue;
+        const tr = flow(e).transports.find((t) => t.id === v.trip!.tr)!;
+        const at = toWorld(stopPlace(tr.from, 'out', e.state.layout));
+        given++;
+        if (Math.hypot(v.pos[0] - at[0], v.pos[2] - at[2]) > 80) far++;
+      }
+    }
+    expect(given).toBeGreaterThan(50);
+    expect(far / given).toBeLessThan(0.15);
+  });
 });
