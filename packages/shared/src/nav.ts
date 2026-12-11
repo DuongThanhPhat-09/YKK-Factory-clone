@@ -1100,3 +1100,7 @@ const localRounds = (floorId: string, list: RouteOptions['avoid'] = []): Round[]
     .filter((o) => o.level === levelOf(floorId))
     .map((o) => ({ x: o.x - b.position[0], z: o.z - b.position[1], r: o.r }));
 };
+
+function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, options: RouteOptions): Route {
+  const legs: RouteLeg[] = [];
+}
