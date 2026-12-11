@@ -341,6 +341,7 @@ function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
     },
     [geometry, lamp],
   );
+  useFrame(({ clock }) => {
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
     const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
