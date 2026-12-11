@@ -426,4 +426,6 @@ export interface VehicleLive {
   product: ProductId | null;
   /** Size of its load, once it is being loaded. */
   containers: number;
+  /** Containers on board. Not whole while one is being handed over. */
+  aboard: number;
 }
