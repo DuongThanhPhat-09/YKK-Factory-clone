@@ -154,4 +154,25 @@ function Still() {
 /** Boxes round the vehicles as drawn: orange, or red where the ground check objects. */
 function Vehicles() {
   const ref = useRef<THREE.LineSegments>(null);
+  useFrame(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const l = new Lines();
+    const { live, placements } = useLive.getState();
+    for (const v of live?.flow.vehicles ?? []) {
+      const m = motions.get(v.id);
+      if (!m) continue;
+      const [len, width, height] = VEHICLES[v.type].size;
+      const matrix = new THREE.Matrix4().makeRotationY(-m.heading).setPosition(m.x, m.y, m.z);
+      const bad = v.status === 'BLOCKED' || checkPoint([m.x, m.y, m.z], placements) === 'off the floor';
+      l.box(
+        [-len / 2, 0, -width / 2],
+        [len / 2, height, width / 2],
+        matrix,
+        bad ? '#ff4040' : LAYERS.vehicles.color,
+      );
+    }
+    mesh.geometry.dispose();
+    mesh.geometry = l.geometry();
+  });
 }
