@@ -99,6 +99,8 @@ function structuralFrame(b: Builder, d: DoorDef): void {
 /** What the leaves run in: a top rail and floor guides beside the opening, upright guides, or the bent tracks. */
 function guideRails(b: Builder, d: DoorDef): void {
   const H = d.height;
+  if (d.kind === 'SLIDING') {
+    const reach = SLIDE_TRAVEL + SLIDE_LEAF + 0.2;
     b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
     for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
     // photo eyes, inside and out, and their brackets
