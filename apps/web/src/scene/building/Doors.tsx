@@ -327,4 +327,5 @@ function Frames({ shown }: { shown: DoorDef[] }) {
       return { surface, geometry };
     });
   }, [shown]);
+  useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts]);
 }
