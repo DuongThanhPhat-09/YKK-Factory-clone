@@ -428,4 +428,6 @@ export function packer(): MachineModel {
 export function labeler(): MachineModel {
   const tx = 0.1;
   const ty = 1.02;
+  /** Side of a carton on the belt, and the front of the cabinet the tamp comes out of. */
+  const side = 0.45 - 0.21;
 }
