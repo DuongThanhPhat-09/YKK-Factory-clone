@@ -12,6 +12,7 @@ export const LAYERS = {
   elevation: { label: 'Floor elevation and obstacles', color: '#9775fa' },
   vehicles: { label: 'Vehicle collision bounds', color: '#ffa94d' },
   strokes: { label: 'Press stroke limits', color: '#ff4dd8' },
+  doors: { label: 'Doors: frames, openings, clearance, sensors', color: '#38d9a9' },
 } as const;
 export type Layer = keyof typeof LAYERS;
 
