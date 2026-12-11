@@ -210,6 +210,7 @@ function Doors() {
     const l = new Lines();
     DOORS.forEach((d, i) => {
       const m = new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]).setPosition(d.x, FLOOR_Y, d.z);
+      const at = (q: V3): V3 => new THREE.Vector3(...q).applyMatrix4(m).toArray();
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
