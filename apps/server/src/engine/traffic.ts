@@ -84,3 +84,12 @@ export function touches(a: Omit<Slot, 'from' | 'to'>, b: Omit<Slot, 'from' | 'to
     side(b.x0, b.z0, b.x1, b.z1, a.x0, a.z0) * side(b.x0, b.z0, b.x1, b.z1, a.x1, a.z1) < 0
   );
 }
+
+/**
+ * Who is where, and when. A vehicle sets off only once it holds all the floor it will need, for as long as it will need
+ * it, up to its parking bay. So vehicles neither touch nor wait for each other in a ring. Kept in a grid: only what is
+ * nearby is compared.
+ */
+export class Timetable {
+  private readonly cells: Held[][] = [];
+}
