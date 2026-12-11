@@ -1301,5 +1301,6 @@ export class Fleet {
       this.commit(v, found);
       if (blocked) v.blocked = blocked;
     };
+    return { steps: found, make };
   }
 }
