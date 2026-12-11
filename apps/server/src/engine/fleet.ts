@@ -731,5 +731,17 @@ export class Fleet {
   private tasks(v: VehicleRt, tr: TransportRt, loaded: boolean): Task[] {
     const source = stopPlace(tr.from, 'out', this.s.layout);
     const dest = stopPlace(tr.to, 'in', this.s.layout);
+    return [
+      ...(loaded
+        ? []
+        : ([
+            { kind: 'go', to: source, goal: 'SOURCE' },
+            { kind: 'work', what: 'LOAD', tr: tr.id, goal: 'SOURCE' },
+          ] as const)),
+      { kind: 'go', to: dest, goal: 'DEST' },
+      { kind: 'work', what: 'UNLOAD', tr: tr.id, goal: 'DEST' },
+      { kind: 'stay', min: DWELL_MIN, goal: 'HOME' },
+      ...this.homeTasks(v),
+    ];
   }
 }
