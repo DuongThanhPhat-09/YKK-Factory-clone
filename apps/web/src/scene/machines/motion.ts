@@ -9,3 +9,8 @@ import type { V3 } from '../kit';
 export const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
 /** Position inside a cycle. */
 export const phaseOf = (cycles: number): number => cycles - Math.floor(cycles);
+/** Starts and ends at rest. */
+export const ease = (v: number): number => {
+  const t = clamp01(v);
+  return t * t * (3 - 2 * t);
+};
