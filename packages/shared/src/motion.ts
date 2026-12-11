@@ -16,3 +16,4 @@ export interface Spot {
   /** Direction of the path here. */
   heading: number;
 }
+export const newSpot = (): Spot => ({ x: 0, y: 0, z: 0, heading: 0 });
