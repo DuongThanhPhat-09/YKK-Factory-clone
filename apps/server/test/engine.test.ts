@@ -122,4 +122,18 @@ describe('failure and recovery', () => {
     const closed = [...ev.downtime.values()].find((d) => d.machineId === 'WVG-01')!;
     expect(closed.endMinute! - closed.startMinute).toBeCloseTo(10);
   });
+
+  it('a stage-wide stop starves the next stage, which restarts after recovery', () => {
+    const e = fresh();
+    const dryers = ['DRY-01', 'DRY-02'];
+    for (const id of dryers) e.failMachine(id);
+    e.runFor(25);
+    expect(e.machine('DIN-01').status).toBe('IDLE');
+    expect(e.machine('DIN-01').reason).toContain('Dried tape');
+    expect(alarmsFor(e, 'DIN-01').some((a) => a.code === 'MAT-SHORT')).toBe(true);
+    for (const id of dryers) e.recoverMachine(id);
+    e.runFor(15);
+    expect(e.machine('DIN-01').status).not.toBe('IDLE');
+    expect(alarmsFor(e, 'DIN-01').some((a) => a.code === 'MAT-SHORT')).toBe(false);
+  });
 });
