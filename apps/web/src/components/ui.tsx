@@ -325,3 +325,17 @@ export function Switch({
     </button>
   );
 }
+
+/** An explanation for those who want one. */
+export function Hint({ children, side = 'bottom' }: { children: string; side?: Side }) {
+  return (
+    <span className="has-tip relative inline-flex">
+      <button type="button" aria-label={children} className="rounded-full p-0.5 text-ink-3 hover:text-ink">
+        <InfoIcon size={14} aria-hidden />
+      </button>
+      <span aria-hidden className={`tip tip-wide tip-${side}`}>
+        {children}
+      </span>
+    </span>
+  );
+}
