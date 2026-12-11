@@ -115,3 +115,7 @@ function FlowPath({ d, color, active }: { d: string; color: string; active: bool
     </>
   );
 }
+
+function Diagram({ route }: { route: ProductRouteDto }) {
+  const running = useLive((s) => s.live?.running ?? false);
+}
