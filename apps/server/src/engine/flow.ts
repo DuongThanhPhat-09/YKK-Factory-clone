@@ -469,5 +469,11 @@ export class FlowLedger {
     out.qty = good;
     out.qty0 = good;
     out.rejected = rejected;
+    this.log('PROCESS_COMPLETED', {
+      machineId: def.id,
+      batch: out,
+      qty: job.qty,
+      related: job.inputs.map((i) => i.batch),
+    });
   }
 }
