@@ -38,3 +38,4 @@ const num = (
   default: def,
 });
 const duration = (def: number) => num('durationMin', 'Disruption length', 15, 480, 15, 'min', def);
+const horizon = num('horizonMin', 'Simulation horizon', 120, 1440, 60, 'min', 480);
