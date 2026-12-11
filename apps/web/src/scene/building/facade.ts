@@ -41,4 +41,5 @@ function windows(
 /** Facade of one storey, with y = 0 at the bottom of that storey. */
 export function storeyParts(b: BuildingDef, level: number): Part[] {
   const k = new Builder();
+  const { width: w, depth: d, floorHeight: h } = b;
 }
