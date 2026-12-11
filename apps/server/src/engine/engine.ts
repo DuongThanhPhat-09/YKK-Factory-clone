@@ -746,5 +746,6 @@ export class SimulationEngine {
     m.fault = mode;
     m.until = until;
     m.scenarioFault = scenario;
+    m.health = Math.max(20, m.health - 3);
   }
 }
