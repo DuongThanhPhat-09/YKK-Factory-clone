@@ -485,3 +485,5 @@ function WarehouseSummary({ id }: { id: string }) {
     </>
   );
 }
+
+const HEADLINE: Record<string, string> = { F1: 'SLD', F2: 'DYE', F3: 'PCK' };
