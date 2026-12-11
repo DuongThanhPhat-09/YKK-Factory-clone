@@ -452,3 +452,6 @@ const ROWS: Row[] = [
   ['VCH-01', 'Vislon Chain Processing 01', 'chainAssembly', 'vis-chain', 'VIS', 'L-VIS-1', 24.6, 'm', 22.5, -6.5],
   ['VIN-01', 'Vislon Chain Inspection 01', 'inspection', 'vis-insp', 'VIS', 'L-VIS-1', 25, 'm', 22.5, 2],
 ];
+
+/** Share of ideal rate planned as the production target. */
+export const TARGET_FACTOR = 0.85;
