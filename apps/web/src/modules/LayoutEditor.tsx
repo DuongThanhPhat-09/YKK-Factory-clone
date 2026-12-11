@@ -20,3 +20,4 @@ import { useUi } from '../store/ui';
 const FLOORS = BUILDINGS.flatMap((b) =>
   b.floors.map((f) => ({ ...f, label: b.floors.length > 1 ? `${b.name}, ${f.name}` : b.name })),
 );
+const SNAP = 0.5;
