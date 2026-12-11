@@ -2029,5 +2029,6 @@ export class Fleet {
     if ((f as Partial<typeof f>).clock !== undefined) return;
     f.clock = 0;
     f.jam = {};
+    const trips = new Map(f.vehicles.map((v) => [v.id, v.trip]));
   }
 }
