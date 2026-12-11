@@ -162,4 +162,5 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       }
     }
   }
+  const starved = new Map<string, MachineDef[]>();
 }
