@@ -992,6 +992,7 @@ export class Fleet {
   // ---------------------------------------------------------------- doors
 
   private get doors(): DoorRt[] {
+    const list = (this.s.flow.doors ??= newDoors());
     return (this.s.flow.doors ??= newDoors());
   }
 
