@@ -84,3 +84,10 @@ export function batchDto(b: BatchFields): BatchDto {
 
 /** Minutes covered by the rolling in/out counters of the buffers. */
 const ioMinutes = (e: SimulationEngine, win: Io[]) => win.length * BUCKET_MIN + (e.state.t % BUCKET_MIN);
+
+export function rates(
+  e: SimulationEngine,
+  buffer: string,
+): { inRate: number; outRate: number; minutes: number } {
+  const io = e.flow.f.io[buffer]!;
+}
