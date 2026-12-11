@@ -134,5 +134,6 @@ export class CraneClock {
       if (!(this.at <= this.target && this.target - this.at < 4)) this.at = this.target;
       this.rate = (this.target - this.at) / STEP;
     }
+    if (running && this.at < this.target) this.at = Math.min(this.target, this.at + this.rate * dt);
   }
 }
