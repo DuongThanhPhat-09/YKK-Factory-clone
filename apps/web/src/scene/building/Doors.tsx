@@ -277,7 +277,7 @@ export function openOf(index: number, id: string): number {
 
 /** The leaves, slats or sections of one door, moved from their rest pose by the travel only. */
 function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
-  const beacons = useMemo(() => BEACONS(d.height), [d]);
+  const parts = useMemo(() => panelParts(d), [d]);
   useEffect(
     () => () => {
       [parts.leaf, parts.slat, parts.section].flat().forEach((p) => p.geometry.dispose());
