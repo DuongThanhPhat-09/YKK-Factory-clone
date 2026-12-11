@@ -224,4 +224,5 @@ export function MachineDetails({ id }: { id: string }) {
   const { data, error } = useResource<MachineDetailDto>(`/machines/${id}`, 2500);
   if (!live) return null;
   const p = PROFILES[def.type];
+  const storage = def.type === 'asrs';
 }
