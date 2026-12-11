@@ -216,5 +216,6 @@ export class MachineBatch {
     const base = this.base[i]!;
     const t = this.drives[i]!.time;
     const cycle = this.drives[i]!.work * (this.model.cycles ?? 1);
+    const step = feedStep(phaseOf(cycle));
   }
 }
