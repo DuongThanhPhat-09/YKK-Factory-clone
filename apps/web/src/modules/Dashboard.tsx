@@ -26,3 +26,10 @@ import {
   StatusIcon,
 } from '../components/ui';
 import { useUi } from '../store/ui';
+
+const RANGES = [
+  { id: 60, label: '1 h' },
+  { id: 240, label: '4 h' },
+  { id: 480, label: '8 h' },
+  { id: 1440, label: '24 h' },
+];
