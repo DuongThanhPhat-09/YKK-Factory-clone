@@ -218,3 +218,5 @@ describe('door faults, interlock and sensors', () => {
       for (let i = 0; i < 20; i++) {
         e.step();
         expect(door().state).toBe('FAULT');
+        // Leaves only move to open: a failed door never closes on anybody.
+        expect(door().open).toBeGreaterThanOrEqual(was);
