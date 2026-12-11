@@ -13,4 +13,12 @@ function More({ section, on }: { section: SectionDef; on: boolean }) {
   const module = useUi((s) => s.module);
   const setModule = useUi((s) => s.setModule);
   const alarms = useLive((s) => s.live?.alarms.filter((a) => a.status === 'ACTIVE').length ?? 0);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
 }
