@@ -185,3 +185,5 @@ describe('door leaves', () => {
       expect(poses).toHaveLength(SECTIONS);
       for (let i = 0; i < SECTIONS; i++) {
         const a = poses[i]!;
+        // Top hinge of a section, from its bottom hinge, its tilt and its height.
+        const top = [a.x - Math.sin(a.tilt) * ph, a.y + Math.cos(a.tilt) * ph];
