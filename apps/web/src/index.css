@@ -123,3 +123,13 @@ textarea {
   top: 50%;
   translate: 0 -50%;
 }
+
+@utility field {
+  background: #0b1220;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--color-ink);
+}
+
+.recharts-surface:focus,
