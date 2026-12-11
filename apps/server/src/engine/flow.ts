@@ -205,4 +205,10 @@ export class FlowLedger {
     Object.assign(batch, patch, { status });
     this.touch(batch);
   }
+
+  /** Ends a batch. Its record stays in the database, at the place where it was last seen. */
+  private retire(batch: BatchRt, status: 'COMPLETED' | 'REJECTED' = 'COMPLETED'): void {
+    this.move(batch, status, { dest: null });
+    delete this.f.batches[batch.id];
+  }
 }
