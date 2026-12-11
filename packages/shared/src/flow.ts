@@ -729,3 +729,13 @@ export interface TraceLink {
   childId: string;
   quantity: number;
 }
+
+export interface QualityDto {
+  batchId: string;
+  machineId: string;
+  simMinute: number;
+  inspected: number;
+  good: number;
+  rejected: number;
+  defectRate: number;
+}
