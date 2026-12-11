@@ -326,4 +326,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('PEL-F1', 'Jam / blockage', 'Pellet conveying line blocked')],
     warning: w('PEL-W', 'temperature', 'Pellet dryer temperature high'),
   },
+  molding: {
+    label: 'Element Molding Machine', size: [6.6, 2.8, 3], temp: [88, 106], vib: [2.2, 4.4], power: [6, 32], rel: [1400, 17], defect: 0.008,
+    faults: [f('MLD-F1', 'Thermal', 'Molding machine heater zone fault'), f('MLD-F2', 'Mechanical', 'Molding machine clamp fault')],
+    warning: w('MLD-W', 'temperature', 'Molding zone temperature high'),
+  },
 };
