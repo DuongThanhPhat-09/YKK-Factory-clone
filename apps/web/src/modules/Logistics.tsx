@@ -217,4 +217,46 @@ export default function Logistics() {
   const lifts = useLive((s) => s.live?.flow.lifts);
   if (!l || !lifts) return <Page title="Logistics" />;
   const use = lifts.reduce((n, x) => n + x.use, 0) / Math.max(1, LIFTS.length);
+  return (
+    <Page title="Logistics">
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <Figure
+          icon={Truck}
+          label="Active vehicles"
+          value={num(l.active)}
+          unit={`/ ${l.vehicles}`}
+          tone="text-emerald-400"
+        />
+        <Figure icon={CirclePause} label="Waiting" value={num(l.waiting)} tone="text-yellow-400" />
+        <Figure
+          icon={OctagonX}
+          label="Blocked"
+          value={num(l.blocked)}
+          tone={l.blocked > 0 ? 'text-red-400' : 'text-ink-3'}
+        />
+        <Figure
+          icon={Package}
+          label={l.urgent > 0 ? `Deliveries · ${l.urgent} urgent` : 'Deliveries'}
+          value={num(l.deliveries)}
+        />
+        <Figure icon={ArrowUpDown} label="Lift use" value={pct(use, 0)} />
+      </div>
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <Traffic floors={l.floors} />
+        </div>
+        <Card title="Lifts">
+          <div className="space-y-5">
+            {lifts.map((x) => (
+              <Lift key={x.buildingId} l={x} />
+            ))}
+          </div>
+        </Card>
+        <div className="xl:col-span-2">
+          <Deliveries />
+        </div>
+        <Stations s={l.stations} />
+      </div>
+    </Page>
+  );
 }
