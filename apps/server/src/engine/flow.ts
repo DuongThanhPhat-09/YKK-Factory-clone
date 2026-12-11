@@ -624,4 +624,9 @@ export class FlowLedger {
     this.move(batch, 'WAITING', { at: tr.to, dest: null });
     this.store(batch.buf!, batch);
   }
+
+  /** Sends the shipping truck off when it is full. Returns the quantity that left. */
+  dispatchTruck(): number {
+    const truck = this.f.truck;
+  }
 }
