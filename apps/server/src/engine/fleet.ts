@@ -450,5 +450,6 @@ export class Fleet {
    */
   private startFor(v: VehicleRt, atOnce = false, now = this.clock): Start {
     const b = this.bodies.get(v.id)!;
+    const k = v.steps.findIndex((x) => x.t0 <= now && x.t1 > now + 1e-9);
   }
 }
