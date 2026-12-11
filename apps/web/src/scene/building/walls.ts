@@ -9,3 +9,18 @@ export const STOREY_BASE = 0.2;
 export interface Notch {
   at: number;
   half: number;
+  top: number;
+}
+
+/**
+ * A flat wall `len` long and `h` high, in the XY plane, from y = 0 up, facing +z, with doorways cut up from its foot.
+ * A real opening: the wall has no face across it. The texture repeats every `tile` metres along the wall and once up
+ * it, the same on every wall whatever its length.
+ */
+export function wallGeometry(
+  len: number,
+  h: number,
+  notches: readonly Notch[],
+  tile: number,
+): THREE.BufferGeometry {
+  const half = len / 2;
