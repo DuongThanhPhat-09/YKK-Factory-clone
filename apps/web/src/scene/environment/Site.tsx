@@ -324,4 +324,24 @@ function Trees() {
   const trunks = useRef<THREE.InstancedMesh>(null);
   const crowns = useRef<THREE.InstancedMesh>(null);
   const crown = useMemo(() => crownGeometry(1), []);
+  useEffect(() => {
+    const o = new THREE.Object3D();
+    const r = seeded(9);
+    const col = new THREE.Color();
+    trees.forEach(([x, z, s], i) => {
+      o.rotation.set(0, i, 0);
+      o.position.set(x, 1.1 * s, z);
+      o.scale.set(s, s, s);
+      o.updateMatrix();
+      trunks.current!.setMatrixAt(i, o.matrix);
+      o.position.y = 3.3 * s;
+      o.scale.set(s, s * (1.15 + r() * 0.35), s);
+      o.updateMatrix();
+      crowns.current!.setMatrixAt(i, o.matrix);
+      crowns.current!.setColorAt(i, col.setHSL(0.26 + r() * 0.06, 0.42, 0.11 + r() * 0.05));
+    });
+    trunks.current!.instanceMatrix.needsUpdate = true;
+    crowns.current!.instanceMatrix.needsUpdate = true;
+    if (crowns.current!.instanceColor) crowns.current!.instanceColor.needsUpdate = true;
+  }, []);
 }
