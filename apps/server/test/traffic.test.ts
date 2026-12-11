@@ -38,3 +38,5 @@ const line = (x0: number, z0: number, x1: number, z1: number): [number, number][
   return Array.from({ length: n + 1 }, (_, i) => [x0 + ((x1 - x0) * i) / n, z0 + ((z1 - z0) * i) / n]);
 };
 type Times = { arrive: number[]; leave: number[] };
+const slots = (poses: Pose[], t: Times): Slot[] =>
+  poses.map((p, i) => ({ ...p.areas[0]!, from: t.arrive[i]! - STEP_MIN, to: t.leave[i]! + STEP_MIN }));
