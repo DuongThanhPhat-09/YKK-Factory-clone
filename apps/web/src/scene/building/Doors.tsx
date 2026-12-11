@@ -362,11 +362,7 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
     if (e.delta < 6) selectDoor(d.id);
   };
   return (
-    <group position={[d.x, 0, d.z]} rotation={[0, ROTATION[d.side], 0]}>
-      {d.kind === 'SLIDING' &&
-        [-1, 1].map((s, i) => (
-          <group
-            key={s}
+    <group position={[d.x, FLOOR_Y, d.z]} rotation={[0, DOOR_ROTATION[d.side], 0]} name={`door-${d.id}`}>
             ref={(x) => {
               leaves.current[i] = x;
             }}
