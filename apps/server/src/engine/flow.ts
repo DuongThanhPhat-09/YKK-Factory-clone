@@ -244,5 +244,6 @@ export class FlowLedger {
       note: x.note ?? null,
     };
     this.f.recent.unshift(e);
+    if (this.f.recent.length > RECENT_EVENTS) this.f.recent.length = RECENT_EVENTS;
   }
 }
