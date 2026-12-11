@@ -116,4 +116,5 @@ function Frame({
 
 function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
+  const live = useLive((s) => s.live?.machines[id]);
 }
