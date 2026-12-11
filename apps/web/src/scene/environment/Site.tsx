@@ -441,4 +441,9 @@ function DeliveryTruck() {
     ref.current.position.copy(p);
     ref.current.rotation.y = Math.atan2(-d.x, -d.z);
   });
+  return (
+    <group ref={ref}>
+      <Parts parts={parts} />
+    </group>
+  );
 }
