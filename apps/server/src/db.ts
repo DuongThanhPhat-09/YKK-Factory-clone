@@ -256,4 +256,5 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
     const key = `${l.parentId}>${l.childId}`;
     links.set(key, { ...l, quantity: l.quantity + (links.get(key)?.quantity ?? 0) });
   }
+  const list = [...links.values()];
 }
