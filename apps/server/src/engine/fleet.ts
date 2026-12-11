@@ -2020,4 +2020,11 @@ export class Fleet {
       return path.length > 0 ? [{ id: v.id, path }] : [];
     });
   }
+
+  // ---------------------------------------------------------------- older snapshots
+
+  /** Snapshots from before there were timetables: vehicles start from their bays, with what they had on board. */
+  adopt(): void {
+    const f = this.s.flow;
+  }
 }
