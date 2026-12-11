@@ -42,6 +42,7 @@ function spans(half: number, gaps: readonly [number, number][]): [number, number
   const out: [number, number][] = [];
   let from = -half;
   for (const [a, b] of [...gaps].sort((x, y) => x[0] - y[0])) {
+    if (a > from) out.push([from, Math.min(a, half)]);
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
