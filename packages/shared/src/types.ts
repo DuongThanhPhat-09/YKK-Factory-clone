@@ -103,3 +103,10 @@ export interface MachineDef {
   z: number;
   rotation: number;
 }
+
+export interface MachinePlacement {
+  machineId: string;
+  x: number;
+  z: number;
+  rotation: number;
+}
