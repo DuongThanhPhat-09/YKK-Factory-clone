@@ -139,4 +139,6 @@ function productionBalance(
 
   const outputRate = sumBy(making, (m) => safeDiv(e.window(m.id).good, windowMinutes(e, m.id)));
   const capacity = chainCapacity(e, departmentId, outputStage);
+  // Departments that share a stage share what follows it, in proportion to what they can make there.
+  const share = safeDiv(ownCapacity(e, departmentId, outputStage), stageCapacity(e, outputStage));
 }
