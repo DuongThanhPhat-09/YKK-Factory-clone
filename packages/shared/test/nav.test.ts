@@ -97,4 +97,19 @@ describe('vehicles and cargo', () => {
     expect(splitLoad(20, 8)).toEqual([8, 8, 4]);
     expect(() => splitLoad(1, 0)).toThrow();
   });
+
+  it('accelerates, cruises and brakes without going back or too fast', () => {
+    for (const length of [0.5, 3, 40])
+      for (const speed of [16, 30]) {
+        const total = driveMinutes(length, speed);
+        let last = 0;
+        for (let t = 0; t <= total; t += total / 200) {
+          const d = driveDistance(length, speed, t);
+          expect(d).toBeGreaterThanOrEqual(last - 1e-9);
+          expect(d - last).toBeLessThanOrEqual((speed * total) / 200 + 1e-6);
+          last = d;
+        }
+        expect(driveDistance(length, speed, total)).toBe(length);
+      }
+  });
 });
