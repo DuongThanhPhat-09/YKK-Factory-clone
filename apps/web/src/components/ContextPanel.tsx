@@ -246,4 +246,5 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
   const b = buildingById.get(building)!;
   const d = departmentId ? departmentById.get(departmentId)! : null;
   const entered = useUi((s) => s.entered);
+  const { enter, overview, setFloor } = useUi.getState();
 }
