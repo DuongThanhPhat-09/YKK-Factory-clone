@@ -197,3 +197,5 @@ export function dependencies(e: SimulationEngine): DependencyLive[] {
     };
   });
 }
+
+export const SHORTAGE_SOON_MIN = 15;
