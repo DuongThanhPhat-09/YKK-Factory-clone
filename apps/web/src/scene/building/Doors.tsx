@@ -177,3 +177,33 @@ function onTrack(p: number, H: number): { x: number; y: number; tilt: number } {
 }
 
 const ROTATION: Record<DoorDef['side'], number> = { east: 0, west: Math.PI, south: -Math.PI / 2 };
+
+/** Many copies of the same slat or section: one draw call per surface for all of them. */
+function Copies({
+  parts,
+  count,
+  meshes,
+}: {
+  parts: Part[];
+  count: number;
+  meshes: React.RefObject<THREE.InstancedMesh[]>;
+}) {
+  return (
+    <>
+      {parts.map((p, k) => (
+        <instancedMesh
+          key={p.surface}
+          ref={(m) => {
+            if (m) meshes.current[k] = m;
+          }}
+          args={[p.geometry, MATERIALS[p.surface], count]}
+          castShadow={castsShadow(p.surface)}
+          receiveShadow
+          raycast={noRaycast}
+          // Copies move far from where the geometry is: the bounds of one would hide them all.
+          frustumCulled={false}
+        />
+      ))}
+    </>
+  );
+}
