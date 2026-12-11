@@ -154,3 +154,5 @@ function toGround(dept: string, [x, y, z]: Point, level: number): Point[] {
   const [bx, bz] = buildingById.get(id)!.position;
   return [start, [lift.x + bx, y, z], [lift.x + bx, y, lift.z + bz], [lift.x + bx, to, lift.z + bz]];
 }
+
+const round = (n: number) => Math.round(n * 100) / 100;
