@@ -272,7 +272,7 @@ Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suita
 | `GET /buildings`, `/floors`, `/departments`, `/lines` | Parts of the structure |
 | `GET /machines`, `/machines/:id` | Machines with live state; one machine with its history |
 | `POST /machines/:id/actions` | `{ "action": "fail" \| "warn" \| "recover" \| "offline" }` |
-| `POST /doors/:id/actions` | `{ "action": "fault" \| "recover" }`, on the simulated door only. `409` if it is already in that state |
+| `POST /doors/:id/actions` | `{ "action": "fault" \| "recover", "fault"?: "MOTOR_FAILURE" \| "SENSOR_FAILURE" \| "DOOR_JAMMED" \| "POWER_FAILURE" }`, on the simulated door only (default `MOTOR_FAILURE`). `409` if it is already in that state |
 | `GET /analytics?type=&id=&range=` | Dashboard data. `range` is 30 to 2880 minutes |
 | `GET /oee?type=&id=` | Current OEE |
 | `GET /insights` | Current findings |
