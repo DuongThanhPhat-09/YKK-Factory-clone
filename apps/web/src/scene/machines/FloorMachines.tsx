@@ -17,3 +17,5 @@ import { machineModel, MODEL_OVERRIDES, type ModelType, variantOf } from './inde
 import { MachineBatch } from './MachineBatch';
 import { MachineFrame } from './MachineFrame';
 import { type Marked, StatusMarkers } from './StatusMarkers';
+
+export const LOD: Record<Quality, Lod> = { LOW: 0, MEDIUM: 1, HIGH: 2 };
