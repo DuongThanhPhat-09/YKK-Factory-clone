@@ -27,3 +27,15 @@ const emptyForm: Form = {
   autoStart: true,
   notes: '',
 };
+
+function Editor({
+  form,
+  setForm,
+  onSave,
+}: {
+  form: Form;
+  setForm: (f: Form | null) => void;
+  onSave: () => void;
+}) {
+  const set = (patch: Partial<Form>) => setForm({ ...form, ...patch });
+}
