@@ -94,3 +94,6 @@ export const LIFTS: LiftDef[] = [
 ];
 export const liftOf = (buildingId: BuildingId): LiftDef | undefined =>
   LIFTS.find((l) => l.buildingId === buildingId);
+
+/** The lane on which vehicles cross from building to building runs straight through the side doors. */
+export const LANE_Z = 11.2;
