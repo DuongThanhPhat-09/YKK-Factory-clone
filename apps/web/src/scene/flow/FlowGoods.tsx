@@ -191,4 +191,8 @@ class GoodsField {
     }
     p.put(matrix, tintOf(kind, batchId, product, tint));
   }
+
+  vehicle(type: VehicleType, m: Shown): THREE.Matrix4 {
+    pose(m.x, m.y, m.z, -m.heading, m.pitch);
+  }
 }
