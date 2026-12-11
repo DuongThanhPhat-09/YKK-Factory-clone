@@ -489,3 +489,49 @@ describe('lifts', () => {
     expect([...phases].sort()).toEqual(expect.arrayContaining(['BOARDING', 'IDLE', 'LEAVING', 'MOVING']));
   });
 });
+
+describe('who carries what', () => {
+  it('goes to the load that is nearest, counting urgency and age, and no load waits for ever', () => {
+    const e = fresh();
+    type Candidate = { v: VehicleRt; floorId: string; start: { at: Point3 } };
+    const fleet = e.flow.fleet as unknown as {
+      send(tr: TransportRt, idle: Candidate[]): void;
+      serves(v: VehicleRt, tr: TransportRt, source: unknown, floorId: string): boolean;
+      approach(c: Candidate, at: Point3): number;
+    };
+    const send = fleet.send.bind(fleet);
+    const cost = (tr: TransportRt, idle: Candidate[]) => {
+      const source = stopPlace(tr.from, 'out', e.state.layout);
+      const at = toWorld(source);
+      const near = Math.min(
+        ...idle.filter((c) => fleet.serves(c.v, tr, source, c.floorId)).map((c) => fleet.approach(c, at)),
+      );
+      return near - AGE_M * (e.state.t - tr.started) - (tr.urgent ? URGENT_M : 0);
+    };
+    let given: TransportRt[] = [];
+    let compared = 0;
+    let urgent = 0;
+    fleet.send = (tr, idle) => {
+      const mine = cost(tr, idle);
+      for (const other of flow(e).transports) {
+        if (other === tr || given.includes(other) || !other.trips.some((x) => x.state === 'WAITING'))
+          continue;
+        if (other.retry !== null && e.state.t < other.retry) continue;
+        compared++;
+        expect(mine, `${tr.id} before ${other.id}`).toBeLessThanOrEqual(cost(other, idle) + 1e-6);
+      }
+      if (tr.urgent) urgent++;
+      given.push(tr);
+      send(tr, idle);
+    };
+    for (let i = 0; i < 400; i++) {
+      given = [];
+      e.step();
+      for (const tr of flow(e).transports)
+        if (tr.trips.some((x) => x.state === 'WAITING'))
+          expect(e.state.t - tr.started, tr.id).toBeLessThan(45);
+    }
+    expect(compared).toBeGreaterThan(50);
+    expect(urgent).toBeGreaterThan(0);
+  });
+});
