@@ -276,3 +276,7 @@ const WOODS = (() => {
   }
   return out;
 })();
+
+function Woodland() {
+  const ref = useRef<THREE.InstancedMesh>(null);
+}
