@@ -86,4 +86,9 @@ export class Runtime {
   private loops = 0;
   private writes: Promise<void> = Promise.resolve();
   private listeners = new Set<(message: string) => void>();
+
+  constructor(
+    readonly db: Db,
+    private readonly log: (message: string, error?: unknown) => void = () => {},
+  ) {}
 }
