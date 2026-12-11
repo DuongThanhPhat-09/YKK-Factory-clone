@@ -206,4 +206,103 @@ export function finishing(): MachineModel {
     b.box('metal', '#e1e7ed', [0.46, 0.025, 0.035], [0, 0.008, 0]);
     if (slider) b.box('metal', '#d6b25a', [0.1, 0.05, 0.07], [0, 0.03, 0]);
   };
+  return {
+    beacon: [2.2, 2.65, -1.15],
+    cycles: 5,
+    fixed: build((b) => {
+      b.conveyor(-2.3, 2.3, 0.45, 0.95, 0.6);
+      b.body(PAINT.white, [3.4, 0.85, 1.0], [0, 0.5, -0.65], 0.06);
+      b.body('#2f6db0', [3.44, 0.08, 1.04], [0, 0.96, -0.65], 0.03);
+      // chain supply and ultrasonic cutter
+      for (const s of [-0.3, 0.3]) b.box('paint', PAINT.slate, [0.1, 1.1, 0.06], [-1.9, 1.5, 0.45 + s]);
+      b.ribbon(
+        'chain',
+        '#8a4168',
+        [
+          ...arcZ(bz, -1.9, 1.95, 0.3, PI * 0.5, 0, 5),
+          [-1.5, 1.25, bz],
+          [-1.36, 0.975, bz],
+          [-1.2, 0.962, bz],
+        ],
+        0.24,
+        'z',
+      );
+      b.body(PAINT.slate, [0.36, 1.0, 0.4], [-1.2, 1.5, -0.1], 0.04);
+      b.body(PAINT.slate, [0.36, 0.3, 0.75], [-1.2, 1.85, 0.3], 0.04);
+      b.box('metal', IRON, [0.1, 0.01, 0.34], [-1.2, 0.957, bz]);
+      // slider bowls and mounting stations
+      for (const x of heads) {
+        // arm over the belt, with the cylinder of the press head
+        b.body(PAINT.navy, [0.24, 0.2, 1.2], [x, 1.5, 0.0], 0.04);
+        b.cyl('paint', PAINT.slate, 0.1, 0.4, [x, 1.78, bz], 'y', 18);
+        b.cyl('metal', STEEL, 0.11, 0.03, [x, 1.985, bz], 'y', 18);
+        b.rod('metal', '#d6b25a', 0.025, [x, 1.72, -0.5], [x, 1.2, bz - 0.12], 8);
+        b.body(PAINT.navy, [0.55, 0.65, 0.5], [x, 1.3, -0.75], 0.05);
+        b.cone('metal', STEEL, 0.3, 0.22, 0.22, [x, 1.75, -0.8], 24);
+        b.ring('metal', CHROME, 0.3, 0.025, [x, 1.86, -0.8], [PI / 2, 0, 0]);
+      }
+      b.body(PAINT.slate, [0.44, 0.55, 0.5], [1.55, 1.3, -0.5], 0.05);
+      b.box('glow', '#e6f3ff', [0.3, 0.03, 0.3], [1.55, 1.28, 0.3]);
+      b.box('metal', IRON, [0.3, 0.08, 0.7], [1.55, 1.5, 0]);
+      b.guard(3.4, 1.25, 1.95, [0, 0, -0.18], 1.0);
+      b.panel(2.15, 1.1, 0.3);
+    }),
+    moving: [
+      moving([-1.9, 1.95, 0.45], { kind: 'spin', axis: 'z', speed: -1 }, (b) => {
+        b.reel('#8a4168', 0.29, 0.34, [0, 0, 0], 'z', '#7d8996');
+        b.cyl('metal', IRON, 0.04, 0.7, [0, 0, 0], 'z', 10);
+      }),
+      press([-1.2, 0.97, bz], { axis: 'y', stroke: -0.2, guide: 1.7 }, (b) => {
+        b.box('metal', CHROME, [0.04, 0.22, 0.3], [0, 0.11, 0]);
+        b.box('paint', PAINT.orange, [0.2, 0.16, 0.34], [0, 0.3, 0]);
+        b.cyl('metal', CHROME, 0.06, 0.44, [0, 0.6, 0], 'y', 14);
+      }),
+      press(
+        // the top of a slider on the belt
+        heads.map((x): V3 => [x, 1.012, bz]),
+        { axis: 'y', stroke: -0.2, guide: 1.4 },
+        (b) => {
+          b.box('dark', DARK, [0.14, 0.1, 0.14], [0, 0.05, 0]);
+          b.cyl('metal', CHROME, 0.045, 0.6, [0, 0.4, 0], 'y', 12);
+        },
+      ),
+      moving(
+        [
+          [-0.45, 1.84, -0.8],
+          [0.75, 1.84, -0.8],
+        ],
+        { kind: 'swing', axis: 'y', amp: 0.08, hz: 8 },
+        (b) => {
+          for (const i of range(10))
+            b.box(
+              'metal',
+              '#d6b25a',
+              [0.07, 0.05, 0.09],
+              [Math.cos(i * 2) * 0.17, 0, Math.sin(i * 2) * 0.17],
+              [0, i, 0],
+            );
+        },
+      ),
+    ],
+    flows: [
+      stepped(
+        [
+          [start, 0.957, bz],
+          [start + pitch, 0.957, bz],
+        ],
+        1,
+        (b) => zip(b, false),
+      ),
+      // five places, the last of them down the end of the belt
+      stepped(
+        [
+          [start + pitch, 0.957, bz],
+          [start + pitch * 5.5, 0.957, bz],
+          [start + pitch * 5.5 + 0.1, 0.674, bz],
+        ],
+        5,
+        (b) => zip(b, true),
+      ),
+    ],
+  };
 }
