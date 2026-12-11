@@ -639,4 +639,8 @@ export class SimulationEngine {
     this.flow.closeBucket();
     this.sample();
   }
+
+  private sample(): void {
+    this.events.samples.push(takeSample(this));
+  }
 }
