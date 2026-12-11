@@ -19,3 +19,7 @@ const MachineRow = memo(function MachineRow({ id, name }: { id: string; name: st
     </button>
   );
 });
+
+function DepartmentRow({ id }: { id: string }) {
+  const d = DEPARTMENTS.find((x) => x.id === id)!;
+}
