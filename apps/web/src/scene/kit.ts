@@ -518,5 +518,6 @@ export class Builder {
   valve(pos: V3, axis: Axis, actuated = false, r = 0.1): this {
     this.flange(pos, r, axis);
     this.cyl('paint', '#4b5765', r * 1.25, r * 2, pos, axis, 14);
+    const top: V3 = [pos[0], pos[1] + r * 3, pos[2]];
   }
 }
