@@ -290,5 +290,20 @@ export class Builder {
     const f = z + d / 2;
     this.box('dark', '#39424d', [w * 0.98, 0.1, d * 0.96], [x, 0.05, z]);
     this.body(color, [w, h - 0.1, d], [x, h / 2 + 0.05, z], 0.025);
+    this.fine(() => {
+      this.box('dark', '#77828f', [0.014, h * 0.86, 0.01], [x, h / 2 + 0.04, f + 0.004]);
+      for (const s of [-1, 1])
+        this.box('dark', '#2a313a', [0.03, 0.18, 0.03], [x + s * 0.07, h * 0.55, f + 0.012]);
+      for (const k of range(5))
+        this.box('dark', '#7f8a97', [w * 0.34, 0.018, 0.012], [x - w * 0.24, 0.28 + k * 0.05, f + 0.004]);
+      this.add(
+        'paint',
+        '#e3b21f',
+        new THREE.CircleGeometry(0.075, 3),
+        [x + w * 0.24, h * 0.78, f + 0.006],
+        [0, 0, Math.PI / 2],
+      );
+      this.box('paint', '#eef2f5', [0.2, 0.07, 0.01], [x - w * 0.24, h * 0.86, f + 0.006]);
+    });
   }
 }
