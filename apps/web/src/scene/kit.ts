@@ -432,5 +432,9 @@ export class Builder {
       for (const z of [-1, 1]) this.box('metal', frame, [w, t, t], [cx, y, cz + (z * d) / 2]);
       for (const x of [-1, 1]) this.box('metal', frame, [t, t, d], [cx + (x * w) / 2, y, cz]);
     }
+    for (const z of [-1, 1])
+      if (fill === 'glass')
+        this.box('glass', '#b9dfee', [w - t, h - t, 0.012], [cx, y0 + h / 2, cz + (z * d) / 2]);
+      else this.screen('#8f9aa6', w - t, h - t, [cx, y0 + h / 2, cz + (z * d) / 2], 'z');
   }
 }
