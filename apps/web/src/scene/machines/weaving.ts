@@ -87,8 +87,9 @@ export function loom(): MachineModel {
       b.rod('metal', '#d6dde4', 0.02, [-1.95, 2.78, 0.36], [1.95, 2.78, 0.36]);
       b.fine(() => lanes.forEach((x) => b.ring('metal', CHROME, 0.03, 0.008, [x + 0.03, 2.75, 0.36])));
 
-      // ---- warp: from the beams, over the guide rollers, through heddles and reed
-      const ends = [4, 8, 11][b.lod]!;
+      // ---- warp: from the beams, over the guide rollers to the lease rods. From there to the fell it moves with the
+      // heddles (see moving).
+      const shown = [4, 8, 10][b.lod]!;
       for (const x of lanes)
         for (const k of range(ends)) {
           const dx = -0.11 + (0.22 * k) / (ends - 1);
