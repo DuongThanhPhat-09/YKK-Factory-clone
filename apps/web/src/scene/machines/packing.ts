@@ -328,4 +328,15 @@ export function packer(): MachineModel {
     { t: 0.7, at: [0, 0, across] },
     { t: 0.92, at: [0, 0, 0] },
   ];
+  const gripper: Key[] = [
+    { t: 0.02, at: [0, lift, 0] },
+    { t: 0.12, at: [0, 0, 0] },
+    { t: 0.16, at: [0, 0, 0] },
+    { t: 0.28, at: [0, lift, 0] },
+    { t: 0.44, at: [0, lift, across] },
+    { t: 0.55, at: [0, drop, across] },
+    { t: 0.6, at: [0, drop, across] },
+    { t: 0.7, at: [0, lift, across] },
+    { t: 0.92, at: [0, lift, 0] },
+  ];
 }
