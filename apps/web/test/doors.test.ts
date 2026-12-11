@@ -226,3 +226,4 @@ describe('door clearance', () => {
     for (const d of DOORS)
       for (const open of OPENINGS) {
         const t = doorTravel(open);
+        const c = doorClearance(d, open);
