@@ -581,5 +581,11 @@ export class SimulationEngine {
       tempTarget = p.warnTemp * 1.12;
     }
     m.temperature += (tempTarget - m.temperature) * (1 - Math.exp(-dt / 3)) + noise * 0.15;
+    m.vibration = Math.max(
+      0,
+      m.vibration +
+        (vibTarget - m.vibration) * (1 - Math.exp(-dt / 0.8)) +
+        (active ? noise * p.nominalVib * 0.03 : 0),
+    );
   }
 }
