@@ -233,5 +233,6 @@ export class SimulationEngine {
     this.updateTasks();
 
     const noise: Record<string, number> = {};
+    for (const def of MACHINES) noise[def.id] = this.updateCondition(def, dt);
   }
 }
