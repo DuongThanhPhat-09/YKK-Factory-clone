@@ -322,4 +322,5 @@ export interface EngineState {
   trendAcc: Record<string, number>;
   /** Machines that were moved from where they stand by default. */
   layout?: PlacementMap;
+  flow: FlowRt;
 }
