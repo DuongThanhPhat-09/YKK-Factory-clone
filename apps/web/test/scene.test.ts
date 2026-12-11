@@ -29,3 +29,5 @@ vi.hoisted(() => {
     setItem: (k: string, v: string) => kept.set(k, v),
   });
 });
+
+const modelled = MACHINES.filter((m) => m.type !== 'asrs');
