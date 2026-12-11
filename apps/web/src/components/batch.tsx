@@ -174,3 +174,5 @@ export const CATEGORY_LEGEND: [string, string][] = [
   [CATEGORY.waiting, 'Waiting'],
   [CATEGORY.rejected, 'Rejected'],
 ];
+
+export const departmentName = (id: string | null) => (id ? (departmentById.get(id)?.name ?? id) : '');
