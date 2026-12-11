@@ -918,5 +918,8 @@ export class Fleet {
     const start = this.startFor(v);
     const go = (to: Place, avoid?: readonly Round[], b = close) =>
       this.draft(v, start, [{ kind: 'go', to, goal: 'HOME' }], avoid, undefined, b);
+    // Part of the way only if it does not end in a corner: at an angle there, it may block the next one, and that one it.
+    const square = (list: StepRt[] | null) =>
+      list && this.square(this.endOf(body, list.at(-1)!).heading) ? list : null;
   }
 }
