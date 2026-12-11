@@ -42,3 +42,4 @@ export function wallGeometry(
   const pos = g.attributes['position'] as THREE.BufferAttribute;
   const uv = g.attributes['uv'] as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + half) / tile, pos.getY(i) / h);
+  uv.needsUpdate = true;
