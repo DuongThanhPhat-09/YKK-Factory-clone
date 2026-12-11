@@ -194,4 +194,5 @@ function gateParts(front: readonly [number, number]): Part[] {
     const k = -h + ((i + 0.5) * h * 2) / 6;
     b.box('paint', '#eef2f5', [0.05, 0.95, 0.05], at ? [0, 0.62, k] : [k, 0.62, 0]);
   }
+  return b.build();
 }
