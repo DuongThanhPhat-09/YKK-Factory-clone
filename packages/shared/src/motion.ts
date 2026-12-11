@@ -36,3 +36,7 @@ export function motionBody(type: VehicleType): MotionBody {
   const { size, speed } = VEHICLES[type];
   return { axle: (size[0] / 2) * AXLE, ramp: rampOf(speed) };
 }
+
+// ------------------------------------------------------------------ geometry of a way
+
+const lengths = new WeakMap<readonly Point3[], Float64Array>();
