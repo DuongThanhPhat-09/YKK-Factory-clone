@@ -118,4 +118,5 @@ export default function Dashboard() {
     `/analytics?type=${scope.type}&id=${encodeURIComponent(scope.id)}&range=${range}`,
     4000,
   );
+  const k = data?.kpis;
 }
