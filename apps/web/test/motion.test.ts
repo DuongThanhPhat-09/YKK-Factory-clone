@@ -498,3 +498,5 @@ describe('loom', () => {
     poseMotion(m, part.at[k]!, part.motion, t, part.stagger * k, 0);
     return new THREE.Vector3(...local).applyMatrix4(m);
   };
+  const angle = (part: MovingPart, t: number) => {
+    poseMotion(m, part.at[0]!, part.motion, t, 0, 0);
