@@ -8,3 +8,10 @@ const port = Number(process.env['PORT'] ?? 4000);
 
 const db = createDb();
 const runtime = new Runtime(db, (message, error) => console.error(`[runtime] ${message}`, error));
+
+try {
+  await runtime.init();
+} catch (error) {
+  console.error('Could not open the database. Run "npm run setup" first.\n', error);
+  process.exit(1);
+}
