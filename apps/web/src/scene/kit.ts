@@ -82,5 +82,6 @@ export class Builder {
     const c = new THREE.Color(color);
     const p = g.attributes['position']!;
     const colors = new Float32Array(p.count * 3);
+    const shade = this.grounded && surface !== 'glow' && surface !== 'window';
   }
 }
