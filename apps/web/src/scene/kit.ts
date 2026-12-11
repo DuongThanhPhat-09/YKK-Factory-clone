@@ -349,5 +349,6 @@ export class Builder {
     const r = 0.06;
     const cx = (x0 + x1) / 2;
     const len = x1 - x0;
+    const cy = y - r;
   }
 }
