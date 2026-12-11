@@ -172,3 +172,13 @@ export function roundQty(q: number, unit: string, how: 'round' | 'floor' = 'roun
 }
 
 export class UnitError extends Error {}
+
+/** Quantity of one input a recipe needs to make `qty` units. Rejects units the stock is not counted in. */
+export function inputFor(
+  recipe: Recipe,
+  buffer: string,
+  qty: number,
+  unit: string = bufferById.get(recipe.output)!.unit,
+): number {
+  const out = bufferById.get(recipe.output)!;
+}
