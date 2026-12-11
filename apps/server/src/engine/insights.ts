@@ -40,4 +40,37 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
   const live = engine.live({ running: true, speed: 1 }, 1);
   const add = (i: Omit<Insight, 'id'>) =>
     out.push({ ...i, id: `${i.rule}:${i.machineIds[0] ?? i.departmentId ?? i.title}` });
+
+  // 1. OEE decline: last 15 minutes against the 45 minutes before.
+  for (const def of MACHINES) {
+    if (def.stageId === 'wh') continue;
+    const m = engine.machine(def.id);
+    if (m.win.length < 8) continue;
+    const recent = oeeOf(def, sum(m.win.slice(-3)));
+    const before = oeeOf(def, sum(m.win.slice(0, -3)));
+    if (before - recent > 0.2) {
+      add({
+        rule: 'oee-decline',
+        title: `OEE falling on ${def.name}`,
+        severity: before - recent > 0.5 ? 'CRITICAL' : 'WARNING',
+        machineIds: [def.id],
+        departmentId: def.departmentId,
+        evidence: [
+          `Last 15 min OEE ${pct(recent)}`,
+          `Previous 45 min OEE ${pct(before)}`,
+          `Current status ${m.status}${m.reason ? ` (${m.reason})` : ''}`,
+        ],
+        possibleCause:
+          m.status === 'IDLE'
+            ? 'The machine is healthy but waiting on material or downstream space.'
+            : m.fault
+              ? `Active condition: ${m.fault.text}.`
+              : 'Recent stops or slow running in the last three buckets.',
+        suggestion:
+          m.status === 'IDLE'
+            ? 'Check the neighbouring stage first; the cause is probably not this machine.'
+            : 'Open the machine history and review the latest downtime events.',
+      });
+    }
+  }
 }
