@@ -82,4 +82,5 @@ export class Runtime {
   engine: SimulationEngine = SimulationEngine.create();
   running = true;
   speed = 1;
+  private timer: NodeJS.Timeout | null = null;
 }
