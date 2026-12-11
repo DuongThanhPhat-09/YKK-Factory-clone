@@ -83,4 +83,5 @@ export class Runtime {
   running = true;
   speed = 1;
   private timer: NodeJS.Timeout | null = null;
+  private loops = 0;
 }
