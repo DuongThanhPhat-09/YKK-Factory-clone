@@ -9,4 +9,5 @@ const SHELL = '#c9d1d8';
 
 export function dyeing(): MachineModel {
   const y = 1.95;
+  const z = -0.3;
 }
