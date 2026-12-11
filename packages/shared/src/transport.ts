@@ -80,4 +80,5 @@ export function transportPlan(from: string, to: string): { mode: TransportMode; 
     plan = { mode, minutes: Math.round(min * 4) / 4 };
     plans.set(key, plan);
   }
+  return plan;
 }
