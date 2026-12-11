@@ -137,4 +137,10 @@ export class Stands {
   private count(machineId: string, k: number): number {
     return this.used.get(`${machineId}:${k}`) ?? 0;
   }
+  /** How far the stands for something are filled: the next free stand and place. */
+  private next(machineId: string, stands: number[]): { k: number; i: number } | null {
+    for (const k of stands)
+      if (this.count(machineId, k) < STAND_CAPACITY) return { k, i: this.count(machineId, k) };
+    return null;
+  }
 }
