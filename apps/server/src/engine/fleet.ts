@@ -1220,6 +1220,7 @@ export class Fleet {
     if (d < 0) return false;
     const door = this.doors[d]!;
     door.fault = fault;
+    door.release = [];
     // The timetable is built on first use: plans are made again below, against it.
     void this.floor;
     if (!fault) {
