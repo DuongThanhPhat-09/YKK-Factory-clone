@@ -159,3 +159,13 @@ describe('units', () => {
     expect(roundQty(1.23456, 'kg')).toBe(1.235);
   });
 });
+
+describe('inventory', () => {
+  it('holds together over a day with random failures', () => {
+    const e = fresh();
+    for (let i = 0; i < 48; i++) {
+      e.runFor(30);
+      checkInvariants(e);
+    }
+  });
+});
