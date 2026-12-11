@@ -637,5 +637,6 @@ export class Fleet {
   /** What a vehicle is about, and what it does after that. If it is driving and drives on, that is one thing. */
   private join({ steps, rolling }: Start, then: StepRt[]): StepRt[] {
     const a = steps.at(-1);
+    const b = then[0];
   }
 }
