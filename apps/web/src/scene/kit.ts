@@ -242,5 +242,10 @@ export class Builder {
   screenUnit(at: V3, facing = 0): this {
     const s = Math.sin(facing);
     const c = Math.cos(facing);
+    const p = (dx: number, dy: number, dz: number): V3 => [
+      at[0] + dx * c + dz * s,
+      at[1] + dy,
+      at[2] - dx * s + dz * c,
+    ];
   }
 }
