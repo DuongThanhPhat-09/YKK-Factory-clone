@@ -372,4 +372,7 @@ export async function buildApp(
     },
     async (req) => findBatches(db, req.query),
   );
+  app.get<{ Params: Params }>('/api/batches/:id', async (req) =>
+    batchDetail(db, runtime.engine, req.params.id),
+  );
 }
