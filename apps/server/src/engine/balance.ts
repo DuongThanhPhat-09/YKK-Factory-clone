@@ -125,3 +125,12 @@ function useOf(e: SimulationEngine, buffer: string): number {
   }
   return use;
 }
+
+function productionBalance(
+  e: SimulationEngine,
+  departmentId: string,
+  outputStage: string,
+  deps: ReadonlyMap<string, DependencyLive>,
+): BalanceLive {
+  const all = machinesOf.get(departmentId)!;
+}
