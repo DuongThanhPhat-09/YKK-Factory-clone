@@ -154,3 +154,5 @@ describe('door leaves', () => {
     const n = slatsOf(H);
     expect(n * SLAT).toBeGreaterThanOrEqual(H);
     const [cx, cy] = drumAt(H);
+    for (const t of OPENINGS) {
+      const poses = Array.from({ length: n }, (_, i) => rollingSlat(i, t, H));
