@@ -338,4 +338,9 @@ export class FlowLedger {
   job(machineId: string): JobRt | undefined {
     return this.f.jobs[machineId];
   }
+
+  /** Output quantity the available inputs allow. */
+  inputLimit(r: Recipe): number {
+    return Math.min(...r.inputs.map((i) => this.level(i.buffer) / i.perUnit));
+  }
 }
