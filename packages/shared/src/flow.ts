@@ -606,3 +606,5 @@ export interface BalanceLive {
   /** What the figures say, in a sentence. */
   note: string;
 }
+
+export type BottleneckCause = 'FAILURE' | 'QUEUE' | 'SHORTAGE' | 'FULL_BUFFER' | 'TRANSPORT';
