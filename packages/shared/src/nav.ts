@@ -789,4 +789,5 @@ export function splitAtReversals(line: Point2[]): Point2[][] {
       from = i;
     }
   }
+  out.push(line.slice(from));
 }
