@@ -55,4 +55,11 @@ export const SCENARIOS: ScenarioDef[] = [
     description: 'Dyeing machines are unavailable, so woven tape backs up.',
     params: [num('count', 'Failed dyeing machines', 1, 4, 1, 'machines', 3), duration(180), horizon],
   },
+  {
+    id: 'coil-bottleneck',
+    name: 'Coil Production Bottleneck',
+    departmentId: 'COL1',
+    description: 'Coil forming runs at reduced speed.',
+    params: [num('ratePct', 'Coil forming speed', 5, 95, 5, '% of normal', 40), duration(240), horizon],
+  },
 ];
