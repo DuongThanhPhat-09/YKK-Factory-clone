@@ -189,3 +189,5 @@ export const STAGES: StageDef[] = [
   one('wvg-weave', 'Weaving', [['yarn-ready', 0.02]], 'greige'),
   one('wvg-yarn', 'Yarn Supply', [['yarn-line', 1]], 'yarn-ready'),
 ];
+
+export const stageById: ReadonlyMap<string, StageDef> = new Map(STAGES.map((s) => [s.id, s]));
