@@ -559,5 +559,6 @@ export class Builder {
       [Math.abs(b[0] - a[0]) + 0.02, 0.1, Math.abs(b[2] - a[2]) + 0.02],
       [(a[0] + b[0]) / 2, a[1] + 0.05, (a[2] + b[2]) / 2],
     );
+    return this;
   }
 }
