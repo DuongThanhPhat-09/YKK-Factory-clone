@@ -23,3 +23,7 @@ function Diagnostics() {
     </div>
   );
 }
+
+export default function DebugPanel() {
+  const { on, toggle } = useDebug();
+}
