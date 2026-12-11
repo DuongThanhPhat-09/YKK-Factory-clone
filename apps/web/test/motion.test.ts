@@ -240,3 +240,7 @@ describe('machine motion in general', () => {
     }
   });
 });
+
+describe('cycle and job on the server', () => {
+  const ID = 'SLD-FORM-01';
+});
