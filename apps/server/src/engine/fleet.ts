@@ -84,3 +84,5 @@ const STAY_MIN = 0.5;
 const LATER_TRIES = 8;
 /** Vehicles that get free within so many minutes are given the next load already. */
 const SOON_MIN = 2;
+/** Metres of empty driving worth a minute that a load has been waiting, and worth a machine that stands still for it. */
+export const AGE_M = 2.5;
