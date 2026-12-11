@@ -86,4 +86,5 @@ function chainCapacity(e: SimulationEngine, departmentId: string, stageId: strin
   for (const r of stage.recipes)
     for (const i of r.inputs)
       perUnit.set(i.buffer, (perUnit.get(i.buffer) ?? 0) + (i.perUnit * r.weight) / weights);
+  if (depth > 12) return cap;
 }
