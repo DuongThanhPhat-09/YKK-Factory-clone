@@ -30,4 +30,5 @@ const modelOf = (d: MachineDef, lod: Lod) =>
 export function FloorMachines({ floor }: { floor: FloorDef }) {
   const placements = useLive((s) => s.placements);
   const departmentId = useUi((s) => s.departmentId);
+  const lod = LOD[useUi((s) => s.quality)];
 }
