@@ -417,7 +417,7 @@ export class Fleet {
         const ph = liftPhases(step.path);
         for (const a of this.liftWay(b, step.path, 'BOARD')) add(a, step.t0, step.t0 + ph.shut);
         for (const a of this.liftWay(b, step.path, 'LEAVE')) add(a, step.t0 + ph.open, step.t1);
-        rest(end.at, end.heading, step.t1 - on, until);
+        rest(end.at, end.heading, step.t0 + ph.open, until);
       } else rest(end.at, end.heading, step.t0, until);
     });
     return out;
