@@ -258,4 +258,18 @@ describe('material flow', () => {
     expect(page.batches.length).toBeGreaterThan(0);
     return page.batches[0]!;
   };
+
+  it('finds batches by id, status, material, product and department', async () => {
+    const any = await firstOf('status=WAITING');
+    expect(any.status).toBe('WAITING');
+    expect(await firstOf(`search=${any.id}`)).toMatchObject({ id: any.id });
+    expect(await firstOf(`search=${any.id.toLowerCase().slice(-9)}`)).toBeTruthy();
+    expect((await firstOf('material=DYED_TAPE')).material).toBe('DYED_TAPE');
+    expect((await firstOf('product=metal')).product).toBe('metal');
+    expect((await firstOf('departmentId=DYE')).departmentId).toBe('DYE');
+    expect((await call<BatchPage>('GET', '/api/batches?search=NOTHING')).total).toBe(0);
+    await call('GET', '/api/batches?status=LOST', undefined, 400);
+    await call('GET', '/api/batches/hello', undefined, 400);
+    await call('GET', '/api/batches/BATCH-2026-999999', undefined, 404);
+  });
 });
