@@ -99,3 +99,6 @@ export const liftOf = (buildingId: BuildingId): LiftDef | undefined =>
 export const LANE_Z = 11.2;
 export const DOOR_WIDTH = 3.2;
 export const RAMP_LENGTH = 2.6;
+
+/** How a door opens. Conceptual designs, not any particular product. */
+export type DoorKind = 'SLIDING' | 'ROLLING' | 'SECTIONAL';
