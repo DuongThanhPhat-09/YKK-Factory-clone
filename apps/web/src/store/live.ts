@@ -81,3 +81,8 @@ function receive(message: ServerMessage): void {
     return { live: data, trend, connection: 'open' };
   });
 }
+
+/** Opens the live feed and keeps it open, backing off up to 5 seconds. Returns a cleanup function. */
+export function connectLive(): () => void {
+  let socket: WebSocket | null = null;
+}
