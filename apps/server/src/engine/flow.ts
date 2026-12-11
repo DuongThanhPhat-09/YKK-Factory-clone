@@ -361,5 +361,6 @@ export class FlowLedger {
   /** Reserves inputs and starts a job, if inputs and output space allow. */
   startJob(def: MachineDef, stage: StageDef): JobRt | null {
     let pick = -1;
+    let qty = 0;
   }
 }
