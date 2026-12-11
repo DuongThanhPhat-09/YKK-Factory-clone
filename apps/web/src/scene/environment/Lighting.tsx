@@ -46,4 +46,22 @@ export function Lighting() {
   const wanted = useRef<LightSetup>(setup);
   wanted.current = setup;
   const started = useRef(false);
+
+  const sky = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        depthTest: false,
+        toneMapped: false,
+        uniforms: {
+          uTop: { value: new THREE.Color() },
+          uHorizon: { value: new THREE.Color() },
+          uGround: { value: new THREE.Color() },
+        },
+        vertexShader: SKY_VERTEX,
+        fragmentShader: SKY_FRAGMENT,
+      }),
+    [],
+  );
 }
