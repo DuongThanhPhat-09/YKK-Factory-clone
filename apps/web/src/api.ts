@@ -91,4 +91,11 @@ export function useResource<T>(path: string | null, refreshMs = 0) {
       if (latest.current === path) setState((s) => ({ path, data: s.path === path ? s.data : null, error }));
     }
   }, [path]);
+
+  useEffect(() => {
+    void reload();
+    if (!refreshMs) return;
+    const timer = setInterval(() => void reload(), refreshMs);
+    return () => clearInterval(timer);
+  }, [reload, refreshMs]);
 }
