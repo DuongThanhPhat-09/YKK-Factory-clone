@@ -51,3 +51,6 @@ export const VEHICLES: Record<VehicleType, VehicleSpec> = {
 };
 
 export const capacityOf = (type: VehicleType): number => VEHICLES[type].slots.reduce((a, b) => a * b, 1);
+
+/** A standard container. It is the unit of load of every vehicle, whatever is inside. */
+export const CONTAINER = { length: 0.54, width: 0.4, height: 0.34 } as const;
