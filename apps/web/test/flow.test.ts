@@ -553,4 +553,21 @@ describe('playback', () => {
     expect(p.handled().get('T')).toBe(2);
     expect(p.vehicles.get(id)!.loads).toMatchObject([{ aboard: 2, before: 2 }]);
   });
+
+  it('keeps a load on screen until it has been put down, and then the next', () => {
+    const p = begin(vehicle({ ...load, unloading: true, aboard: 4 }));
+    const next = { ...load, batchId: 'C', transportId: 'U', containers: 3 };
+    const cargo = [0, 4, 0.0625, 2, 0.125, 0, 0.1875, 0, 0.25, 1];
+    p.receive(message(0, 0.25, 8, vehicle({ ...next, aboard: 1, cargo })), 0);
+    const seen = new Set<string>();
+    for (let t = 0; t < 0.5; t += 1 / 60) {
+      p.tick(t, 1 / 60, true);
+      const { loads } = p.vehicles.get(id)!;
+      expect(loads.map((l) => l.transportId)).toEqual(['T', 'U']);
+      // Never both on the deck.
+      expect(loads.filter((l) => l.aboard > 0).length).toBeLessThanOrEqual(1);
+      for (const l of loads) if (l.aboard > 0) seen.add(l.batchId);
+    }
+    expect([...seen]).toEqual(['B', 'C']);
+  });
 });
