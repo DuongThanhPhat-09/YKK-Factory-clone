@@ -27,3 +27,4 @@ export type Quality = 'LOW' | 'MEDIUM' | 'HIGH';
 export type FlowMode = 'overview' | 'route' | 'live';
 export const QUALITIES: Quality[] = ['LOW', 'MEDIUM', 'HIGH'];
 export type LightingPreset = 'DAY' | 'NIGHT' | 'INSPECTION';
+export const LIGHTING_PRESETS: LightingPreset[] = ['DAY', 'NIGHT', 'INSPECTION'];
