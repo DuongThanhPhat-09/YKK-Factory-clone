@@ -118,4 +118,5 @@ export async function analytics(
     GROUP BY slot, machineId`;
 
   const ids = new Set(scope.machines.map((m) => m.id));
+  const outIds = new Set(scope.outputs.map((m) => m.id));
 }
