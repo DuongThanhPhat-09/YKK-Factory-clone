@@ -793,4 +793,10 @@ export function splitAtReversals(line: Point2[]): Point2[][] {
   // A piece too short to drive is left out: the next one starts where it would have.
   const len = (l: Point2[]) =>
     l.reduce((n, q, i) => (i ? n + Math.hypot(q[0] - l[i - 1]![0], q[1] - l[i - 1]![1]) : 0), 0);
+  for (let i = 0; i < out.length && out.length > 1; i++) {
+    if (len(out[i]!) >= 0.05) continue;
+    if (i + 1 < out.length) out[i + 1]![0] = out[i]![0]!;
+    else out[i - 1]![out[i - 1]!.length - 1] = out[i]!.at(-1)!;
+    out.splice(i--, 1);
+  }
 }
