@@ -1086,4 +1086,8 @@ export class SimulationEngine {
     addCounters(c, m.cur);
     return c;
   }
+
+  private departmentAchievement(departmentId: string, buckets: number): number {
+    const d = departmentById.get(departmentId)!;
+  }
 }
