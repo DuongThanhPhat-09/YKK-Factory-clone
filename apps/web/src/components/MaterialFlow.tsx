@@ -21,4 +21,5 @@ export function MaterialFlow() {
   const route = useUi((s) => s.route);
   const filter = useUi((s) => s.flowFilter);
   const { setFlowMode, setRoute, setFlowFilter, toggle } = useUi.getState();
+  const [more, setMore] = useState(false);
 }
