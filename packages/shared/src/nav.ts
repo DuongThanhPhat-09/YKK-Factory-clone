@@ -461,4 +461,12 @@ function buildGrid(
     ends.map((p) => p[0]),
     rects.flatMap((r) => [r.x0, r.x1]),
   );
+  const rows = lineUp(
+    bounds.z0,
+    bounds.z1,
+    given.rows,
+    plan.stops.map((p) => p[1]),
+    ends.map((p) => p[1]),
+    rects.flatMap((r) => [r.z0, r.z1]),
+  );
 }
