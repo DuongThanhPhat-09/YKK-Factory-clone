@@ -13,3 +13,4 @@ export const LAYERS = {
   vehicles: { label: 'Vehicle collision bounds', color: '#ffa94d' },
   strokes: { label: 'Press stroke limits', color: '#ff4dd8' },
 } as const;
+export type Layer = keyof typeof LAYERS;
