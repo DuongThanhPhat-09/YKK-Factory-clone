@@ -128,4 +128,5 @@ function transportRoutes() {
 async function seedFlow(tx: Prisma.TransactionClient): Promise<void> {
   await tx.materialType.deleteMany();
   await tx.materialType.createMany({ data: MATERIALS });
+  await tx.processStage.deleteMany();
 }
