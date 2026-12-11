@@ -271,4 +271,5 @@ function LaneLabel({
     h.products.forEach((p) => row.products.add(p));
     rows.set(material, row);
   }
+  if (rows.size === 0) return null;
 }
