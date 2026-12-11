@@ -46,4 +46,5 @@ const LIGHT: Record<DoorState, { color: string; blink: boolean } | null> = {
 function frameParts(d: DoorDef): Part[] {
   const b = new Builder();
   const H = d.height;
+  const top = BASE + H;
 }
