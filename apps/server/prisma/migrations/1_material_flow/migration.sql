@@ -39,3 +39,22 @@ CREATE TABLE "TransportRoute" (
     "mode" TEXT NOT NULL,
     "minutes" REAL NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "MaterialBatch" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "material" TEXT NOT NULL,
+    "product" TEXT,
+    "unit" TEXT NOT NULL,
+    "quantity" REAL NOT NULL,
+    "initialQuantity" REAL NOT NULL,
+    "rejected" REAL NOT NULL DEFAULT 0,
+    "status" TEXT NOT NULL,
+    "machineId" TEXT,
+    "destination" TEXT,
+    "buffer" TEXT,
+    "slot" INTEGER,
+    "stage" TEXT,
+    "createdMinute" REAL NOT NULL,
+    "updatedMinute" REAL NOT NULL
+);
