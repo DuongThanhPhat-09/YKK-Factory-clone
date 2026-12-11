@@ -152,5 +152,11 @@ export default function Maintenance() {
     if (!form) return;
     const { id, inMin, machineId, ...rest } = form;
     const body = { ...rest, dueMinute: now + inMin };
+    const ok = id
+      ? await command(() => api(`/maintenance/${id}`, { method: 'PATCH', body }), 'Task updated')
+      : await command(
+          () => api('/maintenance', { method: 'POST', body: { machineId, ...body } }),
+          'Task created',
+        );
   };
 }
