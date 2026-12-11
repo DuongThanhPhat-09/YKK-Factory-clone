@@ -54,3 +54,5 @@ export const EVENT_LABEL: Record<FlowEventType, string> = {
 export const productName = (id: string | null) => PRODUCTS.find((p) => p.id === id)?.name ?? 'All';
 export const placeName = (id: string | null) =>
   id === 'DOCK' ? 'Shipping dock' : id ? (machineById.get(id)?.name ?? id) : '';
+export const quantityOf = (q: number, unit: string) =>
+  `${q.toLocaleString('en-US', { maximumFractionDigits: unit === 'kg' ? 1 : 0 })} ${unit}`;
