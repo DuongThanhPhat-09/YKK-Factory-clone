@@ -126,4 +126,5 @@ function BatchFocus({ id }: { id: string }) {
       return t ? { from: t.from, to: t.to } : null;
     }),
   );
+  const batch = live ?? detail?.batch ?? null;
 }
