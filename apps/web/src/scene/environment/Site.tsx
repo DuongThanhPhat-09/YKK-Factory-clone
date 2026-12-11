@@ -359,3 +359,7 @@ function Trees() {
     </>
   );
 }
+
+function Cars() {
+  const body = useRef<THREE.InstancedMesh>(null);
+}
