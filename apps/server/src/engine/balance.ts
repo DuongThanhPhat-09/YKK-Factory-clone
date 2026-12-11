@@ -159,4 +159,17 @@ function productionBalance(
     sumBy(outputs, (b) => e.flow.level(b)),
     sumBy(outputs, (b) => bufferById.get(b)!.capacity),
   );
+
+  const inputs: BalanceInput[] = inputsByDept.get(departmentId)!.map((b) => {
+    const d = deps.get(b)!;
+    return {
+      buffer: b,
+      name: d.name,
+      unit: d.unit,
+      level: d.level,
+      inRate: d.inRate,
+      outRate: d.outRate,
+      shortageMin: d.shortageMin,
+    };
+  });
 }
