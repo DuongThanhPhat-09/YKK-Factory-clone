@@ -28,6 +28,7 @@ import * as THREE from 'three';
 import { api } from '../../api';
 import { useLive } from '../../store/live';
 import { useUi } from '../../store/ui';
+import { openOf } from '../building/Doors';
 import { motions } from '../flow/FlowGoods';
 import type { V3 } from '../kit';
 import { machineModel, type ModelType, variantOf } from '../machines/index';
