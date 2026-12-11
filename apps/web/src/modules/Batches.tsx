@@ -15,4 +15,5 @@ const cell = 'px-2 py-1.5';
 
 function Batches() {
   const f = useUi((s) => s.flowFilter);
+  const id = useUi((s) => s.batchId);
 }
