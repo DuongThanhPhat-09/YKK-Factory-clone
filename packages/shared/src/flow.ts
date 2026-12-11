@@ -424,4 +424,6 @@ export interface VehicleLive {
   batchId: string | null;
   material: MaterialType | null;
   product: ProductId | null;
+  /** Size of its load, once it is being loaded. */
+  containers: number;
 }
