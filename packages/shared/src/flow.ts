@@ -104,3 +104,13 @@ export const bufferMaterial: ReadonlyMap<string, MaterialType> = new Map(
     return [b.id, hit[1]];
   }),
 );
+
+/** The zipper product a buffer is dedicated to, or null when several products share it. */
+export function bufferProduct(id: string): ProductId | null {
+  const own = PRODUCTS.find((p) => id.endsWith(`-${p.id}`));
+  if (own) return own.id;
+  if (id.startsWith('col-') || id === 'mono-line') return 'coil';
+  if (id.startsWith('vis-') || id.startsWith('pom-')) return 'vislon';
+  if (id.startsWith('met-') || id === 'wire-line') return 'metal';
+  return null;
+}
