@@ -116,4 +116,9 @@ function transportRoutes() {
   for (const s of STAGES)
     for (const m of MACHINES.filter((x) => x.stageId === s.id))
       for (const r of s.recipes) for (const to of bufferUsers.get(r.output)!) add(m.id, to);
+  for (const w of WAREHOUSES)
+    for (const i of w.items) {
+      if (i.sink.kind === 'shipping') add(w.machineId, 'DOCK');
+      else for (const to of bufferUsers.get(i.sink.buffer)!) add(w.machineId, to);
+    }
 }
