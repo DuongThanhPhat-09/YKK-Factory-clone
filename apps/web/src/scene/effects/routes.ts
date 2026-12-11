@@ -116,4 +116,12 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
       for (const m of from) pair(m, nearest(m, to));
       for (const m of to) pair(nearest(m, from), m);
     }
+  for (const w of WAREHOUSES) {
+    const crane = here.find((m) => m.id === w.machineId);
+    if (!crane) continue;
+    for (const i of w.items) {
+      if (i.source.kind === 'buffer') producers(i.source.buffer).forEach((m) => pair(m, crane));
+      if (i.sink.kind === 'buffer') consumers(i.sink.buffer).forEach((m) => pair(crane, m));
+    }
+  }
 }
