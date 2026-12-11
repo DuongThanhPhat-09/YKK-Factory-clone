@@ -467,5 +467,6 @@ export class Builder {
       y + (axis === 'y' ? o : 0),
       z + (axis === 'z' ? o : 0),
     ];
+    this.cyl('paint', color, 0.18 * k, 0.46 * k, off(0), axis, 20);
   }
 }
