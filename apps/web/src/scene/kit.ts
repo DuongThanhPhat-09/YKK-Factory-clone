@@ -711,5 +711,6 @@ export class Builder {
       this.box('dark', '#2a313a', link, p, axis === 'x' ? [0, 0, -t] : [t, 0, 0]);
     }
     const tray: V3 = axis === 'x' ? [length + r, 0.012, width + 0.04] : [width + 0.04, 0.012, length + r];
+    return this.box('metal', '#9aa5b1', tray, off((length + r) / 2, -0.026));
   }
 }
