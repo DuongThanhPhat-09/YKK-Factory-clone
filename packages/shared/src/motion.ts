@@ -184,6 +184,11 @@ export function liftPhases(path: readonly Point3[]): LiftPhases {
 }
 
 /**
+ * Distance driven `t` minutes into a drive of `length` that takes `time`: speeds up, keeps its speed, slows down, as a
+ * vehicle does, so its top speed is length / (time - LIFT_ACCEL_MIN).
+ */
+export function liftDrive(t: number, time: number, length: number): number {
+  if (time <= 0) return length;
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
  */
