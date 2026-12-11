@@ -28,3 +28,5 @@ interface Spot {
   depth: number;
   inView: boolean;
 }
+
+const useLabels = create<{ labels: Record<string, Entry> }>(() => ({ labels: {} }));
