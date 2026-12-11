@@ -105,4 +105,14 @@ function surroundings() {
     b.dome('metal', '#cdd6de', 2.6, [-100, 8.4, z]);
     for (const y of [2, 5, 7.8]) b.ring('metal', '#9aa5b1', 2.62, 0.08, [-100, y, z], [Math.PI / 2, 0, 0]);
   }
+  b.pipe(
+    '#4f86b8',
+    0.25,
+    [
+      [-100, 1, -14],
+      [-100, 1, -8],
+      [-94, 1, -8],
+    ],
+    'paint',
+  );
 }
