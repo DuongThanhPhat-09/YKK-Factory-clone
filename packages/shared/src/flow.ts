@@ -706,4 +706,6 @@ export interface FlowSample {
   leadTimeMin: number | null;
   /** Good output of each department, in its own unit per minute. */
   flow: Record<string, number>;
+  /** Batches standing in each department. */
+  stock: Record<string, number>;
 }
