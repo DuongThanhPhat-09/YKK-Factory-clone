@@ -262,4 +262,13 @@ function LaneLabel({
   chosen: ProductId | null;
 }) {
   const rows = new Map<string, { to: string[]; products: Set<ProductId> }>();
+  for (const h of hopsOnLane(hops, lane)) {
+    // With every product shown, the materials only one of them uses are listed together.
+    const material = !chosen && isStore(h.from) && h.products.length === 1 ? 'Raw materials' : h.material;
+    const row = rows.get(material) ?? { to: [], products: new Set<ProductId>() };
+    const name = departmentById.get(h.to)!.short;
+    if (!row.to.includes(name)) row.to.push(name);
+    h.products.forEach((p) => row.products.add(p));
+    rows.set(material, row);
+  }
 }
