@@ -117,3 +117,16 @@ describe('goods', () => {
     expect(categoryColor('YARN', 'REJECTED')).toBe(CATEGORY.rejected);
   });
 });
+
+describe('where goods stand', () => {
+  it('draws only batches the server reports, on the stands of their machine', () => {
+    const b = [batch('A'), batch('B')];
+    const out = standing(flowOf(b, { 'WVG-01': queue(['A', 'B', 'GONE']) }), {}, every);
+    expect(out.map((s) => s.batchId)).toEqual(['A', 'B']);
+    for (const s of out)
+      for (const [x, y, z] of s.spots) {
+        expect(onFloor({ x, y, z }, 'F2-2')).toBe(true);
+        expect(y).toBeGreaterThanOrEqual(8.25 + DECK_Y - 1e-9);
+      }
+  });
+});
