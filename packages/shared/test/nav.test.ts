@@ -90,4 +90,11 @@ describe('vehicles and cargo', () => {
     expect(containersFor('YARN', PER_CONTAINER.YARN)).toBe(1);
     expect(containersFor('YARN', PER_CONTAINER.YARN + 0.01)).toBe(2);
   });
+
+  it('splits a load that exceeds the capacity and loses nothing', () => {
+    expect(splitLoad(0, 8)).toEqual([]);
+    expect(splitLoad(8, 8)).toEqual([8]);
+    expect(splitLoad(20, 8)).toEqual([8, 8, 4]);
+    expect(() => splitLoad(1, 0)).toThrow();
+  });
 });
