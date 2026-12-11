@@ -246,4 +246,21 @@ export function standing(
       );
     }
   }
+
+  for (const b of flow.batches) {
+    if (!b.machineId) continue;
+    const n = containersFor(b.material, b.quantity);
+    if (b.status === 'REJECTED') {
+      const spots = stands.take(b.machineId, [rejectStand(b.machineId)], Math.min(n, 2));
+      add(b, 'REJECT', machineById.get(b.machineId)!.floorId, spots);
+    } else if (b.status === 'WAITING' && b.destination === 'DOCK') {
+      const pallet = stands.dock++;
+      add(
+        b,
+        b.material,
+        null,
+        Array.from({ length: Math.min(n, STAND_CAPACITY) }, (_, i) => onDock(pallet, i)),
+      );
+    }
+  }
 }
