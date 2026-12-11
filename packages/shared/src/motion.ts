@@ -144,3 +144,7 @@ export function smoothDistance(knots: readonly Knot[], t: number, w: number): nu
   for (let k = 0; k < 6; k++) sum += distanceAt(knots, t + w * ((2 * k - 5) / 6));
   return sum / 6;
 }
+
+// ------------------------------------------------------------------ lifts
+
+export type RidePhase = 'BOARDING' | 'MOVING' | 'LEAVING';
