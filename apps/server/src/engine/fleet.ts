@@ -1674,5 +1674,6 @@ export class Fleet {
       v.note = note;
       v.waited = status === 'WAITING' || note === NO_WAY ? v.waited + dt * Math.max(0, pace) : 0;
     };
+    const now = this.clock;
   }
 }
