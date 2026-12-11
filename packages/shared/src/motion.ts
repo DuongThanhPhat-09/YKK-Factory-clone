@@ -193,6 +193,7 @@ export function liftDrive(t: number, time: number, length: number): number {
   const v = length / (time - a);
   const u = Math.min(time, Math.max(0, t));
   if (u < a) return (v * u * u) / (2 * a);
+  if (u <= time - a) return (v * a) / 2 + v * (u - a);
  * platform above, the gate above.
  */
 export function liftRide(
