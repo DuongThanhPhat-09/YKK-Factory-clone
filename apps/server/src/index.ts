@@ -24,3 +24,5 @@ const app = await buildApp(runtime, {
 await app.listen({ port, host: '127.0.0.1' });
 runtime.start();
 console.log(`Digital twin server: http://localhost:${port}`);
+
+let closing = false;
