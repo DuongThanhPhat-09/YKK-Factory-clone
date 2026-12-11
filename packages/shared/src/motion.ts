@@ -59,4 +59,5 @@ export const lengthOf = (path: readonly Point3[]): number => measure(path)[path.
 export function along(path: readonly Point3[], s: number, out: Spot): Spot {
   const cum = measure(path);
   let lo = 1;
+  let hi = path.length - 1;
 }
