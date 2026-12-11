@@ -986,5 +986,6 @@ export class Fleet {
   private doorBitsOf(path: readonly Point3[], b: Body): Uint8Array {
     let byAxle = this.doorBits.get(path);
     if (!byAxle) this.doorBits.set(path, (byAxle = new Map()));
+    let bits = byAxle.get(b.axle);
   }
 }
