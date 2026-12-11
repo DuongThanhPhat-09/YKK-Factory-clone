@@ -313,3 +313,5 @@ describe('door faults, interlock and sensors', () => {
       live.doors.forEach((door, d) => {
         if (prev[d] !== 'CLOSING' || door.state === 'CLOSING' || door.state === 'CLOSED') return;
         reopened++;
+        // Somebody came up to it during the tick: a quick one may even have gone through and on by its end.
+        const { from, to } = live.window;
