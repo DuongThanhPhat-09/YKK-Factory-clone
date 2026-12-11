@@ -119,5 +119,15 @@ export function TimeChart<T extends { t: number }>({
       {...AXIS}
       minTickGap={42}
     />,
+    <YAxis
+      key="y"
+      width={46}
+      tickFormatter={format}
+      {...AXIS}
+      axisLine={false}
+      interval={0}
+      domain={domain}
+      allowDataOverflow={domain[1] !== 'auto'}
+    />,
   ];
 }
