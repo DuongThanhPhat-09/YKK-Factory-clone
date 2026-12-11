@@ -138,4 +138,8 @@ function frameParts(d: DoorDef): Part[] {
       [0.5, 0.012, W / 7 - 0.01],
       [-0.05, BASE + 0.006, -W / 2 + (i + 0.5) * (W / 7)],
     );
+  for (const x of [-DOOR_SENSE_M + 0.5, DOOR_SENSE_M * 0.5]) {
+    const y = x < 0 ? BASE + 0.007 : 0.02;
+    b.box('paint', '#e6ecf1', [0.1, 0.012, W], [x, y, 0]);
+  }
 }
