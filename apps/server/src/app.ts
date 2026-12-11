@@ -251,4 +251,22 @@ export async function buildApp(
 
   // ------------------------------------------------------------ maintenance
   app.get('/api/maintenance', async () => db.maintenanceTask.findMany({ orderBy: { dueMinute: 'asc' } }));
+  app.post<{ Body: TaskBody }>(
+    '/api/maintenance',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['machineId', 'title', 'type', 'dueMinute', 'durationMin'],
+          additionalProperties: false,
+          properties: { machineId: str, ...taskProps },
+        },
+      },
+    },
+    async (req, reply) => {
+      const task = runtime.engine.createTask({ autoStart: false, notes: '', ...req.body });
+      await runtime.commit();
+      return reply.status(201).send(task);
+    },
+  );
 }
