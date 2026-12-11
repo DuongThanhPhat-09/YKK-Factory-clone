@@ -428,4 +428,14 @@ export class FlowLedger {
     this.saveJob(def, stage, job, 'PROCESSING', qty);
     return job;
   }
+
+  private saveJob(
+    def: MachineDef,
+    stage: StageDef,
+    job: JobRt,
+    status: 'PROCESSING' | 'COMPLETED',
+    good: number,
+  ): void {
+    if (!this.record || this.s.t < this.logFrom) return;
+  }
 }
