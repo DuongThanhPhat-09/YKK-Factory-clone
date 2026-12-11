@@ -216,5 +216,6 @@ class GoodsField {
     color: string | null,
   ): void {
     let at = drawnAt.get(batchId);
+    if (!at) drawnAt.set(batchId, (at = new THREE.Vector3()));
   }
 }
