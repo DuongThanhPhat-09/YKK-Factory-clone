@@ -5,3 +5,4 @@ import { BatchChip, EVENT_LABEL, placeName, quantityOf } from '../components/bat
 import { Card, Empty, Page } from '../components/ui';
 
 const head = 'px-2 py-1.5 text-left font-medium';
+const cell = 'px-2 py-1.5';
