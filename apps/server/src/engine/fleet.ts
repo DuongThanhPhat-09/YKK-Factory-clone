@@ -1534,5 +1534,6 @@ export class Fleet {
   replan(): void {
     for (const tr of this.s.flow.transports) tr.retry = null;
     for (const v of this.all) if (v.blocked) v.blocked.retry = 0;
+    const layout = this.s.layout;
   }
 }
