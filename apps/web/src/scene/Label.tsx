@@ -111,4 +111,11 @@ export function placeLabels(labels: Candidate[], panels: Box[]): Set<string> {
   const order = [...labels].sort((a, b) => b.z - a.z || a.depth - b.depth || (a.id < b.id ? -1 : 1));
   const kept: Box[] = [];
   const shown = new Set<string>();
+  for (const l of order) {
+    const box = { x0: l.x - l.w / 2, y0: l.y - l.h / 2, x1: l.x + l.w / 2, y1: l.y + l.h / 2 };
+    if (panels.some((p) => overlaps(box, p, PANEL_MARGIN))) continue;
+    if (kept.some((k) => overlaps(box, k, LABEL_GAP))) continue;
+    kept.push(box);
+    shown.add(l.id);
+  }
 }
