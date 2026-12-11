@@ -141,4 +141,11 @@ export class Runtime {
   start(): void {
     this.timer ??= setInterval(() => this.loop(), LOOP_MS);
   }
+
+  async stop(): Promise<void> {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    this.flush();
+    await this.enqueue(() => saveSnapshot(this.db, this.engine));
+  }
 }
