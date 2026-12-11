@@ -123,4 +123,11 @@ export class StatusMarkers {
     });
     for (const s of [...this.stacks, ...this.posts, this.shadows]) s.instanceMatrix.needsUpdate = true;
   }
+
+  /** Department drawn with a wider outline. */
+  setHighlight(departmentId: string | null): void {
+    if (departmentId === this.highlight) return;
+    this.highlight = departmentId;
+    this.shown.fill('');
+  }
 }
