@@ -106,4 +106,9 @@ export async function buildApp(
   app.get('/api/floors', async () => BUILDINGS.flatMap((b) => b.floors));
   app.get('/api/departments', async () => DEPARTMENTS);
   app.get('/api/lines', async () => LINES);
+
+  // ------------------------------------------------------------ machines
+  app.get('/api/machines', async () =>
+    MACHINES.map((m) => ({ ...m, live: runtime.engine.machineLive(m.id) })),
+  );
 }
