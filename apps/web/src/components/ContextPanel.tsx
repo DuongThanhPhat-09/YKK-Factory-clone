@@ -190,4 +190,6 @@ function DoorCard({ id }: { id: string }) {
   const live = useLive((s) => s.live?.flow.doors?.[i]);
   const select = useUi((s) => s.selectDoor);
   if (!live) return null;
+  const act = (action: 'fault' | 'recover', done: string) =>
+    void command(() => api(`/doors/${id}/actions`, { method: 'POST', body: { action } }), done);
 }
