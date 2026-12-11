@@ -320,4 +320,15 @@ describe('3D toolbar', () => {
       expect(b.parentElement!.querySelector('.tip')!.textContent).toBe(nameOf(b));
     }
   });
+
+  it('moves the camera', () => {
+    const tick = ui().cameraTick;
+    click(button('Top view', bar()));
+    expect(ui().preset).toBe('top');
+    expect(button('Top view', bar()).getAttribute('aria-pressed')).toBe('true');
+    click(button('Isometric view', bar()));
+    expect(ui().preset).toBe('iso');
+    click(button('Reset camera', bar()));
+    expect(ui().cameraTick).toBe(tick + 3);
+  });
 });
