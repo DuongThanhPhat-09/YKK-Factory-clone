@@ -192,5 +192,6 @@ export class FlowLedger {
           quantity: p.qty,
           simMinute: t,
         });
+    return batch;
   }
 }
