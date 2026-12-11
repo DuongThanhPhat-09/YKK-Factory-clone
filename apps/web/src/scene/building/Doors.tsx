@@ -284,8 +284,6 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
   );
   const leaves = useRef<(THREE.Group | null)[]>([]);
   const copies = useRef<THREE.InstancedMesh[]>([]);
-  const lamp = useMemo(() => new THREE.MeshStandardMaterial({ color: '#2a3139', emissive: '#000000' }), []);
-  useEffect(() => () => lamp.dispose(), [lamp]);
   const H = d.height;
   const slats = Math.ceil(H / SLAT);
   const ph = H / SECTIONS;
