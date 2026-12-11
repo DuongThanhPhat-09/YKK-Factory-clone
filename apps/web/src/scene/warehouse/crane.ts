@@ -112,3 +112,12 @@ function moveNumber(live: WarehouseLive, n: number): CraneMove | null {
 
 /** Seconds between live messages. */
 const STEP = 0.55;
+
+/**
+ * Where the crane is in the movements the simulation reports. It fills in between messages, finishes a movement before
+ * it begins the next, and never runs ahead.
+ */
+export class CraneClock {
+  /** Movements done, plus the share of the present one. */
+  at = Number.NaN;
+}
