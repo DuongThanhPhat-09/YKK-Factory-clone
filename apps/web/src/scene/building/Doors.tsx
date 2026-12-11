@@ -149,6 +149,7 @@ function motorHousing(b: Builder, d: DoorDef): void {
   b.cyl('metal', '#9aa5b1', 0.035, W + 0.3, [FACE - 0.05, H + TRACK_R + 0.32, 0], 'z', 10);
   for (const s of [-1, 1])
     b.cyl('dark', '#2b323b', 0.06, 0.7, [FACE - 0.05, H + TRACK_R + 0.32, s * 0.6], 'z', 12);
+  b.box('metal', '#8e99a6', [FACE - x1, 0.05, 0.1], [(FACE + x1) / 2, y1 + 0.15, 0]);
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
       b.box(
         'glow',
