@@ -298,3 +298,30 @@ export function Segments<T extends string | number>({
     </div>
   );
 }
+
+export function Switch({
+  label,
+  on,
+  onChange,
+}: {
+  label: string;
+  on: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={() => onChange(!on)}
+      className="flex items-center gap-2 text-xs font-medium"
+    >
+      <span
+        className={`flex h-4.5 w-8 items-center rounded-full p-0.5 transition-colors ${on ? 'bg-accent' : 'bg-line'}`}
+      >
+        <i className={`size-3.5 rounded-full bg-white transition-transform ${on ? 'translate-x-3.5' : ''}`} />
+      </span>
+      {label}
+    </button>
+  );
+}
