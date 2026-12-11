@@ -121,4 +121,64 @@ function MachineCard({ id }: { id: string }) {
   const clear = useUi((s) => s.clearMachine);
   if (!live) return null;
   const broken = live.status === 'FAULT' || live.status === 'WARNING' || live.status === 'OFFLINE';
+  return (
+    <Frame
+      id={def.id}
+      name={def.name}
+      badge={<StatusBadge status={live.status} />}
+      onClose={clear}
+      facts={
+        <>
+          <Facts>
+            <Fact
+              label={def.type === 'asrs' ? 'Use' : 'OEE'}
+              value={pct(live.oee, 0)}
+              tone={def.type === 'asrs' ? undefined : oeeTone(live.oee)}
+            />
+            <div className="col-span-2">
+              <Fact
+                label="Rate"
+                value={
+                  <>
+                    {num(live.rate, live.rate < 10 ? 1 : 0)}{' '}
+                    <span className="text-[11px] font-normal text-ink-3">{def.unit}/min</span>
+                  </>
+                }
+              />
+            </div>
+          </Facts>
+          <p
+            className="flex items-center gap-1.5 truncate px-3 pb-2 text-xs"
+            title={alarm?.description ?? undefined}
+          >
+            <Bell
+              size={13}
+              aria-hidden
+              className="shrink-0 text-ink-3"
+              style={alarm ? { color: SEVERITY_COLOR[alarm.severity] } : undefined}
+            />
+            <span className={`truncate ${alarm ? '' : 'text-ink-3'}`}>
+              {alarm?.description ?? live.reason ?? 'No alarm'}
+            </span>
+          </p>
+        </>
+      }
+      actions={
+        broken && (
+          <Button
+            variant="ok"
+            onClick={() =>
+              void command(
+                () => api(`/machines/${id}/actions`, { method: 'POST', body: { action: 'recover' } }),
+                `${id} recovered`,
+              )
+            }
+          >
+            <RotateCw size={14} aria-hidden /> Recover
+          </Button>
+        )
+      }
+      details={<MachineDetails key={id} id={id} />}
+    />
+  );
 }
