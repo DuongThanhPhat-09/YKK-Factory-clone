@@ -85,4 +85,5 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['sld-surfaced', 'SLIDER_COMPONENTS'],
   ['sld-', 'SLIDER'],
   ['col-elem', 'COIL_ELEMENTS'],
+  ['vis-wip1', 'VISLON_ELEMENTS'],
 ];
