@@ -440,5 +440,10 @@ export class Builder {
       if (fill === 'glass')
         this.box('glass', '#b9dfee', [0.012, h - t, d - t], [cx + (x * w) / 2, y0 + h / 2, cz]);
       else this.screen('#8f9aa6', d - t, h - t, [cx + (x * w) / 2, y0 + h / 2, cz], 'x');
+    this.fine(() => {
+      // door handle, hinges and interlock
+      this.box('dark', '#20262e', [0.03, 0.24, 0.05], [cx + 0.1, y0 + h * 0.5, cz + d / 2 + 0.03]);
+      this.box('paint', '#c9302c', [0.08, 0.14, 0.05], [cx - w / 2 + 0.12, y0 + h - 0.16, cz + d / 2 + 0.03]);
+    });
   }
 }
