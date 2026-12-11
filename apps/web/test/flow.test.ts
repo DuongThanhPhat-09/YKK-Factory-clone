@@ -587,4 +587,16 @@ describe('playback', () => {
 describe('batch selection', () => {
   const ui = () => useUi.getState();
   beforeEach(() => ui().overview());
+
+  it('opens the floor a batch is on and looks at its machine without selecting it', () => {
+    ui().showBatch('B1', 'DYE-01');
+    expect(ui()).toMatchObject({
+      batchId: 'B1',
+      entered: 'F2',
+      floorId: 'F2-1',
+      machineId: null,
+      focusId: 'DYE-01',
+    });
+    expect(viewFor(ui(), {})).toEqual(viewFor({ ...ui(), focusId: null, machineId: 'DYE-01' }, {}));
+  });
 });
