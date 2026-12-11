@@ -6,6 +6,7 @@ import {
   DOOR_HOLE_HALF,
   DOOR_HOLE_TOP,
   DOOR_JAMB,
+  DOOR_LEAF_PLANE,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
