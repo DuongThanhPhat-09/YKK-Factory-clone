@@ -609,5 +609,6 @@ export class FlowLedger {
     const tr = this.f.transports.find((x) => x.id === id);
     if (!tr || tr.trips.some((x) => x.state !== 'DONE') || !this.accepts(tr)) return;
     const batch = this.get(tr.batch);
+    this.f.transports = this.f.transports.filter((x) => x !== tr);
   }
 }
