@@ -146,4 +146,12 @@ describe('machine animation', () => {
     run(d, 5);
     expect(run(d, 5)).toBe(0);
   });
+
+  it('freezes when the simulation is paused', () => {
+    const d = { ...driveOf(ID) };
+    run(d, 5);
+    set('RUNNING', false);
+    run(d, 5);
+    expect(run(d, 5)).toBe(0);
+  });
 });
