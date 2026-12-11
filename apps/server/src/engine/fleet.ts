@@ -782,4 +782,8 @@ export class Fleet {
     for (const tr of f.transports) tr.left = tr.total * (1 - this.progress(tr));
     this.average(dt);
   }
+
+  private average(dt: number): void {
+    const f = this.s.flow;
+  }
 }
