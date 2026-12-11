@@ -494,4 +494,7 @@ export function takeSample(e: SimulationEngine): FlowSample {
   const trend = e.state.trend.slice(-BUCKET_MIN);
   const all = Object.values(f.batches);
   const worst = bottlenecks(e)[0];
+  const jobMin = Object.fromEntries(
+    Object.entries(f.jobMin).map(([d, [min, n]]) => [d, round(safeDiv(min, n))]),
+  );
 }
