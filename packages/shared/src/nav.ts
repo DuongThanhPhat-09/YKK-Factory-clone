@@ -1061,4 +1061,12 @@ function driveLeg(line: Point2[], start: Place, end: Place, places?: PlacementMa
   const flat = rounded(line, free);
   const path = upstairs ? flat.map(([x, z]): Point3 => [x, floorHeightOf(upstairs), z]) : onGround(flat);
   const round = path.map((p) => p.map((v) => Math.round(v * 1000) / 1000) as Point3);
+  return {
+    kind: 'drive',
+    path: round,
+    length: lengthOf(round),
+    start,
+    end,
+    narrow: offLanes(round, upstairs, places),
+  };
 }
