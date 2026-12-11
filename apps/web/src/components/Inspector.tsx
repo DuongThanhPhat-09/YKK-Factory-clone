@@ -499,4 +499,5 @@ export function ScopeDetails({
   const openDashboard = useUi((s) => s.openDashboard);
   const dept = departmentId ? departmentById.get(departmentId)! : null;
   const b = buildingById.get(building)!;
+  const k = useLive((s) => (dept ? s.live?.kpis.departments[dept.id] : s.live?.kpis.buildings[b.id]));
 }
