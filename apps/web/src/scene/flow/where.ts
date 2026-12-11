@@ -113,4 +113,5 @@ function inputsOf(machineId: string): MaterialType[] {
     ];
     inputs.set(machineId, list);
   }
+  return list;
 }
