@@ -596,3 +596,4 @@ describe('webs and the rollers that carry them', () => {
     }
     expect(surface('dryer', '', 1.22, 0.075)).toBeCloseTo(WEB_SPEED.tape, 9);
     expect(surface('inspection', '', 1.5, 0.29)).toBeCloseTo(WEB_SPEED.tape, 9);
+    expect(surface('inspection', '', 1.1, 0.056)).toBeCloseTo(WEB_SPEED.tape, 9);
