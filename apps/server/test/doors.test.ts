@@ -228,3 +228,9 @@ describe('door faults, interlock and sensors', () => {
       expect(door().fault).toBeNull();
       expect(door().release ?? []).toEqual([]);
       e.runFor(5);
+      expect(door().state).not.toBe('FAULT');
+    }
+  });
+
+  it('nobody is ever in a doorway that a failed door does not clear, at any moment drawn', () => {
+    let inside = 0;
