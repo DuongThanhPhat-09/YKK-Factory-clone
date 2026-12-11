@@ -251,4 +251,46 @@ export default function Maintenance() {
   };
   const list = (items: MaintenanceTaskDto[], empty: string) =>
     items.length ? <ul>{items.map(row)}</ul> : <Empty>{empty}</Empty>;
+
+  return (
+    <Page
+      title="Maintenance"
+      right={
+        <Button variant="primary" onClick={() => setForm({ ...emptyForm })}>
+          <Plus size={14} /> New task
+        </Button>
+      }
+    >
+      {error && <p className="mb-4 text-sm text-amber-300">{error}</p>}
+      <div className="mb-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+        <Stat label="Overdue" value={overdue.length} tone={overdue.length ? 'crit' : 'ok'} />
+        <Stat label="In progress" value={active.length} />
+        <Stat label="Upcoming" value={upcoming.length} />
+        <Stat label="Completed" value={done.filter((t) => t.status === 'COMPLETED').length} />
+      </div>
+      {form && <Editor key={form.id ?? 'new'} form={form} setForm={setForm} onSave={() => void save()} />}
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="space-y-4 xl:col-span-2">
+          <Card title="Now">{list([...active, ...overdue], 'None')}</Card>
+          <Card title="Upcoming">{list(upcoming, 'None')}</Card>
+          <Card title="History">{list(done.slice(0, 20), 'None')}</Card>
+        </div>
+        <Card title="Lowest health" className="h-fit">
+          <ul className="space-y-3">
+            {worst.map(({ m, health }) => (
+              <li key={m.id}>
+                <button className="w-full text-left" onClick={() => selectMachine(m.id)}>
+                  <div className="mb-1 flex justify-between text-xs">
+                    <span className="text-ink-2">{m.name}</span>
+                    <span className="tnum">{num(health)}%</span>
+                  </div>
+                  <Meter value={health / 100} label={m.name} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+    </Page>
+  );
 }
