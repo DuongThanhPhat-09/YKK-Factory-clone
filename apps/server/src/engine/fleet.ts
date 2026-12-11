@@ -865,5 +865,43 @@ export class Fleet {
     );
     if (lost.length === 0) return;
     lost.sort((p, q) => this.rank(q) - this.rank(p) || q.waited - p.waited);
+    for (const v of lost) {
+      if (v.blocked && this.s.t < v.blocked.retry) continue;
+      const tr = v.trip ? this.transport(v) : null;
+      const loaded = tr !== null && this.trip(v).state === 'LOADED';
+      try {
+        const start = this.startFor(v);
+        let tasks = tr ? this.tasks(v, tr, loaded) : this.homeTasks(v);
+        if (tr && loaded && !this.flow.accepts(tr)) {
+          const dest = toWorld(stopPlace(tr.to, 'in', this.s.layout));
+          const there = Math.hypot(dest[0] - start.at[0], dest[2] - start.at[2]) < 0.1;
+          const next = v.steps.find((x) => x.t0 > this.clock);
+          // It waits where it is for as long as nobody else needs the place, or else at home.
+          if (!there && v.steps.length > 0) continue;
+          if (there && v.steps.length > 0 && next && next.t0 > this.clock + STAY_MIN / 2) continue;
+          if (!there && this.atHome(v)) continue;
+          tasks = there
+            ? [{ kind: 'stay', min: STAY_MIN, goal: 'DEST' }, ...this.homeTasks(v)]
+            : this.homeTasks(v);
+        }
+        const steps = this.find(v, start, tasks);
+        if (steps) {
+          this.commit(v, steps);
+          if (tr) this.flow.blockTransport(tr, null);
+        } else this.clear(v);
+      } catch (error) {
+        if (!(error instanceof RouteError)) throw error;
+        const retry = Math.floor(this.s.t) + 1;
+        if (tr) this.flow.blockTransport(tr, error.message);
+        if (tr && !loaded) {
+          // Somebody else may collect it once there is a way.
+          this.trip(v).state = 'WAITING';
+          this.trip(v).vehicle = null;
+          tr.retry = retry;
+          v.trip = null;
+        } else v.blocked = { note: error.message, retry };
+        this.clear(v);
+      }
+    }
   }
 }
