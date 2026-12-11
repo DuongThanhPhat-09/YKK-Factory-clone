@@ -469,4 +469,5 @@ function buildGrid(
     ends.map((p) => p[1]),
     rects.flatMap((r) => [r.z0, r.z1]),
   );
+  const nx = cols.length;
 }
