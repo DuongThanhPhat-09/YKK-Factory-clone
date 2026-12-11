@@ -65,4 +65,5 @@ interface UiStore {
 
   setModule: (m: ModuleId) => void;
   setPreset: (p: CameraPreset) => void;
+  selectBuilding: (id: BuildingId) => void;
 }
