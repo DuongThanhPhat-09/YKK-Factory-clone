@@ -30,3 +30,5 @@ import {
   type NetworkHop,
 } from './network';
 import { onRoute, PRODUCT_IDS, routeDepartments, SHARED_COLOR } from './routes';
+
+const DIM = '#46535f';
