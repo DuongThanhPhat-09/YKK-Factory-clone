@@ -43,3 +43,10 @@ export function wallGeometry(
   const uv = g.attributes['uv'] as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + half) / tile, pos.getY(i) / h);
   uv.needsUpdate = true;
+  return g;
+}
+
+/** Where each of the four faces of a box `w` by `d` stands, and its turn about y, so that it faces out of the box. */
+export const FACES_OUT = (w: number, d: number) =>
+  ({
+    south: { position: [0, 0, d / 2], turn: 0, len: w },
