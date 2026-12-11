@@ -23,3 +23,30 @@ import { BarList } from '../components/charts';
 import { Card, Empty, Meter, num, Page, pct } from '../components/ui';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+function Figure({
+  icon: Icon,
+  label,
+  value,
+  unit,
+  tone = 'text-ink-3',
+}: {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  unit?: string;
+  tone?: string;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3">
+      <Icon size={22} aria-hidden className={tone} />
+      <div className="leading-tight">
+        <div className="tnum text-xl font-semibold">
+          {value}
+          {unit && <span className="ml-1 text-xs font-normal text-ink-3">{unit}</span>}
+        </div>
+        <div className="text-[11px] text-ink-3">{label}</div>
+      </div>
+    </div>
+  );
+}
