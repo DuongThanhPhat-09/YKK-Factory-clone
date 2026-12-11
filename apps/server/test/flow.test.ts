@@ -103,3 +103,25 @@ function checkInvariants(e: SimulationEngine): void {
     if (!places.includes(b.id)) expect(b.held).toBeGreaterThan(0);
   }
 }
+
+describe('configuration', () => {
+  it('covers every stage, buffer and material type', () => {
+    for (const s of STAGES) {
+      expect(BATCH_QTY[s.id], s.id).toBeGreaterThan(0);
+      for (const r of s.recipes) {
+        // A full job must fit into the stock it fills and can be fed from the stock it uses.
+        expect(bufferById.get(r.output)!.capacity).toBeGreaterThanOrEqual(BATCH_QTY[s.id]!);
+        for (const i of r.inputs)
+          expect(bufferById.get(i.buffer)!.capacity / i.perUnit).toBeGreaterThanOrEqual(
+            BATCH_QTY[s.id]! * MIN_BATCH,
+          );
+      }
+    }
+    for (const b of BUFFERS) {
+      expect(materialById.get(bufferMaterial.get(b.id)!)!.unit, b.id).toBe(b.unit);
+      expect(bufferUsers.get(b.id)!.length, b.id).toBeGreaterThan(0);
+    }
+    const used = new Set(BUFFERS.map((b) => bufferMaterial.get(b.id)));
+    for (const m of MATERIALS) expect(used.has(m.id), m.id).toBe(true);
+  });
+});
