@@ -225,4 +225,43 @@ export function BarList({
 }) {
   if (data.length === 0)
     return <div className="grid h-32 place-items-center text-xs text-ink-3">No data in this period</div>;
+  return (
+    <ResponsiveContainer width="100%" height={Math.max(90, data.length * 34 + 12)}>
+      <BarChart data={data} layout="vertical" margin={{ top: 2, right: 58, bottom: 2, left: 0 }}>
+        <XAxis type="number" hide domain={[0, max ?? 'dataMax']} />
+        <YAxis type="category" dataKey="name" width={122} {...AXIS} axisLine={false} interval={0} />
+        {reference !== undefined && <ReferenceLine x={reference} stroke="#7486a2" strokeDasharray="4 4" />}
+        <Tooltip
+          isAnimationActive={false}
+          cursor={{ fill: 'rgba(120,150,200,.07)' }}
+          content={({ active, payload }) => {
+            const row = payload?.[0]?.payload as BarRow | undefined;
+            if (!active || !row) return null;
+            return (
+              <div className="rounded-md border border-line bg-[#0b1220] px-2.5 py-1.5 text-xs shadow-xl">
+                <div className="text-ink-3">{row.name}</div>
+                <b className="tnum">
+                  {format(row.value)}
+                  {unit}
+                </b>
+                {row.note && <div className="tnum text-ink-2">{row.note}</div>}
+              </div>
+            );
+          }}
+        />
+        <Bar dataKey="value" barSize={14} radius={[0, 4, 4, 0]} isAnimationActive={false}>
+          {data.map((d) => (
+            <Cell key={d.name} fill={d.color ?? SERIES[0]} />
+          ))}
+          <LabelList
+            dataKey="value"
+            position="right"
+            fill="#e6edf7"
+            fontSize={11}
+            formatter={(v: unknown) => `${format(asNumber(v))}${unit}`}
+          />
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
+  );
 }
