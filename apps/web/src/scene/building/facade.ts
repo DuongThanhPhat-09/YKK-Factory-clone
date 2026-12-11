@@ -80,6 +80,9 @@ function bayBehind(k: Builder, b: BuildingDef, d: DoorDef): void {
   const half = d.kind === 'SLIDING' ? SLIDE_TRAVEL + SLIDE_LEAF + 0.3 : DOOR_HOLE_HALF + 0.05;
   const ceil = 4.7;
   const turn: V3 = [0, DOOR_ROTATION[d.side], 0];
+  /** A point of the door's frame, in the storey. */
+  const at = (out: number, y: number, along: number): V3 => {
+    const [x, yy, z] = doorToScene(d, out, y, along);
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
