@@ -341,4 +341,5 @@ export function bottlenecks(e: SimulationEngine): BottleneckLive[] {
 export function flowStats(e: SimulationEngine, deps: readonly DependencyLive[]): FlowStats {
   const { f } = e.flow;
   const all = Object.values(f.batches);
+  const count = (status: string) => all.filter((b) => b.status === status).length;
 }
