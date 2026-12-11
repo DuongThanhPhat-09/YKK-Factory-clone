@@ -91,4 +91,12 @@ export function yardParts(): Part[] {
 /** Painted parking bays. */
 export function bayParts(floorId: string): Part[] {
   const b = new Builder();
+  for (const v of FLEET) {
+    if (v.floorId !== floorId) continue;
+    const l = v.type === 'CART' ? 0.8 : 1.35;
+    for (const s of [-1, 1]) {
+      b.box('paint', '#2f8fb5', [1.4, 0.008, 0.06], [v.x, 0.006, v.z + s * l]);
+      b.box('paint', '#2f8fb5', [0.06, 0.008, l * 2], [v.x + s * 0.7, 0.006, v.z]);
+    }
+  }
 }
