@@ -645,5 +645,15 @@ export class Builder {
     this.motor(x - w * 0.18, h + 0.19, z, 'x', 0.8, '#2c5f93');
     this.cyl('paint', '#6f7c89', 0.09, 0.2, [x + w * 0.12, h + 0.15, z], 'x', 14); // pump
     this.body('#59636f', [0.26, 0.16, 0.22], [x + w * 0.34, h + 0.08, z], 0.02, 'metal'); // manifold
+    this.fine(() => {
+      this.cyl('paint', '#c8692a', 0.07, 0.42, [x + w * 0.42, h * 0.55, z + d / 2 + 0.08], 'y', 14); // accumulator
+      this.dome('paint', '#c8692a', 0.07, [x + w * 0.42, h * 0.55 + 0.21, z + d / 2 + 0.08]);
+      this.cyl('metal', '#aab4bf', 0.055, 0.22, [x + w * 0.05, h + 0.11, z - d * 0.25], 'y', 12); // filter
+      this.cyl('metal', '#d6dde4', 0.04, 0.05, [x - w * 0.42, h + 0.03, z], 'y', 10); // filler cap
+      this.box('glass', '#ffd34d', [0.04, h * 0.5, 0.01], [x - w * 0.35, h * 0.5, z + d / 2 + 0.006]); // sight glass
+      this.gauge([x + w * 0.34, h + 0.28, z + 0.12], 0.06);
+      for (const k of [-1, 1])
+        this.box('metal', '#aab4bf', [0.04, 0.03, 0.04], [x + w * 0.34 + k * 0.07, h + 0.18, z]);
+    });
   }
 }
