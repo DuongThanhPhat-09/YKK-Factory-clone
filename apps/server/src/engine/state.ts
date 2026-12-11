@@ -302,4 +302,5 @@ export interface EngineState {
   version: 1;
   seed: number;
   t: number;
+  tick: number;
 }
