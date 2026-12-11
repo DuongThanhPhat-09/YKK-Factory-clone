@@ -26,3 +26,7 @@ export interface OeeResult {
   quality: number;
   oee: number;
 }
+
+export function safeDiv(a: number, b: number): number {
+  return b > 1e-9 && Number.isFinite(a) ? a / b : 0;
+}
