@@ -518,3 +518,15 @@ export interface JobLive {
   startedAt: number;
   inputs: { batchId: string; material: MaterialType; quantity: number; unit: string }[];
 }
+
+export interface QueueLive {
+  state: FlowState;
+  job: JobLive | null;
+  /** Batches waiting beside the machine. */
+  waiting: string[];
+  /** Full batches the stage's input stock can hold, and holds now. */
+  capacity: number;
+  length: number;
+  /** Minutes of work waiting for the stage. */
+  coverMin: number;
+}
