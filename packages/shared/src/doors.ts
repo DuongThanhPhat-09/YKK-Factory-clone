@@ -128,3 +128,10 @@ export interface Hole {
   /** Scene x for a north or south wall, scene z for an east or west one. */
   at: number;
   half: number;
+  /** Top of the hole above the floor of the storey. */
+  top: number;
+}
+
+/** Holes in one wall of a building, on one storey. Doors are on the ground floor only. */
+export function holesIn(buildingId: BuildingId, level: number, side: WallSide): Hole[] {
+  if (level !== 1) return [];
