@@ -311,4 +311,5 @@ export interface EngineState {
   alarms: Record<string, AlarmDto>;
   alarmsRaised: number;
   tasks: Record<string, MaintenanceTaskDto>;
+  downtime: Record<string, DowntimeDto>;
 }
