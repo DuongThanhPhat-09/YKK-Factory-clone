@@ -26,6 +26,7 @@ import {
   drumAt,
   rollingHousing,
   FACE,
+  rollingSlat,
 
 /**
  * Automatic doors. How far each is open comes from the server, for the moment the vehicles are shown at, so a door is
