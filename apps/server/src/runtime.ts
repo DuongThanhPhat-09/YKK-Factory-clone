@@ -24,4 +24,15 @@ export const SPEEDS = [1, 2, 5] as const;
 /** Adds demonstration maintenance tasks around the current time. */
 function seedMaintenance(engine: SimulationEngine): void {
   const t = engine.state.t;
+  const plan: [string, string, 'PREVENTIVE' | 'CORRECTIVE' | 'INSPECTION', number, number, string][] = [
+    ['WVG-03', 'Heddle and reed inspection', 'PREVENTIVE', 240, 30, 'Demonstration task.'],
+    ['DYE-02', 'Circulation pump seal check', 'PREVENTIVE', -180, 45, 'Waiting for a production window.'],
+    ['SLD-FORM-01', 'Press die change', 'PREVENTIVE', 480, 40, ''],
+    ['CFM-02', 'Mandrel bearing inspection', 'INSPECTION', -60, 20, ''],
+    ['VMD-01', 'Heater band calibration', 'PREVENTIVE', 720, 35, ''],
+    ['PCK-02', 'Sealer head cleaning', 'PREVENTIVE', 120, 15, ''],
+    ['ASRS-02', 'Crane rail inspection', 'INSPECTION', 1440, 30, ''],
+    ['MEL-01', 'Punch tool replacement', 'CORRECTIVE', 60, 25, 'Raised after recent vibration warnings.'],
+    ['DRY-01', 'Fan belt tension check', 'PREVENTIVE', 2880, 20, ''],
+  ];
 }
