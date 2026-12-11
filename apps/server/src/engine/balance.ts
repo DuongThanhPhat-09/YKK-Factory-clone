@@ -267,4 +267,5 @@ function finish(
   const shortageMin = times.length > 0 ? Math.min(...times) : null;
 
   const flags: BalanceFlag[] = [];
+  let note = `Makes ${fmtRate(f.outputRate)} of a possible ${fmtRate(f.capacity)} ${f.unit}/min.`;
 }
