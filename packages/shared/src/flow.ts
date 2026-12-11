@@ -696,4 +696,5 @@ export interface FlowSample {
   t: number;
   rawKg: number;
   wipBatches: number;
+  finishedPcs: number;
 }
