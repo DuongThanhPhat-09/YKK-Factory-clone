@@ -207,3 +207,5 @@ export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
   });
   return { hops, segments: mergeSegments(hops) };
 }
+
+const dist = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
