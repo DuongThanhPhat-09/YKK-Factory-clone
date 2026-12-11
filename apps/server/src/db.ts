@@ -312,4 +312,8 @@ export async function saveSnapshot(db: Db, engine: SimulationEngine): Promise<vo
     batches: s.flow.lots[b.id]!.length,
     simMinute: s.t,
   }));
+  await db.$transaction([
+    db.materialInventory.deleteMany(),
+    db.materialInventory.createMany({ data: stock }),
+  ]);
 }
