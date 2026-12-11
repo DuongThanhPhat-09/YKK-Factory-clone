@@ -114,4 +114,79 @@ export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: s
 export function sorter(load: 'slider' | 'bag'): MachineModel {
   const bins = range(3).map((i) => -1.6 + i * 1.8);
   const z = -0.6;
+  return {
+    beacon: [3.35, 2.1, -1.2],
+    fixed: build((b) => {
+      b.conveyor(-3.4, 3.4, z, 0.95, 0.75);
+      bins.forEach((x, i) => {
+        b.box('metal', STEEL, [0.62, 0.03, 0.95], [x, 0.76, 0.25], [0.42, 0, 0]);
+        for (const s of [-0.31, 0.31])
+          b.box('metal', '#9aa5b1', [0.025, 0.14, 0.95], [x + s, 0.82, 0.25], [0.42, 0, 0]);
+        // wheeled bin
+        const c = ['#2b6cb0', '#1f8a8c', '#c8692a'][i]!;
+        for (const [w, d, dx, dz] of [
+          [1.1, 0.04, 0, -0.38],
+          [1.1, 0.04, 0, 0.38],
+          [0.04, 0.8, -0.53, 0],
+          [0.04, 0.8, 0.53, 0],
+        ] as const)
+          b.box('paint', c, [w, 0.5, d], [x + dx, 0.42, 0.98 + dz]);
+        b.box('paint', c, [1.1, 0.04, 0.8], [x, 0.2, 0.98]);
+        b.box('metal', load === 'slider' ? '#d6b25a' : '#cfd9e2', [1.0, 0.24, 0.7], [x, 0.36, 0.98]);
+        for (const dx of [-0.45, 0.45])
+          for (const dz of [-0.3, 0.3])
+            b.cyl('dark', '#20262e', 0.07, 0.05, [x + dx, 0.08, 0.98 + dz], 'x', 12);
+        b.plate([x, 0.5, 1.385], 0.3);
+      });
+      for (const x of [-2.6, 2.85]) {
+        for (const dz of [-0.5, 0.5]) b.box('metal', STEEL, [0.07, 1.95, 0.07], [x, 0.98, z + dz]);
+        b.body(PAINT.white, [0.34, 0.28, 1.1], [x, 1.95, z], 0.04);
+        b.box('glow', '#2aa7c9', [0.03, 0.015, 0.7], [x, 1.8, z]);
+        b.fine(() => b.box('dark', '#10161e', [0.02, 0.14, 0.5], [x + 0.175, 1.95, z]));
+      }
+      b.motor(-3.2, 0.5, z - 0.6, 'x');
+      b.cabinet(0.2, -1.28, 0.8, 1.6, 0.36);
+      b.panel(3.25, 0.5, 0.3);
+    }),
+    moving: [
+      moving(
+        bins.map((x): V3 => [x - 0.3, 1.06, z + 0.42]),
+        { kind: 'swing', axis: 'y', amp: 0.12, hz: 0.4 },
+        (b) => {
+          b.body('#dba91b', [0.75, 0.13, 0.04], [0.36, 0, -0.15], 0.015);
+          b.cyl('metal', IRON, 0.07, 0.24, [0, -0.04, -0.06], 'y', 14);
+        },
+        { stagger: 2.1 },
+      ),
+    ],
+    flows: [
+      flow(
+        [
+          [-3.4, load === 'slider' ? 0.976 : 0.956, z],
+          [3.4, load === 'slider' ? 0.976 : 0.956, z],
+        ],
+        13,
+        0.5,
+        (b) => {
+          if (load === 'slider') sliderPiece(b);
+          else {
+            b.body('#c7d6e2', [0.3, 0.07, 0.4], [0, 0.03, 0], 0.03, 'paint');
+            b.box('paint', '#f3f5f7', [0.12, 0.005, 0.16], [0.04, 0.067, 0]);
+          }
+        },
+      ),
+      ...bins.map((x) =>
+        flow(
+          [
+            [x, 1.0, -0.15],
+            [x, 0.64, 0.65],
+          ],
+          2,
+          0.45,
+          (b) =>
+            load === 'slider' ? sliderPiece(b) : b.body('#c7d6e2', [0.3, 0.07, 0.3], [0, 0.03, 0], 0.03),
+        ),
+      ),
+    ],
+  };
 }
