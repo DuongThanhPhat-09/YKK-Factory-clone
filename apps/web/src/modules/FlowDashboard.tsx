@@ -51,4 +51,5 @@ function Timeline({ data }: { data: FlowSample[] }) {
   }, [data]);
   if (data.length < 2) return <Empty>Collecting…</Empty>;
   if (rows.length === 0) return <Empty>None</Empty>;
+  const t0 = data[0]!.t;
 }
