@@ -313,4 +313,5 @@ export interface EngineState {
   tasks: Record<string, MaintenanceTaskDto>;
   downtime: Record<string, DowntimeDto>;
   mods: Modifier[];
+  scenario: { id: string; name: string; endsAt: number } | null;
 }
