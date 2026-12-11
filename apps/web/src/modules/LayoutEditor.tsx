@@ -1,0 +1,18 @@
+import {
+  buildingById,
+  BUILDINGS,
+  departmentsOnFloor,
+  DISCLAIMER,
+  footprintRect,
+  MACHINES,
+  machineById,
+  type MachinePlacement,
+  RESTRICTED_AREAS,
+  validateLayout,
+} from '@twin/shared';
+import { Box, RotateCcw, RotateCw, Save, Undo2 } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { api, command } from '../api';
+import { Button, Card, Page } from '../components/ui';
+import { type Placements, useLive } from '../store/live';
+import { useUi } from '../store/ui';
