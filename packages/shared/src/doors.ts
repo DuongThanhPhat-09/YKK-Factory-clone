@@ -139,3 +139,6 @@ export function holesIn(buildingId: BuildingId, level: number, side: WallSide): 
     door: d.id,
     at: d.side === 'south' ? d.x : d.z,
     half: DOOR_HOLE_HALF,
+    top: DOOR_HOLE_TOP,
+  }));
+}
