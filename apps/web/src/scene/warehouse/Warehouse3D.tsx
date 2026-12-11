@@ -172,3 +172,4 @@ const loadMaterial = new THREE.MeshStandardMaterial({ roughness: 0.75, vertexCol
 const matrix = new THREE.Matrix4();
 const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0);
 const color = new THREE.Color();
+const CARDBOARD = new THREE.Color('#b99b6f');
