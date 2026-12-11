@@ -65,4 +65,5 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     crate(b, '#7fa3bd');
     b.box('fabric', '#e4eef5', [L - 0.05, 0.03, W - 0.05], [0, H - 0.05, 0]);
   },
+  COIL_ELEMENTS: (b) => rolls(b, '#39424d', '#cfe6ef', '#aab4bf'),
 };
