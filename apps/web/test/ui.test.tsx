@@ -58,3 +58,4 @@ function button(name: string, within: ParentNode = host): HTMLButtonElement {
   return found;
 }
 const region = (label: string) => host.querySelector<HTMLElement>(`[aria-label="${label}"]`);
+const click = (e: Element) => act(() => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
