@@ -73,4 +73,25 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
     })),
   );
   const total = (key: keyof Counters) => MACHINES.reduce((n, m) => n + delta(m.id, key), 0);
+  return {
+    packed: last - packed0,
+    shipped: s.shippedTotal - shipped0,
+    backlog: engine.backlog(),
+    oee: oee.oee,
+    availability: oee.availability,
+    quality: oee.quality,
+    downtimeMin: total('downtime'),
+    energyKwh: total('energy'),
+    alarms: s.alarmsRaised - alarms0,
+    departments: Object.fromEntries(
+      DEPARTMENTS.filter((d) => d.outputStage).map((d) => [
+        d.id,
+        MACHINES.filter((m) => m.departmentId === d.id && m.stageId === d.outputStage).reduce(
+          (q, m) => q + delta(m.id, 'good'),
+          0,
+        ),
+      ]),
+    ),
+    series,
+  };
 }
