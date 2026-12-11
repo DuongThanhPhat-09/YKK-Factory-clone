@@ -65,6 +65,17 @@ function run(
   for (const [a, b] of spans(half, gaps)) {
     const [len, mid] = [b - a, (a + b) / 2];
     if (axis === 'x') k.box(surface, color, [len, hh, t], [mid, y, cross]);
+    else k.box(surface, color, [t, hh, len], [cross, y, mid]);
+  }
+}
+
+/**
+ * Behind a doorway, seen from outside: a short bay of the floor inside, lit dimly, so that the opening looks into
+ * the building and not through it. Wide enough for sliding leaves to run into it, deep enough for the tracks of a
+ * sectional door. Built in the frame of the door (see DOOR_ROTATION), placed in the storey.
+ */
+function bayBehind(k: Builder, b: BuildingDef, d: DoorDef): void {
+  const depth = d.kind === 'SECTIONAL' ? 5.4 : 3.3;
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
