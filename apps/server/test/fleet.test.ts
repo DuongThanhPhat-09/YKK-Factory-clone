@@ -154,3 +154,20 @@ describe('movement', () => {
     expect(JSON.stringify(a.state.flow.vehicles)).toBe(JSON.stringify(b.state.flow.vehicles));
   });
 });
+
+describe('cargo', () => {
+  it('never carries more than fits, and the trips of a batch add up', () => {
+    const e = fresh();
+    let split = 0;
+    for (let i = 0; i < 600; i++) {
+      e.step();
+      for (const v of flowLive(e).vehicles) expect(v.containers).toBeLessThanOrEqual(capacityOf(v.type));
+      for (const t of flowLive(e).transports) {
+        expect(t.containers).toBeGreaterThan(0);
+        expect(t.waiting + t.delivered).toBeLessThanOrEqual(t.containers);
+      }
+      split += flow(e).transports.filter((t) => t.trips.length > 1).length;
+    }
+    expect(split).toBeGreaterThan(0);
+  });
+});
