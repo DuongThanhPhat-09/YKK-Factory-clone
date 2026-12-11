@@ -452,4 +452,5 @@ function buildGrid(
 ): Grid {
   const { bounds } = plan;
   const given = doorLanes(plan.floorId);
+  const ends = [...plan.ends, ...own];
 }
