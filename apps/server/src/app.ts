@@ -506,4 +506,16 @@ export async function buildApp(
       return applyLayout();
     },
   );
+  app.delete<{ Querystring: { floorId?: string } }>('/api/layout', async (req) => {
+    const targets = MACHINES.filter((m) => !req.query.floorId || m.floorId === req.query.floorId);
+    await db.$transaction(
+      targets.map((m) =>
+        db.factoryLayout.update({
+          where: { machineId: m.id },
+          data: { x: m.x, z: m.z, rotation: m.rotation, isCustom: false },
+        }),
+      ),
+    );
+    return applyLayout();
+  });
 }
