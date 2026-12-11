@@ -174,6 +174,7 @@ export function liftPhases(path: readonly Point3[]): LiftPhases {
   const [p0, p1, p2, p3, p4] = path as [Point3, Point3, Point3, Point3, Point3];
   const on = flat(p0, p1) + flat(p1, p2);
   const off = flat(p3, p4);
+  const driving = LIFT_TOTAL_MIN - 2 * LIFT_DOOR_MIN - LIFT_TRAVEL_MIN - LIFT_TURN_MIN;
 /**
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
