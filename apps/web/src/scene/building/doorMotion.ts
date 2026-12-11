@@ -80,3 +80,5 @@ export function trackAt(p: number, height: number): [number, number] {
   const arc = (Math.PI / 2) * TRACK_R;
   if (p <= height + arc) {
     const a = (p - height) / TRACK_R;
+    return [FACE - TRACK_R * (1 - Math.cos(a)), height + TRACK_R * Math.sin(a)];
+  }
