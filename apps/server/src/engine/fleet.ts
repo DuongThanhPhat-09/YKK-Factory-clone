@@ -1576,5 +1576,11 @@ export class Fleet {
       if ((later.at(-1)?.t1 ?? 0) > (v.steps.at(-1)?.t1 ?? 0) + 1e-9) out.set(v, later);
       this.hold(v);
     }
+    for (const [v, later] of out) {
+      const cut = v.steps;
+      v.steps = later;
+      if (this.clashes(v)) v.steps = cut;
+      else this.hold(v);
+    }
   }
 }
