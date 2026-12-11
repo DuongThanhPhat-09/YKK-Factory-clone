@@ -103,3 +103,8 @@ interface RawHop {
   material: string;
   products: Set<ProductId>;
 }
+
+/** Movements between departments. A movement shared by several products is listed once. */
+function collect(routes: readonly ProductRouteDto[]): Map<string, RawHop> {
+  const out = new Map<string, RawHop>();
+}
