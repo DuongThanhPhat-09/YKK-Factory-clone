@@ -99,4 +99,5 @@ function moveNumber(live: WarehouseLive, n: number): CraneMove | null {
           start: crane.start,
         }
       : null;
+  const done = recent[crane.move - 1 - n];
 }
