@@ -25,3 +25,8 @@ const WALL = 1.25;
 export const FLOOR_Y = 0.25;
 /** Not in a building, at ground level. Its coordinates are scene coordinates. */
 export const YARD = 'YARD';
+
+// ------------------------------------------------------------------ stands, where goods wait
+
+/** Front to back and side to side size of a stand, and how far apart the stands are. */
+export const STAND = { depth: 0.9, width: 1.12, pitch: 1.2 } as const;
