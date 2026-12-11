@@ -272,4 +272,25 @@ describe('material flow', () => {
     await call('GET', '/api/batches/hello', undefined, 400);
     await call('GET', '/api/batches/BATCH-2026-999999', undefined, 404);
   });
+
+  it('traces a packed pallet back to raw material, and yarn forward to what it became', async () => {
+    const pallet = await firstOf('material=PACKAGED_ZIPPER&status=IN_STORAGE');
+    const back = await call<BatchDetailDto>('GET', `/api/batches/${pallet.id}`);
+    expect(back.batch.id).toBe(pallet.id);
+    expect(back.active).toBe(true);
+    const ids = new Set(back.nodes.map((n) => n.batch.id));
+    const made = new Set(back.nodes.filter((n) => n.level < 0).map((n) => n.batch.material));
+    // All the way: the newest pallet is young enough for its yarn to be on record.
+    for (const m of ['INSPECTED_ZIPPER', 'ZIPPER_CHAIN', 'SLIDER', 'DYED_TAPE', 'WOVEN_TAPE', 'YARN'])
+      expect(made).toContain(m);
+    for (const l of back.links) if (ids.has(l.parentId)) expect(l.quantity).toBeGreaterThan(0);
+
+    const tape = await firstOf('material=WOVEN_TAPE&status=COMPLETED');
+    const forward = await call<BatchDetailDto>('GET', `/api/batches/${tape.id}`);
+    expect(forward.active).toBe(false);
+    expect(forward.batch.location).toContain('Last seen');
+    expect(forward.nodes.some((n) => n.level > 0)).toBe(true);
+    expect(forward.nodes.some((n) => n.level < 0 && n.batch.material === 'YARN')).toBe(true);
+    expect(forward.history.length).toBeGreaterThan(0);
+  });
 });
