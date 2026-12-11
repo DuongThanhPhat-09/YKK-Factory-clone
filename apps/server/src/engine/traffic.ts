@@ -279,4 +279,10 @@ export function schedule(
   const count = poses.length;
   const arrive = new Array<number>(count);
   const leave = new Array<number>(count);
+  for (let i = count - 1; i >= 0; i--) {
+    const w = windows[i]![k]!;
+    arrive[i] = w.lo;
+    leave[i] = i === count - 1 ? EVER : arrive[i + 1]! - poses[i]!.next;
+    k = w.back;
+  }
 }
