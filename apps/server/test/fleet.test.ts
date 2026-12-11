@@ -52,3 +52,25 @@ function samples(e: SimulationEngine): Map<string, number[][]> {
 }
 const inLift = (v: VehicleRt, clock: number) =>
   v.steps.some((x) => x.kind === 'lift' && x.t0 <= clock + 0.01 && x.t1 >= clock - TICK_MIN - 0.01);
+
+describe('movement', () => {
+  it('keeps every vehicle on the ground, never teleports and never exceeds its speed', () => {
+    const e = fresh();
+    samples(e);
+    const last = new Map<string, number[]>();
+    for (let i = 0; i < 800; i++) {
+      e.step();
+      for (const v of flow(e).vehicles) expect(checkPoint(v.pos), `${v.id} at ${v.pos.join()}`).toBeNull();
+      const got = samples(e);
+      for (const v of flow(e).vehicles)
+        for (const p of got.get(v.id)!) {
+          const q = last.get(v.id);
+          last.set(v.id, p);
+          if (!q) continue;
+          const step = Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!);
+          const top = inLift(v, flow(e).clock) ? 62 : specOf(v).speed * 1.1;
+          expect(step, v.id).toBeLessThanOrEqual((top * TICK_MIN) / SUBSTEPS + 0.03);
+        }
+    }
+  });
+});
