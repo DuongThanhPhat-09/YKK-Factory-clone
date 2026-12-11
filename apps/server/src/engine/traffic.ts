@@ -321,3 +321,10 @@ export function marksOf(path: readonly Point3[], axle: number): { s: number; spo
   }
   return out;
 }
+
+// ------------------------------------------------------------------ time along a way
+
+/** Leaves out points that lie on a straight line between their neighbours. */
+export function thin(knots: readonly Knot[]): Knot[] {
+  const out: Knot[] = [];
+}
