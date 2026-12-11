@@ -138,4 +138,12 @@ describe('machine animation', () => {
     run(d, 5);
     expect(run(d, 5)).toBeCloseTo(normal, 1);
   });
+
+  it('stands still without a production job', () => {
+    const d = { ...driveOf(ID) };
+    run(d, 5);
+    set('RUNNING', true, 'WAITING_FOR_MATERIAL');
+    run(d, 5);
+    expect(run(d, 5)).toBe(0);
+  });
 });
