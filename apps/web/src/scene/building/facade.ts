@@ -223,7 +223,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
       if (!open) k.box('window', '#ffe7c2', [0.9, 0.22, 0.02], [x, 2.55, z + 0.235]);
       // foam shelter, leveller and buffers: for trucks, so not at the drive-through door
       for (const s of [-1, 1]) {
-        k.body('#1b2129', [0.4, 3.7, 0.6], [x + s * 1.8, 1.95, z + 0.34], 0.1, 'dark');
+        if (!open) k.body('#1b2129', [0.4, 3.7, 0.6], [x + s * 1.8, 1.95, z + 0.34], 0.1, 'dark');
         if (!open) k.box('dark', '#10151b', [0.3, 0.5, 0.25], [x + s * 1.1, 0.35, z + 0.5]);
         k.cyl('paint', '#dba91b', 0.13, 1.1, [x + s * 2.35, 0.55, z + 1.3], 'y', 14);
         k.cyl('dark', '#20262e', 0.135, 0.16, [x + s * 2.35, 0.8, z + 1.3], 'y', 14);
