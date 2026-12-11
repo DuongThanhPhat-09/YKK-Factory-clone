@@ -256,4 +256,11 @@ export class FlowLedger {
     const lots = this.f.lots[buffer]!;
     this.s.buffers[buffer] = lots.reduce((n, id) => n + this.f.batches[id]!.qty, 0);
   }
+
+  private store(buffer: string, batch: BatchRt): void {
+    batch.buf = buffer;
+    this.f.lots[buffer]!.push(batch.id);
+    this.f.io[buffer]!.cur[0] += batch.qty;
+    this.refresh(buffer);
+  }
 }
