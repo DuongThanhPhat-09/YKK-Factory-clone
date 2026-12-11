@@ -299,7 +299,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
         <mesh
           key={`face${i}`}
           geometry={res.faces[i]}
-      <mesh position={[0, WALL_H / 2, 0]} material={mats.list} receiveShadow raycast={noRaycast}>
+          material={mats.wall}
         <boxGeometry args={[w, WALL_H, d]} />
       </mesh>
       {placing.map(([x, y, z, a], i) => (
