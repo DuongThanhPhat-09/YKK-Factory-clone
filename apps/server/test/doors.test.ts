@@ -190,7 +190,7 @@ describe('automatic doors', () => {
     const e = fresh();
     expect(() => e.setDoorFault('NOPE', 'MOTOR_FAILURE')).toThrow('Unknown door');
     expect(() => e.setDoorFault('F1-E', null)).toThrow('in service');
-    e.setDoorFault('F1-E', true);
+    e.setDoorFault('F1-E', 'MOTOR_FAILURE');
     expect(() => e.setDoorFault('F1-E', true)).toThrow('already');
   });
 
