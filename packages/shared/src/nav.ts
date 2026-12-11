@@ -444,3 +444,11 @@ function lineUp(
     if (x >= lo && x <= hi && far(x, out, 0.3)) out.push({ at: x, dir: 0, cost: COST.plain });
   return out.sort((p, q) => p.at - q.at);
 }
+
+function buildGrid(
+  plan: Pick<Plan, 'floorId' | 'bounds' | 'stops' | 'doors' | 'ends' | 'zones'>,
+  rects: readonly Rect[],
+  own: readonly Point2[] = [],
+): Grid {
+  const { bounds } = plan;
+}
