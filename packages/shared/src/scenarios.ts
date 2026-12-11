@@ -39,3 +39,13 @@ const num = (
 });
 const duration = (def: number) => num('durationMin', 'Disruption length', 15, 480, 15, 'min', def);
 const horizon = num('horizonMin', 'Simulation horizon', 120, 1440, 60, 'min', 480);
+
+export const SCENARIOS: ScenarioDef[] = [
+  {
+    id: 'weaving-failure',
+    name: 'Weaving Machine Failure',
+    departmentId: 'WVG',
+    description: 'One or more weaving machines stop for a period.',
+    params: [num('count', 'Failed weaving machines', 1, 6, 1, 'machines', 3), duration(180), horizon],
+  },
+];
