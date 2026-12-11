@@ -76,3 +76,5 @@ const PAD = 0.05;
 const LONG = 0;
 /** Radians up to which a turn on the spot is looked at as a small one. */
 const SMALL_TURN = 0.35;
+/** Minutes a vehicle stays where it unloaded, in case there is something else to do. */
+const DWELL_MIN = 0.05;
