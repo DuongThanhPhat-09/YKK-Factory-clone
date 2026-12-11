@@ -198,3 +198,4 @@ function doorAt(b: BuildingDef, floor: FloorDef, side: DoorDef['side']): number 
 }
 
 const hidden = new THREE.MeshBasicMaterial({ visible: false });
+const eye = new THREE.Vector3();
