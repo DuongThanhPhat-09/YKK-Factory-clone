@@ -357,4 +357,9 @@ export class FlowLedger {
   starved(stage: StageDef): boolean {
     return stage.recipes.every((r) => this.inputLimit(r) < BATCH_QTY[stage.id]! * MIN_BATCH);
   }
+
+  /** Reserves inputs and starts a job, if inputs and output space allow. */
+  startJob(def: MachineDef, stage: StageDef): JobRt | null {
+    let pick = -1;
+  }
 }
