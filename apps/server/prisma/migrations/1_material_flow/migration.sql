@@ -118,3 +118,16 @@ CREATE TABLE "QualityResult" (
     "rejected" REAL NOT NULL,
     "defectRate" REAL NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "MaterialInventory" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "material" TEXT NOT NULL,
+    "unit" TEXT NOT NULL,
+    "quantity" REAL NOT NULL,
+    "inTransit" REAL NOT NULL,
+    "capacity" REAL NOT NULL,
+    "batches" INTEGER NOT NULL,
+    "simMinute" REAL NOT NULL
+);
