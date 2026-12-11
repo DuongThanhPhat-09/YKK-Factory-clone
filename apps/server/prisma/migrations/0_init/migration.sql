@@ -160,3 +160,12 @@ CREATE TABLE "WarehouseMovement" (
     "slot" INTEGER NOT NULL,
     "simMinute" REAL NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "ProductRoute" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "disclaimer" TEXT NOT NULL,
+    "isCustom" BOOLEAN NOT NULL DEFAULT false,
+    "definition" TEXT NOT NULL
+);
