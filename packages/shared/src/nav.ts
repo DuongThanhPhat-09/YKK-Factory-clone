@@ -318,3 +318,19 @@ interface Line {
   dir: -1 | 0 | 1;
   cost: number;
 }
+
+/**
+ * The lanes of a floor: lines in both directions, next to each other one-way in turn, so that vehicles that meet pass
+ * each other. Lines along obstacles and to stops lead where no lane fits.
+ */
+interface Grid {
+  cols: Line[];
+  rows: Line[];
+  /** Per node: 0 free, 1 free but tight, 2 blocked. */
+  node: Uint8Array;
+  /** Per node: the zone it is in, or -1. */
+  zone: Int16Array;
+  /** Per node and direction: whether the next node can be reached, and the zone in between. */
+  open: Uint8Array;
+  openZone: Int16Array;
+}
