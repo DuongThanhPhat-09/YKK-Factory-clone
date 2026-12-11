@@ -388,4 +388,5 @@ export interface TransportLive {
   held: boolean;
   /** Containers the batch fills; how many still stand at the source, and how many have arrived. */
   containers: number;
+  waiting: number;
 }
