@@ -47,3 +47,19 @@ function nodeState(id: string): (s: ReturnType<typeof useLive.getState>) => stri
     return `${live.machines[w.machineId]!.status}|${w.occupied}/${w.total}|stored`;
   };
 }
+
+function Node({
+  id,
+  x,
+  y,
+  active,
+  color,
+}: {
+  id: string;
+  x: number;
+  y: number;
+  active: boolean;
+  color: string;
+}) {
+  const [status, l1, l2] = useLive(nodeState(id)).split('|') as [MachineStatus, string, string];
+}
