@@ -422,5 +422,6 @@ export class Builder {
   ): this {
     const [cx, , cz] = pos;
     const t = 0.055;
+    const posts = (along: number) => Math.max(1, Math.round(along / 1.5));
   }
 }
