@@ -785,5 +785,6 @@ export class Fleet {
 
   private average(dt: number): void {
     const f = this.s.flow;
+    const k = Math.min(1, dt / WINDOW_MIN);
   }
 }
