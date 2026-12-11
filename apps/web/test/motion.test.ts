@@ -526,3 +526,5 @@ describe('loom', () => {
         }
         // The ends stay fixed at the lease rod and at the fell.
         expect(place(back!, k, t, [0, 0, 0]).toArray()).toEqual(back!.at[k]);
+        expect(place(front!, k, t, [0, 0, 0]).toArray()).toEqual(front!.at[k]);
+      }
