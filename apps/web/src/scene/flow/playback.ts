@@ -65,3 +65,5 @@ interface Part {
   doors: DoorLive[];
   window: FlowLive['window'];
 }
+
+const whole = (n: number) => Math.ceil(n - 1e-6);
