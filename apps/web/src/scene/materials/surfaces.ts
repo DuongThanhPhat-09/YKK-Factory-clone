@@ -43,3 +43,15 @@ const NOISE = /* glsl */ `
     return mix(mix(mix(tHash(i),tHash(i+vec3(1,0,0)),f.x),mix(tHash(i+vec3(0,1,0)),tHash(i+vec3(1,1,0)),f.x),f.y),
                mix(mix(tHash(i+vec3(0,0,1)),tHash(i+vec3(1,0,1)),f.x),mix(tHash(i+vec3(0,1,1)),tHash(i+vec3(1,1,1)),f.x),f.y),f.z);
   }`;
+
+interface Patch {
+  key: string;
+  vertexHead?: string;
+  vertexBody?: string;
+  fragmentHead?: string;
+  /** Runs once diffuseColor is known. */
+  color?: string;
+  /** Runs once roughnessFactor and metalnessFactor are known. */
+  rough?: string;
+  emissive?: string;
+}
