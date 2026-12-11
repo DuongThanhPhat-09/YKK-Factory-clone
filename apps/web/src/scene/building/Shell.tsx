@@ -38,6 +38,7 @@ interface Doorway {
 function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway | null): Part[] {
   const b = new Builder();
   const h = len / 2;
+  const door = doorway?.at ?? null;
   const clear = (x: number, half: number) =>
     door === null || Math.abs(x - door) > DOOR_WIDTH / 2 + 0.3 + half;
   /** Runs along the wall, except across the doorway. */
