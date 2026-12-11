@@ -152,4 +152,19 @@ describe('navigation', () => {
     const all = SECTIONS.flatMap((s) => s.pages.map((p) => p.label)).join(' ');
     expect(all).not.toMatch(/vehicle|track|replay|timeline|rewind/i);
   });
+
+  it('has a name for every button', async () => {
+    const check = () => {
+      for (const b of buttons()) expect(nameOf(b), b.outerHTML.slice(0, 120)).not.toBe('');
+    };
+    act(() => ui().selectMachine('WVG-03'));
+    act(() => ui().setDetails(true));
+    act(() => ui().setFlowMode('live'));
+    check();
+    for (const id of ['logistics', 'machines', 'alarms', 'settings'] as const) {
+      act(() => ui().setModule(id));
+      await waitFor(() => host.querySelector('main h2') !== null);
+      check();
+    }
+  });
 });
