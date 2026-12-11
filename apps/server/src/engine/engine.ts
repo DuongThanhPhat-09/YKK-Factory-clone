@@ -967,4 +967,12 @@ export class SimulationEngine {
     if (task.status !== 'IN_PROGRESS') throw new SimulationError('Task has not started', 409);
     this.restore(this.def(task.machineId));
   }
+
+  cancelTask(id: string): void {
+    const task = this.openTask(id);
+    if (task.status !== 'SCHEDULED') throw new SimulationError('Only scheduled tasks can be cancelled', 409);
+    task.status = 'CANCELLED';
+    this.events.tasks.set(id, { ...task });
+    delete this.state.tasks[id];
+  }
 }
