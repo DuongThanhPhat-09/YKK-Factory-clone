@@ -280,9 +280,7 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
   const parts = useMemo(() => panelParts(d), [d]);
   useEffect(
     () => () => [parts.leaf, parts.slat, parts.section].flat().forEach((p) => p.geometry.dispose()),
-      beacons.dispose();
-    },
-    [parts, beacons],
+    [parts],
   );
   const selected = useUi((s) => s.doorId === d.id);
   const selectDoor = useUi((s) => s.selectDoor);
