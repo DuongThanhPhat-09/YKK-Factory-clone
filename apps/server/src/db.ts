@@ -171,3 +171,21 @@ export async function clearSimulation(db: Db): Promise<void> {
     db.simulationRun.deleteMany(),
   ]);
 }
+
+const batchRow = (b: BatchRt) => ({
+  id: b.id,
+  material: b.mat,
+  product: b.prod,
+  unit: b.unit,
+  quantity: b.qty + b.held,
+  initialQuantity: b.qty0,
+  rejected: b.rejected,
+  status: b.status,
+  machineId: b.at,
+  destination: b.dest,
+  buffer: b.buf,
+  slot: b.slot,
+  stage: b.stage,
+  createdMinute: b.created,
+  updatedMinute: b.updated,
+});
