@@ -131,4 +131,8 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
       'vec3 pane = diffuseColor.rgb; diffuseColor.rgb = mix(vec3(.07,.11,.15), vec3(.05,.06,.07), uNight);',
     emissive: 'totalEmissiveRadiance += pane * (.06 + uNight * 1.1);',
   }),
+  daylight: patch(new THREE.MeshBasicMaterial({ vertexColors: true }), {
+    key: 'daylight',
+    color: 'diffuseColor.rgb *= mix(1., .05, uNight);',
+  }),
 };
