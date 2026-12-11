@@ -32,3 +32,4 @@ beforeAll(() => {
     if (!['RUNNING', 'IDLE'].includes(warm.machine(m.id).status)) warm.recoverMachine(m.id);
   warm.drainEvents();
 });
+const fresh = () => warm.clone();
