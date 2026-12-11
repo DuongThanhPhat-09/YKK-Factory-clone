@@ -607,3 +607,5 @@ export interface PathOptions {
   /** Floor-local. */
   avoid?: readonly Round[];
 }
+
+let cost = new Float64Array(0);
