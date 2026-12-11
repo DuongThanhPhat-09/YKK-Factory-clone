@@ -17,3 +17,20 @@ import {
 import type { BuildingId, MachineStatus } from './types';
 import type { MotionPiece } from './motion';
 import type { VehicleStatus, VehicleType } from './vehicles';
+
+export const MATERIAL_TYPES = [
+  'YARN',
+  'WOVEN_TAPE',
+  'DYED_TAPE',
+  'PLASTIC_MATERIAL',
+  'COIL_ELEMENTS',
+  'VISLON_ELEMENTS',
+  'METAL_MATERIAL',
+  'METAL_ELEMENTS',
+  'SLIDER_COMPONENTS',
+  'SLIDER',
+  'ZIPPER_CHAIN',
+  'ASSEMBLED_ZIPPER',
+  'INSPECTED_ZIPPER',
+  'PACKAGED_ZIPPER',
+] as const;
