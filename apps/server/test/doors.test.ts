@@ -90,4 +90,5 @@ function through(e: SimulationEngine, k: number): Map<string, number> {
     for (const step of v.steps)
       for (const c of fleet.crossingsOf(v, step))
         if (c.door === k && c.leave > e.state.flow.clock) out.set(`${v.id} ${c.enter}`, c.leave);
+  return out;
 }
