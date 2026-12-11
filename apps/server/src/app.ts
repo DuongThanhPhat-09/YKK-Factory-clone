@@ -294,4 +294,11 @@ export async function buildApp(
     const live = runtime.engine.live(runtime, 1).warehouses;
     return live.map((w) => ({ ...w, name: warehouseById.get(w.id)!.name }));
   });
+  app.get<{ Querystring: { warehouseId?: string } }>('/api/inventory/movements', async (req) =>
+    db.warehouseMovement.findMany({
+      ...(req.query.warehouseId ? { where: { warehouseId: req.query.warehouseId } } : {}),
+      orderBy: { simMinute: 'desc' },
+      take: 100,
+    }),
+  );
 }
