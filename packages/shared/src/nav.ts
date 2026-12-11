@@ -399,4 +399,14 @@ function doorLanes(floorId: string): { cols: Line[]; rows: Line[] } {
   const out: { cols: Line[]; rows: Line[] } = { cols: [], rows: [] };
   if (levelOf(floorId) > 1) return out;
   const b = buildingAt(floorId);
+  for (const d of DOORS) {
+    if (d.buildingId !== b.id) continue;
+    for (const dir of [-1, 1] as const) {
+      // Right of +x is +z; right of +z is -x.
+      if (d.side === 'south')
+        out.cols.push({ at: d.x - b.position[0] - dir * LANE_HALF, dir, cost: COST.along });
+      else if (!out.rows.some((r) => r.dir === dir))
+        out.rows.push({ at: d.z - b.position[1] + dir * LANE_HALF, dir, cost: COST.along });
+    }
+  }
 }
