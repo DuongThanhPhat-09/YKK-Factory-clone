@@ -89,4 +89,5 @@ export class SimulationError extends Error {
  */
 export class SimulationEngine {
   private events: EngineEvents = newEvents();
+  readonly flow: FlowLedger;
 }
