@@ -30,4 +30,5 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
     ],
     'paint',
   );
+  b.valve([x, 0.6, z + r + 0.3], 'z', false, 0.07);
 }
