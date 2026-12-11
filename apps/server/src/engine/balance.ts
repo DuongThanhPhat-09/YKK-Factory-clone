@@ -264,4 +264,5 @@ function finish(
     ...[...starved, ...blocked].map((m) => e.state.t - e.machine(m.id).statusSince),
   );
   const times = f.inputs.flatMap((i) => (i.shortageMin === null ? [] : [i.shortageMin]));
+  const shortageMin = times.length > 0 ? Math.min(...times) : null;
 }
