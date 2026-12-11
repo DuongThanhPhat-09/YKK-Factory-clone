@@ -93,4 +93,5 @@ function ActivePaths() {
       }),
     [routes, placements],
   );
+  return <Strokes strokes={strokes} width={1.6} opacity={0.55} />;
 }
