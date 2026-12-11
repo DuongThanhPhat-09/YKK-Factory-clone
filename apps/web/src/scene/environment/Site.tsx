@@ -322,4 +322,5 @@ function Surroundings() {
 
 function Trees() {
   const trunks = useRef<THREE.InstancedMesh>(null);
+  const crowns = useRef<THREE.InstancedMesh>(null);
 }
