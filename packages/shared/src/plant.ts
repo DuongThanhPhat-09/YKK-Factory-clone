@@ -52,4 +52,17 @@ export const BUILDINGS: BuildingDef[] = [
       { id: 'F2-2', buildingId: 'F2', level: 2, name: 'Floor 2' },
     ],
   },
+  {
+    id: 'F3',
+    name: 'Factory 3',
+    focus: 'Fasteners, Packing & Shipping',
+    position: [68, 0],
+    width: 60,
+    depth: 40,
+    floorHeight: 8,
+    floors: [
+      { id: 'F3-1', buildingId: 'F3', level: 1, name: 'Floor 1' },
+      { id: 'F3-2', buildingId: 'F3', level: 2, name: 'Floor 2' },
+    ],
+  },
 ];
