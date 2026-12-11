@@ -32,4 +32,5 @@ export default function Alarms() {
     4000,
   );
   const selectMachine = useUi((s) => s.selectMachine);
+  const selectDepartment = useUi((s) => s.selectDepartment);
 }
