@@ -43,3 +43,10 @@ export interface MaterialDef {
   unit: Unit;
   kind: 'raw' | 'intermediate' | 'finished';
 }
+
+const mat = (id: MaterialType, name: string, unit: Unit, kind: MaterialDef['kind']): MaterialDef => ({
+  id,
+  name,
+  unit,
+  kind,
+});
