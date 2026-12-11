@@ -10,3 +10,4 @@ import { BAY_PITCH, FLEET, VEHICLES } from './vehicles';
 
 export type Point2 = [number, number];
 export type Point3 = [number, number, number];
+export type PlacementMap = Readonly<Record<string, MachinePlacement | undefined>>;
