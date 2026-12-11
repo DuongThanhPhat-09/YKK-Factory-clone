@@ -25,4 +25,5 @@ const material = new THREE.LineBasicMaterial({ vertexColors: true, depthTest: fa
 class Lines {
   readonly pos: number[] = [];
   readonly col: number[] = [];
+  private readonly c = new THREE.Color();
 }
