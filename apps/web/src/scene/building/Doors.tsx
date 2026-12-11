@@ -330,3 +330,7 @@ function Frames({ shown }: { shown: DoorDef[] }) {
   useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts]);
   return <Parts parts={parts} />;
 }
+
+export function Doors() {
+  const entered = useUi((s) => s.entered);
+}
