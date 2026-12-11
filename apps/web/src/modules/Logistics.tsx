@@ -155,3 +155,39 @@ function Lift({ l }: { l: LiftLive }) {
     </div>
   );
 }
+
+function Stations({ s }: { s: LogisticsLive['stations'] }) {
+  return (
+    <Card
+      title="Stations"
+      right={
+        <span className="tnum text-[11px] text-ink-3">
+          {s.busy} busy · {s.queued} queueing
+        </span>
+      }
+    >
+      {s.top.length === 0 ? (
+        <Empty>All free</Empty>
+      ) : (
+        <ul className="text-xs">
+          {s.top.map((x) => (
+            <li
+              key={`${x.machineId}${x.side}`}
+              className="flex items-center gap-2 border-b border-line/60 py-1.5 last:border-0"
+            >
+              {x.side === 'OUT' ? (
+                <ArrowUpFromLine size={13} aria-label="Loading" className="shrink-0 text-ink-3" />
+              ) : (
+                <ArrowDownToLine size={13} aria-label="Unloading" className="shrink-0 text-ink-3" />
+              )}
+              <span className="truncate">{machineById.get(x.machineId)?.name ?? 'Shipping dock'}</span>
+              <span className="tnum ml-auto whitespace-nowrap text-ink-2">
+                {x.queue > 0 ? `${x.queue} queueing` : 'Busy'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
