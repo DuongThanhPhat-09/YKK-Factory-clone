@@ -137,3 +137,6 @@ CREATE TABLE "FlowSample" (
     "simMinute" REAL NOT NULL PRIMARY KEY,
     "data" TEXT NOT NULL
 );
+
+-- CreateIndex
+CREATE INDEX "MaterialBatch_status_updatedMinute_idx" ON "MaterialBatch"("status", "updatedMinute");
