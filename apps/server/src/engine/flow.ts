@@ -467,5 +467,6 @@ export class FlowLedger {
       this.retireIfEmpty(batch);
     }
     out.qty = good;
+    out.qty0 = good;
   }
 }
