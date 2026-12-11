@@ -69,3 +69,4 @@ describe('door walls', () => {
   it('cut a hole in the storey wall exactly where each door is, wider than its frame', () => {
     for (const d of DOORS) {
       const b = buildingById.get(d.buildingId)!;
+      const faces = storeyFaces(b, 1);
