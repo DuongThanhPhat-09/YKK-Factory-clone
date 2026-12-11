@@ -599,4 +599,9 @@ describe('batch selection', () => {
     });
     expect(viewFor(ui(), {})).toEqual(viewFor({ ...ui(), focusId: null, machineId: 'DYE-01' }, {}));
   });
+
+  it('shows the whole complex for goods between buildings', () => {
+    ui().showBatch('B1', null);
+    expect(ui()).toMatchObject({ batchId: 'B1', entered: null, showFlow: true, flowMode: 'live' });
+  });
 });
