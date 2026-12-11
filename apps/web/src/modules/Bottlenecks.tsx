@@ -63,4 +63,14 @@ function Flags({ b }: { b: BalanceLive }) {
         Balanced
       </span>
     );
+  return (
+    <span className="inline-flex flex-wrap justify-end gap-x-2 gap-y-0.5">
+      {b.flags.map((f) => (
+        <span key={f} className="inline-flex items-center gap-1.5">
+          <i className="size-2 rounded-full" style={{ background: FLAG[f].color }} />
+          {FLAG[f].label}
+        </span>
+      ))}
+    </span>
+  );
 }
