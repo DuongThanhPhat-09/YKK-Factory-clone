@@ -64,3 +64,4 @@ function inputsOf(departmentId: string): string[] {
   );
   return [...new Set(used)].filter((b) => !made.has(b));
 }
+const inputsByDept = new Map(DEPARTMENTS.map((d) => [d.id, inputsOf(d.id)]));
