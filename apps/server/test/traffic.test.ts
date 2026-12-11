@@ -515,6 +515,8 @@ describe('lifts', () => {
       expect(liftTopSpeed(path)).toBeLessThanOrEqual(VEHICLES[type].speed);
       const dt = 0.0005;
       let top = 0;
+      for (let t = 0; t + dt <= ph.total; t += dt) {
+        const [a, b] = [liftRide(path, heading, t), liftRide(path, heading, t + dt)];
 });
 
 describe('who carries what', () => {
