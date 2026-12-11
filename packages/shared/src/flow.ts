@@ -163,3 +163,5 @@ export const INSPECTION_STAGES: readonly string[] = [
   'met-insp',
   'pck-sort',
 ];
+
+const DECIMALS: Record<string, number> = { kg: 3, m: 2, pcs: 0 };
