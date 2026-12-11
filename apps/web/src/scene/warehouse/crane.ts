@@ -9,3 +9,15 @@ export const LIFT = 0.12;
 /** Position of a pallet on its roller bed, from the end of the racks: at the crane, and at the far end. */
 const AT_CRANE = 0.85;
 const AT_END = 2.05;
+
+/** When the steps of a movement end, as shares of it. */
+export const STEPS = {
+  go: 0.22,
+  reach: 0.3,
+  lift: 0.35,
+  back: 0.43,
+  carry: 0.7,
+  set: 0.78,
+  down: 0.83,
+  home: 0.91,
+} as const;
