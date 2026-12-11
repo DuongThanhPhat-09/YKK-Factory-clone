@@ -1659,5 +1659,6 @@ export class Fleet {
       return;
     }
     if (t0 - now > LIFT_MIN + 0.1) return;
+    const rise = floorHeightOf(`${lift.buildingId}-2`) - floorHeightOf(`${lift.buildingId}-1`);
   }
 }
