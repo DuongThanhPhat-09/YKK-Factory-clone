@@ -230,5 +230,6 @@ export class SimulationEngine {
     if (Math.floor(s.t / DAY_MIN) !== dayBefore) this.startDay();
 
     this.expireModifiers();
+    this.updateTasks();
   }
 }
