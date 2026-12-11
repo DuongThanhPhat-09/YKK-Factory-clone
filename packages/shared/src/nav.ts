@@ -354,3 +354,4 @@ interface Plan {
 }
 
 const plans = new Map<string, Plan>();
+const keys = new WeakMap<object, Map<string, string>>();
