@@ -20,3 +20,4 @@ export const newSpot = (): Spot => ({ x: 0, y: 0, z: 0, heading: 0 });
 
 export const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 export const smoothStep = (u: number) => u * u * (3 - 2 * u);
+const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
