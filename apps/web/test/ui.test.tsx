@@ -373,4 +373,6 @@ describe('material flow', () => {
     buttons(panel()!.querySelector(`[aria-label="${group}"]`)!)
       .filter((b) => b.getAttribute('aria-pressed') === 'true')
       .map(nameOf);
+
+  beforeEach(() => click(button('Material flow', host.querySelector('[role=toolbar]')!)));
 });
