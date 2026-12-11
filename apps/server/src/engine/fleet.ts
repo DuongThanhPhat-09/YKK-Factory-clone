@@ -362,5 +362,9 @@ export class Fleet {
     const rest = (at: Point3, heading: number, from: number, to: number) =>
       add(this.under(b, at[0], at[2], heading, levelOf(at[1])), from, to);
     const first = v.steps[0];
+    if (!first) {
+      rest(v.pos, v.heading, -EVER, EVER);
+      return out;
+    }
   }
 }
