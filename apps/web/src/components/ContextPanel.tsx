@@ -28,6 +28,7 @@ import { api, command } from '../api';
 import { useLive } from '../store/live';
 import { useTrace } from '../store/trace';
 import { useUi } from '../store/ui';
+import { playback } from '../scene/flow/FlowGoods';
 import { BatchStatusBadge, quantityOf, showIn3d } from './batch';
 import { BatchDetails } from './BatchInspector';
 import { MachineDetails, ScopeDetails } from './Inspector';
