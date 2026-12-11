@@ -886,4 +886,15 @@ export class SimulationEngine {
     if (st === 'RUNNING' || st === 'IDLE') throw new SimulationError('Machine does not need recovery', 409);
     this.restore(def);
   }
+
+  setOffline(id: string): void {
+    const def = this.def(id);
+    const m = this.machine(id);
+    if (m.status === 'OFFLINE') throw new SimulationError('Machine is already offline', 409);
+    if (m.status === 'MAINTENANCE') throw new SimulationError('Machine is under maintenance', 409);
+    this.clear(`fault:${id}`);
+    this.clear(`warn:${id}`);
+    m.until = null;
+    this.setStatus(def, 'OFFLINE', 'Taken offline by operator');
+  }
 }
