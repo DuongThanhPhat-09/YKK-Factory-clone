@@ -718,3 +718,9 @@ export interface FlowSample {
     score: number;
   } | null;
 }
+
+export interface TraceNode {
+  batch: BatchDto;
+  /** 0 is the batch asked for, negative is earlier, positive is later. */
+  level: number;
+}
