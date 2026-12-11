@@ -270,3 +270,4 @@ describe('door faults, interlock and sensors', () => {
     const ids = new Set(e.state.flow.vehicles.map((v) => v.id));
     for (let i = 0; i < 240; i++) {
       e.step();
+      const live = flowLive(e);
