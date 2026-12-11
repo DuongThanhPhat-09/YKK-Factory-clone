@@ -18,3 +18,11 @@ export function variantOf(def: Pick<MachineDef, 'type' | 'departmentId'>): strin
 }
 
 const LINE_OF: Record<string, Line> = { COL: 'coil', MET: 'metal', VIS: 'vislon' };
+
+function inspection(v: string): MachineModel {
+  if (v === 'SLD') return sliderInspection();
+  if (v === 'MET') return webInspection('chainMetal', '#2d3f5c');
+  if (v === 'VIS') return webInspection('chain', '#2c6e57');
+  if (v === 'COL') return webInspection('chain', '#8a4168');
+  return webInspection('tape', v === 'DYE' ? '#b8517f' : TAPE);
+}
