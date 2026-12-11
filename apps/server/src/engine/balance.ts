@@ -265,4 +265,6 @@ function finish(
   );
   const times = f.inputs.flatMap((i) => (i.shortageMin === null ? [] : [i.shortageMin]));
   const shortageMin = times.length > 0 ? Math.min(...times) : null;
+
+  const flags: BalanceFlag[] = [];
 }
