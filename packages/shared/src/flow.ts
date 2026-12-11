@@ -165,3 +165,8 @@ export const INSPECTION_STAGES: readonly string[] = [
 ];
 
 const DECIMALS: Record<string, number> = { kg: 3, m: 2, pcs: 0 };
+/** Rounds to the precision in which a unit is counted. */
+export function roundQty(q: number, unit: string, how: 'round' | 'floor' = 'round'): number {
+  const k = 10 ** (DECIMALS[unit] ?? 3);
+  return Math[how](q * k + (how === 'floor' ? 1e-6 : 0)) / k;
+}
