@@ -24,3 +24,4 @@ void main(){
 }`;
 
 const skyGeometry = new THREE.SphereGeometry(1, 32, 24);
+const colorTarget = new THREE.Color();
