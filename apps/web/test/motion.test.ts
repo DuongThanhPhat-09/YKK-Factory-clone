@@ -354,4 +354,9 @@ describe('cycle and job on the server', () => {
     run(0.1);
     expect(d.work).toBe(0.05);
   });
+
+  it('counts as movement, so that the machine is drawn', () => {
+    set(0.5);
+    expect(advanceDrive(newDrive(), ID, 1 / 60)).toBe(true);
+  });
 });
