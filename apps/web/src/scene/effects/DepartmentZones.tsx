@@ -10,4 +10,5 @@ import { onRoute, routeDepartments } from './routes';
 /** Lights up department zones: briefly when a floor opens, and while a zone is selected or on a shown route. */
 export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const depts = useMemo(() => departmentsOnFloor(floor.id), [floor.id]);
+  const selected = useUi((s) => (s.machineId ? null : s.departmentId));
 }
