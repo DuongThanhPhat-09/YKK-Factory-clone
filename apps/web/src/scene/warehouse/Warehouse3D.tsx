@@ -184,4 +184,11 @@ function Storage({ w }: { w: WarehouseDef }) {
     () => ({ mast: mastParts(h), carriage: carriageParts(), stage: stageParts(), blades: bladeParts() }),
     [h],
   );
+  useEffect(
+    () => () =>
+      Object.values(parts)
+        .flat()
+        .forEach((p) => p.geometry.dispose()),
+    [parts],
+  );
 }
