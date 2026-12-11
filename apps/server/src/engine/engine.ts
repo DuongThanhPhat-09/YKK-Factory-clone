@@ -207,4 +207,10 @@ export class SimulationEngine {
     this.state.layout = next;
     this.flow.fleet.replan();
   }
+
+  machine(id: string): MachineRt {
+    const m = this.state.machines[id];
+    if (!m) throw new SimulationError(`Unknown machine ${id}`, 404);
+    return m;
+  }
 }
