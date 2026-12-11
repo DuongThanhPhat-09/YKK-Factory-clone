@@ -105,4 +105,12 @@ const inputs = new Map<string, MaterialType[]>();
 /** Materials a machine works on. Each has a stand of its own. */
 function inputsOf(machineId: string): MaterialType[] {
   let list = inputs.get(machineId);
+  if (!list) {
+    list = [
+      ...new Set(
+        [...bufferUsers].flatMap(([b, users]) => (users.includes(machineId) ? [bufferMaterial.get(b)!] : [])),
+      ),
+    ];
+    inputs.set(machineId, list);
+  }
 }
