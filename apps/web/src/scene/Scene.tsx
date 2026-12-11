@@ -26,4 +26,17 @@ function RendererProbe() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const get = useThree((s) => s.get);
+  useEffect(() => {
+    if (import.meta.env.DEV)
+      Object.assign(window, {
+        __twinRenderer: gl,
+        __twinScene: scene,
+        __twinUi: useUi,
+        __twinLive: useLive,
+        __twinGet: get,
+        __twinMotions: motions,
+        __twinPlayback: playback,
+        __twinDrive: driveOf,
+      });
+  }, [gl, scene, get]);
 }
