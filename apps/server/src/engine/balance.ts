@@ -109,3 +109,11 @@ function stageCapacity(e: SimulationEngine, stageId: string): number {
     (m) => m.idealRate,
   );
 }
+
+/** How much of a buffer the stages that use it could take per minute, running at capacity. */
+function useOf(e: SimulationEngine, buffer: string): number {
+  if (buffer.startsWith('ship:')) {
+    const p = PRODUCTS.find((x) => `ship:${x.id}` === buffer)!;
+    return BASE_DEMAND * e.demandFactor() * p.mix;
+  }
+}
