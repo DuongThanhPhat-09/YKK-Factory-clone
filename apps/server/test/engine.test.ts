@@ -93,4 +93,15 @@ describe('failure and recovery', () => {
       true,
     );
   });
+
+  it('acknowledging does not fix the machine or resolve the alarm', () => {
+    const e = fresh();
+    e.failMachine('WVG-01');
+    const alarm = alarmsFor(e, 'WVG-01')[0]!;
+    e.acknowledgeAlarm(alarm.id);
+    e.runFor(120);
+    expect(e.machine('WVG-01').status).toBe('FAULT');
+    expect(alarmsFor(e, 'WVG-01')[0]!.status).toBe('ACKNOWLEDGED');
+    expect(() => e.acknowledgeAlarm(alarm.id)).toThrow(/already acknowledged/);
+  });
 });
