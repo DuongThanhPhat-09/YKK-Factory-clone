@@ -434,3 +434,24 @@ describe('logistics page', () => {
     for (const v of vehicles) expect(text).not.toContain(v.id);
   });
 });
+
+describe('simulation controls', () => {
+  it('pause and change speed', async () => {
+    click(button('Pause'));
+    click(button('5×'));
+    await settle();
+    expect(sent).toEqual([
+      { path: '/api/simulation', body: { action: 'pause' } },
+      { path: '/api/simulation', body: { action: 'speed', speed: 5 } },
+    ]);
+  });
+
+  it('a reset asks first', async () => {
+    click(button('Reset simulation'));
+    await settle();
+    expect(sent).toEqual([]);
+    click(button('Confirm reset'));
+    await settle();
+    expect(sent.map((s) => s.body.action)).toEqual(['reset']);
+  });
+});
