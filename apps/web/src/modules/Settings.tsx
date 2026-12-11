@@ -20,4 +20,5 @@ export default function Settings() {
   const ui = useUi();
   const running = useLive((s) => s.live?.running ?? false);
   const speed = useLive((s) => s.live?.speed ?? 1);
+  const clock = useLive((s) => formatSimTime(s.live?.t ?? 0));
 }
