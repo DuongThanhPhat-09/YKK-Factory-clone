@@ -76,3 +76,11 @@ interface FlowPath {
   total: number;
   meshes: THREE.InstancedMesh[];
 }
+
+/**
+ * Every machine that shares one model on a floor, drawn with instancing: the number of draw calls depends on the
+ * model, not on how many machines use it. Plain three.js, so that a frame costs no React work and no allocations.
+ */
+export class MachineBatch {
+  readonly group = new THREE.Group();
+}
