@@ -511,6 +511,7 @@ describe('lifts', () => {
     expect(seen.size).toBeGreaterThanOrEqual(4);
     for (const { type, path, heading } of seen.values()) {
       const ph = liftPhases(path);
+      expect(ph.total).toBeCloseTo(LIFT_TOTAL_MIN, 9);
 });
 
 describe('who carries what', () => {
