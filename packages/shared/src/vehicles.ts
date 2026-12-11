@@ -168,3 +168,6 @@ export const FLEET: FleetEntry[] = [
   ...bays('F3-2', 18.2, -18, [['CART', 8]]),
 ];
 export const fleetById: ReadonlyMap<string, FleetEntry> = new Map(FLEET.map((v) => [v.id, v]));
+
+/** Minutes to move a load between a vehicle and a stand. */
+export const HANDLING_MIN = 0.15;
