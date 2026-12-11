@@ -53,4 +53,33 @@ export function floorPath(a: Rect, b: Rect, others: readonly Rect[] = []): [numb
   const M = 0.3;
   const clear = others.map((r): Rect => ({ x0: r.x0 - 0.5, z0: r.z0 - 0.5, x1: r.x1 + 0.5, z1: r.z1 + 0.5 }));
   let best: { cost: number; path: [number, number][] } = { cost: Infinity, path: [] };
+  for (const alongX of [true, false]) {
+    // Work in (along, across) coordinates, then swap back.
+    const flip = (r: Rect) => (alongX ? r : { x0: r.z0, x1: r.z1, z0: r.x0, z1: r.x1 });
+    const [p, q] = [flip(a), flip(b)];
+    const gap = Math.max(q.x0 - p.x1, p.x0 - q.x1);
+    if (gap < 0.2) continue;
+    const s = q.x0 > p.x1 ? 1 : -1;
+    const from = s > 0 ? p.x1 + M : p.x0 - M;
+    const to = s > 0 ? q.x0 - M : q.x1 + M;
+    const pz = (p.z0 + p.z1) / 2;
+    const qz = (q.z0 + q.z1) / 2;
+    const span = Math.abs(to - from);
+    for (const t of [0.5, 1 - 0.9 / Math.max(1.8, span), 0.9 / Math.max(1.8, span), 0.35, 0.65]) {
+      const mid = from + (to - from) * t;
+      const raw: [number, number][] = [
+        [from, pz],
+        [mid, pz],
+        [mid, qz],
+        [to, qz],
+      ];
+      const path = (alongX ? raw : raw.map(([x, z]): [number, number] => [z, x])).filter((c, i, all) => {
+        const before = all[i - 1];
+        return !before || Math.hypot(c[0] - before[0], c[1] - before[1]) > 0.05;
+      });
+      let cost = Math.abs(pz - qz) * 0.02 + Math.abs(t - 0.5) * 0.01 - gap * 0.01;
+      for (let i = 1; i < path.length; i++) for (const r of clear) cost += inside(path[i - 1]!, path[i]!, r);
+      if (cost < best.cost) best = { cost, path };
+    }
+  }
 }
