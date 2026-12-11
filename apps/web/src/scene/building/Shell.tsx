@@ -264,11 +264,9 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     // The faces repeat it every 4 m along themselves.
     map.repeat.set(1, 1);
     map.needsUpdate = true;
-    // Rendering only back faces hides whichever walls stand between the camera and the machines.
-    const wall = new THREE.MeshStandardMaterial({
-      color: '#aeb6bc',
-      map,
-      roughness: 0.62,
+    // The faces look into the building: whichever wall stands between the camera and the machines is seen from behind,
+    // and so not drawn.
+    const wall = new THREE.MeshStandardMaterial({ color: '#aeb6bc', map, roughness: 0.62, metalness: 0.1 });
       metalness: 0.1,
       side: THREE.BackSide,
     });
