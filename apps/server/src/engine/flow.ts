@@ -414,5 +414,15 @@ export class FlowLedger {
 
     const key = `${stage.id}:${pick}`;
     this.f.made[key] = (this.f.made[key] ?? 0) + qty;
+    // A product that could not run for a while gets no more than a few batches of catching up.
+    if (stage.recipes.length > 1) {
+      const most = Math.max(
+        ...stage.recipes.map((x, i) => (this.f.made[`${stage.id}:${i}`] ?? 0) / x.weight),
+      );
+      stage.recipes.forEach((x, i) => {
+        const k = `${stage.id}:${i}`;
+        this.f.made[k] = Math.max(this.f.made[k] ?? 0, (most - BATCH_QTY[stage.id]! * 12) * x.weight);
+      });
+    }
   }
 }
