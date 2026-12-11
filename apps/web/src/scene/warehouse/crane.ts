@@ -86,3 +86,8 @@ export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose
   if (!m.inbound && out.placed) out.load[2] += (AT_END - AT_CRANE) * during(p, STEPS.home - 0.02, 1);
   return out;
 }
+
+/** Movement number `n` of a storage system, as far as the last message tells. */
+function moveNumber(live: WarehouseLive, n: number): CraneMove | null {
+  const { crane, recent } = live;
+}
