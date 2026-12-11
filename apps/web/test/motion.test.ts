@@ -488,3 +488,6 @@ describe('loom', () => {
   const model = loom();
   const find = (f: (p: MovingPart) => boolean) => model.moving.filter(f);
   const heddles = find((p) => p.motion.kind === 'slide' && p.motion.axis === 'y')[0]!;
+  const [back, front] = find(
+    (p) => p.motion.kind === 'swing' && p.motion.axis === 'x' && p.motion.hz === SHED_HZ,
+  );
