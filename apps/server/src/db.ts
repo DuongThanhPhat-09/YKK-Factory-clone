@@ -142,4 +142,7 @@ async function seedFlow(tx: Prisma.TransactionClient): Promise<void> {
     })),
   });
   await tx.billOfMaterials.deleteMany();
+  await tx.billOfMaterials.createMany({
+    data: BOM.map(({ input, output, ...x }) => ({ ...x, inputType: input, outputType: output })),
+  });
 }
