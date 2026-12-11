@@ -228,6 +228,8 @@ export function liftRide(
     // Gate shuts, the platform travels with the vehicle standing on it, the gate opens.
     const k = smoothStep(clamp01((t - ph.shut) / LIFT_TRAVEL_MIN));
     const y = p2[1] + (p3[1] - p2[1]) * k;
+    return { pos: [p2[0], y, p2[2]], heading: wrapAngle(inward), y, phase: 'MOVING' };
+  }
     return { pos: [p2[0], y, p2[2]], heading: wrapAngle(inward + Math.PI * k), y, phase: 'MOVING' };
   }
   const k = smoothStep(clamp01((t - out) / LIFT_BOARD_MIN));
