@@ -799,4 +799,5 @@ export function splitAtReversals(line: Point2[]): Point2[][] {
     else out[i - 1]![out[i - 1]!.length - 1] = out[i]!.at(-1)!;
     out.splice(i--, 1);
   }
+  return out;
 }
