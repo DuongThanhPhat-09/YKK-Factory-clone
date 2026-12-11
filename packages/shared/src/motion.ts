@@ -53,3 +53,4 @@ function measure(path: readonly Point3[]): Float64Array {
   }
   return cum;
 }
+export const lengthOf = (path: readonly Point3[]): number => measure(path)[path.length - 1]!;
