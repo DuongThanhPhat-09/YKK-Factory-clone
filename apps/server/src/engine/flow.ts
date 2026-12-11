@@ -413,5 +413,6 @@ export class FlowLedger {
     delete this.f.waiting[def.id];
 
     const key = `${stage.id}:${pick}`;
+    this.f.made[key] = (this.f.made[key] ?? 0) + qty;
   }
 }
