@@ -446,3 +446,5 @@ export interface StationLive {
   queue: string[];
   expected: string[];
 }
+
+export type LiftPhase = 'IDLE' | 'CALLED' | 'BOARDING' | 'MOVING' | 'LEAVING';
