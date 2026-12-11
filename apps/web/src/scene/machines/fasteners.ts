@@ -588,3 +588,12 @@ export function pelletFeeder(): MachineModel {
     ],
   };
 }
+
+/**
+ * Injection moulding: elements are moulded directly onto the tape. The moving platen rides on the four tie bars and
+ * closes on the tape, which hangs in front of the fixed half of the mould.
+ */
+export function molding(): MachineModel {
+  /** Where the mould halves meet, and the end of the clamping cylinder. */
+  const face = -0.45;
+}
