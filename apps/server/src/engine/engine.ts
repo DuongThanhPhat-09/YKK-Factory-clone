@@ -175,5 +175,6 @@ export class SimulationEngine {
       trend: [],
       trendAcc: {},
     };
+    return new SimulationEngine(state as EngineState);
   }
 }
