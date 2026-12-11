@@ -54,4 +54,5 @@ interface UiStore {
   route: ProductId | null;
   flowMode: FlowMode;
   flowFilter: FlowFilter;
+  showBottlenecks: boolean;
 }
