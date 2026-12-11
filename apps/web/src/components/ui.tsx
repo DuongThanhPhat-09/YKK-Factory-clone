@@ -345,3 +345,7 @@ export const SEVERITY_COLOR: Record<Severity, string> = {
   WARNING: '#f59e0b',
   INFO: '#338ced',
 };
+
+export function SeverityBadge({ severity }: { severity: Severity }) {
+  const c = SEVERITY_COLOR[severity];
+}
