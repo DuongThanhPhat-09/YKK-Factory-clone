@@ -245,5 +245,7 @@ export class SimulationEngine {
         good[def.id] = this.runStage(def, stage, dt);
       }
     }
+
+    this.addDemand(dt);
   }
 }
