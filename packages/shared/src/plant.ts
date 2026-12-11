@@ -15,3 +15,5 @@ export const INDEPENDENCE_NOTICE =
 
 /** Simulated clock origin. Fixed, so runs are reproducible. */
 export const SIM_EPOCH_MS = Date.UTC(2026, 0, 5, 6, 0, 0);
+export const simTimeToIso = (minute: number): string =>
+  new Date(SIM_EPOCH_MS + minute * 60_000).toISOString();
