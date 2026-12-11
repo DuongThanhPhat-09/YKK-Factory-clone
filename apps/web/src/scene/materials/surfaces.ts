@@ -178,3 +178,4 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
 };
 
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
+export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
