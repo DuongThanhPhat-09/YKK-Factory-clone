@@ -101,3 +101,11 @@ function chainCapacity(e: SimulationEngine, departmentId: string, stageId: strin
 function windowMinutes(e: SimulationEngine, id: string): number {
   return Math.min(WINDOW_BUCKETS, e.machine(id).win.length) * BUCKET_MIN + (e.state.t % BUCKET_MIN);
 }
+
+/** Output per minute of a stage's machines in working order. */
+function stageCapacity(e: SimulationEngine, stageId: string): number {
+  return sumBy(
+    MACHINES.filter((m) => m.stageId === stageId && !isDown(e.machine(m.id).status)),
+    (m) => m.idealRate,
+  );
+}
