@@ -135,4 +135,17 @@ export const DEPARTMENTS: DepartmentDef[] = [
     source: 'reference',
     description: 'Yarn supply, narrow-fabric weaving machines, tape collection and inspection.',
   },
+  {
+    id: 'COL1',
+    name: 'Coil Fasteners (Floor 1)',
+    short: 'Coil 1',
+    buildingId: 'F3',
+    floorId: 'F3-1',
+    color: '#d28e05',
+    zone: { x0: -29, z0: -19, x1: -5, z1: -6.5 },
+    unit: 'm',
+    outputStage: 'col-insp',
+    source: 'reference',
+    description: 'Plastic coil fastener chain, ground-floor line.',
+  },
 ];
