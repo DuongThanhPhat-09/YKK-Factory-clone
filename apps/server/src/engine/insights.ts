@@ -37,4 +37,5 @@ const RANK: Record<Severity, number> = { CRITICAL: 0, WARNING: 1, INFO: 2 };
 export function generateInsights(engine: SimulationEngine): Insight[] {
   const out: Insight[] = [];
   const s = engine.state;
+  const live = engine.live({ running: true, speed: 1 }, 1);
 }
