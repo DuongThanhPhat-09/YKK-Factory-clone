@@ -692,4 +692,13 @@ export class Builder {
     }
     return this;
   }
+
+  /**
+   * Energy chain for a moving carriage: a lower run on the floor of its tray, a bend of radius `r` and an upper run.
+   * It starts at `a` and runs `length` along `axis`.
+   */
+  dragChain(a: V3, length: number, r = 0.12, axis: 'x' | 'z' = 'x', width = 0.1): this {
+    const off = (s: number, y: number): V3 =>
+      axis === 'x' ? [a[0] + s, a[1] + y, a[2]] : [a[0], a[1] + y, a[2] + s];
+  }
 }
