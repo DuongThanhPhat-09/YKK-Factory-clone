@@ -150,5 +150,6 @@ export default function Maintenance() {
   };
   const save = async () => {
     if (!form) return;
+    const { id, inMin, machineId, ...rest } = form;
   };
 }
