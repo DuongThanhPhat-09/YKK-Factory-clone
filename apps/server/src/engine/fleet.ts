@@ -1901,5 +1901,6 @@ export class Fleet {
     // Only the knots that matter between these times, and the part of the way they cover, with room for the axles.
     const { knots } = step;
     const [ta, tb] = [p.from - b.ramp - 1e-6, Math.min(until, step.t1) + b.ramp + 1e-6];
+    let i0 = 0;
   }
 }
