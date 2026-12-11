@@ -307,5 +307,6 @@ export class FlowLedger {
     }
     this.f.lots[buffer] = this.f.lots[buffer]!.filter((id) => this.f.batches[id]!.qty > EPS);
     this.f.io[buffer]!.cur[1] += qty;
+    this.refresh(buffer);
   }
 }
