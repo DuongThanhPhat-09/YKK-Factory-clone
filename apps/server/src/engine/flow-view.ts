@@ -59,3 +59,25 @@ export function locationOf(b: Pick<BatchFields, 'status' | 'at' | 'dest' | 'slot
 }
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
+
+export function batchDto(b: BatchFields): BatchDto {
+  return {
+    id: b.id,
+    material: b.mat,
+    product: b.prod,
+    quantity: round3(b.qty + b.held),
+    initialQuantity: b.qty0,
+    unit: b.unit,
+    status: b.status,
+    machineId: b.at,
+    departmentId: departmentAt(b.at),
+    location: locationOf(b),
+    stage: b.stage,
+    destination: b.dest,
+    buffer: b.buf,
+    slot: b.slot,
+    createdAt: b.created,
+    updatedAt: b.updated,
+    rejected: b.rejected,
+  };
+}
