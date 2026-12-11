@@ -168,3 +168,4 @@ const palletGeometry = (() => {
   for (const z of [-0.6, 0, 0.6]) b.box('fabric', '#80623f', [1.25, 0.09, 0.1], [0, 0.045, z]);
   return b.build()[0]!.geometry;
 })();
+const loadMaterial = new THREE.MeshStandardMaterial({ roughness: 0.75, vertexColors: true });
