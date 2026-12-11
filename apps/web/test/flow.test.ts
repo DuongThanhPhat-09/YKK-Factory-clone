@@ -153,4 +153,29 @@ describe('where goods stand', () => {
           spots.some((p) => p[0] === x && p[2] === z && Math.abs(y - p[1] - CONTAINER.height) < 1e-6),
       ).toBe(true);
   });
+
+  it('uses up input and fills output container by container as a job advances', () => {
+    const counts = (progress: number) => {
+      const job = {
+        id: 'J',
+        batchId: 'OUT',
+        material: 'WOVEN_TAPE' as const,
+        product: null,
+        quantity: PER_CONTAINER.WOVEN_TAPE * 4,
+        progress,
+        rejected: 0,
+        startedAt: 0,
+        inputs: [{ batchId: 'IN', material: 'YARN' as const, quantity: PER_CONTAINER.YARN * 4, unit: 'kg' }],
+      };
+      const b = [
+        batch('IN', { status: 'PROCESSING' }),
+        batch('OUT', { material: 'WOVEN_TAPE', status: 'PROCESSING' }),
+      ];
+      const out = standing(flowOf(b, { 'WVG-01': queue([], job) }), {}, every);
+      return ['IN', 'OUT'].map((id) => out.find((s) => s.batchId === id)?.spots.length ?? 0);
+    };
+    expect(counts(0)).toEqual([4, 0]);
+    expect(counts(0.5)).toEqual([2, 2]);
+    expect(counts(1)).toEqual([0, 4]);
+  });
 });
