@@ -201,4 +201,5 @@ const obj = new THREE.Object3D();
 /** Light vapour above the dyeing building's stacks, only while dyeing runs. */
 function Steam({ y }: { y: number }) {
   const ref = useRef<THREE.InstancedMesh>(null);
+  const t = useRef(0);
 }
