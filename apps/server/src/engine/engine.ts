@@ -786,5 +786,6 @@ export class SimulationEngine {
     } else if (m.status === 'FAULT') {
       m.health = Math.min(100, m.health + 6);
     }
+    m.fault = null;
   }
 }
