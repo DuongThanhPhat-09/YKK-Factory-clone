@@ -129,4 +129,19 @@ describe('presses on the machines', () => {
       }
     },
   );
+
+  it.each(presses.map((p) => [p.type, p] as const))(
+    '%s never goes below the floor or out of the machine',
+    (_, p) => {
+      const { footprint } = PROFILES[p.type as ModelType];
+      const box = boxOf(p.part);
+      for (const k of p.part.at.keys())
+        for (const s of [0, 0.42]) {
+          const b = box.clone().translate(pose(p.part, k, s).pos);
+          expect(b.min.y).toBeGreaterThan(0.5);
+          expect(Math.max(-b.min.x, b.max.x)).toBeLessThan(footprint[0] / 2);
+          expect(Math.max(-b.min.z, b.max.z)).toBeLessThan(footprint[1] / 2);
+        }
+    },
+  );
 });
