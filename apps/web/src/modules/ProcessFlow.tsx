@@ -290,4 +290,10 @@ export default function ProcessFlow() {
       await reload();
     }
   };
+  const reset = async () => {
+    if (await command(() => api(`/routes/${id}`, { method: 'DELETE' }), 'Route reset to default')) {
+      setDraft(null);
+      await reload();
+    }
+  };
 }
