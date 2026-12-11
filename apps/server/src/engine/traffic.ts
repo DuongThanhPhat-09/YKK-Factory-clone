@@ -79,4 +79,8 @@ export function touches(a: Omit<Slot, 'from' | 'to'>, b: Omit<Slot, 'from' | 'to
     toStretch(b.x1, b.z1, a.x0, a.z0, a.x1, a.z1) < sum
   )
     return true;
+  return (
+    side(a.x0, a.z0, a.x1, a.z1, b.x0, b.z0) * side(a.x0, a.z0, a.x1, a.z1, b.x1, b.z1) < 0 &&
+    side(b.x0, b.z0, b.x1, b.z1, a.x0, a.z0) * side(b.x0, b.z0, b.x1, b.z1, a.x1, a.z1) < 0
+  );
 }
