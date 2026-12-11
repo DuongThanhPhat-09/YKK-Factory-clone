@@ -159,3 +159,17 @@ const wallX = (id: BuildingId, s: -1 | 1) => {
 };
 /** Middle of the shipping door, floor-local. */
 const DOCK_DOOR_X = -2;
+export const DOORS: DoorDef[] = [
+  door('F1', 'east', wallX('F1', 1), LANE_Z, 'SLIDING', 'Covered lane to Factory 2'),
+  door('F2', 'west', wallX('F2', -1), LANE_Z, 'SLIDING', 'Covered lane to Factory 1'),
+  door('F2', 'east', wallX('F2', 1), LANE_Z, 'ROLLING', 'Covered lane to Factory 3'),
+  door('F3', 'west', wallX('F3', -1), LANE_Z, 'ROLLING', 'Covered lane to Factory 2'),
+  door(
+    'F3',
+    'south',
+    buildingById.get('F3')!.position[0] + DOCK_DOOR_X,
+    buildingById.get('F3')!.depth / 2,
+    'SECTIONAL',
+    'Shipping dock',
+  ),
+];
