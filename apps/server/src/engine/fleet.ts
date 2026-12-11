@@ -1596,4 +1596,11 @@ export class Fleet {
     }
     return false;
   }
+
+  // ---------------------------------------------------------------- where things are
+
+  private atHome(v: VehicleRt): boolean {
+    const [x, y, z] = toWorld(bay(v.id));
+    return Math.abs(v.pos[0] - x) < 0.5 && Math.abs(v.pos[2] - z) < 0.5 && Math.abs(v.pos[1] - y) < 1;
+  }
 }
