@@ -1960,5 +1960,6 @@ export class Fleet {
   logistics(): LogisticsLive {
     const f = this.s.flow;
     const count = (...list: VehicleRt['status'][]) => this.all.filter((v) => list.includes(v.status)).length;
+    const trips = f.transports.flatMap((t) => t.trips);
   }
 }
