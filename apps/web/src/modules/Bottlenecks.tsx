@@ -43,3 +43,12 @@ function Bottleneck({ b, rank }: { b: BottleneckLive; rank: number }) {
     </Card>
   );
 }
+
+const FLAG: Record<BalanceFlag, { label: string; color: string }> = {
+  BOTTLENECK: { label: 'Bottleneck', color: '#ef4444' },
+  UNDER_CAPACITY: { label: 'Under capacity', color: '#f59e0b' },
+  STARVED: { label: 'Starved', color: '#f59e0b' },
+  BLOCKED: { label: 'Blocked', color: '#f59e0b' },
+  EXCESS_WIP: { label: 'Excess WIP', color: '#f59e0b' },
+  SHORTAGE: { label: 'Shortage', color: '#ef4444' },
+};
