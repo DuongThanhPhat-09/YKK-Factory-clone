@@ -53,4 +53,18 @@ describe('material flow', () => {
       }
     }
   });
+  it('never stores more than the warehouse holds', () => {
+    const e = fresh();
+    // Checked every hour of a day. A store may run empty for a while when what comes after it takes all there is.
+    const most = new Map<string, number>();
+    for (let hour = 0; hour < 24; hour++) {
+      e.runFor(60);
+      for (const w of WAREHOUSES) {
+        const used = e.state.warehouses[w.id]!.slots.filter(Boolean).length;
+        expect(used).toBeLessThanOrEqual(w.bays * w.levels * 2);
+        most.set(w.id, Math.max(most.get(w.id) ?? 0, used));
+      }
+    }
+    for (const w of WAREHOUSES) expect(most.get(w.id)).toBeGreaterThan(0);
+  });
 });
