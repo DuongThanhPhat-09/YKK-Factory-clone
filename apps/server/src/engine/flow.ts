@@ -105,5 +105,23 @@ export class FlowLedger {
         this.store(b.id, this.create({ ...this.kindOf(b.id), qty: lot, status: 'WAITING', at }));
       }
     }
+    for (const w of WAREHOUSES) {
+      const rt = s.warehouses[w.id]!;
+      const pallet = (item: WarehouseItemDef, qty: number, patch: Partial<BatchRt>) =>
+        this.create({ ...this.itemKind(item), qty, status: 'IN_STORAGE', at: w.machineId, ...patch }).id;
+      rt.slots.forEach((x, slot) => {
+        if (!x) return;
+        const item = w.items.find((i) => i.id === x.item)!;
+        x.batch = pallet(item, x.qty, { slot });
+      });
+      if (rt.current) {
+        const item = w.items.find((i) => i.id === rt.current!.itemId)!;
+        rt.current.batch = pallet(item, rt.current.qty, { status: 'IN_TRANSIT' });
+      }
+      for (const item of w.items) {
+        const n = rt.receiving[item.id] ?? 0;
+        for (let i = 0; i < n; i++) this.receive(w.machineId, item);
+      }
+    }
   }
 }
