@@ -94,6 +94,7 @@ function DoorRows() {
           step={25}
           disabled={!doorHold}
           value={Math.round((doorHold?.open ?? 0) * 100)}
+          onChange={(e) => doorHold && holdDoor({ id: doorHold.id, open: Number(e.target.value) / 100 })}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
