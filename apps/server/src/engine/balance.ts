@@ -269,4 +269,11 @@ function finish(
   const flags: BalanceFlag[] = [];
   let note = `Makes ${fmtRate(f.outputRate)} of a possible ${fmtRate(f.capacity)} ${f.unit}/min.`;
   const short = f.demand !== null && f.demand > 0 && f.capacity < f.demand * SHORT;
+  if (short) {
+    // Flat out, it holds up what follows; otherwise it could not keep up even if it were.
+    flags.push(f.outputRate >= f.capacity * FLAT_OUT ? 'BOTTLENECK' : 'UNDER_CAPACITY');
+    const down = all.filter((m) => isDown(e.machine(m.id).status));
+    const can = `an make ${fmtRate(f.capacity)} ${f.unit}/min now; what follows could use ${fmtRate(f.demand!)}.`;
+    note = down.length > 0 ? `${down.length} of ${all.length} machines stopped. It c${can}` : `C${can}`;
+  }
 }
