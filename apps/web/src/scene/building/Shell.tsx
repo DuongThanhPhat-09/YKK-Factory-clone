@@ -39,4 +39,5 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
   run('#5d666e', 0.07, 0.09, 0.14, 0.16);
   // eaves beam
   b.box('paint', '#59636d', [len, 0.34, 0.06], [0, WALL_H - 0.2, 0.3]);
+  for (const y of [WALL_H - 0.36, WALL_H - 0.04]) b.box('paint', '#59636d', [len, 0.04, 0.3], [0, y, 0.2]);
 }
