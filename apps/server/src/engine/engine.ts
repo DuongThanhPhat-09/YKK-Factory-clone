@@ -532,4 +532,8 @@ export class SimulationEngine {
       this.flow.pickOutbound(batch);
     }
   }
+
+  private finishMove(w: WarehouseDef, rt: WarehouseRt): void {
+    const s = this.state;
+  }
 }
