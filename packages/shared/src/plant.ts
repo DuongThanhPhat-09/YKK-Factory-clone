@@ -477,3 +477,5 @@ export const MACHINES: MachineDef[] = ROWS.map(
     };
   },
 );
+
+export const machineById: ReadonlyMap<string, MachineDef> = new Map(MACHINES.map((m) => [m.id, m]));
