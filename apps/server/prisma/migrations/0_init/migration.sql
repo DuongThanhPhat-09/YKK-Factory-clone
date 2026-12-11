@@ -190,3 +190,12 @@ CREATE TABLE "SimulationRun" (
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" DATETIME NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "FactoryLayout" (
+    "machineId" TEXT NOT NULL PRIMARY KEY,
+    "x" REAL NOT NULL,
+    "z" REAL NOT NULL,
+    "rotation" REAL NOT NULL,
+    "isCustom" BOOLEAN NOT NULL DEFAULT false
+);
