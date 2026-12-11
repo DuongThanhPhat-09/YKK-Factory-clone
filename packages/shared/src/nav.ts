@@ -181,3 +181,5 @@ export const OUTWARD: Record<DoorDef['side'], Point2> = { west: [-1, 0], east: [
 
 /** Where forklifts set down finished goods, scene coordinates. */
 export const DOCK: Point3 = [doorOf('F3', 'south').x, 0, 24.4];
+/** Place of pallet `i` that waits for the truck, scene coordinates. */
+export const dockSpot = (i: number): Point2 => [DOCK[0] + 2.1 + (i % 6) * 1.25, 23.6];
