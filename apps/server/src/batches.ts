@@ -163,4 +163,5 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
       const active = engine.state.flow.batches[r.id];
       return { batch: active ? batchDto(active) : fromRow(r), level: level.get(r.id)! };
     });
+  nodes.push({ batch, level: 0 });
 }
