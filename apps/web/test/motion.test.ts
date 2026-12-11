@@ -437,4 +437,19 @@ describe('storage crane', () => {
     expect(third.z).toBeCloseTo(back.z, 9);
     expect(third.y).toBeCloseTo(back.y, 9);
   });
+
+  const live = (o: Partial<WarehouseLive['crane']>, recent: unknown[] = []) =>
+    ({
+      crane: {
+        busy: true,
+        slot: 4,
+        direction: 'INBOUND',
+        itemId: 'x',
+        progress: 0,
+        start: null,
+        move: 10,
+        ...o,
+      },
+      recent,
+    }) as unknown as WarehouseLive;
 });
