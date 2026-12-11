@@ -225,5 +225,6 @@ export function schedule(
       k--;
     }
     lo[k] = x;
+    hi[k] = to + early;
   };
 }
