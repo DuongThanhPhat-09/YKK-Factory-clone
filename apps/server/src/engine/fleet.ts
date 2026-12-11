@@ -697,5 +697,16 @@ export class Fleet {
   private worstWait(steps: readonly StepRt[]): (Round & { goal: Goal }) | null {
     let worst = DETOUR_MIN;
     let found: (Round & { goal: Goal }) | null = null;
+    for (const step of steps) {
+      if (step.kind !== 'drive' || step.t1 < this.clock) continue;
+      const end = step.knots.at(-1)![1];
+      step.knots.forEach((k, i) => {
+        const prev = step.knots[i - 1];
+        if (!prev || k[1] - prev[1] > 0.01 || k[0] - prev[0] < worst || end - k[1] < 6 || k[1] < 1) return;
+        worst = k[0] - prev[0];
+        const p = along(step.path, k[1] + 2.5, this.spot);
+        found = { x: p.x, z: p.z, r: 0.8, level: levelOf(p.y), goal: step.goal };
+      });
+    }
   }
 }
