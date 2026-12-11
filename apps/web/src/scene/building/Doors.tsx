@@ -216,7 +216,7 @@ function panelParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] }
   const leaf = new Builder();
   // steel leaf with a vision panel and a rubber edge where the two meet
   leaf.body('#a8b3bf', [0.06, H, SLIDE_LEAF], [0, H / 2, 0], 0.01, 'metal');
-  leaf.box('glass', '#9fd8f0', [0.065, 0.7, W / 2 - 0.5], [0, H * 0.62, 0]);
+  leaf.box('glass', '#9fd8f0', [0.065, 0.7, SLIDE_LEAF - 0.58], [0, H * 0.62, 0]);
   leaf.box('dark', '#20262e', [0.07, H, 0.05], [0, H / 2, -(W / 4 + 0.03)]);
   leaf.box('paint', '#dba91b', [0.066, 0.16, W / 2 + 0.06], [0, 0.95, 0]);
   const slat = new Builder();
