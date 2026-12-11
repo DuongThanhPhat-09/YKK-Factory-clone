@@ -223,5 +223,6 @@ export class Playback {
 
   private pose(dt: number): void {
     const part = this.queue[0];
+    const t = this.time;
   }
 }
