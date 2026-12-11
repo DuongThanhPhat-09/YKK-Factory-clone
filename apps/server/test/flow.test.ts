@@ -95,4 +95,6 @@ function checkInvariants(e: SimulationEngine): void {
   ];
   expect(new Set(places).size).toBe(places.length);
   const reserved = new Map<string, number>();
+  for (const j of Object.values(f.jobs))
+    for (const i of j.inputs) reserved.set(i.batch, (reserved.get(i.batch) ?? 0) + i.qty);
 }
