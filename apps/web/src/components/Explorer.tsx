@@ -25,4 +25,26 @@ function DepartmentRow({ id }: { id: string }) {
   const selected = useUi((s) => s.departmentId === id);
   const select = useUi((s) => s.selectDepartment);
   const alarms = useLive((s) => s.live?.kpis.departments[id]?.activeAlarms ?? 0);
+  return (
+    <li>
+      <button
+        onClick={() => select(id)}
+        aria-expanded={selected}
+        className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs font-medium ${selected ? 'bg-panel-2 text-ink' : 'text-ink-2 hover:bg-panel-2'}`}
+      >
+        <i className="h-3 w-1 shrink-0 rounded-full" style={{ background: d.color }} />
+        <span className="truncate">{d.name}</span>
+        {alarms > 0 && (
+          <span className="tnum ml-auto rounded bg-crit/20 px-1 text-[10px] text-red-300">{alarms}</span>
+        )}
+      </button>
+      {selected && (
+        <div className="my-1 ml-3 border-l border-line pl-1">
+          {MACHINES.filter((m) => m.departmentId === id).map((m) => (
+            <MachineRow key={m.id} id={m.id} name={m.name} />
+          ))}
+        </div>
+      )}
+    </li>
+  );
 }
