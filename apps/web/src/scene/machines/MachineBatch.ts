@@ -181,5 +181,15 @@ export class MachineBatch {
       this.group.visible = inView;
     }
     let changed = false;
+    for (let i = 0; i < this.defs.length; i++) {
+      const moved = dt > 0 && advanceDrive(this.drives[i]!, this.defs[i]!.id, dt);
+      if (!inView) {
+        if (moved) this.stale[i] = true;
+      } else if (moved || this.stale[i]) {
+        this.stale[i] = false;
+        this.pose(i);
+        changed = true;
+      }
+    }
   }
 }
