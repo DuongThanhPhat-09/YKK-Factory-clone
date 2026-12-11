@@ -214,3 +214,6 @@ CREATE INDEX "ProductionRecord_simMinute_idx" ON "ProductionRecord"("simMinute")
 
 -- CreateIndex
 CREATE INDEX "ProductionRecord_machineId_simMinute_idx" ON "ProductionRecord"("machineId", "simMinute");
+
+-- CreateIndex
+CREATE INDEX "DowntimeEvent_startMinute_idx" ON "DowntimeEvent"("startMinute");
