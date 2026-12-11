@@ -30,3 +30,5 @@ const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x)
 const IDLE_SHARE = 1 / 3;
 /** Minutes a machine has to be idle before it counts. */
 const IDLE_MIN = 3;
+/** Output buffers this full mean work in progress piles up. */
+const FULL = 0.85;
