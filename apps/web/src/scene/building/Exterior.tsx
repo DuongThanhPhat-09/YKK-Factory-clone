@@ -15,3 +15,5 @@ import { roofParts, storeyParts } from './facade';
 
 /** How visible the shell of an open building stays when it is shown as a transparent outline. */
 const GHOST = 0.14;
+/** Fainter still when the point is to see what moves inside. */
+const XRAY = 0.06;
