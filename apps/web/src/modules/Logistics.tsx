@@ -89,3 +89,8 @@ function Place({
     </button>
   );
 }
+
+/** The site from the front: floors on top of each other, and the yard below. */
+function Traffic({ floors }: { floors: LogisticsLive['floors'] }) {
+  const { enter, overview } = useUi.getState();
+}
