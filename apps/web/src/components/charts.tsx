@@ -17,3 +17,6 @@ import {
   YAxis,
 } from 'recharts';
 import { compact, num } from './ui';
+
+/** Categorical order validated for colour-vision deficiency on the #111827 panel surface. */
+export const SERIES = ['#338ced', '#e76624', '#00a888'] as const;
