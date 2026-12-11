@@ -249,4 +249,6 @@ export default function Maintenance() {
       </li>
     );
   };
+  const list = (items: MaintenanceTaskDto[], empty: string) =>
+    items.length ? <ul>{items.map(row)}</ul> : <Empty>{empty}</Empty>;
 }
