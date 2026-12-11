@@ -21,4 +21,5 @@ export function CameraRig() {
   const entered = useUi((s) => s.entered);
   const floorId = useUi((s) => s.floorId);
   const details = useUi((s) => s.details);
+  const first = useRef(true);
 }
