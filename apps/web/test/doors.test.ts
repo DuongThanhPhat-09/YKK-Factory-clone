@@ -139,3 +139,4 @@ describe('door leaves', () => {
       // Closed, each leaf covers its half and a little of the other.
       expect(Math.abs(shut) - SLIDE_LEAF / 2).toBeLessThan(0);
       expect(Math.abs(shut) + SLIDE_LEAF / 2).toBeGreaterThan(DOOR_WIDTH / 2);
+      let was = Math.abs(shut);
