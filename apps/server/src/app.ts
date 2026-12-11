@@ -302,4 +302,7 @@ export async function buildApp(
     }),
   );
   app.get('/api/warehouses', async () => WAREHOUSES);
+
+  // ------------------------------------------------------------ material flow
+  app.get('/api/flow', async () => flowLive(runtime.engine));
 }
