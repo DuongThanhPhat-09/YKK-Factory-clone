@@ -51,3 +51,14 @@ const FACTORIES: Record<ModelType, (variant: string) => MachineModel> = {
 export const MODEL_TYPES = Object.keys(FACTORIES) as ModelType[];
 
 const cache = new Map<string, MachineModel>();
+
+/** Geometry is built once per type, variant and level of detail, and shared by every machine that uses it. */
+export function machineModel(type: ModelType, variant = '', lod: Lod = 1): MachineModel {
+  const key = `${type}:${variant}:${lod}`;
+  let m = cache.get(key);
+  if (!m) {
+    m = withLod(lod, () => FACTORIES[type](variant));
+    cache.set(key, m);
+  }
+  return m;
+}
