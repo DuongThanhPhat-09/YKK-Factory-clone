@@ -270,4 +270,5 @@ function watch(e: SimulationEngine, ticks: number, perMessage = 1): number {
     }
     fleet.clearTrails();
   }
+  return hits;
 }
