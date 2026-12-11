@@ -159,6 +159,7 @@ export interface LiftPhases {
   open: number;
   turned: number;
   total: number;
+  on: number;
 /**
  * What a ride looks like `t` minutes after it began. The path is: where it waits, the gate, the platform below, the
  * platform above, the gate above.
