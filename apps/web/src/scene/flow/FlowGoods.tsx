@@ -80,4 +80,5 @@ const SMALL_VEHICLE: readonly Surface[] = ['paint', 'dark', 'metal', 'fabric'];
 class Pool {
   readonly meshes: THREE.InstancedMesh[];
   private n = 0;
+  private fixed = 0;
 }
