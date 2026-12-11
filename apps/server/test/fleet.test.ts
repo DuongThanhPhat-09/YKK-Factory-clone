@@ -259,4 +259,29 @@ describe('what cannot be done', () => {
     e.setLayout([]);
     until(e, () => !flow(e).transports.includes(tr));
   });
+
+  it('sends a vehicle back whose way is cut off, without moving it elsewhere', () => {
+    const e = fresh();
+    const bound = () =>
+      flow(e).vehicles.find(
+        (v) =>
+          v.speed > 0 &&
+          v.trip &&
+          flow(e).transports.find((t) => t.id === v.trip!.tr)!.from === 'WVG-01' &&
+          v.steps.find((x) => x.t1 > flow(e).clock)!.goal === 'SOURCE',
+      );
+    until(e, () => bound() !== undefined);
+    const v = bound()!;
+    const tr = flow(e).transports.find((t) => t.id === v.trip!.tr)!;
+    inTheWay(e);
+    for (let i = 0; i < 8; i++) {
+      const at = [...v.pos];
+      e.step();
+      expect(Math.hypot(...v.pos.map((x, k) => x - at[k]!))).toBeLessThan(specOf(v).speed * TICK_MIN * 1.1);
+    }
+    expect(tr.trips.every((x) => x.vehicle !== v.id || x.state !== 'ASSIGNED')).toBe(true);
+    expect(tr.note).toMatch(/stands where a vehicle has to stop/);
+    e.setLayout([]);
+    until(e, () => !flow(e).transports.includes(tr));
+  });
 });
