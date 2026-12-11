@@ -156,3 +156,5 @@ describe('door leaves', () => {
     const [cx, cy] = drumAt(H);
     for (const t of OPENINGS) {
       const poses = Array.from({ length: n }, (_, i) => rollingSlat(i, t, H));
+      // The bottom slat is as high as the travel: the opening below it is clear.
+      expect(poses[0]!.y).toBeCloseTo(t * H, 9);
