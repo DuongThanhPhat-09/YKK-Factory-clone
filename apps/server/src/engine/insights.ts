@@ -15,3 +15,8 @@ import type { SimulationEngine } from './engine';
 import { addCounters, type Counters, newCounters } from './state';
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
+const sum = (list: Counters[]): Counters => {
+  const c = newCounters();
+  for (const x of list) addCounters(c, x);
+  return c;
+};
