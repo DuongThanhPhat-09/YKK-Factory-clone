@@ -519,4 +519,39 @@ const crosses = (r: Rect, x0: number, z0: number, x1: number, z1: number): boole
 function planOf(floorId: string, places?: PlacementMap): Plan {
   const key = `${floorId}|${layoutKey(floorId, places)}`;
   let plan = plans.get(key);
+  if (!plan) {
+    if (plans.size > 40) plans.clear();
+    const b = buildingAt(floorId);
+    const lift = liftOf(b.id);
+    const obstacles = obstaclesOn(floorId, places);
+    const blocked = obstacles.map((o) => grow(o.rect, CLEARANCE));
+    const stops = MACHINES.filter((m) => m.floorId === floorId).flatMap((m) =>
+      (['in', 'out'] as const).map((side) => stopSpot(m.id, side, places)),
+    );
+    const doors = (level: typeof DOORS) =>
+      level.flatMap((d) => (d.buildingId === b.id ? [inside(d, 1), inside(d, -1)] : []));
+    const ground = levelOf(floorId) === 1;
+    const base = {
+      floorId,
+      obstacles,
+      blocked,
+      stops,
+      doors: ground ? doors(DOORS.filter((d) => d.side !== 'south')) : [],
+      zones: zonesOn(floorId),
+      bounds: {
+        x0: -b.width / 2 + WALL,
+        x1: b.width / 2 - WALL,
+        z0: -b.depth / 2 + WALL,
+        z1: b.depth / 2 - WALL,
+      },
+      ends: [
+        ...stops,
+        ...FLEET.filter((v) => v.floorId === floorId).map((v): Point2 => [v.x, v.z]),
+        ...(lift ? [lift.queue, lift.gate] : []),
+        ...(ground ? doors(DOORS) : []),
+      ],
+    };
+    plan = { ...base, grid: buildGrid(base, blocked), special: new Map(), paths: new Map() };
+    plans.set(key, plan);
+  }
 }
