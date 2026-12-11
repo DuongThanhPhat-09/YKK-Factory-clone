@@ -615,5 +615,6 @@ export class SimulationEngine {
       for (const m of machinesByDept.get(d.id)!) if (m.stageId === d.outputStage) q += good[m.id] ?? 0;
       s.trendAcc[d.id] = (s.trendAcc[d.id] ?? 0) + q;
     }
+    if (Math.abs(s.t % 1) > 1e-9) return;
   }
 }
