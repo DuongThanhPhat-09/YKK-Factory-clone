@@ -969,3 +969,8 @@ function offLanes(
   }
   return out;
 }
+
+/** Puts a line on the ground. Points are added where a ramp begins and ends. */
+function onGround(line: Point2[]): Point3[] {
+  const out: Point3[] = [];
+}
