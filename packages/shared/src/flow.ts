@@ -79,4 +79,5 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['wire-', 'METAL_MATERIAL'],
   ['greige', 'WOVEN_TAPE'],
   ['dyed', 'DYED_TAPE'],
+  ['dried', 'DYED_TAPE'],
 ];
