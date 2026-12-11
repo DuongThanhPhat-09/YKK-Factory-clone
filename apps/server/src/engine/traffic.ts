@@ -64,3 +64,6 @@ function toStretch(x: number, z: number, x0: number, z0: number, x1: number, z1:
   const ez = z - z0 - dz * t;
   return ex * ex + ez * ez;
 }
+
+const side = (ax: number, az: number, bx: number, bz: number, x: number, z: number) =>
+  (bx - ax) * (z - az) - (bz - az) * (x - ax);
