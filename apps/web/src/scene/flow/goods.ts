@@ -7,3 +7,14 @@ export type GoodsKind = MaterialType | 'REJECT' | 'STAND' | 'PALLET';
 export const GOODS_KINDS: GoodsKind[] = [...MATERIAL_TYPES, 'REJECT', 'STAND', 'PALLET'];
 
 const { length: L, width: W, height: H } = CONTAINER;
+
+/** An open crate. Crates are as large as a container, so that they stack. */
+const crate = (b: Builder, color: string, h: number = H) => {
+  const [l, w] = [L - 0.01, W - 0.01];
+  b.box('paint', color, [l, 0.03, w], [0, 0.015, 0]);
+  for (const s of [-1, 1]) {
+    b.box('paint', color, [l, h, 0.018], [0, h / 2, s * (w / 2 - 0.009)]);
+    b.box('paint', color, [0.018, h, w], [s * (l / 2 - 0.009), h / 2, 0]);
+    b.box('dark', '#1c232b', [0.012, 0.04, 0.12], [s * (l / 2), h * 0.72, 0]);
+  }
+};
