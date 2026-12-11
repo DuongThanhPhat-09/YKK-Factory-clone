@@ -12,3 +12,4 @@ import { craneAt, CraneClock, newPose } from './crane';
 import { BASE, BAY, LEVEL, RACK_D, RACK_X, slotPosition } from './slots';
 
 const BLUE = '#2b5f9e';
+const ORANGE = '#d9732a';
