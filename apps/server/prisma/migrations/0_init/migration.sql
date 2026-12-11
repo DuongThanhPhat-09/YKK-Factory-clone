@@ -199,3 +199,6 @@ CREATE TABLE "FactoryLayout" (
     "rotation" REAL NOT NULL,
     "isCustom" BOOLEAN NOT NULL DEFAULT false
 );
+
+-- CreateIndex
+CREATE INDEX "MachineState_machineId_simMinute_idx" ON "MachineState"("machineId", "simMinute");
