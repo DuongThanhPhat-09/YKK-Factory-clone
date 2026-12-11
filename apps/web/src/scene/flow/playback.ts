@@ -152,5 +152,16 @@ export class Playback {
     void now;
     if (!last || this.queue.length > 3 || !follows(last, flow)) return this.snap(flow);
     const end = this.queue.at(-1);
+    if (flow.samples > 0)
+      this.queue.push({
+        flow,
+        samples: flow.samples,
+        moves: flow.vehicles,
+        doors: flow.doors ?? [],
+        window: flow.window,
+      });
+    // Nothing has moved: the last message, with later news.
+    else if (end) end.flow = flow;
+    else this.shown = flow;
   }
 }
