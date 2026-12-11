@@ -70,3 +70,5 @@ export function validateLayout(placements: readonly MachinePlacement[]): LayoutI
   });
   return issues;
 }
+
+export const departmentsOnFloor = (floorId: string) => DEPARTMENTS.filter((d) => d.floorId === floorId);
