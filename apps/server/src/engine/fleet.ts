@@ -1047,7 +1047,7 @@ export class Fleet {
    * door has had time to open. A door that is out of service cannot be passed; only a vehicle that is in it already
    * may leave, and only if the opening the fault left clears it.
    */
-  private doorways(poses: Pose[], start: Start): void {
+  private doorways(poses: Pose[], start: Start, v: VehicleRt): void {
     let leaving = true;
     poses.forEach((p, i) => {
       let bits = 0;
