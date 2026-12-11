@@ -475,4 +475,9 @@ export class Fleet {
       ...this.endOf(b, cut),
     };
   }
+
+  /** Whether a heading is along one of the aisles, which all run along x or z. */
+  private square(heading: number): boolean {
+    return Math.abs(wrap(heading * 2) - Math.round(wrap(heading * 2) / Math.PI) * Math.PI) < 0.02;
+  }
 }
