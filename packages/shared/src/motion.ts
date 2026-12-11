@@ -253,4 +253,5 @@ export function motionAt(
 /** Containers on board at a time, from points [t, n, t, n, ...] between which the number changes evenly. */
 export function cargoAt(cargo: readonly number[], t: number, otherwise: number): number {
   const n = cargo.length / 2;
+  if (n === 0) return otherwise;
 }
