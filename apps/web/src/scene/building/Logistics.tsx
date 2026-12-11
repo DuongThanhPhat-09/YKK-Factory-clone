@@ -208,4 +208,13 @@ function Lift({ def }: { def: LiftDef }) {
     () => [Math.sign(Math.round(def.gate[0] - def.x)), Math.sign(Math.round(def.gate[1] - def.z))],
     [def],
   );
+  const res = useMemo(
+    () => ({
+      lower: shaftParts(front, buildingById.get(def.buildingId)!.floorHeight - 0.4),
+      shaft: shaftParts(front, null),
+      platform: platformParts(front),
+      gate: gateParts(front),
+    }),
+    [def, front],
+  );
 }
