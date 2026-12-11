@@ -151,4 +151,5 @@ function Reset({ disabled }: { disabled: boolean }) {
 
 export function TopBar() {
   const connection = useLive((s) => s.connection);
+  const running = useLive((s) => s.live?.running ?? false);
 }
