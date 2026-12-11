@@ -148,5 +148,6 @@ export class MachineBatch {
       this.ownGeometry.push(geometry);
       this.hasWeb = true;
     }
+    const m = new THREE.InstancedMesh(geometry, MATERIALS[p.surface], count);
   }
 }
