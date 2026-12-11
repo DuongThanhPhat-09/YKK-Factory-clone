@@ -279,4 +279,21 @@ describe('routes', () => {
       ]),
     ).toHaveLength(1);
   });
+
+  it('never ask a vehicle to drive round a turn back the way it came', () => {
+    const places = MACHINES.slice(0, 40).map((m) => stopPlace(m.id, 'out'));
+    for (let i = 0; i < places.length; i++)
+      for (const heading of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+        const route = planRoute(places[i]!, places[(i * 7 + 3) % places.length]!, undefined, { heading });
+        for (const leg of route.legs) {
+          if (leg.kind !== 'drive') continue;
+          const p = leg.path;
+          for (let k = 1; k < p.length - 1; k++) {
+            const [ux, uz] = [p[k]![0] - p[k - 1]![0], p[k]![2] - p[k - 1]![2]];
+            const [vx, vz] = [p[k + 1]![0] - p[k]![0], p[k + 1]![2] - p[k]![2]];
+            expect(ux * vx + uz * vz).toBeGreaterThanOrEqual(-0.5 * Math.hypot(ux, uz) * Math.hypot(vx, vz));
+          }
+        }
+      }
+  });
 });
