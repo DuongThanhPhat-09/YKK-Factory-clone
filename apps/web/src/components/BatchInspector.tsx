@@ -44,4 +44,5 @@ export function BatchBody({ id }: { id: string }) {
     return at?.batchId === id ? at : null;
   });
   const now = useLive((s) => s.live?.t ?? 0);
+  const b = live ?? detail?.batch;
 }
