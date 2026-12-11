@@ -224,5 +224,20 @@ export class Playback {
   private pose(dt: number): void {
     const part = this.queue[0];
     const t = this.time;
+    for (const [i, v] of (this.shown?.vehicles ?? []).entries()) {
+      const after = part?.flow.vehicles[i] ?? v;
+      const moves = part?.moves[i] ?? v;
+      const [x, y, z, heading, aboard] = sampleAt(v, moves, t);
+      let m = this.vehicles.get(v.id);
+      if (!m) this.vehicles.set(v.id, (m = { x, y, z, heading, pitch: 0, odo: 0, loads: [] }));
+      const [dx, dy, dz] = [x - m.x, y - m.y, z - m.z];
+      const along = dx * Math.cos(heading) + dz * Math.sin(heading);
+      const flat = Math.hypot(dx, dz);
+      m.odo += along;
+      if (flat > 1e-3) m.pitch += (Math.atan2(dy, flat) * Math.sign(along) - m.pitch) * Math.min(1, dt * 12);
+      else if (dy !== 0) m.pitch = 0;
+      Object.assign(m, { x, y, z, heading });
+      m.loads = loadsBetween(v, after, t, aboard, moves.cargo);
+    }
   }
 }
