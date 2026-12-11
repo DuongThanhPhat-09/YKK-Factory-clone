@@ -92,3 +92,5 @@ interface UiStore {
   setRoute: (r: ProductId | null) => void;
   openDashboard: (type: string, id: string) => void;
 }
+
+const QUALITY_KEY = 'twin.quality';
