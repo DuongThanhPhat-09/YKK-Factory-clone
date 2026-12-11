@@ -82,3 +82,18 @@ export function trackAt(p: number, height: number): [number, number] {
     const a = (p - height) / TRACK_R;
     return [FACE - TRACK_R * (1 - Math.cos(a)), height + TRACK_R * Math.sin(a)];
   }
+  return [FACE - TRACK_R - (p - height - arc), height + TRACK_R];
+}
+
+/** Length of the track: up, round and far enough in to hold every section when open. */
+export const trackLength = (height: number) =>
+  height + (Math.PI / 2) * TRACK_R + height + SECTIONAL_OVERTRAVEL + 0.2;
+
+/**
+ * The sections of a sectional door: each is hinged to the next, and both hinges of each run in the track. So a section
+ * is placed by its lower hinge, and turned towards its upper one, which is where the track is one section's height
+ * away in a straight line. On the bend the hinges are closer along the track than a section is long, as they are on a
+ * real door: sections stay rigid and joined, they do not stretch.
+ */
+export function sectionalPoses(travel: number, height: number): Pose2[] {
+  const ph = height / SECTIONS;
