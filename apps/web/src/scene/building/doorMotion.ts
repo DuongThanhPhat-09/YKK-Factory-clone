@@ -44,3 +44,5 @@ export function rollingSlat(i: number, travel: number, height: number): Pose2 {
   const s = i * SLAT + travel * height;
   const straight = height + DRUM_RISE;
   if (s <= straight) return { x: FACE, y: s, tilt: 0 };
+  // On the drum: a spiral, so each turn lies over the one before. Arc length s' = r0 θ + c θ² / 2.
+  const on = s - straight;
