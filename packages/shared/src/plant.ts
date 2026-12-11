@@ -402,4 +402,5 @@ const ROWS: Row[] = [
   ['SLD-FORM-02', 'Component Forming 02', 'formingPress', 'sld-form', 'SLD', 'L-SLD-A', 174, 'pcs', -8, -12],
   ['SLD-SURF-01', 'Surface Processing 01', 'surfaceLine', 'sld-surf', 'SLD', 'L-SLD-A', 355, 'pcs', 2, -12],
   ['SLD-ASSY-01', 'Slider Assembly 01', 'rotaryAssembly', 'sld-assy', 'SLD', 'L-SLD-A', 174, 'pcs', 3.5, -1],
+  ['SLD-ASSY-02', 'Slider Assembly 02', 'rotaryAssembly', 'sld-assy', 'SLD', 'L-SLD-A', 174, 'pcs', -5.5, -1],
 ];
