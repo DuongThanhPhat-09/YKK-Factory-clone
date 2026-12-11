@@ -124,4 +124,14 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
       if (i.sink.kind === 'buffer') consumers(i.sink.buffer).forEach((m) => pair(crane, m));
     }
   }
+  return [...pairs].map(([key, [from, to]]) => {
+    const others = here.filter((m) => m !== from && m !== to).map((m) => footprintRect(at(m)));
+    const path =
+      findPath(floorId, stopSpot(from.id, 'out', place), stopSpot(to.id, 'in', place), place) ??
+      floorPath(footprintRect(at(from)), footprintRect(at(to)), others);
+    const length = path
+      .slice(1)
+      .reduce((n, p, i) => n + Math.hypot(p[0] - path[i]![0], p[1] - path[i]![1]), 0);
+    return { key, from, to, color: departmentById.get(from.departmentId)!.color, path, length };
+  });
 }
