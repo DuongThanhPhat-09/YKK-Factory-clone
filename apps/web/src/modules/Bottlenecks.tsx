@@ -153,4 +153,22 @@ function Balance({ list }: { list: BalanceLive[] }) {
 export default function Bottlenecks() {
   const list = useLive((s) => s.live?.flow.bottlenecks) ?? [];
   const balance = useLive((s) => s.live?.flow.balance) ?? [];
+  return (
+    <Page title="Bottlenecks">
+      <div className="grid gap-4">
+        {list.length === 0 ? (
+          <Card>
+            <Empty>No bottleneck now</Empty>
+          </Card>
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {list.map((b, i) => (
+              <Bottleneck key={b.stageId} b={b} rank={i + 1} />
+            ))}
+          </div>
+        )}
+        {balance.length > 0 && <Balance list={balance} />}
+      </div>
+    </Page>
+  );
 }
