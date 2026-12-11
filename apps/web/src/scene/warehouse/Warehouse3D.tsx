@@ -72,4 +72,6 @@ function rackParts(w: WarehouseDef) {
   // ties across the aisle, above the crane; the top guide hangs from them
   for (const i of range(w.bays + 1))
     b.box('paint', BLUE, [RACK_X * 2 + RACK_D, 0.08, 0.08], [0, h + 0.62, -len / 2 + i * BAY]);
+  // floor rail, power rail, top guide
+  for (const x of [-0.07, 0.07]) b.box('metal', '#8e99a6', [0.05, 0.12, len + 4], [x, 0.06, 0.2]);
 }
