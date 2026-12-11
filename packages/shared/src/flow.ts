@@ -372,4 +372,5 @@ export interface BatchDto {
 export interface TransportLive {
   id: string;
   batchId: string;
+  material: MaterialType;
 }
