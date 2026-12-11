@@ -230,7 +230,7 @@ describe('scenario lab', () => {
     // The plant runs at its capacity already: more orders wait, and output moves only by a few percent either way with
     // how the work happens to be scheduled (measured from -3.8 % to +2 % on V3.3 and V3.4 over several demands).
     const r = compareScenario(fresh(), 'demand-increase', { demandPct: 60, durationMin: 480 });
-    expect(r.scenario.packed).toBeGreaterThan(r.baseline.packed);
+    expect(r.scenario.packed).toBeGreaterThan(r.baseline.packed * 0.95);
     expect(r.scenario.backlog).toBeGreaterThan(r.baseline.backlog);
   });
   it('clearing a live scenario recovers the machines it broke', () => {
