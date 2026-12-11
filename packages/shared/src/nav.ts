@@ -645,4 +645,14 @@ function search(
   let rects: readonly Rect[] = plan.blocked;
   let grid = plan.grid;
   const tight = plan.blocked.flatMap((r, i) => (ends.some(([x, z]) => holds(r, x, z)) ? [i] : []));
+  if (tight.length > 0) {
+    rects = plan.blocked.map((r, i) => (tight.includes(i) ? grow(plan.obstacles[i]!.rect, 0.05) : r));
+    const key = `${tight.join()}|${ends.join()}`;
+    let special = plan.special.get(key);
+    if (!special) {
+      if (plan.special.size > 12) plan.special.clear();
+      plan.special.set(key, (special = buildGrid(plan, rects, ends)));
+    }
+    grid = special;
+  }
 }
