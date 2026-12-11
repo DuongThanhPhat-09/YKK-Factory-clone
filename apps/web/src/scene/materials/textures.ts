@@ -47,3 +47,23 @@ export function speckle(
     c.fillRect(r() * w, r() * h, s, s);
   }
 }
+
+/** Vertical standing-seam cladding. */
+export const claddingTexture = canvasTexture(
+  128,
+  128,
+  (c) => {
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, 128, 128);
+    for (let x = 0; x < 128; x += 16) {
+      const g = c.createLinearGradient(x, 0, x + 16, 0);
+      g.addColorStop(0, 'rgba(0,0,0,.30)');
+      g.addColorStop(0.15, 'rgba(255,255,255,.4)');
+      g.addColorStop(0.3, 'rgba(0,0,0,.02)');
+      g.addColorStop(1, 'rgba(0,0,0,.06)');
+      c.fillStyle = g;
+      c.fillRect(x, 0, 16, 128);
+    }
+  },
+  [1, 1],
+);
