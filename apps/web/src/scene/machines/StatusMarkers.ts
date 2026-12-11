@@ -88,5 +88,6 @@ export class StatusMarkers {
     const n = items.length;
     this.base = items.map(() => new THREE.Matrix4());
     this.shown = items.map(() => '');
+    this.stacks = stackParts.map((p) => new THREE.InstancedMesh(p.geometry, MATERIALS[p.surface], n));
   }
 }
