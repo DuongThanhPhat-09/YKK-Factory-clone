@@ -200,3 +200,11 @@ export function TimeChart<T extends { t: number }>({
     </div>
   );
 }
+
+export interface BarRow {
+  name: string;
+  value: number;
+  color?: string;
+  /** Extra detail shown in the tooltip. */
+  note?: string;
+}
