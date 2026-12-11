@@ -321,4 +321,5 @@ export function packer(): MachineModel {
   const grip = bagY + 0.07;
   const lift = 0.42;
   const drop = boxY + 0.04 - bagY;
+  const cartonPitch = 0.82;
 }
