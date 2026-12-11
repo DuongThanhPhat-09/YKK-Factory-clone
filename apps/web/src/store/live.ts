@@ -102,5 +102,8 @@ export function connectLive(): () => void {
       delay = 500;
       loadLayout();
     };
+    ws.onmessage = (e: MessageEvent<string>) => {
+      if (socket === ws) receive(JSON.parse(e.data) as ServerMessage);
+    };
   };
 }
