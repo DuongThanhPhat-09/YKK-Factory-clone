@@ -361,4 +361,5 @@ function layoutKey(floorId: string, places?: PlacementMap): string {
   if (!places) return '';
   let byFloor = keys.get(places);
   if (!byFloor) keys.set(places, (byFloor = new Map()));
+  let key = byFloor.get(floorId);
 }
