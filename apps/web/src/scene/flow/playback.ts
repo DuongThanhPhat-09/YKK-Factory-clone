@@ -238,6 +238,9 @@ export class Playback {
   doorSensors(i: number): DoorSensors | null {
     const d = this.queue[0]?.doors[i] ?? this.shown?.doors?.[i];
     if (!d) return null;
+    return sensorsAt(d.zones ?? [], d.standing ?? null, this.time);
+  }
+
   /** Simulated time being shown. */
   get time(): number {
     const part = this.queue[0];
