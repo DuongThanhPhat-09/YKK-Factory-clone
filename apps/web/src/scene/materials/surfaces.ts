@@ -159,4 +159,8 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
        diffuseColor.rgb *= 1. - .34 * ${band(0.45, 0, 0.05)};`,
     ),
   ),
+  chain: patch(
+    std({ roughness: 0.7, side: THREE.DoubleSide }),
+    web('chain', `${TEETH}\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86,.89,.92), tooth);`),
+  ),
 };
