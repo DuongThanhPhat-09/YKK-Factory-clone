@@ -102,4 +102,5 @@ export async function buildApp(
     machines: MACHINES,
     live: runtime.engine.live(runtime, 1).kpis,
   }));
+  app.get('/api/buildings', async () => BUILDINGS);
 }
