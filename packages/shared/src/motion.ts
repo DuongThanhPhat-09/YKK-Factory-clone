@@ -51,4 +51,5 @@ function measure(path: readonly Point3[]): Float64Array {
     }
     lengths.set(path, cum);
   }
+  return cum;
 }
