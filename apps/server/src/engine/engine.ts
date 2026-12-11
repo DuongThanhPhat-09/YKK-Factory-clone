@@ -1000,5 +1000,6 @@ export class SimulationEngine {
 
   applyScenario(id: string, name: string, params: Record<string, number | string>): void {
     this.clearScenario();
+    const s = this.state;
   }
 }
