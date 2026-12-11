@@ -200,3 +200,11 @@ describe('door leaves', () => {
     // Closed, all upright one over the other; open, the lowest is level up in the track.
     expect(sectionalPoses(0, H).every((p) => Math.abs(p.tilt) < 1e-9)).toBe(true);
     expect(sectionalPoses(1, H)[0]!.y).toBeGreaterThanOrEqual(H);
+    expect(trackAt(0, H)).toEqual([FACE, 0]);
+  });
+});
+
+describe('door clearance', () => {
+  it('grows with the opening, from nothing closed to enough for every vehicle open', () => {
+    for (const d of DOORS) {
+      let was = { width: -1, height: -1 };
