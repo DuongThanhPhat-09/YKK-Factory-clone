@@ -254,4 +254,9 @@ export const FIXTURES: Record<string, Obstacle[]> = {
     at('Waste bins', 15.65, 10.5, 1.0, 0.4),
     { name: 'Stairs', rect: { x0: -24, z0: 13, x1: -18, z1: 19 } },
   ],
+  'F3-1': [
+    at('Drums', -26.7, -4.6, 1.8, 0.4),
+    at('Waste bins', 2.65, 7.5, 1.0, 0.4),
+    ...bollards(17.9, [-12, -6, 0, 6]),
+  ],
 };
