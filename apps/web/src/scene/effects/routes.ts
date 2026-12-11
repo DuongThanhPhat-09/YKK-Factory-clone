@@ -101,4 +101,5 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
   };
   const pairs = new Map<string, [MachineDef, MachineDef]>();
   const pair = (a: MachineDef, b: MachineDef) => pairs.set(`${a.id}>${b.id}`, [a, b]);
+  const onStages = (ids: string[]) => here.filter((m) => ids.includes(m.stageId));
 }
