@@ -83,4 +83,5 @@ export async function findBatches(db: Db, q: BatchQuery): Promise<BatchPage> {
       take: q.limit ?? 60,
     }),
   ]);
+  return { total, batches: rows.map(fromRow) };
 }
