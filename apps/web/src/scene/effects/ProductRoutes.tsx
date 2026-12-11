@@ -232,4 +232,5 @@ function DepartmentLabel({
   sends: NetworkHop[];
 }) {
   const select = useUi((s) => s.selectDepartment);
+  const [x, y, z] = departmentPoint(id);
 }
