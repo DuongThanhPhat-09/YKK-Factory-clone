@@ -147,4 +147,5 @@ class GoodsField {
   private wheels = new Map<VehicleType, Pool>();
   private marks: THREE.InstancedMesh;
   readonly picks: THREE.InstancedMesh;
+  readonly ids: string[] = [];
 }
