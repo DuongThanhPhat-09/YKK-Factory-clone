@@ -76,4 +76,8 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     crate(b, '#5c5145');
     heap(b, '#d0a35c');
   },
+  SLIDER_COMPONENTS: (b) => {
+    crate(b, '#56616e');
+    heap(b, '#b3bec9');
+  },
 };
