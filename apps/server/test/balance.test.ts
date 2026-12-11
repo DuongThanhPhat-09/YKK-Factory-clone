@@ -10,3 +10,4 @@ beforeAll(() => {
   warm.runFor(90);
   warm.drainEvents();
 });
+const fresh = () => warm.clone();
