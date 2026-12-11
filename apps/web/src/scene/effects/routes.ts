@@ -135,3 +135,6 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
     return { key, from, to, color: departmentById.get(from.departmentId)!.color, path, length };
   });
 }
+
+/** Marks what all products have in common. */
+export const SHARED_COLOR = '#ffd84d';
