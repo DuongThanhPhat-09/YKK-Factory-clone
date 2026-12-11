@@ -329,3 +329,14 @@ export type FlowEventType = (typeof FLOW_EVENTS)[number];
 /** What a machine is doing from the material point of view. */
 export type FlowState =
   'IDLE' | 'WAITING_FOR_MATERIAL' | 'PROCESSING' | 'BLOCKED' | 'FAULT' | 'MAINTENANCE' | 'OFFLINE';
+
+export function flowStateOf(
+  status: MachineStatus,
+  idleKind: 'starved' | 'blocked' | null,
+  hasJob: boolean,
+): FlowState {
+  if (status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE') return status;
+  if (hasJob) return 'PROCESSING';
+  if (idleKind === 'starved') return 'WAITING_FOR_MATERIAL';
+  return idleKind === 'blocked' ? 'BLOCKED' : 'IDLE';
+}
