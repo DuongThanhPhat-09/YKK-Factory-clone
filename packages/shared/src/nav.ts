@@ -801,3 +801,14 @@ export function splitAtReversals(line: Point2[]): Point2[][] {
   }
   return out;
 }
+
+/** Way across a floor that touches nothing, or null if there is none. Floor-local. */
+export function findPath(
+  floorId: string,
+  a: Point2,
+  b: Point2,
+  places?: PlacementMap,
+  options: PathOptions = {},
+): Point2[] | null {
+  const plan = planOf(floorId, places);
+}
