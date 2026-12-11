@@ -56,3 +56,11 @@ export function rollingSlat(i: number, travel: number, height: number): Pose2 {
 export function drumReach(height: number): number {
   const top = rollingSlat(slatsOf(height) - 1, 1, height);
   const [cx, cy] = drumAt(height);
+  return Math.hypot(top.x - cx, top.y - cy) + 0.05;
+}
+
+/**
+ * The housing of a shutter: a box round the drum that holds the curtain wound fully, its outer face just behind the
+ * wall plane. Out and up of its middle, and its size, square.
+ */
+export function rollingHousing(height: number): { x: number; y: number; size: number } {
