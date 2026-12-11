@@ -296,3 +296,13 @@ model MaterialBatch {
 }
 
 /// Genealogy: part of the parent went into the child.
+model BatchLink {
+  parentId  String
+  childId   String
+  quantity  Float
+  simMinute Float
+
+  @@id([parentId, childId])
+  @@index([childId])
+  @@index([simMinute])
+}
