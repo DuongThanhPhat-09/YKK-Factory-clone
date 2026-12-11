@@ -681,4 +681,6 @@ export interface FlowLive {
   machines: Record<string, QueueLive>;
   dependencies: DependencyLive[];
   bottlenecks: BottleneckLive[];
+  /** Supply and demand per department. */
+  balance: BalanceLive[];
 }
