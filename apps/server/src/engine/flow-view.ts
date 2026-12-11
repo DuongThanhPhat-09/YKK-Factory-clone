@@ -199,3 +199,4 @@ export function dependencies(e: SimulationEngine): DependencyLive[] {
 }
 
 export const SHORTAGE_SOON_MIN = 15;
+export const isShortage = (d: DependencyLive) => d.shortageMin !== null && d.shortageMin <= SHORTAGE_SOON_MIN;
