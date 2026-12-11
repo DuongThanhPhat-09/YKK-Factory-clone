@@ -161,4 +161,12 @@ describe('failure and recovery', () => {
     expect(e.machine('DYE-01').rate).toBeGreaterThan(0);
     expect(e.machine('DYE-01').rate).toBeLessThan(35);
   });
+
+  it('rejects impossible commands', () => {
+    const e = fresh();
+    expect(() => e.recoverMachine('WVG-01')).toThrow();
+    e.failMachine('WVG-01');
+    expect(() => e.failMachine('WVG-01')).toThrow();
+    expect(() => e.failMachine('NOPE')).toThrow(/Unknown/);
+  });
 });
