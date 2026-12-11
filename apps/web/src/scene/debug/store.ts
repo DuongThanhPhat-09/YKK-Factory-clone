@@ -14,3 +14,8 @@ export const LAYERS = {
   strokes: { label: 'Press stroke limits', color: '#ff4dd8' },
 } as const;
 export type Layer = keyof typeof LAYERS;
+
+interface DebugStore {
+  on: Record<Layer, boolean>;
+  toggle: (l: Layer) => void;
+}
