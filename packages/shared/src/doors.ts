@@ -61,3 +61,12 @@ export function doorClearance(d: DoorDef, open: number): Clearance {
       height: d.height,
     };
   if (d.kind === 'ROLLING') return { width: DOOR_WIDTH, height: t * d.height };
+  return { width: DOOR_WIDTH, height: Math.min(d.height, t * (d.height + SECTIONAL_OVERTRAVEL)) };
+}
+
+/** Free space a vehicle wants either side of it, and over it, to go through a doorway. */
+export const DOOR_MARGIN = { side: 0.2, top: 0.25 } as const;
+
+/** Opening a vehicle needs, with its load stacked as high as it goes and the margins. */
+export function clearanceFor(type: VehicleType): Clearance {
+  const spec = VEHICLES[type];
