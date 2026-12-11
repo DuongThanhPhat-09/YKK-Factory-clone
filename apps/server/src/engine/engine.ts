@@ -597,5 +597,7 @@ export class SimulationEngine {
             : p.powerIdle;
     m.rate += (good / dt - m.rate) * 0.25;
     if (!active) m.rate = 0;
+
+    const planned = m.status !== 'MAINTENANCE' && m.status !== 'OFFLINE';
   }
 }
