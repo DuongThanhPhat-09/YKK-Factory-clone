@@ -65,4 +65,22 @@ describe('machine models', () => {
       expect(box.max.y).toBeLessThan(height + 0.8);
     },
   );
+
+  it('has finite geometry within its triangle budget, and less of it in LOW', () => {
+    const total = (m: (typeof models)[number], lod: Lod) => {
+      const model = machineModel(m.type as ModelType, variantOf(m), lod);
+      for (const p of model.fixed) {
+        const a = p.geometry.attributes['position']!.array;
+        expect(
+          a.every((x) => Number.isFinite(x)),
+          m.type,
+        ).toBe(true);
+      }
+      return triangles(model.fixed) + model.moving.reduce((n, x) => n + triangles(x.parts) * x.at.length, 0);
+    };
+    for (const m of models) {
+      expect(total(m, 2), m.type).toBeLessThan(110_000);
+      expect(total(m, 0), m.type).toBeLessThan(total(m, 1));
+    }
+  });
 });
