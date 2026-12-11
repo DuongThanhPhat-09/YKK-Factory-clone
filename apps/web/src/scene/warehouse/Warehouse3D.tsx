@@ -10,3 +10,5 @@ import { MATERIALS } from '../materials/surfaces';
 import { noRaycast, Parts } from '../Parts';
 import { craneAt, CraneClock, newPose } from './crane';
 import { BASE, BAY, LEVEL, RACK_D, RACK_X, slotPosition } from './slots';
+
+const BLUE = '#2b5f9e';
