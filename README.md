@@ -199,3 +199,12 @@ After changing `plant.ts` or `process.ts`, run `npm run db:seed` and reset the s
 | | 2 | Vislon Fasteners | 5 |
 
 50 machines in total. The buildings and departments come from the project brief; everything else is invented.
+
+## Simulation assumptions
+
+- Time advances in steps of 15 simulated seconds. Headline figures cover the last 60 simulated minutes.
+- Machines fail at random, according to invented failure and repair times. A failure you trigger yourself lasts until you recover it.
+- Acknowledging an alarm does not repair anything.
+- OEE is availability x performance x quality. Departments make different units, so counts are converted to ideal machine-minutes before being combined. Planned maintenance and offline time are not counted as planned production time; waiting for material is lost availability. Cranes are left out of factory OEE.
+
+The full list, including what is unverified, is in [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md).
