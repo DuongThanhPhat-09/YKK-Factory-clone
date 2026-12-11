@@ -24,4 +24,5 @@ function DepartmentRow({ id }: { id: string }) {
   const d = DEPARTMENTS.find((x) => x.id === id)!;
   const selected = useUi((s) => s.departmentId === id);
   const select = useUi((s) => s.selectDepartment);
+  const alarms = useLive((s) => s.live?.kpis.departments[id]?.activeAlarms ?? 0);
 }
