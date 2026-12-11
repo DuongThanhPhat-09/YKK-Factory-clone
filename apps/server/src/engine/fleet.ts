@@ -1879,5 +1879,6 @@ export class Fleet {
   ): MotionStep {
     const step = p.step;
     const point = (q: Point3): Point3 => [round3(q[0]), round3(q[1]), round3(q[2])];
+    if (!step) return { kind: 'rest', at: point(p.at), heading: round4(p.heading) };
   }
 }
