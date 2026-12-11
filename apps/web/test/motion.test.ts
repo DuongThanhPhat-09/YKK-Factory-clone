@@ -551,3 +551,10 @@ describe('loom', () => {
 
   it('turns its rollers with the web they carry, without slipping', () => {
     const spins = model.moving.filter((p) => p.motion.kind === 'spin');
+    const speedAt = (y: number, z: number) =>
+      (
+        spins.find((p) => p.at.some((a) => Math.abs(a[1] - y) < 1e-6 && Math.abs(a[2] - z) < 1e-6))!
+          .motion as {
+          speed: number;
+        }
+      ).speed;
