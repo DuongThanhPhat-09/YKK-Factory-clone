@@ -191,3 +191,6 @@ export const STAGES: StageDef[] = [
 ];
 
 export const stageById: ReadonlyMap<string, StageDef> = new Map(STAGES.map((s) => [s.id, s]));
+
+/** Stages competing for the shared tape buffer. The engine rotates their order each tick. */
+export const SHARED_TAPE_STAGES = ['col-chain', 'vis-mold', 'met-chain'];
