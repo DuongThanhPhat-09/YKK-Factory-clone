@@ -22,4 +22,5 @@ const MachineRow = memo(function MachineRow({ id, name }: { id: string; name: st
 
 function DepartmentRow({ id }: { id: string }) {
   const d = DEPARTMENTS.find((x) => x.id === id)!;
+  const selected = useUi((s) => s.departmentId === id);
 }
