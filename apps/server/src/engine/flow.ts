@@ -26,3 +26,5 @@ import {
 import { hashString, nextRandom } from './rng';
 import { Fleet, newFleet, newDoors, newLifts, newTrips } from './fleet';
 import type { BatchRt, EngineEvents, EngineState, FlowRt, JobRt, TransportRt } from './state';
+
+const EPS = 1e-6;
