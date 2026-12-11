@@ -35,3 +35,4 @@ export const MATERIAL_TYPES = [
   'PACKAGED_ZIPPER',
 ] as const;
 export type MaterialType = (typeof MATERIAL_TYPES)[number];
+export type Unit = 'kg' | 'm' | 'pcs';
