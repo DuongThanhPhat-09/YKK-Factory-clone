@@ -1059,5 +1059,6 @@ export class Fleet {
     const b = this.bodies.get(v.id)!;
     const marks = marksOf(step.path, b.axle);
     const bits = this.doorBitsOf(step.path, b);
+    const { knots } = step;
   }
 }
