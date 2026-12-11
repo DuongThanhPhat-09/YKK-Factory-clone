@@ -916,5 +916,7 @@ export class Fleet {
     const side = body.r - PAD;
     const close = { ...body, half: body.half - Math.sqrt(r * r - side * side), r, turn: body.turn - 0.02 };
     const start = this.startFor(v);
+    const go = (to: Place, avoid?: readonly Round[], b = close) =>
+      this.draft(v, start, [{ kind: 'go', to, goal: 'HOME' }], avoid, undefined, b);
   }
 }
