@@ -161,3 +161,10 @@ const loadGeometry = (() => {
   for (const z of [-0.33, 0.33]) b.box('paint', '#777777', [1.14, 0.765, 0.03], [0, 0, z]);
   return b.build()[0]!.geometry.translate(0, 0.51, 0);
 })();
+/** Pallet open toward the aisle: the runners lie along x. Both geometries stand on y = 0. */
+const palletGeometry = (() => {
+  const b = new Builder();
+  for (const x of [-0.54, -0.27, 0, 0.27, 0.54]) b.box('fabric', '#9a7850', [0.17, 0.03, 1.4], [x, 0.105, 0]);
+  for (const z of [-0.6, 0, 0.6]) b.box('fabric', '#80623f', [1.25, 0.09, 0.1], [0, 0.045, z]);
+  return b.build()[0]!.geometry;
+})();
