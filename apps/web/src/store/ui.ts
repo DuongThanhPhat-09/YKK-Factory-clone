@@ -37,4 +37,6 @@ interface UiStore {
   floorId: string | null;
   departmentId: string | null;
   machineId: string | null;
+  /** Door whose card is open. */
+  doorId: string | null;
 }
