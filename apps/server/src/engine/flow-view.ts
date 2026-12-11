@@ -382,4 +382,36 @@ export function queueLive(e: SimulationEngine, machineId: string): QueueLive {
   const job = e.flow.job(machineId);
   const stage = STAGES.find((s) => s.id === machineById.get(machineId)!.stageId);
   const out = job ? e.flow.get(job.out) : null;
+  return {
+    state: flowStateOf(m.status, m.idleKind, job !== undefined || (!stage && m.load > 0)),
+    job:
+      job && out
+        ? {
+            id: job.id,
+            batchId: job.out,
+            material: out.mat,
+            product: out.prod,
+            quantity: job.qty,
+            progress: Math.min(1, safeDiv(job.done, job.qty)),
+            rejected: job.rejected,
+            startedAt: job.started,
+            inputs: job.inputs.map((i) => ({
+              batchId: i.batch,
+              material: i.mat,
+              quantity: i.qty,
+              unit: i.unit,
+            })),
+          }
+        : null,
+    waiting: Object.values(e.flow.f.batches)
+      .filter((b) => b.status === 'WAITING' && b.at === machineId && b.dest === null)
+      .map((b) => b.id),
+    ...(stage
+      ? queueOf(e, stage)
+      : {
+          length: e.state.warehouses[machineById.get(machineId)!.departmentId]!.queue,
+          capacity: 0,
+          coverMin: 0,
+        }),
+  };
 }
