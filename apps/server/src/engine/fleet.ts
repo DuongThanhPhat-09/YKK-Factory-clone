@@ -251,4 +251,5 @@ export class Fleet {
   private reached: Place | null = null;
   /** Doors each point of a way reaches into, per way and axle. */
   private readonly doorBits = new WeakMap<readonly Point3[], Map<number, Uint8Array>>();
+  private readonly crossed = new WeakMap<StepRt, Crossing[]>();
 }
