@@ -318,4 +318,5 @@ export interface EngineState {
   owed: Record<string, number>;
   shippedToday: number;
   shippedTotal: number;
+  trend: TrendPoint[];
 }
