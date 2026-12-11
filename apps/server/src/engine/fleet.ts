@@ -457,5 +457,6 @@ export class Fleet {
     const whole: Start = { steps: [...before, step], time: step.t1, ...this.endOf(b, step) };
     if (step.kind !== 'drive') return whole;
     const end = step.knots.at(-1)![1];
+    let t = now + 2 * b.ramp;
   }
 }
