@@ -445,5 +445,6 @@ export class Builder {
       this.box('dark', '#20262e', [0.03, 0.24, 0.05], [cx + 0.1, y0 + h * 0.5, cz + d / 2 + 0.03]);
       this.box('paint', '#c9302c', [0.08, 0.14, 0.05], [cx - w / 2 + 0.12, y0 + h - 0.16, cz + d / 2 + 0.03]);
     });
+    return this;
   }
 }
