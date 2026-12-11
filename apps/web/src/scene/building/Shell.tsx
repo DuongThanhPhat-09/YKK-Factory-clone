@@ -304,7 +304,8 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
           rotation={[0, a, 0]}
           receiveShadow
           raycast={noRaycast}
-      </mesh>
+        />
+      ))}
       {placing.map(([x, y, z, a], i) => (
         <group
           key={i}
