@@ -83,4 +83,6 @@ interface UiStore {
   setFlowMode: (m: FlowMode) => void;
   setFlowFilter: (f: Partial<FlowFilter>) => void;
   setDetails: (on: boolean) => void;
+  /** Puts away what is open, one thing at a time. Says whether there was anything. */
+  back: () => boolean;
 }
