@@ -117,3 +117,11 @@ export const DOOR_FAULTS: Record<
     note: 'Fail safe: it opens fully and stays open, as it cannot tell whether the doorway is clear.',
   },
 };
+export const DOOR_FAULT_IDS = Object.keys(DOOR_FAULTS) as DoorFault[];
+
+/** Sides of a building, as its walls face. */
+export type WallSide = 'north' | 'south' | 'east' | 'west';
+
+/** A hole for a door in a wall: where its middle is along the wall, in scene coordinates, how wide and how high. */
+export interface Hole {
+  door: string;
