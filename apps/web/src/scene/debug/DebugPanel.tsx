@@ -55,6 +55,7 @@ function DoorRows() {
             const l = live[i];
             return (
               <tr key={d.id} title={l?.fault ? DOOR_FAULTS[l.fault].label : undefined}>
+                <td>{d.id}</td>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
