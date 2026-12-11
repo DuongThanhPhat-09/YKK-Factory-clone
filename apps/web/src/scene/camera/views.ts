@@ -34,4 +34,12 @@ export function blocked(
 ): number {
   const N = 24;
   let hits = 0;
+  // The last stretch belongs to the machine being looked at.
+  for (let i = 0; i < N; i++) {
+    const t = (i / N) * 0.9;
+    const x = from[0] + (to[0] - from[0]) * t;
+    const y = from[1] + (to[1] - from[1]) * t;
+    const z = from[2] + (to[2] - from[2]) * t;
+    if (y < o.h && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1) hits++;
+  }
 }
