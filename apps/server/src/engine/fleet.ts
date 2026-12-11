@@ -1471,5 +1471,6 @@ export class Fleet {
     }
     const due = v && this.due(v, 'UNLOAD');
     if (!v || !due) return;
+    v.tried = this.clock + RETRY_MIN;
   }
 }
