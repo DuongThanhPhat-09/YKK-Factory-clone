@@ -175,4 +175,5 @@ function Vehicles() {
     mesh.geometry.dispose();
     mesh.geometry = l.geometry();
   });
+  return <lineSegments ref={ref} material={material} frustumCulled={false} renderOrder={99} />;
 }
