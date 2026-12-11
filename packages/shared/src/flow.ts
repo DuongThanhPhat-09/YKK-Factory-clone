@@ -392,4 +392,6 @@ export interface TransportLive {
   delivered: number;
   /** Vehicles carrying it, or on their way to collect it. */
   vehicles: string[];
+  /** Why it cannot go on, if it cannot. */
+  note: string | null;
 }
