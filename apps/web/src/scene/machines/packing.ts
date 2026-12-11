@@ -197,4 +197,5 @@ export function sorter(load: 'slider' | 'bag'): MachineModel {
  */
 export function finishing(): MachineModel {
   const bz = 0.45;
+  const heads = [-0.45, 0.75];
 }
