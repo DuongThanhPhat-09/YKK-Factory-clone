@@ -167,5 +167,6 @@ export class StatusMarkers {
     this.lenses.setColorAt(i, c.copy(COLORS[status]).multiplyScalar(1.5));
 
     const t = WIDTH[status] + (def.departmentId === this.highlight ? 0.06 : 0);
+    const [w, d] = PROFILES[def.type].footprint;
   }
 }
