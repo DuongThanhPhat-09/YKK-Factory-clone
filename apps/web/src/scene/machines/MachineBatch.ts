@@ -68,3 +68,11 @@ export function poseMotion(
   else out.makeRotationZ(angle);
   out.setPosition(x, y, z);
 }
+
+interface FlowPath {
+  flow: Flow;
+  points: THREE.Vector3[];
+  lengths: number[];
+  total: number;
+  meshes: THREE.InstancedMesh[];
+}
