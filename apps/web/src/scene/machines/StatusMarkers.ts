@@ -27,3 +27,4 @@ const postParts = (() => {
   b.cyl('dark', '#59636f', 0.03, 1, [0, 0.5, 0], 'y', 8);
   return b.build();
 })();
+const lensGeometry = new THREE.CylinderGeometry(0.095, 0.095, 0.125, 16);
