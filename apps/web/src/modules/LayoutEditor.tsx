@@ -22,3 +22,7 @@ const FLOORS = BUILDINGS.flatMap((b) =>
 );
 const SNAP = 0.5;
 const snap = (v: number) => Math.round(v / SNAP) * SNAP;
+
+export default function LayoutEditor() {
+  const saved = useLive((s) => s.placements);
+}
