@@ -495,6 +495,7 @@ export interface DoorSensors {
 
 export interface DoorZone {
   v: string;
+  sense: number;
 }
 
 /** How transport is doing as a whole. */
