@@ -363,4 +363,5 @@ export interface BatchDto {
   /** Stock the batch belongs to or is heading for. */
   buffer: string | null;
   slot: number | null;
+  createdAt: number;
 }
