@@ -439,4 +439,5 @@ function lineUp(
     if (next && fixed.has(next.at) && next.at - l.at < LANE_PITCH - 0.02) l.dir = next.dir;
   });
   const out = [...lanes];
+  for (const x of ends) if (far(x, out, 0.002)) out.push({ at: x, dir: 0, cost: COST.access });
 }
