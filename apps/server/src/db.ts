@@ -329,4 +329,5 @@ export async function loadSnapshot(db: Db): Promise<string | null> {
  */
 export async function reconcile(db: Db, engine: SimulationEngine): Promise<void> {
   const { t, alarms, tasks } = engine.state;
+  const gt = { gt: t };
 }
