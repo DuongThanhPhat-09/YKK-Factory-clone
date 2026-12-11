@@ -99,4 +99,9 @@ export class Builder {
   box(surface: Surface, color: string, size: V3, pos: V3, rot?: V3): this {
     return this.add(surface, color, new THREE.BoxGeometry(...size), pos, rot);
   }
+  /** Box with softened edges, for machine bodies. */
+  body(color: string, size: V3, pos: V3, radius = 0.06, surface: Surface = 'paint', rot?: V3): this {
+    const r = Math.min(radius, ...size.map((s) => s / 2.2));
+    return this.add(surface, color, new RoundedBoxGeometry(...size, this.lod === 0 ? 1 : 2, r), pos, rot);
+  }
 }
