@@ -540,5 +540,6 @@ export class FlowLedger {
       retry: null,
     };
     this.f.transports.push(tr);
+    this.move(batch, 'IN_TRANSIT', { at: from, dest: to, slot: null });
   }
 }
