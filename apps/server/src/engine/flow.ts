@@ -545,4 +545,8 @@ export class FlowLedger {
     this.saveTransport(tr, batch, null);
     return tr;
   }
+
+  private saveTransport(tr: TransportRt, batch: BatchRt, end: number | null): void {
+    if (!this.record || this.s.t < this.logFrom) return;
+  }
 }
