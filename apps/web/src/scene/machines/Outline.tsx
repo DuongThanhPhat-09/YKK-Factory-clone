@@ -44,3 +44,10 @@ const MATERIALS = {
   selected: edgeMaterial('#22d3ee', 0.95, 0.0026),
   hover: edgeMaterial('#e6f7ff', 0.6, 0.0016),
 };
+
+export function Outline({ parts, kind }: { parts: Part[]; kind: keyof typeof MATERIALS }) {
+  const solid = useMemo(
+    () => parts.filter((p) => p.surface === 'paint' || p.surface === 'metal' || p.surface === 'dark'),
+    [parts],
+  );
+}
