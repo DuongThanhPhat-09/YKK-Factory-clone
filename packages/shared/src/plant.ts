@@ -455,3 +455,25 @@ const ROWS: Row[] = [
 
 /** Share of ideal rate planned as the production target. */
 export const TARGET_FACTOR = 0.85;
+
+export const MACHINES: MachineDef[] = ROWS.map(
+  ([id, name, type, stageId, departmentId, lineId, idealRate, unit, x, z, rotation = 0]) => {
+    const dept = DEPARTMENTS.find((d) => d.id === departmentId)!;
+    return {
+      id,
+      name,
+      type,
+      stageId,
+      departmentId,
+      lineId,
+      idealRate,
+      unit,
+      x,
+      z,
+      rotation,
+      buildingId: dept.buildingId,
+      floorId: dept.floorId,
+      targetRate: idealRate * TARGET_FACTOR,
+    };
+  },
+);
