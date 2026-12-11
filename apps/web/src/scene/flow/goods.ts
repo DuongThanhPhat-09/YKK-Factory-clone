@@ -89,4 +89,9 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     crate(b, '#5a6675');
     for (const i of range(3)) b.box('fabric', '#ffffff', [0.13, 0.09, 0.3], [-0.16 + i * 0.16, H - 0.06, 0]);
   },
+  INSPECTED_ZIPPER: (b) => {
+    crate(b, '#3f6f5c');
+    for (const i of range(3)) b.box('fabric', '#ffffff', [0.13, 0.09, 0.3], [-0.16 + i * 0.16, H - 0.06, 0]);
+    b.box('glow', '#39c98b', [0.14, 0.08, 0.006], [0, 0.18, W / 2]);
+  },
 };
