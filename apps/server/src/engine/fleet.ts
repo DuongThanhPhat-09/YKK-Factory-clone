@@ -290,4 +290,7 @@ export class Fleet {
   private get past(): boolean {
     return this.s.t < this.flow.logFrom;
   }
+  private transport(v: VehicleRt): TransportRt {
+    return this.s.flow.transports.find((t) => t.id === v.trip!.tr)!;
+  }
 }
