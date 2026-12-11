@@ -79,3 +79,4 @@ export function storeyFaces(
   rotation: [number, number, number];
 }[] {
   const h = b.floorHeight;
+  const faces = FACES_OUT(b.width, b.depth);
