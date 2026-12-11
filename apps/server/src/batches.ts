@@ -95,4 +95,5 @@ async function trace(
   const levels = new Map<string, number>();
   const links: TraceLink[] = [];
   let layer = [id];
+  let truncated = false;
 }
