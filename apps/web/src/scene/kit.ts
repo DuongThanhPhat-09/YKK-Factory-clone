@@ -528,5 +528,6 @@ export class Builder {
       for (const a of [0, Math.PI / 2])
         this.box('paint', '#b8352f', [r * 3, r * 0.2, r * 0.25], top, [0, a, 0]);
     }
+    return this;
   }
 }
