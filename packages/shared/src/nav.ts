@@ -1106,4 +1106,5 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
   let line: Point2[] = [];
   let cur: Place = a;
   let start: Place = a;
+  let facing = options.heading;
 }
