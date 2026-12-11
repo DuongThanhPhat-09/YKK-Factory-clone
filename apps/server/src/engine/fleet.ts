@@ -74,3 +74,5 @@ const GAP = 0.02;
 const PAD = 0.05;
 /** Air in front and behind, beyond that. */
 const LONG = 0;
+/** Radians up to which a turn on the spot is looked at as a small one. */
+const SMALL_TURN = 0.35;
