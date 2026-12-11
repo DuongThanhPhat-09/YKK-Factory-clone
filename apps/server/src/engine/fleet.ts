@@ -682,5 +682,14 @@ export class Fleet {
     if (steps && !spot) return steps;
     const avoid = spot ? [spot] : this.standing(v);
     if (avoid.length === 0) return steps;
+    try {
+      const other = this.draft(v, start, tasks, avoid, spot?.goal);
+      if (!other || !steps) return other ?? steps;
+      const key = (list: StepRt[]) => (list.findLast((x) => x.kind === 'work') ?? list.at(-1)!).t1;
+      return key(other) < key(steps) - 0.3 ? other : steps;
+    } catch (error) {
+      if (!(error instanceof RouteError)) throw error;
+      return steps;
+    }
   }
 }
