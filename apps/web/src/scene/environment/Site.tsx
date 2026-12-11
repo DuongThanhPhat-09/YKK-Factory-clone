@@ -225,4 +225,14 @@ function LightPools() {
   useFrame(() => {
     if (ref.current) ref.current.visible = uniforms.uNight.value > 0.02;
   });
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[undefined, poolMaterial, POOLS.length]}
+      frustumCulled={false}
+      raycast={noRaycast}
+    >
+      <planeGeometry />
+    </instancedMesh>
+  );
 }
