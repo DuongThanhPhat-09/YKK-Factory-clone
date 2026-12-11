@@ -66,3 +66,19 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
     </div>
   );
 }
+
+function Gauge({
+  label,
+  value,
+  unit,
+  warn,
+  digits = 1,
+}: {
+  label: string;
+  value: number;
+  unit: string;
+  warn: number;
+  digits?: number;
+}) {
+  const high = value >= warn;
+}
