@@ -102,3 +102,8 @@ export function showIn3d(b: BatchDto): void {
 }
 
 const select = 'field py-1 text-xs';
+
+/** Filters shared by the 3D view and the batch list. */
+export function FlowFilters({ search = true }: { search?: boolean }) {
+  const f = useUi((s) => s.flowFilter);
+}
