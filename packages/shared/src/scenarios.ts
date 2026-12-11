@@ -139,3 +139,11 @@ export const SCENARIOS: ScenarioDef[] = [
 ];
 
 export const scenarioById: ReadonlyMap<string, ScenarioDef> = new Map(SCENARIOS.map((s) => [s.id, s]));
+
+/** Fills defaults and clamps values to the declared ranges. */
+export function normalizeParams(
+  def: ScenarioDef,
+  input: Record<string, unknown>,
+): Record<string, number | string> {
+  const out: Record<string, number | string> = {};
+}
