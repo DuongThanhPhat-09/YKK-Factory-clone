@@ -137,8 +137,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
     windows(k, 'z', d * 0.78, h * 0.66, hw, s, level + (s > 0 ? 1 : 3));
     // floor band, broken by the doorways
     run(k, 'paint', '#8c96a0', 'x', hw + 0.25, xGaps, 0.18, 0.35, 0.3, s * hd);
-    k.box('paint', '#8c96a0', [w + 0.5, 0.35, 0.3], [0, 0.18, s * hd]);
-    k.box('paint', '#8c96a0', [0.3, 0.35, d + 0.5], [s * hw, 0.18, 0]);
+    run(k, 'paint', '#8c96a0', 'z', hd + 0.25, zGaps, 0.18, 0.35, 0.3, s * hw);
     // pilasters on the column grid, with downpipes on every other one
     for (const i of range(bays + 1)) {
       const x = -hw + (i * w) / bays;
