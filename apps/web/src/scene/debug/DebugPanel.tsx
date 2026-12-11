@@ -85,6 +85,7 @@ function DoorRows() {
               {d.id}
             </option>
           ))}
+        </select>
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
