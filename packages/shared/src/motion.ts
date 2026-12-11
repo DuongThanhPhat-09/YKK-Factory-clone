@@ -17,3 +17,5 @@ export interface Spot {
   heading: number;
 }
 export const newSpot = (): Spot => ({ x: 0, y: 0, z: 0, heading: 0 });
+
+export const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
