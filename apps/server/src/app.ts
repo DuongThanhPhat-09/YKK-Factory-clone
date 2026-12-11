@@ -77,4 +77,16 @@ export async function buildApp(
     if (status >= 500) app.log.error(error);
     return reply.status(status).send({ error: status >= 500 ? 'Internal server error' : error.message });
   });
+
+  // ------------------------------------------------------------ real time
+  app.get('/ws', { websocket: true }, (socket, req) => {
+    const origin = req.headers.origin;
+    if (origin && !LOCAL_ORIGIN.test(origin)) return socket.close(1008, 'origin not allowed');
+    // Skip frames for clients that cannot keep up instead of queueing without bound.
+    const unsubscribe = runtime.subscribe((message) => {
+      if (socket.readyState === socket.OPEN && socket.bufferedAmount < 1_000_000) socket.send(message);
+    });
+    socket.on('close', unsubscribe);
+    socket.on('error', unsubscribe);
+  });
 }
