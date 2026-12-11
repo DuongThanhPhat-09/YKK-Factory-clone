@@ -749,5 +749,13 @@ export class SimulationEngine {
     m.health = Math.max(20, m.health - 3);
     this.clear(`warn:${def.id}`);
     this.setStatus(def, 'FAULT', mode.text);
+    this.raise(
+      `fault:${def.id}`,
+      mode.code,
+      def.id,
+      def.departmentId,
+      'CRITICAL',
+      `${mode.text} (${def.id})`,
+    );
   }
 }
