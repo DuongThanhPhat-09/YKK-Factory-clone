@@ -124,4 +124,18 @@ describe('configuration', () => {
     const used = new Set(BUFFERS.map((b) => bufferMaterial.get(b.id)));
     for (const m of MATERIALS) expect(used.has(m.id), m.id).toBe(true);
   });
+
+  it('keeps transport paths continuous and their times plausible', () => {
+    for (const s of STAGES)
+      for (const m of MACHINES.filter((x) => x.stageId === s.id))
+        for (const r of s.recipes)
+          for (const to of bufferUsers.get(r.output)!) {
+            const { path } = transportPath(m.id, to);
+            expect(path.length).toBeGreaterThan(1);
+            for (const p of path) expect(p.every(Number.isFinite)).toBe(true);
+            const { minutes } = transportPlan(m.id, to);
+            expect(minutes).toBeGreaterThanOrEqual(0.5);
+            expect(minutes).toBeLessThan(20);
+          }
+  });
 });
