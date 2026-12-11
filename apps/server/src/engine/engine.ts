@@ -656,5 +656,6 @@ export class SimulationEngine {
     m.reason = reason;
     if (status !== 'IDLE') m.idleKind = null;
     if (!changed) return;
+    m.statusSince = s.t;
   }
 }
