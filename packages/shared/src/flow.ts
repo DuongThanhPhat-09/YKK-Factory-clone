@@ -422,4 +422,5 @@ export interface VehicleLive {
   to: string | null;
   transportId: string | null;
   batchId: string | null;
+  material: MaterialType | null;
 }
