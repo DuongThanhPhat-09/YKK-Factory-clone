@@ -163,4 +163,31 @@ function BatchFocus({ id }: { id: string }) {
     g.visible = !entered || !floorId || onFloor(g.position, floorId);
     g.scale.setScalar(entered ? 1 : 2.4);
   });
+
+  return (
+    <>
+      <Strokes strokes={strokes} width={3} opacity={0.9} />
+      <group ref={group}>
+        <mesh
+          geometry={ringGeometry}
+          material={ringMaterial}
+          position={[0, 0.08, 0]}
+          renderOrder={21}
+          raycast={noRaycast}
+        />
+        <mesh geometry={beamGeometry} material={ringMaterial} renderOrder={21} raycast={noRaycast} />
+        {batch && (
+          <Label position={[0, 3, 0]} z={40} interactive={false}>
+            <div
+              className="whitespace-nowrap rounded-md border border-white/70 px-2 py-1 text-[11px] text-ink shadow-lg"
+              style={{ background: 'rgba(9,15,26,.94)' }}
+            >
+              <b className="font-mono">{batch.id}</b> {materialById.get(batch.material)!.name}
+              <div className="text-ink-2">{batch.location}</div>
+            </div>
+          </Label>
+        )}
+      </group>
+    </>
+  );
 }
