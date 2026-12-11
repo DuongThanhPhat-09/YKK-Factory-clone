@@ -149,4 +149,13 @@ export default function Lab() {
     });
     setBusy(false);
   };
+  const apply = async () => {
+    if (
+      await command(
+        () => api(`/scenarios/${id}/apply`, { method: 'POST', body: { params: p } }),
+        `${def.name} is running live`,
+      )
+    )
+      selectDepartment(def.departmentId);
+  };
 }
