@@ -220,3 +220,6 @@ CREATE INDEX "DowntimeEvent_startMinute_idx" ON "DowntimeEvent"("startMinute");
 
 -- CreateIndex
 CREATE INDEX "Alarm_status_idx" ON "Alarm"("status");
+
+-- CreateIndex
+CREATE INDEX "Alarm_simMinute_idx" ON "Alarm"("simMinute");
