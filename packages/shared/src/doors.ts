@@ -21,3 +21,8 @@ export function doorToScene(d: DoorDef, out: number, y: number, along: number): 
   const [ox, oz] = OUTWARD[d.side];
   // Along the wall: +z of the frame, which is OUTWARD turned a quarter to the left about y.
   const [ax, az] = [-oz, ox];
+  return [d.x + ox * out + ax * along, FLOOR_Y + y, d.z + oz * out + az * along];
+}
+
+/** Half the depth of the doorway that the traffic coordinator reserves, either side of the wall plane. */
+export const DOORWAY_R = 0.25;
