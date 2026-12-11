@@ -27,3 +27,11 @@ export type Surface =
 export const WEB_SPEED = { tape: 0.34, chain: 0.3, chainMetal: 0.3, belt: 0.5 } as const;
 export type WebSurface = keyof typeof WEB_SPEED;
 export const isWeb = (s: Surface): s is WebSurface => s in WEB_SPEED;
+
+/** Live values read by the shaders below. */
+export const uniforms = {
+  /** 0 by day, 1 at night. */
+  uNight: { value: 0 },
+  /** 0 turns off surface variation (LOW preset). */
+  uDetail: { value: 1 },
+};
