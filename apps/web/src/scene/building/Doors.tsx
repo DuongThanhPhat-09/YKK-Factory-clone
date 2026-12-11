@@ -119,6 +119,7 @@ function guideRails(b: Builder, d: DoorDef): void {
         return [x - 0.03, y, z];
       });
       b.pipe('#7c8794', 0.035, pts);
+      const [x0, y0] = trackAt(H + (Math.PI / 2) * TRACK_R, H);
     // photo eyes, inside and out, and their brackets
     for (const x of [0.32, -0.42]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
