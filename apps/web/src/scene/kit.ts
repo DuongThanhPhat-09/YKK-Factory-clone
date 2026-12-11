@@ -28,3 +28,4 @@ export function withLod<T>(lod: Lod, f: () => T): T {
     currentLod = before;
   }
 }
+export const lod = (): Lod => currentLod;
