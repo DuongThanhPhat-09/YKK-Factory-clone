@@ -407,4 +407,5 @@ function Cars() {
 function DeliveryTruck() {
   const ref = useRef<THREE.Group>(null);
   const parts = useMemo(() => truckParts('#2f7fd0'), []);
+  const shown = useRef(0);
 }
