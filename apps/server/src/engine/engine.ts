@@ -332,5 +332,6 @@ export class SimulationEngine {
   private runStage(def: MachineDef, stage: StageDef, dt: number): number {
     const m = this.machine(def.id);
     m.load = 0;
+    if (m.status === 'FAULT' || m.status === 'MAINTENANCE' || m.status === 'OFFLINE') return 0;
   }
 }
