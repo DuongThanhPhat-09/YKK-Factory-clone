@@ -38,4 +38,30 @@ function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.Buff
   const owner: number[] = [];
   const color = new THREE.Color();
   const white = new THREE.Color('#ffffff');
+  links.forEach((l, i) => {
+    color.set(colorOf(l)).lerp(white, 0.2);
+    let len = 0;
+    for (let k = 1; k < l.path.length; k++) {
+      const [ax, az] = l.path[k - 1]!;
+      const [bx, bz] = l.path[k]!;
+      const step = Math.hypot(bx - ax, bz - az);
+      const nx = (-(bz - az) / step) * (WIDTH / 2);
+      const nz = ((bx - ax) / step) * (WIDTH / 2);
+      const quad: [number, number, number, number][] = [
+        [ax - nx, az - nz, len, 0],
+        [ax + nx, az + nz, len, 1],
+        [bx - nx, bz - nz, len + step, 0],
+        [bx + nx, bz + nz, len + step, 1],
+      ];
+      // Wound so that the face looks up.
+      for (const j of [0, 1, 2, 2, 1, 3]) {
+        const [x, z, u, v] = quad[j]!;
+        pos.push(x, 0, z);
+        uv.push(u, v);
+        col.push(color.r, color.g, color.b);
+        owner.push(i);
+      }
+      len += step;
+    }
+  });
 }
