@@ -86,4 +86,8 @@ function surroundings() {
     post(x, -50);
     if (x < -6 || x > 10) post(x, 76);
   }
+  for (let z = -50; z <= 76; z += 6) {
+    post(-124, z);
+    post(128, z);
+  }
 }
