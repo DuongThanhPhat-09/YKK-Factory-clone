@@ -77,4 +77,5 @@ function watch(e: SimulationEngine, ticks: number, each?: (live: FlowLive) => vo
       seen.shared += count.filter((n) => n > 1).length;
     }
   }
+  return seen;
 }
