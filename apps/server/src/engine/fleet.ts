@@ -1832,5 +1832,6 @@ export class Fleet {
   /** Notes the containers on board, leaving out what lies on a straight line. */
   private note(v: VehicleRt, t: number): void {
     const list = this.cargo.get(v.id) ?? [];
+    this.cargo.set(v.id, list);
   }
 }
