@@ -24,3 +24,4 @@ import { isDown, SHORTAGE_SOON_MIN } from './flow-view';
 import { BUCKET_MIN, WINDOW_BUCKETS } from './state';
 
 const fmtRate = (n: number) => (n < 10 ? n.toFixed(1) : Math.round(n).toString());
+const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
