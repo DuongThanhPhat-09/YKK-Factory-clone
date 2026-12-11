@@ -546,5 +546,10 @@ export class Builder {
   /** Tubular handrail along x or z, at height `y` (floor of the platform). */
   railing(a: V3, b: V3, height = 1): this {
     const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2));
+    for (const i of range(n + 1)) {
+      const t = i / n;
+      const p: V3 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+      this.rod('paint', '#e0ad1e', 0.025, p, [p[0], p[1] + height, p[2]], 8);
+    }
   }
 }
