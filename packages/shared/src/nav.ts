@@ -18,3 +18,5 @@ export const CLEARANCE = 0.65;
 export const LANE_PITCH = 1.2;
 const LANE_HALF = LANE_PITCH / 2;
 const CORNER = 0.9;
+/** Distance from the walls: columns and cabinets stand along them. */
+const WALL = 1.25;
