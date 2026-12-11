@@ -77,4 +77,5 @@ interface UiStore {
   resetView: () => void;
   clearMachine: () => void;
   overview: () => void;
+  setQuality: (q: Quality) => void;
 }
