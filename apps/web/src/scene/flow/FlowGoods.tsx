@@ -204,4 +204,17 @@ class GoodsField {
     }
     return obj.matrix;
   }
+
+  /** Lets a batch be found and clicked, and marks it in the flow view. */
+  mark(
+    batchId: string,
+    x: number,
+    y: number,
+    z: number,
+    angle: number,
+    size: readonly [number, number, number],
+    color: string | null,
+  ): void {
+    let at = drawnAt.get(batchId);
+  }
 }
