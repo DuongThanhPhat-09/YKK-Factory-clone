@@ -83,4 +83,9 @@ export function floorPath(a: Rect, b: Rect, others: readonly Rect[] = []): [numb
     }
   }
   if (best.path.length > 1) return best.path;
+  // Touching or overlapping machines: a direct line.
+  return [
+    [(a.x0 + a.x1) / 2, (a.z0 + a.z1) / 2],
+    [(b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2],
+  ];
 }
