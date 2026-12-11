@@ -207,4 +207,26 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       });
     }
   }
+
+  // 6. High defect rates.
+  for (const def of MACHINES) {
+    if (def.stageId === 'wh') continue;
+    const c = engine.window(def.id);
+    const rate = c.total > 0 ? 1 - c.good / c.total : 0;
+    if (c.total > 0 && rate > Math.max(0.018, PROFILES[def.type].defectRate * 2.6)) {
+      add({
+        rule: 'defects',
+        title: `High defect rate on ${def.name}`,
+        severity: rate > 0.04 ? 'CRITICAL' : 'WARNING',
+        machineIds: [def.id],
+        departmentId: def.departmentId,
+        evidence: [
+          `Defect rate ${pct(rate)} over the last hour`,
+          `${(c.total - c.good).toFixed(0)} ${def.unit} rejected of ${c.total.toFixed(0)}`,
+        ],
+        possibleCause: 'Running in a warning condition, or reduced machine health.',
+        suggestion: `Check machine health (${engine.machine(def.id).health.toFixed(0)}%) and recent warnings.`,
+      });
+    }
+  }
 }
