@@ -1069,4 +1069,10 @@ export class SimulationEngine {
       if (m.scenarioFault && m.status === 'FAULT') this.restore(def);
     }
   }
+
+  private expireModifiers(): void {
+    const s = this.state;
+    s.mods = s.mods.filter((m) => m.until > s.t);
+    if (s.scenario && s.scenario.endsAt <= s.t) s.scenario = null;
+  }
 }
