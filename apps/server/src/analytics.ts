@@ -94,3 +94,13 @@ const oeeInput = (r: Row) => ({
 });
 
 const sumBy = <T>(list: T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
+
+export async function analytics(
+  runtime: Runtime,
+  db: Db,
+  type: string,
+  id: string,
+  rangeMin: number,
+): Promise<AnalyticsDto> {
+  const scope = resolveScope(type, id);
+}
