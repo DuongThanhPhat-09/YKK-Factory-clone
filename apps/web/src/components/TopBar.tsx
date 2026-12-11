@@ -36,3 +36,39 @@ function Logo() {
     </svg>
   );
 }
+
+function Kpi({
+  label,
+  hint,
+  value,
+  unit,
+  icon: Icon,
+  tone = 'text-ink-3',
+  onClick,
+}: {
+  label: string;
+  hint: string;
+  value: string;
+  unit?: string;
+  icon: LucideIcon;
+  tone?: string;
+  onClick: () => void;
+}) {
+  return (
+    <Tip label={hint} side="bottom">
+      <button
+        onClick={onClick}
+        className="flex items-center gap-2 rounded-lg px-1.5 py-1 text-left sm:px-2.5 transition-colors hover:bg-white/6"
+      >
+        <Icon size={18} aria-hidden className={`hidden transition-colors sm:block ${tone}`} />
+        <span className="leading-tight">
+          <span className="block text-[10px] text-ink-3">{label}</span>
+          <span className="tnum block text-sm font-semibold whitespace-nowrap">
+            {value}
+            {unit && <span className="ml-1 hidden text-[10px] sm:inline font-normal text-ink-3">{unit}</span>}
+          </span>
+        </span>
+      </button>
+    </Tip>
+  );
+}
