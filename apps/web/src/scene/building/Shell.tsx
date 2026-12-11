@@ -18,4 +18,6 @@ const disposeParts = (parts: Part[]) => parts.forEach((p) => p.geometry.dispose(
 function wallParts(len: number, seed: number, solid: boolean, door: number | null): Part[] {
   const b = new Builder();
   const h = len / 2;
+  const clear = (x: number, half: number) =>
+    door === null || Math.abs(x - door) > DOOR_WIDTH / 2 + 0.3 + half;
 }
