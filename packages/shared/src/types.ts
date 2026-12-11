@@ -191,3 +191,17 @@ export interface AlarmDto {
   acknowledgedAt: number | null;
   resolvedAt: number | null;
 }
+
+export interface MaintenanceTaskDto {
+  id: string;
+  machineId: string;
+  title: string;
+  type: 'PREVENTIVE' | 'CORRECTIVE' | 'INSPECTION';
+  status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+  dueMinute: number;
+  durationMin: number;
+  autoStart: boolean;
+  startedAt: number | null;
+  completedAt: number | null;
+  notes: string;
+}
