@@ -16,3 +16,5 @@ export interface Part {
 
 const AXIS_ROTATION: Record<Axis, V3> = { x: [0, 0, Math.PI / 2], y: [0, 0, 0], z: [Math.PI / 2, 0, 0] };
 export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+
+let currentLod: Lod = 1;
