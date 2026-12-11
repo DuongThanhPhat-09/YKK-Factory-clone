@@ -334,3 +334,21 @@ interface Grid {
   open: Uint8Array;
   openZone: Int16Array;
 }
+
+interface Plan {
+  floorId: string;
+  obstacles: Obstacle[];
+  /** Keep-out areas for the centre of a vehicle. */
+  blocked: Rect[];
+  zones: Zone[];
+  bounds: Rect;
+  stops: Point2[];
+  /** Just inside the doors at the sides. */
+  doors: Point2[];
+  /** Places that must be on the lines: where routes start and end. */
+  ends: Point2[];
+  grid: Grid;
+  /** Grids for places right beside something solid, by what is given way. */
+  special: Map<string, Grid>;
+  paths: Map<string, Point2[] | null>;
+}
