@@ -247,5 +247,6 @@ export class Builder {
       at[1] + dy,
       at[2] - dx * s + dz * c,
     ];
+    const r: V3 = [0, facing, 0];
   }
 }
