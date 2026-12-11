@@ -146,4 +146,11 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
   if (!live && !row) throw new SimulationError('Unknown batch', 404);
   const nextStages = live && live.status !== 'REJECTED' ? stagesAfter(nextBuffer(engine, live)) : [];
   const batch = live ? batchDto(live) : fromRow(row!);
+
+  const [back, forward, history, quality] = await Promise.all([
+    trace(db, key, 'back'),
+    trace(db, key, 'forward'),
+    db.productionEvent.findMany({ where: { batchId: key }, orderBy: { id: 'asc' }, take: 200 }),
+    db.qualityResult.findUnique({ where: { batchId: key } }),
+  ]);
 }
