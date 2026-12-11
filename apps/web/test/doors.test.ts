@@ -106,3 +106,4 @@ describe('door walls', () => {
       const def = buildingById.get(b)!;
       const one = storeyShell(def, 1);
       const sum = storeyFaces(def, 1).reduce((n, f) => n + area(f.geometry), 0);
+      expect(area(one)).toBeCloseTo(sum, 3);
