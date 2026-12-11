@@ -577,4 +577,18 @@ describe('repeatability', () => {
     expect(ev.flow).toEqual([]);
     expect(ev.batches.size).toBe(0);
   });
+
+  it('takes over the stock of a snapshot from before batches existed', () => {
+    const old = JSON.parse(JSON.stringify(fresh().state)) as Partial<EngineState> & EngineState;
+    delete (old as Partial<EngineState>).flow;
+    const levels = { ...old.buffers };
+    const t = old.t;
+    const e = SimulationEngine.fromState(old);
+    expect(e.state.t).toBe(t);
+    for (const b of BUFFERS) expect(Math.abs(e.state.buffers[b.id]! - levels[b.id]!)).toBeLessThan(10);
+    checkInvariants(e);
+    e.runFor(120);
+    checkInvariants(e);
+    expect(e.drainEvents().batches.size).toBeGreaterThan(100);
+  });
 });
