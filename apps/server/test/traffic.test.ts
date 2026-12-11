@@ -286,4 +286,27 @@ describe('collisions', () => {
   it('never happen at five times the speed', () => {
     expect(watch(fresh(), 240, 5)).toBe(0);
   });
+
+  it('never happen when a door goes out of service and comes back, and nothing stays stuck', () => {
+    for (const id of ['F2-E', 'F1-E', 'F3-S']) {
+      const e = fresh();
+      for (let i = 0; i < 12; i++) e.step();
+      e.setDoorFault(id, true);
+      expect(watch(e, 120), id).toBe(0);
+      e.setDoorFault(id, false);
+      expect(watch(e, 120), id).toBe(0);
+      // Everything moves again: no vehicle is left blocked, and loads get collected.
+      expect(
+        flow(e)
+          .vehicles.filter((v) => v.blocked)
+          .map((v) => v.id),
+        id,
+      ).toEqual([]);
+      const waiting = flow(e).transports.filter((t) => t.trips.every((x) => x.state === 'WAITING'));
+      expect(
+        waiting.every((t) => e.state.t - t.started < 20),
+        id,
+      ).toBe(true);
+    }
+  });
 });
