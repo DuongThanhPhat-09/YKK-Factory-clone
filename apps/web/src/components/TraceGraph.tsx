@@ -31,4 +31,5 @@ export function traceColumns(nodes: readonly TraceNode[], direction: Direction):
   const kept = nodes.filter(
     (n) => n.level === 0 || (direction !== 'forward' && n.level < 0) || (direction !== 'back' && n.level > 0),
   );
+  const levels = [...new Set(kept.map((n) => n.level))].sort((a, b) => a - b);
 }
