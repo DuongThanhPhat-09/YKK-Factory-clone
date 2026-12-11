@@ -195,3 +195,9 @@ export type MotionStep =
   | { kind: 'turn'; at: Point3; heading: number; to: number; t0: number; t1: number }
   | { kind: 'lift'; path: Point3[]; heading: number; t0: number; t1: number }
   | { kind: 'rest'; at: Point3; heading: number };
+
+/** What a vehicle does from a time on, until the next piece. */
+export interface MotionPiece {
+  from: number;
+  step: MotionStep;
+}
