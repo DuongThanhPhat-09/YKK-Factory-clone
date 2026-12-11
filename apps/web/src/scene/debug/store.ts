@@ -27,4 +27,5 @@ export const useDebug = create<DebugStore>((set) => ({
   on: Object.fromEntries(Object.keys(LAYERS).map((l) => [l, false])) as Record<Layer, boolean>,
   toggle: (l) => set((s) => ({ on: { ...s.on, [l]: !s.on[l] } })),
   doorHold: null,
+  holdDoor: (doorHold) => set({ doorHold }),
 }));
