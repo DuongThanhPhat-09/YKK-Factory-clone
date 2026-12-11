@@ -30,3 +30,12 @@ CREATE TABLE "BillOfMaterials" (
     "outputUnit" TEXT NOT NULL,
     "yield" REAL NOT NULL
 );
+
+-- CreateTable
+CREATE TABLE "TransportRoute" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "fromId" TEXT NOT NULL,
+    "toId" TEXT NOT NULL,
+    "mode" TEXT NOT NULL,
+    "minutes" REAL NOT NULL
+);
