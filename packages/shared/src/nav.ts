@@ -835,3 +835,13 @@ export function findRefuge(
 ): Point2[] | null {
   return search(planOf(floorId, places), a, suits, options);
 }
+
+/** Whether a vehicle that goes this way here drives along a lane, where it may meet nobody coming the other way. */
+function inLane(floorId: string, [x, z]: Point2, dx: number, dz: number, places?: PlacementMap): boolean {
+  const { cols, rows } = planOf(floorId, places).grid;
+  const on = (lines: Line[], at: number, way: number) =>
+    lines.some((l) => l.dir === way && Math.abs(l.at - at) < 0.03);
+  if (Math.abs(dz) < 0.02) return on(rows, z, Math.sign(dx));
+  if (Math.abs(dx) < 0.02) return on(cols, x, Math.sign(dz));
+  return false;
+}
