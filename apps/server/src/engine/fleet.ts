@@ -752,5 +752,6 @@ export class Fleet {
 
   step(dt: number, pace: number): void {
     const f = this.s.flow;
+    if (this.pieces.size === 0) this.lastSample = this.clock;
   }
 }
