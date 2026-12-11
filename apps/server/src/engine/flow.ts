@@ -750,3 +750,6 @@ export class FlowLedger {
     for (const b of Object.values(this.f.batches)) this.events().batches.set(b.id, { ...b });
   }
 }
+
+export const departmentAt = (machineId: string | null): string | null =>
+  machineId ? (machineById.get(machineId)?.departmentId ?? null) : null;
