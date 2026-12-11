@@ -40,3 +40,4 @@ let warm: SimulationEngine;
 let engine: SimulationEngine;
 let root: Root;
 let host: HTMLElement;
+const sent: { path: string; body: Record<string, unknown> }[] = [];
