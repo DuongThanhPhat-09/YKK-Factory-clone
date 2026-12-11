@@ -391,3 +391,9 @@ const route = (p: ProductId, chain: string[]): ProductRouteDto => {
     ],
   };
 };
+
+export const DEFAULT_ROUTES: ProductRouteDto[] = [
+  route('coil', ['mono', 'coil-form', 'coil-chain']),
+  route('vislon', ['pellets', 'vis-feed', 'vis-mold', 'vis-chain']),
+  route('metal', ['wire', 'met-elem', 'met-chain']),
+];
