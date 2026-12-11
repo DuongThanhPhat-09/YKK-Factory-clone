@@ -189,5 +189,26 @@ export class Builder {
     const normal: number[] = [];
     const w = new THREE.Vector3(across === 'x' ? width / 2 : 0, 0, across === 'z' ? width / 2 : 0);
     let len = 0;
+    for (let i = 1; i < points.length; i++) {
+      const a = new THREE.Vector3(...points[i - 1]!);
+      const b = new THREE.Vector3(...points[i]!);
+      const step = a.distanceTo(b);
+      if (step < 1e-6) continue;
+      const n = new THREE.Vector3().crossVectors(b.clone().sub(a), w).normalize();
+      const [a0, a1, b0, b1] = [a.clone().sub(w), a.clone().add(w), b.clone().sub(w), b.clone().add(w)];
+      for (const [p, u, vv] of [
+        [a0, len, 0],
+        [b0, len + step, 0],
+        [a1, len, 1],
+        [a1, len, 1],
+        [b0, len + step, 0],
+        [b1, len + step, 1],
+      ] as const) {
+        pos.push(p.x, p.y, p.z);
+        uv.push(u, vv);
+        normal.push(n.x, n.y, n.z);
+      }
+      len += step;
+    }
   }
 }
