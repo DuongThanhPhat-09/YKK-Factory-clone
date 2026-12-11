@@ -650,5 +650,6 @@ export class SimulationEngine {
     const m = this.machine(def.id);
     if (m.status === status && m.reason === reason) return;
     const s = this.state;
+    const changed = m.status !== status;
   }
 }
