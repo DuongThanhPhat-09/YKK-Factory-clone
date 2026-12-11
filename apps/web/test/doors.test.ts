@@ -233,3 +233,6 @@ describe('door clearance', () => {
           expect(c.height).toBe(d.height);
         } else if (d.kind === 'ROLLING') {
           expect(c.height).toBeCloseTo(rollingSlat(0, t, d.height).y, 9);
+          expect(c.width).toBe(DOOR_WIDTH);
+        } else {
+          expect(c.height).toBeLessThanOrEqual(sectionalPoses(t, d.height)[0]!.y + 1e-9);
