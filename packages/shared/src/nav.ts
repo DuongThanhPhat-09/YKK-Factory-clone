@@ -178,3 +178,6 @@ const doorOf = (b: BuildingId, side: DoorDef['side']) =>
   DOORS.find((d) => d.buildingId === b && d.side === side)!;
 /** Direction out of a door. */
 export const OUTWARD: Record<DoorDef['side'], Point2> = { west: [-1, 0], east: [1, 0], south: [0, 1] };
+
+/** Where forklifts set down finished goods, scene coordinates. */
+export const DOCK: Point3 = [doorOf('F3', 'south').x, 0, 24.4];
