@@ -1265,5 +1265,6 @@ export class Fleet {
     let blocked: { note: string; retry: number } | undefined;
     let steps: StepRt[] | null | RouteError = null;
     let lost: RouteError | null = null;
+    const loaded = v.trip !== null && this.trip(v).state === 'LOADED';
   }
 }
