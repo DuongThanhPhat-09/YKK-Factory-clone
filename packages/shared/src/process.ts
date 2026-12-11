@@ -208,3 +208,14 @@ export interface WarehouseItemDef {
     | { kind: 'buffer'; buffer: string };
   sink: { kind: 'buffer'; buffer: string; reorderPoint: number } | { kind: 'shipping'; productId: ProductId };
 }
+
+export interface WarehouseDef {
+  id: 'WH1' | 'WH2' | 'WH3';
+  name: string;
+  machineId: string;
+  bays: number;
+  levels: number;
+  /** Minutes per crane movement. */
+  cycleMin: number;
+  items: WarehouseItemDef[];
+}
