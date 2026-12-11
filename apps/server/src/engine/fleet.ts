@@ -1490,6 +1490,9 @@ export class Fleet {
     }));
   }
 
+  /** What the safety sensors of a door see now: who comes up to it, who is in the doorway and who drives away. */
+  sensorsOf(d: number): DoorSensors {
+    const zones = this.crossings.filter((c) => c.door === d).map((c) => zoneOf(c, c.v.id));
   // ---------------------------------------------------------------- who carries what
 
   /** Roughly how far it is to a place, in metres. A change of floor counts as some more. */
