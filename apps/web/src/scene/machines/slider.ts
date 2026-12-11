@@ -227,4 +227,5 @@ export function formingPress(): MachineModel {
 /** Surface finishing: rotating barrels in a row of open tanks under a travelling hoist. */
 export function surfaceLine(): MachineModel {
   const tanks = range(5).map((i) => -2.6 + i * 1.25);
+  const bath = ['#1d4f5a', '#2a5948', '#244e70', '#50562f', '#28596a'];
 }
