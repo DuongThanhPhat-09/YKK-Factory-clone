@@ -28,7 +28,14 @@ const disposeParts = (parts: Part[]) => parts.forEach((p) => p.geometry.dispose(
 /** A doorway in an inner wall: where along the wall, and the kind of door, whose leaves may need room beside it. */
 interface Doorway {
   at: number;
-function wallParts(len: number, seed: number, solid: boolean, door: number | null): Part[] {
+  kind: DoorDef['kind'];
+}
+
+/**
+ * One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. Nothing is
+ * fixed across a doorway, nor where the leaves of a sliding door run beside it.
+ */
+function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway | null): Part[] {
   const b = new Builder();
   const h = len / 2;
   const clear = (x: number, half: number) =>
