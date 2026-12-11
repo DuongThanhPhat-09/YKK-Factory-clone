@@ -339,5 +339,7 @@ export class SimulationEngine {
     const wear = (100 - m.health) / 100;
     const speedPenalty = this.lineSpeed() > 0.96 ? 1.5 : 1;
     const defect = p.defectRate * DEFECT_SCALE * (1 + wear) * (m.status === 'WARNING' ? 3 : 1) * speedPenalty;
+
+    let made = 0;
   }
 }
