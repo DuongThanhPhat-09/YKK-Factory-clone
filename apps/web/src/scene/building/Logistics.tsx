@@ -87,3 +87,8 @@ export function yardParts(): Part[] {
   }
   return b.build();
 }
+
+/** Painted parking bays. */
+export function bayParts(floorId: string): Part[] {
+  const b = new Builder();
+}
