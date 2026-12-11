@@ -41,4 +41,5 @@ export function Lighting() {
   const sun = useRef<THREE.DirectionalLight>(null);
   const fill = useRef<THREE.DirectionalLight>(null);
   const target = useMemo(() => new THREE.Object3D(), []);
+  const inside = entered !== null;
 }
