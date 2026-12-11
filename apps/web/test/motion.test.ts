@@ -531,3 +531,11 @@ describe('loom', () => {
     // The two groups open the shed: one up while the other is down.
     const t = 1 / (4 * SHED_HZ);
     expect(place(heddles, 0, t, [0, 0, 0]).y - place(heddles, 1, t, [0, 0, 0]).y).toBeCloseTo(
+      2 * SHED_AMP,
+      6,
+    );
+  });
+
+  it('beats up when the heddles cross, and lays the weft across the open shed with the reed back', () => {
+    for (let n = 0; n < 6; n++) {
+      const beat = n / PICK_HZ;
