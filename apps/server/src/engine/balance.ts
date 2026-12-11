@@ -213,4 +213,5 @@ function warehouseBalance(
       shortageMin: d.shortageMin,
     };
   });
+  const stored = rt.slots.filter((x) => x !== null).length;
 }
