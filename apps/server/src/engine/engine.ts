@@ -234,5 +234,6 @@ export class SimulationEngine {
 
     const noise: Record<string, number> = {};
     for (const def of MACHINES) noise[def.id] = this.updateCondition(def, dt);
+    this.flow.moveTransports(dt);
   }
 }
