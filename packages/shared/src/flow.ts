@@ -381,4 +381,5 @@ export interface TransportLive {
   mode: TransportMode;
   /** 0..1 */
   progress: number;
+  totalMin: number;
 }
