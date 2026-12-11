@@ -65,4 +65,6 @@ export function machineView(id: string, placements: Placements, closeUp = false)
     const q = placements[x.id] ?? { machineId: x.id, x: x.x, z: x.z, rotation: x.rotation };
     return { ...footprintRect(q), h: PROFILES[x.type].height + 0.4 };
   });
+
+  let best: { cost: number; pos: [number, number, number] } | null = null;
 }
