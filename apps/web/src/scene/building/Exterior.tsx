@@ -46,3 +46,26 @@ function fadeSet(parts: Part[], extra: THREE.Material[]) {
 type FadeSet = ReturnType<typeof fadeSet>;
 
 const ease = (t: number) => t * t * (3 - 2 * t);
+
+/**
+ * Moves between fully built (1) and removed (0) at a steady, eased pace. With `lift` the part first rises, then
+ * dissolves, so a roof is seen to come off rather than vanish.
+ */
+function Fade({
+  show,
+  ghost = 0,
+  set,
+  lift = 0,
+  seconds,
+  children,
+}: {
+  show: boolean;
+  /** Opacity left when hidden. */
+  ghost?: number;
+  set: FadeSet;
+  lift?: number;
+  seconds: number;
+  children: ReactNode;
+}) {
+  const ref = useRef<THREE.Group>(null);
+}
