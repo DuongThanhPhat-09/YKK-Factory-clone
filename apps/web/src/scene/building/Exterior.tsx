@@ -236,4 +236,5 @@ const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
 
 export function Exterior({ b }: { b: BuildingDef }) {
   const selected = useUi((s) => s.building === b.id);
+  const entered = useUi((s) => s.entered === b.id);
 }
