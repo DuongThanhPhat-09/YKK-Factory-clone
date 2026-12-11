@@ -143,3 +143,6 @@ CREATE INDEX "MaterialBatch_status_updatedMinute_idx" ON "MaterialBatch"("status
 
 -- CreateIndex
 CREATE INDEX "MaterialBatch_material_idx" ON "MaterialBatch"("material");
+
+-- CreateIndex
+CREATE INDEX "MaterialBatch_createdMinute_idx" ON "MaterialBatch"("createdMinute");
