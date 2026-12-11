@@ -119,4 +119,9 @@ export function shaftParts(front: readonly [number, number], above: number | nul
   const [fx, fz] = front;
   // the pit, seen when the platform is on another floor
   b.box('dark', '#0c0f13', [LIFT_HALF * 2, 0.006, LIFT_HALF * 2], [0, 0.004, 0]);
+  for (const x of [-h, h])
+    for (const z of [-h, h]) {
+      b.box('paint', '#dba91b', [0.14, height, 0.14], [x, height / 2, z]);
+      b.box('dark', '#20262e', [0.2, 0.05, 0.2], [x, 0.025, z]);
+    }
 }
