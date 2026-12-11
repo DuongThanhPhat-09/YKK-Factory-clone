@@ -82,3 +82,11 @@ export class SimulationError extends Error {
     super(message);
   }
 }
+
+/**
+ * Deterministic factory simulation. Pure state machine: no I/O, no clock, no Math.random.
+ * The same seed and the same sequence of commands always produce the same state.
+ */
+export class SimulationEngine {
+  private events: EngineEvents = newEvents();
+}
