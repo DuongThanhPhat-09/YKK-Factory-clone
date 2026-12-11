@@ -130,4 +130,21 @@ function Reset({ disabled }: { disabled: boolean }) {
   const [busy, setBusy] = useState(false);
   if (disabled || busy)
     return <IconButton label={busy ? 'Resetting…' : 'Reset simulation'} icon={RotateCcw} disabled />;
+  return (
+    <Popover label="Reset simulation" icon={RotateCcw} side="bottom">
+      {(close) => (
+        <Button
+          variant="danger"
+          className="w-full whitespace-nowrap"
+          onClick={() => {
+            close();
+            setBusy(true);
+            void control({ action: 'reset' }, 'Simulation reset').then(() => setBusy(false));
+          }}
+        >
+          Confirm reset
+        </Button>
+      )}
+    </Popover>
+  );
 }
