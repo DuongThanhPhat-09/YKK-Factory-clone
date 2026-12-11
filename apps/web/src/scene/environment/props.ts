@@ -37,4 +37,11 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
 function stairs(b: Builder, x0: number, z0: number, x1: number, z1: number): void {
   const n = 13;
   const len = x1 - x0 - 1;
+  for (const i of range(n))
+    b.box(
+      'metal',
+      '#8e99a6',
+      [(len / n) * 1.05, 0.05, z1 - z0 - 2.4],
+      [x0 + 0.6 + (len * i) / n, 0.2 + i * 0.28, (z0 + z1) / 2],
+    );
 }
