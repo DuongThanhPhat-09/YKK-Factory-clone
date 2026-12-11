@@ -73,4 +73,5 @@ export const materialById: ReadonlyMap<string, MaterialDef> = new Map(MATERIALS.
 const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['yarn-', 'YARN'],
   ['zinc-', 'METAL_MATERIAL'],
+  ['sld-feed', 'METAL_MATERIAL'],
 ];
