@@ -136,4 +136,19 @@ describe('failure and recovery', () => {
     expect(e.machine('DIN-01').status).not.toBe('IDLE');
     expect(alarmsFor(e, 'DIN-01').some((a) => a.code === 'MAT-SHORT')).toBe(false);
   });
+
+  it('lowers department and machine OEE', () => {
+    const e = fresh();
+    const control = fresh();
+    e.failMachine('WVG-01');
+    e.runFor(45);
+    control.runFor(45);
+    expect(e.machineLive('WVG-01').oee).toBeLessThan(0.5);
+    const dept = (x: SimulationEngine) => x.live({ running: true, speed: 1 }, 1).kpis.departments['WVG']!;
+    expect(dept(e).oee).toBeLessThan(dept(control).oee);
+    // The department's own output falls once the stock between its machines has been used up.
+    e.runFor(120);
+    control.runFor(120);
+    expect(dept(e).output).toBeLessThan(dept(control).output);
+  });
 });
