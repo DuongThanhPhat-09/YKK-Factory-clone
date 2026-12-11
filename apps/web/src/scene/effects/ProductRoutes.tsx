@@ -76,4 +76,12 @@ const lineMaterial = new THREE.ShaderMaterial({
 function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const n = net.segments.length;
+  const geometry = useMemo(() => {
+    const g = new THREE.BoxGeometry(1, 1, 1);
+    const attr = (size: number) => new THREE.InstancedBufferAttribute(new Float32Array(n * size), size);
+    g.setAttribute('aColor', attr(3));
+    g.setAttribute('aLength', attr(1));
+    g.setAttribute('aScroll', attr(1));
+    return g;
+  }, [n]);
 }
