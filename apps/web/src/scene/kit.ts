@@ -285,4 +285,8 @@ export class Builder {
     this.cyl('dark', '#39424d', 0.06, 0.12, [x + reach * 0.5 * r * r, top, z], 'y', 12);
     return this.screenUnit([x + reach, top - 0.52, z + 0.02], facing);
   }
+  /** Electrical cabinet. */
+  cabinet(x: number, z: number, w = 0.9, h = 1.9, d = 0.5, color = '#c3ccd6'): this {
+    const f = z + d / 2;
+  }
 }
