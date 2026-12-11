@@ -104,4 +104,26 @@ export class Runtime {
       await this.writes;
     } else await this.reset();
   }
+
+  /**
+   * A snapshot from an older plant definition is discarded rather than half-loaded. One from before batch tracking
+   * is kept: the engine turns its stock into batches.
+   */
+  private tryRestore(json: string): SimulationEngine | null {
+    try {
+      const state = JSON.parse(json) as EngineState;
+      const ids = Object.keys(state.machines).sort().join();
+      if (
+        state.version !== 1 ||
+        ids !==
+          MACHINES.map((m) => m.id)
+            .sort()
+            .join()
+      )
+        return null;
+      return SimulationEngine.fromState(state);
+    } catch {
+      return null;
+    }
+  }
 }
