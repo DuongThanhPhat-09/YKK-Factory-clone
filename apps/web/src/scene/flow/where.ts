@@ -185,4 +185,6 @@ export function standing(
   const stands = new Stands(places);
   const byId = new Map(flow.batches.map((b) => [b.id, b]));
   const reserved = new Map<string, number>();
+  for (const q of Object.values(flow.machines))
+    for (const i of q.job?.inputs ?? []) reserved.set(i.batchId, (reserved.get(i.batchId) ?? 0) + i.quantity);
 }
