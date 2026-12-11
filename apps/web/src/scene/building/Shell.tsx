@@ -168,3 +168,23 @@ export function truss(b: Builder, x: number, d: number, y0: number, y1: number, 
 }
 
 let wallTexture: THREE.CanvasTexture | null = null;
+/** Insulated wall panel with fine ribs. */
+function panelTexture(): THREE.CanvasTexture {
+  wallTexture ??= canvasTexture(
+    256,
+    64,
+    (c) => {
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, 256, 64);
+      for (let x = 0; x < 256; x += 16) {
+        c.fillStyle = 'rgba(0,0,0,.05)';
+        c.fillRect(x, 0, 5, 64);
+        c.fillStyle = 'rgba(0,0,0,.09)';
+        c.fillRect(x, 0, 1, 64);
+      }
+      c.fillStyle = 'rgba(0,0,0,.28)';
+      c.fillRect(0, 0, 2, 64);
+    },
+    [1, 1],
+  );
+}
