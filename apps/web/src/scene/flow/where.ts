@@ -289,4 +289,5 @@ export function pathOf(
     hit = { path, length };
     paths.set(key, hit);
   }
+  return hit;
 }
