@@ -341,4 +341,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('FIN-F1', 'Mechanical', 'Slider mounting head fault'), f('FIN-F2', 'Jam / blockage', 'Finishing infeed jam')],
     warning: w('FIN-W', 'vibration', 'Finishing head vibration high'),
   },
+  packer: {
+    label: 'Packing Machine', size: [4.8, 3, 2.8], temp: [36, 52], vib: [1.8, 4], power: [2, 8], rel: [1400, 10], defect: 0.003,
+    faults: [f('PCK-F1', 'Jam / blockage', 'Packaging conveyor blockage'), f('PCK-F2', 'Electrical', 'Packing machine sealer fault')],
+    warning: w('PCK-W', 'vibration', 'Packing drive vibration high'),
+  },
 };
