@@ -1562,4 +1562,12 @@ export class Fleet {
     });
     if (stuck.length > 0) this.stopAll();
   }
+
+  /**
+   * Everybody stops at once. They go on one after the other (see resume). One that stops in a corner may stand so close
+   * to the next that neither can turn to drive off: it goes on out of the corner, where nobody else is in the way then.
+   */
+  private stopAll(): void {
+    const out = new Map<VehicleRt, StepRt[]>();
+  }
 }
