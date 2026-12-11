@@ -92,7 +92,7 @@ function structuralFrame(b: Builder, d: DoorDef): void {
       [0.5, 0.012, W / 7 - 0.01],
       [-0.05, 0.006, -W / 2 + (i + 0.5) * (W / 7)],
     );
-    const z = s * (W / 2 + 0.12);
+  for (const x of [-DOOR_SENSE_M + 0.5, DOOR_SENSE_M * 0.5])
     b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
     for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
     // photo eyes, inside and out, and their brackets
