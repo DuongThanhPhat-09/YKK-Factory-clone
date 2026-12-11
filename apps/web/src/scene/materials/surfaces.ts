@@ -23,8 +23,11 @@ export type Surface =
   | 'chainMetal'
   | 'belt';
 
-/** Web speed in metres per second at normal machine pace. */
-export const WEB_SPEED = { tape: 0.34, chain: 0.3, chainMetal: 0.3, belt: 0.5 } as const;
+/**
+ * Web speed in metres per second at normal machine pace. Tape and chain run at one speed through every line, and the
+ * rollers that carry them turn to match (see rollerSpeed).
+ */
+export const WEB_SPEED = { tape: 0.3, chain: 0.3, chainMetal: 0.3, belt: 0.5 } as const;
 export type WebSurface = keyof typeof WEB_SPEED;
 export const isWeb = (s: Surface): s is WebSurface => s in WEB_SPEED;
 
