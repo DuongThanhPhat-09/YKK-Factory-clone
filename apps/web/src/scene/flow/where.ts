@@ -303,3 +303,10 @@ export function onFloor(p: { x: number; y: number; z: number }, floorId: string)
     p.y < y + b.floorHeight - 1
   );
 }
+
+/** Whether a point is in the open, where it can be seen without looking through a wall. */
+export const inTheOpen = (p: { x: number; z: number }): boolean =>
+  BUILDINGS.every(
+    (b) =>
+      Math.abs(p.x - b.position[0]) > b.width / 2 - 0.5 || Math.abs(p.z - b.position[1]) > b.depth / 2 - 0.5,
+  );
