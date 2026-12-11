@@ -862,4 +862,13 @@ export class SimulationEngine {
     this.flow.fleet.setDoorFault(id, fault);
     return this.flow.fleet.doorsLive().find((d) => d.id === id)!;
   }
+
+  /** Operator-triggered failure: stays until recoverMachine is called. */
+  failMachine(id: string): void {
+    const def = this.def(id);
+    if (this.machine(id).status === 'FAULT') throw new SimulationError('Machine is already in FAULT', 409);
+    if (this.machine(id).status === 'MAINTENANCE')
+      throw new SimulationError('Machine is under maintenance', 409);
+    this.fault(def, 0, null);
+  }
 }
