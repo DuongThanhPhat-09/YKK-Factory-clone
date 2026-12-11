@@ -148,4 +148,5 @@ export const BATCH_QTY: Record<string, number> = {
   'pck-finish': 600,
   'pck-sort': 800,
   'pck-pack': 600,
+  'pck-label': 800,
 };
