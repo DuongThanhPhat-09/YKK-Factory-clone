@@ -138,3 +138,4 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
 
 /** Marks what all products have in common. */
 export const SHARED_COLOR = '#ffd84d';
+export const PRODUCT_IDS: ProductId[] = ['coil', 'vislon', 'metal'];
