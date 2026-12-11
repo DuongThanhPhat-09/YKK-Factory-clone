@@ -143,4 +143,5 @@ export async function analytics(
 
   const span = end - from;
   const output = sumBy(series, (p) => p.output);
+  const target = targetRate * span;
 }
