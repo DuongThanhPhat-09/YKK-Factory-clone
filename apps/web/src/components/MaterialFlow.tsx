@@ -29,4 +29,35 @@ export function MaterialFlow() {
     else if (p) setRoute(p);
     else setFlowMode('overview');
   };
+  return (
+    <section
+      aria-label="Material flow"
+      data-occluder
+      className="glass pointer-events-auto flex flex-col gap-2 rounded-xl px-3 py-2"
+    >
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+        <Switch label="Flow" on onChange={() => toggle('showFlow')} />
+        <Segments label="Display" value={mode} options={MODES} onPick={setFlowMode} />
+        <Segments label="Product" value={product ?? 'all'} options={ITEMS} onPick={pick} />
+        <ul aria-label="Colours" className="flex items-center gap-1.5">
+          {CATEGORY_LEGEND.map(([color, label]) => (
+            <li key={label}>
+              <Tip label={label}>
+                <i
+                  role="img"
+                  aria-label={label}
+                  className="block size-3 rounded-sm"
+                  style={{ background: color }}
+                />
+              </Tip>
+            </li>
+          ))}
+        </ul>
+        {mode === 'live' && (
+          <IconButton label="Filter" icon={SlidersHorizontal} on={more} onClick={() => setMore(!more)} />
+        )}
+      </div>
+      {mode === 'live' && more && <FlowFilters />}
+    </section>
+  );
 }
