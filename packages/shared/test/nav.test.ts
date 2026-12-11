@@ -144,4 +144,14 @@ describe('ground navigation', () => {
       expect(length).toBeCloseTo(pathLength(path), 1);
     }
   });
+
+  it('turns gradually: no corner is sharper than a right angle between neighbouring points', () => {
+    for (const [from, to] of pairs)
+      for (const leg of transportRoute(from, to).legs.filter((l) => l.kind === 'drive'))
+        for (let i = 2; i < leg.path.length; i++) {
+          const [a, b, c] = [leg.path[i - 2]!, leg.path[i - 1]!, leg.path[i]!];
+          const dot = (b[0] - a[0]) * (c[0] - b[0]) + (b[2] - a[2]) * (c[2] - b[2]);
+          expect(dot, `${from} > ${to}`).toBeGreaterThan(-1e-6);
+        }
+  });
 });
