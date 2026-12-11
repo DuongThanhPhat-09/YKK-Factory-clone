@@ -108,5 +108,21 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
   const schedule = async () => {
     setBusy(true);
     const t = useLive.getState().live?.t ?? 0;
+    await command(
+      () =>
+        api('/maintenance', {
+          method: 'POST',
+          body: {
+            machineId: id,
+            title: 'Requested service',
+            type: 'PREVENTIVE',
+            dueMinute: t + 5,
+            durationMin: 10,
+            autoStart: true,
+            notes: '',
+          },
+        }),
+      'Service in 5 min',
+    );
   };
 }
