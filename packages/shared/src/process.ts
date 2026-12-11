@@ -40,4 +40,5 @@ export const BUFFERS: BufferDef[] = [
   // line-side raw material
   buf('yarn-line', 'Yarn (line side)', 'kg', 180, 120),
   buf('zinc-line', 'Slider alloy (line side)', 'kg', 130, 90),
+  buf('mono-line', 'Monofilament (line side)', 'kg', 80, 50),
 ];
