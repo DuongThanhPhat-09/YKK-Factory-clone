@@ -83,4 +83,11 @@ describe('vehicles and cargo', () => {
       expect(new Set(spots.map(String)).size).toBe(slots[0] * slots[1] * slots[2]);
     }
   });
+
+  it('turns quantities into whole containers', () => {
+    expect(containersFor('YARN', 0)).toBe(0);
+    expect(containersFor('YARN', 0.1)).toBe(1);
+    expect(containersFor('YARN', PER_CONTAINER.YARN)).toBe(1);
+    expect(containersFor('YARN', PER_CONTAINER.YARN + 0.01)).toBe(2);
+  });
 });
