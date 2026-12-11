@@ -366,7 +366,7 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
       <MovingPanels d={d} index={index} />
       <StatusIndicators d={d} index={index} />
       {/* what can be clicked: the opening */}
-      <mesh position={[-0.05, BASE + H / 2, 0]} onClick={pick}>
+      <mesh position={[-0.05, H / 2, 0]} onClick={pick}>
         <boxGeometry args={[1.2, H, W + 0.6]} />
         <meshBasicMaterial visible={false} />
       </mesh>
