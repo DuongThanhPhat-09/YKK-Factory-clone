@@ -180,4 +180,15 @@ class GoodsField {
   private pools(): Pool[] {
     return [...this.goods.values(), ...this.bodies.values(), ...this.wheels.values()];
   }
+
+  /** One container, at `obj` or at the given matrix. */
+  container(kind: GoodsKind, batchId: string, product: ProductId | null, matrix = obj.matrix): void {
+    let p = this.goods.get(kind);
+    if (!p) {
+      p = new Pool(simplified(goodsModel(kind), SMALL), 512, true);
+      this.goods.set(kind, p);
+      this.group.add(...p.meshes);
+    }
+    p.put(matrix, tintOf(kind, batchId, product, tint));
+  }
 }
