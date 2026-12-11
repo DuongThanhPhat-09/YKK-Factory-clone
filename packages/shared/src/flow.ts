@@ -593,4 +593,6 @@ export interface BalanceLive {
   inventory: number;
   /** How full its output buffers (for a warehouse, its rack) are, 0..1. */
   bufferUse: number;
+  /** Material it takes in from other departments. */
+  inputs: BalanceInput[];
 }
