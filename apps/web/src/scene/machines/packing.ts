@@ -198,4 +198,6 @@ export function sorter(load: 'slider' | 'bag'): MachineModel {
 export function finishing(): MachineModel {
   const bz = 0.45;
   const heads = [-0.45, 0.75];
+  /** Belt pitch: the second head is two places after the first. */
+  const pitch = 0.6;
 }
