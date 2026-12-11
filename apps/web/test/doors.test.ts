@@ -55,3 +55,9 @@ describe('door frame', () => {
       const [ox, , oz] = doorToScene(d, 1, 0, 0);
       const far = (x: number, z: number) => Math.hypot(x - b.position[0], z - b.position[1]);
       expect(far(ox, oz)).toBeGreaterThan(far(d.x, d.z));
+      expect(doorToScene(d, 0, 0, 0)).toEqual([d.x, FLOOR_Y, d.z]);
+    }
+  });
+
+  it('runs the leaves inside the doorway that traffic reserves', () => {
+    expect(Math.abs(DOOR_LEAF_PLANE) + 0.06 / 2).toBeLessThan(DOORWAY_R);
