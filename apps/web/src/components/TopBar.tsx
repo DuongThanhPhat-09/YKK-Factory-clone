@@ -156,4 +156,5 @@ export function TopBar() {
   const clock = useLive((s) => (s.live ? formatSimTime(s.live.t) : '--'));
   const started = useLive((s) => (s.live?.t ?? 0) > 1440);
   const scenario = useLive((s) => s.live?.scenario ?? null);
+  const setModule = useUi((s) => s.setModule);
 }
