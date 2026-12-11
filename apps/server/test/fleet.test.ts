@@ -284,4 +284,18 @@ describe('what cannot be done', () => {
     e.setLayout([]);
     until(e, () => !flow(e).transports.includes(tr));
   });
+
+  it('drives around machines that were moved', () => {
+    const e = fresh();
+    e.runFor(5);
+    e.setLayout([{ machineId: 'WVG-05', x: -2, z: -1, rotation: 0 }]);
+    for (let i = 0; i < 600; i++) {
+      e.step();
+      for (const v of flow(e).vehicles) {
+        const p = placeAt(v.pos);
+        if (p.floorId === 'F2-2') expect(checkPoint(v.pos, e.state.layout), v.id).toBeNull();
+      }
+    }
+    expect(obstacleAt('F2-2', [-2, -1], e.state.layout)).toBe('Weaving Machine 05');
+  });
 });
