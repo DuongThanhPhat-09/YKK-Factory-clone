@@ -148,4 +148,7 @@ export default function Maintenance() {
     await command(() => api(`/maintenance/${id}/${action}`, { method: 'POST' }), message);
     await reload();
   };
+  const save = async () => {
+    if (!form) return;
+  };
 }
