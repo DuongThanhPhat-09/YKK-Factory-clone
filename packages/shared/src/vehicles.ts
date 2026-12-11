@@ -120,3 +120,12 @@ const PREFIX: Record<VehicleType, string> = { CART: 'CART', TUGGER: 'SHTL', FORK
 export const BAY_PITCH = { CART: 1.9, OTHER: 2.4 } as const;
 
 const numbers: Record<string, number> = {};
+/** A row of parking bays. */
+const bays = (
+  floorId: string,
+  z: number,
+  x0: number,
+  list: [type: VehicleType, count: number][],
+): FleetEntry[] => {
+  const out: FleetEntry[] = [];
+};
