@@ -508,3 +508,10 @@ function buildGrid(
   }
   return grid;
 }
+
+/** Whether a stretch along one axis goes through a rectangle. */
+const crosses = (r: Rect, x0: number, z0: number, x1: number, z1: number): boolean =>
+  Math.max(x0, x1) > r.x0 + EPS &&
+  Math.min(x0, x1) < r.x1 - EPS &&
+  Math.max(z0, z1) > r.z0 + EPS &&
+  Math.min(z0, z1) < r.z1 - EPS;
