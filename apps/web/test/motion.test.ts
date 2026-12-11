@@ -47,3 +47,8 @@ const presses: Press[] = models.flatMap(({ type, model }) =>
 );
 const steps = Array.from({ length: 401 }, (_, i) => i / 400);
 const matrix = new THREE.Matrix4();
+const pose = (part: MovingPart, k: number, cycle: number, t = 0) => {
+  poseMotion(matrix, part.at[k]!, part.motion, t, 0, cycle);
+  const e = matrix.elements;
+  return { pos: new THREE.Vector3(e[12], e[13], e[14]), turned: e[0] !== 1 || e[5] !== 1 || e[10] !== 1 };
+};
