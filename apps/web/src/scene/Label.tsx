@@ -2,3 +2,20 @@ import { useFrame } from '@react-three/fiber';
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { create } from 'zustand';
+
+/**
+ * HTML labels anchored to points in the scene.
+ *
+ * Labels are declared inside the canvas but rendered by one ordinary DOM layer, so they share the
+ * application's React root and stay underneath the side panels.
+ *
+ * The layer also keeps them readable: once a frame it places the labels in order of priority (their
+ * `z`, then nearest first) and hides any label that would sit under a panel marked `data-occluder`
+ * or on top of a label already placed. A hidden label fades out and stops taking the pointer, so it
+ * can never sit between the user and a card's buttons.
+ */
+interface Entry {
+  node: ReactNode;
+  z: number;
+  interactive: boolean;
+}
