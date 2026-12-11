@@ -688,4 +688,6 @@ export interface FlowLive {
   truck: { loaded: number; capacity: number; progress: number | null; totalMin: number };
   /** Raw material deliveries on the way. */
   deliveries: { itemId: string; pallets: number; inMin: number }[];
+  /** Latest events, newest first. */
+  events: FlowEventDto[];
 }
