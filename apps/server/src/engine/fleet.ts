@@ -1608,5 +1608,6 @@ export class Fleet {
   private place(v: VehicleRt): void {
     v.speed = 0;
     const now = this.clock;
+    const k = v.steps.findLastIndex((x) => x.t0 <= now);
   }
 }
