@@ -572,4 +572,23 @@ export async function buildApp(
     });
     return runs.map((r) => JSON.parse(r.result ?? '{}') as unknown);
   });
+  app.post<{ Params: Params; Body: { params?: Record<string, unknown> } }>(
+    '/api/scenarios/:id/compare',
+    async (req) => {
+      const result = compareScenario(runtime.engine, req.params.id, req.body?.params ?? {});
+      await db.simulationRun.upsert({
+        where: { id: result.id },
+        create: {
+          id: result.id,
+          kind: 'SCENARIO',
+          scenarioId: result.scenarioId,
+          seed: runtime.engine.state.seed,
+          simMinute: result.startMinute,
+          result: JSON.stringify(result),
+        },
+        update: { result: JSON.stringify(result) },
+      });
+      return result;
+    },
+  );
 }
