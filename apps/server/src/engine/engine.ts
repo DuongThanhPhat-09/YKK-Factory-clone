@@ -1091,5 +1091,11 @@ export class SimulationEngine {
     const d = departmentById.get(departmentId)!;
     let output = 0;
     let target = 0;
+    for (const m of machinesByDept.get(departmentId)!) {
+      if (m.stageId !== d.outputStage) continue;
+      const c = this.window(m.id, buckets);
+      output += c.good;
+      target += m.targetRate * this.windowMinutes(m.id, buckets);
+    }
   }
 }
