@@ -60,4 +60,14 @@ export class Builder {
     if (this.lod > 0) f(this);
     return this;
   }
+
+  add(
+    surface: Surface,
+    color: string,
+    geometry: THREE.BufferGeometry,
+    pos: V3 = [0, 0, 0],
+    rot: V3 = [0, 0, 0],
+  ): this {
+    const g = geometry.index ? geometry.toNonIndexed() : geometry;
+  }
 }
