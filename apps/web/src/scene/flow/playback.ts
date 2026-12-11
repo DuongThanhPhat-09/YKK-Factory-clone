@@ -151,5 +151,6 @@ export class Playback {
     this.latest = flow;
     void now;
     if (!last || this.queue.length > 3 || !follows(last, flow)) return this.snap(flow);
+    const end = this.queue.at(-1);
   }
 }
