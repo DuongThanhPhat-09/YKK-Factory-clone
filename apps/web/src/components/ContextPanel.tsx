@@ -282,7 +282,7 @@ function DoorCard({ id }: { id: string }) {
           <Fact label="Type" value={KIND[def.kind]} />
           <Fact label="Opening" value={`${Math.round(drawn.open * 100)} %`} />
           <Fact label="Clear" value={`${clear.width.toFixed(1)} × ${clear.height.toFixed(1)} m`} />
-          <Fact label="Opening" value={`${Math.round(live.open * 100)} %`} />
+          {live.fault && <Fact label="Connects" value={def.connects} />}
           <Fact label="Opens in" value={`${Math.round(def.openMin * 60)} s`} />
           <Fact label="Closes in" value={`${Math.round(def.closeMin * 60)} s`} />
           <Fact label="Stays open" value={`${Math.round(def.holdMin * 60)} s`} />
