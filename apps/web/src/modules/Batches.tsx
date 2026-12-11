@@ -18,4 +18,5 @@ function Batches() {
   const id = useUi((s) => s.batchId);
   const select = useUi((s) => s.selectBatch);
   const [all, setAll] = useState(false);
+  const query = new URLSearchParams({ limit: '100' });
 }
