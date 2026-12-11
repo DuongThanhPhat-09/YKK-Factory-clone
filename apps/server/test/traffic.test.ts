@@ -508,6 +508,7 @@ describe('lifts', () => {
               heading: x.heading,
             });
     }
+    expect(seen.size).toBeGreaterThanOrEqual(4);
 });
 
 describe('who carries what', () => {
