@@ -149,4 +149,6 @@ function frameParts(d: DoorDef): Part[] {
 function leafParts(d: DoorDef): { leaf: Part[]; slat: Part[]; section: Part[] } {
   const H = d.height;
   const leaf = new Builder();
+  // steel leaf with a vision panel and a rubber edge where the two meet
+  leaf.body('#a8b3bf', [0.06, H, W / 2 + 0.08], [0, H / 2, 0], 0.01, 'metal');
 }
