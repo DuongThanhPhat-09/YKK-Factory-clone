@@ -391,3 +391,11 @@ export function coilFormer(): MachineModel {
     flows: [],
   };
 }
+
+/**
+ * Metal element press: wire is cut, formed and set onto the tape in one stroke. Ram, guides, tape and die lie in one
+ * plane, z = `tz`.
+ */
+export function metalElement(): MachineModel {
+  const tz = 0.45;
+}
