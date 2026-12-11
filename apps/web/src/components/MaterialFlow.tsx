@@ -10,3 +10,7 @@ const MODES: { id: FlowMode; label: string }[] = [
   { id: 'route', label: 'Route' },
   { id: 'live', label: 'Live' },
 ];
+const ITEMS: { id: ProductId | 'all'; label: string; color?: string }[] = [
+  { id: 'all', label: 'All' },
+  ...PRODUCTS.map((p) => ({ id: p.id, label: p.name.replace(' Zipper', ''), color: p.color })),
+];
