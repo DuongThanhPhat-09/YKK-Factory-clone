@@ -230,4 +230,21 @@ function mergeSegments(hops: NetworkHop[]): Segment[] {
       lines.set(key, line);
     }
   const out: Segment[] = [];
+  for (const { axis, sign, at, spans } of lines.values()) {
+    const cuts = [...new Set(spans.flatMap((s) => [round(s.lo), round(s.hi)]))].sort((x, y) => x - y);
+    for (let i = 1; i < cuts.length; i++) {
+      const lo = cuts[i - 1]!;
+      const hi = cuts[i]!;
+      const mid = (lo + hi) / 2;
+      const on = spans.filter((s) => s.lo < mid && s.hi > mid).map((s) => s.hop);
+      if (on.length === 0) continue;
+      const end = (v: number): Point => [0, 1, 2].map((k) => (k === axis ? v : at[k]!)) as Point;
+      out.push({
+        a: end(sign > 0 ? lo : hi),
+        b: end(sign > 0 ? hi : lo),
+        products: PRODUCT_IDS.filter((p) => on.some((h) => h.products.includes(p))),
+        hops: on.map((h) => h.key),
+      });
+    }
+  }
 }
