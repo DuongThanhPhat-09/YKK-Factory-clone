@@ -760,3 +760,8 @@ function search(
   if (to) path.push(to);
   return tidy(path);
 }
+
+/** Drops points that lie on the straight line between their neighbours. */
+function tidy(path: Point2[]): Point2[] {
+  const out: Point2[] = [];
+}
