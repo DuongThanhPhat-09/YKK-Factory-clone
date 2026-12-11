@@ -54,3 +54,8 @@ function measure(path: readonly Point3[]): Float64Array {
   return cum;
 }
 export const lengthOf = (path: readonly Point3[]): number => measure(path)[path.length - 1]!;
+
+/** The point `s` metres along a path. */
+export function along(path: readonly Point3[], s: number, out: Spot): Spot {
+  const cum = measure(path);
+}
