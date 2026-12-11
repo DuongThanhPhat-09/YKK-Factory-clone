@@ -176,3 +176,13 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
     nextStages,
   };
 }
+
+/** The stock a batch is in or heads for. Stored pallets go to the stock their store feeds. */
+function nextBuffer(engine: SimulationEngine, b: BatchRt): string {
+  if (b.buf) return b.buf;
+  const item = engine.itemOfBatch(b.id);
+  if (item?.sink.kind === 'buffer') return item.sink.buffer;
+  // Fully reserved: it becomes part of a job's output.
+  const job = Object.values(engine.state.flow.jobs).find((j) => j.inputs.some((i) => i.batch === b.id));
+  return job ? (engine.state.flow.batches[job.out]?.buf ?? '') : '';
+}
