@@ -96,3 +96,7 @@ function Timeline({ data }: { data: FlowSample[] }) {
     </div>
   );
 }
+
+function FlowRate({ data }: { data: FlowSample[] }) {
+  const [id, setId] = useState('PCK');
+}
