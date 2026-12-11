@@ -15,3 +15,8 @@ import { flowLive } from '../src/engine/flow-view';
 import { TICK_MIN } from '../src/engine/state';
 
 let warm: SimulationEngine;
+beforeAll(() => {
+  warm = SimulationEngine.create(7);
+  warm.runFor(90);
+  warm.drainEvents();
+});
