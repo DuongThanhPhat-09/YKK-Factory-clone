@@ -504,5 +504,18 @@ export class FlowLedger {
         defectRate: rejected / job.qty,
       });
     if (rejected <= 0) return;
+    const bad = this.create(
+      {
+        mat: out.mat,
+        prod: out.prod,
+        unit: out.unit,
+        qty: rejected,
+        status: 'REJECTED',
+        at: def.id,
+        stage: stage.id,
+        born: out.born,
+      },
+      job.inputs.map((i) => ({ batch: i.batch, qty: (i.qty * rejected) / job.qty })),
+    );
   }
 }
