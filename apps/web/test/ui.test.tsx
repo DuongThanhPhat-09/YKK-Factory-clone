@@ -46,3 +46,4 @@ const pristine = useUi.getState();
 /** Shows the present state of the simulation, as a message from the server would. */
 const publish = () =>
   act(() => useLive.setState({ live: engine.live({ running: true, speed: 1 }, 10), connection: 'open' }));
+const ui = () => useUi.getState();
