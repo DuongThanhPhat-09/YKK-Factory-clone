@@ -421,3 +421,16 @@ describe('material flow', () => {
     expect(panel()!.querySelector('p')).toBeNull();
   });
 });
+
+describe('logistics page', () => {
+  it('shows totals, and no vehicle by itself', async () => {
+    act(() => ui().setModule('logistics'));
+    await waitFor(() => host.textContent!.includes('Traffic'));
+    const text = host.querySelector('main')!.textContent!;
+    for (const label of ['Active vehicles', 'Waiting', 'Blocked', 'Deliveries', 'Lift use'])
+      expect(text).toContain(label);
+    const { vehicles, logistics } = useLive.getState().live!.flow;
+    expect(text).toContain(`${logistics.active}/ ${logistics.vehicles}`);
+    for (const v of vehicles) expect(text).not.toContain(v.id);
+  });
+});
