@@ -41,3 +41,20 @@ CREATE TABLE "ProductionLine" (
     "name" TEXT NOT NULL,
     CONSTRAINT "ProductionLine_departmentId_fkey" FOREIGN KEY ("departmentId") REFERENCES "Department" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "Machine" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "type" TEXT NOT NULL,
+    "stageId" TEXT NOT NULL,
+    "buildingId" TEXT NOT NULL,
+    "floorId" TEXT NOT NULL,
+    "departmentId" TEXT NOT NULL,
+    "lineId" TEXT NOT NULL,
+    "idealRate" REAL NOT NULL,
+    "targetRate" REAL NOT NULL,
+    "unit" TEXT NOT NULL,
+    CONSTRAINT "Machine_departmentId_fkey" FOREIGN KEY ("departmentId") REFERENCES "Department" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "Machine_lineId_fkey" FOREIGN KEY ("lineId") REFERENCES "ProductionLine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
