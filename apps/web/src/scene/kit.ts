@@ -377,5 +377,23 @@ export class Builder {
     }
     for (const x of [x0, x1]) this.cyl('metal', '#8c97a4', r * 0.95, width * 0.9, [x, cy, z], 'z', 14);
     const n = Math.max(2, Math.round(len / 1.5) + 1);
+    for (const i of range(n)) {
+      const x = x0 + 0.15 + ((len - 0.3) * i) / (n - 1);
+      for (const s of [-1, 1]) {
+        this.box('metal', '#8f9aa6', [0.06, cy, 0.06], [x, cy / 2, z + (s * width) / 2]);
+        this.fine(() => {
+          this.cyl('dark', '#2a313a', 0.06, 0.03, [x, 0.015, z + (s * width) / 2], 'y', 10);
+          this.rod(
+            'metal',
+            '#aeb9c4',
+            0.01,
+            [x, y - 0.05, z + (s * width) / 2],
+            [x, y + 0.16, z + s * width * 0.46],
+            5,
+          );
+        });
+      }
+      this.fine(() => this.box('metal', '#8f9aa6', [0.04, 0.04, width], [x, cy * 0.35, z]));
+    }
   }
 }
