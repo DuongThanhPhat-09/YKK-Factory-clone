@@ -189,7 +189,8 @@ export function loom(): MachineModel {
       moving(
         [0, 1.66, -1.42],
         { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED * CRIMP, 0.31) },
-        for (const x of [-1.46, -0.49, 0.49, 1.46]) b.reel('#f6f1e6', 0.31, 0.82, [x, 0, 0], 'x', FLANGE);
+        (b) => {
+          b.cyl('metal', IRON, 0.05, 4.0, [0, 0, 0], 'x', 12);
       }),
       // yarn guide rollers
       moving(
