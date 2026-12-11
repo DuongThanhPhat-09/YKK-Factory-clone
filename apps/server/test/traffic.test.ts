@@ -226,3 +226,11 @@ beforeAll(() => {
 });
 const fresh = () => warm.clone();
 const flow = (e: SimulationEngine) => e.state.flow;
+
+/** Whether two vehicles overlap, seen from above, at given positions. */
+function overlap(a: [string, number[]], b: [string, number[]]): boolean {
+  const box = ([id, [x, , z, h]]: [string, number[]]) => {
+    const { size } = VEHICLES[fleetById.get(id)!.type];
+    return { x: x!, z: z!, c: Math.cos(h!), s: Math.sin(h!), l: size[0] / 2, w: size[1] / 2 };
+  };
+}
