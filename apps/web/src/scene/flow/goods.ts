@@ -136,3 +136,9 @@ export function goodsModel(kind: GoodsKind): Part[] {
 
 /** Colours for dyed tape. Any resemblance to a real shade card is accidental. */
 const DYES = ['#b3263a', '#1f4e9c', '#1d7a52', '#d08a1d', '#5b3a8e', '#23272e', '#c2517f', '#2a8fa3'];
+
+function hash(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
