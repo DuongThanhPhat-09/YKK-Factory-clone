@@ -654,5 +654,6 @@ export class Fleet {
   private liftTaken(v: VehicleRt, id: string, y0: number, y1: number, now: number): [number, number][] {
     const lift = this.s.flow.lifts.find((l) => l.buildingId === id)!;
     const rise = Math.abs(y1 - y0);
+    const rides = this.rides(id).filter((r) => r.v !== v);
   }
 }
