@@ -93,7 +93,7 @@ export function loom(): MachineModel {
       for (const x of lanes)
         for (const k of range(ends)) {
           if (k % Math.round(ends / shown) !== 0 && b.lod < 2) continue;
-          const dx = -0.11 + (0.22 * k) / (ends - 1);
+          const dx = endX(k);
           const low = k % 2 === 0;
           b.thread(YARN, [
             [x + dx * 1.5, low ? 1.1 : 1.9, low ? -1.2 : -1.28],
