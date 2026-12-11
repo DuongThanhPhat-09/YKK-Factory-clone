@@ -113,3 +113,5 @@ function FadeParts({ parts, set }: { parts: Part[]; set: FadeSet }) {
     </>
   );
 }
+
+const useLod = () => LOD[useUi((s) => s.quality)];
