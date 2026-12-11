@@ -339,4 +339,10 @@ export function Doors() {
   const key = DOORS.map((d) => (hidden(d) ? 0 : 1)).join('');
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` names the doors shown
   const shown = useMemo(() => DOORS.filter((d) => !hidden(d)), [key]);
+  return (
+    <>
+      <Frames shown={shown} />
+      {DOORS.map((d, i) => (hidden(d) ? null : <Door key={d.id} d={d} index={i} />))}
+    </>
+  );
 }
