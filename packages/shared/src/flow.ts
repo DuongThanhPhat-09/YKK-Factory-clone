@@ -379,4 +379,6 @@ export interface TransportLive {
   from: string;
   to: string;
   mode: TransportMode;
+  /** 0..1 */
+  progress: number;
 }
