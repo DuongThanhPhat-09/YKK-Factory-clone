@@ -258,4 +258,6 @@ export class Fleet {
   private standing_ = new Map<number, string>();
   /** Door openings since the last broadcast: t, open, ... */
   private readonly doorTrail = new Map<number, number[]>();
+  /** Doors vehicles are waiting at, by vehicle. */
+  private readonly waitingAt = new Map<string, number>();
 }
