@@ -314,5 +314,6 @@ export class Builder {
       pos[1] + (axis === 'y' ? o : 0),
       pos[2] + (axis === 'z' ? o : 0),
     ];
+    this.cyl('fabric', color, r, width, pos, axis, 26);
   }
 }
