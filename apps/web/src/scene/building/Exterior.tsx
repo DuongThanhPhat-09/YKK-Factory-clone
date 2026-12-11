@@ -170,4 +170,5 @@ function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
     const parts = withLod(lod, () => roofParts(b));
     return { parts, set: fadeSet(parts, []) };
   }, [b, lod]);
+  useEffect(() => () => res.set.dispose(), [res]);
 }
