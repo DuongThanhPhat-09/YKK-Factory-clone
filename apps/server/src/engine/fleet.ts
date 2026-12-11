@@ -1205,6 +1205,11 @@ export class Fleet {
     if (!door.fault) return true;
     // Already through the opening when it failed: it was open for it, and the door does not close onto it.
     if (this.passing(v, d) || door.release?.includes(v.id)) return true;
+    return (
+      DOOR_FAULTS[door.fault].leaves === 'OPEN' || clears(DOORS[d]!, door.open, fleetById.get(v.id)!.type)
+    );
+  }
+
   /**
    * Simulates a door going out of service, or coming back. Vehicles that can still stop in front of it do, and look
    * for another way; one that cannot passes first. Nothing here reaches any real equipment.
