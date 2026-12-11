@@ -261,4 +261,23 @@ describe('selection', () => {
     expect(panel().textContent).toContain('No alarm');
     expect(buttons(panel()).map(nameOf)).not.toContain('Recover');
   });
+
+  it('a door shows its state and where it leads, and its fault is simulated from the card', async () => {
+    act(() => ui().selectDoor('F2-E'));
+    const panel = () => region('Selection')!;
+    expect(panel().querySelector('h2')!.textContent).toBe('F2-E');
+    expect([...panel().querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Building', 'Connects']);
+    expect(panel().textContent!.length).toBeLessThan(200);
+    click(button('Simulate fault', panel()));
+    await settle();
+    expect(sent).toEqual([{ path: '/api/doors/F2-E/actions', body: { action: 'fault' } }]);
+    engine.setDoorFault('F2-E', true);
+    publish();
+    expect(panel().textContent).toContain('Fault');
+    click(button('Recover', panel()));
+    await settle();
+    expect(sent.at(-1)).toEqual({ path: '/api/doors/F2-E/actions', body: { action: 'recover' } });
+    click(button('Close', panel()));
+    expect(ui().doorId).toBeNull();
+  });
 });
