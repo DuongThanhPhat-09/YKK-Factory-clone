@@ -196,4 +196,38 @@ export function Popover({
     setOpen(false);
     root.current?.querySelector('button')?.focus();
   };
+  return (
+    <div
+      ref={root}
+      className="relative"
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !open) return;
+        e.stopPropagation();
+        close();
+      }}
+    >
+      <Tip label={open ? '' : label} side={side}>
+        <button
+          type="button"
+          aria-label={label}
+          aria-haspopup="true"
+          aria-expanded={open}
+          aria-controls={open ? id : undefined}
+          className={iconButton(open || on)}
+          onClick={() => setOpen(!open)}
+        >
+          <Icon size={18} aria-hidden />
+        </button>
+      </Tip>
+      {open && (
+        <div
+          id={id}
+          data-occluder
+          className={`pop absolute left-1/2 z-40 -translate-x-1/2 min-w-36 rounded-xl p-1 ${side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'}`}
+        >
+          {children(close)}
+        </div>
+      )}
+    </div>
+  );
 }
