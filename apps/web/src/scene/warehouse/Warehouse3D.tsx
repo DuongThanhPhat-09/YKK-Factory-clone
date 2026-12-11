@@ -147,3 +147,17 @@ const bladeParts = () => {
   for (const s of [-1, 1]) b.box('metal', '#d6dde4', [1.25, 0.06, 0.13], [0, 0.04, s * 0.28]);
   return b.build();
 };
+
+/** A unit load on its pallet. Vertex colours are multiplied by the item colour of each instance. */
+const loadGeometry = (() => {
+  const b = new Builder();
+  for (const x of [-0.29, 0.29])
+    for (const z of [-0.33, 0.33])
+      for (const [y, c] of [
+        [-0.2, '#ffffff'],
+        [0.19, '#e9e9e9'],
+      ] as const)
+        b.box('paint', c, [0.55, 0.37, 0.63], [x, y, z]);
+  for (const z of [-0.33, 0.33]) b.box('paint', '#777777', [1.14, 0.765, 0.03], [0, 0, z]);
+  return b.build()[0]!.geometry.translate(0, 0.51, 0);
+})();
