@@ -521,3 +521,4 @@ describe('loom', () => {
         ] as const;
         for (const [a, b] of segs) {
           const p = new THREE.Vector3();
+          new THREE.Line3(a, b).closestPointToPoint(new THREE.Vector3(a.x, eye, WARP.eye), true, p);
