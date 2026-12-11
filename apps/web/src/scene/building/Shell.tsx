@@ -221,4 +221,12 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
       })),
     [b, w, d, floor, lod],
   );
+  useEffect(
+    () => () => {
+      res.walls.forEach(disposeParts);
+      disposeParts(res.over.steel);
+      disposeParts(res.over.lamps);
+    },
+    [res],
+  );
 }
