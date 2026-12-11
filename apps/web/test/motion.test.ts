@@ -528,3 +528,5 @@ describe('loom', () => {
         expect(place(back!, k, t, [0, 0, 0]).toArray()).toEqual(back!.at[k]);
         expect(place(front!, k, t, [0, 0, 0]).toArray()).toEqual(front!.at[k]);
       }
+    // The two groups open the shed: one up while the other is down.
+    const t = 1 / (4 * SHED_HZ);
