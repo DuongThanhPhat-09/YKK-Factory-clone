@@ -37,3 +37,8 @@ function DepartmentLabel({ id }: { id: string }) {
     </Label>
   );
 }
+
+/** One open floor of a building. */
+export function Interior({ floor }: { floor: FloorDef }) {
+  const b = buildingById.get(floor.buildingId)!;
+}
