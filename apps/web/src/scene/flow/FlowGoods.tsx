@@ -167,5 +167,6 @@ class GoodsField {
       MARKS,
     );
     this.picks.frustumCulled = false;
+    this.picks.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 400);
   }
 }
