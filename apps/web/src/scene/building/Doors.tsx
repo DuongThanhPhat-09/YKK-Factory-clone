@@ -82,4 +82,5 @@ function frameParts(d: DoorDef): Part[] {
   }
   // control box with a push button and a key switch, inside, beside the opening
   b.body('#c3ccd6', [0.16, 0.42, 0.32], [FACE - 0.1, 1.45, W / 2 + 0.6], 0.02);
+  b.cyl('glow', '#35c46a', 0.03, 0.02, [FACE - 0.19, 1.55, W / 2 + 0.6], 'x', 12);
 }
