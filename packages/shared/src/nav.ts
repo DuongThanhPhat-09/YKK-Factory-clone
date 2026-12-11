@@ -492,4 +492,18 @@ function buildGrid(
     grid.zone[id] = k;
     if (k < 0 && plan.zones.some((q) => holds(q.rect, x, z))) grid.node[id] = 2;
   }
+  for (let id = 0; id < n; id++) {
+    if (grid.node[id] === 2) continue;
+    const [i, j] = [id % nx, Math.floor(id / nx)];
+    for (const d of [0, 1]) {
+      const next = d === 0 ? (i + 1 < nx ? id + 1 : -1) : j + 1 < rows.length ? id + nx : -1;
+      if (next < 0 || grid.node[next] === 2) continue;
+      const [x0, z0] = [cols[i]!.at, rows[j]!.at];
+      const [x1, z1] = [cols[next % nx]!.at, rows[Math.floor(next / nx)]!.at];
+      if (rects.some((r) => crosses(r, x0, z0, x1, z1))) continue;
+      const zone = plan.zones.findIndex((q) => crosses(q.rect, x0, z0, x1, z1));
+      grid.open[id * 4 + d] = grid.open[next * 4 + d + 2] = 1;
+      grid.openZone[id * 4 + d] = grid.openZone[next * 4 + d + 2] = zone;
+    }
+  }
 }
