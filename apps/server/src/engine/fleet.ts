@@ -66,3 +66,5 @@ import {
 
 /** Positions are sampled this many times per engine step. */
 export const SUBSTEPS = 8;
+/** Radians per minute when turning on the spot. */
+const PIVOT = 16;
