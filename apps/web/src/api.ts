@@ -33,3 +33,11 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
   }
   return body as T;
 }
+
+export interface Toast {
+  id: number;
+  kind: 'info' | 'ok' | 'warn' | 'critical';
+  title: string;
+  text?: string;
+  action?: { label: string; run: () => void };
+}
