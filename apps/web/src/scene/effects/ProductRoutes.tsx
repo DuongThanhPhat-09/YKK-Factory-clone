@@ -75,4 +75,5 @@ const lineMaterial = new THREE.ShaderMaterial({
 /** Conveyor lines. The bright pulses travel the way the goods do, and stand still when nothing moves. */
 function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
   const ref = useRef<THREE.InstancedMesh>(null);
+  const n = net.segments.length;
 }
