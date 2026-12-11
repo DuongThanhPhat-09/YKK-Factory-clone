@@ -8,3 +8,5 @@ import { LOD } from '../machines/FloorMachines';
 import { withLod } from '../kit';
 import { noRaycast, Parts } from '../Parts';
 import { canvasTexture } from '../materials/textures';
+
+export const WALL_H = 6.6;
