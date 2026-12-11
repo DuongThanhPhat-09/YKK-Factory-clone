@@ -371,3 +371,4 @@ export const processNodeById: ReadonlyMap<string, ProcessNode> = new Map(PROCESS
 
 const ROUTE_NOTE =
   'Conceptual route. Real manufacturing sequences differ by product and are not represented here.';
+const TAPE = ['yarn', 'weaving', 'dyeing', 'drying', 'tape'];
