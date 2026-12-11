@@ -66,4 +66,5 @@ const guideRollers = (z: number, width: number): MovingPart =>
 function chainBench(b: Builder, line: Line, z: number): void {
   const c = LINE[line];
   b.feet(4.5, 2);
+  b.body(c.accent, [4.7, 0.74, 2.0], [0, 0.52, 0], 0.07);
 }
