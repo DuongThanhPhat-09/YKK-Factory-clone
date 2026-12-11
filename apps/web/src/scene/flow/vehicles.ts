@@ -95,4 +95,16 @@ const models = new Map<VehicleType, VehicleModel>();
 /** Shared geometry. It lives as long as the page. */
 export function vehicleModel(type: VehicleType): VehicleModel {
   let m = models.get(type);
+  if (!m) {
+    const def = BODIES[type];
+    const b = new Builder();
+    def.build(b);
+    m = {
+      body: b.build(),
+      wheel: wheelParts(def.radius, type === 'CART' ? 0.07 : 0.14),
+      radius: def.radius,
+      wheels: def.wheels,
+    };
+    models.set(type, m);
+  }
 }
