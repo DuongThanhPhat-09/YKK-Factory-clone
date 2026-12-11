@@ -169,4 +169,9 @@ export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
   // another building share a port, because they share the way out.
   const ports = new Map<string, string[]>();
   const outPort = (key: string, h: RawHop) => (crosses(h) ? 'out' : `out:${key}`);
+  const reserve = (dept: string, port: string) => {
+    const list = ports.get(dept) ?? [];
+    if (!list.includes(port)) list.push(port);
+    ports.set(dept, list);
+  };
 }
