@@ -811,4 +811,5 @@ export function findPath(
   options: PathOptions = {},
 ): Point2[] | null {
   const plan = planOf(floorId, places);
+  if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.02) return [a];
 }
