@@ -97,4 +97,9 @@ function checkInvariants(e: SimulationEngine): void {
   const reserved = new Map<string, number>();
   for (const j of Object.values(f.jobs))
     for (const i of j.inputs) reserved.set(i.batch, (reserved.get(i.batch) ?? 0) + i.qty);
+  for (const b of Object.values(f.batches)) {
+    expect(b.qty).toBeGreaterThanOrEqual(0);
+    expect(b.held).toBeCloseTo(reserved.get(b.id) ?? 0, 5);
+    if (!places.includes(b.id)) expect(b.held).toBeGreaterThan(0);
+  }
 }
