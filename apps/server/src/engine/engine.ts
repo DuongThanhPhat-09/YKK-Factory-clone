@@ -975,4 +975,10 @@ export class SimulationEngine {
     this.events.tasks.set(id, { ...task });
     delete this.state.tasks[id];
   }
+
+  private openTask(id: string): MaintenanceTaskDto {
+    const task = this.state.tasks[id];
+    if (!task) throw new SimulationError('Maintenance task is not open', 404);
+    return task;
+  }
 }
