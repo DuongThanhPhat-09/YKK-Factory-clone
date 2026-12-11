@@ -99,4 +99,5 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
     const dist = (y: MachineDef) => Math.hypot(at(y).x - at(m).x, at(y).z - at(m).z);
     return list.reduce((best, x) => (dist(x) < dist(best) ? x : best));
   };
+  const pairs = new Map<string, [MachineDef, MachineDef]>();
 }
