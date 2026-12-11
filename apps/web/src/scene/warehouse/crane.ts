@@ -109,3 +109,6 @@ function moveNumber(live: WarehouseLive, n: number): CraneMove | null {
     start: before?.direction === 'INBOUND' ? before.slot : null,
   };
 }
+
+/** Seconds between live messages. */
+const STEP = 0.55;
