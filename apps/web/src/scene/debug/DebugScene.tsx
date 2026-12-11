@@ -76,3 +76,8 @@ function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
   }, [active]);
   return active ? routes : [];
 }
+
+/** Everything that stands still between two changes of the layout. */
+function Still() {
+  const on = useDebug((s) => s.on);
+}
