@@ -136,4 +136,5 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
     },
     [res],
   );
+  const h = b.floorHeight;
 }
