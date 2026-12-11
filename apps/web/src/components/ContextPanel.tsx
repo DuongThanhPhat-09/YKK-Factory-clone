@@ -7,6 +7,7 @@ import {
   DOOR_FAULT_IDS,
   DOOR_FAULTS,
   type DoorFault,
+  type DoorLive,
   DOORS,
   machineById,
   materialById,
