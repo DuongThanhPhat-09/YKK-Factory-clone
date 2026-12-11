@@ -14,6 +14,7 @@ import {
   doorClearance,
   doorTravel,
   DOORWAY_R,
+  FLOOR_Y,
   floorHeightOf,
   MACHINES,
   obstaclesOn,
