@@ -225,4 +225,186 @@ export function MachineDetails({ id }: { id: string }) {
   if (!live) return null;
   const p = PROFILES[def.type];
   const storage = def.type === 'asrs';
+
+  return (
+    <>
+      <div role="tablist" className="flex border-b border-line px-1">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={`flex flex-1 flex-col items-center gap-0.5 border-b-2 px-0.5 py-1.5 text-[10px] ${tab === t.id ? 'border-accent text-accent' : 'border-transparent text-ink-3 hover:text-ink'}`}
+          >
+            <t.icon size={14} />
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+        {error && <p className="rounded bg-warn/10 p-2 text-xs text-amber-300">{error}</p>}
+        {tab === 'overview' && (
+          <>
+            <div>
+              {(
+                [
+                  ['Availability', live.availability],
+                  ['Performance', live.performance],
+                  ['Quality', live.quality],
+                  ['Health', live.health / 100],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k} className="mb-2">
+                  <div className="mb-1 flex justify-between text-xs">
+                    <span className="text-ink-3">{k}</span>
+                    <span className="tnum">{pct(v)}</span>
+                  </div>
+                  <Meter value={v} label={k} />
+                </div>
+              ))}
+            </div>
+            {live.batch !== null && (
+              <div>
+                <div className="mb-1 flex justify-between text-xs">
+                  <span className="text-ink-3">Progress</span>
+                  <span className="tnum">{pct(live.batch, 0)}</span>
+                </div>
+                <Meter value={live.batch} color="#e24d8b" label="Batch progress" />
+              </div>
+            )}
+            <MaterialSection id={id} />
+            <div>
+              <Row k="Line" v={LINES.find((l) => l.id === def.lineId)!.name} />
+              <Row k="Target" v={`${num(def.targetRate, def.targetRate < 10 ? 2 : 0)} ${def.unit}/min`} />
+              <Row k="Good today" v={`${num(live.goodToday)} ${def.unit}`} />
+              <Row k="Rejected today" v={`${num(live.totalToday - live.goodToday)} ${def.unit}`} />
+              <Row k="Downtime today" v={duration(live.downtimeToday)} />
+              <Row k="Power" v={`${num(live.power, 1)} kW`} />
+              <Row
+                k="Last service"
+                v={
+                  duration(Math.max(0, now - live.lastMaintenance)).replace(/^(\d+) h.*$/, (_, h: string) =>
+                    Number(h) >= 48 ? `${Math.round(Number(h) / 24)} days` : `${h} h`,
+                  ) + ' ago'
+                }
+              />
+            </div>
+          </>
+        )}
+        {tab === 'sensors' && (
+          <>
+            <Gauge label="Temperature" value={live.temperature} unit="°C" warn={p.warnTemp} />
+            <Gauge label="Vibration" value={live.vibration} unit="mm/s" warn={p.warnVib} digits={2} />
+            <div className="text-xs font-semibold">Temperature, °C</div>
+            <TimeChart
+              data={data?.sensors ?? []}
+              series={[{ key: 'temperature', name: 'Temperature' }]}
+              height={130}
+              domain={['auto', 'auto']}
+              format={(v) => num(v, 0)}
+            />
+            <div className="text-xs font-semibold">Vibration, mm/s</div>
+            <TimeChart
+              data={data?.sensors ?? []}
+              series={[{ key: 'vibration', name: 'Vibration' }]}
+              height={130}
+              format={(v) => num(v, 1)}
+            />
+            <div className="text-xs font-semibold">Power, kW</div>
+            <TimeChart
+              data={data?.sensors ?? []}
+              series={[{ key: 'power', name: 'Power' }]}
+              height={130}
+              format={(v) => num(v, 0)}
+              area
+            />
+          </>
+        )}
+        {tab === 'production' && (
+          <>
+            <div className="text-xs font-semibold">Output, {def.unit}</div>
+            <TimeChart
+              data={data?.production ?? []}
+              series={[{ key: 'good', name: 'Good output' }]}
+              height={150}
+              area
+              format={(v) => num(v, v < 10 ? 1 : 0)}
+            />
+            <div className="text-xs font-semibold">{storage ? 'Utilization' : 'OEE'}</div>
+            <TimeChart
+              data={data?.production ?? []}
+              series={[{ key: 'oee', name: storage ? 'Utilization' : 'OEE' }]}
+              height={150}
+              domain={[0, 1]}
+              format={(v) => pct(v, 0)}
+            />
+            <Row k="Total today" v={`${num(live.totalToday)} ${def.unit}`} />
+            <Row k="Energy today" v={`${num(live.energyToday, 1)} kWh`} />
+          </>
+        )}
+        {tab === 'alarms' &&
+          (data?.alarms.length ? (
+            data.alarms.map((a) => (
+              <div key={a.id} className="rounded-lg border border-line bg-panel-2/60 p-2 text-xs">
+                <div className="mb-1 flex items-center justify-between">
+                  <SeverityBadge severity={a.severity} />
+                  <span className="text-[10px] text-ink-3">{word(a.status)}</span>
+                </div>
+                <p>{a.description}</p>
+                <div className="tnum mt-1 text-[10px] text-ink-3">
+                  {formatSimTime(a.simMinute)}
+                  {a.resolvedAt !== null && `, resolved after ${duration(a.resolvedAt - a.simMinute)}`}
+                </div>
+              </div>
+            ))
+          ) : (
+            <Empty>No alarms</Empty>
+          ))}
+        {tab === 'maintenance' &&
+          (data?.maintenance.length ? (
+            data.maintenance.map((t) => (
+              <div key={t.id} className="rounded-lg border border-line bg-panel-2/60 p-2 text-xs">
+                <div className="flex justify-between">
+                  <b>{t.title}</b>
+                  <span className="text-[10px] text-ink-3">
+                    {t.status === 'SCHEDULED' && t.dueMinute < now ? 'Overdue' : word(t.status)}
+                  </span>
+                </div>
+                <div className="tnum text-[11px] text-ink-3">
+                  {word(t.type)} · {formatSimTime(t.dueMinute)} · {t.durationMin} min
+                </div>
+                {t.notes && <p className="mt-1 text-ink-2">{t.notes}</p>}
+              </div>
+            ))
+          ) : (
+            <Empty>No tasks</Empty>
+          ))}
+        {tab === 'history' && (
+          <>
+            <div className="text-xs font-semibold">Downtime</div>
+            {data?.downtime.length ? (
+              data.downtime
+                .slice(0, 8)
+                .map((d) => (
+                  <Row
+                    key={d.id}
+                    k={`${formatSimTime(d.startMinute)} ${d.reason}`}
+                    v={d.endMinute === null ? 'ongoing' : duration(d.endMinute - d.startMinute)}
+                  />
+                ))
+            ) : (
+              <Empty>None</Empty>
+            )}
+            <div className="pt-2 text-xs font-semibold">Status</div>
+            {data?.states.slice(0, 20).map((x, i) => (
+              <Row key={i} k={formatSimTime(x.t)} v={<StatusBadge status={x.status as MachineStatus} />} />
+            ))}
+          </>
+        )}
+      </div>
+      <Actions id={id} live={live} />
+    </>
+  );
 }
