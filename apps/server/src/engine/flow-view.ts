@@ -346,4 +346,33 @@ export function flowStats(e: SimulationEngine, deps: readonly DependencyLive[]):
   const shipping = (b: BatchRt) => b.mat === 'PACKAGED_ZIPPER' && b.at === 'ASRS-03';
   const packed = e.state.trend.slice(-15);
   const checks = [...f.inspected.win, f.inspected.cur];
+  return {
+    rawKg: sumBy(all, (b) => (kind(b) === 'raw' ? b.qty + b.held : 0)),
+    wipBatches: all.filter((b) => kind(b) !== 'raw' && b.status !== 'REJECTED' && !shipping(b)).length,
+    finishedPcs: sumBy(all, (b) => (shipping(b) ? b.qty : 0)),
+    activeTransfers: f.transports.length,
+    processing: Object.keys(f.jobs).filter((id) => !isDown(e.machine(id).status)).length,
+    waiting: count('WAITING'),
+    stored: count('IN_STORAGE'),
+    blockedMachines: MACHINES.filter((m) => {
+      const rt = e.machine(m.id);
+      return isDown(rt.status) || rt.status === 'IDLE';
+    }).length,
+    shortages: deps.filter(isShortage).length,
+    throughput: safeDiv(
+      sumBy(packed, (p) => p.packed),
+      packed.length,
+    ),
+    leadTimeMin:
+      f.lead.length > 0
+        ? safeDiv(
+            sumBy(f.lead, (x) => x),
+            f.lead.length,
+          )
+        : null,
+    rejectRate: safeDiv(
+      sumBy(checks, (x) => x[1]),
+      sumBy(checks, (x) => x[0]),
+    ),
+  };
 }
