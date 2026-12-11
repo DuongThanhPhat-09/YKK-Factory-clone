@@ -415,4 +415,15 @@ describe('storage crane', () => {
       expect(after.load[1]).toBe(BED_Y);
     }
   });
+
+  it('never makes the pallet jump', () => {
+    for (const m of moves) {
+      let last = craneAt(w, m, 0, newPose()).load;
+      for (const p of steps.slice(1)) {
+        const { load } = craneAt(w, m, p, newPose());
+        expect(Math.hypot(...load.map((v, i) => v - last[i]!))).toBeLessThan(1);
+        last = load;
+      }
+    }
+  });
 });
