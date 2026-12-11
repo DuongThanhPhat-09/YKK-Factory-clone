@@ -153,3 +153,9 @@ function Legend() {
 }
 
 const rule = <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />;
+const FLOORS = BUILDINGS.flatMap((b) =>
+  b.floors.map((f) => ({
+    id: f.id,
+    label: b.floors.length > 1 ? `${b.name} · ${f.name}` : b.name,
+  })),
+);
