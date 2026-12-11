@@ -50,4 +50,12 @@ export function BatchBody({ id }: { id: string }) {
   const linked = (ids: string[] | undefined) => (ids ?? []).flatMap((x) => nodes.get(x) ?? []);
   const parents = linked(detail?.links.filter((l) => l.childId === id).map((l) => l.parentId));
   const children = linked(detail?.links.filter((l) => l.parentId === id).map((l) => l.childId));
+  const past = [
+    ...new Set(
+      (detail?.nodes ?? [])
+        .filter((n) => n.level <= 0 && n.batch.stage)
+        .sort((x, y) => x.batch.createdAt - y.batch.createdAt)
+        .map((n) => stageName(n.batch.stage)),
+    ),
+  ];
 }
