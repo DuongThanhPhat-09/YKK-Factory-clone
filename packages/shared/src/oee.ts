@@ -45,4 +45,5 @@ export function aggregateOee(inputs: readonly OeeInput[]): OeeResult {
     idealGood += i.idealCycleMin * i.goodCount;
   }
   const availability = clamp01(safeDiv(operating, planned));
+  const performance = clamp01(safeDiv(idealTotal, operating));
 }
