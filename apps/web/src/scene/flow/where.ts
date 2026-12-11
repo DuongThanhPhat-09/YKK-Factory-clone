@@ -133,4 +133,8 @@ export class Stands {
   private used = new Map<string, number>();
 
   constructor(private readonly places: PlacementMap) {}
+
+  private count(machineId: string, k: number): number {
+    return this.used.get(`${machineId}:${k}`) ?? 0;
+  }
 }
