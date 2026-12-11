@@ -164,4 +164,8 @@ const same = (a: Point, b: Point) => a.every((v, i) => Math.abs(v - b[i]!) < 0.0
  */
 export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
   const raw = collect(routes);
+
+  // Each line meets its department at its own port, so that lines do not cover one another. Lines that leave for
+  // another building share a port, because they share the way out.
+  const ports = new Map<string, string[]>();
 }
