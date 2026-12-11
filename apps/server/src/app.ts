@@ -92,4 +92,14 @@ export async function buildApp(
 
   // ------------------------------------------------------------ structure
   app.get('/api/health', async () => ({ ok: true, simMinute: runtime.engine.state.t }));
+  app.get('/api/factory', async () => ({
+    name: 'YKK Nhon Trach Digital Twin',
+    disclaimer: DISCLAIMER,
+    notice: INDEPENDENCE_NOTICE,
+    buildings: BUILDINGS,
+    departments: DEPARTMENTS,
+    lines: LINES,
+    machines: MACHINES,
+    live: runtime.engine.live(runtime, 1).kpis,
+  }));
 }
