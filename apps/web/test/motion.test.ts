@@ -368,4 +368,5 @@ describe('storage crane', () => {
       [null, 3].map((start) => ({ slot, inbound, start, itemId: w.items[0]!.id })),
     ),
   );
+  const end = (w.bays * BAY) / 2;
 });
