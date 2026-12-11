@@ -38,3 +38,9 @@ import {
 import { STOREY_BASE, storeyFaces, storeyShell, wallGeometry } from '../src/scene/building/walls';
 
 const OPENINGS = [0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1];
+const H = DOOR_HEIGHT;
+
+describe('door frame', () => {
+  it('turns the frame of each door so that +x leads out of its building and +z runs along the wall', () => {
+    for (const d of DOORS) {
+      const m = new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]);
