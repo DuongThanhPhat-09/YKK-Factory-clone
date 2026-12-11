@@ -465,5 +465,6 @@ export class SimulationEngine {
   ): { item: WarehouseItemDef; direction: 'INBOUND' | 'OUTBOUND'; urgency: number }[] {
     const s = this.state;
     const free = rt.slots.some((x) => x === null);
+    const out: { item: WarehouseItemDef; direction: 'INBOUND' | 'OUTBOUND'; urgency: number }[] = [];
   }
 }
