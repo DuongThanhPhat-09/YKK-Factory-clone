@@ -406,4 +406,6 @@ const ROWS: Row[] = [
   ['SLD-INSP-01', 'Slider Inspection 01', 'inspection', 'sld-insp', 'SLD', 'L-SLD-A', 350, 'pcs', -15, -1],
   ['SLD-SORT-01', 'Slider Sorting 01', 'sorter', 'sld-sort', 'SLD', 'L-SLD-A', 345, 'pcs', -10, 9],
   ['ASRS-01', 'Automated Warehouse Crane', 'asrs', 'wh', 'WH1', 'L-WH1', 1, 'mov', 19.5, -4],
+  // Factory 2, floor 2: weaving
+  ['YRN-01', 'Yarn Supply 01', 'yarnCreel', 'wvg-yarn', 'WVG', 'L-WVG-C', 3.7, 'kg', -19.5, -6.5],
 ];
