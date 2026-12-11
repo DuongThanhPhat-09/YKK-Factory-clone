@@ -383,4 +383,5 @@ function zonesOn(floorId: string): Zone[] {
     const hx = (v.type === 'CART' ? BAY_PITCH.CART : BAY_PITCH.OTHER) / 2 + 0.001;
     return { x: v.x, rect: { x0: v.x - hx, x1: v.x + hx, z0: v.z - l / 2 - 1.2, z1: b.depth / 2 } };
   });
+  const lift = liftOf(b.id);
 }
