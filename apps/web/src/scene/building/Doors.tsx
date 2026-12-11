@@ -182,7 +182,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
       'glow',
       '#7fd0ff',
       [0.012, 0.04, 0.12],
-      [x + Math.sign(x) * 0.07, top - 0.08, 0],
+      [x + Math.sign(x) * 0.07, H - 0.08, 0],
       [0, 0, Math.sign(x) * -0.5],
     );
   }
