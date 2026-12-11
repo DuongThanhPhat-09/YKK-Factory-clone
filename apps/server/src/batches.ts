@@ -145,4 +145,5 @@ export async function batchDetail(db: Db, engine: SimulationEngine, id: string):
   const live = engine.state.flow.batches[key];
   if (!live && !row) throw new SimulationError('Unknown batch', 404);
   const nextStages = live && live.status !== 'REJECTED' ? stagesAfter(nextBuffer(engine, live)) : [];
+  const batch = live ? batchDto(live) : fromRow(row!);
 }
