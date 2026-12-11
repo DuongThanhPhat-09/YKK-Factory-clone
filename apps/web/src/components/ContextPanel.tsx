@@ -228,6 +228,7 @@ function DoorCard({ id }: { id: string }) {
   if (!live) return null;
   const act = (body: { action: 'fault' | 'recover'; fault?: DoorFault }, done: string) =>
     void command(() => api(`/doors/${id}/actions`, { method: 'POST', body }), done);
+  const clear = doorClearance(def, drawn.open);
     void command(() => api(`/doors/${id}/actions`, { method: 'POST', body: { action } }), done);
   return (
     <Frame
