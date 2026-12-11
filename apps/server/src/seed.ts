@@ -9,3 +9,4 @@ const runtime = new Runtime(db, (message, error) => {
   failed = true;
   console.error(message, error);
 });
+await seedStructure(db);
