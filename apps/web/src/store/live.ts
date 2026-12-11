@@ -33,3 +33,7 @@ export const useLive = create<LiveStore>((set) => ({
   setPlacements: (rows) =>
     set({ placements: { ...defaults, ...Object.fromEntries(rows.map((r) => [r.machineId, r])) } }),
 }));
+
+/** Non-reactive status lookup for animation loops. */
+export const statusOf = (id: string): MachineStatus =>
+  useLive.getState().live?.machines[id]?.status ?? 'OFFLINE';
