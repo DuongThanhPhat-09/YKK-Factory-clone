@@ -35,3 +35,8 @@ const buf = (
   capacity,
   initial,
 });
+
+export const BUFFERS: BufferDef[] = [
+  // line-side raw material
+  buf('yarn-line', 'Yarn (line side)', 'kg', 180, 120),
+];
