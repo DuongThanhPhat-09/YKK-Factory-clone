@@ -470,3 +470,40 @@ describe('traceability', () => {
     expect(ids.filter((id) => !before.has(id)).length).toBeGreaterThan(100);
   });
 });
+
+describe('failure, buffers and recovery', () => {
+  it('a weaving stop reaches dyeing only after the stock between them is used up', () => {
+    const e = steady();
+    const looms = MACHINES.filter((m) => m.stageId === 'wvg-weave').map((m) => m.id);
+    e.runFor(30);
+    for (const id of looms) e.failMachine(id);
+    const t0 = e.state.t;
+    e.runFor(3);
+    expect(e.machine('DYE-01').status).not.toBe('IDLE');
+    e.runFor(7);
+    // Before dyeing stops, the forecast already points at it.
+    const soon = dependencies(e).find(
+      (d) => d.shortageMin !== null && d.shortageMin > 0 && d.affected.includes('DYE'),
+    );
+    let idleAt: number | null = null;
+    for (let i = 0; i < 240 && idleAt === null; i++) {
+      e.step();
+      // It may also stand still because of what comes after it.
+      const m = e.machine('DYE-01');
+      if (m.status === 'IDLE' && m.reason?.includes('Inspected tape')) idleAt = e.state.t;
+    }
+    expect(idleAt).not.toBeNull();
+    expect(idleAt! - t0).toBeGreaterThan(5);
+    expect(soon ?? dependencies(e).find((d) => d.waiting.length > 0)).toBeTruthy();
+    expect(e.machine('DYE-01').reason).toContain('Inspected tape');
+    const worst = bottlenecks(e)[0]!;
+    expect(worst.stageId).toBe('wvg-weave');
+    expect(worst.cause).toBe('FAILURE');
+    expect(worst.downstream).toContain('DYE');
+
+    for (const id of looms) e.recoverMachine(id);
+    e.runFor(45);
+    expect(e.machine('DYE-01').status).not.toBe('IDLE');
+    checkInvariants(e);
+  });
+});
