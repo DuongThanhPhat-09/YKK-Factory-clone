@@ -186,5 +186,6 @@ export class Builder {
   ribbon(surface: Surface, color: string, points: V3[], width: number, across: 'x' | 'z'): this {
     const pos: number[] = [];
     const uv: number[] = [];
+    const normal: number[] = [];
   }
 }
