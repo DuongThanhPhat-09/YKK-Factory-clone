@@ -66,4 +66,5 @@ export function poseMotion(
   else if (m.axis === 'x') out.makeRotationX(angle);
   else if (m.axis === 'y') out.makeRotationY(angle);
   else out.makeRotationZ(angle);
+  out.setPosition(x, y, z);
 }
