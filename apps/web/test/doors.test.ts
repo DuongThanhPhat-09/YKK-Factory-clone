@@ -125,3 +125,5 @@ function area(g: THREE.BufferGeometry): number {
   const n = idx ? idx.count : p.count;
   const at = (i: number) => new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i));
   let sum = 0;
+  for (let i = 0; i < n; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => at(idx ? idx.getX(i + k) : i + k));
