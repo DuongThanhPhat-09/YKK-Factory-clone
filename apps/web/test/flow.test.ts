@@ -102,4 +102,9 @@ describe('goods', () => {
     }
     expect(bounds(goodsModel('STAND')).max.y).toBeCloseTo(DECK_Y);
   });
+
+  it('keeps the colour of a batch', () => {
+    const of = () => tintOf('DYED_TAPE', 'BATCH-2026-000123', null, new THREE.Color()).getHex();
+    expect(of()).toBe(of());
+  });
 });
