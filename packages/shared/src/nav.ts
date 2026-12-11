@@ -438,4 +438,5 @@ function lineUp(
     else l.dir = next && fixed.has(next.at) ? (-next.dir as 1 | -1) : 1;
     if (next && fixed.has(next.at) && next.at - l.at < LANE_PITCH - 0.02) l.dir = next.dir;
   });
+  const out = [...lanes];
 }
