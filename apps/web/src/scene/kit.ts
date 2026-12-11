@@ -307,4 +307,12 @@ export class Builder {
     });
     return this;
   }
+  /** Reel with two flanges. Coloured marks make rotation visible. */
+  reel(color: string, r: number, width: number, pos: V3, axis: Axis, flange = '#aab4bf'): this {
+    const off = (o: number): V3 => [
+      pos[0] + (axis === 'x' ? o : 0),
+      pos[1] + (axis === 'y' ? o : 0),
+      pos[2] + (axis === 'z' ? o : 0),
+    ];
+  }
 }
