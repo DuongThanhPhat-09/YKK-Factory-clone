@@ -259,6 +259,8 @@ function DoorCard({ id }: { id: string }) {
               <Button
                 key={f}
                 title={DOOR_FAULTS[f].note}
+                onClick={() => {
+                  setChoosing(false);
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
