@@ -254,6 +254,7 @@ export default function DebugScene() {
     <>
       <Still />
       {vehicles && <Vehicles />}
+      {doors && <Doors />}
     </>
   );
 }
