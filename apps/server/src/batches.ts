@@ -16,3 +16,5 @@ import type { Db } from './db';
 import { type SimulationEngine, SimulationError } from './engine/engine';
 import { batchDto } from './engine/flow-view';
 import type { BatchRt } from './engine/state';
+
+const MAX_DEPTH = 24;
