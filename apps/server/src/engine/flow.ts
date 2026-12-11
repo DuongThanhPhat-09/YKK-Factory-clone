@@ -663,5 +663,17 @@ export class FlowLedger {
       return id;
     }
     const taken = this.take(item.source.buffer, item.palletQty, machineId);
+    const pallet = this.create(
+      {
+        ...this.itemKind(item),
+        qty: item.palletQty,
+        status: 'IN_TRANSIT',
+        at: machineId,
+        slot,
+        stage: taken[0]!.batch.stage,
+        born: taken.reduce((n, x) => n + (x.batch.born * x.qty) / item.palletQty, 0),
+      },
+      taken.map((x) => ({ batch: x.batch.id, qty: x.qty })),
+    );
   }
 }
