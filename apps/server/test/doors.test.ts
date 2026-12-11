@@ -305,3 +305,4 @@ describe('door faults, interlock and sensors', () => {
   it('opens again when a vehicle comes up while it is closing', () => {
     const e = fresh();
     let reopened = 0;
+    let prev = doors(e).map((d) => d.state);
