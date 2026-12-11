@@ -131,3 +131,7 @@ function surroundings() {
     }
   return b.build();
 }
+
+function truckParts(color: string) {
+  const b = new Builder();
+}
