@@ -27,3 +27,5 @@ import { BatchStatusBadge, quantityOf, showIn3d } from './batch';
 import { BatchDetails } from './BatchInspector';
 import { MachineDetails, ScopeDetails } from './Inspector';
 import { Button, DoorBadge, num, oeeTone, pct, SEVERITY_COLOR, StatusBadge } from './ui';
+
+const TONE = { ok: 'text-emerald-400', warn: 'text-amber-400', crit: 'text-red-400' } as const;
