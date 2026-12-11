@@ -1039,4 +1039,14 @@ export function planRoute(a: Place, b: Place, places?: PlacementMap, options: Ro
       : (Math.round(options.heading / (Math.PI / 4)) & 7) * (Math.PI / 4);
   const key = [id(a), id(b), heading?.toFixed(1) ?? '', closed, layoutKeys(places)].join('|');
   let route = routes.get(key);
+  if (!route) {
+    try {
+      route = buildRoute(a, b, places, { heading, closed: options.closed });
+    } catch (error) {
+      if (!(error instanceof RouteError)) throw error;
+      route = error;
+    }
+    if (routes.size > 4000) routes.clear();
+    routes.set(key, route);
+  }
 }
