@@ -5,3 +5,8 @@
 import type { ProductRouteDto } from './types';
 
 export type ProductId = 'coil' | 'vislon' | 'metal';
+export const PRODUCTS: { id: ProductId; name: string; color: string; mix: number }[] = [
+  { id: 'coil', name: 'Coil Zipper', color: '#338ced', mix: 0.5 },
+  { id: 'vislon', name: 'Vislon Zipper', color: '#00a888', mix: 0.28 },
+  { id: 'metal', name: 'Metal Zipper', color: '#e76624', mix: 0.22 },
+];
