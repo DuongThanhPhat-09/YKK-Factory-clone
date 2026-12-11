@@ -393,3 +393,9 @@ type Row = [
   z: number,
   rot?: number,
 ];
+
+// prettier-ignore
+const ROWS: Row[] = [
+  // Factory 1: slider manufacturing
+  ['SLD-PREP-01', 'Material Preparation 01', 'materialPrep', 'sld-prep', 'SLD', 'L-SLD-A', 0.85, 'kg', -23, -12],
+];
