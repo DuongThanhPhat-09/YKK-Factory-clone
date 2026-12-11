@@ -197,4 +197,5 @@ function Bottlenecks() {
   const floorId = useUi((s) => (s.entered ? s.floorId : null));
   const select = useUi((s) => s.selectMachine);
   const list = useLive((s) => s.live?.flow.bottlenecks);
+  const placements = useLive((s) => s.placements);
 }
