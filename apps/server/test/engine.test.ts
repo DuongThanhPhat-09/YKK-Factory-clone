@@ -14,3 +14,5 @@ beforeAll(() => {
   warm.drainEvents();
 });
 const fresh = () => warm.clone();
+const alarmsFor = (e: SimulationEngine, id: string) =>
+  Object.values(e.state.alarms).filter((a) => a.machineId === id);
