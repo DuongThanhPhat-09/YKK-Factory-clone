@@ -35,3 +35,15 @@ model Floor {
   building    Building     @relation(fields: [buildingId], references: [id], onDelete: Cascade)
   departments Department[]
 }
+
+model Department {
+  id       String           @id
+  floorId  String
+  name     String
+  unit     String
+  /// "reference" when the function is listed in the project brief, otherwise "assumption".
+  source   String
+  floor    Floor            @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  lines    ProductionLine[]
+  machines Machine[]
+}
