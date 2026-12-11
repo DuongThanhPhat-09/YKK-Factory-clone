@@ -21,3 +21,18 @@ export const STOPPED: ReadonlySet<MachineStatus> = new Set<MachineStatus>([
 
 /** Simulation speed is softened for motion so that 5x stays readable. */
 export const visualSpeed = () => (simRunning() ? Math.sqrt(simSpeed()) : 0);
+
+export interface Drive {
+  /** Elapsed machine time. It eases toward the target pace, so stops and starts look mechanical. */
+  time: number;
+  pace: number;
+  /** Share of the present job that is shown as done, 0..1. Follows what the server reports. */
+  work: number;
+  job: string | null;
+  /** Where `work` is heading, over 1 while the previous job is still being finished, and how fast. */
+  target: number;
+  rate: number;
+  /** Last live message taken into account, and when the drive was last looked at. */
+  seen: unknown;
+  at: number;
+}
