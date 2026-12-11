@@ -295,5 +295,6 @@ export class FlowLedger {
     if (this.level(buffer) < qty - EPS)
       throw new Error(`Not enough ${buffer}: ${this.level(buffer)} < ${qty}`);
     const lots = this.f.lots[buffer]!.map((id) => this.f.batches[id]!);
+    const order = [...lots.filter((b) => b.at === machineId), ...lots.filter((b) => b.at !== machineId)];
   }
 }
