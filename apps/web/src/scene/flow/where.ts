@@ -115,3 +115,13 @@ function inputsOf(machineId: string): MaterialType[] {
   }
   return list;
 }
+/** Stands for a material at a machine: its own, then those nothing else needs. */
+export function inputStands(machineId: string, material: MaterialType): number[] {
+  const list = inputsOf(machineId);
+  const n = standCount(machineId) - 1;
+  const own = 1 + (Math.max(0, list.indexOf(material)) % n);
+  const inspects = INSPECTION_STAGES.includes(machineById.get(machineId)!.stageId);
+  const spare: number[] = [];
+  for (let k = list.length + 1; k <= n - (inspects ? 1 : 0); k++) if (k !== own) spare.push(k);
+  return [own, ...spare];
+}
