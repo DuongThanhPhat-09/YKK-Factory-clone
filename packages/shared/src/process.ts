@@ -143,4 +143,5 @@ export const STAGES: StageDef[] = [
   })),
   one('col-insp', 'Coil Chain Inspection', [['col-wip', 1]], 'col-out'),
   one('vis-insp', 'Vislon Chain Inspection', [['vis-wip2', 1]], 'vis-out'),
+  one('met-insp', 'Metal Chain Inspection', [['met-wip', 1]], 'met-out'),
 ];
