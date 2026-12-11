@@ -204,7 +204,8 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
         s * (hw + 0.02),
       );
     run(k, 'paint', '#858d94', 'x', hw, gapsOf(b, level, 'north', 0.05), 0.55, 1.1, 0.16, -hd - 0.02);
-    k.box('paint', '#858d94', [w, 1.1, 0.16], [0, 0.55, -hd - 0.02]);
+    // what lies behind each doorway
+    for (const door of DOORS) if (door.buildingId === b.id) bayBehind(k, b, door);
 
     DOCKS[b.id]!.forEach((x, n) => {
       const z = hd;
