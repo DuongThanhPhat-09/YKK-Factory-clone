@@ -1500,6 +1500,11 @@ export class Fleet {
   private zonesOf(d: number): DoorZone[] {
     const { from, to } = this.window;
     const out: DoorZone[] = [];
+    for (const v of this.all)
+      for (const step of v.steps)
+        if (step.t1 >= from - 1)
+          for (const c of this.crossingsOf(v, step))
+            if (c.door === d && c.gone >= from && c.sense <= to) out.push(zoneOf(c, v.id));
   // ---------------------------------------------------------------- who carries what
 
   /** Roughly how far it is to a place, in metres. A change of floor counts as some more. */
