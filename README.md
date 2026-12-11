@@ -160,3 +160,24 @@ Recipes, batch sizes and stocks are in [process.ts](packages/shared/src/process.
 **Debug view.** With `npm run dev`, add `?debug` to the address of the web app for a panel that shows machine pivots, local axes, bounding boxes, waypoints, navigation paths, floor elevation with obstacles, vehicle bounds and press stroke limits, and checks that every vehicle is on the ground. It is not part of the normal interface or of the production build.
 
 **What is kept.** Batches, their links and the chart samples for two simulated days; events, jobs and movements for eight simulated hours. A trace follows at most 14 batches per step, the largest first, so a widely shared batch does not show its whole family.
+
+### Where to look
+
+| To change | Edit |
+|---|---|
+| Buildings, departments, machines | [plant.ts](packages/shared/src/plant.ts) |
+| Process stages, buffers, warehouses | [process.ts](packages/shared/src/process.ts) |
+| Scenarios | [scenarios.ts](packages/shared/src/scenarios.ts) |
+| Simulation behaviour | [engine.ts](apps/server/src/engine/engine.ts) |
+| Batches, jobs and transport | [engine/flow.ts](apps/server/src/engine/flow.ts) |
+| Vehicles and lifts | [engine/fleet.ts](apps/server/src/engine/fleet.ts) |
+| Reservations of floor space | [engine/traffic.ts](apps/server/src/engine/traffic.ts) |
+| Navigation and the interface | [nav.ts](apps/web/src/nav.ts), [components](apps/web/src/components) |
+| Shortages, bottlenecks and flow figures | [engine/flow-view.ts](apps/server/src/engine/flow-view.ts) |
+| Goods in the 3D view | [scene/flow](apps/web/src/scene/flow) |
+| Machine appearance | [scene/machines](apps/web/src/scene/machines) |
+| Building exteriors and interiors | [scene/building](apps/web/src/scene/building) |
+| Lighting, sky and grounds | [scene/environment](apps/web/src/scene/environment) |
+| Camera views | [views.ts](apps/web/src/scene/camera/views.ts) |
+
+After changing `plant.ts` or `process.ts`, run `npm run db:seed` and reset the simulation.
