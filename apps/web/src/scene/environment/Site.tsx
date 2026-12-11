@@ -13,3 +13,4 @@ import { canvasTexture, seeded, speckle } from '../materials/textures';
 import { noRaycast, Parts } from '../Parts';
 
 const SITE = { w: 290, d: 190 };
+const LAWN = '#3f5231';
