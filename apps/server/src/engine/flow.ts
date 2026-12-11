@@ -151,4 +151,8 @@ export class FlowLedger {
       buf: buffer,
     };
   }
+
+  private itemKind(item: WarehouseItemDef) {
+    return { mat: itemMaterial(item), prod: itemProduct(item), unit: item.unit };
+  }
 }
