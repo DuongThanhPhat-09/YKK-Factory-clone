@@ -136,3 +136,7 @@ export function departmentPoint(id: string): Point {
     bz + (d.zone.z0 + d.zone.z1) / 2,
   ];
 }
+
+/** Side of the lane: stored materials, sliders, and the rest each keep to their own lane. */
+const sideOf = (from: string) =>
+  departmentById.get(from)!.outputStage === null ? -0.95 : from === 'SLD' ? 0.95 : 0;
