@@ -559,6 +559,7 @@ export class Fleet {
       for (const leg of route.legs) {
         const goal = task.goal;
         if (leg.kind === 'lift') {
+          const ph = liftPhases(leg.path);
           const on = LIFT_BOARD_MIN + LIFT_DOOR_MIN;
           const id = leg.lift!.buildingId;
           const [y0, y1] = [leg.path[0]![1], leg.path[4]![1]];
