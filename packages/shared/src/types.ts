@@ -236,4 +236,16 @@ export interface WarehouseLive {
   inboundToday: number;
   outboundToday: number;
   items: { id: string; quantity: number; pallets: number; inTransit: number }[];
+  crane: {
+    busy: boolean;
+    slot: number;
+    direction: 'INBOUND' | 'OUTBOUND' | null;
+    itemId: string | null;
+    /** 0..1 through the present movement. 1 when idle. */
+    progress: number;
+    /** Slot the movement began at, or null for the output station. */
+    start: number | null;
+    /** Counts movements, so that each can be told from the next. */
+    move: number;
+  };
 }
