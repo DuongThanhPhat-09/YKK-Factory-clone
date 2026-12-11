@@ -164,4 +164,13 @@ describe('timetables', () => {
     book(table, 1, way(...line(0, -5, 0, -2)));
     expect(schedule(table, 0, a, 0, 0)!.arrive).toEqual(ta.arrive);
   });
+
+  it('are the same whatever was booked and dropped before', () => {
+    const one = new Timetable();
+    const two = new Timetable();
+    book(two, 3, way(...line(0, -5, 0, 5)));
+    two.set(3, []);
+    const a = way(...line(-5, 0, 5, 0));
+    expect(book(one, 0, a)).toEqual(book(two, 0, a));
+  });
 });
