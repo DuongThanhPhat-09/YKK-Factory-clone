@@ -13,3 +13,4 @@ import {
   doorToScene,
   doorTravel,
   DOORS,
+  DOORWAY_R,
