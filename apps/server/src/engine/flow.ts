@@ -539,5 +539,6 @@ export class FlowLedger {
       note: null,
       retry: null,
     };
+    this.f.transports.push(tr);
   }
 }
