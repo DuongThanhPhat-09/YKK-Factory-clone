@@ -271,4 +271,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('SURF-F1', 'Mechanical', 'Surface line transfer hoist stopped'), f('SURF-F2', 'Process', 'Surface process parameter out of band')],
     warning: w('SURF-W', 'temperature', 'Surface process temperature drifting'),
   },
+  rotaryAssembly: {
+    label: 'Slider Assembly Machine', size: [4.2, 4.2, 3.2], temp: [38, 55], vib: [2.2, 4.6], power: [2, 9], rel: [1300, 14], defect: 0.008,
+    faults: [f('ASSY-F1', 'Mechanical', 'Slider assembly machine indexing fault'), f('ASSY-F2', 'Jam / blockage', 'Slider component jam in bowl feeder')],
+    warning: w('ASSY-W', 'vibration', 'Assembly indexer vibration high'),
+  },
 };
