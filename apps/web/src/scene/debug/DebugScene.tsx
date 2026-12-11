@@ -214,6 +214,7 @@ function Doors() {
       const H = d.height;
       l.seg(at([0, 0.02, 0]), at([1.2, 0.02, 0]), '#ff6b6b');
       l.seg(at([0, 0.02, 0]), at([0, 1.2, 0]), '#69db7c');
+      l.seg(at([0, 0.02, 0]), at([0, 0.02, 1.2]), '#4dabf7');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
