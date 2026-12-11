@@ -610,5 +610,10 @@ export class SimulationEngine {
 
   private updateTrend(good: Record<string, number>): void {
     const s = this.state;
+    for (const d of DEPARTMENTS) {
+      let q = 0;
+      for (const m of machinesByDept.get(d.id)!) if (m.stageId === d.outputStage) q += good[m.id] ?? 0;
+      s.trendAcc[d.id] = (s.trendAcc[d.id] ?? 0) + q;
+    }
   }
 }
