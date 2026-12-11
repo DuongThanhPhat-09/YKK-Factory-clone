@@ -214,3 +214,4 @@ describe('door clearance', () => {
         expect(c.height).toBeGreaterThanOrEqual(was.height);
         was = c;
       }
+      expect(Math.min(doorClearance(d, 0).width, doorClearance(d, 0).height)).toBe(0);
