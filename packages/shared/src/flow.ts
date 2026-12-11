@@ -324,3 +324,4 @@ export const FLOW_EVENTS = [
   'INVENTORY_SHORTAGE',
   'TRANSPORT_BLOCKED',
 ] as const;
+export type FlowEventType = (typeof FLOW_EVENTS)[number];
