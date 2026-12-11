@@ -53,3 +53,4 @@ function until(e: SimulationEngine, done: () => boolean): void {
     e.step();
   }
 }
+const flow = (e: SimulationEngine) => e.state.flow;
