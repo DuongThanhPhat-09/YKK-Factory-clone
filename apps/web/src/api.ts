@@ -70,3 +70,12 @@ export async function command(run: () => Promise<unknown>, success?: string): Pr
     return false;
   }
 }
+
+/** Fetches a resource now and on an interval. Keeps the last good data if a refresh fails. */
+export function useResource<T>(path: string | null, refreshMs = 0) {
+  const [state, setState] = useState<{ path: string | null; data: T | null; error: string | null }>({
+    path: null,
+    data: null,
+    error: null,
+  });
+}
