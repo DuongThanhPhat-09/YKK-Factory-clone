@@ -167,3 +167,8 @@ function Actions({ id, live }: { id: string; live: MachineLive }) {
     </div>
   );
 }
+
+/** What the machine is making, what goes in, and what waits. */
+function MaterialSection({ id }: { id: string }) {
+  const q = useLive((s) => s.live?.flow.machines[id]);
+}
