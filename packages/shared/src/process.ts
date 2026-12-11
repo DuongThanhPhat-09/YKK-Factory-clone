@@ -374,3 +374,7 @@ const ROUTE_NOTE =
 const TAPE = ['yarn', 'weaving', 'dyeing', 'drying', 'tape'];
 const SLIDER = ['alloy', 'sld-form', 'sld-surf', 'sld-assy'];
 const TAIL = ['finishing', 'inspection', 'packing', 'warehouse', 'shipping'];
+
+const route = (p: ProductId, chain: string[]): ProductRouteDto => {
+  const product = PRODUCTS.find((x) => x.id === p)!;
+};
