@@ -35,4 +35,5 @@ export function Lighting() {
   const preset = useUi((s) => s.lighting);
   const entered = useUi((s) => s.entered);
   const floorId = useUi((s) => s.floorId);
+  const scene = useThree((s) => s.scene);
 }
