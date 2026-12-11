@@ -44,4 +44,16 @@ export const SECTIONS: SectionDef[] = [
     icon: Factory,
     pages: [{ id: 'twin', label: 'Factory', icon: Factory }],
   },
+  {
+    id: 'production',
+    label: 'Production',
+    icon: Activity,
+    pages: [
+      { id: 'process', label: 'Flow', icon: Waypoints },
+      { id: 'machines', label: 'Machines', icon: Layers2 },
+      { id: 'batches', label: 'Batches', icon: Package },
+      { id: 'stock', label: 'Stock', icon: Boxes },
+      { id: 'events', label: 'Events', icon: List },
+    ],
+  },
 ];
