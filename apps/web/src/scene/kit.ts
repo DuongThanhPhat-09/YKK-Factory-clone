@@ -141,5 +141,6 @@ export class Builder {
       new THREE.Vector3(0, 1, 0),
       vb.clone().sub(va).normalize(),
     );
+    const e = new THREE.Euler().setFromQuaternion(q);
   }
 }
