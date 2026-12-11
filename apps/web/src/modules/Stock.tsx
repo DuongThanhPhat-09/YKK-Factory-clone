@@ -12,4 +12,5 @@ const perMin = (v: number, unit: string) => `${num(v, v < 10 ? 2 : 0)} ${unit}/m
 
 export default function Stock() {
   const list = useLive((s) => s.live?.flow.dependencies) ?? [];
+  const selectMachine = useUi((s) => s.selectMachine);
 }
