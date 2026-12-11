@@ -291,5 +291,20 @@ export class SimulationEngine {
     }
     const [hazard, detail, noise] = u as [number, number, number];
     const t = this.state.t;
+
+    if (m.status === 'FAULT' || m.status === 'MAINTENANCE') {
+      if (m.until !== null && t >= m.until) this.restore(def);
+    } else if (m.status === 'WARNING') {
+      if (m.until !== null && t >= m.until) {
+        if (detail < 0.3) this.fault(def, detail / 0.3, t + p.mttrMin * (0.6 + detail * 3));
+        else this.restore(def);
+      }
+    } else if (m.status === 'RUNNING') {
+      const wear = 1 + (100 - m.health) / 50;
+      const pFault = ((dt * FAILURE_PACE) / p.mtbfMin) * wear;
+      const pWarn = (dt / (p.mtbfMin * 1.1)) * wear;
+      if (hazard < pFault) this.fault(def, detail, t + p.mttrMin * (0.5 + detail));
+      else if (hazard < pFault + pWarn) this.warn(def, t + 8 + detail * 14);
+    }
   }
 }
