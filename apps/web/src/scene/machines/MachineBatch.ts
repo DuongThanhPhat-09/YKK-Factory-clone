@@ -196,5 +196,6 @@ export class MachineBatch {
       for (const g of this.flows) for (const m of g.meshes) m.instanceMatrix.needsUpdate = true;
       if (this.hasWeb) this.scroll.needsUpdate = true;
     }
+    this.gaugeTimer -= dt;
   }
 }
