@@ -124,3 +124,15 @@ const mastParts = (h: number) => {
   b.hazard([0.58, 0.1, 0.02], [0, 0.32, 1.255]);
   return b.build();
 };
+
+/** Carriage between the masts. Its origin is the level of the fork tops, where a pallet stands. */
+const carriageParts = () => {
+  const b = new Builder();
+  b.box('dark', '#39424d', [1.0, 0.06, 1.4], [0, -0.11, 0]);
+  for (const s of [-1, 1]) {
+    b.box('paint', '#d9a528', [0.34, 0.8, 0.04], [0, 0.26, s * 0.725]);
+    b.box('metal', '#8e99a6', [1.2, 0.05, 0.2], [0, -0.06, s * 0.28]);
+  }
+  b.box('glow', '#2fa37a', [0.06, 0.06, 0.02], [0, 0.6, 0.75]);
+  return b.build();
+};
