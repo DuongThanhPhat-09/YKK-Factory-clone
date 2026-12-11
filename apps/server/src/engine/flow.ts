@@ -140,5 +140,6 @@ export class FlowLedger {
       tr.trips = newTrips(tr, b.mat, b.qty);
       if (b.status === 'BLOCKED') this.move(b, 'IN_TRANSIT');
     }
+    this.fleet.adopt();
   }
 }
