@@ -319,4 +319,11 @@ describe('playback', () => {
       machines: {},
       transports: [],
     }) as unknown as FlowLive;
+  /** Drives along a path, `s` metres from its start at time `t`, for each knot. Like the server, it ends once braked. */
+  const drive = (path: Point3[], knots: Knot[], from = knots[0]![0]): MotionPiece[] => [
+    {
+      from,
+      step: { kind: 'drive', path, knots, t0: knots[0]![0], t1: knots.at(-1)![0] + motionBody('CART').ramp },
+    },
+  ];
 });
