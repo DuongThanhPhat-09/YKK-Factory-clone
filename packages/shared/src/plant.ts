@@ -237,3 +237,18 @@ const w = (code: string, sensor: 'temperature' | 'vibration', text: string) => (
   ...f(code, sensor === 'temperature' ? 'Thermal' : 'Mechanical', text),
   sensor,
 });
+
+interface ProfileRow {
+  label: string;
+  size: [number, number, number];
+  /** nominal, warn */
+  temp: [number, number];
+  vib: [number, number];
+  /** idle kW, running kW */
+  power: [number, number];
+  /** mean minutes between failures, mean minutes to repair */
+  rel: [number, number];
+  defect: number;
+  faults: FaultMode[];
+  warning: MachineProfile['warning'];
+}
