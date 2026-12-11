@@ -19,3 +19,5 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app';
 import { createDb, type Db } from '../src/db';
 import { Runtime } from '../src/runtime';
+
+const dir = mkdtempSync(join(tmpdir(), 'twin-'));
