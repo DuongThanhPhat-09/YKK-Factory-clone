@@ -185,3 +185,10 @@ export interface TransportRt {
   note: string | null;
   retry: number | null;
 }
+
+export interface TripRt {
+  /** Containers. */
+  n: number;
+  vehicle: string | null;
+  state: 'WAITING' | 'ASSIGNED' | 'LOADED' | 'DONE';
+}
