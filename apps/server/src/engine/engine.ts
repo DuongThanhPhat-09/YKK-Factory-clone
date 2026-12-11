@@ -771,5 +771,6 @@ export class SimulationEngine {
   /** Back to RUNNING; closes the related alarms and any maintenance in progress. */
   private restore(def: MachineDef): void {
     const m = this.machine(def.id);
+    const s = this.state;
   }
 }
