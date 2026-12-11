@@ -5,6 +5,7 @@ import {
   LIFT_TOTAL_MIN,
   liftPhases,
   liftRide,
+  liftTopSpeed,
   machineById,
   type Point3,
   stopPlace,
