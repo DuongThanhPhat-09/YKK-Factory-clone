@@ -16,6 +16,7 @@ import {
   stepped,
 } from './types';
 import { WEB_SPEED } from '../materials/surfaces';
+import { rollerSpeed } from './motion';
 
 /* Conceptual equipment for the three fastener chains. See the note in weaving.ts. */
 
