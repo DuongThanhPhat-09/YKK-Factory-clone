@@ -530,3 +530,20 @@ export interface QueueLive {
   /** Minutes of work waiting for the stage. */
   coverMin: number;
 }
+
+export interface DependencyLive {
+  buffer: string;
+  name: string;
+  unit: string;
+  level: number;
+  capacity: number;
+  inTransit: number;
+  inRate: number;
+  outRate: number;
+  /** Minutes until empty at present rates. null when the stock is not falling or there is too little history. */
+  shortageMin: number | null;
+  /** Machines waiting for it now. */
+  waiting: string[];
+  /** Departments that depend on it, nearest first. */
+  affected: string[];
+}
