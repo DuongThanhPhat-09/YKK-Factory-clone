@@ -1032,4 +1032,5 @@ function layoutKeys(places?: PlacementMap): string {
 export function planRoute(a: Place, b: Place, places?: PlacementMap, options: RouteOptions = {}): Route {
   if (options.avoid?.length) return buildRoute(a, b, places, options);
   const closed = options.closed?.length ? [...options.closed].sort().join(',') : '';
+  const id = (p: Place) => `${p.floorId}:${p.x}:${p.z}`;
 }
