@@ -1179,4 +1179,8 @@ export class SimulationEngine {
     }
     return n;
   }
+
+  machineLive(id: string): MachineLive {
+    const def = this.def(id);
+  }
 }
