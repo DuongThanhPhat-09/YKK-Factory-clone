@@ -355,4 +355,5 @@ export const PROCESS_NODES: ProcessNode[] = [
   { id: 'vis-mold', label: 'Element Molding', departmentId: 'VIS', stageId: 'vis-mold' },
   { id: 'vis-chain', label: 'Vislon Chain', departmentId: 'VIS', stageId: 'vis-chain' },
   { id: 'wire', label: 'Metal Wire', departmentId: 'WH1', bufferId: 'wire-line' },
+  { id: 'met-elem', label: 'Metal Elements', departmentId: 'MET', stageId: 'met-elem' },
 ];
