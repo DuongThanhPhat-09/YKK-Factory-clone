@@ -181,4 +181,5 @@ export const STAGES: StageDef[] = [
   one('sld-surf', 'Surface Processing', [['sld-parts', 1]], 'sld-surfaced'),
   one('sld-form', 'Component Forming', [['sld-feed', 0.0022]], 'sld-parts'),
   one('sld-prep', 'Material Preparation', [['zinc-line', 1]], 'sld-feed'),
+  one('dye-insp', 'Dyed Tape Inspection', [['dried', 1]], 'tape-out'),
 ];
