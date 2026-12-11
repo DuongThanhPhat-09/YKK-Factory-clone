@@ -29,4 +29,5 @@ const modelOf = (d: MachineDef, lod: Lod) =>
 /** All machines on a floor. */
 export function FloorMachines({ floor }: { floor: FloorDef }) {
   const placements = useLive((s) => s.placements);
+  const departmentId = useUi((s) => s.departmentId);
 }
