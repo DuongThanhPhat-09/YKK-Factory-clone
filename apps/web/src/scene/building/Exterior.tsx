@@ -232,3 +232,4 @@ function Steam({ y }: { y: number }) {
 }
 
 const outlineMaterial = new THREE.LineBasicMaterial({ color: '#22d3ee', toneMapped: false });
+const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
