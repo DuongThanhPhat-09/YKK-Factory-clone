@@ -277,4 +277,5 @@ export default function ProcessFlow() {
   const { data, reload } = useResource<ProductRouteDto[]>('/routes');
   const [id, setId] = useState<ProductId>('coil');
   const [draft, setDraft] = useState<Draft | null>(null);
+  const setRoute = useUi((s) => s.setRoute);
 }
