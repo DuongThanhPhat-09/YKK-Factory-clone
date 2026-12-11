@@ -59,3 +59,20 @@ export interface BatchQuery {
   all?: boolean;
   limit?: number;
 }
+
+export async function findBatches(db: Db, q: BatchQuery): Promise<BatchPage> {
+  const where: Prisma.MaterialBatchWhereInput = {
+    ...(q.search ? { id: { contains: q.search.trim().toUpperCase() } } : {}),
+    ...(q.status
+      ? { status: q.status }
+      : // A search by id also finds batches that are gone.
+        q.all || q.search
+        ? {}
+        : { status: { notIn: FINAL } }),
+    ...(q.material ? { material: q.material } : {}),
+    ...(q.product ? { product: q.product } : {}),
+    ...(q.departmentId
+      ? { machineId: { in: MACHINES.filter((m) => m.departmentId === q.departmentId).map((m) => m.id) } }
+      : {}),
+  };
+}
