@@ -56,3 +56,4 @@ const TABS = [
   { id: 'history', label: 'History', icon: History },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
+const word = (s: string) => (s[0] + s.slice(1).toLowerCase()).replace('_', ' ');
