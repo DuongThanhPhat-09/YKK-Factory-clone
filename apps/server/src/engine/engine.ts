@@ -561,4 +561,10 @@ export class SimulationEngine {
     this.events.movements.push(move);
     rt.recent = [move, ...rt.recent].slice(0, 12);
   }
+
+  // ---------------------------------------------------------------- meters
+
+  private updateMeters(def: MachineDef, dt: number, good: number, noise: number): void {
+    const m = this.machine(def.id);
+  }
 }
