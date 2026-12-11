@@ -68,4 +68,5 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     scene.batches.forEach((b) => b.place(placements));
     scene.markers.place(placements);
   }, [scene, placements]);
+  useLayoutEffect(() => scene.markers.setHighlight(departmentId), [scene, departmentId]);
 }
