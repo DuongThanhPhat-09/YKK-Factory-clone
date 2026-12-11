@@ -145,4 +145,12 @@ describe('movement', () => {
     const a = JSON.stringify(flowLive(e).vehicles);
     expect(JSON.stringify(flowLive(e).vehicles)).toBe(a);
   });
+
+  it('gets to the same state however many steps are run at once', () => {
+    const a = fresh();
+    const b = fresh();
+    for (let i = 0; i < 200; i++) a.step();
+    b.runFor(200 * TICK_MIN);
+    expect(JSON.stringify(a.state.flow.vehicles)).toBe(JSON.stringify(b.state.flow.vehicles));
+  });
 });
