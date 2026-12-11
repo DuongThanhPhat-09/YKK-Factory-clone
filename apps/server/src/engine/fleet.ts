@@ -2036,3 +2036,5 @@ export class Fleet {
     this.table = null;
   }
 }
+
+const NO_WAY = 'No free way';
