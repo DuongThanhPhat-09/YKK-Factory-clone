@@ -229,6 +229,8 @@ export class Playback {
       if (step?.kind !== 'lift' || t < step.t0 || t >= step.t1) continue;
       const p = step.path[2]!;
       if (Math.abs(p[0] - x) > 0.5 || Math.abs(p[2] - z) > 0.5) continue;
+      return liftRide(step.path, step.heading, t - step.t0).phase;
+    }
   /** Simulated time being shown. */
   get time(): number {
     const part = this.queue[0];
