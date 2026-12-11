@@ -323,4 +323,8 @@ export class SimulationEngine {
   private lineSpeed(): number {
     return Math.min(1, LINE_SPEED * (1 + 0.5 * (this.demandFactor() - 1)));
   }
+
+  demandFactor(): number {
+    return this.state.mods.reduce((f, m) => (m.kind === 'demand' ? f * m.factor : f), 1);
+  }
 }
