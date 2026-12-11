@@ -339,3 +339,9 @@ export function Hint({ children, side = 'bottom' }: { children: string; side?: S
     </span>
   );
 }
+
+export const SEVERITY_COLOR: Record<Severity, string> = {
+  CRITICAL: '#ef4444',
+  WARNING: '#f59e0b',
+  INFO: '#338ced',
+};
