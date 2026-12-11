@@ -604,4 +604,12 @@ describe('batch selection', () => {
     ui().showBatch('B1', null);
     expect(ui()).toMatchObject({ batchId: 'B1', entered: null, showFlow: true, flowMode: 'live' });
   });
+
+  it('keeps the batch while looking around, until a machine is selected', () => {
+    ui().showBatch('B1', 'DYE-01');
+    ui().setFloor('F2-2');
+    expect(ui().batchId).toBe('B1');
+    ui().selectMachine('WVG-01');
+    expect(ui()).toMatchObject({ batchId: null, focusId: null, machineId: 'WVG-01' });
+  });
 });
