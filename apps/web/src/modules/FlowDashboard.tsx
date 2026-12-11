@@ -13,3 +13,4 @@ const RANGES = [
   { id: 480, label: '8 h' },
   { id: 1440, label: '24 h' },
 ];
+const MAKERS = DEPARTMENTS.filter((d) => d.outputStage !== null);
