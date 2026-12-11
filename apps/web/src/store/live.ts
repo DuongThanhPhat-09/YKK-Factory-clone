@@ -68,4 +68,5 @@ function announce(alarms: AlarmDto[]): void {
 
 function receive(message: ServerMessage): void {
   const { data } = message;
+  if (message.type === 'snapshot') known = null;
 }
