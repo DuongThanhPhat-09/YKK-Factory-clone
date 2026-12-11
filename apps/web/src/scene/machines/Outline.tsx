@@ -39,3 +39,8 @@ const edgeMaterial = (color: string, opacity: number, width: number) =>
     fragmentShader: `uniform vec3 uColor; uniform float uOpacity;
       void main(){ gl_FragColor = vec4(uColor, uOpacity); }`,
   });
+
+const MATERIALS = {
+  selected: edgeMaterial('#22d3ee', 0.95, 0.0026),
+  hover: edgeMaterial('#e6f7ff', 0.6, 0.0016),
+};
