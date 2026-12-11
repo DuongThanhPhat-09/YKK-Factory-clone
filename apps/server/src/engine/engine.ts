@@ -131,5 +131,6 @@ export class SimulationEngine {
         tot: newCounters(),
       };
     }
+    const warehouses: Record<string, WarehouseRt> = {};
   }
 }
