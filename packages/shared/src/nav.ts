@@ -1227,3 +1227,8 @@ export function placeAt([x, y, z]: Point3): Place {
   );
   return { floorId: floor.id, x: round(x - over.position[0]), z: round(z - over.position[1]) };
 }
+
+/** Point `d` metres along a path, and the direction there. */
+export function pointAlong(path: readonly Point3[], d: number): { point: Point3; dir: Point3 } {
+  let left = Math.max(0, d);
+}
