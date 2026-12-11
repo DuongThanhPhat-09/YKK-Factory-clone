@@ -90,4 +90,5 @@ export function rates(
   buffer: string,
 ): { inRate: number; outRate: number; minutes: number } {
   const io = e.flow.f.io[buffer]!;
+  const minutes = ioMinutes(e, io.win);
 }
