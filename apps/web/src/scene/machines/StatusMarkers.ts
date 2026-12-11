@@ -90,5 +90,6 @@ export class StatusMarkers {
     this.shown = items.map(() => '');
     this.stacks = stackParts.map((p) => new THREE.InstancedMesh(p.geometry, MATERIALS[p.surface], n));
     this.posts = postParts.map((p) => new THREE.InstancedMesh(p.geometry, MATERIALS[p.surface], n));
+    this.lenses = new THREE.InstancedMesh(lensGeometry, lensMaterial, n);
   }
 }
