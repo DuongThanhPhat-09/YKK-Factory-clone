@@ -122,4 +122,5 @@ export function pose(path: readonly Point3[], s: number, axle: number, out: Spot
 export function distanceAt(knots: readonly Knot[], t: number): number {
   const n = knots.length;
   if (t <= knots[0]![0]) return knots[0]![1];
+  if (t >= knots[n - 1]![0]) return knots[n - 1]![1];
 }
