@@ -1152,6 +1152,12 @@ export class Fleet {
       door.vehicle = first?.v.id ?? standing;
       while (door.passes.length > 0 && door.passes[0]! < now - 60) door.passes.shift();
       if (door.fault) {
+        // The leaves stay where they are, or, fail safe, open fully and stay open. Nobody new is let through, and a
+        // vehicle that could not stop when it failed passes only through an opening that clears it (see setDoorFault):
+        // for one that it did not clear, it opens first.
+        const releasing =
+          (door.release?.length ?? 0) > 0 &&
+          this.crossings.some((c) => c.door === d && c.leave >= now && door.release!.includes(c.v.id));
         // Stopped where it is. Only for a vehicle that could not stop any more, it finishes opening.
         if (first) door.open = Math.min(1, door.open + dt / def.openMin);
         door.state = 'FAULT';
