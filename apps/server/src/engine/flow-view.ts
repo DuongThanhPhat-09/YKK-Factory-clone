@@ -335,4 +335,5 @@ export function bottlenecks(e: SimulationEngine): BottleneckLive[] {
       evidence: down ? (m.reason ?? 'Crane stopped') : `${queue} pallet movements waiting`,
     });
   }
+  return out.sort((a, b) => b.score - a.score).slice(0, 10);
 }
