@@ -22,3 +22,6 @@ export const LOD: Record<Quality, Lod> = { LOW: 0, MEDIUM: 1, HIGH: 2 };
 
 const frustum = new THREE.Frustum();
 const projection = new THREE.Matrix4();
+
+const modelOf = (d: MachineDef, lod: Lod) =>
+  d.type === 'asrs' ? null : machineModel(d.type, variantOf(d), lod);
