@@ -457,4 +457,53 @@ export async function buildApp(
     return rows;
   };
   app.get('/api/layout', async () => db.factoryLayout.findMany());
+  app.put<{ Body: { placements: MachinePlacement[] } }>(
+    '/api/layout',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['placements'],
+          properties: {
+            placements: {
+              type: 'array',
+              maxItems: 500,
+              items: {
+                type: 'object',
+                required: ['machineId', 'x', 'z', 'rotation'],
+                additionalProperties: false,
+                properties: {
+                  machineId: str,
+                  x: { type: 'number' },
+                  z: { type: 'number' },
+                  rotation: { type: 'number' },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    async (req, reply) => {
+      const changes = new Map(req.body.placements.map((p) => [p.machineId, p]));
+      for (const id of changes.keys())
+        if (!machineById.has(id)) throw new SimulationError(`Unknown machine ${id}`);
+      const current = await db.factoryLayout.findMany();
+      const merged = current.map((c) => changes.get(c.machineId) ?? c);
+      const issues = validateLayout(merged);
+      if (issues.length > 0) return reply.status(422).send({ error: 'Layout is not valid', issues });
+      const defaults = new Map(MACHINES.map((m) => [m.id, m]));
+      await db.$transaction(
+        [...changes.values()].map((p) => {
+          const d = defaults.get(p.machineId)!;
+          const isCustom = d.x !== p.x || d.z !== p.z || d.rotation !== p.rotation;
+          return db.factoryLayout.update({
+            where: { machineId: p.machineId },
+            data: { x: p.x, z: p.z, rotation: p.rotation, isCustom },
+          });
+        }),
+      );
+      return applyLayout();
+    },
+  );
 }
