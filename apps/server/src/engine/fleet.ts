@@ -2001,4 +2001,13 @@ export class Fleet {
       floors,
     };
   }
+
+  /** Vehicles that wait for a lift, by building. */
+  liftQueue(buildingId: string): number {
+    return this.all.filter(
+      (v) =>
+        v.note === 'Waiting for the lift' &&
+        v.steps.some((x) => x.kind === 'lift' && x.t0 > this.clock && x.buildingId === buildingId),
+    ).length;
+  }
 }
