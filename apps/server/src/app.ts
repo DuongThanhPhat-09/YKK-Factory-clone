@@ -29,6 +29,7 @@ import {
   warehouseById,
   WAREHOUSES,
   DOOR_FAULT_IDS,
+  type DoorFault,
 } from '@twin/shared';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { existsSync } from 'node:fs';
