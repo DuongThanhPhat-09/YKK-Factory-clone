@@ -204,5 +204,6 @@ export class Playback {
   doorState(i: number): DoorState | null {
     const told = (this.queue[0]?.flow ?? this.shown)?.doors?.[i];
     if (!told) return null;
+    if (told.state === 'FAULT') return 'FAULT';
   }
 }
