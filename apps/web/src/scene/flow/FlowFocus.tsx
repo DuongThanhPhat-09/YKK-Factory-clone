@@ -29,3 +29,8 @@ interface Stroke {
   path: readonly Point3[];
   color: string;
 }
+
+/** Lines along transport paths. On an open floor, only the stretches on that floor. */
+function Strokes({ strokes, width, opacity }: { strokes: Stroke[]; width: number; opacity: number }) {
+  const floorId = useUi((s) => (s.entered ? s.floorId : null));
+}
