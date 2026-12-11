@@ -245,4 +245,6 @@ export function Exterior({ b }: { b: BuildingDef }) {
   const select = useUi((s) => s.selectBuilding);
   const enter = useUi((s) => s.enter);
   const showLabels = useUi((s) => s.showLabels);
+  // Seen from outside, material flow needs the buildings opened up.
+  const xray = useUi((s) => s.showFlow && s.entered === null);
 }
