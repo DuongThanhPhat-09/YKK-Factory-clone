@@ -37,3 +37,13 @@ const triangles = (parts: Part[]) =>
     const g = p.geometry;
     return n + (g.index ? g.index.count : g.attributes['position']!.count) / 3;
   }, 0);
+
+describe('machine models', () => {
+  it('gives every machine a model with something that moves', () => {
+    for (const m of modelled) {
+      const model = machineModel(m.type as ModelType, variantOf(m), 1);
+      expect(model.fixed.length, m.id).toBeGreaterThan(0);
+      expect(model.moving.length + model.flows.length, m.id).toBeGreaterThan(0);
+    }
+  });
+});
