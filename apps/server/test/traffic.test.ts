@@ -272,3 +272,8 @@ function watch(e: SimulationEngine, ticks: number, perMessage = 1): number {
   }
   return hits;
 }
+
+const lost = (e: SimulationEngine) =>
+  flow(e).vehicles.filter(
+    (v) => v.trip && !v.steps.some((x) => x.kind === 'work' && x.what === 'UNLOAD' && !x.done),
+  );
