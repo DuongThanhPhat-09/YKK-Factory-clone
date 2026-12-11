@@ -954,5 +954,6 @@ export class SimulationEngine {
     this.clear(`fault:${def.id}`);
     this.clear(`warn:${def.id}`);
     task.status = 'IN_PROGRESS';
+    task.startedAt = this.state.t;
   }
 }
