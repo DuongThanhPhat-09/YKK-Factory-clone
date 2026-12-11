@@ -68,3 +68,4 @@ function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
   }
   return min;
 }
+const waits = (t: Times) => t.leave.slice(0, -1).reduce((n, x, i) => n + x - t.arrive[i]!, 0);
