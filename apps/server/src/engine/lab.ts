@@ -11,3 +11,15 @@ import { SimulationEngine, SimulationError } from './engine';
 import { BUCKET_MIN, type Counters } from './state';
 
 const SERIES_STEP = 15;
+
+/**
+ * Runs the present state forward twice, with and without the scenario. Both runs share every machine's
+ * random stream, so differences come from the scenario and not from luck.
+ */
+export function compareScenario(
+  live: SimulationEngine,
+  scenarioId: string,
+  input: Record<string, unknown>,
+): ScenarioResult {
+  const def = scenarioById.get(scenarioId);
+}
