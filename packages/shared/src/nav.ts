@@ -1086,4 +1086,10 @@ export function planRefuge(
   });
   if (!path || path.length < 2) return null;
   const [x, z] = path.at(-1)!;
+  return driveLeg(
+    path.map((p) => worldOf(a.floorId, p)),
+    a,
+    { floorId: a.floorId, x, z },
+    places,
+  );
 }
