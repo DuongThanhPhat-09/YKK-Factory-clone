@@ -36,3 +36,5 @@ const FULL = 0.85;
 const SHORT = 0.9;
 /** Running at this share of capacity or more is running flat out. */
 const FLAT_OUT = 0.8;
+
+const machinesOf = new Map(DEPARTMENTS.map((d) => [d.id, MACHINES.filter((m) => m.departmentId === d.id)]));
