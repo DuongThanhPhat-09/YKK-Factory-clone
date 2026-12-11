@@ -72,4 +72,8 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     for (const i of range(3))
       b.ring('metal', '#b98a52', 0.13, 0.045, [0, 0.08 + i * 0.09, 0], [Math.PI / 2, 0, 0]);
   },
+  METAL_ELEMENTS: (b) => {
+    crate(b, '#5c5145');
+    heap(b, '#d0a35c');
+  },
 };
