@@ -197,3 +197,5 @@ describe('door leaves', () => {
         expect(a.tilt).toBeLessThanOrEqual(Math.PI / 2 + 1e-6);
       }
     }
+    // Closed, all upright one over the other; open, the lowest is level up in the track.
+    expect(sectionalPoses(0, H).every((p) => Math.abs(p.tilt) < 1e-9)).toBe(true);
