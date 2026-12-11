@@ -226,5 +226,6 @@ export class SimulationEngine {
     const dt = TICK_MIN;
     const dayBefore = Math.floor(s.t / DAY_MIN);
     s.tick++;
+    s.t = s.tick * dt;
   }
 }
