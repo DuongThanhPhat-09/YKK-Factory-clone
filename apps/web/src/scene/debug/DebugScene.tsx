@@ -150,3 +150,8 @@ function Still() {
   useEffect(() => () => geometry.dispose(), [geometry]);
   return <lineSegments geometry={geometry} material={material} frustumCulled={false} renderOrder={99} />;
 }
+
+/** Boxes round the vehicles as drawn: orange, or red where the ground check objects. */
+function Vehicles() {
+  const ref = useRef<THREE.LineSegments>(null);
+}
