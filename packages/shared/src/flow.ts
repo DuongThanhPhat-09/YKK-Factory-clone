@@ -208,3 +208,22 @@ const yieldOf = (stageId: string) => {
   const m = MACHINES.find((x) => x.stageId === stageId);
   return m ? 1 - PROFILES[m.type].defectRate : 1;
 };
+
+/** Bill of materials, derived from the recipes the engine runs. */
+export const BOM: BomLine[] = STAGES.flatMap((s) =>
+  s.recipes.flatMap((r) =>
+    r.inputs.map((i) => ({
+      id: `${s.id}:${r.output}:${i.buffer}`,
+      stageId: s.id,
+      productId: r.productId ?? bufferProduct(r.output),
+      input: bufferMaterial.get(i.buffer)!,
+      inputBuffer: i.buffer,
+      inputUnit: bufferById.get(i.buffer)!.unit,
+      perUnit: i.perUnit,
+      output: bufferMaterial.get(r.output)!,
+      outputBuffer: r.output,
+      outputUnit: bufferById.get(r.output)!.unit,
+      yield: yieldOf(s.id),
+    })),
+  ),
+);
