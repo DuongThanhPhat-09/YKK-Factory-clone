@@ -203,5 +203,6 @@ export class Playback {
   /** What a door is doing at the time shown, as its opening goes. */
   doorState(i: number): DoorState | null {
     const told = (this.queue[0]?.flow ?? this.shown)?.doors?.[i];
+    if (!told) return null;
   }
 }
