@@ -569,5 +569,9 @@ export class FlowLedger {
     for (const tr of [...this.f.transports]) this.deliver(tr.id);
     this.fleet.step(dt, this.transportPace());
     const truck = this.f.truck;
+    if (truck.left !== null) {
+      truck.left = Math.max(0, truck.left - dt);
+      if (truck.left <= EPS) truck.left = null;
+    }
   }
 }
