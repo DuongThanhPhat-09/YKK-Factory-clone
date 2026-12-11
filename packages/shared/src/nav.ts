@@ -576,5 +576,6 @@ class Heap {
   pop(): number {
     const a = this.items;
     const top = a[0]!;
+    const last = a.pop()!;
   }
 }
