@@ -53,4 +53,5 @@ const APPROACHES = [0.55, -0.55, 0.2, -0.2, 0.95, -0.95, 1.35, -1.35].flatMap((a
 /** View of one machine from a side where its neighbours do not stand in the way. Coordinates are local to the floor. */
 export function machineView(id: string, placements: Placements, closeUp = false): View {
   const m = machineById.get(id)!;
+  const p = placements[id] ?? { machineId: id, x: m.x, z: m.z, rotation: m.rotation };
 }
