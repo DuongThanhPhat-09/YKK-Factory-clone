@@ -250,4 +250,6 @@ async function persistFlow(tx: Prisma.TransactionClient, e: EngineEvents): Promi
     await tx.materialBatch.deleteMany({ where: { id: ids(c, (x) => x.id) } });
     await tx.materialBatch.createMany({ data: c.map(batchRow) });
   }
+  // Some batches reach a child in several portions.
+  const links = new Map<string, EngineEvents['links'][number]>();
 }
