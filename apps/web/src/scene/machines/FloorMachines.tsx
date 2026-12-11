@@ -69,4 +69,13 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     scene.markers.place(placements);
   }, [scene, placements]);
   useLayoutEffect(() => scene.markers.setHighlight(departmentId), [scene, departmentId]);
+
+  useFrame(({ camera, clock }, rawDt) => {
+    const dt = Math.min(rawDt, 0.1);
+    frustum.setFromProjectionMatrix(
+      projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+    );
+    for (const b of scene.batches) b.update(dt, frustum, scene.root.matrixWorld);
+    scene.markers.update(clock.elapsedTime);
+  });
 }
