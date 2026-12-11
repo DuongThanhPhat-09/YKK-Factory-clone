@@ -84,3 +84,11 @@ interface Row {
   good: number;
   energy: number;
 }
+
+const oeeInput = (r: Row) => ({
+  plannedMin: r.planned,
+  operatingMin: r.operating,
+  idealCycleMin: 1 / machineById.get(r.machineId)!.idealRate,
+  totalCount: r.total,
+  goodCount: r.good,
+});
