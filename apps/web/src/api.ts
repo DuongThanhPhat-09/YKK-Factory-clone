@@ -43,3 +43,16 @@ export interface Toast {
 }
 
 let nextToast = 1;
+export const useToasts = create<{
+  list: Toast[];
+  push: (t: Omit<Toast, 'id'>) => void;
+  dismiss: (id: number) => void;
+}>((set, get) => ({
+  list: [],
+  push: (t) => {
+    const id = nextToast++;
+    set((s) => ({ list: [...s.list, { ...t, id }].slice(-3) }));
+    setTimeout(() => get().dismiss(id), t.kind === 'critical' ? 9000 : 4500);
+  },
+  dismiss: (id) => set((s) => ({ list: s.list.filter((x) => x.id !== id) })),
+}));
