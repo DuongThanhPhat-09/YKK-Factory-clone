@@ -142,6 +142,8 @@ function motorHousing(b: Builder, d: DoorDef): void {
     const box = rollingHousing(H);
     b.body('#59636f', [box.size, box.size, W + 0.5], [box.x, box.y, 0], 0.08);
     b.motor(cx, cy, W / 2 + 0.45, 'z', 0.6);
+    return;
+  }
     for (const x of [0.32, -0.42]) {
       b.box('dark', '#1b2129', [0.08, 0.12, 0.06], [x, BASE + 0.35, z - s * 0.14]);
       b.box(
