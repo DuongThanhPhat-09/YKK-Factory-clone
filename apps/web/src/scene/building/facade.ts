@@ -209,8 +209,8 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
 
     DOCKS[b.id]!.forEach((x, n) => {
       const z = hd;
-      k.box('paint', '#39424d', [4.0, 4.3, 0.2], [x, 2.15, z + 0.06]);
-      // The last dock is the shipping door, which is open.
+      // One dock is the automatic shipping door (see Doors), which vehicles drive through: its opening is a real one,
+      // with its own frame. The others are truck docks with closed doors.
       const open = DOORS.some(
         (q) => q.side === 'south' && q.buildingId === b.id && Math.abs(q.x - b.position[0] - x) < 1,
       );
