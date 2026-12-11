@@ -37,3 +37,11 @@ const roll = (b: Builder, color: string, x: number, flange?: string) => {
   b.cyl('dark', '#a08a66', r * 0.3, 0.3, [x, 0.19, 0], 'z', 8);
   if (flange) for (const z of [-0.14, 0.14]) b.cyl('metal', flange, 0.128, 0.015, [x, 0.19, z], 'z', 16);
 };
+const rolls = (b: Builder, crateColor: string, color: string, flange?: string) => {
+  crate(b, crateColor, 0.2);
+  // Corner posts carry the crate above.
+  for (const x of [-1, 1])
+    for (const z of [-1, 1])
+      b.box('dark', '#39424d', [0.03, H, 0.03], [x * (L / 2 - 0.02), H / 2, z * (W / 2 - 0.02)]);
+  for (const x of [-0.125, 0.125]) roll(b, color, x, flange);
+};
