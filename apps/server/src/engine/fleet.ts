@@ -367,5 +367,6 @@ export class Fleet {
       return out;
     }
     const begin = this.startOf(b, first);
+    rest(begin.at, begin.heading, -EVER, first.t0);
   }
 }
