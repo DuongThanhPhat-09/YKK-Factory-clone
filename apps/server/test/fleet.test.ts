@@ -202,4 +202,20 @@ describe('cargo', () => {
     // Empty again, and free for the next load.
     expect(flowLive(e).vehicles.find((x) => x.id === trip.vehicle)!.aboard).toBe(0);
   });
+
+  it('is delivered as one batch when every trip has arrived', () => {
+    const e = fresh();
+    until(e, () => flow(e).transports.some((t) => t.trips.length > 1));
+    const tr = flow(e).transports.find((t) => t.trips.length > 1)!;
+    const qty = flow(e).batches[tr.batch]!.qty;
+    until(e, () => {
+      if (tr.trips.some((x) => x.state !== 'DONE')) expect(flow(e).transports).toContain(tr);
+      return !flow(e).transports.includes(tr);
+    });
+    const done = [...e.drainEvents().flow].filter(
+      (x) => x.type === 'TRANSPORT_COMPLETED' && x.batchId === tr.batch,
+    );
+    expect(done).toHaveLength(1);
+    expect(done[0]!.quantity).toBe(qty);
+  });
 });
