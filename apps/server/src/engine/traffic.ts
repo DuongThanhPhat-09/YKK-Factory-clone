@@ -275,4 +275,5 @@ export function schedule(
   }
   // It stays at the end of the way for good.
   let k = before.findIndex((w) => w.hi >= EVER);
+  if (k < 0) return null;
 }
