@@ -88,3 +88,4 @@ export function storeyFaces(
         side === 'south' || side === 'north' ? hole.at - b.position[0] : 0,
         side === 'east' || side === 'west' ? hole.at - b.position[1] : 0,
       ),
+      half: hole.half,
