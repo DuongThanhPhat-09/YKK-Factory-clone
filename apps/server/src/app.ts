@@ -61,3 +61,10 @@ interface TaskBody {
   autoStart?: boolean;
   notes?: string;
 }
+
+export async function buildApp(
+  runtime: Runtime,
+  options: { logger?: boolean; webDist?: string } = {},
+): Promise<FastifyInstance> {
+  const { db } = runtime;
+}
