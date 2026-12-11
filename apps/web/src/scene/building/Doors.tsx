@@ -27,3 +27,5 @@ import { noRaycast, Parts } from '../Parts';
  */
 const W = DOOR_WIDTH;
 const BASE = FLOOR_Y;
+/** Inside face of the wall, where the leaves run. */
+const FACE = -0.34;
