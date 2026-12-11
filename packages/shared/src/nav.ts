@@ -223,3 +223,7 @@ const bench = (x: number, z: number): Obstacle => ({
   name: 'Workbench',
   rect: { x0: x - 1.15, z0: z - 0.5, x1: x + 1.15, z1: z + 1.1 },
 });
+const tank = (x: number, z: number, r: number): Obstacle => ({
+  name: 'Tank',
+  rect: { x0: x - r - 0.1, z0: z - r - 0.1, x1: x + r + 0.1, z1: z + r + 0.75 },
+});
