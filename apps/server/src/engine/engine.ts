@@ -981,4 +981,18 @@ export class SimulationEngine {
     if (!task) throw new SimulationError('Maintenance task is not open', 404);
     return task;
   }
+
+  private updateTasks(): void {
+    for (const task of Object.values(this.state.tasks)) {
+      const st = this.machine(task.machineId).status;
+      if (
+        task.status === 'SCHEDULED' &&
+        task.autoStart &&
+        task.dueMinute <= this.state.t &&
+        st !== 'MAINTENANCE'
+      ) {
+        this.startTask(task.id);
+      }
+    }
+  }
 }
