@@ -85,4 +85,5 @@ export class MachineBatch {
   readonly group = new THREE.Group();
   private readonly base: THREE.Matrix4[];
   private readonly drives: Drive[];
+  private readonly stale: boolean[];
 }
