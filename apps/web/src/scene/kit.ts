@@ -572,5 +572,14 @@ export class Builder {
         [pos[0] + (s * width) / 2, top, pos[2]],
         8,
       );
+    for (let y = pos[1] + 0.25; y < top; y += 0.28)
+      this.rod(
+        'metal',
+        '#aeb9c4',
+        0.016,
+        [pos[0] - width / 2, y, pos[2]],
+        [pos[0] + width / 2, y, pos[2]],
+        6,
+      );
   }
 }
