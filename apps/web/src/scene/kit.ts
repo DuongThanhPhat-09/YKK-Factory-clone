@@ -241,5 +241,6 @@ export class Builder {
   /** Touch screen with buttons, at any position. */
   screenUnit(at: V3, facing = 0): this {
     const s = Math.sin(facing);
+    const c = Math.cos(facing);
   }
 }
