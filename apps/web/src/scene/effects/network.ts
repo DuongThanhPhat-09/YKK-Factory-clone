@@ -182,4 +182,27 @@ export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
     const list = ports.get(dept)!;
     return round(departmentPoint(dept)[0] + (list.indexOf(port) - (list.length - 1) / 2) * 1.6);
   };
+
+  const hops = [...raw].map(([key, h]): NetworkHop => {
+    const [, ay, az] = departmentPoint(h.from);
+    const [, by, bz] = departmentPoint(h.to);
+    const ax = portX(h.from, outPort(key, h));
+    const bx = portX(h.to, `in:${key}`);
+    const z = LANE.z + sideOf(h.from);
+    const start: Point = [ax, ay + ABOVE, az];
+    const end: Point = [bx, by + ABOVE, bz];
+    const down = toGround(h.from, start, crosses(h) ? GROUND : by + ABOVE);
+    const up = crosses(h) ? toGround(h.to, end, GROUND).reverse() : [end];
+    const a = down.at(-1)!;
+    const b = up[0]!;
+    const middle: Point[] = crosses(h)
+      ? [
+          [a[0], GROUND, z],
+          [b[0], GROUND, z],
+        ]
+      : [[b[0], b[1], a[2]]];
+    const path = [...down, ...middle, ...up].filter((p, i, all) => i === 0 || !same(p, all[i - 1]!));
+    const length = path.slice(1).reduce((n, p, i) => n + dist(p, path[i]!), 0);
+    return { key, from: h.from, to: h.to, material: h.material, products: [...h.products], path, length };
+  });
 }
