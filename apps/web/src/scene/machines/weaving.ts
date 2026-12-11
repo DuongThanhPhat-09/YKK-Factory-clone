@@ -19,6 +19,7 @@ const FLANGE = '#4f7f9a';
  */
 export const PICK_HZ = 3;
 export const SHED_HZ = PICK_HZ / 2;
+export const REED_PHASE = PI / 2;
 /** Narrow-tape loom: warp beams at the back, heddles and reed in the middle, take-up and reels in front. */
 export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
