@@ -64,3 +64,35 @@ const advance = async (minutes: number) => {
   runtime.engine.runFor(minutes);
   await runtime.commit();
 };
+
+describe('read endpoints', () => {
+  it.each([
+    '/api/health',
+    '/api/factory',
+    '/api/buildings',
+    '/api/floors',
+    '/api/departments',
+    '/api/lines',
+    '/api/machines',
+    '/api/oee',
+    '/api/insights',
+    '/api/alarms',
+    '/api/maintenance',
+    '/api/inventory',
+    '/api/inventory/movements',
+    '/api/warehouses',
+    '/api/routes',
+    '/api/layout',
+    '/api/simulation',
+    '/api/scenarios',
+    '/api/scenarios/runs',
+    '/api/flow',
+    '/api/flow/history?range=240',
+    '/api/flow/events',
+    '/api/flow/jobs?machineId=WVG-01',
+    '/api/batches',
+    '/api/materials',
+  ])('%s', async (path) => {
+    expect(await call('GET', path)).toBeTruthy();
+  });
+});
