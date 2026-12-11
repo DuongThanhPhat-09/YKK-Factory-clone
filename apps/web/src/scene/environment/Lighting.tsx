@@ -43,4 +43,5 @@ export function Lighting() {
   const target = useMemo(() => new THREE.Object3D(), []);
   const inside = entered !== null;
   const setup = setupFor(preset, inside);
+  const wanted = useRef<LightSetup>(setup);
 }
