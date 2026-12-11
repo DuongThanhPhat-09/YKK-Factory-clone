@@ -51,3 +51,15 @@ export interface Network {
   hops: NetworkHop[];
   segments: Segment[];
 }
+
+/** What a department passes on. Storage passes on whatever the step names. */
+const OUTPUT: Record<string, string> = {
+  WVG: 'Woven tape',
+  DYE: 'Dyed tape',
+  SLD: 'Sliders',
+  COL1: 'Coil chain',
+  COL2: 'Coil chain',
+  VIS: 'Vislon chain',
+  MET: 'Metal chain',
+  PCK: 'Packed zippers',
+};
