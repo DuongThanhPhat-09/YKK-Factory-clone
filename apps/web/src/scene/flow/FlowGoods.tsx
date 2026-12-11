@@ -354,3 +354,5 @@ function putCargo(
     } else field.container(c.material, c.batchId, c.product, child);
   }
 }
+
+const floorIdOf = (id: string | null) => (id ? (machineById.get(id)?.floorId ?? null) : null);
