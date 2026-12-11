@@ -130,4 +130,5 @@ export class Playback {
   /** The state everything on screen started from. */
   shown: FlowLive | null = null;
   private queue: Part[] = [];
+  private at = 0;
 }
