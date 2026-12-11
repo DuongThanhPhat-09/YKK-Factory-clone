@@ -425,5 +425,6 @@ export class SimulationEngine {
         }
       }
     }
+    rt.arrivals = rt.arrivals.filter((a) => a.pallets > 0);
   }
 }
