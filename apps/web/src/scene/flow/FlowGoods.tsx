@@ -145,4 +145,5 @@ class GoodsField {
   private goods = new Map<GoodsKind, Pool>();
   private bodies = new Map<VehicleType, Pool>();
   private wheels = new Map<VehicleType, Pool>();
+  private marks: THREE.InstancedMesh;
 }
