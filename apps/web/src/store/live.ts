@@ -97,5 +97,6 @@ export function connectLive(): () => void {
   const open = () => {
     const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
     const ws = new WebSocket(`${scheme}://${location.host}/ws`);
+    socket = ws;
   };
 }
