@@ -362,5 +362,6 @@ export class FlowLedger {
   startJob(def: MachineDef, stage: StageDef): JobRt | null {
     let pick = -1;
     let qty = 0;
+    let lag = Infinity;
   }
 }
