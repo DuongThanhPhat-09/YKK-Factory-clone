@@ -214,3 +214,7 @@ export interface Obstacle {
   name: string;
   rect: Rect;
 }
+const at = (name: string, x: number, z: number, hx: number, hz: number): Obstacle => ({
+  name,
+  rect: { x0: x - hx, z0: z - hz, x1: x + hx, z1: z + hz },
+});
