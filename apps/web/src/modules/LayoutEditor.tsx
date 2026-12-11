@@ -36,4 +36,5 @@ export default function LayoutEditor() {
 
   const floor = FLOORS.find((f) => f.id === floorId)!;
   const b = buildingById.get(floor.buildingId)!;
+  const all = useMemo(() => ({ ...saved, ...edits }), [saved, edits]);
 }
