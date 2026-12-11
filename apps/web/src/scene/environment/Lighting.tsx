@@ -44,4 +44,5 @@ export function Lighting() {
   const inside = entered !== null;
   const setup = setupFor(preset, inside);
   const wanted = useRef<LightSetup>(setup);
+  wanted.current = setup;
 }
