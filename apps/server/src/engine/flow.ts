@@ -640,4 +640,18 @@ export class FlowLedger {
     }
     return qty;
   }
+
+  // ---------------------------------------------------------------- warehouses
+
+  /** A raw material pallet arrives from the supplier. */
+  receive(machineId: string, item: WarehouseItemDef): void {
+    const batch = this.create({
+      ...this.itemKind(item),
+      qty: item.palletQty,
+      status: 'WAITING',
+      at: machineId,
+    });
+    (this.f.dock[item.id] ??= []).push(batch.id);
+    this.log('MATERIAL_RECEIVED', { machineId, batch, note: item.name });
+  }
 }
