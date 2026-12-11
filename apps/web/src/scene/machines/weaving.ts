@@ -254,7 +254,7 @@ export function loom(): MachineModel {
         },
       ),
       // collection reels
-      moving([0, 0.58, 1.34], { kind: 'spin', axis: 'x', speed: 1.5 }, (b) => {
+      moving([0, 0.58, 1.34], { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED, 0.225) }, (b) => {
         b.cyl('metal', IRON, 0.045, 3.85, [0, 0, 0], 'x', 12);
         for (const x of lanes) b.reel(TAPE, 0.225, 0.26, [x, 0, 0], 'x', FLANGE);
       }),
