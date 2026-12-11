@@ -100,3 +100,5 @@ export function showIn3d(b: BatchDto): void {
       : b.machineId;
   useUi.getState().showBatch(b.id, at);
 }
+
+const select = 'field py-1 text-xs';
