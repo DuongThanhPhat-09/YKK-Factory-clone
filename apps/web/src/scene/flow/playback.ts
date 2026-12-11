@@ -19,3 +19,4 @@ const BEHIND_S = 0.45;
  * a vehicle is never shown going much faster than it does.
  */
 export const FASTEST = 1.05;
+const SLOWEST = 0.9;
