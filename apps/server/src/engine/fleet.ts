@@ -293,4 +293,7 @@ export class Fleet {
   private transport(v: VehicleRt): TransportRt {
     return this.s.flow.transports.find((t) => t.id === v.trip!.tr)!;
   }
+  private trip(v: VehicleRt): TripRt {
+    return this.transport(v).trips[v.trip!.n]!;
+  }
 }
