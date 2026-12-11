@@ -97,4 +97,5 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
     d.work -= 1;
     d.target -= 1;
   }
+  return true;
 }
