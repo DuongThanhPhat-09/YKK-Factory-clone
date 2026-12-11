@@ -41,6 +41,7 @@ import {
   sensorsAt,
   DOORS,
   clears,
+  DOOR_FAULTS,
 } from '@twin/shared';
 import type { FlowLedger } from './flow';
 import type { DoorRt, EngineState, Goal, LiftRt, StepRt, TransportRt, TripRt, VehicleRt } from './state';
