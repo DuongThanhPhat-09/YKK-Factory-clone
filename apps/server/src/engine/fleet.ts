@@ -1470,5 +1470,6 @@ export class Fleet {
       if (!v || u.waited > v.waited) v = u;
     }
     const due = v && this.due(v, 'UNLOAD');
+    if (!v || !due) return;
   }
 }
