@@ -45,3 +45,4 @@ export const simRunning = (): boolean => {
   const s = useLive.getState();
   return s.connection === 'open' && (s.live?.running ?? false);
 };
+export const simSpeed = (): number => useLive.getState().live?.speed ?? 1;
