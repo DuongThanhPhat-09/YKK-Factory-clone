@@ -373,4 +373,20 @@ function Cars() {
           if (r() > 0.35) out.push([x0 + 1.55 + i * 3.1, z, colors[Math.floor(r() * colors.length)]!]);
     return out;
   }, []);
+  useEffect(() => {
+    const o = new THREE.Object3D();
+    const c = new THREE.Color();
+    cars.forEach(([x, z, color], i) => {
+      o.position.set(x, 0.65, z);
+      o.updateMatrix();
+      body.current!.setMatrixAt(i, o.matrix);
+      body.current!.setColorAt(i, c.set(color));
+      o.position.set(x, 1.25, z + 0.2);
+      o.updateMatrix();
+      cabin.current!.setMatrixAt(i, o.matrix);
+    });
+    body.current!.instanceMatrix.needsUpdate = true;
+    cabin.current!.instanceMatrix.needsUpdate = true;
+    if (body.current!.instanceColor) body.current!.instanceColor.needsUpdate = true;
+  }, [cars]);
 }
