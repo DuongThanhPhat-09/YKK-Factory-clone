@@ -100,5 +100,6 @@ export class SimulationEngine {
     if (adopt) state.flow = newFlow();
     this.flow = new FlowLedger(state, () => this.events, record);
     if (adopt) this.flow.adoptStock();
+    this.flow.adoptTransports();
   }
 }
