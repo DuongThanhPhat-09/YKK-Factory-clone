@@ -182,3 +182,11 @@ function productionBalance(
     inputs,
   });
 }
+
+function warehouseBalance(
+  e: SimulationEngine,
+  w: (typeof WAREHOUSES)[number],
+  deps: ReadonlyMap<string, DependencyLive>,
+): BalanceLive {
+  const rt = e.state.warehouses[w.id]!;
+}
