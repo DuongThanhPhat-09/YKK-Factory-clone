@@ -301,4 +301,23 @@ describe('status', () => {
 
 describe('3D toolbar', () => {
   const bar = () => host.querySelector('[role=toolbar]')!;
+
+  it('has an icon, a name and a tooltip for each control', () => {
+    expect(buttons(bar()).map(nameOf)).toEqual([
+      'Reset camera',
+      'Top view',
+      'Isometric view',
+      'Floor',
+      'Building cutaway',
+      'Material flow',
+      'Bottlenecks',
+      'Labels',
+      'Lighting',
+      'Graphics quality',
+    ]);
+    for (const b of buttons(bar())) {
+      expect(b.querySelector('svg'), nameOf(b)).not.toBeNull();
+      expect(b.parentElement!.querySelector('.tip')!.textContent).toBe(nameOf(b));
+    }
+  });
 });
