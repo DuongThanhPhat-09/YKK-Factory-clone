@@ -215,3 +215,7 @@ describe('timetables', () => {
     }
   });
 });
+
+// ------------------------------------------------------------------ the fleet
+
+let warm: SimulationEngine;
