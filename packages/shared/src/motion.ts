@@ -200,6 +200,7 @@ export function liftDrive(t: number, time: number, length: number): number {
 /** Top speed driving on or off the lift, metres a minute. */
 export function liftTopSpeed(path: readonly Point3[]): number {
   const p = liftPhases(path);
+  const a = Math.min(LIFT_ACCEL_MIN, p.board / 2);
  * platform above, the gate above.
  */
 export function liftRide(
