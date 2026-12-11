@@ -189,4 +189,19 @@ export async function buildApp(
       return door;
     },
   );
+
+  // ------------------------------------------------------------ analytics
+  app.get<{ Querystring: { type?: string; id?: string; range?: number } }>(
+    '/api/analytics',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: { type: str, id: str, range: { type: 'number', minimum: 30, maximum: 2880 } },
+        },
+      },
+    },
+    async (req) =>
+      analytics(runtime, db, req.query.type ?? 'site', req.query.id ?? 'site', req.query.range ?? 240),
+  );
 }
