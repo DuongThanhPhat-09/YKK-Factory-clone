@@ -32,4 +32,13 @@ class Lines {
     this.c.set(color);
     for (let i = 0; i < 2; i++) this.col.push(this.c.r, this.c.g, this.c.b);
   }
+  cross(p: V3, r: number, color: string): void {
+    for (const k of [0, 1, 2] as const) {
+      const a: V3 = [...p];
+      const b: V3 = [...p];
+      a[k] -= r;
+      b[k] += r;
+      this.seg(a, b, color);
+    }
+  }
 }
