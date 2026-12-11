@@ -97,3 +97,5 @@ export const DOOR_FAULTS: Record<
     label: string;
     /** STOP: the leaves stay where they are. OPEN: they go to fully open and stay there (fail safe). */
     leaves: 'STOP' | 'OPEN';
+    note: string;
+  }
