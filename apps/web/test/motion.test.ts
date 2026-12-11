@@ -67,4 +67,13 @@ describe('press cycle', () => {
     for (let i = 1; i < steps.length; i++)
       expect(Math.abs(pressStroke(steps[i]!) - pressStroke(steps[i - 1]!))).toBeLessThan(0.02);
   });
+
+  it('goes down, then up: one stroke per cycle', () => {
+    const v = steps.map(pressStroke);
+    const top = v.lastIndexOf(1);
+    for (let i = 1; i < v.length; i++) {
+      if (i <= top) expect(v[i]!).toBeGreaterThanOrEqual(v[i - 1]!);
+      else expect(v[i]!).toBeLessThanOrEqual(v[i - 1]!);
+    }
+  });
 });
