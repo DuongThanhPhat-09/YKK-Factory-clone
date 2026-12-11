@@ -260,4 +260,21 @@ describe('production jobs', () => {
     }
     expect(used.size).toBeGreaterThan(100);
   });
+
+  it('do not start without inputs, and say what is missing', () => {
+    const e = steady();
+    const yarn = () => e.state.buffers['yarn-ready']!;
+    e.failMachine('YRN-01');
+    for (let i = 0; i < 400 && yarn() > 1.4; i++) e.step();
+    e.runFor(12);
+    const loom = e.machine('WVG-01');
+    expect(loom.status).toBe('IDLE');
+    expect(loom.reason).toContain('Prepared yarn');
+    expect(flow(e).jobs['WVG-01']).toBeUndefined();
+    const made = loom.tot.total;
+    e.runFor(10);
+    expect(loom.tot.total).toBe(made);
+    expect(flowLive(e).machines['WVG-01']!.state).toBe('WAITING_FOR_MATERIAL');
+    expect(yarn()).toBeGreaterThanOrEqual(0);
+  });
 });
