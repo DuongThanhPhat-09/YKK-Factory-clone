@@ -135,5 +135,18 @@ export class StatusMarkers {
     const fault = 1.1 + 0.6 * Math.sin(time * 5);
     let matrices = false;
     let colors = false;
+    for (let i = 0; i < this.items.length; i++) {
+      const { def } = this.items[i]!;
+      const status = statusOf(def.id);
+      if (this.shown[i] !== status) {
+        this.shown[i] = status;
+        this.show(i, status);
+        matrices = colors = true;
+      }
+      if (status === 'FAULT') {
+        this.lenses.setColorAt(i, c.copy(COLORS.FAULT).multiplyScalar(fault));
+        colors = true;
+      }
+    }
   }
 }
