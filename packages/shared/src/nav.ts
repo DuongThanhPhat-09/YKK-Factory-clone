@@ -774,4 +774,5 @@ function tidy(path: Point2[]): Point2[] {
     }
     out.push(p);
   }
+  return out;
 }
