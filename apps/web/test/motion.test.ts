@@ -363,4 +363,9 @@ describe('cycle and job on the server', () => {
 
 describe('storage crane', () => {
   const w = WAREHOUSES[0]!;
+  const moves: CraneMove[] = [0, 5, slotCount(w) - 1].flatMap((slot) =>
+    [true, false].flatMap((inbound) =>
+      [null, 3].map((start) => ({ slot, inbound, start, itemId: w.items[0]!.id })),
+    ),
+  );
 });
