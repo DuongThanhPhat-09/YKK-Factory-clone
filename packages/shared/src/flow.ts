@@ -630,3 +630,24 @@ export interface BottleneckLive {
   downstream: string[];
   evidence: string;
 }
+
+export interface FlowStats {
+  /** Raw material in storage and at the lines, kg. */
+  rawKg: number;
+  /** Batches between raw material and finished goods. */
+  wipBatches: number;
+  /** Finished zippers in the shipping warehouse, pcs. */
+  finishedPcs: number;
+  activeTransfers: number;
+  processing: number;
+  waiting: number;
+  stored: number;
+  blockedMachines: number;
+  shortages: number;
+  /** Packed zippers per minute over the last 15 minutes. */
+  throughput: number;
+  /** Mean age of the material in recently stored pallets, minutes. null until some are stored. */
+  leadTimeMin: number | null;
+  /** Share rejected at inspection over the last 60 minutes. */
+  rejectRate: number;
+}
