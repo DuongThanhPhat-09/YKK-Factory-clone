@@ -244,4 +244,36 @@ function Storage({ w }: { w: WarehouseDef }) {
     l.instanceMatrix.needsUpdate = true;
     p.instanceMatrix.needsUpdate = true;
   });
+
+  return (
+    <>
+      <instancedMesh
+        ref={pallets}
+        args={[palletGeometry, MATERIALS.fabric, n + 1]}
+        frustumCulled={false}
+        receiveShadow
+        raycast={noRaycast}
+      />
+      <instancedMesh
+        ref={loads}
+        args={[loadGeometry, loadMaterial, n + 1]}
+        frustumCulled={false}
+        castShadow
+        receiveShadow
+        raycast={noRaycast}
+      />
+      <group ref={mast} userData={{ crane: w.machineId }}>
+        <Parts parts={parts.mast} />
+        <group ref={carriage}>
+          <Parts parts={parts.carriage} />
+          <group ref={stage}>
+            <Parts parts={parts.stage} />
+          </group>
+          <group ref={blades}>
+            <Parts parts={parts.blades} />
+          </group>
+        </group>
+      </group>
+    </>
+  );
 }
