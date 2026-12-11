@@ -657,5 +657,12 @@ export class Fleet {
     const rides = this.rides(id).filter((r) => r.v !== v);
     const on = rides.some((r) => r.step.t0 <= this.clock);
     const empty = on ? 0 : (LIFT_MIN * Math.abs(lift.y - y0)) / rise;
+    return [
+      [-EVER, Math.max(now, this.clock + empty)],
+      ...rides.map(({ step: { t0, t1, path } }): [number, number] => [
+        t0 - LIFT_TOTAL_MIN - (Math.abs(path[0]![1] - y1) > 0.1 ? LIFT_MIN : 0),
+        t1 + (Math.abs(path[4]![1] - y0) > 0.1 ? LIFT_MIN : 0),
+      ]),
+    ];
   }
 }
