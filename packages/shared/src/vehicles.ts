@@ -118,3 +118,5 @@ const PREFIX: Record<VehicleType, string> = { CART: 'CART', TUGGER: 'SHTL', FORK
 
 /** Width of a parking bay. */
 export const BAY_PITCH = { CART: 1.9, OTHER: 2.4 } as const;
+
+const numbers: Record<string, number> = {};
