@@ -111,4 +111,8 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
         b.box('dark', '#39424d', [0.06, DECK_Y - 0.04, 0.06], [x, (DECK_Y - 0.04) / 2, z]);
     b.box('paint', '#dba91b', [STAND.width - 0.02, 0.05, 0.012], [0, DECK_Y - 0.03, STAND.depth / 2]);
   },
+  PALLET: (b) => {
+    b.box('paint', '#8a6a44', [1.16, 0.04, 0.9], [0, 0.12, 0]);
+    for (const z of [-0.39, 0, 0.39]) b.box('paint', '#6f5535', [1.14, 0.1, 0.1], [0, 0.05, z]);
+  },
 };
