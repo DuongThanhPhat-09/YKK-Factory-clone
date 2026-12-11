@@ -1,4 +1,5 @@
 import { arcZ, range, type V3 } from '../kit';
+import { WEB_SPEED } from '../materials/surfaces';
 import { build, DARK, IRON, type MachineModel, moving, PAINT, PI, STEEL } from './types';
 
 /*
