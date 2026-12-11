@@ -1818,4 +1818,14 @@ export class Fleet {
     this.lastSample = now;
     this.samples++;
   }
+
+  /** Starts the pieces over, with what everybody is doing at a time. */
+  private begin(at: number): void {
+    this.windowFrom = at;
+    this.doors.forEach((door, d) => this.doorTrail.set(d, [round4(at), round3(door.open)]));
+    for (const v of this.all) {
+      this.pieces.set(v.id, [{ from: at, step: this.current(v), at: v.pos, heading: v.heading }]);
+      if (v.trip) this.note(v, at);
+    }
+  }
 }
