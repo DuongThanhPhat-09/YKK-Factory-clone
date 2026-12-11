@@ -31,3 +31,9 @@ const RETAIN_MIN = 2 * 1440;
 /** Jobs, transports and flow events are many, so they are kept for a shorter time. */
 export const FLOW_RETAIN_MIN = 480;
 const CHUNK = 400;
+
+function chunks<T>(list: T[]): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < list.length; i += CHUNK) out.push(list.slice(i, i + CHUNK));
+  return out;
+}
