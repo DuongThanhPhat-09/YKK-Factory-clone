@@ -450,5 +450,12 @@ export class Builder {
   /** Yellow/black caution strip. */
   hazard(size: V3, pos: V3): this {
     const n = Math.max(3, Math.round(size[0] / (this.lod === 0 ? 0.4 : 0.16)));
+    for (const i of range(n))
+      this.box(
+        'paint',
+        i % 2 ? '#1c2026' : '#dba91b',
+        [size[0] / n, size[1], size[2]],
+        [pos[0] - size[0] / 2 + (size[0] * (i + 0.5)) / n, pos[1], pos[2]],
+      );
   }
 }
