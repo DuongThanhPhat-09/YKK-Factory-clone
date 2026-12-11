@@ -134,4 +134,9 @@ export class Playback {
   private latest: FlowLive | null = null;
   /** How much faster than the simulation it played last, for those who want to know. */
   rate = 1;
+
+  /** The message being played. */
+  get playing(): FlowLive | null {
+    return this.queue[0]?.flow ?? this.shown;
+  }
 }
