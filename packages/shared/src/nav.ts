@@ -1105,4 +1105,5 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
   const legs: RouteLeg[] = [];
   let line: Point2[] = [];
   let cur: Place = a;
+  let start: Place = a;
 }
