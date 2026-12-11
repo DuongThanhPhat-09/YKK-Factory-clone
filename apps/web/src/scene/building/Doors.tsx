@@ -45,4 +45,5 @@ const LIGHT: Record<DoorState, { color: string; blink: boolean } | null> = {
 /** What does not move: frame, rails, motor, control box, sensors, barriers and floor markings. */
 function frameParts(d: DoorDef): Part[] {
   const b = new Builder();
+  const H = d.height;
 }
