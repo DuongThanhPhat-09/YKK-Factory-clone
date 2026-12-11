@@ -215,3 +215,5 @@ describe('door clearance', () => {
         was = c;
       }
       expect(Math.min(doorClearance(d, 0).width, doorClearance(d, 0).height)).toBe(0);
+      for (const type of VEHICLE_TYPE_IDS) {
+        expect(clears(d, 1, type), `${d.id} ${type}`).toBe(true);
