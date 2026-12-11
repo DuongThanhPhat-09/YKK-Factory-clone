@@ -28,7 +28,7 @@ Invented so that the factory could be drawn and simulated.
 
 - Building sizes, spacing, appearance and colours. Factory 1 is drawn as 56 x 38 m, Factory 2 as 48 x 38 m and Factory 3 as 60 x 40 m.
 - The covered lanes, shutter doors and ramps between buildings, and how goods move between them.
-- Every automatic door: where it is, its kind (sliding, rolling shutter or sectional), its size, and how long it takes to open, to close and to stay open. How it reacts to vehicles, and that a simulated fault stops it where it is, are invented as well. No real door, sensor or controller is represented, and the door card sends nothing to any equipment.
+- Every automatic door: where it is, its kind (sliding, rolling shutter or sectional), its size, and how long it takes to open, to close and to stay open. How it reacts to vehicles, its safety sensors, the four simulated faults (motor, power, jammed, sensor) and the safety interlock are invented as well. No real door, sensor or controller is represented, and the door card sends nothing to any equipment.
 - Roads, parking, gates, trees, tanks, rooftop equipment, solar panels and loading docks.
 - Everything inside the buildings apart from which departments are there: structure, windows, pipes, cable trays, electrical cabinets, safety equipment, signs, floor markings and furniture. None of it shows where real safety equipment or exits are.
 
