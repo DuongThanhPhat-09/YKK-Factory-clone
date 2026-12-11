@@ -523,5 +523,102 @@ export class Fleet {
       heading = to;
       push(minutes, { areas: [here()] });
     };
+
+    for (const task of tasks) {
+      if (task.kind !== 'go') {
+        const [p, h, goal] = [at, heading, task.goal];
+        const i = push(task.kind === 'stay' ? task.min : HANDLING_MIN, { areas: [here()] });
+        const what = task.kind === 'stay' ? ('STAY' as const) : task.what;
+        const tr = task.kind === 'work' ? task.tr : undefined;
+        make.push(({ arrive, leave }) => [
+          { kind: 'work', what, tr, at: p, heading: h, t0: leave[i - 1]!, t1: arrive[i]!, goal },
+        ]);
+        continue;
+      }
+      const route = planRoute(place, task.to, this.s.layout, {
+        heading,
+        avoid: goal && goal !== task.goal ? undefined : avoid,
+        closed: this.closedDoors(),
+      });
+      for (const leg of route.legs) {
+        const goal = task.goal;
+        if (leg.kind === 'lift') {
+          const on = LIFT_BOARD_MIN + LIFT_DOOR_MIN;
+          const id = leg.lift!.buildingId;
+          const [y0, y1] = [leg.path[0]![1], leg.path[4]![1]];
+          turn(Math.atan2(leg.path[1]![2] - leg.path[0]![2], leg.path[1]![0] - leg.path[0]![0]), goal);
+          poses.at(-1)!.areas = [{ ...here(), after: on }];
+          const i = push(0, {
+            areas: [
+              ...this.liftWay(b, leg.path, 'BOARD').map((a) => ({ ...a, before: 0, after: on })),
+              ...this.liftWay(b, leg.path, 'LEAVE').map((a) => ({
+                ...a,
+                before: -(LIFT_TOTAL_MIN - on),
+                after: LIFT_TOTAL_MIN,
+              })),
+            ],
+            pass: true,
+            closed: this.liftTaken(v, id, y0, y1, start.time),
+          });
+          const h = heading;
+          make.push(({ leave }) => [
+            {
+              kind: 'lift',
+              buildingId: id,
+              path: leg.path,
+              heading: h,
+              t0: leave[i]!,
+              t1: leave[i]! + LIFT_TOTAL_MIN,
+              goal,
+            },
+          ]);
+          at = leg.path[4]!;
+          heading = this.outward(leg.path);
+          push(LIFT_TOTAL_MIN, { areas: [{ ...here(), before: on }] });
+        } else {
+          const marks = marksOf(leg.path, b.axle);
+          const to = marks[0]!.spot.heading;
+          turn(to, goal);
+          const level = levelOf(leg.path[0]![1]);
+          const i0 = poses.length - 1;
+          const off = i0 === 0 && start.rolling ? 0 : b.ramp;
+          const speed = this.doorSpeeds(leg.path, b);
+          for (let k = 1; k < marks.length; k++) {
+            const { s, spot } = marks[k]!;
+            const minutes =
+              (s - marks[k - 1]!.s) / speed[k]! + (k === 1 ? off : 0) + (k === marks.length - 1 ? b.ramp : 0);
+            const a = this.under(b, spot.x, spot.z, spot.heading, level);
+            a.before = minutes / 2;
+            if (k < marks.length - 1) a.after = (marks[k + 1]!.s - s) / speed[k + 1]! / 2;
+            push(minutes, { areas: [a] });
+          }
+          const i1 = poses.length - 1;
+          make.push(({ arrive, leave }) => {
+            const knots: Knot[] = [];
+            for (let k = i0; k <= i1; k++) {
+              const s = marks[k - i0]!.s;
+              if (k > i0) knots.push([arrive[k]! - (k === i1 ? b.ramp : 0), s]);
+              if (k < i1 && (k === i0 || leave[k]! > arrive[k]! + 1e-6))
+                knots.push([leave[k]! + (k === i0 ? off : 0), s]);
+            }
+            return [
+              {
+                kind: 'drive',
+                path: leg.path,
+                knots: thin(knots),
+                t0: leave[i0]!,
+                t1: arrive[i1]!,
+                goal,
+                since: start.time,
+              },
+            ];
+          });
+          const end = marks.at(-1)!.spot;
+          at = leg.path.at(-1)!;
+          heading = end.heading;
+        }
+      }
+      place = task.to;
+    }
   }
 }
