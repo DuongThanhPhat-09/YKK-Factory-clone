@@ -106,4 +106,14 @@ describe('navigation', () => {
     expect(items.map(nameOf)).toEqual(['Factory', 'Production', 'Logistics', 'Analytics', 'More']);
     for (const b of items) expect(b.querySelector('svg[aria-hidden]')).not.toBeNull();
   });
+
+  it('marks the current section for assistive technology', () => {
+    const current = () =>
+      buttons(region('Main')!)
+        .filter((b) => b.getAttribute('aria-current') === 'page')
+        .map(nameOf);
+    expect(current()).toEqual(['Factory']);
+    click(button('Logistics', region('Main')!));
+    expect(current()).toEqual(['Logistics']);
+  });
 });
