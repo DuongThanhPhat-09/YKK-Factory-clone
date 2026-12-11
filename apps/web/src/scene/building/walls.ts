@@ -80,3 +80,5 @@ export function storeyFaces(
 }[] {
   const h = b.floorHeight;
   const faces = FACES_OUT(b.width, b.depth);
+  const walls = (Object.keys(faces) as (keyof typeof faces)[]).map((side) => {
+    const f = faces[side];
