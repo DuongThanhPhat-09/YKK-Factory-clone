@@ -237,3 +237,16 @@ model MaterialType {
   /// raw, intermediate or finished
   kind String
 }
+
+model ProcessStage {
+  id            String @id
+  name          String
+  /// Comma-separated department ids.
+  departmentIds String
+  /// Output quantity of one job.
+  batchQty      Float
+  unit          String
+  isInspection  Boolean @default(false)
+}
+
+/// One input of one output. Ratios are fictional.
