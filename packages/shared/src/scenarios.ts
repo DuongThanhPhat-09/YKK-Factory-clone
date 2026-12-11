@@ -146,4 +146,13 @@ export function normalizeParams(
   input: Record<string, unknown>,
 ): Record<string, number | string> {
   const out: Record<string, number | string> = {};
+  for (const p of def.params) {
+    const v = input[p.key];
+    if (p.kind === 'number') {
+      const n = typeof v === 'number' && Number.isFinite(v) ? v : Number(p.default);
+      out[p.key] = Math.min(p.max ?? Infinity, Math.max(p.min ?? -Infinity, n));
+    } else {
+      out[p.key] = p.options?.some((o) => o.value === v) ? String(v) : String(p.default);
+    }
+  }
 }
