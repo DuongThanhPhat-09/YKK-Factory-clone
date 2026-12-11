@@ -209,7 +209,7 @@ export function loom(): MachineModel {
       // heddle frames, alternating: each lifts the ends it carries while the next one lowers its own. Eyes at WARP.y.
       moving(
         range(6).map((i): V3 => [0, WARP.y - 0.07, -0.62 + i * 0.105]),
-        { kind: 'slide', axis: 'y', amp: 0.11, hz: 1.5 },
+        { kind: 'slide', axis: 'y', amp: SHED_AMP, hz: SHED_HZ },
         (b) => {
           for (const y of [-0.36, 0.5]) b.box('metal', '#d9dfe5', [3.6, 0.06, 0.03], [0, y, 0]);
           for (const s of [-1, 1]) b.box('metal', '#d9dfe5', [0.05, 0.92, 0.03], [s * 1.8, 0.07, 0]);
