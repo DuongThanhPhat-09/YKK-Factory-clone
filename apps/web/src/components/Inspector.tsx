@@ -450,3 +450,7 @@ function TrendMini({ title, dept }: { title: string; dept: string | null }) {
     </div>
   );
 }
+
+function WarehouseSummary({ id }: { id: string }) {
+  const w = useLive((s) => s.live?.warehouses.find((x) => x.id === id));
+}
