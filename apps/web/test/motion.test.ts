@@ -193,3 +193,16 @@ describe('presses on the machines', () => {
     }
   });
 });
+
+describe('machine motion in general', () => {
+  it('does not drift: the same moment always gives the same pose', () => {
+    for (const { model } of models)
+      for (const part of model.moving) {
+        poseMotion(matrix, part.at[0]!, part.motion, 12.34, 0, 3.21);
+        const first = matrix.toArray();
+        for (let i = 0; i < 500; i++) poseMotion(matrix, part.at[0]!, part.motion, i * 0.37, 0, i * 0.173);
+        poseMotion(matrix, part.at[0]!, part.motion, 12.34, 0, 3.21);
+        expect(matrix.toArray()).toEqual(first);
+      }
+  });
+});
