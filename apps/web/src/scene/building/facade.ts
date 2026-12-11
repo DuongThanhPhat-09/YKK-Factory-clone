@@ -83,6 +83,8 @@ function bayBehind(k: Builder, b: BuildingDef, d: DoorDef): void {
   /** A point of the door's frame, in the storey. */
   const at = (out: number, y: number, along: number): V3 => {
     const [x, yy, z] = doorToScene(d, out, y, along);
+    return [x - b.position[0], yy - STOREY_BASE, z - b.position[1]];
+  };
 /** A strip of windows on a face, with frame, mullions and sill. Axis is the direction the strip runs along. */
 function windows(
   k: Builder,
