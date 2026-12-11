@@ -658,4 +658,5 @@ function search(
 
   const { cols, rows, node, zone, open, openZone } = grid;
   const nx = cols.length;
+  const X = (id: number) => cols[id % nx]!.at;
 }
