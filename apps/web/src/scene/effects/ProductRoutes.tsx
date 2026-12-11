@@ -34,3 +34,4 @@ import { onRoute, PRODUCT_IDS, routeDepartments, SHARED_COLOR } from './routes';
 const DIM = '#46535f';
 const SPEED = 5;
 const obj = new THREE.Object3D();
+const color = new THREE.Color();
