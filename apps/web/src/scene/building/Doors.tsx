@@ -177,8 +177,7 @@ function safetySensors(b: Builder, d: DoorDef): void {
     }
   }
   for (const x of [FRAME_OUT + 0.07, -0.55]) {
-  for (const x of [0.33, -0.43]) {
-    b.box('dark', '#1b2129', [0.14, 0.1, 0.22], [x, top - 0.05, 0], [0, 0, Math.sign(x) * -0.5]);
+    b.box('dark', '#1b2129', [0.14, 0.1, 0.22], [x, H - 0.05, 0], [0, 0, Math.sign(x) * -0.5]);
     b.box(
       'glow',
       '#7fd0ff',
