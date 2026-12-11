@@ -116,3 +116,5 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     for (const z of [-0.39, 0, 0.39]) b.box('paint', '#6f5535', [1.14, 0.1, 0.1], [0, 0.05, z]);
   },
 };
+
+export const GOODS_OVERRIDES: Partial<Record<GoodsKind, Part[]>> = {};
