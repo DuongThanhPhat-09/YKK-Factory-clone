@@ -101,5 +101,6 @@ export class MachineBatch {
     readonly model: MachineModel,
   ) {
     const n = defs.length;
+    this.group.name = defs[0]!.type;
   }
 }
