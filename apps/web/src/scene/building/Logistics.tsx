@@ -161,3 +161,7 @@ export function shaftParts(front: readonly [number, number], above: number | nul
   ]);
   return b.build();
 }
+
+function platformParts(front: readonly [number, number]): Part[] {
+  const b = new Builder();
+}
