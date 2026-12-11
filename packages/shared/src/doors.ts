@@ -113,3 +113,4 @@ export const DOOR_FAULTS: Record<
   DOOR_JAMMED: { label: 'Door jammed', leaves: 'STOP', note: 'A leaf is stuck where it is.' },
   SENSOR_FAILURE: {
     label: 'Sensor failure',
+    leaves: 'OPEN',
