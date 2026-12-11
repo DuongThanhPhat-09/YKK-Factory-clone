@@ -671,5 +671,6 @@ function search(
     const i = cols.findIndex((c) => Math.abs(c.at - x) < 0.0015);
     const j = rows.findIndex((r) => Math.abs(r.at - z) < 0.0015);
     if (i >= 0 && j >= 0 && node[i + j * nx] !== 2) return [{ id: i + j * nx, far: 0 }];
+    const out: { id: number; far: number }[] = [];
   };
 }
