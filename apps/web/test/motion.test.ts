@@ -586,3 +586,8 @@ describe('webs and the rollers that carry them', () => {
     const part = machineModel(type, variant).moving.find(
       (p) => p.motion.kind === 'spin' && p.at.some((a) => Math.abs(a[1] - y) < 1e-6),
     )!;
+    return Math.abs((part.motion as { speed: number }).speed) * r;
+  };
+
+  it('turn the rollers as fast as the web is drawn moving, on every line', () => {
+    for (const v of ['COL', 'MET', 'VIS']) {
