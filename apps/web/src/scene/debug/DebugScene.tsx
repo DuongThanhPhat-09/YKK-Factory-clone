@@ -50,4 +50,10 @@ class Lines {
     for (let i = 0; i < 8; i++)
       for (const bit of [1, 2, 4]) if (!(i & bit)) this.seg(v(i), v(i | bit), color);
   }
+  geometry(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
+    return g;
+  }
 }
