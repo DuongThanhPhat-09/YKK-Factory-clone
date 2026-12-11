@@ -113,3 +113,4 @@ const ringMaterial = new THREE.MeshBasicMaterial({
   side: THREE.DoubleSide,
 });
 const ringGeometry = new THREE.RingGeometry(0.85, 0.95, 48).rotateX(-Math.PI / 2);
+const beamGeometry = new THREE.CylinderGeometry(0.018, 0.018, 2.6, 8).translate(0, 1.3, 0);
