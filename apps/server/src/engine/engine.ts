@@ -570,5 +570,7 @@ export class SimulationEngine {
     const active = m.status === 'RUNNING' || m.status === 'WARNING';
     const load = active ? Math.min(1.1, m.load) : 0;
     const wear = (100 - m.health) / 100;
+
+    let tempTarget = AMBIENT + (p.nominalTemp - AMBIENT) * (active ? 0.45 + 0.55 * load : 0.2);
   }
 }
