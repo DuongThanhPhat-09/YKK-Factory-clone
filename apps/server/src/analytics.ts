@@ -92,3 +92,5 @@ const oeeInput = (r: Row) => ({
   totalCount: r.total,
   goodCount: r.good,
 });
+
+const sumBy = <T>(list: T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
