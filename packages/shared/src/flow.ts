@@ -598,4 +598,6 @@ export interface BalanceLive {
   machines: number;
   starved: number;
   blocked: number;
+  /** Longest a machine of it has stood waiting so far, minutes. */
+  waitingMin: number;
 }
