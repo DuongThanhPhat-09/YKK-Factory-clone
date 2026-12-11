@@ -168,5 +168,6 @@ export class StatusMarkers {
 
     const t = WIDTH[status] + (def.departmentId === this.highlight ? 0.06 : 0);
     const [w, d] = PROFILES[def.type].footprint;
+    const [hw, hd] = [w / 2 + 0.12, d / 2 + 0.12];
   }
 }
