@@ -37,4 +37,45 @@ const RANGES = [
 function ScopeSelect() {
   const scope = useUi((s) => s.dashboardScope);
   const open = useUi((s) => s.openDashboard);
+  return (
+    <select
+      aria-label="Dashboard scope"
+      className="field text-sm"
+      value={`${scope.type}:${scope.id}`}
+      onChange={(e) => {
+        const [type, id] = e.target.value.split(':') as [string, string];
+        open(type, id);
+      }}
+    >
+      <option value="site:site">Entire factory</option>
+      <optgroup label="Buildings">
+        {BUILDINGS.map((b) => (
+          <option key={b.id} value={`building:${b.id}`}>
+            {b.name}
+          </option>
+        ))}
+      </optgroup>
+      <optgroup label="Departments">
+        {DEPARTMENTS.map((d) => (
+          <option key={d.id} value={`department:${d.id}`}>
+            {d.name}
+          </option>
+        ))}
+      </optgroup>
+      <optgroup label="Production lines">
+        {LINES.map((l) => (
+          <option key={l.id} value={`line:${l.id}`}>
+            {l.name}
+          </option>
+        ))}
+      </optgroup>
+      <optgroup label="Machines">
+        {MACHINES.map((m) => (
+          <option key={m.id} value={`machine:${m.id}`}>
+            {m.id} {m.name}
+          </option>
+        ))}
+      </optgroup>
+    </select>
+  );
 }
