@@ -174,4 +174,43 @@ function MaterialSection({ id }: { id: string }) {
   const batches = useLive((s) => s.live?.flow.batches);
   if (!q) return null;
   const { job } = q;
+  return (
+    <section className="rounded-lg border border-line bg-panel-2/40 p-2">
+      <div className="mb-1 flex justify-between text-xs">
+        <b>Material</b>
+        <span className="text-ink-2">{FLOW_STATE[q.state]}</span>
+      </div>
+      {job && (
+        <>
+          <div className="mb-1 flex justify-between text-xs">
+            <span className="text-ink-3">
+              {num(job.quantity)} {materialById.get(job.material)!.unit}
+            </span>
+            <span className="tnum">{pct(job.progress, 0)}</span>
+          </div>
+          <Meter value={job.progress} color="#22d3ee" label="Job progress" />
+          <Row k="Output" v={<BatchChip id={job.batchId} material={job.material} />} />
+          {job.inputs.map((i) => (
+            <Row
+              key={i.batchId}
+              k={`Input, ${num(i.quantity, i.unit === 'kg' ? 1 : 0)} ${i.unit}`}
+              v={<BatchChip id={i.batchId} material={i.material} />}
+            />
+          ))}
+        </>
+      )}
+      <Row k="Queue" v={`${q.length} / ${q.capacity}${q.coverMin > 0 ? ` · ${duration(q.coverMin)}` : ''}`} />
+      {q.waiting.length > 0 && (
+        <div className="mt-1 text-xs">
+          <div className="mb-1 text-ink-3">Waiting ({q.waiting.length})</div>
+          <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto">
+            {q.waiting.map((b) => {
+              const batch = batches?.find((x) => x.id === b);
+              return <BatchChip key={b} id={b} material={batch?.material} />;
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }
