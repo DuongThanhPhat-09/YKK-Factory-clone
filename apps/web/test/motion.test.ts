@@ -496,3 +496,5 @@ describe('loom', () => {
   const m = new THREE.Matrix4();
   const place = (part: MovingPart, k: number, t: number, local: [number, number, number]) => {
     poseMotion(m, part.at[k]!, part.motion, t, part.stagger * k, 0);
+    return new THREE.Vector3(...local).applyMatrix4(m);
+  };
