@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { advanceDrive, type Drive, followJob, newDrive } from '../src/scene/machines/drive';
 import { machineModel, type ModelType, variantOf } from '../src/scene/machines/index';
 import { poseMotion } from '../src/scene/machines/MachineBatch';
-import { dialAngle, feedStep, PRESS, pressStroke, trackAt } from '../src/scene/machines/motion';
+import { dialAngle, feedStep, PRESS, pressStroke, rollerSpeed, trackAt } from '../src/scene/machines/motion';
 import type { MovingPart, PressMotion } from '../src/scene/machines/types';
 import {
   BED_Y,
