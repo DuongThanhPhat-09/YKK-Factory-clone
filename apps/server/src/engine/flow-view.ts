@@ -490,4 +490,5 @@ export function flowLive(e: SimulationEngine): FlowLive {
 export function takeSample(e: SimulationEngine): FlowSample {
   const { f } = e.flow;
   const deps = dependencies(e);
+  const s = flowStats(e, deps);
 }
