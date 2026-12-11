@@ -88,5 +88,6 @@ export class Builder {
       colors.set([c.r * k, c.g * k, c.b * k], i * 3);
     }
     g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const list = this.parts.get(surface) ?? [];
   }
 }
