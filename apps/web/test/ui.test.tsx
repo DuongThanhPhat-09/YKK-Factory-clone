@@ -410,4 +410,14 @@ describe('material flow', () => {
     expect(ui().flowFilter.product).toBe('metal');
     expect(pressed('Product')).toEqual(['Metal']);
   });
+
+  it('explains its colours in tooltips rather than in text', () => {
+    const colours = [...panel()!.querySelectorAll('[aria-label="Colours"] [role=img]')];
+    expect(colours.length).toBeGreaterThan(3);
+    for (const c of colours) {
+      expect(nameOf(c)).not.toBe('');
+      expect(c.parentElement!.querySelector('.tip')!.textContent).toBe(nameOf(c));
+    }
+    expect(panel()!.querySelector('p')).toBeNull();
+  });
 });
