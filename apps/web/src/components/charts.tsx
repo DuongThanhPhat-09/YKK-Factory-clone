@@ -22,3 +22,10 @@ import { compact, num } from './ui';
 export const SERIES = ['#338ced', '#e76624', '#00a888'] as const;
 const GRID = '#1f2b42';
 const AXIS = { stroke: '#7486a2', fontSize: 11, tickLine: false, axisLine: { stroke: GRID } } as const;
+
+export interface SeriesDef {
+  key: string;
+  name: string;
+  color?: string;
+  dashed?: boolean;
+}
