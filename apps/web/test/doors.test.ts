@@ -7,3 +7,4 @@ import {
   DOOR_HEIGHT,
   DOOR_HOLE_HALF,
   DOOR_JAMB,
+  DOOR_LEAF_PLANE,
