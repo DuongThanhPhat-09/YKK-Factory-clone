@@ -103,4 +103,6 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
 /** Advances the drive from the live state. Returns false when nothing moved. */
 export function advanceDrive(d: Drive, id: string, dt: number): boolean {
   const worked = followJob(d, id, dt);
+  // Without a job there is nothing to work on, so nothing moves.
+  const busy = machineById.get(id)?.stageId === 'wh' || processing(id);
 }
