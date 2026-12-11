@@ -18,3 +18,7 @@ import {
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { sectionOf } from '../nav';
 import { useUi } from '../store/ui';
+
+// ---- formatting
+
+export const title = (word: string) => word[0] + word.slice(1).toLowerCase();
