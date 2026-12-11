@@ -409,4 +409,5 @@ function doorLanes(floorId: string): { cols: Line[]; rows: Line[] } {
         out.rows.push({ at: d.z - b.position[1] + dir * LANE_HALF, dir, cost: COST.along });
     }
   }
+  return out;
 }
