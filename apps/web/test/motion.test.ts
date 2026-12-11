@@ -52,3 +52,14 @@ const pose = (part: MovingPart, k: number, cycle: number, t = 0) => {
   const e = matrix.elements;
   return { pos: new THREE.Vector3(e[12], e[13], e[14]), turned: e[0] !== 1 || e[5] !== 1 || e[10] !== 1 };
 };
+
+describe('press cycle', () => {
+  it('stays within its limits, reaches both, and rests at each', () => {
+    const v = steps.map(pressStroke);
+    expect(Math.min(...v)).toBe(0);
+    expect(Math.max(...v)).toBe(1);
+    expect(pressStroke(0)).toBe(0);
+    expect(pressStroke(1)).toBe(0);
+    expect(pressStroke((PRESS.bottom + PRESS.lift) / 2)).toBe(1);
+  });
+});
