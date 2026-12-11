@@ -704,4 +704,6 @@ export interface FlowSample {
   shortages: number;
   throughput: number;
   leadTimeMin: number | null;
+  /** Good output of each department, in its own unit per minute. */
+  flow: Record<string, number>;
 }
