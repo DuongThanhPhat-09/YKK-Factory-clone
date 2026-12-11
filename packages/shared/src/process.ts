@@ -349,4 +349,5 @@ export const PROCESS_NODES: ProcessNode[] = [
   { id: 'tape', label: 'Tape Preparation', departmentId: 'DYE', stageId: 'dye-insp' },
   { id: 'mono', label: 'Monofilament', departmentId: 'WH1', bufferId: 'mono-line' },
   { id: 'coil-form', label: 'Coil Forming', departmentId: 'COL1', stageId: 'col-form' },
+  { id: 'coil-chain', label: 'Coil Chain', departmentId: 'COL1', stageId: 'col-chain' },
 ];
