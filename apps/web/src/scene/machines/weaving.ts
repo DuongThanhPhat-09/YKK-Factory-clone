@@ -451,7 +451,8 @@ export function tapeCollector(): MachineModel {
       ),
       moving(
         xs.map((x): V3 => [x, 1.5, 0.5]),
-        { kind: 'spin', axis: 'x', speed: 0.7 },
+        // the tape winds on at its own speed; reels filled more or less turn a little slower or faster
+        { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED, 0.5) },
         (b) => {
           b.reel(TAPE, 0.5, 1.0, [0, 0, 0], 'x', FLANGE);
           b.cyl('metal', IRON, 0.06, 1.25, [0, 0, 0], 'x', 12);
