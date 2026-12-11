@@ -179,5 +179,74 @@ export default function Maintenance() {
 
   const row = (t: MaintenanceTaskDto) => {
     const late = t.status === 'SCHEDULED' && t.dueMinute < now;
+    return (
+      <li key={t.id} className="flex items-center gap-3 border-b border-line/60 py-2 text-xs last:border-0">
+        <div className="min-w-0 flex-1">
+          <div className="truncate font-medium">{t.title}</div>
+          <div className="text-ink-3">
+            {machineById.get(t.machineId)?.name} · {t.type.toLowerCase()} · {t.durationMin} min
+            {t.autoStart && t.status === 'SCHEDULED' && ' · auto'}
+          </div>
+          {t.notes && <div className="truncate text-ink-2">{t.notes}</div>}
+        </div>
+        <div className={`tnum w-32 text-right ${late ? 'text-red-400' : 'text-ink-2'}`}>
+          {t.status === 'IN_PROGRESS'
+            ? `${duration(Math.max(0, (t.startedAt ?? now) + t.durationMin - now))} left`
+            : t.status === 'COMPLETED'
+              ? `Done ${formatSimTime(t.completedAt ?? 0)}`
+              : t.status === 'CANCELLED'
+                ? 'Cancelled'
+                : late
+                  ? `${duration(now - t.dueMinute)} overdue`
+                  : `in ${duration(t.dueMinute - now)}`}
+        </div>
+        <div className="flex w-52 justify-end gap-1">
+          {t.status === 'SCHEDULED' && (
+            <>
+              <Button
+                aria-label="Start"
+                title="Start now"
+                onClick={() => void act(t.id, 'start', 'Maintenance started')}
+              >
+                <Play size={13} />
+              </Button>
+              <Button
+                aria-label="Edit"
+                title="Edit"
+                onClick={() =>
+                  setForm({
+                    id: t.id,
+                    machineId: t.machineId,
+                    title: t.title,
+                    type: t.type,
+                    inMin: Math.round(t.dueMinute - now),
+                    durationMin: t.durationMin,
+                    autoStart: t.autoStart,
+                    notes: t.notes,
+                  })
+                }
+              >
+                <Pencil size={13} />
+              </Button>
+              <Button
+                aria-label="Cancel"
+                title="Cancel task"
+                onClick={() => void act(t.id, 'cancel', 'Task cancelled')}
+              >
+                <X size={13} />
+              </Button>
+            </>
+          )}
+          {t.status === 'IN_PROGRESS' && (
+            <Button variant="ok" onClick={() => void act(t.id, 'complete', 'Maintenance completed')}>
+              <Check size={13} /> Complete
+            </Button>
+          )}
+          <Button aria-label="Locate machine" title="Locate in 3D" onClick={() => selectMachine(t.machineId)}>
+            <Crosshair size={13} />
+          </Button>
+        </div>
+      </li>
+    );
   };
 }
