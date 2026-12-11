@@ -2033,5 +2033,6 @@ export class Fleet {
     f.vehicles = newFleet();
     for (const v of f.vehicles) v.trip = trips.get(v.id) ?? null;
     f.lifts = newLifts();
+    this.table = null;
   }
 }
