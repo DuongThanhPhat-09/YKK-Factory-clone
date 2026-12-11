@@ -70,4 +70,5 @@ interface UiStore {
   leave: () => void;
   setFloor: (floorId: string) => void;
   selectDepartment: (id: string) => void;
+  selectMachine: (id: string) => void;
 }
