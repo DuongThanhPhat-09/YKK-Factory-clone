@@ -12,3 +12,4 @@ const DOCKS: Record<string, number[]> = {
   F2: [-16, -11, 16],
   F3: [-24, -18.5, -13, -7.5, -2],
 };
+const ENTRANCE: Record<string, number> = { F1: -14, F2: 2, F3: 16 };
