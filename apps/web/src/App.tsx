@@ -131,4 +131,5 @@ export function App() {
   const ready = useLive((s) => s.live !== null);
   const lost = useLive((s) => s.connection === 'lost');
   useEffect(() => connectLive(), []);
+  useTraceLoader();
 }
