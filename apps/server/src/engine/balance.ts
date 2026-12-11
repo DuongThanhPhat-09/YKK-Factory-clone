@@ -237,4 +237,5 @@ function warehouseBalance(
       ? `None in stock and machines wait: ${parts.join('; ')}.`
       : `No stock held: every pallet goes to the line as soon as it is stored. ${parts.join('; ')}.`;
   }
+  return b;
 }
