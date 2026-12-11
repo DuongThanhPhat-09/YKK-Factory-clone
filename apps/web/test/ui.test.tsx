@@ -57,3 +57,4 @@ function button(name: string, within: ParentNode = host): HTMLButtonElement {
   if (!found) throw new Error(`No button "${name}". There are: ${buttons(within).map(nameOf).join(', ')}`);
   return found;
 }
+const region = (label: string) => host.querySelector<HTMLElement>(`[aria-label="${label}"]`);
