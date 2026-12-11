@@ -310,4 +310,9 @@ function putFurniture(field: GoodsField, floorId: string | null, places: Placeme
       field.container('STAND', '', null);
     }
   }
+  for (let n = 0; n < Math.max(1, stands.dock); n++) {
+    const [x, z] = dockSpot(n);
+    pose(x, 0, z, 0, 0);
+    field.container('PALLET', '', null);
+  }
 }
