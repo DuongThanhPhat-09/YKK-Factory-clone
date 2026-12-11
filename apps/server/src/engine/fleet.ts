@@ -1108,5 +1108,43 @@ export class Fleet {
   /** Runs the doors for a while: open for whoever is detected or in the doorway, closed some time after. */
   private runDoors(dt: number): void {
     const now = this.clock;
+    this.doors.forEach((door, d) => {
+      const def = DOORS[d]!;
+      let wanted = false;
+      let first: (Crossing & { v: VehicleRt }) | null = null;
+      for (const c of this.crossings) {
+        if (c.door !== d || c.sense > now + 1e-9) continue;
+        if (now <= c.leave + def.holdMin) wanted = true;
+        if (now <= c.leave && (!first || c.enter < first.enter)) first = c;
+        if (c.leave > now - dt && c.leave <= now) door.passes.push(round4(now));
+      }
+      const standing = this.standing_.get(d) ?? null;
+      door.vehicle = first?.v.id ?? standing;
+      while (door.passes.length > 0 && door.passes[0]! < now - 60) door.passes.shift();
+      if (door.fault) {
+        // Stopped where it is. Only for a vehicle that could not stop any more, it finishes opening.
+        if (first) door.open = Math.min(1, door.open + dt / def.openMin);
+        door.state = 'FAULT';
+      } else if (wanted || standing) {
+        door.open = Math.min(1, door.open + dt / def.openMin);
+        door.state = door.open < 1 ? 'OPENING' : wanted ? 'OPEN' : 'BLOCKED';
+      } else if (door.open > 0) {
+        door.open = Math.max(0, door.open - dt / def.closeMin);
+        door.state = door.open > 0 ? 'CLOSING' : 'CLOSED';
+      } else door.state = 'CLOSED';
+      if (this.record && !this.past) {
+        const list = this.doorTrail.get(d) ?? [];
+        this.doorTrail.set(d, list);
+        const n = list.length;
+        if (n >= 4 && list[n - 1] === round3(door.open) && list[n - 3] === list[n - 1]) list.splice(-2);
+        else if (n >= 4) {
+          const [t0, a0, t1, a1] = list.slice(-4) as [number, number, number, number];
+          const expected = a0 + ((a1 - a0) * (now - t0)) / Math.max(1e-9, t1 - t0);
+          if (Math.abs(expected - door.open) < 0.002 && Math.sign(a1 - a0) === Math.sign(door.open - a1))
+            list.splice(-2);
+        }
+        list.push(round4(now), round3(door.open));
+      }
+    });
   }
 }
