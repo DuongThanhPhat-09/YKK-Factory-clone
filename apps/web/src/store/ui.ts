@@ -53,4 +53,5 @@ interface UiStore {
   closeUp: boolean;
   route: ProductId | null;
   flowMode: FlowMode;
+  flowFilter: FlowFilter;
 }
