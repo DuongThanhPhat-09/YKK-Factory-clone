@@ -504,6 +504,7 @@ describe('lifts', () => {
           if (x.kind === 'lift')
             seen.set(`${fleetById.get(v.id)!.type} ${x.path.flat().join()}`, {
               type: fleetById.get(v.id)!.type,
+              path: x.path,
 });
 
 describe('who carries what', () => {
