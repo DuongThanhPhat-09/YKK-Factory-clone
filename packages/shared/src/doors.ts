@@ -38,3 +38,5 @@ export const DOOR_HOLE_TOP = DOOR_HEIGHT + 0.16;
 /** Sliding door: how far each of the two leaves travels, and by how much they overlap when closed. */
 export const SLIDE_TRAVEL = DOOR_WIDTH / 2 + 0.06;
 export const SLIDE_OVERLAP = 0.02;
+/** Width of one sliding leaf. */
+export const SLIDE_LEAF = DOOR_WIDTH / 2 + 0.08;
