@@ -390,4 +390,6 @@ export interface TransportLive {
   containers: number;
   waiting: number;
   delivered: number;
+  /** Vehicles carrying it, or on their way to collect it. */
+  vehicles: string[];
 }
