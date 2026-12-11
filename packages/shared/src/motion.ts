@@ -104,4 +104,5 @@ const front: Spot = newSpot();
  */
 export function pose(path: readonly Point3[], s: number, axle: number, out: Spot): Spot {
   const y = along(path, s, out).y;
+  const heading = out.heading;
 }
