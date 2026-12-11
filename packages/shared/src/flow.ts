@@ -281,4 +281,13 @@ export function stagesAfter(buffer: string): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   let layer = [buffer];
+  while (layer.length > 0) {
+    for (const b of layer) {
+      seen.add(b);
+      for (const s of STAGES)
+        if (s.recipes.some((r) => r.inputs.some((i) => i.buffer === b)) && !out.includes(s.name))
+          out.push(s.name);
+    }
+    layer = layer.flatMap(nextBuffers).filter((b) => !seen.has(b));
+  }
 }
