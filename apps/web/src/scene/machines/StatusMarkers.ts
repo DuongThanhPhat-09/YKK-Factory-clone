@@ -28,3 +28,4 @@ const postParts = (() => {
   return b.build();
 })();
 const lensGeometry = new THREE.CylinderGeometry(0.095, 0.095, 0.125, 16);
+const lensMaterial = new THREE.MeshBasicMaterial({ toneMapped: false });
