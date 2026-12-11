@@ -32,4 +32,5 @@ export default function LayoutEditor() {
   const [selected, setSelected] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
+  const drag = useRef<{ id: string; dx: number; dz: number } | null>(null);
 }
