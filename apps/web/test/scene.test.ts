@@ -271,3 +271,18 @@ describe('material flow', () => {
     }
   });
 });
+
+describe('warehouse', () => {
+  it('gives every slot its own place in the rack', () => {
+    for (const w of WAREHOUSES) {
+      const n = slotCount(w);
+      const places = new Set(
+        Array.from({ length: n }, (_, i) => {
+          const { x, y, z } = slotPosition(w, i);
+          return `${x},${y},${z}`;
+        }),
+      );
+      expect(places.size).toBe(n);
+    }
+  });
+});
