@@ -11,3 +11,4 @@ const IDENTITY = new THREE.Matrix4();
 const local = new THREE.Matrix4();
 const world = new THREE.Matrix4();
 const noRaycast = () => null;
+const gaugeGeometry = new THREE.BoxGeometry(0.13, 1, 0.02).translate(0, 0.5, 0);
