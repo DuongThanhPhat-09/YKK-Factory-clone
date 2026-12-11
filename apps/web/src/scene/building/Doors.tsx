@@ -291,8 +291,7 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
     const travel = doorTravel(openOf(index, d.id));
     if (d.kind === 'SLIDING') {
       ([-1, 1] as const).forEach((s, i) => {
-    if (d.kind === 'SLIDING')
-      [-1, 1].forEach((s, i) => {
+        const leaf = leaves.current[i];
         const leaf = g[i];
         if (leaf) leaf.position.z = s * (W / 4 + 0.02 + open * (W / 2 + 0.06));
       });
