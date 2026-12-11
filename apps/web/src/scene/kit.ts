@@ -436,5 +436,9 @@ export class Builder {
       if (fill === 'glass')
         this.box('glass', '#b9dfee', [w - t, h - t, 0.012], [cx, y0 + h / 2, cz + (z * d) / 2]);
       else this.screen('#8f9aa6', w - t, h - t, [cx, y0 + h / 2, cz + (z * d) / 2], 'z');
+    for (const x of [-1, 1])
+      if (fill === 'glass')
+        this.box('glass', '#b9dfee', [0.012, h - t, d - t], [cx + (x * w) / 2, y0 + h / 2, cz]);
+      else this.screen('#8f9aa6', d - t, h - t, [cx + (x * w) / 2, y0 + h / 2, cz], 'x');
   }
 }
