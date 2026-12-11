@@ -517,5 +517,6 @@ export class Builder {
   /** Hand valve, or an actuated one, on a pipe running along `axis`. */
   valve(pos: V3, axis: Axis, actuated = false, r = 0.1): this {
     this.flange(pos, r, axis);
+    this.cyl('paint', '#4b5765', r * 1.25, r * 2, pos, axis, 14);
   }
 }
