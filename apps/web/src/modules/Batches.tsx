@@ -20,4 +20,5 @@ function Batches() {
   const [all, setAll] = useState(false);
   const query = new URLSearchParams({ limit: '100' });
   if (f.search) query.set('search', f.search);
+  if (f.status) query.set('status', f.status);
 }
