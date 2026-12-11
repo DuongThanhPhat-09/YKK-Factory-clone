@@ -144,4 +144,8 @@ export class Playback {
     const part = this.queue[0];
     return part ? this.at / part.samples : 1;
   }
+
+  receive(flow: FlowLive, now: number): void {
+    if (flow === this.latest) return;
+  }
 }
