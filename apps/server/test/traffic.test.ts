@@ -512,6 +512,7 @@ describe('lifts', () => {
     for (const { type, path, heading } of seen.values()) {
       const ph = liftPhases(path);
       expect(ph.total).toBeCloseTo(LIFT_TOTAL_MIN, 9);
+      expect(liftTopSpeed(path)).toBeLessThanOrEqual(VEHICLES[type].speed);
 });
 
 describe('who carries what', () => {
