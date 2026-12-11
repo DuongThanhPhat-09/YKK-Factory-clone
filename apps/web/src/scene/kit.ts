@@ -133,4 +133,8 @@ export class Builder {
   ring(surface: Surface, color: string, r: number, tube: number, pos: V3, rot?: V3): this {
     return this.add(surface, color, new THREE.TorusGeometry(r, tube, 8, this.seg(28)), pos, rot);
   }
+  /** Straight round bar between two points. */
+  rod(surface: Surface, color: string, r: number, a: V3, b: V3, seg = 10): this {
+    const va = new THREE.Vector3(...a);
+  }
 }
