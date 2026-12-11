@@ -277,3 +277,15 @@ export interface LiveState {
 }
 
 export type ServerMessage = { type: 'snapshot'; data: LiveState } | { type: 'tick'; data: LiveState };
+
+export interface Insight {
+  id: string;
+  rule: string;
+  title: string;
+  severity: Severity;
+  machineIds: string[];
+  departmentId: string | null;
+  evidence: string[];
+  possibleCause: string;
+  suggestion: string;
+}
