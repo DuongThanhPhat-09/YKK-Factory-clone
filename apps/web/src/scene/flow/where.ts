@@ -65,3 +65,17 @@ export const NO_FILTER: FlowFilter = {
   departmentId: null,
   search: '',
 };
+
+/** Shared materials belong to every product. */
+export function matches(
+  b: Pick<BatchDto, 'id' | 'material' | 'product' | 'status' | 'departmentId'>,
+  f: FlowFilter,
+): boolean {
+  return (
+    (!f.product || b.product === null || b.product === f.product) &&
+    (!f.material || b.material === f.material) &&
+    (!f.status || b.status === f.status) &&
+    (!f.departmentId || b.departmentId === f.departmentId) &&
+    (!f.search || b.id.includes(f.search.trim().toUpperCase()))
+  );
+}
