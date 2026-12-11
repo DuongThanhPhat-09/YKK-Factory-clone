@@ -231,4 +231,12 @@ describe('ground navigation', () => {
     expect(transportPath('WVG-01', 'TCL-01', onTop).path).toEqual([]);
     expect(transportRoute('YRN-01', 'WVG-01')).toEqual(base);
   });
+
+  it('can be followed from any point of a route', () => {
+    const { legs } = transportRoute('ASRS-01', 'FIN-01');
+    const path = legs.flatMap((l) => l.path);
+    const { point } = pointAlong(path, pathLength(path) / 2);
+    expect(checkPoint(point)).toBeNull();
+    expect(planRoute(stopPlace('DYE-01', 'in'), stopPlace('DYE-01', 'in')).length).toBe(0);
+  });
 });
