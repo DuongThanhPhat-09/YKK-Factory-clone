@@ -11,3 +11,5 @@ export const STATUS_COLORS: Record<MachineStatus, string> = {
   MAINTENANCE: '#3B82F6',
   OFFLINE: '#6B7280',
 };
+
+export type BuildingId = 'F1' | 'F2' | 'F3';
