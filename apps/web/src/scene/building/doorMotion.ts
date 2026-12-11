@@ -47,3 +47,4 @@ export function rollingSlat(i: number, travel: number, height: number): Pose2 {
   // On the drum: a spiral, so each turn lies over the one before. Arc length s' = r0 θ + c θ² / 2.
   const on = s - straight;
   const theta = (-DRUM_R + Math.sqrt(DRUM_R * DRUM_R + 2 * DRUM_GROWTH * on)) / DRUM_GROWTH;
+  const r = DRUM_R + DRUM_GROWTH * theta;
