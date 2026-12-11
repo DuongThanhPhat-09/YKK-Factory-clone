@@ -308,3 +308,14 @@ function BatchCard({ id }: { id: string }) {
     />
   );
 }
+
+/** Whatever is selected. Nothing is shown while nothing is. */
+export function ContextPanel() {
+  const { batchId, machineId, departmentId, building, doorId } = useUi();
+  if (doorId) return <DoorCard id={doorId} />;
+  if (batchId) return <BatchCard id={batchId} />;
+  if (machineId) return <MachineCard id={machineId} />;
+  if (building && (departmentId || !useUi.getState().entered))
+    return <PlaceCard building={building} departmentId={departmentId} />;
+  return null;
+}
