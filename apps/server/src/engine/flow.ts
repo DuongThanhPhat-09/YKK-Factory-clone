@@ -466,5 +466,6 @@ export class FlowLedger {
       this.log('MATERIAL_CONSUMED', { machineId: def.id, batch, qty: i.qty, related: [out.id] });
       this.retireIfEmpty(batch);
     }
+    out.qty = good;
   }
 }
