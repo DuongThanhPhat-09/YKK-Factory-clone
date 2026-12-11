@@ -42,3 +42,13 @@ const shadowMaterial = new THREE.MeshBasicMaterial({
   opacity: 0.55,
   depthWrite: false,
 });
+
+/** Which lens is lit: 0 bottom, 1 middle, 2 top. */
+const LENS: Record<MachineStatus, number> = {
+  RUNNING: 0,
+  IDLE: 0,
+  MAINTENANCE: 1,
+  WARNING: 1,
+  FAULT: 2,
+  OFFLINE: 1,
+};
