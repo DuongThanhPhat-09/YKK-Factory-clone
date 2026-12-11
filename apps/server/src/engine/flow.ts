@@ -297,5 +297,6 @@ export class FlowLedger {
     const lots = this.f.lots[buffer]!.map((id) => this.f.batches[id]!);
     const order = [...lots.filter((b) => b.at === machineId), ...lots.filter((b) => b.at !== machineId)];
     const out: Taken[] = [];
+    let left = qty;
   }
 }
