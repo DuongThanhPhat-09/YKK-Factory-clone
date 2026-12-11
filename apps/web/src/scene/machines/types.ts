@@ -60,3 +60,16 @@ export interface MachineModel {
   /** Vertical indicator showing batch progress, if the machine has one. `pos` is its bottom. */
   progress?: { pos: V3; height: number };
 }
+
+export const PAINT = {
+  white: '#dfe4e8',
+  grey: '#8f9ba8',
+  slate: '#4b5765',
+  blue: '#2a5f9c',
+  teal: '#1f7f80',
+  green: '#3c7457',
+  navy: '#27405f',
+  cream: '#cfc8b6',
+  orange: '#c8692a',
+  yellow: '#dba91b',
+};
