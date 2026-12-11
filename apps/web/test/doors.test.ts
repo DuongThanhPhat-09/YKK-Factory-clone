@@ -105,3 +105,4 @@ describe('door walls', () => {
     for (const b of ['F1', 'F2', 'F3'] as const) {
       const def = buildingById.get(b)!;
       const one = storeyShell(def, 1);
+      const sum = storeyFaces(def, 1).reduce((n, f) => n + area(f.geometry), 0);
