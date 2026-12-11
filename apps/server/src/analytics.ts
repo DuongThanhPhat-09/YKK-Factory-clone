@@ -140,4 +140,6 @@ export async function analytics(
       defectRate: oee.quality > 0 ? 1 - oee.quality : 0,
     };
   });
+
+  const span = end - from;
 }
