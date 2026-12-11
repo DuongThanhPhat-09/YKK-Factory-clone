@@ -99,3 +99,10 @@ export function storeyFaces(
     };
   });
   const top = new THREE.PlaneGeometry(b.width, b.depth).rotateX(-Math.PI / 2);
+  return [...walls, { geometry: top, position: [0, h, 0], rotation: [0, 0, 0] }];
+}
+
+/** The faces of a storey as one geometry, placed: one draw call for the whole cladding of a storey. */
+export function storeyShell(b: BuildingDef, level: number): THREE.BufferGeometry {
+  const faces = storeyFaces(b, level).map(({ geometry, position, rotation }) => {
+    const g = geometry.index ? geometry.toNonIndexed() : geometry;
