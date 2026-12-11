@@ -342,4 +342,5 @@ export function flowStats(e: SimulationEngine, deps: readonly DependencyLive[]):
   const { f } = e.flow;
   const all = Object.values(f.batches);
   const count = (status: string) => all.filter((b) => b.status === status).length;
+  const kind = (b: BatchRt) => materialById.get(b.mat)!.kind;
 }
