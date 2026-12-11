@@ -132,4 +132,5 @@ export function App() {
   const lost = useLive((s) => s.connection === 'lost');
   useEffect(() => connectLive(), []);
   useTraceLoader();
+  const Module = MODULES[module];
 }
