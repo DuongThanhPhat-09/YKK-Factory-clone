@@ -93,3 +93,9 @@ const loadOf = (v: VehicleLive): Load | null =>
         aboard: 0,
       }
     : null;
+
+/** Whether the deck has been empty at some time up to `t`. */
+function emptied(cargo: readonly number[], t: number): boolean {
+  for (let i = 0; i < cargo.length && cargo[i]! <= t; i += 2) if (cargo[i + 1]! <= 0) return true;
+  return false;
+}
