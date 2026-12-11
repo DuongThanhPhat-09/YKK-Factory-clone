@@ -502,4 +502,17 @@ export function ScopeDetails({
   const k = useLive((s) => (dept ? s.live?.kpis.departments[dept.id] : s.live?.kpis.buildings[b.id]));
   if (!k) return null;
   const storage = dept && !dept.outputStage;
+  return (
+    <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+      <p className="text-xs text-ink-2">{dept?.description ?? b.focus}</p>
+      {storage ? <WarehouseSummary id={dept.id} /> : <KpiGrid k={k} />}
+      {!storage && <TrendMini title={`Output, ${k.unit}/min`} dept={dept?.id ?? HEADLINE[b.id]!} />}
+      <Button
+        className="w-full"
+        onClick={() => (dept ? openDashboard('department', dept.id) : openDashboard('building', b.id))}
+      >
+        <BarChart3 size={14} aria-hidden /> Analytics
+      </Button>
+    </div>
+  );
 }
