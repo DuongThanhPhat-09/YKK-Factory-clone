@@ -217,4 +217,5 @@ function mergeSegments(hops: NetworkHop[]): Segment[] {
     hi: number;
     hop: NetworkHop;
   }
+  const lines = new Map<string, { axis: 0 | 1 | 2; sign: 1 | -1; at: Point; spans: Span[] }>();
 }
