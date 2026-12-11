@@ -180,3 +180,5 @@ describe('door leaves', () => {
 
   it('sectional: rigid sections stay hinged to each other on the track, up and round into the building', () => {
     const ph = H / SECTIONS;
+    for (const t of OPENINGS) {
+      const poses = sectionalPoses(t, H);
