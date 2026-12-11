@@ -907,4 +907,13 @@ export class SimulationEngine {
     this.events.alarms.set(alarm.id, { ...alarm });
     return { ...alarm };
   }
+
+  createTask(
+    input: Pick<
+      MaintenanceTaskDto,
+      'machineId' | 'title' | 'type' | 'dueMinute' | 'durationMin' | 'autoStart' | 'notes'
+    >,
+  ): MaintenanceTaskDto {
+    this.def(input.machineId);
+  }
 }
