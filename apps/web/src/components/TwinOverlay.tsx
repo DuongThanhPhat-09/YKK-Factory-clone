@@ -74,4 +74,54 @@ function Location({ explorer, setExplorer }: { explorer: boolean; setExplorer: (
         </button>,
       );
   }
+  return (
+    <nav
+      aria-label="Location"
+      data-occluder
+      className="glass pointer-events-auto flex items-center gap-0.5 rounded-xl p-1 text-xs"
+    >
+      <Tip label={explorer ? 'Hide list' : 'Browse'} side="bottom">
+        <button
+          aria-label="Browse the factory"
+          aria-expanded={explorer}
+          onClick={() => setExplorer(!explorer)}
+          className={`grid size-7 place-items-center rounded-lg ${explorer ? 'bg-accent/15 text-accent' : 'text-ink-2 hover:bg-white/8 hover:text-ink'}`}
+        >
+          <PanelLeft size={16} aria-hidden />
+        </button>
+      </Tip>
+      <Tip label="Whole site" side="bottom">
+        <button
+          aria-label="Whole site"
+          onClick={overview}
+          className={`grid size-7 place-items-center rounded-lg ${b ? 'text-ink-2 hover:bg-white/8 hover:text-ink' : 'text-accent'}`}
+        >
+          <House size={16} aria-hidden />
+        </button>
+      </Tip>
+      {!b &&
+        BUILDINGS.map((x) => (
+          <button key={x.id} className={step(false)} onClick={() => selectBuilding(x.id)}>
+            {x.name}
+          </button>
+        ))}
+      {trail.map((x, i) => (
+        <Fragment key={i}>
+          {arrow}
+          {x}
+        </Fragment>
+      ))}
+      {entered && (
+        <Tip label="Leave building" side="bottom">
+          <button
+            aria-label="Leave building"
+            onClick={leave}
+            className="grid size-7 place-items-center rounded-lg text-ink-2 hover:bg-white/8 hover:text-ink"
+          >
+            <LogOut size={15} aria-hidden />
+          </button>
+        </Tip>
+      )}
+    </nav>
+  );
 }
