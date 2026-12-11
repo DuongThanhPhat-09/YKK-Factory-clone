@@ -179,3 +179,15 @@ model InventoryItem {
   maxPallets  Int
   simMinute   Float
 }
+
+model WarehouseMovement {
+  id          String @id
+  warehouseId String
+  itemId      String
+  direction   String
+  quantity    Float
+  slot        Int
+  simMinute   Float
+
+  @@index([warehouseId, simMinute])
+}
