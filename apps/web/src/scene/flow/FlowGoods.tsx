@@ -262,4 +262,12 @@ class GoodsField {
     this.marks.instanceMatrix.needsUpdate = true;
     if (this.marks.instanceColor) this.marks.instanceColor.needsUpdate = true;
   }
+  dispose(): void {
+    for (const p of this.pools()) p.dispose();
+    for (const m of [this.marks, this.picks]) {
+      m.geometry.dispose();
+      (m.material as THREE.Material).dispose();
+      m.dispose();
+    }
+  }
 }
