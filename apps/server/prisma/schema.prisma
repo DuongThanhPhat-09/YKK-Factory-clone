@@ -9,3 +9,11 @@ datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
 }
+
+model Factory {
+  id         String     @id
+  name       String
+  location   String
+  disclaimer String
+  buildings  Building[]
+}
