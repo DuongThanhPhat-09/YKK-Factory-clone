@@ -37,3 +37,16 @@ function until(e: SimulationEngine, done: () => boolean): void {
     e.step();
   }
 }
+
+/**
+ * Where the web app draws each vehicle at the times of the samples of a message: x, y, z, heading, containers on
+ * board. None for a vehicle that stood still all the time.
+ */
+function samples(e: SimulationEngine): Map<string, number[][]> {
+  const live = flowLive(e);
+  e.flow.fleet.clearTrails();
+  const times = sampleTimes(live);
+  return new Map(
+    live.vehicles.map((v) => [v.id, v.motion.length > 0 ? times.map((t) => vehicleAt(v, t)) : []]),
+  );
+}
