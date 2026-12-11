@@ -181,3 +181,21 @@ Recipes, batch sizes and stocks are in [process.ts](packages/shared/src/process.
 | Camera views | [views.ts](apps/web/src/scene/camera/views.ts) |
 
 After changing `plant.ts` or `process.ts`, run `npm run db:seed` and reset the simulation.
+
+## Factory structure
+
+| Building | Floor | Department | Machines |
+|---|---|---|---|
+| Factory 1 | 1 | Slider Manufacturing | 8 |
+| | 1 | Automated Warehouse | 1 crane |
+| Factory 2 | 1 | Dyeing | 7 |
+| | 1 | Tape & Chain Storage | 1 crane |
+| | 2 | Weaving | 9 |
+| Factory 3 | 1 | Coil Fasteners | 4 |
+| | 1 | Metal Fasteners | 4 |
+| | 1 | Packing | 6 |
+| | 1 | Shipping Warehouse | 1 crane |
+| | 2 | Coil Fasteners | 4 |
+| | 2 | Vislon Fasteners | 5 |
+
+50 machines in total. The buildings and departments come from the project brief; everything else is invented.
