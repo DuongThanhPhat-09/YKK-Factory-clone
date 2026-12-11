@@ -13,3 +13,5 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { SimulationEngine } from '../src/engine/engine';
 import { flowLive } from '../src/engine/flow-view';
 import { TICK_MIN } from '../src/engine/state';
+
+let warm: SimulationEngine;
