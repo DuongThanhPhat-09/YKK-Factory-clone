@@ -20,4 +20,20 @@ function DepartmentLabel({ id }: { id: string }) {
   const select = useUi((s) => s.selectDepartment);
   const oee = useLive((s) => Math.round((s.live?.kpis.departments[id]?.oee ?? 0) * 100));
   const alarms = useLive((s) => s.live?.kpis.departments[id]?.activeAlarms ?? 0);
+  return (
+    <Label position={[(d.zone.x0 + d.zone.x1) / 2, 6.4, d.zone.z0 + 0.6]}>
+      <button
+        onClick={() => select(id)}
+        className="flex items-center gap-2 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-semibold text-ink shadow-lg transition-colors hover:border-accent"
+        style={{ background: 'rgba(9,15,26,.88)', borderColor: selected ? '#00d4ff' : 'rgba(90,112,150,.5)' }}
+      >
+        <i className="h-3 w-1 rounded-full" style={{ background: d.color }} />
+        {d.name}
+        {d.outputStage && <span className="tnum font-normal text-ink-2">OEE {oee}%</span>}
+        {alarms > 0 && (
+          <span className="tnum rounded bg-crit/20 px-1 text-[11px] text-red-300">{alarms}</span>
+        )}
+      </button>
+    </Label>
+  );
 }
