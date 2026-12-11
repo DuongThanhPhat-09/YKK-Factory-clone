@@ -497,6 +497,7 @@ export interface DoorZone {
   v: string;
   sense: number;
   enter: number;
+  leave: number;
 }
 
 /** How transport is doing as a whole. */
