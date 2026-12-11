@@ -208,4 +208,7 @@ function queueOf(
   const nominal = BATCH_QTY[stage.id]!;
   // The scarcest input of each recipe decides how much work is really waiting.
   const units = sumBy(stage.recipes, (r) => e.flow.inputLimit(r));
+  const most = sumBy(stage.recipes, (r) =>
+    Math.min(...r.inputs.map((i) => bufferById.get(i.buffer)!.capacity / i.perUnit)),
+  );
 }
