@@ -813,4 +813,5 @@ export function findPath(
   const plan = planOf(floorId, places);
   if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.02) return [a];
   if (options.avoid?.length) return search(plan, a, b, options);
+  const turn = options.heading === undefined ? null : Math.round(options.heading / (Math.PI / 4)) & 7;
 }
