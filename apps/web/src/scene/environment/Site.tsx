@@ -99,4 +99,10 @@ function surroundings() {
   b.box('glow', '#b99d63', [4.2, 1.1, 0.06], [13, 2.0, 71]);
   b.box('paint', '#2f7fd0', [6, 0.3, 5], [13, 3.3, 73]);
   b.hazard([9, 0.2, 0.15], [4, 1.1, 74.5]);
+  // tank farm beside Factory 1
+  for (const z of [-26, -18]) {
+    b.cyl('metal', '#cdd6de', 2.6, 8, [-100, 4.4, z], 'y', 34);
+    b.dome('metal', '#cdd6de', 2.6, [-100, 8.4, z]);
+    for (const y of [2, 5, 7.8]) b.ring('metal', '#9aa5b1', 2.62, 0.08, [-100, y, z], [Math.PI / 2, 0, 0]);
+  }
 }
