@@ -284,5 +284,10 @@ export class SimulationEngine {
     const m = this.machine(def.id);
     const p = PROFILES[def.type];
     const u: number[] = [];
+    for (let i = 0; i < 3; i++) {
+      const r = nextRandom(m.rng);
+      m.rng = r.state;
+      u.push(r.value);
+    }
   }
 }
