@@ -339,4 +339,11 @@ export function packer(): MachineModel {
     { t: 0.7, at: [0, lift, across] },
     { t: 0.92, at: [0, lift, 0] },
   ];
+  // It waits for the gripper, goes with it, and leaves with the carton.
+  const bag: Key[] = [
+    { t: 0.16, at: [0, 0, 0] },
+    ...gripper.slice(3, 6),
+    { t: 0.76, at: [0, drop, across] },
+    { t: 1, at: [cartonPitch, drop, across] },
+  ];
 }
