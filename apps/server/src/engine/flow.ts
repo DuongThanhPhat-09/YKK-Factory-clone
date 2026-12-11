@@ -675,5 +675,9 @@ export class FlowLedger {
       },
       taken.map((x) => ({ batch: x.batch.id, qty: x.qty })),
     );
+    for (const { batch } of taken) {
+      this.touch(batch);
+      this.retireIfEmpty(batch);
+    }
   }
 }
