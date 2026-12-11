@@ -12,6 +12,7 @@ import { castsShadow, cloneSurface } from '../materials/surfaces';
 import { canvasTexture, claddingTexture, signTexture } from '../materials/textures';
 import { noRaycast } from '../Parts';
 import { roofParts, storeyParts } from './facade';
+import { STOREY_BASE, storeyShell } from './walls';
 
 /** How visible the shell of an open building stays when it is shown as a transparent outline. */
 const GHOST = 0.14;
