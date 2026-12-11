@@ -12,3 +12,13 @@ beforeAll(() => {
 });
 const fresh = () => warm.clone();
 const of = (e: SimulationEngine, id: string) => flowLive(e).balance.find((b) => b.departmentId === id)!;
+
+describe('production balance', () => {
+  it('only reads the simulation', () => {
+    const e = fresh();
+    e.runFor(30);
+    const before = JSON.stringify(e.state);
+    balance(e, dependencies(e));
+    expect(JSON.stringify(e.state)).toBe(before);
+  });
+});
