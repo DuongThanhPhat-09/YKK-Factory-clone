@@ -114,3 +114,8 @@ const ringMaterial = new THREE.MeshBasicMaterial({
 });
 const ringGeometry = new THREE.RingGeometry(0.85, 0.95, 48).rotateX(-Math.PI / 2);
 const beamGeometry = new THREE.CylinderGeometry(0.018, 0.018, 2.6, 8).translate(0, 1.3, 0);
+
+/** Marks the selected batch, its past journey, and where what was made from it went. */
+function BatchFocus({ id }: { id: string }) {
+  const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
+}
