@@ -1407,5 +1407,58 @@ export class Fleet {
   private send(tr: TransportRt, idle: Candidate[]): void {
     const source = stopPlace(tr.from, 'out', this.s.layout);
     const at = toWorld(source);
+    for (const [n, trip] of tr.trips.entries()) {
+      if (trip.state !== 'WAITING') continue;
+      const near = idle
+        .filter((c) => this.serves(c.v, tr, source, c.floorId))
+        .map((c) => ({ c, far: this.approach(c, at) }))
+        .sort((p, q) => p.far - q.far);
+      if (near.length === 0) return;
+      try {
+        planRoute(source, stopPlace(tr.to, 'in', this.s.layout), this.s.layout, {
+          closed: this.closedDoors(),
+        });
+      } catch (error) {
+        if (!(error instanceof RouteError)) throw error;
+        tr.retry = Math.floor(this.s.t) + 1;
+        this.flow.blockTransport(tr, error.message);
+        return;
+      }
+      // Of the nearest ones, the one that can be there first, given the traffic.
+      let best: { c: Candidate; steps: StepRt[]; done: number } | null = null;
+      let problem: string | null = null;
+      for (const { c, far } of near.slice(0, this.past ? 1 : 2)) {
+        if (best && far > near[0]!.far + 6) break;
+        const { v } = c;
+        try {
+          const steps = this.draft(v, c.start, this.tasks(v, tr, false));
+          const done = steps?.find((x) => x.kind === 'work' && x.what === 'LOAD' && x.tr === tr.id)!.t1;
+          if (steps && (!best || done! < best.done)) best = { c, steps, done: done! };
+          if (steps) continue;
+          v.tried = this.clock + RETRY_MIN;
+          idle.splice(idle.indexOf(c), 1);
+        } catch (error) {
+          if (!(error instanceof RouteError)) throw error;
+          problem = error.message;
+        }
+      }
+      if (!best) {
+        if (problem) {
+          tr.retry = Math.floor(this.s.t) + 1;
+          this.flow.blockTransport(tr, problem);
+        }
+        return;
+      }
+      this.flow.blockTransport(tr, null);
+      tr.retry = null;
+      trip.state = 'ASSIGNED';
+      const { v } = best.c;
+      trip.vehicle = v.id;
+      if (v.trip) v.next = { tr: tr.id, n };
+      else v.trip = { tr: tr.id, n };
+      const tasks = this.tasks(v, tr, false);
+      this.commit(v, this.better(v, best.c.start, tasks, best.steps) ?? best.steps);
+      idle.splice(idle.indexOf(best.c), 1);
+    }
   }
 }
