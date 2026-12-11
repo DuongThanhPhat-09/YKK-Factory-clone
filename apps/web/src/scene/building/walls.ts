@@ -29,3 +29,4 @@ export function wallGeometry(
   for (const n of [...notches].sort((a, b) => a.at - b.at)) {
     const [x0, x1] = [Math.max(-half, n.at - n.half), Math.min(half, n.at + n.half)];
     if (x1 <= x0) continue;
+    shape.lineTo(x0, 0);
