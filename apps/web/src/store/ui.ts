@@ -55,4 +55,6 @@ interface UiStore {
   flowMode: FlowMode;
   flowFilter: FlowFilter;
   showBottlenecks: boolean;
+  /** Everything about the selection is shown, rather than the essentials. */
+  details: boolean;
 }
