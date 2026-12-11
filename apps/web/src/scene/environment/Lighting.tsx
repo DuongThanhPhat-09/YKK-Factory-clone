@@ -65,4 +65,11 @@ export function Lighting() {
     [],
   );
   const fog = useMemo(() => new THREE.Fog('#ffffff', 260, 760), []);
+  useEffect(() => {
+    scene.fog = fog;
+    return () => {
+      scene.fog = null;
+      sky.dispose();
+    };
+  }, [scene, fog, sky]);
 }
