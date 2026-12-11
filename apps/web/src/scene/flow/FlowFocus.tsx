@@ -112,3 +112,4 @@ const ringMaterial = new THREE.MeshBasicMaterial({
   opacity: 0.95,
   side: THREE.DoubleSide,
 });
+const ringGeometry = new THREE.RingGeometry(0.85, 0.95, 48).rotateX(-Math.PI / 2);
