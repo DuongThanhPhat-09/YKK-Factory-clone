@@ -452,4 +452,19 @@ describe('storage crane', () => {
       },
       recent,
     }) as unknown as WarehouseLive;
+
+  it('follows the progress on the server, and holds on a pause or a fault', () => {
+    const c = new CraneClock();
+    c.advance(live({ progress: 0.25 }), 1 / 60, true);
+    expect(c.at).toBe(10.25);
+    const next = live({ progress: 0.5 });
+    for (let i = 0; i < 15; i++) c.advance(next, 1 / 60, true);
+    const held = c.at;
+    expect(held).toBeGreaterThan(10.3);
+    expect(held).toBeLessThan(10.5);
+    for (let i = 0; i < 600; i++) c.advance(next, 1 / 60, false);
+    expect(c.at).toBe(held);
+    for (let i = 0; i < 60; i++) c.advance(next, 1 / 60, true);
+    expect(c.at).toBe(10.5);
+  });
 });
