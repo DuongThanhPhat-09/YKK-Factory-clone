@@ -36,3 +36,9 @@ export const arcX = (x: number, cy: number, cz: number, r: number, a0: number, a
     const a = a0 + ((a1 - a0) * i) / n;
     return [x, cy + Math.sin(a) * r, cz + Math.cos(a) * r];
   });
+/** Points on an arc in the plane perpendicular to z. Angles from +x toward +y. */
+export const arcZ = (z: number, cx: number, cy: number, r: number, a0: number, a1: number, n = 6): V3[] =>
+  range(n + 1).map((i) => {
+    const a = a0 + ((a1 - a0) * i) / n;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, z];
+  });
