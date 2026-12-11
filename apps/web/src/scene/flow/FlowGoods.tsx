@@ -82,4 +82,22 @@ class Pool {
   private n = 0;
   private fixed = 0;
   private dirty = true;
+
+  constructor(
+    parts: readonly Part[],
+    private readonly capacity: number,
+    tinted: boolean,
+    shadow = true,
+  ) {
+    this.meshes = parts.map((p) => {
+      const mesh = new THREE.InstancedMesh(p.geometry, MATERIALS[p.surface], capacity);
+      mesh.castShadow = shadow && castsShadow(p.surface);
+      mesh.receiveShadow = p.surface !== 'glow';
+      mesh.frustumCulled = false;
+      mesh.raycast = noRaycast;
+      mesh.userData['tinted'] = tinted && p.surface === 'fabric';
+      mesh.count = 0;
+      return mesh;
+    });
+  }
 }
