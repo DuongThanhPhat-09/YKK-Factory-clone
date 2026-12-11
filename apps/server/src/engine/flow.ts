@@ -129,5 +129,6 @@ export class FlowLedger {
   adoptTransports(): void {
     const f = this.f as Partial<FlowRt> & FlowRt;
     f.vehicles ??= newFleet();
+    f.lifts ??= newLifts();
   }
 }
