@@ -218,4 +218,15 @@ function mergeSegments(hops: NetworkHop[]): Segment[] {
     hop: NetworkHop;
   }
   const lines = new Map<string, { axis: 0 | 1 | 2; sign: 1 | -1; at: Point; spans: Span[] }>();
+  for (const hop of hops)
+    for (let i = 1; i < hop.path.length; i++) {
+      const a = hop.path[i - 1]!;
+      const b = hop.path[i]!;
+      const axis = ([0, 1, 2] as const).find((k) => Math.abs(a[k] - b[k]) > 0.01)!;
+      const sign = b[axis] > a[axis] ? 1 : -1;
+      const key = [axis, sign, ...a.map((v, k) => (k === axis ? '*' : v.toFixed(2)))].join();
+      const line = lines.get(key) ?? { axis, sign, at: a, spans: [] };
+      line.spans.push({ lo: Math.min(a[axis], b[axis]), hi: Math.max(a[axis], b[axis]), hop });
+      lines.set(key, line);
+    }
 }
