@@ -85,4 +85,5 @@ function chainBench(b: Builder, line: Line, z: number): void {
 /** Coil line: two sewing heads join the coil to a pair of tapes. */
 function coilStitcher(): MachineModel {
   const z = 0.25;
+  const heads = [-0.75, 0.55];
 }
