@@ -181,4 +181,5 @@ export function inputFor(
   unit: string = bufferById.get(recipe.output)!.unit,
 ): number {
   const out = bufferById.get(recipe.output)!;
+  if (unit !== out.unit) throw new UnitError(`${out.name} is counted in ${out.unit}, not in ${unit}`);
 }
