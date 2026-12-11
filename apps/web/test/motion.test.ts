@@ -592,3 +592,5 @@ describe('webs and the rollers that carry them', () => {
   it('turn the rollers as fast as the web is drawn moving, on every line', () => {
     for (const v of ['COL', 'MET', 'VIS']) {
       expect(surface('chainAssembly', v, 1.8, 0.45)).toBeCloseTo(WEB_SPEED.chain, 9);
+      expect(surface('chainAssembly', v, 1.17, 0.066)).toBeCloseTo(WEB_SPEED.chain, 9);
+    }
