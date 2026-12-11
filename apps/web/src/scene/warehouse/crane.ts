@@ -90,4 +90,13 @@ export function craneAt(w: WarehouseDef, m: CraneMove, p: number, out: CranePose
 /** Movement number `n` of a storage system, as far as the last message tells. */
 function moveNumber(live: WarehouseLive, n: number): CraneMove | null {
   const { crane, recent } = live;
+  if (n === crane.move)
+    return crane.busy
+      ? {
+          slot: crane.slot,
+          inbound: crane.direction === 'INBOUND',
+          itemId: crane.itemId,
+          start: crane.start,
+        }
+      : null;
 }
