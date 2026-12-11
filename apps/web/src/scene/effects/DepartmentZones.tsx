@@ -39,4 +39,20 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
       m.visible = m.opacity > 0.004;
     }
   });
+  return (
+    <>
+      {depts.map((d, i) => (
+        <mesh
+          key={d.id}
+          material={materials[i]!}
+          position={[(d.zone.x0 + d.zone.x1) / 2, 0.02, (d.zone.z0 + d.zone.z1) / 2]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          raycast={noRaycast}
+          renderOrder={-1}
+        >
+          <planeGeometry args={[d.zone.x1 - d.zone.x0, d.zone.z1 - d.zone.z0]} />
+        </mesh>
+      ))}
+    </>
+  );
 }
