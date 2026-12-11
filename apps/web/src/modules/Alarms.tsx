@@ -31,4 +31,5 @@ export default function Alarms() {
     filter === 'RESOLVED' ? '/alarms?status=RESOLVED&limit=150' : null,
     4000,
   );
+  const selectMachine = useUi((s) => s.selectMachine);
 }
