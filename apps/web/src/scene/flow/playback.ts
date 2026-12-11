@@ -172,4 +172,9 @@ export class Playback {
     this.vehicles.clear();
     this.pose(0);
   }
+
+  /** Everything stands still unless the simulation runs. */
+  tick(now: number, dt: number, running: boolean): void {
+    void now;
+  }
 }
