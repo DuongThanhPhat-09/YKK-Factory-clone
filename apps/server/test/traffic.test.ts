@@ -397,3 +397,30 @@ describe('stops', () => {
     }
   });
 });
+
+describe('cargo', () => {
+  it('is in exactly one place at any time', () => {
+    const e = fresh();
+    let moved = 0;
+    for (let i = 0; i < 400; i++) {
+      e.step();
+      for (const tr of flow(e).transports) {
+        const c = e.flow.fleet.custody(tr);
+        const all = tr.trips.reduce((n, t) => n + t.n, 0);
+        expect(Math.min(c.source, c.vehicles, c.destination)).toBeGreaterThanOrEqual(0);
+        expect(c.source + c.vehicles + c.destination).toBe(all);
+        if (c.vehicles > 0) moved++;
+      }
+      // A load belongs to one vehicle, and a vehicle carries one load.
+      const trips = flow(e).vehicles.flatMap((v) => [v.trip, v.next].filter((x) => x != null));
+      const keys = trips.map((t) => `${t.tr}:${t.n}`);
+      expect(new Set(keys).size).toBe(keys.length);
+      for (const tr of flow(e).transports)
+        tr.trips.forEach((t, n) => {
+          const taken = t.state === 'ASSIGNED' || t.state === 'LOADED';
+          expect(keys.includes(`${tr.id}:${n}`), `${tr.id}:${n} ${t.state}`).toBe(taken);
+        });
+    }
+    expect(moved).toBeGreaterThan(100);
+  });
+});
