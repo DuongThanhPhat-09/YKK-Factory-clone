@@ -114,3 +114,6 @@ export const DOOR_FAULTS: Record<
   SENSOR_FAILURE: {
     label: 'Sensor failure',
     leaves: 'OPEN',
+    note: 'Fail safe: it opens fully and stays open, as it cannot tell whether the doorway is clear.',
+  },
+};
