@@ -265,3 +265,10 @@ model BillOfMaterials {
 }
 
 /// Conceptual transport between machines. Not a real route.
+model TransportRoute {
+  id      String @id
+  fromId  String
+  toId    String
+  mode    String
+  minutes Float
+}
