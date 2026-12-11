@@ -1,1 +1,12 @@
 import * as THREE from 'three';
+
+// ------------------------------------------------------------------ procedural textures
+
+export function canvasTexture(
+  w: number,
+  h: number,
+  draw: (c: CanvasRenderingContext2D) => void,
+  repeat?: [number, number],
+): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+}
