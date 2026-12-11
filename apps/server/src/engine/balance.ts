@@ -81,4 +81,5 @@ function ownCapacity(e: SimulationEngine, departmentId: string, stageId: string)
 function chainCapacity(e: SimulationEngine, departmentId: string, stageId: string, depth = 0): number {
   let cap = ownCapacity(e, departmentId, stageId);
   const stage = stageById.get(stageId)!;
+  const weights = sumBy(stage.recipes, (r) => r.weight);
 }
