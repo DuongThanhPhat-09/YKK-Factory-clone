@@ -69,4 +69,22 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   let best: { cost: number; pos: [number, number, number] } | null = null;
   // Machines turned by 180 degrees still face the viewer best from the open side of the building.
   const front = (-p.rotation * Math.PI) / 180;
+  APPROACHES.forEach(([a, e], i) => {
+    const az = front + a;
+    const pos: [number, number, number] = [
+      target[0] + Math.sin(az) * Math.cos(e) * r,
+      target[1] + Math.sin(e) * r,
+      target[2] + Math.cos(az) * Math.cos(e) * r,
+    ];
+    let cost = i * 0.012;
+    for (const o of others) {
+      // Standing inside a neighbour is worse than looking past one.
+      const inO = pos[0] > o.x0 - 0.6 && pos[0] < o.x1 + 0.6 && pos[2] > o.z0 - 0.6 && pos[2] < o.z1 + 0.6;
+      if (inO && pos[1] < o.h + 0.8) cost += 5;
+      cost += blocked(pos, target, o) * 4;
+      for (const s of [-0.4, 0.4])
+        cost += blocked(pos, [target[0] + s * w, target[1], target[2] + s * 0.4 * d], o) * 1.5;
+    }
+    if (!best || cost < best.cost) best = { cost, pos };
+  });
 }
