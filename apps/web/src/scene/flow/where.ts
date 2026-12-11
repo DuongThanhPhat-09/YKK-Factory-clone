@@ -84,3 +84,4 @@ export function matches(
 
 /** Containers on one stand: along, across, and on top of each other. */
 const STACK = [2, 2, 4] as const;
+export const STAND_CAPACITY = STACK[0] * STACK[1] * STACK[2];
