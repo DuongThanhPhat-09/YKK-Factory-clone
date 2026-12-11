@@ -81,3 +81,10 @@ export function Label({
   });
   return <group ref={anchor} position={position} />;
 }
+
+export interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
