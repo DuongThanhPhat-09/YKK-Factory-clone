@@ -69,6 +69,7 @@ function DoorRows() {
           })}
         </tbody>
       </table>
+      <label className="mt-1 flex items-center gap-1">
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
