@@ -239,4 +239,7 @@ export function Exterior({ b }: { b: BuildingDef }) {
   const entered = useUi((s) => s.entered === b.id);
   const insideAny = useUi((s) => s.entered !== null);
   const showShell = useUi((s) => s.showShell);
+  const level = useUi((s) =>
+    s.entered === b.id ? (b.floors.find((f) => f.id === s.floorId)?.level ?? 1) : 0,
+  );
 }
