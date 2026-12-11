@@ -157,3 +157,11 @@ function toGround(dept: string, [x, y, z]: Point, level: number): Point[] {
 
 const round = (n: number) => Math.round(n * 100) / 100;
 const same = (a: Point, b: Point) => a.every((v, i) => Math.abs(v - b[i]!) < 0.01);
+
+/**
+ * Transport network for the given routes. Lines run along the axes: across the floors, in the goods lifts from floor
+ * to floor, and on the lanes between buildings.
+ */
+export function buildNetwork(routes: readonly ProductRouteDto[]): Network {
+  const raw = collect(routes);
+}
