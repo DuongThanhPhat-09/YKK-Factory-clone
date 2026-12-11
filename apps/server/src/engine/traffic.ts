@@ -354,4 +354,5 @@ export function timesAt(knots: readonly Knot[], s: number): [number, number] {
     for (let j = i; j < n && knots[j]![1] <= s + 1e-6; j++) last = knots[j]![0];
     break;
   }
+  return [first, last];
 }
