@@ -218,3 +218,18 @@ const boxStyle = (border: string) => ({ background: 'rgba(9,15,26,.92)', borderC
 
 /** How far toward the viewer a label stands, as a share of the zone's depth. Set where neighbours would collide. */
 const LABEL_FRONT: Record<string, number> = { WH3: 0.55, PCK: 0.06, VIS: -0.25 };
+
+function DepartmentLabel({
+  id,
+  n,
+  border,
+  sends,
+}: {
+  id: string;
+  n: number | null;
+  border: string;
+  /** What goes on to another department of the same building. The lanes label the rest. */
+  sends: NetworkHop[];
+}) {
+  const select = useUi((s) => s.selectDepartment);
+}
