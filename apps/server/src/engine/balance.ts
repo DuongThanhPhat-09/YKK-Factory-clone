@@ -117,4 +117,10 @@ function useOf(e: SimulationEngine, buffer: string): number {
     return BASE_DEMAND * e.demandFactor() * p.mix;
   }
   let use = 0;
+  for (const s of STAGES) {
+    const weights = sumBy(s.recipes, (r) => r.weight);
+    for (const r of s.recipes)
+      for (const i of r.inputs)
+        if (i.buffer === buffer) use += stageCapacity(e, s.id) * safeDiv(r.weight, weights) * i.perUnit;
+  }
 }
