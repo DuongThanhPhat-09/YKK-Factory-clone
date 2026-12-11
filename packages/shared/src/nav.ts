@@ -518,4 +518,5 @@ const crosses = (r: Rect, x0: number, z0: number, x1: number, z1: number): boole
 
 function planOf(floorId: string, places?: PlacementMap): Plan {
   const key = `${floorId}|${layoutKey(floorId, places)}`;
+  let plan = plans.get(key);
 }
