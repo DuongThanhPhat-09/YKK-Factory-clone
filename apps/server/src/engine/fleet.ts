@@ -1968,5 +1968,11 @@ export class Fleet {
       waiting: 0,
       congestion: round3(f.jam[floorId] ?? 0),
     }));
+    for (const v of this.all) {
+      if (v.status === 'IDLE') continue;
+      const id = placeNow(v).floorId;
+      const floor = floors.find((x) => x.floorId === id)!;
+      floor[v.status === 'WAITING' || v.status === 'BLOCKED' ? 'waiting' : 'moving']++;
+    }
   }
 }
