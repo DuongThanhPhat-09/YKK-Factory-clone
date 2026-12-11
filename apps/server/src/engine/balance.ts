@@ -87,4 +87,12 @@ function chainCapacity(e: SimulationEngine, departmentId: string, stageId: strin
     for (const i of r.inputs)
       perUnit.set(i.buffer, (perUnit.get(i.buffer) ?? 0) + (i.perUnit * r.weight) / weights);
   if (depth > 12) return cap;
+  for (const [buffer, per] of perUnit) {
+    const maker = STAGES.find(
+      (s) =>
+        s.recipes.some((r) => r.output === buffer) &&
+        machinesOf.get(departmentId)!.some((m) => m.stageId === s.id),
+    );
+    if (maker && per > 0) cap = Math.min(cap, chainCapacity(e, departmentId, maker.id, depth + 1) / per);
+  }
 }
