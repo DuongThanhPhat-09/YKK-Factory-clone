@@ -316,4 +316,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('COIL-F1', 'Mechanical', 'Coil forming mandrel fault'), f('COIL-F2', 'Process', 'Monofilament feed interrupted')],
     warning: w('COIL-W', 'vibration', 'Coil machine vibration warning'),
   },
+  chainAssembly: {
+    label: 'Chain Assembly Machine', size: [5.2, 2.8, 2.8], temp: [40, 56], vib: [2.8, 5], power: [2, 9], rel: [1400, 12], defect: 0.006,
+    faults: [f('CHN-F1', 'Mechanical', 'Chain assembly head fault'), f('CHN-F2', 'Process', 'Tape misalignment at chain assembly')],
+    warning: w('CHN-W', 'vibration', 'Chain assembly vibration high'),
+  },
 };
