@@ -115,3 +115,7 @@ function FadeParts({ parts, set }: { parts: Part[]; set: FadeSet }) {
 }
 
 const useLod = () => LOD[useUi((s) => s.quality)];
+
+function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
+  const lod = useLod();
+}
