@@ -940,3 +940,12 @@ function rounded(line: Point2[], free: (p: Point2) => boolean): Point2[] {
   out.push(line.at(-1)!);
   return out.filter((p, i) => i === 0 || Math.hypot(p[0] - out[i - 1]![0], p[1] - out[i - 1]![1]) > 1e-3);
 }
+
+/** The stretches of a path that are off the lanes. */
+function offLanes(
+  path: readonly Point3[],
+  upstairs: string | null,
+  places?: PlacementMap,
+): [number, number][] {
+  const out: [number, number][] = [];
+}
