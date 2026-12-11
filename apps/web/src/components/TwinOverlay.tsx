@@ -125,3 +125,12 @@ function Location({ explorer, setExplorer }: { explorer: boolean; setExplorer: (
     </nav>
   );
 }
+
+/** Machines by status. */
+function Legend() {
+  const counts = useLive((s) => {
+    const c: Record<string, number> = {};
+    for (const m of Object.values(s.live?.machines ?? {})) c[m.status] = (c[m.status] ?? 0) + 1;
+    return MACHINE_STATUSES.map((x) => c[x] ?? 0).join();
+  }).split(',');
+}
