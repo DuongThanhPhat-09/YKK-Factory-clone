@@ -331,4 +331,16 @@ describe('3D toolbar', () => {
     click(button('Reset camera', bar()));
     expect(ui().cameraTick).toBe(tick + 3);
   });
+
+  it('chooses a floor, and opens up a building', () => {
+    expect(button('Building cutaway', bar()).disabled, 'no building chosen').toBe(true);
+    click(button('Floor', bar()));
+    click(button('Factory 2 · Floor 2', bar()));
+    expect(ui()).toMatchObject({ entered: 'F2', floorId: 'F2-2' });
+    click(button('Building cutaway', bar()));
+    expect(ui().showShell).toBe(true);
+    act(() => ui().selectBuilding('F3'));
+    click(button('Building cutaway', bar()));
+    expect(ui().entered).toBe('F3');
+  });
 });
