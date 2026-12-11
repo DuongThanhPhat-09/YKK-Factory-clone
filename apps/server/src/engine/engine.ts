@@ -559,5 +559,6 @@ export class SimulationEngine {
       simMinute: s.t,
     };
     this.events.movements.push(move);
+    rt.recent = [move, ...rt.recent].slice(0, 12);
   }
 }
