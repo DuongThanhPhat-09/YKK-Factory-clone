@@ -455,3 +455,16 @@ describe('simulation controls', () => {
     expect(sent.map((s) => s.body.action)).toEqual(['reset']);
   });
 });
+
+describe('small screens', () => {
+  it('the navigation moves below and the selection becomes a drawer', () => {
+    act(() => ui().selectMachine('WVG-03'));
+    expect(region('Main')!.parentElement!.className).toMatch(/flex-col-reverse.*md:flex-row/);
+    expect(region('Selection')!.className).toContain('max-md:!w-full');
+    expect(region('Selection')!.parentElement!.className).toMatch(/absolute.*bottom-.*md:contents/);
+  });
+
+  it('keeps saying what the 3D view is not', () => {
+    expect(host.textContent).toContain('Conceptual 3D Simulation - Not an Actual Plant Layout');
+  });
+});
