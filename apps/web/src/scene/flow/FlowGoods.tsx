@@ -58,3 +58,6 @@ export const motions = playback.vehicles;
  * stays apart on goods, where it is what they are made of.
  */
 const simple = new WeakMap<readonly Part[], Part[]>();
+function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[] {
+  const known = simple.get(parts);
+}
