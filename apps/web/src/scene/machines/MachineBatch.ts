@@ -175,5 +175,10 @@ export class MachineBatch {
   /** Advances every drive. Parts of machines that did not move, and machines out of view, are left alone. */
   update(dt: number, frustum: THREE.Frustum | null, parent: THREE.Matrix4): void {
     let inView = true;
+    if (frustum) {
+      sphere.copy(this.sphere).applyMatrix4(parent);
+      inView = frustum.intersectsSphere(sphere);
+      this.group.visible = inView;
+    }
   }
 }
