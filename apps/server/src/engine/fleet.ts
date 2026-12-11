@@ -1092,5 +1092,16 @@ export class Fleet {
     const now = this.clock;
     this.crossings = [];
     this.standing_.clear();
+    for (const v of this.all) {
+      for (const step of v.steps)
+        if (step.t1 >= now - 1)
+          for (const c of this.crossingsOf(v, step))
+            if (c.leave + DOORS[c.door]!.holdMin >= now) this.crossings.push({ ...c, v });
+      const step = this.current(v);
+      if (step && step.kind === 'drive' && step.t1 > now) continue;
+      const b = this.bodies.get(v.id)!;
+      const bits = doorsIn(this.under(b, v.pos[0], v.pos[2], v.heading, levelOf(v.pos[1])));
+      for (let d = 0; bits >> d; d++) if (bits & (1 << d)) this.standing_.set(d, v.id);
+    }
   }
 }
