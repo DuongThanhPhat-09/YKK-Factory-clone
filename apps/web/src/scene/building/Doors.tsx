@@ -264,7 +264,7 @@ const pose = new THREE.Object3D();
 /** The two warning beacons of a door, inside and out, on the side away from the drive: one mesh, lit with its state. */
 const beaconGeometry = (H: number) =>
   mergeGeometries(
-    [0.4, -0.5].map((x) => new THREE.SphereGeometry(0.09, 12, 8).translate(x, BASE + H + 0.42, W / 2 + 0.1)),
+    [0.42, -0.62].map((x) => new THREE.SphereGeometry(0.09, 12, 8).translate(x, H + 0.42, -(W / 2 + 0.3))),
     false,
   )!;
 
