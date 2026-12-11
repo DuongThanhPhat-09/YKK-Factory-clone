@@ -56,3 +56,13 @@ class ErrorBoundary extends Component<{ children: ReactNode; label: string }, { 
     );
   }
 }
+
+function Loading({ text }: { text: string }) {
+  return (
+    <div className="grid h-full place-items-center text-sm text-ink-2">
+      <span className="flex items-center gap-2">
+        <LoaderCircle size={18} className="animate-spin text-accent" /> {text}
+      </span>
+    </div>
+  );
+}
