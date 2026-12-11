@@ -40,3 +40,7 @@ export function motionBody(type: VehicleType): MotionBody {
 // ------------------------------------------------------------------ geometry of a way
 
 const lengths = new WeakMap<readonly Point3[], Float64Array>();
+/** Distance of each point of a path from its start. */
+function measure(path: readonly Point3[]): Float64Array {
+  let cum = lengths.get(path);
+}
