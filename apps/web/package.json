@@ -1,0 +1,37 @@
+{
+  "name": "@twin/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@twin/shared": "1.0.0",
+    "framer-motion": "12.43.0",
+    "lucide-react": "0.550.0",
+    "postprocessing": "6.39.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "recharts": "3.11.3",
+    "three": "0.180.0",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.180.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "tailwindcss": "4.3.5",
+    "vite": "7.3.8"
+  }
+}
