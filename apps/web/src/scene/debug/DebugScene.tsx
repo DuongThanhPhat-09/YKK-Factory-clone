@@ -212,6 +212,7 @@ function Doors() {
       const m = new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]).setPosition(d.x, FLOOR_Y, d.z);
       const at = (q: V3): V3 => new THREE.Vector3(...q).applyMatrix4(m).toArray();
       const H = d.height;
+      l.seg(at([0, 0.02, 0]), at([1.2, 0.02, 0]), '#ff6b6b');
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
