@@ -14,3 +14,5 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
     </div>
   );
 }
+
+const stageName = (id: string | null) => STAGES.find((s) => s.id === id)?.name ?? id;
