@@ -375,4 +375,19 @@ export async function buildApp(
   app.get<{ Params: Params }>('/api/batches/:id', async (req) =>
     batchDetail(db, runtime.engine, req.params.id),
   );
+
+  // ------------------------------------------------------------ product routes (visualisation only)
+  const parseRoute = (r: {
+    id: string;
+    name: string;
+    disclaimer: string;
+    isCustom: boolean;
+    definition: string;
+  }): ProductRouteDto => ({
+    id: r.id,
+    name: r.name,
+    disclaimer: r.disclaimer,
+    isCustom: r.isCustom,
+    ...(JSON.parse(r.definition) as Pick<ProductRouteDto, 'streams' | 'tail' | 'color'>),
+  });
 }
