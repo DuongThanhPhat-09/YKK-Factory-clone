@@ -30,3 +30,4 @@ import type { BatchRt, EngineEvents, EngineState, FlowRt, JobRt, TransportRt } f
 const EPS = 1e-6;
 /** Rejected goods stay visible this long before they are cleared away. */
 const REJECT_SHOWN_MIN = 20;
+const TRUCK_PALLETS = 4;
