@@ -95,3 +95,14 @@ CREATE TABLE "ProductionRecord" (
     "energyKwh" REAL NOT NULL,
     CONSTRAINT "ProductionRecord_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "DowntimeEvent" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "machineId" TEXT NOT NULL,
+    "category" TEXT NOT NULL,
+    "reason" TEXT NOT NULL,
+    "startMinute" REAL NOT NULL,
+    "endMinute" REAL,
+    CONSTRAINT "DowntimeEvent_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
