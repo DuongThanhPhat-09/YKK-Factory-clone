@@ -1637,4 +1637,9 @@ export class Fleet {
       v.heading = step.heading;
     }
   }
+
+  /** What a ride looks like some minutes after it began. */
+  private riding(step: Extract<StepRt, { kind: 'lift' }>, t: number) {
+    return liftRide(step.path, step.heading, t, this.spot);
+  }
 }
