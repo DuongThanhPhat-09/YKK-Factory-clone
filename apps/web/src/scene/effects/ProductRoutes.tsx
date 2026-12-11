@@ -272,4 +272,22 @@ function LaneLabel({
     rows.set(material, row);
   }
   if (rows.size === 0) return null;
+  return (
+    <Label position={[(lane.from + lane.to) / 2, LANE.roof + 0.6, LANE.z]} z={30} interactive={false}>
+      {/* Sits above the lane, on a stem that points at it. */}
+      <div className="flex -translate-y-1/2 flex-col items-center">
+        <div className={`${BOX} space-y-0.5`} style={boxStyle('rgba(90,112,150,.6)')}>
+          {[...rows].map(([material, r]) => (
+            <div key={material} className="flex items-center gap-1.5">
+              <i className="size-2 rounded-full" style={{ background: colorFor([...r.products], chosen) }} />
+              {material}
+              <ArrowRight size={11} className="text-ink-3" />
+              <span className="text-ink-2">{r.to.join(', ')}</span>
+            </div>
+          ))}
+        </div>
+        <div className="h-8 w-px bg-ink-3" />
+      </div>
+    </Label>
+  );
 }
