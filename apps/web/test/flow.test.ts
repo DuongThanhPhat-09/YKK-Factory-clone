@@ -68,3 +68,4 @@ const batch = (id: string, p: Partial<BatchDto> = {}): BatchDto => ({
 });
 const flowOf = (batches: BatchDto[], machines: FlowLive['machines']) =>
   ({ batches, machines, transports: [], vehicles: [] }) as unknown as FlowLive;
+const standing = (...args: Parameters<typeof place>) => place(...args).goods;
