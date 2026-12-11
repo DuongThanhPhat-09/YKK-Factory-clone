@@ -708,4 +708,6 @@ export interface FlowSample {
   flow: Record<string, number>;
   /** Batches standing in each department. */
   stock: Record<string, number>;
+  /** Mean minutes per job that finished in the period, by department. */
+  jobMin: Record<string, number>;
 }
