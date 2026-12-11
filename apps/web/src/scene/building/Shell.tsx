@@ -155,3 +155,14 @@ function overheadParts(w: number, d: number): { steel: Part[]; lamps: Part[] } {
     }
   return { steel: s.build(), lamps: l.build() };
 }
+
+/** Truss spanning z at `x`, between two heights. */
+export function truss(b: Builder, x: number, d: number, y0: number, y1: number, color = '#646f7a'): void {
+  for (const y of [y0, y1]) b.box('paint', color, [0.16, 0.12, d], [x, y, 0]);
+  const n = Math.round(d / 2.4);
+  for (const i of range(n)) {
+    const z0 = -d / 2 + (i * d) / n;
+    const z1 = z0 + d / n;
+    b.rod('paint', color, 0.05, [x, i % 2 ? y1 : y0, z0], [x, i % 2 ? y0 : y1, z1], 6);
+  }
+}
