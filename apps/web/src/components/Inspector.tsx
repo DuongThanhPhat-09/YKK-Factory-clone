@@ -57,3 +57,12 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 const word = (s: string) => (s[0] + s.slice(1).toLowerCase()).replace('_', ' ');
+
+function Row({ k, v }: { k: string; v: React.ReactNode }) {
+  return (
+    <div className="flex justify-between gap-3 border-b border-line/60 py-1.5 text-xs last:border-0">
+      <span className="text-ink-3">{k}</span>
+      <span className="tnum text-right text-ink">{v}</span>
+    </div>
+  );
+}
