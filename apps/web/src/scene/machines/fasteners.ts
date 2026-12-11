@@ -292,3 +292,8 @@ class Helix extends THREE.Curve<THREE.Vector3> {
     return target.set((t - 0.5) * 1.7, Math.sin(a) * 0.11, Math.cos(a) * 0.11);
   }
 }
+
+/** Coil former: monofilament is wound on a heated mandrel into a spiral. */
+export function coilFormer(): MachineModel {
+  const lines = [-0.5, 0.0, 0.5];
+}
