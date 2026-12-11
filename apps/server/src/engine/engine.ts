@@ -710,5 +710,6 @@ export class SimulationEngine {
     description: string,
   ): void {
     const s = this.state;
+    if (s.alarms[key]) return;
   }
 }
