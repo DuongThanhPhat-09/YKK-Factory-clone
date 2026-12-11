@@ -191,4 +191,12 @@ export class Playback {
     }
     this.pose(dt);
   }
+
+  /** How far a door is open at the time shown, or at another one. */
+  doorOpen(i: number, t = this.time): number {
+    const part = this.queue[0];
+    const d = part?.doors[i];
+    if (d) return cargoAt(d.motion, t, d.open);
+    return this.shown?.doors?.[i]?.open ?? 0;
+  }
 }
