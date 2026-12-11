@@ -6,3 +6,7 @@ import { build, DARK, IRON, type MachineModel, moving, PAINT, PI, STEEL } from '
  * no recipe, chemical or process parameter is represented.
  */
 const SHELL = '#c9d1d8';
+
+export function dyeing(): MachineModel {
+  const y = 1.95;
+}
