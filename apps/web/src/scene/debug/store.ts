@@ -21,6 +21,7 @@ interface DebugStore {
   toggle: (l: Layer) => void;
   /** A door drawn held at an opening, to inspect it. Drawing only: the simulation is not touched. */
   doorHold: { id: string; open: number } | null;
+  holdDoor: (hold: { id: string; open: number } | null) => void;
 }
 export const useDebug = create<DebugStore>((set) => ({
   on: Object.fromEntries(Object.keys(LAYERS).map((l) => [l, false])) as Record<Layer, boolean>,
