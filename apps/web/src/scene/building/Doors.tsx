@@ -11,7 +11,7 @@ import {
   FLOOR_Y,
   RAMP_LENGTH,
   SLIDE_LEAF,
-  smoothStep,
+  SLIDE_TRAVEL,
 } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
