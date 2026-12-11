@@ -46,4 +46,5 @@ export function aggregateOee(inputs: readonly OeeInput[]): OeeResult {
   }
   const availability = clamp01(safeDiv(operating, planned));
   const performance = clamp01(safeDiv(idealTotal, operating));
+  const quality = clamp01(safeDiv(idealGood, idealTotal));
 }
