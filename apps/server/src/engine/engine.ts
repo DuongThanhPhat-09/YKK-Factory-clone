@@ -343,5 +343,20 @@ export class SimulationEngine {
     let made = 0;
     let good = 0;
     let budget = cap;
+    while (budget > cap * 1e-6) {
+      const job = this.flow.job(def.id) ?? this.flow.startJob(def, stage);
+      if (!job) break;
+      const output = stage.recipes[job.recipe]!.output;
+      const fill = this.state.buffers[output]! / bufferById.get(output)!.capacity;
+      const throttle = fill <= 0.85 ? 1 : Math.max(MIN_THROTTLE, (1 - fill) / 0.15);
+      const q = Math.min(budget * throttle, job.qty - job.done);
+      const bad = q * Math.min(0.3, defect * job.qf);
+      job.done += q;
+      job.rejected += bad;
+      made += q;
+      good += q - bad;
+      budget -= q / throttle;
+      if (job.qty - job.done <= 1e-9) this.flow.finishJob(def, stage);
+    }
   }
 }
