@@ -1662,5 +1662,6 @@ export class Fleet {
     const rise = floorHeightOf(`${lift.buildingId}-2`) - floorHeightOf(`${lift.buildingId}-1`);
     const gap = path[0]![1] - lift.y;
     lift.phase = 'CALLED';
+    lift.y += Math.sign(gap) * Math.min(Math.abs(gap), (rise * dt) / LIFT_MIN);
   }
 }
