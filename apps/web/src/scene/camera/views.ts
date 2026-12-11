@@ -110,4 +110,19 @@ export function viewFor(s: ViewState, placements: Placements): View | null {
     const v = machineView(id, placements, s.closeUp);
     return [v[0] + bx, v[1] + y, v[2] + bz, v[3] + bx, v[4] + y, v[5] + bz];
   }
+  if (s.entered) {
+    const b = buildingById.get(s.entered)!;
+    const floor = b.floors.find((f) => f.id === s.floorId) ?? b.floors[0]!;
+    const y = floorY(b.id, floor.id);
+    const [bx, bz] = b.position;
+    if (s.departmentId) {
+      const { zone } = departmentById.get(s.departmentId)!;
+      const cx = bx + (zone.x0 + zone.x1) / 2;
+      const cz = bz + (zone.z0 + zone.z1) / 2;
+      const r = Math.max(zone.x1 - zone.x0, (zone.z1 - zone.z0) * 1.1) * 0.68 + 5;
+      return [cx + r * 0.28, y + r * 0.68, cz + r * 0.86, cx, y, cz];
+    }
+    const r = Math.max(b.width, b.depth * 1.4);
+    return [bx + r * 0.16, y + r * 0.6, bz + r * 0.72, bx, y, bz - 1];
+  }
 }
