@@ -1905,5 +1905,6 @@ export class Fleet {
     while (i0 + 1 < knots.length && knots[i0 + 1]![0] <= ta) i0++;
     let i1 = knots.length - 1;
     while (i1 > i0 && knots[i1 - 1]![0] >= tb) i1--;
+    const part = knots.slice(i0, i1 + 1);
   }
 }
