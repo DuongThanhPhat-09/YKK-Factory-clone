@@ -274,5 +274,6 @@ export class Builder {
         p(-0.2 + i * 0.08, -0.17, 0.08),
         r,
       );
+    return this;
   }
 }
