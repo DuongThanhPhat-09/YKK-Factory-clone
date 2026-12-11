@@ -195,3 +195,15 @@ export const buildingOver = (x: number, z: number) =>
   BUILDINGS.find(
     (b) => Math.abs(x - b.position[0]) <= b.width / 2 && Math.abs(z - b.position[1]) <= b.depth / 2,
   );
+
+/** Height of the surface a vehicle stands on at ground level: indoors, out of doors, or on a ramp between them. */
+export function groundY(x: number, z: number): number {
+  if (buildingOver(x, z)) return FLOOR_Y;
+  for (const d of DOORS) {
+    const [ox, oz] = OUTWARD[d.side];
+    const out = (x - d.x) * ox + (z - d.z) * oz;
+    const side = Math.abs((x - d.x) * oz + (z - d.z) * ox);
+    if (out >= 0 && out < RAMP_LENGTH && side <= DOOR_WIDTH / 2) return FLOOR_Y * (1 - out / RAMP_LENGTH);
+  }
+  return 0;
+}
