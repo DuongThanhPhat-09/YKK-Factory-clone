@@ -211,4 +211,6 @@ export function roofParts(b: BuildingDef): Part[] {
     k.box('metal', '#9aa5b1', [w + 1.0, 0.06, 0.45], [0, 1.02, s * (hd + 0.25)]);
     k.box('metal', '#9aa5b1', [0.45, 0.06, d + 1.0], [s * (hw + 0.25), 1.02, 0]);
   }
+  // maintenance walkway with handrail
+  k.screen('#8f9aa6', w - 4, 1.0, [0, 0.62, hd - 2.4], 'y');
 }
