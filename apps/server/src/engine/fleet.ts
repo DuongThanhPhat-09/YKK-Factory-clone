@@ -753,5 +753,7 @@ export class Fleet {
   step(dt: number, pace: number): void {
     const f = this.s.flow;
     if (this.pieces.size === 0) this.lastSample = this.clock;
+    const busy =
+      f.transports.length > 0 || this.all.some((v) => v.steps.length > 0 || v.trip || !this.atHome(v));
   }
 }
