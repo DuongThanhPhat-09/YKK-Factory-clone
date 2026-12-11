@@ -148,4 +148,15 @@ export class Runtime {
     this.flush();
     await this.enqueue(() => saveSnapshot(this.db, this.engine));
   }
+
+  private loop(): void {
+    this.loops++;
+    if (this.running) {
+      for (let i = 0; i < this.speed; i++) this.engine.step();
+      this.flush();
+      if (this.loops % SNAPSHOT_EVERY === 0) void this.enqueue(() => saveSnapshot(this.db, this.engine));
+      if (this.loops % PRUNE_EVERY === 0) void this.enqueue(() => pruneHistory(this.db, this.engine.state.t));
+    }
+    this.broadcast('tick');
+  }
 }
