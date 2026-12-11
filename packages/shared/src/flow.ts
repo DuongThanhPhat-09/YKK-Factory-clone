@@ -342,3 +342,7 @@ export function flowStateOf(
 }
 
 export type TransportMode = 'CART' | 'LIFT' | 'YARD' | 'CRANE' | 'DOCK' | 'TRUCK';
+
+export interface BatchDto {
+  id: string;
+}
