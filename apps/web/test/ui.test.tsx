@@ -281,3 +281,20 @@ describe('selection', () => {
     expect(ui().doorId).toBeNull();
   });
 });
+
+describe('status', () => {
+  it('is an icon and a word, never a colour alone', () => {
+    expect(MACHINE_STATUSES.map((s) => STATUS[s].label)).toEqual([
+      'Running',
+      'Idle',
+      'Warning',
+      'Fault',
+      'Maintenance',
+      'Offline',
+    ]);
+    expect(new Set(MACHINE_STATUSES.map((s) => STATUS[s].icon)).size).toBe(MACHINE_STATUSES.length);
+    expect(new Set(MACHINE_STATUSES.map((s) => STATUS_COLORS[s])).size).toBe(MACHINE_STATUSES.length);
+    const icons = region('Machines by status')!.querySelectorAll('[role=img]');
+    expect([...icons].map(nameOf)).toEqual(MACHINE_STATUSES.map((s) => STATUS[s].label));
+  });
+});
