@@ -864,3 +864,16 @@ export interface Place {
   x: number;
   z: number;
 }
+
+export interface RouteLeg {
+  kind: 'drive' | 'lift';
+  /** Scene coordinates, at the height of the wheels. */
+  path: Point3[];
+  length: number;
+  start: Place;
+  end: Place;
+  /** Stretches off the lanes, in metres from the start. Whoever enters one must be able to leave it again. */
+  narrow: [from: number, to: number][];
+  /** Lift used, and the floors. */
+  lift?: { buildingId: BuildingId; from: string; to: string };
+}
