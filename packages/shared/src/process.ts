@@ -219,3 +219,25 @@ export interface WarehouseDef {
   cycleMin: number;
   items: WarehouseItemDef[];
 }
+
+const raw = (
+  id: string,
+  name: string,
+  color: string,
+  buffer: string,
+  palletQty: number,
+  reorderPoint: number,
+  maxPallets: number,
+  reorderAt: number,
+  orderUpTo: number,
+): WarehouseItemDef => ({
+  id,
+  name,
+  unit: 'kg',
+  color,
+  palletQty,
+  maxPallets,
+  initialPallets: Math.round((reorderAt + orderUpTo) / 2),
+  source: { kind: 'supplier', reorderAt, orderUpTo, leadMin: 60 },
+  sink: { kind: 'buffer', buffer, reorderPoint },
+});
