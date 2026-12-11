@@ -612,4 +612,11 @@ describe('batch selection', () => {
     ui().selectMachine('WVG-01');
     expect(ui()).toMatchObject({ batchId: null, focusId: null, machineId: 'WVG-01' });
   });
+
+  it('picks a product when the route view opens, and drops it on leaving', () => {
+    ui().setFlowMode('route');
+    expect(ui()).toMatchObject({ showFlow: true, route: 'coil' });
+    ui().setFlowMode('live');
+    expect(ui().route).toBeNull();
+  });
 });
