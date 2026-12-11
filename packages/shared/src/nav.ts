@@ -97,3 +97,4 @@ export const liftOf = (buildingId: BuildingId): LiftDef | undefined =>
 
 /** The lane on which vehicles cross from building to building runs straight through the side doors. */
 export const LANE_Z = 11.2;
+export const DOOR_WIDTH = 3.2;
