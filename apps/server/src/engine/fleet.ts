@@ -647,5 +647,6 @@ export class Fleet {
     const knots = [...before, ...b.knots.map(([t, s]): Knot => [t, s + shift])].filter(
       (k, i, all) => i === 0 || k[0] > all[i - 1]![0] + 1e-9,
     );
+    return [...steps.slice(0, -1), { ...b, path, knots: thin(knots), t0: a.t0 }, ...then.slice(1)];
   }
 }
