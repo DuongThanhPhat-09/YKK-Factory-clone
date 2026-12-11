@@ -54,4 +54,63 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
       b.rod('paint', '#616c77', 0.06, [x, WALL_H - 1.3, 0.6], [x, WALL_H - 0.1, 1.7]);
     });
   }
+  for (const i of range(bays)) {
+    const x = -h + 0.4 + (i + 0.5) * step;
+    if (solid) {
+      // window: frame, panes and mullions
+      const ww = step * 0.66;
+      b.box('paint', '#4a535d', [ww + 0.2, 1.7, 0.1], [x, 4.15, 0.05]);
+      for (const k of range(4))
+        for (const j of range(2))
+          b.box(
+            'daylight',
+            j ? '#c9dcea' : '#b4cbdc',
+            [ww / 4 - 0.07, 0.74, 0.03],
+            [x - ww / 2 + ((k + 0.5) * ww) / 4, 3.75 + j * 0.8, 0.1],
+          );
+    }
+    const kind = (i + seed) % 5;
+    if (!clear(x, 1.7)) continue;
+    if (kind === 0) {
+      b.cabinet(x - 0.6, 0.5, 1.0, 2.1, 0.45);
+      b.cabinet(x + 0.45, 0.5, 1.0, 2.1, 0.45, '#b5bfc8');
+      b.box('metal', '#9aa5b1', [0.3, TRUSS_Y - 2.2, 0.12], [x, (TRUSS_Y + 2.2) / 2, 0.22]);
+    } else if (kind === 1) {
+      // extinguisher, sign and hose cabinet
+      b.box('paint', '#c22f2b', [0.75, 0.8, 0.28], [x - 1.2, 1.45, 0.24]);
+      b.box('paint', '#f3f5f7', [0.5, 0.5, 0.01], [x - 1.2, 1.45, 0.385]);
+      b.cyl('paint', '#c22f2b', 0.1, 0.5, [x + 0.2, 0.85, 0.3], 'y', 16);
+      b.cyl('dark', '#20262e', 0.04, 0.12, [x + 0.2, 1.15, 0.3], 'y', 10);
+      b.box('paint', '#c22f2b', [0.34, 0.34, 0.02], [x + 0.2, 1.75, 0.16]);
+      b.box('paint', '#ffffff', [0.08, 0.2, 0.022], [x + 0.2, 1.75, 0.16]);
+    } else if (kind === 2) {
+      // emergency exit
+      b.box('paint', '#3f4a55', [1.3, 2.35, 0.12], [x, 1.18, 0.12]);
+      b.box('paint', '#3c7457', [1.1, 2.2, 0.06], [x, 1.1, 0.19]);
+      b.box('metal', '#c3ccd5', [0.8, 0.06, 0.06], [x, 1.05, 0.25]);
+      b.box('dark', '#0f2b1d', [0.8, 0.3, 0.08], [x, 2.62, 0.2]);
+      b.box('glow', '#2fc27e', [0.7, 0.2, 0.01], [x, 2.62, 0.245]);
+      b.box('paint', '#e9f6ee', [0.26, 0.05, 0.004], [x + 0.1, 2.62, 0.252]);
+    } else if (kind === 3) {
+      // notice board and first aid
+      b.box('paint', '#e6eaee', [2.0, 1.0, 0.05], [x, 1.95, 0.16]);
+      for (const k of range(4))
+        b.box(
+          'paint',
+          ['#2f6db0', '#c8692a', '#3c7457', '#b9c3cd'][k]!,
+          [0.36, 0.6, 0.01],
+          [x - 0.7 + k * 0.46, 1.92, 0.19],
+        );
+      b.box('paint', '#2f8f4a', [0.4, 0.4, 0.1], [x + 1.4, 1.9, 0.2]);
+      b.box('paint', '#ffffff', [0.22, 0.07, 0.11], [x + 1.4, 1.9, 0.2]);
+      b.box('paint', '#ffffff', [0.07, 0.22, 0.11], [x + 1.4, 1.9, 0.2]);
+    } else {
+      // wall fan
+      b.box('paint', '#4a535d', [1.2, 1.2, 0.2], [x, 2.1, 0.14]);
+      b.cyl('dark', '#1b2129', 0.5, 0.06, [x, 2.1, 0.23], 'z', 26);
+      for (const k of range(3))
+        b.box('metal', '#8e99a6', [0.94, 0.12, 0.02], [x, 2.1, 0.27], [0, 0, (k * Math.PI) / 3]);
+      for (const k of range(2)) b.ring('metal', '#aeb9c4', 0.25 + k * 0.25, 0.012, [x, 2.1, 0.3]);
+    }
+  }
 }
