@@ -80,3 +80,4 @@ describe('door walls', () => {
         if (Math.abs(local.z) > 1e-6) return false;
         // No triangle of the wall covers any point of the doorway.
         const pos = geometry.attributes['position']!;
+        const idx = geometry.index!;
