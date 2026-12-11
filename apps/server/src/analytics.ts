@@ -73,3 +73,14 @@ export function resolveScope(type: string, id: string): Scope {
   }
   throw new SimulationError(`Unknown scope ${type}/${id}`, 404);
 }
+
+interface Row {
+  slot: number | bigint;
+  machineId: string;
+  planned: number;
+  operating: number;
+  downtime: number;
+  total: number;
+  good: number;
+  energy: number;
+}
