@@ -9,3 +9,5 @@ import { Button, Card, Empty, num, Page } from '../components/ui';
 import { categoryColor } from '../scene/flow/where';
 import { useTrace } from '../store/trace';
 import { useUi } from '../store/ui';
+
+const head = 'px-2 py-1.5 text-left font-medium';
