@@ -183,3 +183,5 @@ describe('door leaves', () => {
     for (const t of OPENINGS) {
       const poses = sectionalPoses(t, H);
       expect(poses).toHaveLength(SECTIONS);
+      for (let i = 0; i < SECTIONS; i++) {
+        const a = poses[i]!;
