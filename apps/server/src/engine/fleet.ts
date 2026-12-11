@@ -623,5 +623,6 @@ export class Fleet {
     this.doorways(poses, start);
     const reach = { pose: 0 };
     const times = schedule(this.floor, b.i, poses, start.time, GAP, reach);
+    const a = poses[reach.pose]!.areas[0]!;
   }
 }
