@@ -183,3 +183,15 @@ export function liftRide(
   const pos: Point3 = [p3[0] + (p4[0] - p3[0]) * k, p3[1], p3[2] + (p4[2] - p3[2]) * k];
   return { pos, heading: wrapAngle(inward + Math.PI), y: p3[1], phase: 'LEAVING' };
 }
+
+// ------------------------------------------------------------------ what is sent to the web app
+
+/**
+ * One thing a vehicle does, as far as where it is goes. A drive is only the part of the way that matters for the
+ * time it is sent for; distances count from the start of that part.
+ */
+export type MotionStep =
+  | { kind: 'drive'; path: Point3[]; knots: Knot[]; t0: number; t1: number }
+  | { kind: 'turn'; at: Point3; heading: number; to: number; t0: number; t1: number }
+  | { kind: 'lift'; path: Point3[]; heading: number; t0: number; t1: number }
+  | { kind: 'rest'; at: Point3; heading: number };
