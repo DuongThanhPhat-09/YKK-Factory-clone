@@ -297,3 +297,5 @@ describe('door faults, interlock and sensors', () => {
           passes.push([z]);
         else cur.push(z);
       }
+      full += passes.filter((p) => p.join() === 'approach,threshold,exit').length;
+    }
