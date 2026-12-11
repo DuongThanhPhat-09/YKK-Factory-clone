@@ -211,3 +211,4 @@ describe('door clearance', () => {
       for (let k = 0; k <= 100; k++) {
         const c = doorClearance(d, k / 100);
         expect(c.width).toBeGreaterThanOrEqual(was.width);
+        expect(c.height).toBeGreaterThanOrEqual(was.height);
