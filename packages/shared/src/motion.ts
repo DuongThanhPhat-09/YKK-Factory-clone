@@ -112,4 +112,5 @@ export function pose(path: readonly Point3[], s: number, axle: number, out: Spot
   out.heading = Math.hypot(dx, dz) > 0.05 ? Math.atan2(dz, dx) : heading;
   out.x = (out.x + front.x) / 2;
   out.z = (out.z + front.z) / 2;
+  out.y = y;
 }
