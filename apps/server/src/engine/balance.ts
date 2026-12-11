@@ -290,4 +290,13 @@ function finish(
     if (!flags.includes('BLOCKED'))
       note = `Its output piles up: ${Math.round(f.bufferUse * 100)}% of the space after it is taken.`;
   }
+  if (shortageMin !== null && shortageMin <= SHORTAGE_SOON_MIN) {
+    flags.push('SHORTAGE');
+    const first = f.inputs.find((i) => i.shortageMin === shortageMin)!;
+    if (!flags.includes('STARVED'))
+      note =
+        shortageMin === 0
+          ? `${first.name} has run out.`
+          : `${first.name} runs out in about ${Math.max(1, Math.round(shortageMin))} min at present rates.`;
+  }
 }
