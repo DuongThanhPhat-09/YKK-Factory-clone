@@ -1750,4 +1750,12 @@ export class Fleet {
     });
     return out;
   }
+
+  /** Where vehicles load and unload, as far as any are there or on their way: one at a time, in this order. */
+  stations(): StationLive[] {
+    const out = new Map<
+      string,
+      { id: string; machineId: string; side: 'IN' | 'OUT'; t: number; v: VehicleRt }[]
+    >();
+  }
 }
