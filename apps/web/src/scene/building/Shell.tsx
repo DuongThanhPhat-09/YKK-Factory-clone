@@ -245,8 +245,9 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
               4,
             ),
           ),
-        over: overheadParts(w, d),
-      })),
+          over: overheadParts(w, d),
+        };
+      }),
     [b, w, d, floor, lod],
   );
   useEffect(
