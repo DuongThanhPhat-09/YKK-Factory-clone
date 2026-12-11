@@ -356,6 +356,7 @@ function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
 function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
   const selected = useUi((s) => s.doorId === d.id);
   const selectDoor = useUi((s) => s.selectDoor);
+  const H = d.height;
   const pick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     if (e.delta < 6) selectDoor(d.id);
