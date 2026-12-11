@@ -171,3 +171,4 @@ const palletGeometry = (() => {
 const loadMaterial = new THREE.MeshStandardMaterial({ roughness: 0.75, vertexColors: true });
 const matrix = new THREE.Matrix4();
 const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0);
+const color = new THREE.Color();
