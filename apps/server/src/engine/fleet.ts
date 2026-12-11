@@ -644,5 +644,8 @@ export class Fleet {
     const path = [...stretch(a.path, s0, s1), ...b.path.slice(1)];
     const shift = lengthOf(path) - lengthOf(b.path);
     const before = a.knots.map(([t, s]): Knot => [t, s - s0]);
+    const knots = [...before, ...b.knots.map(([t, s]): Knot => [t, s + shift])].filter(
+      (k, i, all) => i === 0 || k[0] > all[i - 1]![0] + 1e-9,
+    );
   }
 }
