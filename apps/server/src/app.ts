@@ -390,4 +390,9 @@ export async function buildApp(
     isCustom: r.isCustom,
     ...(JSON.parse(r.definition) as Pick<ProductRouteDto, 'streams' | 'tail' | 'color'>),
   });
+  app.get('/api/routes', async () => {
+    const rows = await db.productRoute.findMany();
+    const order = DEFAULT_ROUTES.map((r) => r.id);
+    return rows.map(parseRoute).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  });
 }
