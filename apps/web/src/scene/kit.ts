@@ -551,5 +551,7 @@ export class Builder {
       const p: V3 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
       this.rod('paint', '#e0ad1e', 0.025, p, [p[0], p[1] + height, p[2]], 8);
     }
+    for (const h of [height, height * 0.55])
+      this.rod('paint', '#e0ad1e', 0.025, [a[0], a[1] + h, a[2]], [b[0], b[1] + h, b[2]], 8);
   }
 }
