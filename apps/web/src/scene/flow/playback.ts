@@ -77,3 +77,19 @@ export function sampleAt(before: VehicleLive, after: VehicleLive, t: number): Sa
     return [...before.position, before.heading, before.aboard];
   return vehicleAt(after, t, spot);
 }
+
+const loadOf = (v: VehicleLive): Load | null =>
+  v.containers > 0 && v.transportId && v.batchId && v.material
+    ? {
+        transportId: v.transportId,
+        batchId: v.batchId,
+        material: v.material,
+        product: v.product,
+        containers: v.containers,
+        from: v.from,
+        to: v.to,
+        unloading: v.unloading,
+        before: 0,
+        aboard: 0,
+      }
+    : null;
