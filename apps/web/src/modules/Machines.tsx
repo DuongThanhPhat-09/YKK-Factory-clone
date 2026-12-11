@@ -34,4 +34,8 @@ export default function Machines() {
   const states = useLive((s) => MACHINES.map((m) => s.live?.machines[m.id]?.status ?? 'OFFLINE').join());
   const status = new Map(states.split(',').map((x, i) => [MACHINES[i]!.id, x as MachineStatus]));
   const count = (s: MachineStatus) => [...status.values()].filter((x) => x === s).length;
+  const groups = DEPARTMENTS.map((d) => ({
+    d,
+    list: MACHINES.filter((m) => m.departmentId === d.id && (only === 'ALL' || status.get(m.id) === only)),
+  })).filter((g) => g.list.length > 0);
 }
