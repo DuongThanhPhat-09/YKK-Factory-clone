@@ -187,3 +187,10 @@ export interface Pose {
   /** Times at which it must not be here for other reasons. */
   closed?: [from: number, to: number][];
 }
+
+interface Window {
+  lo: number;
+  hi: number;
+  /** Window of the point before. */
+  back: number;
+}
