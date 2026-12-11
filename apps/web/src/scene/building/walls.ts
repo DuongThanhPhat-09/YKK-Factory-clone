@@ -52,3 +52,12 @@ export const FACES_OUT = (w: number, d: number) =>
     south: { position: [0, 0, d / 2], turn: 0, len: w },
     north: { position: [0, 0, -d / 2], turn: Math.PI, len: w },
     east: { position: [w / 2, 0, 0], turn: Math.PI / 2, len: d },
+    west: { position: [-w / 2, 0, 0], turn: -Math.PI / 2, len: d },
+  }) as const;
+
+/**
+ * Along a face turned by `turn`, where a point of the scene lies, from the middle of the face: x of a south face runs
+ * with the scene's x, of a north face against it, of an east face against z and of a west face with z.
+ */
+export function alongFace(side: keyof ReturnType<typeof FACES_OUT>, dx: number, dz: number): number {
+  if (side === 'south') return dx;
