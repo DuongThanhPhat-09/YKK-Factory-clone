@@ -554,4 +554,5 @@ function planOf(floorId: string, places?: PlacementMap): Plan {
     plan = { ...base, grid: buildGrid(base, blocked), special: new Map(), paths: new Map() };
     plans.set(key, plan);
   }
+  return plan;
 }
