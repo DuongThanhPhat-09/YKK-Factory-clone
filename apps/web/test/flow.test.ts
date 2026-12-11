@@ -385,4 +385,25 @@ describe('playback', () => {
     }
     expect(p.vehicles.get(id)).toMatchObject({ x: corner.position[0], z: corner.position[2] });
   });
+
+  it('keeps to the way round a corner instead of cutting across it', () => {
+    const p = ride();
+    const { axle } = motionBody('CART');
+    const off = (x: number, z: number) =>
+      Math.min(Math.hypot(Math.max(0, x - 4), z), Math.abs(x - 4) + Math.max(0, -z));
+    let most = 0;
+    let last = { ...p.vehicles.get(id)! };
+    for (let t = 0; t < 0.7; t += 1 / 60) {
+      p.tick(t, 1 / 60, true);
+      const m = p.vehicles.get(id)!;
+      expect(m.y).toBe(8.25);
+      expect(Math.hypot(m.x - last.x, m.z - last.z)).toBeLessThan(0.3);
+      // Off the straight parts by no more than its axles, which both stay on the way, take it.
+      most = Math.max(most, Math.min(Math.abs(m.z), Math.abs(m.x - 4)));
+      expect(off(m.x, m.z)).toBeLessThan(axle);
+      last = { ...m };
+    }
+    // Straight from the first point to the last would have passed 1.5 m off the corner.
+    expect(most).toBeLessThan(axle);
+  });
 });
