@@ -40,4 +40,12 @@ const OUTSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
     shadow: 0.7,
     night: 1,
   },
+  INSPECTION: {
+    hemi: ['#ffffff', '#a8a8a4', 1.5],
+    sun: ['#ffffff', 1.3],
+    fill: ['#ffffff', 0.8],
+    env: 0.7,
+    shadow: 0.45,
+    night: 0,
+  },
 };
