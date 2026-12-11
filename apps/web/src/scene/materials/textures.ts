@@ -10,4 +10,5 @@ export function canvasTexture(
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = w;
+  canvas.height = h;
 }
