@@ -5,3 +5,4 @@ export * from './process';
 export * from './layout';
 export * from './scenarios';
 export * from './flow';
+export * from './vehicles';
