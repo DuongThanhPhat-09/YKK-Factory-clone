@@ -217,9 +217,8 @@ export function liftRide(
   const [p0, p1, p2, p3, p4] = path as [Point3, Point3, Point3, Point3, Point3];
   const inward = Math.atan2(p2[2] - p1[2], p2[0] - p1[0]);
   const ph = liftPhases(path);
-  const out = up + LIFT_DOOR_MIN;
-  if (t < shut) {
-    const u = clamp01(t / LIFT_BOARD_MIN);
+  if (t < ph.board) {
+    const u = clamp01(t / ph.board);
     const way = [p0, p1, p2];
     const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) + Math.hypot(p2[0] - p1[0], p2[2] - p1[2]);
     const p = along(way, len * smoothStep(u), spot);
