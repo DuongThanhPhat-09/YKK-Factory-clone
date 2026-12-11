@@ -593,3 +593,10 @@ class Heap {
     return top.id;
   }
 }
+
+/** Somewhere to keep out of for now, such as around a vehicle that stands in the way. */
+export interface Round {
+  x: number;
+  z: number;
+  r: number;
+}
