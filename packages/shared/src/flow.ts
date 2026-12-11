@@ -694,4 +694,5 @@ export interface FlowLive {
 
 export interface FlowSample {
   t: number;
+  rawKg: number;
 }
