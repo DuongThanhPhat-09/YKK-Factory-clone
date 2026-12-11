@@ -31,4 +31,9 @@ function windows(
   k.box('paint', '#e3e8ec', size(len + 0.3, 0.1, 0.34), at(0, y - 0.92, 0.12));
   k.box('paint', STEEL, size(len + 0.3, 0.12, 0.26), at(0, y + 0.92, 0.1));
   const n = Math.round(len / 1.9);
+  for (const i of range(n)) {
+    const c = -len / 2 + ((i + 0.5) * len) / n;
+    k.box('window', LIT[(i * 7 + seed * 3) % 5]!, size(len / n - 0.14, 1.5, 0.04), at(c, y, 0.09));
+    k.fine(() => k.box('paint', '#4a535d', size(len / n - 0.14, 0.05, 0.06), at(c, y + 0.28, 0.1)));
+  }
 }
