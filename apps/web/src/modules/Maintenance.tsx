@@ -136,3 +136,7 @@ function Editor({
     </Card>
   );
 }
+
+export default function Maintenance() {
+  const { data, reload, error } = useResource<MaintenanceTaskDto[]>('/maintenance', 3000);
+}
