@@ -153,4 +153,9 @@ export class Builder {
     const mid = va.add(vb).multiplyScalar(0.5);
     return this.add(surface, color, g, [mid.x, mid.y, mid.z], [e.x, e.y, e.z]);
   }
+  /** Yarn: as few triangles as possible, because there are hundreds. */
+  thread(color: string, points: V3[], r = 0.006): this {
+    for (let i = 1; i < points.length; i++) this.rod('fabric', color, r, points[i - 1]!, points[i]!, 3);
+    return this;
+  }
 }
