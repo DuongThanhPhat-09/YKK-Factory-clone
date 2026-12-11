@@ -80,4 +80,15 @@ export function useResource<T>(path: string | null, refreshMs = 0) {
   });
   const latest = useRef(path);
   latest.current = path;
+
+  const reload = useCallback(async () => {
+    if (!path) return;
+    try {
+      const data = await api<T>(path);
+      if (latest.current === path) setState({ path, data, error: null });
+    } catch (e) {
+      const error = e instanceof Error ? e.message : String(e);
+      if (latest.current === path) setState((s) => ({ path, data: s.path === path ? s.data : null, error }));
+    }
+  }, [path]);
 }
