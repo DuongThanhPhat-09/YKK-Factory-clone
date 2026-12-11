@@ -839,4 +839,9 @@ export class Fleet {
       (x): x is WorkRt => x.kind === 'work' && x.what === what && !x.done && x.tr === v.trip?.tr,
     );
   }
+
+  /** The trip after the present one has to be done by somebody else. */
+  private giveUp(v: VehicleRt): void {
+    if (!v.next) return;
+  }
 }
