@@ -863,5 +863,6 @@ export class Fleet {
     const lost = this.all.filter((v) =>
       v.trip ? !this.due(v, 'UNLOAD') : v.steps.length === 0 && !this.atHome(v),
     );
+    if (lost.length === 0) return;
   }
 }
