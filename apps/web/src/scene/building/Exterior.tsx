@@ -71,4 +71,27 @@ function Fade({
   const k = useRef(show ? 1 : 0);
   const shown = useRef(show ? 1 : ghost);
   const casting = useRef<boolean | null>(null);
+  useFrame((_, dt) => {
+    const g = ref.current;
+    if (!g) return;
+    const target = show ? 1 : 0;
+    k.current += THREE.MathUtils.clamp(target - k.current, -dt / seconds, dt / seconds);
+    const e = ease(k.current);
+    const solid = lift > 0 ? ease(THREE.MathUtils.smoothstep(k.current, 0, 0.6)) : e;
+    const opacity = ghost + (1 - ghost) * solid;
+    if (Math.abs(opacity - shown.current) > 0.001 || casting.current === null) {
+      shown.current = opacity;
+      set.setOpacity(opacity);
+      // A transparent wall must not darken the floor.
+      const cast = opacity > 0.5;
+      if (cast !== casting.current) {
+        casting.current = cast;
+        g.traverse((o) => {
+          if (o instanceof THREE.Mesh) o.castShadow = cast && o.userData['casts'] === true;
+        });
+      }
+    }
+    g.visible = opacity > 0.01;
+    g.position.y = (1 - e) * lift;
+  });
 }
