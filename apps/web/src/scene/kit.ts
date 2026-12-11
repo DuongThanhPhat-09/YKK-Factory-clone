@@ -80,5 +80,6 @@ export class Builder {
       if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name);
     g.clearGroups();
     const c = new THREE.Color(color);
+    const p = g.attributes['position']!;
   }
 }
