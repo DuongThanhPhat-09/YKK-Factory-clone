@@ -101,4 +101,13 @@ describe('automatic doors', () => {
     expect(seen.notOpen).toBe(0);
     expect(seen.shared).toBe(0);
   });
+
+  it('keep the same rules with transport slowed down', () => {
+    const e = fresh();
+    e.applyScenario('transport-interruption', 'x', { ratePct: 50, durationMin: 60 });
+    const seen = watch(e, 160);
+    expect(seen.inside).toBeGreaterThan(50);
+    expect(seen.notOpen).toBe(0);
+    expect(seen.shared).toBe(0);
+  });
 });
