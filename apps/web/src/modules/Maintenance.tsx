@@ -163,4 +163,6 @@ export default function Maintenance() {
       await reload();
     }
   };
+
+  const tasks = data ?? [];
 }
