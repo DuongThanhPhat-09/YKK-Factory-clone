@@ -138,4 +138,8 @@ export class MachineBatch {
     if (dynamic) mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.group.add(mesh);
   }
+
+  private mesh(p: Part, count: number, dynamic: boolean): THREE.InstancedMesh {
+    let geometry = p.geometry;
+  }
 }
