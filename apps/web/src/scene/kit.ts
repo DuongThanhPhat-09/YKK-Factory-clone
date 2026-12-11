@@ -553,5 +553,11 @@ export class Builder {
     }
     for (const h of [height, height * 0.55])
       this.rod('paint', '#e0ad1e', 0.025, [a[0], a[1] + h, a[2]], [b[0], b[1] + h, b[2]], 8);
+    this.box(
+      'paint',
+      '#e0ad1e',
+      [Math.abs(b[0] - a[0]) + 0.02, 0.1, Math.abs(b[2] - a[2]) + 0.02],
+      [(a[0] + b[0]) / 2, a[1] + 0.05, (a[2] + b[2]) / 2],
+    );
   }
 }
