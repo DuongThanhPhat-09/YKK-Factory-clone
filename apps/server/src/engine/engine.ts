@@ -283,5 +283,6 @@ export class SimulationEngine {
   private updateCondition(def: MachineDef, dt: number): number {
     const m = this.machine(def.id);
     const p = PROFILES[def.type];
+    const u: number[] = [];
   }
 }
