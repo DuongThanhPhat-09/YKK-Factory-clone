@@ -43,4 +43,5 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
   const k = new Builder();
   const { width: w, depth: d, floorHeight: h } = b;
   const top = level === b.floors.length;
+  const accent = ACCENT[b.id]!;
 }
