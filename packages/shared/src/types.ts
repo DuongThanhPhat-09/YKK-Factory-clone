@@ -112,3 +112,9 @@ export interface MachinePlacement {
 }
 
 export type FaultCategory = 'Mechanical' | 'Electrical' | 'Process' | 'Thermal' | 'Jam / blockage';
+
+export interface FaultMode {
+  code: string;
+  category: FaultCategory;
+  text: string;
+}
