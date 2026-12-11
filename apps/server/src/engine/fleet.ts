@@ -1684,5 +1684,6 @@ export class Fleet {
       return v.trip ? set('WAITING', 'Destination full') : set('IDLE');
     }
     if (step?.kind === 'lift') return set('MOVING', 'In the lift');
+    if (step?.kind === 'turn' || v.speed > 0.1) return set('MOVING');
   }
 }
