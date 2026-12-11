@@ -131,4 +131,75 @@ export function Lighting() {
     fog.color.lerp(colorTarget.set(w.sky[1]), k);
     uniforms.uNight.value = near(uniforms.uNight.value, w.night);
   });
+
+  return (
+    <>
+      <mesh
+        geometry={skyGeometry}
+        material={sky}
+        frustumCulled={false}
+        renderOrder={-100}
+        raycast={() => null}
+      />
+      <hemisphereLight ref={hemi} />
+      <primitive object={target} />
+      <directionalLight
+        key={size}
+        ref={sun}
+        target={target}
+        castShadow={quality !== 'LOW'}
+        shadow-mapSize={[size, size]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.05}
+      />
+      <directionalLight ref={fill} position={[90, 50, -80]} />
+      {/* Procedural reflections: no downloaded HDR. */}
+      <Environment resolution={256} frames={1}>
+        <color attach="background" args={['#4a5561']} />
+        <Lightformer
+          form="rect"
+          intensity={3}
+          color="#eef4ff"
+          position={[0, 12, 0]}
+          rotation-x={Math.PI / 2}
+          scale={[22, 22, 1]}
+        />
+        {[-9, -3, 3, 9].map((x) => (
+          <Lightformer
+            key={x}
+            form="rect"
+            intensity={5}
+            color="#ffffff"
+            position={[x, 8, -8]}
+            rotation-x={Math.PI / 3}
+            scale={[2, 10, 1]}
+          />
+        ))}
+        <Lightformer
+          form="rect"
+          intensity={1.6}
+          color="#ffdfb8"
+          position={[-14, 4, 6]}
+          rotation-y={Math.PI / 2}
+          scale={[16, 6, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.8}
+          color="#b5d8ff"
+          position={[14, 4, -4]}
+          rotation-y={-Math.PI / 2}
+          scale={[16, 6, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.2}
+          color="#ffffff"
+          position={[0, 2, 14]}
+          rotation-y={Math.PI}
+          scale={[24, 5, 1]}
+        />
+      </Environment>
+    </>
+  );
 }
