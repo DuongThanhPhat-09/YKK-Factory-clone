@@ -12,3 +12,5 @@ import { api, command, useResource } from '../api';
 import { Button, Card, duration, Empty, Page, Segments, SeverityBadge } from '../components/ui';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+
+type Filter = 'OPEN' | 'ACTIVE' | 'ACKNOWLEDGED' | 'RESOLVED';
