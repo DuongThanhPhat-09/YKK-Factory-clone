@@ -196,3 +196,8 @@ function gateParts(front: readonly [number, number]): Part[] {
   }
   return b.build();
 }
+
+const top = (d: LiftDef) => {
+  const b = buildingById.get(d.buildingId)!;
+  return b.floors.map((f) => floorHeightOf(f.id));
+};
