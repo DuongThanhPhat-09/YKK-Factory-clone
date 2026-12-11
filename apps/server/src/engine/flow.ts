@@ -155,4 +155,12 @@ export class FlowLedger {
   private itemKind(item: WarehouseItemDef) {
     return { mat: itemMaterial(item), prod: itemProduct(item), unit: item.unit };
   }
+
+  // ---------------------------------------------------------------- batches
+
+  get(id: string): BatchRt {
+    const b = this.f.batches[id];
+    if (!b) throw new Error(`Batch ${id} is not active`);
+    return b;
+  }
 }
