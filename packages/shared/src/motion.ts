@@ -132,4 +132,5 @@ export function distanceAt(knots: readonly Knot[], t: number): number {
   }
   const a = knots[lo - 1]!;
   const b = knots[lo]!;
+  return b[0] > a[0] ? a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]) : b[1];
 }
