@@ -520,6 +520,7 @@ export class Fleet {
       make.push(({ leave }) => [
         { kind: 'turn', at: [x, y, z], heading: from, to, t0: leave[i]!, t1: leave[i]! + minutes, goal },
       ]);
+      heading = to;
     };
   }
 }
