@@ -367,3 +367,16 @@ model QualityResult {
 }
 
 /// Present stock per buffer. Updated with each snapshot.
+model MaterialInventory {
+  id        String @id
+  name      String
+  material  String
+  unit      String
+  quantity  Float
+  inTransit Float
+  capacity  Float
+  batches   Int
+  simMinute Float
+}
+
+/// Flow figures every five simulated minutes, for the charts.
