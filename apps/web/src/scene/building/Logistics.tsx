@@ -164,4 +164,5 @@ export function shaftParts(front: readonly [number, number], above: number | nul
 
 function platformParts(front: readonly [number, number]): Part[] {
   const b = new Builder();
+  const s = LIFT_HALF * 2 - 0.06;
 }
