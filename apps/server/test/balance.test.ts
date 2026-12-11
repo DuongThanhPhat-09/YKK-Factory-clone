@@ -37,4 +37,20 @@ describe('production balance', () => {
       expect(b.note.length).toBeGreaterThan(0);
     }
   });
+
+  it('takes its figures from the machines and the plan', () => {
+    const e = fresh();
+    e.runFor(60);
+    // Packing is asked for what customers order.
+    expect(of(e, 'PCK').demand).toBeCloseTo(BASE_DEMAND, 1);
+    // A warehouse moves pallets: its output is what its crane did.
+    for (const w of WAREHOUSES) {
+      const c = e.window(w.machineId);
+      const b = of(e, w.id);
+      expect(b.unit).toBe('mov');
+      expect(b.inventory).toBe(e.state.warehouses[w.id]!.slots.filter((x) => x !== null).length);
+      expect(b.outputRate).toBeGreaterThan(0);
+      expect(b.outputRate * 60).toBeLessThanOrEqual(c.good + 1);
+    }
+  });
 });
