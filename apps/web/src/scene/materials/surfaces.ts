@@ -149,4 +149,14 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
         diffuseColor.a = mix(wires, .24, clamp(max(f2.x, f2.y) * 1.6, 0., 1.));`,
     },
   ),
+  tape: patch(
+    std({ roughness: 0.92, side: THREE.DoubleSide }),
+    web(
+      'tape',
+      `float rib = .5 + .5 * sin(vWeb.x * 420.);
+       diffuseColor.rgb *= 1. - .10 * rib * clamp(1. - fw * 140., 0., 1.);
+       diffuseColor.rgb *= 1. - .10 * step(abs(vWeb.y - .5), .44) ;
+       diffuseColor.rgb *= 1. - .34 * ${band(0.45, 0, 0.05)};`,
+    ),
+  ),
 };
