@@ -371,7 +371,7 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
         <meshBasicMaterial visible={false} />
       </mesh>
       {selected && (
-        <mesh position={[-0.05, BASE + H / 2, 0]}>
+        <mesh position={[-0.05, H / 2, 0]} raycast={noRaycast}>
           <boxGeometry args={[1.25, H + 0.1, W + 0.7]} />
           <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.6} />
         </mesh>
