@@ -6,3 +6,6 @@ import * as THREE from 'three';
 import { useLive } from '../../store/live';
 import { useUi } from '../../store/ui';
 import { floorY, viewFor } from './views';
+
+/** Width covered by the details of what is selected, in CSS pixels. */
+const DETAILS = 370;
