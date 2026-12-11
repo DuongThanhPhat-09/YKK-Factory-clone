@@ -172,4 +172,16 @@ export async function analytics(
     p.events += 1;
     pareto.set(e.category, p);
   }
+
+  const groups =
+    type === 'site' || type === 'building'
+      ? DEPARTMENTS.filter((d) => d.outputStage && scope.machines.some((m) => m.departmentId === d.id)).map(
+          (d) => ({
+            id: d.id,
+            name: d.short,
+            unit: d.unit,
+            machines: departmentOutputs(d.id),
+          }),
+        )
+      : scope.machines.map((m) => ({ id: m.id, name: m.id, unit: m.unit, machines: [m] }));
 }
