@@ -1061,7 +1061,6 @@ export class Fleet {
         if (!(bits & (1 << d))) continue;
         const a = p.areas[0]!;
         extra.push({ ...DOORWAYS[d]!, before: a.before, after: a.after });
-        if (i === 0 || leaving) continue;
         const door = this.doors[d]!;
         const def = DOORS[d]!;
         const now = start.time <= this.clock + 1e-6;
