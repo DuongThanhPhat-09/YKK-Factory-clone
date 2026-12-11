@@ -54,4 +54,5 @@ export const BUFFERS: BufferDef[] = [
   buf('tape-line', 'Finished tape (line side)', 'm', 8000, 4800),
   // slider
   buf('sld-feed', 'Prepared slider alloy', 'kg', 16),
+  buf('sld-parts', 'Slider components', 'pcs', 5400),
 ];
