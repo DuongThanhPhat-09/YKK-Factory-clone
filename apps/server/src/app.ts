@@ -170,4 +170,23 @@ export async function buildApp(
       return e.machineLive(id);
     },
   );
+
+  // Simulated door faults: they affect only the simulated factory, never any real equipment.
+  app.post<{ Params: Params; Body: { action: string } }>(
+    '/api/doors/:id/actions',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['action'],
+          properties: { action: { type: 'string', enum: ['fault', 'recover'] } },
+        },
+      },
+    },
+    async (req) => {
+      const door = runtime.engine.setDoorFault(req.params.id, req.body.action === 'fault');
+      await runtime.commit();
+      return door;
+    },
+  );
 }
