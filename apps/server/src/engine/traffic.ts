@@ -305,4 +305,18 @@ export function marksOf(path: readonly Point3[], axle: number): { s: number; spo
   let byAxle = marks.get(path);
   if (!byAxle) marks.set(path, (byAxle = new Map()));
   let out = byAxle.get(axle);
+  if (!out) {
+    const len = lengthOf(path);
+    const at = (s: number) => ({ s, spot: { ...pose(path, s, axle, newSpot()) } });
+    out = [at(0)];
+    while (out.at(-1)!.s < len - 1e-9) {
+      const { s, spot } = out.at(-1)!;
+      // Also in between: where it changes lanes, it soon faces the same way again.
+      const turns = [0.4, 0.8, MARK].some(
+        (d) => Math.abs(wrap(at(Math.min(len, s + d)).spot.heading - spot.heading)) > 0.03,
+      );
+      out.push(at(Math.min(len, s + (turns ? 0.5 : MARK))));
+    }
+    byAxle.set(axle, out);
+  }
 }
