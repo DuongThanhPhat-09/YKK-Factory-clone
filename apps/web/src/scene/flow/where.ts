@@ -43,3 +43,10 @@ export const CATEGORY = {
   waiting: '#f97316',
   rejected: '#ef4444',
 } as const;
+
+/** Colour code of the material flow view. */
+export function categoryColor(material: MaterialType, status: BatchStatus): string {
+  if (status === 'REJECTED') return CATEGORY.rejected;
+  if (status === 'WAITING' || status === 'BLOCKED') return CATEGORY.waiting;
+  return CATEGORY[materialById.get(material)!.kind];
+}
