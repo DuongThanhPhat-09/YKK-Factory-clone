@@ -166,7 +166,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
       const y0 = inDoor ? 4.2 : 0;
       k.box('paint', STEEL, [0.26, h - y0, 0.45], [s * (hw + 0.08), (h + y0) / 2, z]);
     }
-    // panel joints
+    // panel joints, broken by the doorways
     k.fine(() => {
       for (const y of [h * 0.33, h * 0.9]) {
         k.box('dark', '#8a949d', [w, 0.03, 0.02], [0, y, s * (hd + 0.012)]);
