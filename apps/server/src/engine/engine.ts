@@ -652,5 +652,6 @@ export class SimulationEngine {
     const s = this.state;
     const changed = m.status !== status;
     const before = m.status;
+    m.status = status;
   }
 }
