@@ -425,4 +425,6 @@ const ROWS: Row[] = [
   ['DRY-02', 'Drying Station 02', 'dryer', 'dye-dry', 'DYE', 'L-DYE-B', 88, 'm', 3, -2.5],
   ['DIN-01', 'Dyed Tape Inspection 01', 'inspection', 'dye-insp', 'DYE', 'L-DYE-B', 175, 'm', 4, 8],
   ['ASRS-02', 'Tape & Chain Storage Crane', 'asrs', 'wh', 'WH2', 'L-WH2', 1.33, 'mov', 16.2, -4],
+  // Factory 3, floor 1: coil, metal, packing, shipping
+  ['CFM-01', 'Coil Forming 01', 'coilFormer', 'col-form', 'COL1', 'L-COL-1', 11, 'm', -25, -15.5],
 ];
