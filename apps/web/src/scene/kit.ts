@@ -713,4 +713,9 @@ export class Builder {
     const tray: V3 = axis === 'x' ? [length + r, 0.012, width + 0.04] : [width + 0.04, 0.012, length + r];
     return this.box('metal', '#9aa5b1', tray, off((length + r) / 2, -0.026));
   }
+
+  /** Pneumatic valve terminal on a face looking toward +z, with its air tubes. */
+  valveTerminal(pos: V3, n = 6): this {
+    const w = n * 0.05 + 0.08;
+  }
 }
