@@ -288,4 +288,10 @@ export async function buildApp(
     await runtime.commit();
     return db.maintenanceTask.findUnique({ where: { id } });
   });
+
+  // ------------------------------------------------------------ inventory
+  app.get('/api/inventory', async () => {
+    const live = runtime.engine.live(runtime, 1).warehouses;
+    return live.map((w) => ({ ...w, name: warehouseById.get(w.id)!.name }));
+  });
 }
