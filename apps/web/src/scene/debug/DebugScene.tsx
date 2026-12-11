@@ -82,4 +82,5 @@ function Still() {
   const on = useDebug((s) => s.on);
   const floorId = useUi((s) => (s.entered ? s.floorId : null));
   const placements = useLive((s) => s.placements);
+  const routes = useRoutes(on.paths || on.waypoints);
 }
