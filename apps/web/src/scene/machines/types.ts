@@ -77,3 +77,4 @@ export const STEEL = '#c3ccd5';
 export const IRON = '#59636f';
 export const DARK = '#252c35';
 export const CHROME = '#e1e7ed';
+export const TAPE = '#f1ebdd';
