@@ -50,4 +50,8 @@ export class Builder {
 
   /** `grounded` geometry stands on the floor, so its lower part is darkened like a contact shadow. */
   constructor(private readonly grounded = false) {}
+
+  private seg(n: number): number {
+    return this.lod === 0 ? Math.max(6, Math.round(n * 0.5)) : this.lod === 2 ? Math.round(n * 1.35) : n;
+  }
 }
