@@ -230,4 +230,5 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
   const selectDoor = useUi((s) => s.selectDoor);
   const leaves = useRef<(THREE.Group | null)[]>([]);
   const copies = useRef<THREE.InstancedMesh[]>([]);
+  const lamp = useMemo(() => new THREE.MeshStandardMaterial({ color: '#2a3139', emissive: '#000000' }), []);
 }
