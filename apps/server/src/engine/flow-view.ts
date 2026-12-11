@@ -92,4 +92,15 @@ export function rates(
   const io = e.flow.f.io[buffer]!;
   const minutes = ioMinutes(e, io.win);
   const all = [...io.win, io.cur];
+  return {
+    inRate: safeDiv(
+      sumBy(all, (x) => x[0]),
+      minutes,
+    ),
+    outRate: safeDiv(
+      sumBy(all, (x) => x[1]),
+      minutes,
+    ),
+    minutes,
+  };
 }
