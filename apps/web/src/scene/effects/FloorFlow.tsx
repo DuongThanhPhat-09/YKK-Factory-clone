@@ -37,4 +37,5 @@ function ribbonGeometry(links: Link[], colorOf: (l: Link) => string): THREE.Buff
   const col: number[] = [];
   const owner: number[] = [];
   const color = new THREE.Color();
+  const white = new THREE.Color('#ffffff');
 }
