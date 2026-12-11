@@ -32,6 +32,7 @@ import {
   type WarehouseItemDef,
   WAREHOUSES,
   doorById,
+  type DoorFault,
   type DoorLive,
 } from '@twin/shared';
 import { hashString, nextRandom } from './rng';
