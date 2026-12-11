@@ -6,3 +6,5 @@ import { finishing, labeler, packer, sorter, webInspection } from './packing';
 import { formingPress, materialPrep, rotaryAssembly, sliderInspection, surfaceLine } from './slider';
 import { type MachineModel, TAPE } from './types';
 import { loom, tapeCollector, yarnCreel } from './weaving';
+
+export type { Flow, MachineModel, Motion, MovingPart } from './types';
