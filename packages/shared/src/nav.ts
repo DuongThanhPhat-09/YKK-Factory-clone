@@ -1018,3 +1018,4 @@ export interface RouteOptions {
 
 const routes = new Map<string, Route | RouteError>();
 const allKeys = new WeakMap<object, string>();
+let noPlaces: string | null = null;
