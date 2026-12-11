@@ -597,4 +597,5 @@ export interface BalanceLive {
   inputs: BalanceInput[];
   machines: number;
   starved: number;
+  blocked: number;
 }
