@@ -543,4 +543,8 @@ export class Builder {
     );
     return this;
   }
+  /** Tubular handrail along x or z, at height `y` (floor of the platform). */
+  railing(a: V3, b: V3, height = 1): this {
+    const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2));
+  }
 }
