@@ -596,5 +596,6 @@ export class SimulationEngine {
             ? p.powerIdle + (p.powerRun - p.powerIdle) * load
             : p.powerIdle;
     m.rate += (good / dt - m.rate) * 0.25;
+    if (!active) m.rate = 0;
   }
 }
