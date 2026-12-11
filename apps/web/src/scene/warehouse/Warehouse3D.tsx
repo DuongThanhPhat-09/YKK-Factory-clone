@@ -200,4 +200,5 @@ function Storage({ w }: { w: WarehouseDef }) {
   /** What the instances show: the item in each slot, and the pallet the crane moves as the last one. */
   const shown = useRef({ slots: null as number[] | null, taken: -1, item: '' });
   const clock = useMemo(() => new CraneClock(), []);
+  const pose = useMemo(newPose, []);
 }
