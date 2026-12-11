@@ -43,3 +43,9 @@ beforeAll(async () => {
   }
   await runtime.commit();
 });
+
+afterAll(async () => {
+  await app?.close();
+  await db?.$disconnect();
+  rmSync(dir, { recursive: true, force: true });
+});
