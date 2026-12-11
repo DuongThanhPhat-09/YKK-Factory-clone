@@ -281,4 +281,12 @@ export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] 
   const b = buildingAt(floorId);
   const machines = MACHINES.filter((m) => m.floorId === floorId);
   const lift = liftOf(b.id);
+  return [
+    ...machines.map((m) => ({ name: m.name, rect: footprintRect(placeOf(m.id, places)) })),
+    ...machines.map((m) => ({ name: `Stands of ${m.name}`, rect: standsRect(m.id, places) })),
+    ...(FIXTURES[floorId] ?? []),
+    // crash barriers where the aisle meets the walls
+    ...[-1, 1].map((s) => at('Crash barrier', s * (b.width / 2 - 0.5), b.depth / 2 - 3, 0.12, 2.1)),
+    ...(lift ? [at('Goods lift', lift.x, lift.z, LIFT_HALF + 0.1, LIFT_HALF + 0.1)] : []),
+  ];
 }
