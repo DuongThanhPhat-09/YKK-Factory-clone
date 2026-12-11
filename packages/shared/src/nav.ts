@@ -11,3 +11,6 @@ import { BAY_PITCH, FLEET, VEHICLES } from './vehicles';
 export type Point2 = [number, number];
 export type Point3 = [number, number, number];
 export type PlacementMap = Readonly<Record<string, MachinePlacement | undefined>>;
+
+/** Free space a vehicle's centre keeps from anything solid. */
+export const CLEARANCE = 0.65;
