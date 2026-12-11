@@ -47,3 +47,4 @@ describe('door frame', () => {
       const x = new THREE.Vector3(1, 0, 0).applyMatrix4(m);
       expect([x.x, x.z].map((v) => Math.round(v * 1e9) / 1e9 + 0)).toEqual([...OUTWARD[d.side]]);
       const z = new THREE.Vector3(0, 0, 1).applyMatrix4(m);
+      const along = doorToScene(d, 0, 0, 1);
