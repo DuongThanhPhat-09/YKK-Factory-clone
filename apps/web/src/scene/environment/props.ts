@@ -36,4 +36,5 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
 }
 function stairs(b: Builder, x0: number, z0: number, x1: number, z1: number): void {
   const n = 13;
+  const len = x1 - x0 - 1;
 }
