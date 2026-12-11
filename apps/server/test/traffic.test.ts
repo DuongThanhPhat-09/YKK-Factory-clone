@@ -173,4 +173,45 @@ describe('timetables', () => {
     const a = way(...line(-5, 0, 5, 0));
     expect(book(one, 0, a)).toEqual(book(two, 0, a));
   });
+
+  it('find exactly what a comparison with every booking finds, however large the areas', () => {
+    let seed = 5;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+    const slot = (): Slot => {
+      const [x, z] = [rnd() * 60, rnd() * 25];
+      const long = rnd() > 0.6 ? 12 : 2;
+      return {
+        level: rnd() > 0.8 ? 2 : 1,
+        x0: x,
+        z0: z,
+        x1: x + rnd() * long,
+        z1: z + rnd() * long,
+        r: 0.25 + Math.abs(rnd()) * 2,
+        from: Math.abs(rnd()) * 10,
+        to: 10 + Math.abs(rnd()) * 10,
+      };
+    };
+    const table = new Timetable();
+    const all: (Slot & { v: number })[] = [];
+    for (let v = 0; v < 40; v++) {
+      const slots = Array.from({ length: 20 }, slot);
+      table.set(v, slots);
+      all.push(...slots.map((x) => ({ ...x, v })));
+    }
+    // Replaced bookings must be gone from every square they were in.
+    for (let v = 0; v < 40; v += 3) {
+      const slots = Array.from({ length: 10 }, slot);
+      table.set(v, slots);
+      for (let i = all.length - 1; i >= 0; i--) if (all[i]!.v === v) all.splice(i, 1);
+      all.push(...slots.map((x) => ({ ...x, v })));
+    }
+    for (let q = 0; q < 300; q++) {
+      const a = slot();
+      const now = Math.abs(rnd()) * 15;
+      const got: string[] = [];
+      table.query(99, a, now, (from, to, v) => got.push(`${v}:${from}:${to}`));
+      const want = all.filter((h) => h.to >= now && touches(h, a)).map((h) => `${h.v}:${h.from}:${h.to}`);
+      expect(got.sort()).toEqual(want.sort());
+    }
+  });
 });
