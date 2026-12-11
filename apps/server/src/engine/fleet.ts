@@ -63,3 +63,6 @@ import {
   timesAt,
   touches,
 } from './traffic';
+
+/** Positions are sampled this many times per engine step. */
+export const SUBSTEPS = 8;
