@@ -113,3 +113,5 @@ export interface FleetEntry {
   x: number;
   z: number;
 }
+
+const PREFIX: Record<VehicleType, string> = { CART: 'CART', TUGGER: 'SHTL', FORKLIFT: 'FORK' };
