@@ -1588,5 +1588,11 @@ export class Fleet {
   private clashes(v: VehicleRt): boolean {
     const i = this.bodies.get(v.id)!.i;
     let hit = false;
+    for (const slot of this.slots(v)) {
+      this.floor.query(i, slot, slot.from, (from, to) => {
+        if (from < slot.to && to > slot.from) hit = true;
+      });
+      if (hit) return true;
+    }
   }
 }
