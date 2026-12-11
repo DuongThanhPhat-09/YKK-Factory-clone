@@ -204,4 +204,19 @@ export async function buildApp(
     async (req) =>
       analytics(runtime, db, req.query.type ?? 'site', req.query.id ?? 'site', req.query.range ?? 240),
   );
+
+  app.get<{ Querystring: { type?: string; id?: string } }>('/api/oee', async (req) => {
+    const type = req.query.type ?? 'site';
+    const id = req.query.id ?? 'site';
+    const scope = resolveScope(type, id);
+    const k = runtime.engine.kpis(scope.machines, null);
+    return {
+      scope: { type, id, name: scope.name },
+      windowMin: 60,
+      availability: k.availability,
+      performance: k.performance,
+      quality: k.quality,
+      oee: k.oee,
+    };
+  });
 }
