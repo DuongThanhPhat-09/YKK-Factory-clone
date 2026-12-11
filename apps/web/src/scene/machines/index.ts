@@ -10,3 +10,9 @@ import { loom, tapeCollector, yarnCreel } from './weaving';
 export type { Flow, MachineModel, Motion, MovingPart } from './types';
 
 export type ModelType = Exclude<MachineType, 'asrs'>;
+
+/** Some types serve several departments and look different in each. Empty for the rest. */
+export function variantOf(def: Pick<MachineDef, 'type' | 'departmentId'>): string {
+  if (def.type !== 'chainAssembly' && def.type !== 'inspection' && def.type !== 'sorter') return '';
+  return def.departmentId.replace(/\d+$/, '');
+}
