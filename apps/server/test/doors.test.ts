@@ -158,7 +158,7 @@ describe('automatic doors', () => {
     const at = e.state.flow.clock;
     const planned = () => through(e, k);
     const before = planned();
-    e.setDoorFault(id, true);
+    e.setDoorFault(id, 'MOTOR_FAILURE');
     expect(doors(e)[k]!.state).toBe('FAULT');
     // Most stop short and find another way. Vehicles cannot back up: one with nowhere to stop where it would not block
     // another for good passes as planned. Nobody else does.
