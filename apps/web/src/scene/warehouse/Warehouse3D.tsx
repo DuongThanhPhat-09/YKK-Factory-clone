@@ -99,3 +99,7 @@ function rackParts(w: WarehouseDef) {
   b.cabinet(3.35, len / 2 + 0.9, 0.5, 1.7, 0.9);
   return b.build();
 }
+
+const mastParts = (h: number) => {
+  const b = new Builder();
+};
