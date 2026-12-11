@@ -1239,4 +1239,16 @@ export class Fleet {
     }
     return out;
   }
+
+  /**
+   * A new plan for a vehicle that stops short of a door that went out of service, from where it can stop: on with its
+   * trip another way if there is one, else home, else waiting where it stops. Each is planned against the timetable
+   * like any other, so nobody else is in its way, ever. A plan is never just cut short: the vehicle would stand where
+   * others are booked to pass after it. False, with nothing changed, if there is no such plan.
+   */
+  private stopShort(v: VehicleRt, start: Start): boolean {
+    const plan = this.stopPlan(v, start);
+    plan?.make();
+    return plan !== null;
+  }
 }
