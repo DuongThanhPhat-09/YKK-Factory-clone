@@ -20,4 +20,14 @@ function tank(b: Builder, x: number, z: number, r: number, h: number): void {
   for (const k of [0.1, 0.5, 0.9])
     b.ring('metal', '#8e99a6', r + 0.005, 0.03, [x, 0.7 + h * k, z], [Math.PI / 2, 0, 0]);
   b.cyl('metal', '#9aa5b1', 0.24, 0.1, [x, 0.72 + h + r * 0.45, z], 'y', 18);
+  b.pipe(
+    '#2f74a8',
+    0.07,
+    [
+      [x, 0.6, z + r],
+      [x, 0.6, z + r + 0.6],
+      [x, 0.1, z + r + 0.6],
+    ],
+    'paint',
+  );
 }
