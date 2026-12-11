@@ -22,4 +22,5 @@ export function compareScenario(
   input: Record<string, unknown>,
 ): ScenarioResult {
   const def = scenarioById.get(scenarioId);
+  if (!def) throw new SimulationError(`Unknown scenario ${scenarioId}`, 404);
 }
