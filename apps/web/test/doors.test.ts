@@ -20,3 +20,4 @@ import {
   VEHICLE_TYPE_IDS,
   clears,
 } from '@twin/shared';
+import * as THREE from 'three';
