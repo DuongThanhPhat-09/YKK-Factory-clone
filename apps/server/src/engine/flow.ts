@@ -67,3 +67,12 @@ interface Taken {
   batch: BatchRt;
   qty: number;
 }
+
+/**
+ * Batches, jobs and transports. The only code that changes buffer levels: the level of a buffer is always the sum
+ * of the batches in it.
+ */
+export class FlowLedger {
+  /** Detailed rows (events, jobs, transports) before this minute are not recorded. */
+  logFrom = 0;
+}
