@@ -402,4 +402,6 @@ export interface VehicleLive {
   status: VehicleStatus;
   /** What it is waiting for, or why it cannot go on. */
   note: string | null;
+  /** Floor it is on, or YARD. */
+  floorId: string;
 }
