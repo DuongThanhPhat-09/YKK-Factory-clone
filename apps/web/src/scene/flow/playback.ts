@@ -20,3 +20,5 @@ const BEHIND_S = 0.45;
  */
 export const FASTEST = 1.05;
 const SLOWEST = 0.9;
+/** A vehicle that is further than this from where it was at the end of the message before has not driven there. */
+const JUMP = 0.3;
