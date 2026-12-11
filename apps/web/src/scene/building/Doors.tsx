@@ -90,4 +90,44 @@ function frameParts(d: DoorDef): Part[] {
     [FACE - 0.1, top + 0.05, W / 2 + 0.6],
     [FACE - 0.1, top + 0.3, W / 2 + 0.2],
   ]);
+  if (d.kind === 'SLIDING') {
+    // top rail over the opening and the wall on either side, with the drive at one end
+    b.box('metal', '#8e99a6', [0.1, 0.12, 2 * W + 0.6], [FACE - 0.06, top + 0.08, 0]);
+    b.box('dark', '#2b323b', [0.06, 0.04, 2 * W + 0.6], [FACE - 0.06, top - 0.0, 0]);
+    b.motor(FACE - 0.18, top + 0.12, W + 0.15, 'z', 0.55);
+    // floor guide
+    b.box('metal', '#6b7682', [0.06, 0.03, 2 * W + 0.4], [FACE + 0.06, BASE + 0.015, 0]);
+  } else {
+    // vertical guide channels
+    for (const s of [-1, 1])
+      b.box('metal', '#7c8794', [0.12, H, 0.08], [FACE, BASE + H / 2, s * (W / 2 + 0.02)]);
+    if (d.kind === 'ROLLING') {
+      // drum housing with the motor on its end
+      b.body('#59636f', [0.62, 0.62, W + 0.5], [FACE - 0.18, top + 0.34, 0], 0.08);
+      b.motor(FACE - 0.18, top + 0.34, W / 2 + 0.45, 'z', 0.6);
+    } else {
+      // curved and horizontal tracks under the ceiling, a torsion spring shaft and the opener
+      for (const s of [-1, 1]) {
+        const z = s * (W / 2 + 0.02);
+        const pts = range(7).map((i): [number, number, number] => {
+          const a = (i / 6) * (Math.PI / 2);
+          return [FACE - TRACK_R * (1 - Math.cos(a)), top + TRACK_R * Math.sin(a), z];
+        });
+        b.pipe('#7c8794', 0.035, pts);
+        b.box('metal', '#7c8794', [H, 0.07, 0.08], [FACE - TRACK_R - H / 2, top + TRACK_R, z]);
+        b.rod(
+          'metal',
+          '#59636f',
+          0.03,
+          [FACE - TRACK_R - H, top + TRACK_R, z],
+          [FACE - TRACK_R - H, top + 1.1, z],
+        );
+      }
+      b.cyl('metal', '#9aa5b1', 0.035, W + 0.3, [FACE - 0.08, top + 0.28, 0], 'z', 10);
+      for (const s of [-1, 1])
+        b.cyl('dark', '#2b323b', 0.06, 0.7, [FACE - 0.08, top + 0.28, s * 0.6], 'z', 12);
+      b.box('metal', '#8e99a6', [H + 0.4, 0.05, 0.1], [FACE - TRACK_R - H / 2, top + TRACK_R + 0.15, 0]);
+      b.motor(FACE - TRACK_R - H - 0.2, top + TRACK_R + 0.12, 0, 'x', 0.6);
+    }
+  }
 }
