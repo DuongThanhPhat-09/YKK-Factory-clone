@@ -53,3 +53,14 @@ Invented so that the factory could be drawn and simulated.
 - The fleet of 60 vehicles: their number, size, capacity, parking places and speed. Speeds were chosen so that movements can be followed on screen. How long loading takes, how much room a vehicle keeps around it, and the order in which loads are given out are invented.
 - The standard container, and how much of each material it holds.
 - A truck that leaves with four pallets and is back eight minutes later.
+
+## 3. Fictional machine configurations
+
+There are 50 machines. All of the following are fictional:
+
+- Every machine's existence, count, name and position. Identifiers such as `WVG-01` were made up and match no real asset register.
+- Every machine's appearance. The models show the general kind of equipment and copy no manufacturer's product.
+- Footprints, production rates, power ratings, temperature and vibration limits.
+- Failure rates, repair times, fault descriptions and alarm codes.
+
+The values are in [plant.ts](packages/shared/src/plant.ts). They were adjusted until the demonstration behaved plausibly and were not measured anywhere.
