@@ -536,5 +536,6 @@ export class SimulationEngine {
   private finishMove(w: WarehouseDef, rt: WarehouseRt): void {
     const s = this.state;
     const task = rt.current!;
+    const item = w.items.find((i) => i.id === task.itemId)!;
   }
 }
