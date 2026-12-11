@@ -16,4 +16,12 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const { data } = useResource<ProductRouteDto[]>('/routes');
   const route = showFlow && product ? data?.find((r) => r.id === product) : undefined;
   const marked = useMemo(() => new Set(route ? routeDepartments(route) : []), [route]);
+  const materials = useMemo(
+    () =>
+      depts.map(
+        (d) =>
+          new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: 0, depthWrite: false }),
+      ),
+    [depts],
+  );
 }
