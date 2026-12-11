@@ -52,6 +52,7 @@ function DoorRows() {
           {DOORS.map((d, i) => {
             const open = openOf(i, d.id);
             const c = doorClearance(d, open);
+            const l = live[i];
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
