@@ -271,4 +271,9 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
     lamp.emissive.set(on ? light!.color : '#000000');
     lamp.emissiveIntensity = on ? 1.2 : 0;
   });
+
+  const pick = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation();
+    if (e.delta < 6) selectDoor(d.id);
+  };
 }
