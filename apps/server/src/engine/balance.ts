@@ -154,4 +154,5 @@ function productionBalance(
       if (!line.startsWith('ship:')) inventory += e.flow.level(line) + e.flow.inTransit(line);
     }
   }
+  inventory *= share;
 }
