@@ -232,4 +232,5 @@ function Door({ d, index }: { d: DoorDef; index: number }) {
   const copies = useRef<THREE.InstancedMesh[]>([]);
   const lamp = useMemo(() => new THREE.MeshStandardMaterial({ color: '#2a3139', emissive: '#000000' }), []);
   useEffect(() => () => lamp.dispose(), [lamp]);
+  const H = d.height;
 }
