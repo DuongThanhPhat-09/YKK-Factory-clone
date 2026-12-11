@@ -113,4 +113,9 @@ export function connectLive(): () => void {
     };
   };
   open();
+  return () => {
+    closed = true;
+    clearTimeout(timer);
+    socket?.close();
+  };
 }
