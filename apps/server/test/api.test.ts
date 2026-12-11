@@ -118,3 +118,39 @@ describe('read endpoints', () => {
     await call('GET', '/api/analytics?range=99999', undefined, 400);
   });
 });
+
+describe('demonstration journey', () => {
+  it('select -> fail -> alarm -> impact -> acknowledge -> recover -> resume', async () => {
+    const id = 'WVG-02';
+    const before = await call<MachineDetailDto>('GET', `/api/machines/${id}`);
+    expect(before.production.length).toBeGreaterThan(10);
+
+    await call('POST', `/api/machines/${id}/actions`, { action: 'fail' });
+    await advance(20);
+
+    const failed = await call<MachineDetailDto>('GET', `/api/machines/${id}`);
+    expect(failed.live.status).toBe('FAULT');
+    expect(failed.live.rate).toBe(0);
+    expect(failed.live.oee).toBeLessThan(before.live.oee);
+    expect(failed.production.at(-1)!.total).toBe(0);
+
+    const open = (await call<AlarmDto[]>('GET', '/api/alarms?status=ACTIVE')).find(
+      (a) => a.machineId === id && a.severity === 'CRITICAL',
+    )!;
+    expect(open.description).toContain('Weaving machine stopped');
+
+    await call('POST', `/api/alarms/${open.id}/acknowledge`);
+    expect((await call<MachineDetailDto>('GET', `/api/machines/${id}`)).live.status).toBe('FAULT');
+
+    await call('POST', `/api/machines/${id}/actions`, { action: 'recover' });
+    expect(runtime.engine.machine(id).status).not.toBe('FAULT');
+    // It may have to wait for material, like any other machine.
+    for (let k = 0; k < 30 && runtime.engine.machine(id).status !== 'RUNNING'; k++) await advance(1);
+    await advance(15);
+    const after = await call<MachineDetailDto>('GET', `/api/machines/${id}`);
+    expect(['RUNNING', 'IDLE']).toContain(after.live.status);
+    expect(after.production.at(-1)!.total).toBeGreaterThan(0);
+    expect(after.alarms.find((a) => a.id === open.id)!.status).toBe('RESOLVED');
+    expect(after.downtime[0]!.endMinute! - after.downtime[0]!.startMinute).toBeCloseTo(20);
+  });
+});
