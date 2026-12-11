@@ -129,4 +129,67 @@ export function LabelLayer() {
   const layer = useRef<HTMLDivElement>(null);
   const zs = useRef(labels);
   zs.current = labels;
+
+  useEffect(() => {
+    let frame = 0;
+    let measured = -Infinity;
+    let panels: Box[] = [];
+    const sizes = new Map<string, { w: number; h: number }>();
+    const shown = new Map<string, boolean>();
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      const root = layer.current;
+      if (!root) return;
+      if (now - measured > MEASURE_MS) {
+        measured = now;
+        const origin = root.getBoundingClientRect();
+        panels = [];
+        for (const el of document.querySelectorAll<HTMLElement>('[data-occluder]')) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          panels.push({
+            x0: r.left - origin.left,
+            y0: r.top - origin.top,
+            x1: r.right - origin.left,
+            y1: r.bottom - origin.top,
+          });
+        }
+        sizes.clear();
+        for (const [id, el] of elements) sizes.set(id, { w: el.offsetWidth, h: el.offsetHeight });
+      }
+      const candidates: Candidate[] = [];
+      for (const [id, el] of elements) {
+        const spot = spots.get(id);
+        if (!spot?.inView) {
+          el.style.display = 'none';
+          continue;
+        }
+        el.style.display = '';
+        el.style.transform = `translate(-50%,-50%) translate(${spot.x.toFixed(1)}px,${spot.y.toFixed(1)}px)`;
+        let size = sizes.get(id);
+        if (!size) sizes.set(id, (size = { w: el.offsetWidth, h: el.offsetHeight }));
+        candidates.push({
+          id,
+          x: spot.x,
+          y: spot.y,
+          w: size.w,
+          h: size.h,
+          z: zs.current[id]?.z ?? 0,
+          depth: spot.depth,
+        });
+      }
+      const keep = placeLabels(candidates, panels);
+      for (const [id, el] of elements) {
+        const on = keep.has(id);
+        if (shown.get(id) === on) continue;
+        shown.set(id, on);
+        el.style.opacity = on ? '1' : '0';
+        el.style.pointerEvents = on ? '' : 'none';
+        el.dataset.hidden = on ? '' : 'collision';
+      }
+      for (const id of shown.keys()) if (!elements.has(id)) shown.delete(id);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 }
