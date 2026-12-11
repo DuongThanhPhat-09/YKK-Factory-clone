@@ -85,3 +85,14 @@ export function stretch(path: readonly Point3[], s0: number, s1: number): Point3
   };
   return [end(s0), ...path.filter((_, i) => cum[i]! > s0 + 0.01 && cum[i]! < s1 - 0.01), end(s1)];
 }
+
+/** Like `along`, but mirrored at both ends, so that a vehicle that stands at an end stands right on it. */
+function beyond(path: readonly Point3[], s: number, out: Spot): Spot {
+  const len = lengthOf(path);
+  if (s >= 0 && s <= len) return along(path, s, out);
+  const end = s < 0 ? path[0]! : path[path.length - 1]!;
+  along(path, Math.max(0, Math.min(len, s < 0 ? -s : 2 * len - s)), out);
+  out.x = 2 * end[0] - out.x;
+  out.z = 2 * end[2] - out.z;
+  return out;
+}
