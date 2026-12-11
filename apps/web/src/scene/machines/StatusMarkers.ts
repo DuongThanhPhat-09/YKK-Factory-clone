@@ -165,5 +165,7 @@ export class StatusMarkers {
       .premultiply(base);
     this.lenses.setMatrixAt(i, m);
     this.lenses.setColorAt(i, c.copy(COLORS[status]).multiplyScalar(1.5));
+
+    const t = WIDTH[status] + (def.departmentId === this.highlight ? 0.06 : 0);
   }
 }
