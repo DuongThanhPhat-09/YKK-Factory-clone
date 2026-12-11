@@ -18,3 +18,4 @@ import { useUi } from '../store/ui';
 const W = 138;
 const H = 64;
 const GAP_X = 34;
+const GAP_Y = 44;
