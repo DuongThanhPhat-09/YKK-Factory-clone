@@ -189,3 +189,5 @@ describe('door leaves', () => {
         const top = [a.x - Math.sin(a.tilt) * ph, a.y + Math.cos(a.tilt) * ph];
         if (i + 1 < SECTIONS) {
           const b = poses[i + 1]!;
+          expect(Math.hypot(top[0]! - b.x, top[1]! - b.y)).toBeLessThan(1e-3);
+        }
