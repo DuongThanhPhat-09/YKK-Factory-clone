@@ -88,4 +88,10 @@ export function connectLive(): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let delay = 500;
   let closed = false;
+
+  const loadLayout = () => {
+    api<MachinePlacement[]>('/layout')
+      .then(useLive.getState().setPlacements)
+      .catch(() => undefined);
+  };
 }
