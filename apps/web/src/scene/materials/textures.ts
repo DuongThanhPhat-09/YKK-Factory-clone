@@ -21,3 +21,12 @@ export function canvasTexture(
   }
   return t;
 }
+
+/** Deterministic noise, so the scene looks the same on every load. */
+export function seeded(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return s / 2147483647;
+  };
+}
