@@ -30,4 +30,5 @@ function windows(
   k.box('dark', '#2a323b', size(len, 1.75, 0.12), at(0, y, 0.02));
   k.box('paint', '#e3e8ec', size(len + 0.3, 0.1, 0.34), at(0, y - 0.92, 0.12));
   k.box('paint', STEEL, size(len + 0.3, 0.12, 0.26), at(0, y + 0.92, 0.1));
+  const n = Math.round(len / 1.9);
 }
