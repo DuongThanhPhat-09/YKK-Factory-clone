@@ -69,3 +69,7 @@ export const STATUS: Record<MachineStatus, { label: string; icon: LucideIcon }> 
   MAINTENANCE: { label: 'Maintenance', icon: Wrench },
   OFFLINE: { label: 'Offline', icon: PowerOff },
 };
+
+export function StatusIcon({ status, size = 14 }: { status: MachineStatus; size?: number }) {
+  const { label, icon: Icon } = STATUS[status];
+}
