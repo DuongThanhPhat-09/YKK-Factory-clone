@@ -1526,4 +1526,12 @@ export class Fleet {
       }
     }
   }
+
+  /**
+   * Machines were moved. Vehicles that this concerns get other timetables. If there are none that fit with those of the
+   * others, all vehicles stop, and go on one after the other.
+   */
+  replan(): void {
+    for (const tr of this.s.flow.transports) tr.retry = null;
+  }
 }
