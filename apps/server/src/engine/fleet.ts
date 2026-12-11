@@ -517,6 +517,9 @@ export class Fleet {
       const from = heading;
       const i = push(b.ramp, { areas: this.pivot(b, at, from, to) });
       const minutes = Math.max(0.03, diff / PIVOT);
+      make.push(({ leave }) => [
+        { kind: 'turn', at: [x, y, z], heading: from, to, t0: leave[i]!, t1: leave[i]! + minutes, goal },
+      ]);
     };
   }
 }
