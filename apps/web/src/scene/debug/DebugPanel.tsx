@@ -64,6 +64,9 @@ function DoorRows() {
                 <td className="max-w-[72px] truncate pl-1" title={l?.vehicleId ?? undefined}>
                   {l?.vehicleId ?? (l?.release.length ? `↑${l.release[0]}` : '–')}
                 </td>
+              </tr>
+            );
+          })}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
