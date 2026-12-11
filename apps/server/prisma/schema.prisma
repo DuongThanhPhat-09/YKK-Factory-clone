@@ -26,3 +26,12 @@ model Building {
   factory   Factory @relation(fields: [factoryId], references: [id], onDelete: Cascade)
   floors    Floor[]
 }
+
+model Floor {
+  id          String       @id
+  buildingId  String
+  level       Int
+  name        String
+  building    Building     @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  departments Department[]
+}
