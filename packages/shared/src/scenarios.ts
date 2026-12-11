@@ -69,4 +69,11 @@ export const SCENARIOS: ScenarioDef[] = [
     description: 'Slider assembly machines stop, starving final assembly of sliders.',
     params: [num('count', 'Failed assembly machines', 1, 2, 1, 'machines', 2), duration(180), horizon],
   },
+  {
+    id: 'packing-congestion',
+    name: 'Packaging Line Congestion',
+    departmentId: 'PCK',
+    description: 'Packing machines slow down and upstream buffers fill.',
+    params: [num('ratePct', 'Packing speed', 5, 95, 5, '% of normal', 50), duration(180), horizon],
+  },
 ];
