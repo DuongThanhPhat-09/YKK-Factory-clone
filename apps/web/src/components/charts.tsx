@@ -129,5 +129,19 @@ export function TimeChart<T extends { t: number }>({
       domain={domain}
       allowDataOverflow={domain[1] !== 'auto'}
     />,
+    <Tooltip
+      key="t"
+      isAnimationActive={false}
+      cursor={{ stroke: '#4a5f82' }}
+      content={(p) => (
+        <TooltipBox
+          active={p.active}
+          payload={p.payload as never}
+          label={p.label}
+          format={format}
+          time={time}
+        />
+      )}
+    />,
   ];
 }
