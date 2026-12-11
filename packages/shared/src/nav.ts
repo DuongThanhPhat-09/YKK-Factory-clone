@@ -717,4 +717,5 @@ function search(
         heap.push(cost + guess(s.id), s.id * 4 + d);
       }
     }
+  let found = -1;
 }
