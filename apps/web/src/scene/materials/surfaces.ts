@@ -122,4 +122,5 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
   metal: patch(std({ roughness: 0.34, metalness: 0.82 }), worn('metal', 2.6, 0.16, 0.3, true)),
   dark: patch(std({ roughness: 0.78, metalness: 0.15 }), worn('dark', 3, 0.22, 0.2)),
   fabric: patch(std({ roughness: 0.94, metalness: 0 }), worn('fabric', 9, 0.14, 0)),
+  glass: std({ roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false }),
 };
