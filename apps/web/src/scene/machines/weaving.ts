@@ -25,6 +25,11 @@ export const NEEDLE_PHASE = PI / 2;
 export const SHED_AMP = 0.11;
 /** Speed of the woven tape, as the tape is drawn scrolling, and of the warp, a little more for the crimp. */
 export const TAPE_SPEED = WEB_SPEED.tape;
+const CRIMP = 1.08;
+
+/** The warp in the weaving zone: the lease rod it comes over, the heddle eyes, the fell where the tape is formed. */
+export const WARP = { y: 1.5, lease: -0.7, eye: -0.36, fell: 0.24 } as const;
+
 /** Narrow-tape loom: warp beams at the back, heddles and reed in the middle, take-up and reels in front. */
 export function loom(): MachineModel {
   const lanes = range(8).map((i) => -1.575 + i * 0.45);
