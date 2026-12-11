@@ -189,7 +189,9 @@ export async function buildApp(
           required: ['action'],
           properties: {
             action: { type: 'string', enum: ['fault', 'recover'] },
-          properties: { action: { type: 'string', enum: ['fault', 'recover'] } },
+            // Which simulated fault; a motor failure if none is given.
+            fault: { type: 'string', enum: DOOR_FAULT_IDS },
+          },
         },
       },
     },
