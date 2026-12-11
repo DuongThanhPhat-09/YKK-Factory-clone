@@ -657,5 +657,6 @@ export class SimulationEngine {
     if (status !== 'IDLE') m.idleKind = null;
     if (!changed) return;
     m.statusSince = s.t;
+    this.events.states.push({ machineId: def.id, simMinute: s.t, status, reason });
   }
 }
