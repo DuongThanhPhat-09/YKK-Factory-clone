@@ -176,3 +176,14 @@ export interface Area {
   before?: number;
   after?: number;
 }
+
+/** A point of a way. */
+export interface Pose {
+  areas: Area[];
+  /** Minutes to the next point. */
+  next: number;
+  /** A vehicle cannot wait here, but only at the point before. */
+  pass?: boolean;
+  /** Times at which it must not be here for other reasons. */
+  closed?: [from: number, to: number][];
+}
