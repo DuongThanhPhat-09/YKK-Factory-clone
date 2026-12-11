@@ -320,3 +320,5 @@ describe('door faults, interlock and sensors', () => {
           DOORS[d]!.id,
         ).toBe(true);
       });
+      prev = live.doors.map((d) => d.state);
+    }
