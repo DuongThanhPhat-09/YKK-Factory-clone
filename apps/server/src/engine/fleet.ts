@@ -1104,4 +1104,9 @@ export class Fleet {
       for (let d = 0; bits >> d; d++) if (bits & (1 << d)) this.standing_.set(d, v.id);
     }
   }
+
+  /** Runs the doors for a while: open for whoever is detected or in the doorway, closed some time after. */
+  private runDoors(dt: number): void {
+    const now = this.clock;
+  }
 }
