@@ -223,3 +223,8 @@ function queueOf(
 }
 
 const outputs = (stage: StageDef) => [...new Set(stage.recipes.flatMap((r) => affectedBy.get(r.output)!))];
+
+/** Stages that hold up production, worst first. Every entry follows from the present state. */
+export function bottlenecks(e: SimulationEngine): BottleneckLive[] {
+  const out: BottleneckLive[] = [];
+}
