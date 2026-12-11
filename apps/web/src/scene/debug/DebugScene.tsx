@@ -148,4 +148,5 @@ function Still() {
     return l.geometry();
   }, [on, floorId, placements, routes]);
   useEffect(() => () => geometry.dispose(), [geometry]);
+  return <lineSegments geometry={geometry} material={material} frustumCulled={false} renderOrder={99} />;
 }
