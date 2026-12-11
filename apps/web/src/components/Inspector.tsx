@@ -220,4 +220,5 @@ export function MachineDetails({ id }: { id: string }) {
   const def = machineById.get(id)!;
   const live = useLive((s) => s.live?.machines[id]);
   const now = useLive((s) => s.live?.t ?? 0);
+  const [tab, setTab] = useState<Tab>('overview');
 }
