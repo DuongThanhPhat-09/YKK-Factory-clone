@@ -23,3 +23,5 @@ export function routeDepartments(r: ProductRouteDto): string[] {
 
 /** The two coil floors share one route; a product route names only the first. */
 const sameDept = (id: string) => (id === 'COL2' ? 'COL1' : id);
+export const onRoute = (departments: ReadonlySet<string>, departmentId: string) =>
+  departments.has(departmentId) || departments.has(sameDept(departmentId));
