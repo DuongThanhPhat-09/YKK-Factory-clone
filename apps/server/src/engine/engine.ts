@@ -70,3 +70,6 @@ const HEADLINE_DEPARTMENT: Record<string, string> = { F1: 'SLD', F2: 'DYE', F3: 
 
 const machinesByStage = new Map<string, MachineDef[]>();
 for (const m of MACHINES) machinesByStage.set(m.stageId, [...(machinesByStage.get(m.stageId) ?? []), m]);
+const machinesByDept = new Map(
+  DEPARTMENTS.map((d) => [d.id, MACHINES.filter((m) => m.departmentId === d.id)]),
+);
