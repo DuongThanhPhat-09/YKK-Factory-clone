@@ -8,3 +8,5 @@ import type {
   MachineProfile,
   MachineType,
 } from './types';
+
+export const DISCLAIMER = 'Conceptual 3D Simulation - Not an Actual Plant Layout';
