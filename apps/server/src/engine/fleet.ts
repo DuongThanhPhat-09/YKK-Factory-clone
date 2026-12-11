@@ -1735,4 +1735,19 @@ export class Fleet {
     };
     return n * (state === 'LOADED' ? 1 - part('UNLOAD') : part('LOAD'));
   }
+
+  /**
+   * Who has the containers of a transport. Each is in exactly one place: one that is being handed over counts as on the
+   * vehicle until it is down.
+   */
+  custody(tr: TransportRt): { source: number; vehicles: number; destination: number } {
+    const out = { source: 0, vehicles: 0, destination: 0 };
+    tr.trips.forEach((trip, n) => {
+      const v = this.all.find((x) => x.trip?.tr === tr.id && x.trip.n === n);
+      const on = v ? Math.ceil(this.aboard(v) - 1e-6) : 0;
+      out.vehicles += on;
+      out[trip.state === 'WAITING' || trip.state === 'ASSIGNED' ? 'source' : 'destination'] += trip.n - on;
+    });
+    return out;
+  }
 }
