@@ -97,4 +97,5 @@ function rackParts(w: WarehouseDef) {
   b.box('paint', '#dba91b', [2.86, 0.06, 0.06], [0, 2.1, len / 2 + 2.6]);
   b.screenUnit([0, 1.35, len / 2 + 2.72], 0);
   b.cabinet(3.35, len / 2 + 0.9, 0.5, 1.7, 0.9);
+  return b.build();
 }
