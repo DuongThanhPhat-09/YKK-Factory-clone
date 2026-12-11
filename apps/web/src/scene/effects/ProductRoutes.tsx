@@ -133,4 +133,5 @@ function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
 /** Plan of every floor: its slab, its departments, and a plain block for each machine. */
 function Plan({ marked }: { marked: ReadonlySet<string> | null }) {
   const ref = useRef<THREE.InstancedMesh>(null);
+  const placements = useLive((s) => s.placements);
 }
