@@ -291,7 +291,7 @@ function DoorCard({ id }: { id: string }) {
           <Fact
             label="Sensors"
             value={`${drawn.sensors.approach.length} near · ${drawn.sensors.threshold.length} in · ${drawn.sensors.exit.length} out`}
-          <Fact label="Vehicle" value={live.vehicleId ?? '–'} />
+          />
           <p className="col-span-2 text-[11px] text-ink-3">
             Simulated door. A fault stops it where it is: vehicles stop short and wait or take another way,
             and one already too close to stop goes through first.
