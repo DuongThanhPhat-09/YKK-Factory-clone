@@ -348,4 +348,10 @@ describe('cycle and job on the server', () => {
     run(1 / 60);
     expect(d.work).toBe(0.9);
   });
+
+  it('survives a reset of the simulation', () => {
+    set(0.05);
+    run(0.1);
+    expect(d.work).toBe(0.05);
+  });
 });
