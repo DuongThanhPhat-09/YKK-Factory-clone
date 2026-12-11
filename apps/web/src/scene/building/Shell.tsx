@@ -121,4 +121,5 @@ function wallParts(len: number, seed: number, solid: boolean, door: number | nul
     for (const [k, color] of ['#20262e', '#2f6db0', '#20262e', '#b87a2c'].entries())
       b.cyl('dark', color, 0.035, len - 1.2, [0, TRUSS_Y - 0.18, 0.84 + k * 0.1], 'x', 6);
   });
+  b.cyl('paint', '#b5352f', 0.09, len - 1, [0, TRUSS_Y - 0.75, 0.85], 'x', 14);
 }
