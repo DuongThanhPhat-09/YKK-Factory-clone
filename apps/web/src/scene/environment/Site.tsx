@@ -196,3 +196,14 @@ for (let x = -100; x <= 110; x += 21)
 for (const b of buildingById.values())
   for (let x = -b.width / 2 + 5; x < b.width / 2; x += 11)
     POOLS.push([b.position[0] + x, b.depth / 2 + 3, 6]);
+
+const poolMaterial = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: { uNight: uniforms.uNight },
+  vertexShader: `varying vec2 vUv;
+    void main(){ vUv = uv - .5; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform float uNight;
+    void main(){ float k = max(0., 1. - length(vUv) * 2.); gl_FragColor = vec4(vec3(1., .78, .48) * k * k * uNight * .42, 1.); }`,
+});
