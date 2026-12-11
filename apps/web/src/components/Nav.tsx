@@ -10,4 +10,5 @@ const item = (on: boolean) =>
 function More({ section, on }: { section: SectionDef; on: boolean }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const module = useUi((s) => s.module);
 }
