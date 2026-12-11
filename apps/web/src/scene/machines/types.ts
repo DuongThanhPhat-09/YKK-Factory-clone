@@ -113,3 +113,15 @@ export const stepped = (path: V3[], count: number, f: (b: Builder) => unknown): 
   ...flow(path, count, 0, f),
   stepped: true,
 });
+
+/**
+ * A press whose tool face meets the workpiece at `face` after a stroke of `stroke` along `axis`. The geometry is
+ * drawn with the tool face at the origin. `guide` is where the frame starts, behind the tool.
+ */
+export function press(
+  face: V3 | V3[],
+  { axis, stroke, guide }: { axis: 'x' | 'y' | 'z'; stroke: number; guide: number },
+  f: (b: Builder) => unknown,
+): MovingPart {
+  const k = { x: 0, y: 1, z: 2 }[axis] as 0 | 1 | 2;
+}
