@@ -81,4 +81,19 @@ function Gauge({
   digits?: number;
 }) {
   const high = value >= warn;
+  return (
+    <div>
+      <div className="mb-1 flex items-baseline justify-between text-xs">
+        <span className="text-ink-3">{label}</span>
+        <span className={`tnum font-semibold ${high ? 'text-amber-400' : 'text-ink'}`}>
+          {num(value, digits)} {unit}{' '}
+          {high && <TriangleAlert size={12} className="inline" aria-label="High" />}
+        </span>
+      </div>
+      <Meter value={value / (warn * 1.25)} color={high ? '#f59e0b' : '#338ced'} label={label} />
+      <div className="tnum mt-0.5 text-right text-[10px] text-ink-3">
+        Limit {warn} {unit}
+      </div>
+    </div>
+  );
 }
