@@ -92,3 +92,7 @@ const BODIES: Record<VehicleType, { radius: number; wheels: WheelDef[]; build: (
 };
 
 const models = new Map<VehicleType, VehicleModel>();
+/** Shared geometry. It lives as long as the page. */
+export function vehicleModel(type: VehicleType): VehicleModel {
+  let m = models.get(type);
+}
