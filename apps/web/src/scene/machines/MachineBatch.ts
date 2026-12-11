@@ -169,5 +169,6 @@ export class MachineBatch {
     });
     for (const mesh of this.fixed) mesh.instanceMatrix.needsUpdate = true;
     box.expandByScalar(6).getBoundingSphere(this.sphere);
+    this.update(0, null, IDENTITY);
   }
 }
