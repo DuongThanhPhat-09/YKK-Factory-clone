@@ -68,4 +68,6 @@ export async function buildApp(
 ): Promise<FastifyInstance> {
   const { db } = runtime;
   const app = Fastify({ logger: options.logger ? { level: 'warn' } : false });
+
+  await app.register(cors, { origin: LOCAL_ORIGIN, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] });
 }
