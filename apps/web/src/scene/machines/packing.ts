@@ -348,4 +348,78 @@ export function packer(): MachineModel {
   ];
   const bagPiece = (b: Builder) => b.body('#c7d6e2', [0.28, 0.07, 0.34], [0, 0.035, 0], 0.03);
   const at = (n: number): V3 => [gx + n * cartonPitch, boxY, boxZ];
+  return {
+    beacon: [2.2, 2.65, -1.25],
+    cycles: 2,
+    fixed: build((b) => {
+      b.conveyor(-2.1, 2.35, boxZ, 0.75, 0.75);
+      b.conveyor(-2.2, 0.1, bagZ, 1.05, 0.5);
+      b.body(PAINT.white, [1.1, 1.7, 0.95], [1.65, 0.9, -0.85], 0.06);
+      b.body('#2f6db0', [1.14, 0.14, 0.99], [1.65, 1.6, -0.85], 0.03);
+      b.screenUnit([1.65, 1.15, -0.33], 0);
+      // gantry
+      for (const x of [-1.35, 1.0])
+        for (const z of [-1.25, 1.2]) {
+          b.box('metal', STEEL, [0.1, 2.45, 0.1], [x, 1.22, z]);
+          b.box('dark', '#39424d', [0.22, 0.04, 0.22], [x, 0.02, z]);
+        }
+      for (const x of [-1.35, 1.0]) b.box('metal', STEEL, [0.12, 0.14, 2.6], [x, 2.42, -0.03]);
+      for (const z of [-1.25, 1.2]) b.box('metal', STEEL, [2.45, 0.12, 0.1], [-0.18, 2.42, z]);
+      for (const z of [1.2]) b.box('glass', '#b9dfee', [2.25, 1.35, 0.012], [-0.18, 1.6, z]);
+      // tape sealer on the outfeed
+      b.body(PAINT.slate, [0.5, 0.3, 0.85], [1.65, 1.5, 0.55], 0.04);
+      for (const z of [0.08, 1.02]) b.box('metal', STEEL, [0.1, 1.5, 0.08], [1.65, 0.75, z]);
+      b.panel(2.2, 1.25, 0.2);
+      // cables and air to the travelling beam run in an energy chain along the gantry
+      b.dragChain([1.0, 2.53, -1.2], 1.1, 0.1, 'z', 0.12);
+      b.valveTerminal([1.0, 1.85, 1.26], 5);
+      b.fine(() =>
+        b.cable('#2f7fd0', 0.01, [
+          [1.05, 2.2, 1.26],
+          [1.06, 2.45, 1.0],
+          [1.0, 2.75, 0.2],
+        ]),
+      );
+      b.cableTray(
+        [
+          [1.65, 1.75, -1.3],
+          [1.65, 2.55, -1.3],
+          [1.1, 2.55, -1.3],
+        ],
+        0.14,
+      );
+    }),
+    moving: [
+      // beam travels between the bag belt and the cartons; the gripper stands below it
+      moving([gx, 2.28, bagZ], { kind: 'track', keys: beam }, (b) => {
+        b.body(PAINT.orange, [2.46, 0.14, 0.26], [0, 0, 0], 0.04);
+        for (const x of [-1.17, 1.18]) b.box('dark', DARK, [0.16, 0.06, 0.3], [x, 0.04, 0]);
+        b.box('metal', STEEL, [0.3, 0.34, 0.34], [0, -0.02, 0]);
+      }),
+      moving([gx, grip, bagZ], { kind: 'track', keys: gripper }, (b) => {
+        for (const x of [-0.09, 0.09])
+          for (const z of [-0.09, 0.09]) b.cone('dark', '#20262e', 0.025, 0.045, 0.08, [x, 0.04, z], 10);
+        b.box('dark', '#39424d', [0.3, 0.06, 0.28], [0, 0.11, 0]);
+        // the rod runs through the carriage on the beam
+        b.cyl('metal', CHROME, 0.06, 1.4, [0, 0.84, 0], 'y', 14);
+      }),
+      moving([gx, bagY, bagZ], { kind: 'track', keys: bag }, bagPiece),
+      moving([1.65, 1.72, 0.55], { kind: 'spin', axis: 'z', speed: 2.2 }, (b) =>
+        b.reel('#d8c48f', 0.2, 0.1, [0, 0, 0], 'z', '#7d8996'),
+      ),
+    ],
+    flows: [
+      stepped([at(-2), at(1)], 3, (b) => openCarton(b, false)),
+      stepped([at(1), at(2)], 1, (b) => openCarton(b, true)),
+      stepped([at(2), at(3)], 1, (b) => carton(b)),
+      stepped(
+        [
+          [gx - 1.95, bagY, bagZ],
+          [gx, bagY, bagZ],
+        ],
+        4,
+        bagPiece,
+      ),
+    ],
+  };
 }
