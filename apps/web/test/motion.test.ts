@@ -18,6 +18,7 @@ import {
 } from '../src/scene/warehouse/crane';
 import { BASE, BAY, RACK_X, slotPosition } from '../src/scene/warehouse/slots';
 import { useLive } from '../src/store/live';
+import { WEB_SPEED } from '../src/scene/materials/surfaces';
 
 vi.hoisted(() => {
   const kept = new Map<string, string>();
