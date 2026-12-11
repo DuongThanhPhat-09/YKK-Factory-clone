@@ -399,4 +399,8 @@ export class SimulationEngine {
     const rate = BASE_DEMAND * this.demandFactor();
     for (const p of PRODUCTS) this.state.owed[p.id]! += rate * p.mix * dt;
   }
+
+  private runWarehouse(w: WarehouseDef, dt: number, good: Record<string, number>): void {
+    const s = this.state;
+  }
 }
