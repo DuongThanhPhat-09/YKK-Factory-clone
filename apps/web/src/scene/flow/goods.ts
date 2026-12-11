@@ -61,4 +61,8 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
   },
   WOVEN_TAPE: (b) => rolls(b, '#8a6a44', '#eee6d2'),
   DYED_TAPE: (b) => rolls(b, '#4d5b6b', '#ffffff'),
+  PLASTIC_MATERIAL: (b) => {
+    crate(b, '#7fa3bd');
+    b.box('fabric', '#e4eef5', [L - 0.05, 0.03, W - 0.05], [0, H - 0.05, 0]);
+  },
 };
