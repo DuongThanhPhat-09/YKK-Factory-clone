@@ -85,4 +85,5 @@ function receive(message: ServerMessage): void {
 /** Opens the live feed and keeps it open, backing off up to 5 seconds. Returns a cleanup function. */
 export function connectLive(): () => void {
   let socket: WebSocket | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
 }
