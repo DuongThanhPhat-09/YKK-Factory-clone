@@ -73,3 +73,7 @@ function More({ section, on }: { section: SectionDef; on: boolean }) {
     </div>
   );
 }
+
+export function Nav() {
+  const module = useUi((s) => s.module);
+}
