@@ -261,4 +261,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('PREP-F1', 'Mechanical', 'Feed agitator stalled'), f('PREP-F2', 'Thermal', 'Preparation unit over-temperature')],
     warning: w('PREP-W', 'temperature', 'Preparation temperature rising'),
   },
+  formingPress: {
+    label: 'Component Forming Press', size: [3.4, 3.2, 4], temp: [48, 66], vib: [3.4, 6], power: [3, 18], rel: [1500, 16], defect: 0.006,
+    faults: [f('PRESS-F1', 'Mechanical', 'Forming press ram fault'), f('PRESS-F2', 'Jam / blockage', 'Component feed jam at forming press')],
+    warning: w('PRESS-W', 'vibration', 'Forming press vibration high'),
+  },
 };
