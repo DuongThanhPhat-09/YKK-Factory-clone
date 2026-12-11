@@ -181,3 +181,15 @@ export function driveMinutes(length: number, speed: number): number {
     ? 2 * Math.sqrt((Math.max(0, length) * ACCEL_MIN) / speed)
     : length / speed + ACCEL_MIN;
 }
+
+/** Distance covered `t` minutes into such a stretch. */
+export function driveDistance(length: number, speed: number, t: number): number {
+  const total = driveMinutes(length, speed);
+  if (t <= 0) return 0;
+  if (t >= total) return length;
+  const ramp = Math.min(ACCEL_MIN, total / 2);
+  const start = (u: number) => ((speed / ACCEL_MIN) * u * u) / 2;
+  if (t <= ramp) return start(t);
+  if (t >= total - ramp) return length - start(total - t);
+  return start(ramp) + (t - ramp) * speed;
+}
