@@ -89,4 +89,25 @@ function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
     () => net.segments.map((s) => net.hops.filter((h) => s.hops.includes(h.key))),
     [net],
   );
+  useLayoutEffect(() => {
+    net.segments.forEach((s, i) => {
+      const a = new THREE.Vector3(...s.a);
+      const b = new THREE.Vector3(...s.b);
+      const length = a.distanceTo(b);
+      const lit = !chosen || s.products.includes(chosen);
+      obj.position.copy(a).add(b).multiplyScalar(0.5);
+      obj.up.set(0, s.a[1] === s.b[1] ? 1 : 0, s.a[1] === s.b[1] ? 0 : 1);
+      // Local +z points the way the goods travel.
+      obj.lookAt(b);
+      obj.scale.set(lit ? 0.85 : 0.3, lit ? 0.35 : 0.2, length + (lit ? 0.6 : 0.2));
+      obj.updateMatrix();
+      ref.current!.setMatrixAt(i, obj.matrix);
+      color.set(colorFor(s.products, chosen)).toArray(geometry.attributes['aColor']!.array, i * 3);
+      geometry.attributes['aLength']!.array[i] = length;
+    });
+    obj.up.set(0, 1, 0);
+    ref.current!.instanceMatrix.needsUpdate = true;
+    geometry.attributes['aColor']!.needsUpdate = true;
+    geometry.attributes['aLength']!.needsUpdate = true;
+  }, [net, chosen, geometry]);
 }
