@@ -238,3 +238,5 @@ const usersOf = (buffer: string): string[] => {
     ...stores.map((w) => w.machineId),
   ];
 };
+/** Machines that draw on each buffer. Stock waits beside one of them. */
+export const bufferUsers: ReadonlyMap<string, string[]> = new Map(BUFFERS.map((b) => [b.id, usersOf(b.id)]));
