@@ -1,0 +1,9 @@
+/**
+ * Where vehicles can drive. Floors are navigated in 2D around machines, stands, fixed equipment and walls; buildings
+ * are left through doors and floors are changed in goods lifts. Everything here is conceptual: the layout is
+ * fictional, and so are the routes.
+ */
+import { footprintRect } from './layout';
+import { buildingById, BUILDINGS, machineById, MACHINES, PROFILES } from './plant';
+import type { BuildingId, MachinePlacement, Rect } from './types';
+import { BAY_PITCH, FLEET, VEHICLES } from './vehicles';
