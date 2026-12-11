@@ -39,4 +39,100 @@ function Editor({
 }) {
   const set = (patch: Partial<Form>) => setForm({ ...form, ...patch });
   const label = 'block text-xs text-ink-3';
+  return (
+    <Card title={form.id ? 'Edit task' : 'New task'} className="mb-4">
+      <form
+        className="grid gap-3 md:grid-cols-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave();
+        }}
+      >
+        <label className={label}>
+          Machine
+          <select
+            disabled={form.id !== null}
+            className="field mt-1 w-full disabled:opacity-60"
+            value={form.machineId}
+            onChange={(e) => set({ machineId: e.target.value })}
+          >
+            {MACHINES.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.id} {m.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={`${label} md:col-span-2`}>
+          Title
+          <input
+            required
+            maxLength={120}
+            className="field mt-1 w-full"
+            value={form.title}
+            onChange={(e) => set({ title: e.target.value })}
+          />
+        </label>
+        <label className={label}>
+          Type
+          <select
+            className="field mt-1 w-full"
+            value={form.type}
+            onChange={(e) => set({ type: e.target.value as Form['type'] })}
+          >
+            <option value="PREVENTIVE">Preventive</option>
+            <option value="CORRECTIVE">Corrective</option>
+            <option value="INSPECTION">Inspection</option>
+          </select>
+        </label>
+        <label className={label}>
+          Due in, min
+          <input
+            type="number"
+            required
+            min={-1440}
+            max={10080}
+            className="field mt-1 w-full"
+            value={form.inMin}
+            onChange={(e) => set({ inMin: e.target.valueAsNumber })}
+          />
+        </label>
+        <label className={label}>
+          Duration, min
+          <input
+            type="number"
+            required
+            min={1}
+            max={1440}
+            className="field mt-1 w-full"
+            value={form.durationMin}
+            onChange={(e) => set({ durationMin: e.target.valueAsNumber })}
+          />
+        </label>
+        <label className={`${label} md:col-span-2`}>
+          Notes
+          <input
+            maxLength={500}
+            className="field mt-1 w-full"
+            value={form.notes}
+            onChange={(e) => set({ notes: e.target.value })}
+          />
+        </label>
+        <label className="flex items-center gap-2 text-xs text-ink-2 md:col-span-2">
+          <input
+            type="checkbox"
+            checked={form.autoStart}
+            onChange={(e) => set({ autoStart: e.target.checked })}
+          />{' '}
+          Start when due
+        </label>
+        <div className="flex justify-end gap-2 md:col-span-2">
+          <Button onClick={() => setForm(null)}>Cancel</Button>
+          <Button type="submit" variant="primary">
+            Save
+          </Button>
+        </div>
+      </form>
+    </Card>
+  );
 }
