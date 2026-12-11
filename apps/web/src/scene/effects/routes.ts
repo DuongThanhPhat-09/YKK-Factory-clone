@@ -25,3 +25,13 @@ export function routeDepartments(r: ProductRouteDto): string[] {
 const sameDept = (id: string) => (id === 'COL2' ? 'COL1' : id);
 export const onRoute = (departments: ReadonlySet<string>, departmentId: string) =>
   departments.has(departmentId) || departments.has(sameDept(departmentId));
+
+export interface Link {
+  key: string;
+  from: MachineDef;
+  to: MachineDef;
+  color: string;
+  /** Corner points on the floor, in metres. */
+  path: [number, number][];
+  length: number;
+}
