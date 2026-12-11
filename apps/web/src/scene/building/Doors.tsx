@@ -10,6 +10,7 @@ import {
   DOORS,
   FLOOR_Y,
   RAMP_LENGTH,
+  SLIDE_LEAF,
   smoothStep,
 } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
