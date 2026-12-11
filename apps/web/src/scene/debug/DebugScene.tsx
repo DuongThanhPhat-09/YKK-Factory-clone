@@ -225,6 +225,7 @@ function Doors() {
       else l.seg(at([x, 0.6, 0]), at([x, 1.6, 0]), '#ffd43b');
       // the opening now, and what the widest and tallest vehicle needs
       const open = openOf(i, d.id);
+      const c = doorClearance(d, open);
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
