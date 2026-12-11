@@ -1878,5 +1878,6 @@ export class Fleet {
     until: number,
   ): MotionStep {
     const step = p.step;
+    const point = (q: Point3): Point3 => [round3(q[0]), round3(q[1]), round3(q[2])];
   }
 }
