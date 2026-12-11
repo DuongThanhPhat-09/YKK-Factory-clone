@@ -44,4 +44,6 @@ export function Interior({ floor }: { floor: FloorDef }) {
   const y = (floor.level - 1) * b.floorHeight;
   const quality = useUi((s) => s.quality);
   const showLabels = useUi((s) => s.showLabels);
+  // Labels of other departments only distract from a machine close-up.
+  const machineOpen = useUi((s) => s.machineId !== null);
 }
