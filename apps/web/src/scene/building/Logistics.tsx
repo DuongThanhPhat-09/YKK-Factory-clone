@@ -154,4 +154,9 @@ export function shaftParts(front: readonly [number, number], above: number | nul
   // sign over the gate
   const sign: [number, number, number] = fx !== 0 ? [0.04, 0.34, 1.6] : [1.6, 0.34, 0.04];
   b.box('paint', '#16324a', sign, [fx * (h + 0.08), CAGE + 0.5, fz * (h + 0.08)]);
+  b.box('glow', '#39b6d4', fx !== 0 ? [0.045, 0.05, 1.3] : [1.3, 0.05, 0.045], [
+    fx * (h + 0.085),
+    CAGE + 0.5,
+    fz * (h + 0.085),
+  ]);
 }
