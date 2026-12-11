@@ -328,4 +328,14 @@ export class Fleet {
     if (Math.abs(wrap(to - from)) > SMALL_TURN) return [{ level, x0: x, z0: z, x1: x, z1: z, r: b.turn }];
     return [this.under(b, x, z, from, level), this.under(b, x, z, to, level)];
   }
+
+  /** The way from where a vehicle waits for a lift onto it, or off it. */
+  private liftWay(b: Body, path: readonly Point3[], part: 'BOARD' | 'LEAVE'): Area[] {
+    const [p, q, c] = part === 'BOARD' ? [path[0]!, path[1]!, path[2]!] : [path[4]!, path[4]!, path[3]!];
+    const level = levelOf(p[1]);
+    const line = (a: Point3, e: Point3): Area => ({ level, x0: a[0], z0: a[2], x1: e[0], z1: e[2], r: b.r });
+    const out = [line(q, c)];
+    if (part === 'BOARD') out.push(line(p, q));
+    return out;
+  }
 }
