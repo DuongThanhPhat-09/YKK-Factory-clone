@@ -1061,5 +1061,28 @@ export class Fleet {
     const bits = this.doorBitsOf(step.path, b);
     const { knots } = step;
     const [s0, s1] = [knots[0]![1], knots.at(-1)![1]];
+    for (let k = 0; k < marks.length; k++) {
+      if (!bits[k] || marks[k]!.s < s0 - MARK || marks[k]!.s > s1 + MARK) continue;
+      for (let d = 0; bits[k]! >> d; d++) {
+        if (!(bits[k]! & (1 << d)) || (k > 0 && bits[k - 1]! & (1 << d) && marks[k - 1]!.s >= s0 - MARK))
+          continue;
+        let last = k;
+        while (last + 1 < marks.length && bits[last + 1]! & (1 << d)) last++;
+        const clear = marks[Math.max(0, k - 1)]!.s;
+        const after = marks[last + 1]?.s ?? Infinity;
+        const zone = clear - DOOR_SENSE_M;
+        const enter = clear >= s0 ? timesAt(knots, clear)[0] : step.t0;
+        // Detected when it reaches the zone; if it was planned from inside it, when it was planned. Never after it
+        // got to the doorway: a way that goes on from an earlier one may have reached it before it was planned.
+        const sense = zone >= s0 ? timesAt(knots, zone)[0] : Math.min(step.since ?? step.t0, enter);
+        out.push({
+          door: d,
+          sense: Math.min(sense, enter),
+          enter,
+          leave: after <= s1 ? timesAt(knots, after)[0] : step.t1,
+          clear,
+        });
+      }
+    }
   }
 }
