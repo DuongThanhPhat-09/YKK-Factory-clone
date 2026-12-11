@@ -208,3 +208,25 @@ After changing `plant.ts` or `process.ts`, run `npm run db:seed` and reset the s
 - OEE is availability x performance x quality. Departments make different units, so counts are converted to ideal machine-minutes before being combined. Planned maintenance and offline time are not counted as planned production time; waiting for material is lost availability. Cranes are left out of factory OEE.
 
 The full list, including what is unverified, is in [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md).
+
+## Using the 3D view
+
+The toolbar at the bottom of the 3D view has, from the left: reset camera, top view, isometric view, floor, building cutaway, material flow, bottlenecks, labels, lighting and graphics quality.
+
+| To | Do this |
+|---|---|
+| Look inside a building | Select it, then **Enter**. The roof lifts away |
+| Keep the walls as a transparent shell | **Building cutaway**, while inside |
+| Go to another floor | The floor buttons in the location bar, or **Floor** in the toolbar |
+| Browse every department and machine | The list button at the left of the location bar |
+| Move close to a machine | Double-click it |
+| Return to the standard view | **Reset camera** |
+| See what moves between departments | **Material flow**. *Overview* shows the whole network, *Route* one product, *Live* every batch, with filters. From outside, the buildings open up |
+| Follow a batch | Click it, or find it under **Production > Batches** |
+| Find what holds up production | **Bottlenecks** |
+| Change the light | **Lighting**: Day, Night or Inspection (bright and even, with soft shadows) |
+| Close what is open | **Esc** |
+
+Goods are coloured blue (raw), cyan (intermediate), green (finished), orange (waiting or blocked) or red (rejected) while material flow is on; hover over the colours for their meaning. These are views only. They do not change production.
+
+Machine status is always shown as an icon with a word: Running (green), Idle (yellow), Warning (orange), Fault (red), Maintenance (blue), Offline (grey).
