@@ -879,4 +879,11 @@ export class SimulationEngine {
       throw new SimulationError(`Cannot simulate a warning while ${st}`, 409);
     this.warn(def, null);
   }
+
+  recoverMachine(id: string): void {
+    const def = this.def(id);
+    const st = this.machine(id).status;
+    if (st === 'RUNNING' || st === 'IDLE') throw new SimulationError('Machine does not need recovery', 409);
+    this.restore(def);
+  }
 }
