@@ -105,3 +105,5 @@ export const DOOR_FAULTS: Record<
     leaves: 'STOP',
     note: 'The drive stops; the brake holds the leaves.',
   },
+  POWER_FAILURE: {
+    label: 'Power failure',
