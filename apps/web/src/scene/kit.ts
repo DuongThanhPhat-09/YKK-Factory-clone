@@ -164,4 +164,9 @@ export class Builder {
     for (let i = 1; i < points.length; i++) this.rod(surface, color, r, points[i - 1]!, points[i]!, 14);
     return this;
   }
+  /** Flexible cable through the given points. */
+  cable(color: string, r: number, points: V3[]): this {
+    const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
+    return this.add('dark', color, new THREE.TubeGeometry(curve, this.seg(14), r, 5));
+  }
 }
