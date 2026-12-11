@@ -258,3 +258,4 @@ export class MachineBatch {
     for (const g of this.ownGeometry) g.dispose();
   }
 }
+const sphere = new THREE.Sphere();
