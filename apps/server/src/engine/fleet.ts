@@ -947,5 +947,22 @@ export class Fleet {
       .map((k) => (k * Math.PI) / 2)
       .filter((a) => Math.abs(wrap(a - start.heading)) < Math.PI / 2 - 0.05)
       .sort((a, b) => Math.abs(wrap(a - start.heading)) - Math.abs(wrap(b - start.heading)));
+    if (!steps && v.waited > NUDGE_MIN)
+      for (const way of [start.heading, ...aisles]) {
+        for (const d of NUDGE_M) {
+          const ahead: Point3 = [
+            start.at[0] + d * Math.cos(way),
+            start.at[1],
+            start.at[2] + d * Math.sin(way),
+          ];
+          try {
+            steps = square(go(placeAt(ahead)));
+          } catch (error) {
+            if (!(error instanceof RouteError)) throw error;
+          }
+          if (steps) break;
+        }
+        if (steps) break;
+      }
   }
 }
