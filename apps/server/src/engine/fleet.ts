@@ -639,5 +639,6 @@ export class Fleet {
     const a = steps.at(-1);
     const b = then[0];
     if (!rolling || a?.kind !== 'drive' || b?.kind !== 'drive') return [...steps, ...then];
+    const s0 = Math.max(0, a.knots[0]![1] - 2);
   }
 }
