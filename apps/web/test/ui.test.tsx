@@ -239,4 +239,11 @@ describe('selection', () => {
     act(() => ui().selectDepartment('WVG'));
     expect(ui().details).toBe(false);
   });
+
+  it('selecting a machine from a page leads to it in 3D', async () => {
+    act(() => ui().setModule('machines'));
+    await waitFor(() => host.textContent!.includes('WVG-03'));
+    click(buttons().find((b) => b.textContent!.includes('WVG-03'))!);
+    expect(ui()).toMatchObject({ module: 'twin', entered: 'F2', floorId: 'F2-2', machineId: 'WVG-03' });
+  });
 });
