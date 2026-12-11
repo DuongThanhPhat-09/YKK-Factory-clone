@@ -41,3 +41,4 @@ import { type Runtime, SPEEDS } from './runtime';
 
 const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 type Params = { id: string };
+const str = { type: 'string', minLength: 1, maxLength: 200 } as const;
