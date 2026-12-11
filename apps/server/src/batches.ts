@@ -22,3 +22,23 @@ const MAX_DEPTH = 24;
 const MAX_PER_STEP = 14;
 const FINAL = ['COMPLETED', 'REJECTED'];
 const CHUNK = 400;
+
+const fromRow = (r: MaterialBatch): BatchDto =>
+  batchDto({
+    id: r.id,
+    mat: r.material as MaterialType,
+    prod: r.product as ProductId | null,
+    unit: r.unit,
+    qty: r.quantity,
+    held: 0,
+    qty0: r.initialQuantity,
+    rejected: r.rejected,
+    status: r.status as BatchStatus,
+    at: r.machineId,
+    dest: r.destination,
+    buf: r.buffer,
+    slot: r.slot,
+    stage: r.stage,
+    created: r.createdMinute,
+    updated: r.updatedMinute,
+  });
