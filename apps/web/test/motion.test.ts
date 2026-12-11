@@ -216,4 +216,16 @@ describe('machine motion in general', () => {
           for (const v of size.toArray()) expect(v).toBeCloseTo(1, 6);
         }
   });
+
+  it('comes to rest at each stop of a track', () => {
+    const keys = [
+      { t: 0.2, at: [0, 0, 0] as [number, number, number] },
+      { t: 0.6, at: [0, 2, 0] as [number, number, number] },
+    ];
+    const out: [number, number, number] = [0, 0, 0];
+    expect(trackAt(keys, 0, out)[1]).toBe(0);
+    expect(trackAt(keys, 0.4, out)[1]).toBeCloseTo(1, 9);
+    expect(trackAt(keys, 1, out)[1]).toBe(2);
+    expect(trackAt(keys, 0.21, out)[1]).toBeLessThan(0.01);
+  });
 });
