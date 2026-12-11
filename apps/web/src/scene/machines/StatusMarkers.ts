@@ -77,4 +77,5 @@ export class StatusMarkers {
   readonly group = new THREE.Group();
   private readonly stacks: THREE.InstancedMesh[];
   private readonly posts: THREE.InstancedMesh[];
+  private readonly lenses: THREE.InstancedMesh;
 }
