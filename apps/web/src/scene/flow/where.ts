@@ -265,3 +265,5 @@ export function standing(
   }
   return { goods, stands };
 }
+
+const paths = new Map<string, { path: Point3[]; length: number[] }>();
