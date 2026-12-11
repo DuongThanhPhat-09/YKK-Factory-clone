@@ -182,5 +182,6 @@ export class FlowLedger {
       born: t,
       ...x,
     };
+    this.f.batches[batch.id] = batch;
   }
 }
