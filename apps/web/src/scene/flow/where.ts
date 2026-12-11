@@ -267,3 +267,4 @@ export function standing(
 }
 
 const paths = new Map<string, { path: Point3[]; length: number[] }>();
+let pathsFor: PlacementMap | null = null;
