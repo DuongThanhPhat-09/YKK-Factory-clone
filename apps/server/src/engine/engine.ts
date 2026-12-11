@@ -327,4 +327,9 @@ export class SimulationEngine {
   demandFactor(): number {
     return this.state.mods.reduce((f, m) => (m.kind === 'demand' ? f * m.factor : f), 1);
   }
+
+  /** Works on the machine's job, and starts the next one when material and space allow. Returns good units made. */
+  private runStage(def: MachineDef, stage: StageDef, dt: number): number {
+    const m = this.machine(def.id);
+  }
 }
