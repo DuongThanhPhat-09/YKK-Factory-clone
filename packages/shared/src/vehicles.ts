@@ -85,3 +85,14 @@ export function splitLoad(containers: number, capacity: number): number[] {
     trips.push(Math.min(left, capacity));
   return trips;
 }
+
+/** Bottom centre of container `i` in a stack, relative to the middle of the surface it stands on. */
+export function stackSpot(i: number, [nx, nz]: readonly [number, number, number]): [number, number, number] {
+  const layer = Math.floor(i / (nx * nz));
+  const k = i % (nx * nz);
+  return [
+    (Math.floor(k / nz) - (nx - 1) / 2) * (CONTAINER.length + 0.03),
+    layer * CONTAINER.height,
+    ((k % nz) - (nz - 1) / 2) * (CONTAINER.width + 0.03),
+  ];
+}
