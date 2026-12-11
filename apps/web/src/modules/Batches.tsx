@@ -21,4 +21,5 @@ function Batches() {
   const query = new URLSearchParams({ limit: '100' });
   if (f.search) query.set('search', f.search);
   if (f.status) query.set('status', f.status);
+  if (f.material) query.set('material', f.material);
 }
