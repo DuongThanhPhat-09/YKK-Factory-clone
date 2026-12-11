@@ -1086,4 +1086,9 @@ export class Fleet {
     }
     return out;
   }
+
+  /** Works out who is going through which door, after timetables changed. */
+  private plotCrossings(): void {
+    const now = this.clock;
+  }
 }
