@@ -50,4 +50,5 @@ function Strokes({ strokes, width, opacity }: { strokes: Stroke[]; width: number
     }
     return { points, colors };
   }, [strokes, floorId]);
+  if (points.length === 0) return null;
 }
