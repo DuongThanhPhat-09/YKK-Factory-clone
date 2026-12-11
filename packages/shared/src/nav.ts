@@ -311,3 +311,10 @@ const STEPS: Point2[] = [
   [-1, 0],
   [0, -1],
 ];
+
+interface Line {
+  at: number;
+  /** Direction of a lane, 0 for a line that is used both ways. */
+  dir: -1 | 0 | 1;
+  cost: number;
+}
