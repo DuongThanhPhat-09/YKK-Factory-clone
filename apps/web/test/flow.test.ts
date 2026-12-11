@@ -491,4 +491,11 @@ describe('playback', () => {
       if (i > 4) expect(16 * to - p.vehicles.get(id)!.x).toBeLessThan(6);
     }
   });
+
+  it('shows things where they are when messages were missed', () => {
+    const p = ride();
+    run(p, 0, 0.1);
+    p.receive(message(1, 1.25, 8, vehicle({ position: [40, 0.25, 10] })), 1);
+    expect(p.vehicles.get(id)).toMatchObject({ x: 40, y: 0.25, z: 10 });
+  });
 });
