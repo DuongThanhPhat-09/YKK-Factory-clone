@@ -212,3 +212,5 @@ function Plan({ marked }: { marked: ReadonlySet<string> | null }) {
     </>
   );
 }
+
+const BOX = 'whitespace-nowrap rounded-md border px-2 py-1 text-[11px] text-ink shadow-lg';
