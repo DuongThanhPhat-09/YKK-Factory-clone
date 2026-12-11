@@ -389,7 +389,7 @@ function Frames({ shown }: { shown: DoorDef[] }) {
   const parts = useMemo(() => {
     const bySurface = new Map<Part['surface'], THREE.BufferGeometry[]>();
     for (const d of shown)
-      for (const p of frameParts(d)) {
+      for (const p of staticParts(d)) {
         const list = bySurface.get(p.surface) ?? [];
         list.push(p.geometry.applyMatrix4(placeOf(d)));
         bySurface.set(p.surface, list);
