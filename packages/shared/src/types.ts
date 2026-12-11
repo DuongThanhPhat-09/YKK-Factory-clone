@@ -136,3 +136,27 @@ export interface MachineProfile {
   faults: FaultMode[];
   warning: FaultMode & { sensor: 'temperature' | 'vibration' };
 }
+
+export interface MachineLive {
+  status: MachineStatus;
+  /** Why the machine is in its present state (e.g. "Starved: Dyed tape"). */
+  reason: string | null;
+  rate: number;
+  temperature: number;
+  vibration: number;
+  power: number;
+  health: number;
+  oee: number;
+  availability: number;
+  performance: number;
+  quality: number;
+  /** Counters since the simulated day started. */
+  goodToday: number;
+  totalToday: number;
+  downtimeToday: number;
+  energyToday: number;
+  lastMaintenance: number;
+  /** Dyeing only: progress of the current illustrative batch (0..1). */
+  batch: number | null;
+  alarms: number;
+}
