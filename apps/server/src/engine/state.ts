@@ -303,4 +303,5 @@ export interface EngineState {
   seed: number;
   t: number;
   tick: number;
+  seq: number;
 }
