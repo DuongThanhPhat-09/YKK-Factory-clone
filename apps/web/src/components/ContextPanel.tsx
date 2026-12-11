@@ -234,7 +234,7 @@ function DoorCard({ id }: { id: string }) {
     <Frame
       id={def.id}
       name={def.name}
-      badge={<DoorBadge state={live.state} />}
+      badge={<DoorBadge state={faulted ? 'FAULT' : drawn.state} />}
       onClose={() => select(null)}
       facts={
         <Facts>
