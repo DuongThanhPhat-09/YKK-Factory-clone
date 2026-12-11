@@ -410,4 +410,9 @@ export interface VehicleLive {
   heading: number;
   /** Metres per simulated minute. */
   speed: number;
+  /**
+   * What it did since the last message: the ways it drove, the turns it made and the lifts it rode, with their
+   * timetables, so that it is drawn right on its way at any time. Empty if it stood still all the time.
+   */
+  motion: MotionPiece[];
 }
