@@ -1610,5 +1610,6 @@ export class Fleet {
     const now = this.clock;
     const k = v.steps.findLastIndex((x) => x.t0 <= now);
     const step = v.steps[k];
+    if (!step) return;
   }
 }
