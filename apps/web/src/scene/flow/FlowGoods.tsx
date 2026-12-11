@@ -285,4 +285,12 @@ const floorOf = (floorId: string | null) => (floorId ? floorY(floorId.slice(0, 2
 /** The containers of one batch on its stand. */
 function putStanding(field: GoodsField, s: Standing, models: boolean, far: boolean): void {
   let [cx, cz, top] = [0, 0, 0];
+  for (const [x, y, z] of s.spots) {
+    cx += x / s.spots.length;
+    cz += z / s.spots.length;
+    top = Math.max(top, y);
+    if (!models) continue;
+    pose(x, y, z, 0, 0);
+    field.container(s.kind, s.batchId, s.product);
+  }
 }
