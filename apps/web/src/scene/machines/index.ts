@@ -26,3 +26,25 @@ function inspection(v: string): MachineModel {
   if (v === 'COL') return webInspection('chain', '#8a4168');
   return webInspection('tape', v === 'DYE' ? '#b8517f' : TAPE);
 }
+
+const FACTORIES: Record<ModelType, (variant: string) => MachineModel> = {
+  loom,
+  yarnCreel,
+  tapeCollector,
+  dyeing,
+  dryer,
+  materialPrep,
+  formingPress,
+  surfaceLine,
+  rotaryAssembly,
+  sorter: (v) => sorter(v === 'SLD' ? 'slider' : 'bag'),
+  inspection,
+  coilFormer,
+  chainAssembly: (v) => chainAssembly(LINE_OF[v] ?? 'coil'),
+  pelletFeeder,
+  molding,
+  metalElement,
+  finishing,
+  packer,
+  labeler,
+};
