@@ -90,3 +90,6 @@ export const SECTIONS: SectionDef[] = [
     ],
   },
 ];
+
+export const sectionOf = (module: ModuleId): SectionDef =>
+  SECTIONS.find((s) => s.pages.some((p) => p.id === module))!;
