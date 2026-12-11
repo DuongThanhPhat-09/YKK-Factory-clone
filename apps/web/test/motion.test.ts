@@ -517,3 +517,5 @@ describe('loom', () => {
         // swing that follows a sine is only close to the exact turn of asin(a sin).
         const segs = [
           [place(back!, k, t, [0, 0, 0]), place(back!, k, t, [0, 0, WARP.eye - WARP.lease + EYE_LAP])],
+          [place(front!, k, t, [0, 0, 0]), place(front!, k, t, [0, 0, WARP.eye - WARP.fell - EYE_LAP])],
+        ] as const;
