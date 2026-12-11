@@ -469,4 +469,26 @@ describe('playback', () => {
     run(p, 3, 4);
     expect(p.vehicles.get(id)!.x).toBeCloseTo(at(0, clock));
   });
+
+  it('never falls far behind', () => {
+    const p = begin(vehicle());
+    const line: Point3[] = [
+      [0, 8.25, 0],
+      [200, 8.25, 0],
+    ];
+    const knots: Knot[] = [
+      [0, 0],
+      [20, 320],
+    ];
+    for (let i = 0; i < 20; i++) {
+      const [from, to] = [i * 0.25, (i + 1) * 0.25];
+      p.receive(
+        message(from, to, 8, vehicle({ position: [16 * to, 8.25, 0], motion: drive(line, knots, from) })),
+        i / 2,
+      );
+      for (let t = i / 2; t < (i + 1) / 2; t += 1 / 60) p.tick(t, 1 / 60, true);
+      // At most a message and a half behind what the server has reported.
+      if (i > 4) expect(16 * to - p.vehicles.get(id)!.x).toBeLessThan(6);
+    }
+  });
 });
