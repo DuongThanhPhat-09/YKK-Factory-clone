@@ -237,5 +237,13 @@ export class SimulationEngine {
     this.flow.moveTransports(dt);
 
     const good: Record<string, number> = {};
+    for (const stage of this.stageOrder()) {
+      const machines = machinesByStage.get(stage.id) ?? [];
+      // Rotate which machine pulls first so parallel machines share scarce input fairly.
+      for (let i = 0; i < machines.length; i++) {
+        const def = machines[(i + s.tick) % machines.length]!;
+        good[def.id] = this.runStage(def, stage, dt);
+      }
+    }
   }
 }
