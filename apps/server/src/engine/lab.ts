@@ -60,4 +60,5 @@ function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSi
     series.push({ t: min, packed: (now - last) / SERIES_STEP });
     last = now;
   }
+  engine.drainEvents();
 }
