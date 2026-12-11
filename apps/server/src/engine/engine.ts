@@ -154,5 +154,26 @@ export class SimulationEngine {
       }
       warehouses[w.id] = rt;
     }
+    const state: Omit<EngineState, 'flow'> = {
+      version: 1,
+      seed,
+      t: 0,
+      tick: 0,
+      seq,
+      machines,
+      buffers: Object.fromEntries(BUFFERS.map((b) => [b.id, b.initial])),
+      warehouses,
+      alarms: {},
+      alarmsRaised: 0,
+      tasks: {},
+      downtime: {},
+      mods: [],
+      scenario: null,
+      owed: Object.fromEntries(PRODUCTS.map((p) => [p.id, 0])),
+      shippedToday: 0,
+      shippedTotal: 0,
+      trend: [],
+      trendAcc: {},
+    };
   }
 }
