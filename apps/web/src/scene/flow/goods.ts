@@ -85,4 +85,8 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     heap(b, '#e0bb62');
   },
   ZIPPER_CHAIN: (b) => rolls(b, '#39424d', '#ffffff', '#c5ced7'),
+  ASSEMBLED_ZIPPER: (b) => {
+    crate(b, '#5a6675');
+    for (const i of range(3)) b.box('fabric', '#ffffff', [0.13, 0.09, 0.3], [-0.16 + i * 0.16, H - 0.06, 0]);
+  },
 };
