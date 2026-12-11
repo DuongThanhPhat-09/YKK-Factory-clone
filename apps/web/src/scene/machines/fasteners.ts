@@ -79,3 +79,10 @@ function chainBench(b: Builder, line: Line, z: number): void {
     b.plate([0.75, 0.78, 1.01], 0.34);
   });
 }
+
+// ------------------------------------------------------------------ chain assembly
+
+/** Coil line: two sewing heads join the coil to a pair of tapes. */
+function coilStitcher(): MachineModel {
+  const z = 0.25;
+}
