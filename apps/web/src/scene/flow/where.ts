@@ -268,3 +268,14 @@ export function standing(
 
 const paths = new Map<string, { path: Point3[]; length: number[] }>();
 let pathsFor: PlacementMap | null = null;
+
+/** Path of a transport, with the distance travelled at each corner. */
+export function pathOf(
+  t: Pick<TransportLive, 'from' | 'to'>,
+  places: PlacementMap,
+): { path: Point3[]; length: number[] } {
+  if (places !== pathsFor) {
+    paths.clear();
+    pathsFor = places;
+  }
+}
