@@ -247,7 +247,7 @@ export function loom(): MachineModel {
           [0, 1.32, 0.94],
           [0, 1.02, 1.0],
         ],
-        { kind: 'spin', axis: 'x', speed: 3.8 },
+        { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED, 0.07) },
         (b) => {
           b.cyl('dark', '#3f4650', 0.07, 3.84, [0, 0, 0], 'x', 16);
           for (const x of lanes) b.box('metal', '#8f9ba8', [0.02, 0.142, 0.03], [x + 0.2, 0, 0]);
