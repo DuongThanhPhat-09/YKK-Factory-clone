@@ -121,3 +121,19 @@ CREATE TABLE "Alarm" (
     "acknowledgedAt" REAL,
     "resolvedAt" REAL
 );
+
+-- CreateTable
+CREATE TABLE "MaintenanceTask" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "machineId" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "type" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
+    "dueMinute" REAL NOT NULL,
+    "durationMin" REAL NOT NULL,
+    "autoStart" BOOLEAN NOT NULL DEFAULT false,
+    "startedAt" REAL,
+    "completedAt" REAL,
+    "notes" TEXT NOT NULL DEFAULT '',
+    CONSTRAINT "MaintenanceTask_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
