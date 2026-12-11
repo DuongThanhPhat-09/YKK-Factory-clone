@@ -700,4 +700,5 @@ export interface FlowSample {
   activeTransfers: number;
   waiting: number;
   processing: number;
+  blockedMachines: number;
 }
