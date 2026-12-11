@@ -206,6 +206,7 @@ function Doors() {
   }));
   useFrame(() => {
     const mesh = ref.current;
+    if (!mesh) return;
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
