@@ -5,6 +5,7 @@ import {
   type DoorState,
   type FlowLive,
   type MaterialType,
+  liftRide,
   newSpot,
   type ProductId,
   vehicleAt,
