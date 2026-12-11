@@ -224,3 +224,7 @@ export interface DowntimeDto {
   startMinute: number;
   endMinute: number | null;
 }
+
+export interface WarehouseLive {
+  id: string;
+}
