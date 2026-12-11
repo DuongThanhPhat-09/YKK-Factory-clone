@@ -223,4 +223,5 @@ export function MachineDetails({ id }: { id: string }) {
   const [tab, setTab] = useState<Tab>('overview');
   const { data, error } = useResource<MachineDetailDto>(`/machines/${id}`, 2500);
   if (!live) return null;
+  const p = PROFILES[def.type];
 }
