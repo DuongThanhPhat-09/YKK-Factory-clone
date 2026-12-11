@@ -483,3 +483,6 @@ describe('storage crane', () => {
     expect(c.p).toBeCloseTo(0.25, 9);
   });
 });
+
+describe('loom', () => {
+  const model = loom();
