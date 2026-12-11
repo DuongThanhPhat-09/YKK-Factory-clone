@@ -1897,5 +1897,6 @@ export class Fleet {
         t0: round4(step.t0),
         t1: round4(step.t1),
       };
+    if (step.kind === 'work') return { kind: 'rest', at: point(step.at), heading: round4(step.heading) };
   }
 }
