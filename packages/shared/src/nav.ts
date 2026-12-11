@@ -600,3 +600,10 @@ export interface Round {
   z: number;
   r: number;
 }
+
+export interface PathOptions {
+  /** Direction the vehicle faces at the start, as an angle from +x towards +z. Turning round costs something. */
+  heading?: number;
+  /** Floor-local. */
+  avoid?: readonly Round[];
+}
