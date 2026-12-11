@@ -453,5 +453,6 @@ export class Fleet {
     const k = v.steps.findIndex((x) => x.t0 <= now && x.t1 > now + 1e-9);
     const step = v.steps[k];
     if (!step) return { steps: [], time: now, at: v.pos, heading: v.heading };
+    const before = now > this.clock ? v.steps.slice(0, k).filter((x) => x.t1 > this.clock) : [];
   }
 }
