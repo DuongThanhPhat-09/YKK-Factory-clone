@@ -17,3 +17,25 @@ const maskMaterial = new THREE.MeshBasicMaterial({
   stencilFunc: THREE.AlwaysStencilFunc,
   stencilZPass: THREE.ReplaceStencilOp,
 });
+
+const edgeMaterial = (color: string, opacity: number, width: number) =>
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    stencilWrite: true,
+    stencilRef: 1,
+    stencilFunc: THREE.NotEqualStencilFunc,
+    // Claim each pixel once, so overlapping faces do not add up.
+    stencilZPass: THREE.ReplaceStencilOp,
+    side: THREE.DoubleSide,
+    uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity } },
+    vertexShader: `void main(){
+      vec4 mv = modelViewMatrix * vec4(position, 1.);
+      vec3 n = normalize(normalMatrix * normal);
+      mv.xyz += n * (-mv.z) * ${width.toFixed(4)};
+      gl_Position = projectionMatrix * mv;
+    }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uOpacity;
+      void main(){ gl_FragColor = vec4(uColor, uOpacity); }`,
+  });
