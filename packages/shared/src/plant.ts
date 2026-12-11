@@ -233,3 +233,7 @@ export const LINES: LineDef[] = [
 ];
 
 const f = (code: string, category: FaultCategory, text: string): FaultMode => ({ code, category, text });
+const w = (code: string, sensor: 'temperature' | 'vibration', text: string) => ({
+  ...f(code, sensor === 'temperature' ? 'Thermal' : 'Mechanical', text),
+  sensor,
+});
