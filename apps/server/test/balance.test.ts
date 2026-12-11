@@ -65,4 +65,13 @@ describe('production balance', () => {
     expect(of(e, 'WVG').flags).toContain('STARVED');
     expect(of(e, 'DYE').flags).toContain('STARVED');
   });
+
+  it('says when a department cannot keep up because its machines are down', () => {
+    const e = fresh();
+    e.applyScenario('dyeing-downtime', 'x', { count: 4, durationMin: 360 });
+    e.runFor(5);
+    const dyeing = of(e, 'DYE');
+    expect(dyeing.capacity).toBeLessThan(dyeing.demand! * 0.9);
+    expect(dyeing.flags.some((f) => f === 'BOTTLENECK' || f === 'UNDER_CAPACITY')).toBe(true);
+  });
 });
