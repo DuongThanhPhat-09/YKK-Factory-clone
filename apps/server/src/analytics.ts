@@ -160,4 +160,5 @@ export async function analytics(
     },
   });
   const events = new Map(closed.map((e) => [e.id, e]));
+  for (const e of Object.values(engine.state.downtime)) if (ids.has(e.machineId)) events.set(e.id, e);
 }
