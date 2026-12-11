@@ -37,3 +37,8 @@ const boxOf = (part: Pick<MovingPart, 'parts'>) => {
   }
   return box;
 };
+interface Press {
+  type: string;
+  part: MovingPart;
+  motion: PressMotion;
+}
