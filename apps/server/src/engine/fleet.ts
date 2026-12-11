@@ -788,5 +788,11 @@ export class Fleet {
     const k = Math.min(1, dt / WINDOW_MIN);
     for (const l of f.lifts) l.use += ((l.vehicle ? 1 : 0) - l.use) * k;
     const floors = new Map<string, [all: number, held: number]>(Object.keys(f.jam).map((id) => [id, [0, 0]]));
+    for (const v of this.all) {
+      if (v.status === 'IDLE') continue;
+      const id = placeNow(v).floorId;
+      const [n, held] = floors.get(id) ?? [0, 0];
+      floors.set(id, [n + 1, held + (v.status === 'WAITING' || v.status === 'BLOCKED' ? 1 : 0)]);
+    }
   }
 }
