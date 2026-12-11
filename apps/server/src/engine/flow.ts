@@ -573,5 +573,10 @@ export class FlowLedger {
       truck.left = Math.max(0, truck.left - dt);
       if (truck.left <= EPS) truck.left = null;
     }
+    this.f.rejects = this.f.rejects.filter((r) => {
+      if (r.until > this.s.t) return true;
+      this.retire(this.get(r.id), 'REJECTED');
+      return false;
+    });
   }
 }
