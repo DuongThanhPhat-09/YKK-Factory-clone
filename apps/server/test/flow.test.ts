@@ -94,4 +94,5 @@ function checkInvariants(e: SimulationEngine): void {
     }),
   ];
   expect(new Set(places).size).toBe(places.length);
+  const reserved = new Map<string, number>();
 }
