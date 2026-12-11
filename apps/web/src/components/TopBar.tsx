@@ -72,3 +72,8 @@ function Kpi({
     </Tip>
   );
 }
+
+/** The four figures that matter most. */
+function Kpis() {
+  const setModule = useUi((s) => s.setModule);
+}
