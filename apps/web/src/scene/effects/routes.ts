@@ -20,3 +20,6 @@ const deptOf = (step: string) => processNodeById.get(step)!.departmentId;
 export function routeDepartments(r: ProductRouteDto): string[] {
   return [...new Set([...r.streams.flatMap((s) => s.steps), ...r.tail].map(deptOf))];
 }
+
+/** The two coil floors share one route; a product route names only the first. */
+const sameDept = (id: string) => (id === 'COL2' ? 'COL1' : id);
