@@ -42,3 +42,4 @@ const FAR_SCALE = 2.4;
 
 const obj = new THREE.Object3D();
 const child = new THREE.Matrix4();
+const local = new THREE.Matrix4();
