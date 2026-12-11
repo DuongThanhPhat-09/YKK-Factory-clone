@@ -306,4 +306,9 @@ const PROFILE_ROWS: Record<MachineType, ProfileRow> = {
     faults: [f('DYE-F1', 'Thermal', 'Dyeing machine overheating: safety stop'), f('DYE-F2', 'Mechanical', 'Dyeing machine circulation pump fault')],
     warning: w('DYE-W', 'temperature', 'Dyeing machine temperature high'),
   },
+  dryer: {
+    label: 'Drying Station', size: [6.8, 3, 3.2], temp: [96, 114], vib: [1.8, 4], power: [7, 38], rel: [2100, 15], defect: 0.003,
+    faults: [f('DRY-F1', 'Thermal', 'Drying station over-temperature trip'), f('DRY-F2', 'Electrical', 'Drying fan drive fault')],
+    warning: w('DRY-W', 'vibration', 'Dryer fan vibration high'),
+  },
 };
