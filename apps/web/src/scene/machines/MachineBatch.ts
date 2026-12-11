@@ -92,4 +92,5 @@ export class MachineBatch {
   private readonly scroll: THREE.InstancedBufferAttribute;
   private readonly ownGeometry: THREE.BufferGeometry[] = [];
   private readonly gauge: THREE.InstancedMesh | null = null;
+  private readonly sphere = new THREE.Sphere();
 }
