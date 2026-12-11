@@ -1279,4 +1279,5 @@ export function checkPoint([x, y, z]: Point3, places?: PlacementMap): string | n
   const lift = liftOf(over.id);
   // On the platform, at any height between the floors.
   if (lift && Math.abs(lx - lift.x) <= LIFT_HALF && Math.abs(lz - lift.z) <= LIFT_HALF) return null;
+  const floor = over.floors.find((f) => Math.abs(floorHeightOf(f.id) - y) < 0.02);
 }
