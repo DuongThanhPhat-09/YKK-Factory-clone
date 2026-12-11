@@ -134,4 +134,8 @@ class Pool {
       }
     }
   }
+  dispose(): void {
+    // Geometry and materials are shared, so only the instance buffers go.
+    for (const m of this.meshes) m.dispose();
+  }
 }
