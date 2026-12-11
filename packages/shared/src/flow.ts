@@ -260,4 +260,17 @@ export function dependents(buffer: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   let layer = [buffer];
+  while (layer.length > 0) {
+    const next: string[] = [];
+    for (const b of layer) {
+      if (seen.has(b)) continue;
+      seen.add(b);
+      for (const id of bufferUsers.get(b) ?? []) {
+        const d = machineById.get(id)!.departmentId;
+        if (!out.includes(d) && departmentById.get(d)!.outputStage !== null) out.push(d);
+      }
+      next.push(...nextBuffers(b));
+    }
+    layer = next;
+  }
 }
