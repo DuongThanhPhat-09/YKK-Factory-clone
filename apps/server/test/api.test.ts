@@ -293,4 +293,15 @@ describe('material flow', () => {
     expect(forward.nodes.some((n) => n.level < 0 && n.batch.material === 'YARN')).toBe(true);
     expect(forward.history.length).toBeGreaterThan(0);
   });
+
+  it('answers for a batch that is used up while its details are being read', async () => {
+    const all = Object.values(runtime.engine.state.flow.batches);
+    const picked = all.filter((b) => b.status === 'WAITING' || b.status === 'PROCESSING').slice(0, 25);
+    const asked = picked.map((b) => call<BatchDetailDto>('GET', `/api/batches/${b.id}`));
+    for (let i = 0; i < 400; i++) {
+      runtime.engine.step();
+      if (i % 20 === 0) await new Promise((r) => setImmediate(r));
+    }
+    for (const [i, d] of (await Promise.all(asked)).entries()) expect(d.batch.id).toBe(picked[i]!.id);
+  });
 });
