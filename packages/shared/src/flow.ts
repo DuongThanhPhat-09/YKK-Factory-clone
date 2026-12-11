@@ -471,6 +471,8 @@ export interface DoorLive {
   passes: number;
   /** Simulated fault, if it is out of service. */
   fault: DoorFault | null;
+  /** Vehicles that could not stop when it failed, for which it opens before it holds (the safety interlock). */
+  release: string[];
 }
 
 /** How transport is doing as a whole. */
