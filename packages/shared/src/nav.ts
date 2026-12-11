@@ -993,4 +993,5 @@ function onGround(line: Point2[]): Point3[] {
     }
     out.push([q[0], groundY(q[0], q[1]), q[1]]);
   });
+  return out;
 }
