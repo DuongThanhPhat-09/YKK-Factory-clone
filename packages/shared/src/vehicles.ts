@@ -76,3 +76,12 @@ export const PER_CONTAINER: Record<MaterialType, number> = {
 /** Containers needed for a quantity. The last one may be part full. */
 export const containersFor = (material: MaterialType, qty: number): number =>
   qty <= 1e-9 ? 0 : Math.ceil(qty / PER_CONTAINER[material] - 1e-9);
+
+/** Splits a load that is too big for one vehicle. Every trip but the last is full. */
+export function splitLoad(containers: number, capacity: number): number[] {
+  if (!(capacity > 0)) throw new Error('A vehicle needs some capacity');
+  const trips: number[] = [];
+  for (let left = Math.max(0, Math.ceil(containers)); left > 0; left -= capacity)
+    trips.push(Math.min(left, capacity));
+  return trips;
+}
