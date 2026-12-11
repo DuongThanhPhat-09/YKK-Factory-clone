@@ -93,3 +93,12 @@ export interface SlotRt {
   /** Batch stored here. */
   batch: string;
 }
+
+export interface CraneTask {
+  batch: string;
+  itemId: string;
+  direction: 'INBOUND' | 'OUTBOUND';
+  qty: number;
+  slot: number;
+  remaining: number;
+}
