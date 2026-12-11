@@ -621,5 +621,6 @@ export class FlowLedger {
       this.f.truck.loaded.push(batch.id);
       return;
     }
+    this.move(batch, 'WAITING', { at: tr.to, dest: null });
   }
 }
