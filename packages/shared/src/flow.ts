@@ -724,3 +724,8 @@ export interface TraceNode {
   /** 0 is the batch asked for, negative is earlier, positive is later. */
   level: number;
 }
+export interface TraceLink {
+  parentId: string;
+  childId: string;
+  quantity: number;
+}
