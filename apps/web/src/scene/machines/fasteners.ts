@@ -597,4 +597,119 @@ export function molding(): MachineModel {
   /** Where the mould halves meet, and the end of the clamping cylinder. */
   const face = -0.45;
   const cylinder = -1.75;
+  return {
+    beacon: [3.0, 2.6, -1.0],
+    cycles: 4,
+    fixed: build((b) => {
+      b.feet(5.8, 1.9);
+      b.body(PAINT.white, [6.3, 0.8, 1.9], [0, 0.55, -0.1], 0.08);
+      b.body('#2f8f4a', [6.34, 0.12, 1.94], [0, 0.3, -0.1], 0.03);
+      b.fine(() => [1.0, 2.0].forEach((x) => b.louvre(0.8, 0.35, [x, 0.65, 0.86])));
+      // injection side: heated barrel, hopper, hydraulics
+      b.cyl('metal', '#b9c4ce', 0.22, 2.2, [1.35, 1.5, -0.1], 'x', 22);
+      for (const i of range(5)) {
+        b.cyl('paint', '#a86a33', 0.27, 0.26, [0.55 + i * 0.36, 1.5, -0.1], 'x', 22);
+        b.fine(() =>
+          b.cable('#c9302c', 0.014, [
+            [0.55 + i * 0.36, 1.77, -0.1],
+            [0.6 + i * 0.36, 1.9, -0.4],
+            [0.6 + i * 0.36, 1.0, -0.75],
+          ]),
+        );
+      }
+      b.body(PAINT.slate, [0.95, 0.85, 1.1], [2.6, 1.4, -0.1], 0.06);
+      b.cone('metal', STEEL, 0.42, 0.14, 0.6, [2.15, 2.1, -0.1], 24);
+      b.cyl('glass', '#bfe6f5', 0.42, 0.3, [2.15, 2.55, -0.1], 'y', 24);
+      b.cyl('paint', '#f3f7fa', 0.38, 0.16, [2.15, 2.46, -0.1], 'y', 20);
+      for (const z of [-0.45, 0.25]) b.cyl('metal', CHROME, 0.07, 1.6, [1.5, 1.2, z], 'x', 14);
+      // clamp side: platens, tie bars, toggle
+      b.body('#39424d', [0.32, 1.3, 1.45], [-0.02, 1.55, -0.1], 0.05);
+      b.body('#39424d', [0.32, 1.3, 1.45], [-2.75, 1.55, -0.1], 0.05);
+      for (const y of [1.12, 1.98])
+        for (const z of [-0.68, 0.48]) {
+          b.cyl('metal', CHROME, 0.075, 2.95, [-1.4, y, z], 'x', 16);
+          b.cyl('metal', IRON, 0.12, 0.14, [-2.98, y, z], 'x', 6);
+        }
+      b.body('#5f7486', [0.28, 0.8, 0.9], [-0.3, 1.55, -0.1], 0.03, 'metal');
+      b.cyl('paint', '#4b5765', 0.24, cylinder + 2.6, [(cylinder - 2.6) / 2, 1.55, -0.1], 'x', 22);
+      b.cyl('metal', IRON, 0.27, 0.08, [cylinder - 0.04, 1.55, -0.1], 'x', 22);
+      // tape threaded down through the mould
+      for (const dz of [-0.3, 0.1]) {
+        b.ribbon(
+          'tape',
+          LINE.vislon.tape,
+          [
+            [-0.72, 2.6, dz],
+            [-0.5, 2.3, dz],
+            [face, 2.1, dz],
+            [face, 1.55, dz],
+          ],
+          0.24,
+          'z',
+        );
+        b.ribbon(
+          'chain',
+          LINE.vislon.tape,
+          [
+            [face, 1.55, dz],
+            [face, 0.98, dz],
+          ],
+          0.24,
+          'z',
+        );
+      }
+      for (const z of [-0.62, 0.42]) b.box('metal', STEEL, [0.07, 0.62, 0.07], [-0.95, 2.45, z]);
+      for (const z of [-0.62, 0.42]) b.box('metal', STEEL, [1.2, 0.07, 0.07], [-0.5, 2.2, z]);
+      // guarding
+      b.box('glass', '#b9dfee', [2.5, 1.25, 0.012], [-1.4, 1.6, 0.8]);
+      for (const x of [-2.65, -1.4, -0.15]) b.box('metal', STEEL, [0.05, 1.3, 0.05], [x, 1.6, 0.8]);
+      for (const y of [0.97, 2.25]) b.box('metal', STEEL, [2.55, 0.05, 0.05], [-1.4, y, 0.8]);
+      b.box('paint', '#c9302c', [0.08, 0.14, 0.05], [-0.3, 2.1, 0.83]);
+      b.hazard([2.0, 0.1, 0.02], [-1.4, 0.86, 0.87]);
+      b.conveyor(-3.0, 0.5, 1.1, 0.7, 0.5);
+      b.pipe(
+        '#2f74a8',
+        0.05,
+        [
+          [-0.02, 2.2, -0.8],
+          [-0.02, 2.2, -1.2],
+          [2.6, 2.2, -1.2],
+          [2.6, 0.2, -1.2],
+        ],
+        'paint',
+      );
+      b.screenUnit([0.9, 1.35, 0.95], 0);
+      b.box('metal', IRON, [0.08, 0.4, 0.08], [0.9, 1.1, 0.86]);
+    }),
+    moving: [
+      press([face - 0.002, 1.55, -0.1], { axis: 'x', stroke: 0.4, guide: cylinder }, (b) => {
+        b.box('metal', '#5f7486', [0.28, 0.8, 0.9], [-0.14, 0, 0]);
+        b.body('#39424d', [0.3, 1.2, 1.4], [-0.43, 0, 0], 0.05);
+        b.cyl('metal', CHROME, 0.13, 0.95, [-1.05, 0, 0], 'x', 18);
+        for (const y of [-0.43, 0.43])
+          for (const z of [-0.58, 0.58]) b.cyl('metal', IRON, 0.11, 0.36, [-0.43, y, z], 'x', 14);
+      }),
+      moving([3.1, 1.4, -0.1], { kind: 'spin', axis: 'x', speed: 5 }, (b) => {
+        b.cyl('metal', '#8e99a6', 0.26, 0.08, [0, 0, 0], 'x', 20);
+        b.box('paint', PAINT.yellow, [0.09, 0.44, 0.06], [0, 0, 0]);
+      }),
+      moving([-0.95, 2.6, -0.1], { kind: 'spin', axis: 'z', speed: -1.4 }, (b) => {
+        b.reel(LINE.vislon.tape, 0.22, 0.8, [0, 0, 0], 'z', '#7d8996');
+        b.cyl('metal', IRON, 0.04, 1.1, [0, 0, 0], 'z', 10);
+      }),
+    ],
+    flows: [
+      stepped(
+        [
+          [0.4, 0.71, 1.1],
+          [-2.95, 0.71, 1.1],
+        ],
+        6,
+        (b) => {
+          b.box('fabric', LINE.vislon.tape, [0.4, 0.015, 0.22], [0, 0, 0]);
+          b.box('paint', '#dfe7ec', [0.4, 0.03, 0.05], [0, 0.01, 0]);
+        },
+      ),
+    ],
+  };
 }
