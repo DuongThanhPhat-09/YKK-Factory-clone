@@ -97,3 +97,7 @@ function Gauge({
     </div>
   );
 }
+
+function Actions({ id, live }: { id: string; live: MachineLive }) {
+  const [busy, setBusy] = useState(false);
+}
