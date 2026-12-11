@@ -1045,7 +1045,7 @@ export class Fleet {
   /**
    * Doorways along a way that is being planned: whoever passes holds the doorway, and may not get there before the
    * door has had time to open. A door that is out of service cannot be passed; only a vehicle that is in it already
-   * may leave.
+   * may leave, and only if the opening the fault left clears it.
    */
   private doorways(poses: Pose[], start: Start): void {
     let leaving = true;
