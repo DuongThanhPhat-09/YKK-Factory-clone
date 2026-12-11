@@ -33,4 +33,33 @@ export function poseMotion(
 ): void {
   let [x, y, z] = at;
   let angle = 0;
+  switch (m.kind) {
+    case 'spin':
+      angle = shaftAngle(t, m.speed);
+      break;
+    case 'swing':
+      angle = Math.sin(t * m.hz * Math.PI * 2 + (m.phase ?? 0) + phase) * m.amp;
+      break;
+    case 'slide': {
+      const v = Math.sin(t * m.hz * Math.PI * 2 + (m.phase ?? 0) + phase) * m.amp;
+      if (m.axis === 'x') x += v;
+      else if (m.axis === 'y') y += v;
+      else z += v;
+      break;
+    }
+    case 'press': {
+      const v = pressStroke(phaseOf(cycle)) * m.stroke;
+      if (m.axis === 'x') x += v;
+      else if (m.axis === 'y') y += v;
+      else z += v;
+      break;
+    }
+    case 'track':
+      trackAt(m.keys, phaseOf(cycle), offset);
+      out.makeTranslation(x + offset[0], y + offset[1], z + offset[2]);
+      return;
+    case 'dial':
+      angle = dialAngle(cycle, m.steps);
+      break;
+  }
 }
