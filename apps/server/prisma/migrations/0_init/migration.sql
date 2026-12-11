@@ -58,3 +58,13 @@ CREATE TABLE "Machine" (
     CONSTRAINT "Machine_departmentId_fkey" FOREIGN KEY ("departmentId") REFERENCES "Department" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "Machine_lineId_fkey" FOREIGN KEY ("lineId") REFERENCES "ProductionLine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "MachineState" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "machineId" TEXT NOT NULL,
+    "simMinute" REAL NOT NULL,
+    "status" TEXT NOT NULL,
+    "reason" TEXT,
+    CONSTRAINT "MachineState_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
