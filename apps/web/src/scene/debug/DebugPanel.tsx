@@ -82,6 +82,9 @@ function DoorRows() {
           <option value="">none</option>
           {DOORS.map((d) => (
             <option key={d.id} value={d.id}>
+              {d.id}
+            </option>
+          ))}
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
