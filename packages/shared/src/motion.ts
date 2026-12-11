@@ -60,4 +60,9 @@ export function along(path: readonly Point3[], s: number, out: Spot): Spot {
   const cum = measure(path);
   let lo = 1;
   let hi = path.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (cum[mid]! < s) lo = mid + 1;
+    else hi = mid;
+  }
 }
