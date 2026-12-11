@@ -238,3 +238,4 @@ describe('door faults, interlock and sensors', () => {
       for (const kind of DOOR_FAULT_IDS)
         for (const off of [0, 5]) {
           const e = fresh();
+          for (let i = 0; i < off; i++) e.step();
