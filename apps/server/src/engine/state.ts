@@ -310,4 +310,5 @@ export interface EngineState {
   /** Open alarms by condition key. */
   alarms: Record<string, AlarmDto>;
   alarmsRaised: number;
+  tasks: Record<string, MaintenanceTaskDto>;
 }
