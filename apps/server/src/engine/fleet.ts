@@ -560,7 +560,7 @@ export class Fleet {
         const goal = task.goal;
         if (leg.kind === 'lift') {
           const ph = liftPhases(leg.path);
-          const on = LIFT_BOARD_MIN + LIFT_DOOR_MIN;
+          const on = ph.shut;
           const id = leg.lift!.buildingId;
           const [y0, y1] = [leg.path[0]![1], leg.path[4]![1]];
           turn(Math.atan2(leg.path[1]![2] - leg.path[0]![2], leg.path[1]![0] - leg.path[0]![0]), goal);
