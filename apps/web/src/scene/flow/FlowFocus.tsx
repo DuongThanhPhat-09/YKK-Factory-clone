@@ -23,3 +23,4 @@ import { drawnAt } from './FlowGoods';
 import { CAUSE, CATEGORY, categoryColor, matches, onFloor, pathOf } from './where';
 
 const PAST = CATEGORY.intermediate;
+const NEXT = CATEGORY.finished;
