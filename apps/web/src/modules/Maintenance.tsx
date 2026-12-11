@@ -168,4 +168,7 @@ export default function Maintenance() {
   const overdue = tasks.filter((t) => t.status === 'SCHEDULED' && t.dueMinute < now);
   const upcoming = tasks.filter((t) => t.status === 'SCHEDULED' && t.dueMinute >= now);
   const active = tasks.filter((t) => t.status === 'IN_PROGRESS');
+  const done = tasks
+    .filter((t) => t.status === 'COMPLETED' || t.status === 'CANCELLED')
+    .sort((a, b) => (b.completedAt ?? b.dueMinute) - (a.completedAt ?? a.dueMinute));
 }
