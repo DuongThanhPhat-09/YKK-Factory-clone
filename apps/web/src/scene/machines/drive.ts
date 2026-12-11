@@ -52,3 +52,5 @@ export const newDrive = (time = 0): Drive => ({
 const STEP = 0.55;
 /** Out of view or disconnected for longer than this: start again from what the server says. */
 const STALE_MS = 2000;
+
+const drives = new Map<string, Drive>();
