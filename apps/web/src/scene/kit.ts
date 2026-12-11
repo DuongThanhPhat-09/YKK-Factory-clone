@@ -402,5 +402,6 @@ export class Builder {
     const len = z1 - z0;
     for (const s of [-1, 1])
       this.box('metal', '#b9c3cd', [0.05, 0.16, len], [x + (s * width) / 2, y - 0.06, (z0 + z1) / 2]);
+    const n = Math.round(len / 0.24);
   }
 }
