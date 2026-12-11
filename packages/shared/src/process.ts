@@ -176,4 +176,5 @@ export const STAGES: StageDef[] = [
   one('met-elem', 'Metal Element Processing', [['wire-line', 0.06]], 'met-elem'),
   one('vis-feed', 'Pellet Feeding', [['pom-line', 1]], 'pom-ready'),
   one('sld-sort', 'Slider Sorting', [['sld-ok', 1]], 'sld-out'),
+  one('sld-insp', 'Slider Inspection', [['sld-asm', 1]], 'sld-ok'),
 ];
