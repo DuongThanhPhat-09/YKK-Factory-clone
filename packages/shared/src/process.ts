@@ -241,3 +241,26 @@ const raw = (
   source: { kind: 'supplier', reorderAt, orderUpTo, leadMin: 60 },
   sink: { kind: 'buffer', buffer, reorderPoint },
 });
+
+const wip = (
+  id: string,
+  name: string,
+  unit: string,
+  color: string,
+  from: string,
+  to: string,
+  palletQty: number,
+  reorderPoint: number,
+  maxPallets: number,
+  initialPallets: number,
+): WarehouseItemDef => ({
+  id,
+  name,
+  unit,
+  color,
+  palletQty,
+  maxPallets,
+  initialPallets,
+  source: { kind: 'buffer', buffer: from },
+  sink: { kind: 'buffer', buffer: to, reorderPoint },
+});
