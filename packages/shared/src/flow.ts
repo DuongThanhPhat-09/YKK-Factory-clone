@@ -384,4 +384,6 @@ export interface TransportLive {
   totalMin: number;
   /** Minutes of progress per simulated minute. 0 while it cannot move. */
   pace: number;
+  /** Waiting because the destination is full. */
+  held: boolean;
 }
