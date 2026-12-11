@@ -28,4 +28,5 @@ export default function LayoutEditor() {
   const setPlacements = useLive((s) => s.setPlacements);
   const enter = useUi((s) => s.enter);
   const [floorId, setFloorId] = useState('F2-2');
+  const [edits, setEdits] = useState<Placements>({});
 }
