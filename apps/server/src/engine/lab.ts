@@ -41,3 +41,7 @@ export function compareScenario(
     scenario: runSide(scenarioEngine, horizonMin),
   };
 }
+
+function runSide(engine: SimulationEngine, horizonMin: number): ScenarioResultSide {
+  const s = engine.state;
+}
