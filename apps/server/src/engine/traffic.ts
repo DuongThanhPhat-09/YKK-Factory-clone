@@ -319,4 +319,5 @@ export function marksOf(path: readonly Point3[], axle: number): { s: number; spo
     }
     byAxle.set(axle, out);
   }
+  return out;
 }
