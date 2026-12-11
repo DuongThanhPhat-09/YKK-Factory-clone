@@ -23,3 +23,8 @@ import { flowLive } from '../src/engine/flow-view';
 import { type EngineState, TICK_MIN, type VehicleRt } from '../src/engine/state';
 
 let warm: SimulationEngine;
+beforeAll(() => {
+  warm = SimulationEngine.create(7);
+  warm.runFor(90);
+  warm.drainEvents();
+});
