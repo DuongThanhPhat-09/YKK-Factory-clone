@@ -114,4 +114,8 @@ export default function Dashboard() {
   const ui = useUi();
   const [range, setRange] = useState(240);
   const [table, setTable] = useState(false);
+  const { data, error } = useResource<AnalyticsDto>(
+    `/analytics?type=${scope.type}&id=${encodeURIComponent(scope.id)}&range=${range}`,
+    4000,
+  );
 }
