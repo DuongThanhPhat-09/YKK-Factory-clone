@@ -317,4 +317,5 @@ export function roofParts(b: BuildingDef): Part[] {
   }
   // structure under the deck
   const bays = Math.max(3, Math.round(w / 8));
+  for (const i of range(bays + 1)) truss(k, -hw + 0.4 + (i * (w - 0.8)) / bays, d - 1, -1.5, -0.15);
 }
