@@ -408,4 +408,6 @@ export interface VehicleLive {
   position: [number, number, number];
   /** Direction it faces: angle from +x towards +z. */
   heading: number;
+  /** Metres per simulated minute. */
+  speed: number;
 }
