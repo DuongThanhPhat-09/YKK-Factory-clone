@@ -230,6 +230,8 @@ export function liftRide(
     const y = p2[1] + (p3[1] - p2[1]) * k;
     return { pos: [p2[0], y, p2[2]], heading: wrapAngle(inward), y, phase: 'MOVING' };
   }
+  if (t < ph.turned) {
+    const k = smoothStep(clamp01((t - ph.open) / LIFT_TURN_MIN));
     return { pos: [p2[0], y, p2[2]], heading: wrapAngle(inward + Math.PI * k), y, phase: 'MOVING' };
   }
   const k = smoothStep(clamp01((t - out) / LIFT_BOARD_MIN));
