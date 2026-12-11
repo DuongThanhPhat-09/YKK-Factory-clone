@@ -200,7 +200,7 @@ export function loom(): MachineModel {
           [0, 1.44, -0.98],
           [0, 2.0, -0.98],
         ],
-        { kind: 'spin', axis: 'x', speed: 3 },
+        { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED * CRIMP, 0.06) },
         (b) => {
           b.cyl('metal', '#d6dde4', 0.06, 3.85, [0, 0, 0], 'x', 14);
           b.box('dark', IRON, [3.6, 0.02, 0.124], [0, 0, 0]);
