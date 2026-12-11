@@ -683,4 +683,5 @@ export interface FlowLive {
   bottlenecks: BottleneckLive[];
   /** Supply and demand per department. */
   balance: BalanceLive[];
+  stats: FlowStats;
 }
