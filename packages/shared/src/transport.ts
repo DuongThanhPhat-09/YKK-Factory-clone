@@ -59,3 +59,4 @@ export function transportPath(
 /** Minutes a lift takes between two floors, to get on or off it, and for its gate. */
 export const LIFT_MIN = 0.32;
 export const LIFT_BOARD_MIN = 0.15;
+export const LIFT_DOOR_MIN = 0.03;
