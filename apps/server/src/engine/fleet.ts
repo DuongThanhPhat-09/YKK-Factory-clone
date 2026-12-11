@@ -487,4 +487,19 @@ export class Fleet {
     const q = pose(path, s, axle, this.spot);
     return Math.abs(wrap(q.heading - heading)) < 0.01 && Math.hypot(q.x - x, q.z - z) < 0.01;
   }
+
+  /**
+   * Finds the way through some tasks, and the times at which it is free. Null if there is no such time; throws a
+   * RouteError if there is no way at all.
+   */
+  private draft(
+    v: VehicleRt,
+    start: Start,
+    tasks: readonly Task[],
+    avoid?: readonly Round[],
+    goal?: Goal,
+    b: Body = this.bodies.get(v.id)!,
+  ): StepRt[] | null {
+    const poses: Pose[] = [];
+  }
 }
