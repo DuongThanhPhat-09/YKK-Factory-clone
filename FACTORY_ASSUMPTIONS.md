@@ -91,3 +91,17 @@ Every number on screen is calculated by the simulation. None is measured.
 Some values were chosen to make a better demonstration. Failures occur 1.4 times, and defects 1.7 times, as often as the machine settings alone would give. Production targets are 85% of ideal capacity.
 
 The 24 hours of history created during setup are simulated as well.
+
+## 5. Unverified process details
+
+These simplify real manufacturing, and someone with process knowledge should assume they are wrong in detail.
+
+- **Routes.** Real sequences vary by product, colour, size and finish. Each category here has one route.
+- **Dyeing.** No dye recipe, chemical, temperature curve or dosing is represented. "Illustrative batch progress" is a visual aid only. Dyeing is modelled as a step with a speed.
+- **Surface processing.** A generic finishing step. No plating or coating chemistry is represented.
+- **Element forming.** Coil, Vislon and metal elements are modelled by speed and material use alone.
+- **Material use.** Figures such as 0.25 m of chain per zipper are placeholders.
+- **Mixing.** Stock of the same kind is interchangeable. Real dye lots, shades and sizes must be kept apart.
+- **Inspection.** Modelled as a chance of rejection that grows with machine wear and warnings. No real quality standard or defect type is represented. Seven stages inspect and set rejects aside as batches of their own; losses elsewhere count as scrap.
+- **Storage.** Rack sizes, crane speeds, reorder points and delivery times are placeholders.
+- **The chain warehouse (WH2) is often nearly empty.** This is how the invented figures behave, not an accounting error: over 24 simulated hours every pallet stored was taken out again (for example 171 of 171 coil chain pallets), and none was made up or lost. Chain is made about as fast as assembly uses it, because chain making is limited by dyed tape (2 m of tape per metre of chain), so each pallet goes on to the line soon after it is stored. Packing is not held up by it. The model shows this as it is instead of adding stock that was never made.
