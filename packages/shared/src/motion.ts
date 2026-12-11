@@ -255,4 +255,10 @@ export function cargoAt(cargo: readonly number[], t: number, otherwise: number):
   const n = cargo.length / 2;
   if (n === 0) return otherwise;
   if (t <= cargo[0]!) return cargo[1]!;
+  for (let i = 1; i < n; i++) {
+    const [t1, a1] = [cargo[2 * i]!, cargo[2 * i + 1]!];
+    if (t > t1) continue;
+    const [t0, a0] = [cargo[2 * i - 2]!, cargo[2 * i - 1]!];
+    return t1 > t0 ? a0 + ((a1 - a0) * (t - t0)) / (t1 - t0) : a1;
+  }
 }
