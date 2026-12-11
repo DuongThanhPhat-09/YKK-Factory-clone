@@ -665,4 +665,9 @@ function search(
   const enter = (k: number) => k < 0 || allowed[k]!;
   const usable = (id: number) =>
     node[id] !== 2 && enter(zone[id]!) && avoid.every((o) => Math.hypot(X(id) - o.x, Z(id) - o.z) >= o.r);
+
+  /** Nodes a place is joined to, with the distance. */
+  const join = ([x, z]: Point2): { id: number; far: number }[] => {
+    const i = cols.findIndex((c) => Math.abs(c.at - x) < 0.0015);
+  };
 }
