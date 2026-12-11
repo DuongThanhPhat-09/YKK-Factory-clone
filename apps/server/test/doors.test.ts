@@ -41,3 +41,12 @@ function inDoorway(d: DoorDef, x: number, z: number, heading: number, type: Vehi
   const side = corners.map((p) => p[1 - across]! - along);
   return Math.max(...side) > -DOOR_WIDTH / 2 && Math.min(...side) < DOOR_WIDTH / 2;
 }
+
+interface Seen {
+  /** Samples with a vehicle in a doorway. */
+  inside: number;
+  /** Of these, with the door less than fully open. */
+  notOpen: number;
+  /** Samples with two vehicles in one doorway. */
+  shared: number;
+}
