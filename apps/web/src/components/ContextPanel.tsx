@@ -212,6 +212,8 @@ function useDrawnDoor(i: number, live: Pick<DoorLive, 'state' | 'open' | 'sensor
       );
     }, 200);
     return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read polls the playback
+  }, [i]);
 /** An automatic door: what it is doing, and where it leads. Its fault is simulated, and affects nothing real. */
 function DoorCard({ id }: { id: string }) {
   const def = doorById.get(id)!;
