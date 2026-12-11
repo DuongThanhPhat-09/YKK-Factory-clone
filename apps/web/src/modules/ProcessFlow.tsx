@@ -280,4 +280,5 @@ export default function ProcessFlow() {
   const setRoute = useUi((s) => s.setRoute);
   const overview = useUi((s) => s.overview);
   const route = data?.find((r) => r.id === id);
+  const shown: ProductRouteDto | undefined = route && draft ? { ...route, ...draft } : route;
 }
