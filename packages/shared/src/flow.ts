@@ -469,3 +469,28 @@ export interface DoorLive {
   /** Vehicles through it over the last hour. */
   passes: number;
 }
+
+/** How transport is doing as a whole. */
+export interface LogisticsLive {
+  vehicles: number;
+  /** Driving, loading or unloading. */
+  active: number;
+  waiting: number;
+  blocked: number;
+  idle: number;
+  /** Vehicles on the way with a load. */
+  loaded: number;
+  /** Transports under way, and loads that wait for a vehicle. */
+  deliveries: number;
+  unassigned: number;
+  /** Transports that a machine is standing still for. */
+  urgent: number;
+  /** Loading stations: in use, vehicles queueing, and the busiest ones. */
+  stations: {
+    busy: number;
+    queued: number;
+    top: { machineId: string; side: 'IN' | 'OUT'; busy: boolean; queue: number }[];
+  };
+  /** Congestion is the share of vehicles held up there lately, 0..1. */
+  floors: { floorId: string; moving: number; waiting: number; congestion: number }[];
+}
