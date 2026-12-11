@@ -13,4 +13,33 @@ function Bottleneck({ b, rank }: { b: BottleneckLive; rank: number }) {
     useUi.setState({ showBottlenecks: true });
   };
   const cause = CAUSE[b.cause];
+  return (
+    <Card
+      title={`${rank}. ${b.stage}`}
+      hint={`${departmentName(b.departmentId)}, ${machineById.get(b.machineId)!.name}. Affects ${b.downstream.map(departmentName).join(', ') || 'nothing else'}.`}
+      right={
+        <Button onClick={show}>
+          <Box size={14} aria-hidden /> 3D
+        </Button>
+      }
+    >
+      <p className="mb-3 flex items-center gap-2 text-sm">
+        <i className="size-2.5 rounded-full" style={{ background: cause.color }} />
+        <b>{cause.label}</b> {/* The cause is already named. */}
+        <span className="truncate text-ink-2">
+          {b.evidence.replace(/^(Waiting for material|Blocked): /, '')}
+        </span>
+      </p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <Stat label="Queue" value={`${b.queue} / ${b.queueCapacity}`} />
+        <Stat label="Utilization" value={pct(b.utilization, 0)} />
+        <Stat
+          label="Throughput"
+          value={num(b.throughput, b.throughput < 10 ? 1 : 0)}
+          sub={`/ ${num(b.capacity, b.capacity < 10 ? 1 : 0)} ${b.unit}/min`}
+        />
+        <Stat label="Waiting" value={duration(b.waitMin)} />
+      </div>
+    </Card>
+  );
 }
