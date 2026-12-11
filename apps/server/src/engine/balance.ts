@@ -285,4 +285,9 @@ function finish(
     flags.push('BLOCKED');
     note = `${blocked.length} of ${all.length} machines cannot put their output down.`;
   }
+  if (f.bufferUse >= FULL) {
+    flags.push('EXCESS_WIP');
+    if (!flags.includes('BLOCKED'))
+      note = `Its output piles up: ${Math.round(f.bufferUse * 100)}% of the space after it is taken.`;
+  }
 }
