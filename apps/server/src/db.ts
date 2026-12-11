@@ -286,4 +286,19 @@ export async function saveSnapshot(db: Db, engine: SimulationEngine): Promise<vo
   const s = engine.state;
   const data = { kind: 'LIVE', seed: s.seed, simMinute: s.t, snapshot: JSON.stringify(s) };
   await db.simulationRun.upsert({ where: { id: LIVE_RUN }, create: { id: LIVE_RUN, ...data }, update: data });
+  for (const w of WAREHOUSES) {
+    for (const item of warehouseById.get(w.id)!.items) {
+      const stored = s.warehouses[w.id]!.slots.filter((x) => x?.item === item.id);
+      const row = {
+        warehouseId: w.id,
+        name: item.name,
+        unit: item.unit,
+        pallets: stored.length,
+        maxPallets: item.maxPallets,
+        quantity: stored.reduce((q, x) => q + (x?.qty ?? 0), 0),
+        simMinute: s.t,
+      };
+      await db.inventoryItem.upsert({ where: { id: item.id }, create: { id: item.id, ...row }, update: row });
+    }
+  }
 }
