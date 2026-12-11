@@ -62,3 +62,9 @@ export const LIFT_BOARD_MIN = 0.15;
 export const LIFT_DOOR_MIN = 0.03;
 /** A whole ride, once the lift has come. */
 export const LIFT_TOTAL_MIN = LIFT_MIN + 2 * (LIFT_BOARD_MIN + LIFT_DOOR_MIN);
+
+export const routeMinutes = (route: Route, type: VehicleType): number =>
+  route.legs.reduce(
+    (n, l) => n + (l.kind === 'lift' ? LIFT_TOTAL_MIN : driveMinutes(l.length, VEHICLES[type].speed)),
+    0,
+  );
