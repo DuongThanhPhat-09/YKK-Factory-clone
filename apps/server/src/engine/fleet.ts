@@ -1851,4 +1851,9 @@ export class Fleet {
     this.lastSample = this.clock;
     this.windowFrom = this.clock;
   }
+
+  /** Samples since the last broadcast. */
+  get sampleCount(): number {
+    return this.samples;
+  }
 }
