@@ -368,5 +368,9 @@ export class SimulationEngine {
       if (m.status !== 'WARNING' && this.state.t - since >= CHANGEOVER_MIN) this.explainIdle(def, stage);
     }
     m.load = safeDiv(made, def.idealRate * dt);
+    for (const c of [m.cur, m.day, m.tot]) {
+      c.total += made;
+      c.good += good;
+    }
   }
 }
