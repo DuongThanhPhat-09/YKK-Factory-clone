@@ -27,4 +27,5 @@ export function compareScenario(
   const horizonMin = Math.round(Number(params['horizonMin']) / BUCKET_MIN) * BUCKET_MIN;
 
   const baselineEngine = live.clone(false);
+  baselineEngine.clearScenario();
 }
