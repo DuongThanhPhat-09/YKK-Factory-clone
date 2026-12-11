@@ -305,4 +305,5 @@ export async function buildApp(
 
   // ------------------------------------------------------------ material flow
   app.get('/api/flow', async () => flowLive(runtime.engine));
+  app.get('/api/materials', async () => ({ materials: MATERIALS, billOfMaterials: BOM }));
 }
