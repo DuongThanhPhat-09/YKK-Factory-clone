@@ -84,6 +84,12 @@ function structuralFrame(b: Builder, d: DoorDef): void {
       b.box('dark', '#20262e', [depth + 0.01, 0.28, 0.225], [mid, y, z]);
   }
   b.body('#59636f', [depth + 0.04, 0.32, W + 0.6], [mid, top + 0.16, 0], 0.04);
+  // threshold: hatched doorway, and the lines at which vehicles are detected, on both sides
+  for (let i = 0; i < 7; i++)
+    b.box(
+      'paint',
+      i % 2 ? '#20262e' : '#e0b021',
+      [0.5, 0.012, W / 7 - 0.01],
     const z = s * (W / 2 + 0.12);
     b.box('paint', '#dba91b', [0.62, H + 0.3, 0.22], [-0.05, (H + 0.3) / 2, z]);
     for (const y of [0.45, 1.25, 2.05, 2.85]) b.box('dark', '#20262e', [0.63, 0.28, 0.225], [-0.05, y, z]);
