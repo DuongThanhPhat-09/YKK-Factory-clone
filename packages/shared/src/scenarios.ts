@@ -76,4 +76,26 @@ export const SCENARIOS: ScenarioDef[] = [
     description: 'Packing machines slow down and upstream buffers fill.',
     params: [num('ratePct', 'Packing speed', 5, 95, 5, '% of normal', 50), duration(180), horizon],
   },
+  {
+    id: 'warehouse-delay',
+    name: 'Warehouse Retrieval Delay',
+    departmentId: 'WH2',
+    description: 'A storage crane takes longer per movement.',
+    params: [
+      {
+        key: 'warehouseId',
+        label: 'Warehouse',
+        kind: 'select',
+        default: 'WH2',
+        options: [
+          { value: 'WH1', label: 'Automated Warehouse (F1)' },
+          { value: 'WH2', label: 'Tape & Chain Storage (F2)' },
+          { value: 'WH3', label: 'Shipping Warehouse (F3)' },
+        ],
+      },
+      num('slowdown', 'Crane cycle time', 1.5, 10, 0.5, 'x normal', 4),
+      duration(240),
+      horizon,
+    ],
+  },
 ];
