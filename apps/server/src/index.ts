@@ -20,3 +20,5 @@ const app = await buildApp(runtime, {
   logger: true,
   webDist: fileURLToPath(new URL('../../web/dist', import.meta.url)),
 });
+// Loopback only: this is a local demonstration without authentication.
+await app.listen({ port, host: '127.0.0.1' });
