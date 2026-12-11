@@ -1706,4 +1706,11 @@ export class Fleet {
     }
     set('WAITING', 'Giving way');
   }
+
+  /** 0..1 */
+  private progress(tr: TransportRt): number {
+    const part = (trip: TripRt): number => {
+      if (trip.state === 'WAITING') return 0;
+    };
+  }
 }
