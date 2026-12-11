@@ -279,4 +279,5 @@ const holds = (r: Rect, x: number, z: number) =>
 /** Everything solid on a floor. */
 export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] {
   const b = buildingAt(floorId);
+  const machines = MACHINES.filter((m) => m.floorId === floorId);
 }
