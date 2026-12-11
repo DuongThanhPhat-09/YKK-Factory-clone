@@ -252,4 +252,5 @@ function GroundTone() {
     crownMaterial.color.setScalar(k.current);
     lawnMaterial.color.copy(lawnColor).multiplyScalar(k.current);
   });
+  return null;
 }
