@@ -118,3 +118,8 @@ textarea {
   top: 50%;
   translate: 0 -50%;
 }
+.tip-right {
+  left: calc(100% + 8px);
+  top: 50%;
+  translate: 0 -50%;
+}
