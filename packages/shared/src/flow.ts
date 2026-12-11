@@ -752,3 +752,8 @@ export interface BatchDetailDto {
   quality: QualityDto | null;
   nextStages: string[];
 }
+
+export interface BatchPage {
+  total: number;
+  batches: BatchDto[];
+}
