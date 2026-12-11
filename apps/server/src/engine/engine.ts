@@ -186,4 +186,11 @@ export class SimulationEngine {
   clone(record = true): SimulationEngine {
     return new SimulationEngine(structuredClone(this.state), record);
   }
+
+  /** Returns everything that happened since the last call, for persistence. */
+  drainEvents(): EngineEvents {
+    const e = this.events;
+    this.events = newEvents();
+    return e;
+  }
 }
