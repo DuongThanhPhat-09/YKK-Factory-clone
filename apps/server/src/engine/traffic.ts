@@ -327,4 +327,14 @@ export function marksOf(path: readonly Point3[], axle: number): { s: number; spo
 /** Leaves out points that lie on a straight line between their neighbours. */
 export function thin(knots: readonly Knot[]): Knot[] {
   const out: Knot[] = [];
+  for (const k of knots) {
+    const a = out.at(-1);
+    if (a && k[0] - a[0] < 1e-6 && Math.abs(k[1] - a[1]) < 1e-6) continue;
+    const z = out.at(-2);
+    if (a && z) {
+      const s = z[1] + ((k[1] - z[1]) * (a[0] - z[0])) / (k[0] - z[0]);
+      if (Math.abs(s - a[1]) < 0.005) out.pop();
+    }
+    out.push(k);
+  }
 }
