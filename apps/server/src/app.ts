@@ -147,4 +147,27 @@ export async function buildApp(
       downtime,
     };
   });
+
+  app.post<{ Params: Params; Body: { action: string } }>(
+    '/api/machines/:id/actions',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['action'],
+          properties: { action: { type: 'string', enum: ['fail', 'warn', 'recover', 'offline'] } },
+        },
+      },
+    },
+    async (req) => {
+      const { id } = req.params;
+      const e = runtime.engine;
+      if (req.body.action === 'fail') e.failMachine(id);
+      else if (req.body.action === 'warn') e.warnMachine(id);
+      else if (req.body.action === 'recover') e.recoverMachine(id);
+      else e.setOffline(id);
+      await runtime.commit();
+      return e.machineLive(id);
+    },
+  );
 }
