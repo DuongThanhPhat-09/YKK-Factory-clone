@@ -297,3 +297,14 @@ npm test
 360 automated tests cover the OEE maths, layout validation, routes and navigation, the simulation engine (including batches, vehicles, traffic between them, automatic doors and their faults, department balance, shortages, traceability, failures and scenarios), the REST API, the logic behind the 3D view (model sizes, press strokes and alignment, crane movements, animation following the server, where goods stand and travel, and camera positions, door states as shown and labels kept clear of panels) and the screens around it: navigation, the machine card, the door card, the KPIs, the toolbar, Material Flow and the simulation controls, run in a simulated browser (jsdom). The 3D picture itself is not tested automatically; check it with the tour above.
 
 On Windows, run the tests from a folder path that starts with a capital drive letter (`C:`). With `c:`, Vitest can fail with "Cannot read properties of undefined".
+
+## Connecting it to something real
+
+Not included, and not to be attempted without the plant owner's permission. If it were wanted:
+
+- **Equipment data.** Replace the engine with a service that reads OPC UA or MQTT and produces the same `LiveState`. The interface would not need to change.
+- **Planning and maintenance systems.** Feed orders into demand, and maintenance tasks into the existing table.
+- **Larger history.** Prisma supports PostgreSQL by changing the provider in the schema.
+- **More than one user.** Sign-in, roles and encrypted connections would have to be added first.
+
+Keep any such connection read-only. The actions in this app are simulation controls and were not designed to command equipment.
