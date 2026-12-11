@@ -298,7 +298,7 @@ describe('collisions', () => {
       for (let i = 0; i < 12; i++) e.step();
       e.setDoorFault(id, 'MOTOR_FAILURE');
       expect(watch(e, 120), id).toBe(0);
-      e.setDoorFault(id, false);
+      e.setDoorFault(id, null);
       expect(watch(e, 120), id).toBe(0);
       // Everything moves again: no vehicle is left blocked, and loads get collected.
       expect(
