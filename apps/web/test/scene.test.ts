@@ -46,4 +46,23 @@ describe('machine models', () => {
       expect(model.moving.length + model.flows.length, m.id).toBeGreaterThan(0);
     }
   });
+
+  it.each(models.map((m) => [`${m.type}:${variantOf(m)}`, m] as const))(
+    '%s stays inside its footprint and height',
+    (_, m) => {
+      const { footprint, height } = PROFILES[m.type];
+      const box = new THREE.Box3();
+      for (const p of machineModel(m.type as ModelType, variantOf(m), 1).fixed) {
+        p.geometry.computeBoundingBox();
+        box.union(p.geometry.boundingBox!);
+      }
+      const slack = 0.3;
+      expect(box.max.x).toBeLessThan(footprint[0] / 2 + slack);
+      expect(box.min.x).toBeGreaterThan(-footprint[0] / 2 - slack);
+      expect(box.max.z).toBeLessThan(footprint[1] / 2 + slack);
+      expect(box.min.z).toBeGreaterThan(-footprint[1] / 2 - slack);
+      expect(box.min.y).toBeGreaterThan(-0.05);
+      expect(box.max.y).toBeLessThan(height + 0.8);
+    },
+  );
 });
