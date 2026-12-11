@@ -18,4 +18,5 @@ const ITEMS: { id: ProductId | 'all'; label: string; color?: string }[] = [
 /** Controls of the material flow view. What it shows comes from the simulation. */
 export function MaterialFlow() {
   const mode = useUi((s) => s.flowMode);
+  const route = useUi((s) => s.route);
 }
