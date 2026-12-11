@@ -26,3 +26,9 @@ import type { EngineState } from '../src/engine/state';
 import { createWarmEngine } from '../src/runtime';
 
 let warm: SimulationEngine;
+beforeAll(() => {
+  warm = createWarmEngine();
+  for (const m of MACHINES)
+    if (!['RUNNING', 'IDLE'].includes(warm.machine(m.id).status)) warm.recoverMachine(m.id);
+  warm.drainEvents();
+});
