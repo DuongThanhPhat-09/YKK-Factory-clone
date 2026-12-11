@@ -864,5 +864,6 @@ export class Fleet {
       v.trip ? !this.due(v, 'UNLOAD') : v.steps.length === 0 && !this.atHome(v),
     );
     if (lost.length === 0) return;
+    lost.sort((p, q) => this.rank(q) - this.rank(p) || q.waited - p.waited);
   }
 }
