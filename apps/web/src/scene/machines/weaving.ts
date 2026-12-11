@@ -7,3 +7,4 @@ import { build, CHROME, DARK, IRON, type MachineModel, moving, PAINT, PI, STEEL,
  */
 const YARN = '#ece4d0';
 const YARNS = [YARN, '#f6f1e6', '#d4e2e7', '#e5d6c6'];
+const FLANGE = '#4f7f9a';
