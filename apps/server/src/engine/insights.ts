@@ -170,4 +170,19 @@ export function generateInsights(engine: SimulationEngine): Insight[] {
       starved.set(key, [...(starved.get(key) ?? []), def]);
     }
   }
+  for (const [reason, defs] of starved) {
+    add({
+      rule: 'starved',
+      title: `${defs.length} machine${defs.length === 1 ? '' : 's'} starved of material`,
+      severity: 'WARNING',
+      machineIds: defs.map((d) => d.id),
+      departmentId: defs[0]!.departmentId,
+      evidence: [
+        reason,
+        `Longest wait ${Math.max(...defs.map((d) => s.t - engine.machine(d.id).statusSince)).toFixed(1)} min`,
+      ],
+      possibleCause: 'The upstream stage or storage crane is not delivering fast enough.',
+      suggestion: 'Trace the material upstream in the Process Flow view.',
+    });
+  }
 }
