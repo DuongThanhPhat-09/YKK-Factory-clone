@@ -1006,3 +1006,12 @@ function doorFrom(a: Place, target: BuildingId): DoorDef {
   const east = ORDER.findIndex((b) => buildingById.get(b)!.position[0] > a.x);
   return ORDER.indexOf(target) >= east ? doorOf(ORDER[east]!, 'west') : doorOf(ORDER[east - 1]!, 'east');
 }
+
+export interface RouteOptions {
+  /** Direction the vehicle faces at the start. */
+  heading?: number;
+  /** Around what to drive, in scene coordinates. */
+  avoid?: readonly (Round & { level: number })[];
+  /** Doors that cannot be passed, by id. */
+  closed?: readonly string[];
+}
