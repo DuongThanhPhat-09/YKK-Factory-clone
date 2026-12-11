@@ -23,3 +23,6 @@ import { useUi } from '../store/ui';
 
 export const title = (word: string) => word[0] + word.slice(1).toLowerCase();
 export const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`;
+export function num(v: number, digits = 0): string {
+  return v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
