@@ -55,3 +55,4 @@ export function rollingSlat(i: number, travel: number, height: number): Pose2 {
 /** How far out the wound curtain reaches from the middle of the drum, fully open: for the housing to hold it. */
 export function drumReach(height: number): number {
   const top = rollingSlat(slatsOf(height) - 1, 1, height);
+  const [cx, cy] = drumAt(height);
