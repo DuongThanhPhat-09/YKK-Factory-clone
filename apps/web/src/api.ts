@@ -98,4 +98,10 @@ export function useResource<T>(path: string | null, refreshMs = 0) {
     const timer = setInterval(() => void reload(), refreshMs);
     return () => clearInterval(timer);
   }, [reload, refreshMs]);
+
+  return {
+    data: state.path === path ? state.data : null,
+    error: state.path === path ? state.error : null,
+    reload,
+  };
 }
