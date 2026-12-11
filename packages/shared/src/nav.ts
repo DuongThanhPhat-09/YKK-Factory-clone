@@ -560,4 +560,7 @@ function planOf(floorId: string, places?: PlacementMap): Plan {
 /** Smallest first. */
 class Heap {
   private items: { cost: number; id: number }[] = [];
+  get size(): number {
+    return this.items.length;
+  }
 }
