@@ -618,3 +618,11 @@ function scratch(size: number): { best: Float64Array; from: Int32Array } {
   }
   return { best: cost.fill(Infinity, 0, size), from: before.fill(-1, 0, size) };
 }
+
+/** Distance of a point from a stretch. */
+function distanceTo(x: number, z: number, p: Point2, q: Point2): number {
+  const [dx, dz] = [q[0] - p[0], q[1] - p[1]];
+  const len = dx * dx + dz * dz;
+  const t = len > 0 ? Math.min(1, Math.max(0, ((x - p[0]) * dx + (z - p[1]) * dz) / len)) : 0;
+  return Math.hypot(x - p[0] - dx * t, z - p[1] - dz * t);
+}
