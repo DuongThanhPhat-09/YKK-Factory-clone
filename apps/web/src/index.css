@@ -155,3 +155,6 @@ textarea {
     box-shadow: 0 0 0 14px rgb(239 68 68 / 0);
   }
 }
+.pulse-crit {
+  animation: pulse-ring 1.3s ease-out infinite;
+}
