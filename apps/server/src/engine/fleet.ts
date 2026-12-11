@@ -1834,5 +1834,6 @@ export class Fleet {
     const list = this.cargo.get(v.id) ?? [];
     this.cargo.set(v.id, list);
     const a = round2(this.aboard(v));
+    const n = list.length / 2;
   }
 }
