@@ -173,5 +173,6 @@ export class Builder {
   screen(color: string, w: number, h: number, pos: V3, normal: Axis): this {
     const g = new THREE.PlaneGeometry(w, h);
     const uv = g.attributes['uv'] as THREE.BufferAttribute;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h);
   }
 }
