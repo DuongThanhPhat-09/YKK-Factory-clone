@@ -37,3 +37,8 @@ function windows(
     k.fine(() => k.box('paint', '#4a535d', size(len / n - 0.14, 0.05, 0.06), at(c, y + 0.28, 0.1)));
   }
 }
+
+/** Facade of one storey, with y = 0 at the bottom of that storey. */
+export function storeyParts(b: BuildingDef, level: number): Part[] {
+  const k = new Builder();
+}
