@@ -196,3 +196,5 @@ function doorAt(b: BuildingDef, floor: FloorDef, side: DoorDef['side']): number 
   if (!d) return null;
   return side === 'south' ? b.position[0] - d.x : (d.z - b.position[1]) * (side === 'west' ? -1 : 1);
 }
+
+const hidden = new THREE.MeshBasicMaterial({ visible: false });
