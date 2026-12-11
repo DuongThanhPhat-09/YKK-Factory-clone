@@ -23,4 +23,10 @@ export function MaterialFlow() {
   const { setFlowMode, setRoute, setFlowFilter, toggle } = useUi.getState();
   const [more, setMore] = useState(false);
   const product = mode === 'route' ? route : mode === 'live' ? filter.product : null;
+  const pick = (id: ProductId | 'all') => {
+    const p = id === 'all' ? null : id;
+    if (mode === 'live') setFlowFilter({ product: p });
+    else if (p) setRoute(p);
+    else setFlowMode('overview');
+  };
 }
