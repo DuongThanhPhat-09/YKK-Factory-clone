@@ -327,5 +327,6 @@ export class FlowLedger {
       if (b.buf === buffer) add(t.to, b.qty);
     }
     const down = (id: string) => ['FAULT', 'MAINTENANCE', 'OFFLINE'].includes(this.s.machines[id]!.status);
+    const able = users.filter((id) => !down(id));
   }
 }
