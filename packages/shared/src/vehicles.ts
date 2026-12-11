@@ -4,3 +4,5 @@
  */
 import type { MaterialType } from './flow';
 import type { BuildingId } from './types';
+
+export const VEHICLE_TYPE_IDS = ['CART', 'TUGGER', 'FORKLIFT'] as const;
