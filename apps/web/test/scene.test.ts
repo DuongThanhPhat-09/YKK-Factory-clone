@@ -299,4 +299,13 @@ describe('lighting', () => {
 
 describe('navigation', () => {
   const ui = () => useUi.getState();
+
+  it('enters a building, changes floor and leaves', () => {
+    ui().enter('F2');
+    expect([ui().entered, ui().floorId]).toEqual(['F2', 'F2-1']);
+    ui().setFloor('F2-2');
+    expect(ui().floorId).toBe('F2-2');
+    ui().leave();
+    expect([ui().entered, ui().building]).toEqual([null, 'F2']);
+  });
 });
