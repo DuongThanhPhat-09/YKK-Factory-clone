@@ -205,5 +205,6 @@ export class Playback {
     const told = (this.queue[0]?.flow ?? this.shown)?.doors?.[i];
     if (!told) return null;
     if (told.state === 'FAULT') return 'FAULT';
+    const t = this.time;
   }
 }
