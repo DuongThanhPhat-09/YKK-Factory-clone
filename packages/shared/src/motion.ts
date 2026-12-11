@@ -261,4 +261,5 @@ export function cargoAt(cargo: readonly number[], t: number, otherwise: number):
     const [t0, a0] = [cargo[2 * i - 2]!, cargo[2 * i - 1]!];
     return t1 > t0 ? a0 + ((a1 - a0) * (t - t0)) / (t1 - t0) : a1;
   }
+  return cargo[2 * n - 1]!;
 }
