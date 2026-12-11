@@ -17,3 +17,6 @@ import { api, command } from '../api';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { Button, compact, IconButton, num, Popover, Segments, Tip } from './ui';
+
+export const control = (body: object, done?: string) =>
+  command(() => api('/simulation', { method: 'POST', body }), done);
