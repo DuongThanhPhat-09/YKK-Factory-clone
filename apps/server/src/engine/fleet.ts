@@ -1185,6 +1185,9 @@ export class Fleet {
     });
   }
 
+  /** What happened to vehicles when doors failed: for tests and the debug view. */
+  readonly faultLog: {
+    door: string;
   /**
    * Simulates a door going out of service, or coming back. Vehicles that can still stop in front of it do, and look
    * for another way; one that cannot passes first. Nothing here reaches any real equipment.
