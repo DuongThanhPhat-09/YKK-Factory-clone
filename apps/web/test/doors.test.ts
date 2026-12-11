@@ -6,3 +6,4 @@ import {
   DOOR_FAULTS,
   DOOR_HEIGHT,
   DOOR_HOLE_HALF,
+  DOOR_JAMB,
