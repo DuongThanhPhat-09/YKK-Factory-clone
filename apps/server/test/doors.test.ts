@@ -341,3 +341,8 @@ describe('door faults, interlock and sensors', () => {
           const open = cargoAt(door.motion, t, door.open);
           for (const id of sensorsAt(door.zones, door.standing, t).threshold) {
             checked++;
+            expect(clears(DOORS[d]!, open, types.get(id)!), `${door.id} ${id} ${t}`).toBe(true);
+          }
+        }
+      });
+    }
