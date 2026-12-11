@@ -125,4 +125,9 @@ export class Timetable {
       }),
     );
   }
+
+  /** Forgets what is over. */
+  tidy(now: number): void {
+    const over = (h: Held) => h.to < now;
+  }
 }
