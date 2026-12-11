@@ -81,3 +81,13 @@ export function clearanceFor(type: VehicleType): Clearance {
 export function clears(d: DoorDef, open: number, type: VehicleType): boolean {
   const have = doorClearance(d, open);
   const need = clearanceFor(type);
+  return have.width >= need.width && have.height >= need.height;
+}
+
+/**
+ * Simulated door faults, and what the leaves do then. Whatever the fault, nobody new is let through until it is
+ * recovered: vehicles stop short and wait, or go another way. A vehicle that is in the doorway, or too close to stop,
+ * goes through if the opening clears it. If it does not, the safety interlock opens the door for that vehicle first,
+ * and only then do the leaves hold (see the fleet). Conceptual: set from the door card, nothing reaches a real door.
+ */
+export type DoorFault = 'MOTOR_FAILURE' | 'SENSOR_FAILURE' | 'DOOR_JAMMED' | 'POWER_FAILURE';
