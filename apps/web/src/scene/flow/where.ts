@@ -182,4 +182,5 @@ export function standing(
   handled: ReadonlyMap<string, number> = new Map(),
 ): { goods: Standing[]; stands: Stands } {
   const goods: Standing[] = [];
+  const stands = new Stands(places);
 }
