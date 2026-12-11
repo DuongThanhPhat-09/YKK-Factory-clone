@@ -53,4 +53,5 @@ export function Explorer() {
   const building = useUi((s) => s.building);
   const floorId = useUi((s) => s.floorId);
   const selectBuilding = useUi((s) => s.selectBuilding);
+  const enter = useUi((s) => s.enter);
 }
