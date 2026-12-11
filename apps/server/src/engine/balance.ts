@@ -172,4 +172,13 @@ function productionBalance(
       shortageMin: d.shortageMin,
     };
   });
+  return finish(e, departmentId, all, {
+    unit: making[0]!.unit,
+    outputRate,
+    capacity,
+    demand,
+    inventory,
+    bufferUse,
+    inputs,
+  });
 }
