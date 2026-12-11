@@ -38,3 +38,10 @@ export type MachineType =
   | 'packer'
   | 'labeler'
   | 'asrs';
+
+export interface Rect {
+  x0: number;
+  z0: number;
+  x1: number;
+  z1: number;
+}
