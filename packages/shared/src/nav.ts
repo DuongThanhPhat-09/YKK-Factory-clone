@@ -1019,3 +1019,11 @@ export interface RouteOptions {
 const routes = new Map<string, Route | RouteError>();
 const allKeys = new WeakMap<object, string>();
 let noPlaces: string | null = null;
+/** What routes depend on of where the machines stand, on all floors. */
+function layoutKeys(places?: PlacementMap): string {
+  const make = () => BUILDINGS.flatMap((x) => x.floors.map((f) => layoutKey(f.id, places))).join('|');
+  if (!places) return (noPlaces ??= make());
+  let key = allKeys.get(places);
+  if (key === undefined) allKeys.set(places, (key = make()));
+  return key;
+}
