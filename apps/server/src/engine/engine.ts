@@ -573,5 +573,9 @@ export class SimulationEngine {
 
     let tempTarget = AMBIENT + (p.nominalTemp - AMBIENT) * (active ? 0.45 + 0.55 * load : 0.2);
     let vibTarget = active ? p.nominalVib * (0.4 + 0.6 * load) * (1 + wear * 0.6) : 0;
+    if (m.status === 'WARNING') {
+      if (p.warning.sensor === 'temperature') tempTarget = p.warnTemp * 1.06;
+      else vibTarget = p.warnVib * 1.12;
+    }
   }
 }
