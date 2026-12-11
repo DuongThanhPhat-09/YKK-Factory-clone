@@ -31,3 +31,16 @@ const CELL = 2.5;
 const NX = 100;
 const NZ = 40;
 const key = (level: number, ix: number, iz: number) => ((level - 1) * NX + ix + NX / 2) * NZ + iz + NZ / 2;
+
+interface Held extends Slot {
+  v: number;
+  /** Squares it is noted in. */
+  cells: number[];
+  /** Last query that came across it. */
+  seen: number;
+  /** Bounding box. */
+  bx0: number;
+  bz0: number;
+  bx1: number;
+  bz1: number;
+}
