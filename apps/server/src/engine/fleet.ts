@@ -1648,5 +1648,6 @@ export class Fleet {
     const now = this.clock;
     const next = rides.find((r) => r.step.t1 > now);
     lift.vehicle = null;
+    lift.phase = 'IDLE';
   }
 }
