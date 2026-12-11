@@ -24,3 +24,8 @@ interface Scope {
   /** Machines whose good count is the headline output. */
   outputs: MachineDef[];
 }
+
+const departmentOutputs = (id: string) => {
+  const d = departmentById.get(id)!;
+  return MACHINES.filter((m) => m.departmentId === id && m.stageId === d.outputStage);
+};
