@@ -312,4 +312,61 @@ export function yarnCreel(): MachineModel {
 /** Winder: gathers woven tape onto three large reels through a dancer. */
 export function tapeCollector(): MachineModel {
   const xs = [-1.2, 0, 1.2];
+  return {
+    beacon: [1.85, 2.75, -0.95],
+    fixed: build((b) => {
+      b.feet(3.6, 1.9);
+      b.body(PAINT.white, [3.9, 0.62, 2.2], [0, 0.47, 0], 0.07);
+      b.body(PAINT.teal, [3.94, 0.1, 2.24], [0, 0.8, 0], 0.03);
+      b.fine(() => range(3).forEach((i) => b.louvre(0.6, 0.26, [-1.2 + i * 1.2, 0.45, 1.11])));
+      for (const x of [-1.85, 1.85]) {
+        b.box('paint', PAINT.slate, [0.16, 1.7, 0.2], [x, 1.65, -0.75]);
+        b.box('paint', PAINT.slate, [0.14, 0.14, 1.4], [x, 1.42, 0.0]);
+        b.box('paint', PAINT.slate, [0.14, 0.7, 0.16], [x, 1.15, 0.5]);
+      }
+      b.box('paint', PAINT.slate, [3.9, 0.16, 0.2], [0, 2.5, -0.75]);
+      for (const x of xs)
+        for (const dx of [-0.25, 0.25])
+          b.ribbon(
+            'tape',
+            TAPE,
+            [
+              [x + dx, 0.85, -0.98],
+              [x + dx, 2.1, -0.98],
+              ...arcX(x + dx, 2.15, -0.88, 0.1, PI, PI * 0.15),
+              [x + dx, 1.75, -0.2],
+              ...arcX(x + dx, 1.7, -0.14, 0.085, PI * 1.05, PI * 1.85),
+              [x + dx, 2.0, 0.2],
+              ...arcX(x + dx, 1.5, 0.5, 0.505, PI * 0.72, PI * 0.3),
+            ],
+            0.42,
+            'x',
+          );
+      b.pendant(1.85, 0.75, 2.0, 0.1, 0.4);
+      b.motor(-1.75, 1.1, -0.2, 'x', 0.7);
+    }),
+    moving: [
+      moving(
+        [
+          [0, 2.15, -0.88],
+          [0, 1.7, -0.14],
+        ],
+        { kind: 'spin', axis: 'x', speed: 3.6 },
+        (b) => {
+          b.cyl('metal', '#d6dde4', 0.08, 3.6, [0, 0, 0], 'x', 16);
+          b.box('dark', IRON, [3.5, 0.02, 0.164], [0, 0, 0]);
+        },
+      ),
+      moving(
+        xs.map((x): V3 => [x, 1.5, 0.5]),
+        { kind: 'spin', axis: 'x', speed: 0.7 },
+        (b) => {
+          b.reel(TAPE, 0.5, 1.0, [0, 0, 0], 'x', FLANGE);
+          b.cyl('metal', IRON, 0.06, 1.25, [0, 0, 0], 'x', 12);
+        },
+        { jitter: 0.12 },
+      ),
+    ],
+    flows: [],
+  };
 }
