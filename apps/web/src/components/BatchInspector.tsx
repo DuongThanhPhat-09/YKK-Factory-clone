@@ -47,4 +47,5 @@ export function BatchBody({ id }: { id: string }) {
   const b = live ?? detail?.batch;
   if (!b) return error ? <Empty>{error}</Empty> : <Empty>Loading…</Empty>;
   const nodes = new Map(detail?.nodes.map((n) => [n.batch.id, n.batch]));
+  const linked = (ids: string[] | undefined) => (ids ?? []).flatMap((x) => nodes.get(x) ?? []);
 }
