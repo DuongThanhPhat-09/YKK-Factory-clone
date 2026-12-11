@@ -118,3 +118,11 @@ function Line({ b, on, select }: { b: BatchDto; on: boolean; select: (id: string
     </tr>
   );
 }
+
+export default function BatchesPage() {
+  return (
+    <Page title="Batches">
+      <Batches />
+    </Page>
+  );
+}
