@@ -956,5 +956,6 @@ export class SimulationEngine {
     task.status = 'IN_PROGRESS';
     task.startedAt = this.state.t;
     m.taskId = id;
+    m.until = this.state.t + task.durationMin;
   }
 }
