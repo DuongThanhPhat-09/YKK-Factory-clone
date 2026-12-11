@@ -1856,4 +1856,8 @@ export class Fleet {
   get sampleCount(): number {
     return this.samples;
   }
+  /** Simulated time the samples since the last broadcast begin at, and that they reach. */
+  get window(): { from: number; to: number } {
+    return { from: this.pieces.size > 0 ? this.windowFrom : this.clock, to: this.clock };
+  }
 }
