@@ -129,4 +129,11 @@ export const SCENARIOS: ScenarioDef[] = [
       horizon,
     ],
   },
+  {
+    id: 'demand-increase',
+    name: 'Production Demand Increase',
+    departmentId: 'PCK',
+    description: 'Customer demand rises. Lines run faster, which raises wear and defects.',
+    params: [num('demandPct', 'Extra demand', 5, 60, 5, '%', 25), duration(480), horizon],
+  },
 ];
