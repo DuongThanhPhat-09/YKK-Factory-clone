@@ -97,4 +97,16 @@ describe('timetables', () => {
     // It is held up, but only as much as needed.
     expect(tb.arrive.at(-1)).toBeLessThan(ts.arrive.at(-1)! + 0.5);
   });
+
+  it('let vehicles that meet in a narrow passage go through one after the other', () => {
+    const table = new Timetable();
+    // Both end beyond where the other one starts.
+    const a = way([-6, 3], ...line(-6, 0, 6, 0), [6, -3]);
+    const b = way([6, 3], ...line(6, 0, -6, 0), [-6, -3]);
+    const ta = book(table, 0, a);
+    const tb = book(table, 1, b);
+    expect(closest([a, ta], [b, tb])).toBeGreaterThanOrEqual(2 * R - 0.01);
+    // The second one waits outside.
+    expect(tb.leave[0]).toBeGreaterThan(1);
+  });
 });
