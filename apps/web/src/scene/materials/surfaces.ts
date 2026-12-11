@@ -55,3 +55,24 @@ interface Patch {
   rough?: string;
   emissive?: string;
 }
+
+/** Extends a standard material while keeping three.js lighting, shadows and instancing. */
+export function patch<T extends THREE.Material>(m: T, p: Patch): T {
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, uniforms);
+    s.vertexShader = `varying vec3 vObj;\n${p.vertexHead ?? ''}\n${s.vertexShader}`.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+       vObj = position;
+       #ifdef USE_INSTANCING
+         vObj += instanceMatrix[3].xyz * .37;
+       #endif
+       ${p.vertexBody ?? ''}`,
+    );
+    s.fragmentShader =
+      `varying vec3 vObj; uniform float uNight; uniform float uDetail;\n${NOISE}\n${p.fragmentHead ?? ''}\n${s.fragmentShader}`
+        .replace('#include <color_fragment>', `#include <color_fragment>\n${p.color ?? ''}`)
+        .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${p.rough ?? ''}`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${p.emissive ?? ''}`);
+  };
+}
