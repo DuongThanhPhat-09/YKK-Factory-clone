@@ -151,4 +151,6 @@ export function shaftParts(front: readonly [number, number], above: number | nul
       [0.08, height - 0.2, 0.08],
       [-fx * (h - 0.03) + fz * s * 0.9, (height - 0.2) / 2, -fz * (h - 0.03) + fx * s * 0.9],
     );
+  // sign over the gate
+  const sign: [number, number, number] = fx !== 0 ? [0.04, 0.34, 1.6] : [1.6, 0.34, 0.04];
 }
