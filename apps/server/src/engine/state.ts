@@ -307,4 +307,6 @@ export interface EngineState {
   machines: Record<string, MachineRt>;
   buffers: Record<string, number>;
   warehouses: Record<string, WarehouseRt>;
+  /** Open alarms by condition key. */
+  alarms: Record<string, AlarmDto>;
 }
