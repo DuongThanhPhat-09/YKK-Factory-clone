@@ -282,3 +282,6 @@ describe('door faults, interlock and sensors', () => {
             if (was.at(-1) !== zone) order.set(key, [...was, zone]);
           }
         if (door.sensors.threshold.length > 0) expect(['OPEN', 'OPENING']).toContain(door.state);
+        if (door.sensors.threshold.length > 0 && door.state === 'OPEN') expect(door.open).toBe(1);
+      });
+    }
