@@ -142,3 +142,7 @@ textarea {
     stroke-dashoffset: -24;
   }
 }
+.flow-line {
+  stroke-dasharray: 8 8;
+  animation: dash 0.9s linear infinite;
+}
