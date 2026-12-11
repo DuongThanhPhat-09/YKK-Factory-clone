@@ -327,3 +327,5 @@ export function ProductRoutes() {
     </>
   );
 }
+
+const buildingOf = (departmentId: string) => departmentById.get(departmentId)!.buildingId;
