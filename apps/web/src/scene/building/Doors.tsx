@@ -334,4 +334,6 @@ function Frames({ shown }: { shown: DoorDef[] }) {
 export function Doors() {
   const entered = useUi((s) => s.entered);
   const floorId = useUi((s) => s.floorId);
+  // Not under the floor that is open upstairs.
+  const hidden = (d: DoorDef) => entered === d.buildingId && floorId !== `${d.buildingId}-1`;
 }
