@@ -130,4 +130,8 @@ export const STAGES: StageDef[] = [
     inputs: [{ buffer: `srt-${p}`, perUnit: 1 }],
     output: `pck-${p}`,
   })),
+  perProduct('pck-sort', 'Product Sorting', (p) => ({
+    inputs: [{ buffer: `zip-${p}`, perUnit: 1 }],
+    output: `srt-${p}`,
+  })),
 ];
