@@ -233,8 +233,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     () =>
       withLod(lod, () => {
         const doors = [null, doorAt(b, floor, 'west'), doorAt(b, floor, 'east'), doorAt(b, floor, 'south')];
-        walls: [
-          wallParts(w, floor.level + 1, true, null),
+        const lengths = [w, d, d, w];
           wallParts(d, floor.level + 3, true, doorAt(b, floor, 'west')),
           wallParts(d, floor.level + 2, true, doorAt(b, floor, 'east')),
           wallParts(w, floor.level, true, doorAt(b, floor, 'south')),
