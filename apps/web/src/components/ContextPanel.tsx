@@ -255,6 +255,9 @@ function DoorCard({ id }: { id: string }) {
           </Button>
         ) : choosing ? (
           <div className="flex flex-wrap gap-1" role="group" aria-label="Simulated fault">
+            {DOOR_FAULT_IDS.map((f) => (
+              <Button
+                key={f}
         ) : (
           <Button
             title="Simulated: only the simulated factory is affected"
