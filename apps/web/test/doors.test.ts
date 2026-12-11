@@ -96,3 +96,5 @@ describe('door walls', () => {
       });
       expect(hit, d.id).toHaveLength(1);
     }
+    // And not on the floors above.
+    const upper = storeyFaces(buildingById.get('F2')!, 2)[0]!.geometry;
