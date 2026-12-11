@@ -229,4 +229,10 @@ describe('material flow', () => {
       }
     for (const g of LANES) expect(hopsOnLane(net.hops, g).length).toBeGreaterThan(0);
   });
+
+  it('draws each stretch of conveyor once', () => {
+    const keys = net.segments.map((s) => JSON.stringify([s.a, s.b]));
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const s of net.segments) expect(s.products.length).toBeGreaterThan(0);
+  });
 });
