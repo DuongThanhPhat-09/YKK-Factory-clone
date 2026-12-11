@@ -129,4 +129,22 @@ describe('navigation', () => {
     expect(more.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(more);
   });
+
+  it('every page can be reached by clicking, and opens', async () => {
+    for (const s of SECTIONS) {
+      for (const [i, p] of s.pages.entries()) {
+        const nav = region('Main')!;
+        click(button(s.label, nav));
+        if (s.id === 'more')
+          click([...nav.querySelectorAll('ul button')].find((b) => nameOf(b).startsWith(p.label))!);
+        else if (i > 0) {
+          await waitFor(() => region(s.label) !== null);
+          click(button(p.label, region(s.label)!));
+        }
+        expect(ui().module, p.label).toBe(p.id);
+        if (p.id !== 'twin') await waitFor(() => host.querySelector('main h2') !== null);
+        expect(host.textContent, p.label).not.toContain('failed to load');
+      }
+    }
+  }, 60_000);
 });
