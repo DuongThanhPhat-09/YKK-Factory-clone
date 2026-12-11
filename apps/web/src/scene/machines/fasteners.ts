@@ -170,4 +170,56 @@ function coilStitcher(): MachineModel {
 function metalCalibrator(): MachineModel {
   const z = 0.25;
   const stands = [-0.95, -0.35];
+  return {
+    beacon: [1.5, 2.6, -0.95],
+    fixed: build((b) => {
+      chainBench(b, 'metal', z);
+      b.ribbon('chainMetal', LINE.metal.tape, webPath(z), 0.4, 'z');
+      for (const x of stands)
+        for (const dz of [-0.42, 0.42]) {
+          b.body('#4b5765', [0.34, 0.95, 0.16], [x, 1.48, z + dz], 0.03);
+          b.cyl('metal', CHROME, 0.04, 0.4, [x, 2.05, z + dz], 'y', 10);
+          b.ring('paint', '#b8352f', 0.1, 0.018, [x, 2.24, z + dz], [PI / 2, 0, 0]);
+        }
+      for (const x of stands) b.box('paint', PAINT.orange, [0.34, 0.1, 1.0], [x, 1.98, z]);
+      // polishing hood with extraction
+      b.body('#59636f', [0.95, 0.36, 0.9], [0.72, 1.72, z], 0.06);
+      b.pipe('#aab4bf', 0.11, [
+        [0.72, 1.85, z],
+        [0.72, 2.4, z],
+        [0.72, 2.4, -0.9],
+        [0.72, 0.9, -0.95],
+      ]);
+      for (const dx of [-0.42, 0.42]) b.box('metal', STEEL, [0.06, 0.6, 0.06], [0.72 + dx, 1.3, z - 0.4]);
+      for (const dz of [-0.36, 0.36]) b.box('metal', IRON, [0.14, 0.34, 0.04], [0.72, 1.45, z + dz]);
+      b.box('glass', '#b9dfee', [0.95, 0.4, 0.012], [0.72, 1.36, z + 0.46]);
+      b.motor(-0.65, 1.28, -0.75, 'x', 1.0);
+      b.body(PAINT.yellow, [0.12, 0.7, 0.4], [-0.1, 1.35, -0.6], 0.04);
+      b.hazard([1.2, 0.08, 0.02], [-0.65, 0.92, 1.03]);
+      b.pendant(1.55, 0.85, 2.0, 0.35, 0.3);
+    }),
+    moving: [
+      reels(z, LINE.metal.tape, 0.44),
+      guideRollers(z, 0.7),
+      // the chain passes between a roll above and a roll below, which turn against each other
+      ...[1, -1].map((s) =>
+        moving(
+          stands.map((x): V3 => [x, DECK + s * 0.206, z]),
+          { kind: 'spin', axis: 'z', speed: s * 2.6 },
+          (b) => {
+            b.cyl('metal', CHROME, 0.2, 0.5, [0, 0, 0], 'z', 24);
+            b.cyl('metal', IRON, 0.06, 0.86, [0, 0, 0], 'z', 12);
+            b.box('dark', IRON, [0.34, 0.05, 0.52], [0, 0, 0]);
+          },
+        ),
+      ),
+      moving([0.72, DECK + 0.29, z], { kind: 'spin', axis: 'z', speed: 14 }, (b) => {
+        b.cyl('metal', IRON, 0.04, 0.8, [0, 0, 0], 'z', 10);
+        b.cyl('fabric', '#b59256', 0.28, 0.6, [0, 0, 0], 'z', 20);
+        for (const k of range(4))
+          b.box('fabric', '#8e6f3c', [0.58, 0.04, 0.6], [0, 0, 0], [0, 0, (k * PI) / 4]);
+      }),
+    ],
+    flows: [],
+  };
 }
