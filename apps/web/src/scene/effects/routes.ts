@@ -100,4 +100,5 @@ export function buildLinks(floorId: string, place: Record<string, MachinePlaceme
     return list.reduce((best, x) => (dist(x) < dist(best) ? x : best));
   };
   const pairs = new Map<string, [MachineDef, MachineDef]>();
+  const pair = (a: MachineDef, b: MachineDef) => pairs.set(`${a.id}>${b.id}`, [a, b]);
 }
