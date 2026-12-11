@@ -359,4 +359,5 @@ export interface BatchDto {
   location: string;
   /** Stage that made it. */
   stage: string | null;
+  destination: string | null;
 }
