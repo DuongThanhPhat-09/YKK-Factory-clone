@@ -85,4 +85,6 @@ interface UiStore {
   setDetails: (on: boolean) => void;
   /** Puts away what is open, one thing at a time. Says whether there was anything. */
   back: () => boolean;
+  /** Opens the details of a batch. */
+  selectBatch: (id: string | null) => void;
 }
