@@ -46,4 +46,16 @@ function TooltipBox({
   time: (v: number) => string;
 }) {
   if (!active || !payload?.length) return null;
+  return (
+    <div className="rounded-md border border-line bg-[#0b1220] px-2.5 py-1.5 text-xs shadow-xl">
+      <div className="mb-0.5 text-ink-3">{typeof label === 'number' ? time(label) : String(label)}</div>
+      {payload.map((p, i) => (
+        <div key={i} className="tnum flex items-center gap-2">
+          <i className="h-0.5 w-3" style={{ background: p.color }} />
+          <span className="text-ink-2">{String(p.name)}</span>
+          <b className="ml-auto text-ink">{format(asNumber(p.value))}</b>
+        </div>
+      ))}
+    </div>
+  );
 }
