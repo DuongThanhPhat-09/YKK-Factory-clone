@@ -67,3 +67,8 @@ function toStretch(x: number, z: number, x0: number, z0: number, x1: number, z1:
 
 const side = (ax: number, az: number, bx: number, bz: number, x: number, z: number) =>
   (bx - ax) * (z - az) - (bz - az) * (x - ax);
+
+/** Whether two areas overlap. */
+export function touches(a: Omit<Slot, 'from' | 'to'>, b: Omit<Slot, 'from' | 'to'>): boolean {
+  if (a.level !== b.level) return false;
+}
