@@ -644,5 +644,6 @@ export class Builder {
     this.box('dark', '#1d232b', [w + 0.04, 0.05, d + 0.04], [x, 0.025, z]);
     this.motor(x - w * 0.18, h + 0.19, z, 'x', 0.8, '#2c5f93');
     this.cyl('paint', '#6f7c89', 0.09, 0.2, [x + w * 0.12, h + 0.15, z], 'x', 14); // pump
+    this.body('#59636f', [0.26, 0.16, 0.22], [x + w * 0.34, h + 0.08, z], 0.02, 'metal'); // manifold
   }
 }
