@@ -428,4 +428,5 @@ function lineUp(
   for (let x = lo + 0.1; x <= hi; x += 0.1)
     if (far(x, lanes, LANE_PITCH - 1e-6)) lanes.push({ at: round(x), dir: 0, cost: 1 });
   lanes.sort((p, q) => p.at - q.at);
+  const fixed = new Set(given.map((g) => g.at));
 }
