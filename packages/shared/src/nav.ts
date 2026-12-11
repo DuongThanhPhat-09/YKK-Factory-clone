@@ -471,4 +471,12 @@ function buildGrid(
   );
   const nx = cols.length;
   const n = nx * rows.length;
+  const grid: Grid = {
+    cols,
+    rows,
+    node: new Uint8Array(n),
+    zone: new Int16Array(n).fill(-1),
+    open: new Uint8Array(n * 4),
+    openZone: new Int16Array(n * 4).fill(-1),
+  };
 }
