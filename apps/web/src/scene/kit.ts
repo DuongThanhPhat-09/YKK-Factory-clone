@@ -137,5 +137,9 @@ export class Builder {
   rod(surface: Surface, color: string, r: number, a: V3, b: V3, seg = 10): this {
     const va = new THREE.Vector3(...a);
     const vb = new THREE.Vector3(...b);
+    const q = new THREE.Quaternion().setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0),
+      vb.clone().sub(va).normalize(),
+    );
   }
 }
