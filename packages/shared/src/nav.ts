@@ -355,3 +355,8 @@ interface Plan {
 
 const plans = new Map<string, Plan>();
 const keys = new WeakMap<object, Map<string, string>>();
+
+/** Machines on this floor that are not where they stand by default. */
+function layoutKey(floorId: string, places?: PlacementMap): string {
+  if (!places) return '';
+}
