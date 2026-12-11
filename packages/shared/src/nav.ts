@@ -238,4 +238,12 @@ export const FIXTURES: Record<string, Obstacle[]> = {
     at('Waste bins', -17.35, 9.4, 1.0, 0.4),
     ...bollards(11.3, [-10, -4, 2, 8]),
   ],
+  'F2-1': [
+    ...[-20.5, -17, -13.5].map((x) => tank(x, 7.5, 1.2)),
+    tank(-9.5, 7.5, 0.9),
+    ...[-22, -13.7, -4.5].map((x) => at('Pipe bridge', x, -12.8, 0.15, 0.15)),
+    at('Waste bins', 9.25, 3, 1.0, 0.4),
+    ...bollards(11.2, [-12, -6, 0, 6]),
+    { name: 'Stairs', rect: { x0: -24, z0: 13, x1: -18, z1: 19 } },
+  ],
 };
