@@ -60,4 +60,5 @@ function closest(a: [Pose[], Times], b: [Pose[], Times]): number {
     }
     throw new Error();
   };
+  let min = Infinity;
 }
