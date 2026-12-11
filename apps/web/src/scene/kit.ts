@@ -500,4 +500,17 @@ export class Builder {
     this.box('dark', '#39424d', [1.3 * k, 0.08, 0.5 * k], [x - 0.1 * k, Math.max(0.04, y - 0.3 * k), z]);
     return this;
   }
+  /** Pipe flange. */
+  flange(pos: V3, r: number, axis: Axis): this {
+    for (const o of [-0.022, 0.022])
+      this.cyl(
+        'metal',
+        '#9aa5b1',
+        r * 1.6,
+        0.03,
+        [pos[0] + (axis === 'x' ? o : 0), pos[1] + (axis === 'y' ? o : 0), pos[2] + (axis === 'z' ? o : 0)],
+        axis,
+        16,
+      );
+  }
 }
