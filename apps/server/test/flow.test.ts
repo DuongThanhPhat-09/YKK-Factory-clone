@@ -223,3 +223,25 @@ describe('inventory', () => {
     }
   });
 });
+
+describe('production jobs', () => {
+  it('reserve inputs when they start and use them up when they finish', () => {
+    const e = steady();
+    const last = flow(e).jobs['WVG-01']?.id;
+    until(e, () => !!flow(e).jobs['WVG-01'] && flow(e).jobs['WVG-01']!.id !== last);
+    const job = flow(e).jobs['WVG-01']!;
+    expect(job.inputs.reduce((n, i) => n + i.qty, 0)).toBeCloseTo(job.qty * 0.02);
+    for (const i of job.inputs) expect(flow(e).batches[i.batch]!.held).toBeGreaterThanOrEqual(i.qty - 1e-9);
+    expect(flow(e).batches[job.out]!.status).toBe('PROCESSING');
+    e.drainEvents();
+    until(e, () => !(flow(e).jobs['WVG-01']?.id === job.id));
+    const ev = e.drainEvents();
+    const of = (type: string) => ev.flow.filter((x) => x.type === type);
+    expect(of('PROCESS_COMPLETED').filter((x) => x.batchId === job.out)).toHaveLength(1);
+    expect(of('MATERIAL_PRODUCED').filter((x) => x.batchId === job.out)).toHaveLength(1);
+    const used = of('MATERIAL_CONSUMED').filter((x) => x.related.includes(job.out));
+    expect(used).toHaveLength(job.inputs.length);
+    expect(flow(e).transports.some((t) => t.batch === job.out)).toBe(true);
+    checkInvariants(e);
+  });
+});
