@@ -286,4 +286,8 @@ export class Fleet {
   private get clock(): number {
     return this.s.flow.clock;
   }
+  /** History nobody will look at closely: the first plan that works is good enough. */
+  private get past(): boolean {
+    return this.s.t < this.flow.logFrom;
+  }
 }
