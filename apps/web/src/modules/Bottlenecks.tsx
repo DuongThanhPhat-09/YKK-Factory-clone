@@ -8,4 +8,8 @@ import { useUi } from '../store/ui';
 
 function Bottleneck({ b, rank }: { b: BottleneckLive; rank: number }) {
   const { selectMachine } = useUi();
+  const show = () => {
+    selectMachine(b.machineId);
+    useUi.setState({ showBottlenecks: true });
+  };
 }
