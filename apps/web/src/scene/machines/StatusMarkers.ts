@@ -121,5 +121,6 @@ export class StatusMarkers {
       this.shadows.setMatrixAt(i, m);
       this.shown[i] = '';
     });
+    for (const s of [...this.stacks, ...this.posts, this.shadows]) s.instanceMatrix.needsUpdate = true;
   }
 }
