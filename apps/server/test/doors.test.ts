@@ -249,3 +249,5 @@ describe('door faults, interlock and sensors', () => {
             const door = live.doors[d]!;
             for (const t of sampleTimes(live)) {
               const open = cargoAt(door.motion, t, door.open);
+              for (const v of live.vehicles) {
+                const [x, y, z, h] = v.motion.length > 0 ? vehicleAt(v, t) : [...v.position, v.heading];
