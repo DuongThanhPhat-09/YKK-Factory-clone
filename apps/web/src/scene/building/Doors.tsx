@@ -334,6 +334,9 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
 function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
   const geometry = useMemo(() => beaconGeometry(d.height), [d]);
   const lamp = useMemo(() => new THREE.MeshStandardMaterial({ color: '#2a3139', emissive: '#000000' }), []);
+  useEffect(
+    () => () => {
+      geometry.dispose();
     const state = playback.doorState(index);
     const light = state ? LIGHT[state] : null;
     const on = light && (!light.blink || Math.floor(clock.elapsedTime * 3) % 2 === 0);
