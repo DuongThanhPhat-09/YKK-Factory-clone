@@ -356,3 +356,4 @@ function putCargo(
 }
 
 const floorIdOf = (id: string | null) => (id ? (machineById.get(id)?.floorId ?? null) : null);
+const departmentOf = (id: string | null) => (id ? machineById.get(id)?.departmentId : undefined);
