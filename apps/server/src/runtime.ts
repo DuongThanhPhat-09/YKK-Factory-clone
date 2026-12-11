@@ -95,5 +95,6 @@ export class Runtime {
   async init(): Promise<void> {
     await seedStructure(this.db);
     const saved = await loadSnapshot(this.db);
+    const restored = saved ? this.tryRestore(saved) : null;
   }
 }
