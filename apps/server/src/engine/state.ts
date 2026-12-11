@@ -6,6 +6,7 @@ import type {
   FaultMode,
   FlowEventDto,
   FlowSample,
+  DoorFault,
   DoorState,
   LiftPhase,
   MachineStatus,
