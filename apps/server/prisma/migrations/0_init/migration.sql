@@ -137,3 +137,15 @@ CREATE TABLE "MaintenanceTask" (
     "notes" TEXT NOT NULL DEFAULT '',
     CONSTRAINT "MaintenanceTask_machineId_fkey" FOREIGN KEY ("machineId") REFERENCES "Machine" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+-- CreateTable
+CREATE TABLE "InventoryItem" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "warehouseId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "unit" TEXT NOT NULL,
+    "quantity" REAL NOT NULL,
+    "pallets" INTEGER NOT NULL,
+    "maxPallets" INTEGER NOT NULL,
+    "simMinute" REAL NOT NULL
+);
