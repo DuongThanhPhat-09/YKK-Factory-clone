@@ -295,3 +295,5 @@ describe('door faults, interlock and sensors', () => {
         const cur = passes.at(-1)!;
         if (cur.length > 0 && rank[z as keyof typeof rank] <= rank[cur.at(-1) as keyof typeof rank])
           passes.push([z]);
+        else cur.push(z);
+      }
