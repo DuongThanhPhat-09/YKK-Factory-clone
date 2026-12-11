@@ -213,4 +213,5 @@ export function roofParts(b: BuildingDef): Part[] {
   }
   // maintenance walkway with handrail
   k.screen('#8f9aa6', w - 4, 1.0, [0, 0.62, hd - 2.4], 'y');
+  k.railing([-hw + 2, 0.55, hd - 1.8], [hw - 2, 0.55, hd - 1.8], 1.0);
 }
