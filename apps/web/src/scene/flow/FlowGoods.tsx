@@ -166,5 +166,6 @@ class GoodsField {
       new THREE.MeshBasicMaterial({ visible: false }),
       MARKS,
     );
+    this.picks.frustumCulled = false;
   }
 }
