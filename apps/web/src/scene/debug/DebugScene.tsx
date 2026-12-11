@@ -242,6 +242,8 @@ function Doors() {
       );
     });
     mesh.geometry.dispose();
+    mesh.geometry = l.geometry();
+  });
 export default function DebugScene() {
   const vehicles = useDebug((s) => s.on.vehicles);
   return (
