@@ -134,4 +134,9 @@ function Lines({ net, chosen }: { net: Network; chosen: ProductId | null }) {
 function Plan({ marked }: { marked: ReadonlySet<string> | null }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const placements = useLive((s) => s.placements);
+  const faults = useLive(() =>
+    MACHINES.filter((m) => statusOf(m.id) === 'FAULT')
+      .map((m) => m.id)
+      .join(),
+  );
 }
