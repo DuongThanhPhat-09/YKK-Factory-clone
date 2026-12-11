@@ -681,5 +681,6 @@ export class Fleet {
     const spot = steps && this.worstWait(steps);
     if (steps && !spot) return steps;
     const avoid = spot ? [spot] : this.standing(v);
+    if (avoid.length === 0) return steps;
   }
 }
