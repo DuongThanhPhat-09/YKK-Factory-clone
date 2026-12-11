@@ -155,4 +155,5 @@ export function normalizeParams(
       out[p.key] = p.options?.some((o) => o.value === v) ? String(v) : String(p.default);
     }
   }
+  return out;
 }
