@@ -1266,5 +1266,13 @@ export class Fleet {
     let steps: StepRt[] | null | RouteError = null;
     let lost: RouteError | null = null;
     const loaded = v.trip !== null && this.trip(v).state === 'LOADED';
+    if (v.trip) {
+      steps = attempt(this.tasks(v, this.transport(v), loaded));
+      if (steps instanceof RouteError) {
+        lost = steps;
+        if (loaded) blocked = { note: steps.message, retry: Math.floor(this.s.t) + 1 };
+        steps = null;
+      }
+    }
   }
 }
