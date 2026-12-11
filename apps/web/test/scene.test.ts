@@ -308,4 +308,11 @@ describe('navigation', () => {
     ui().leave();
     expect([ui().entered, ui().building]).toEqual([null, 'F2']);
   });
+
+  it('opens the right floor for a machine and moves in close on a double click', () => {
+    ui().focusMachine('WVG-03');
+    expect([ui().entered, ui().floorId, ui().closeUp]).toEqual(['F2', 'F2-2', true]);
+    ui().resetView();
+    expect([ui().machineId, ui().closeUp]).toEqual(['WVG-03', false]);
+  });
 });
