@@ -304,4 +304,5 @@ export interface EngineState {
   t: number;
   tick: number;
   seq: number;
+  machines: Record<string, MachineRt>;
 }
