@@ -159,4 +159,5 @@ export async function analytics(
       OR: [{ endMinute: null }, { endMinute: { gt: from } }],
     },
   });
+  const events = new Map(closed.map((e) => [e.id, e]));
 }
