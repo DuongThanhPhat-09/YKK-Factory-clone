@@ -72,3 +72,5 @@ const PIVOT = 16;
 const GAP = 0.02;
 /** Air on either side of a vehicle. */
 const PAD = 0.05;
+/** Air in front and behind, beyond that. */
+const LONG = 0;
