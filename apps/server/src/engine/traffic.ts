@@ -299,3 +299,4 @@ export function schedule(
 /** Distance between them, in metres. */
 export const MARK = 1.2;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+const marks = new WeakMap<readonly Point3[], Map<number, { s: number; spot: Spot }[]>>();
