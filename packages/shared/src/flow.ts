@@ -134,4 +134,5 @@ export const BATCH_QTY: Record<string, number> = {
   'sld-surf': 1500,
   'sld-assy': 1000,
   'sld-insp': 1500,
+  'sld-sort': 1500,
 };
