@@ -405,5 +405,8 @@ export class Builder {
     const n = Math.round(len / 0.24);
     for (const i of range(n))
       this.cyl('metal', '#d6dde4', 0.055, width - 0.06, [x, y - 0.055, z0 + ((i + 0.5) * len) / n], 'x', 10);
+    for (const s of [-1, 1])
+      for (const z of [z0 + 0.15, z1 - 0.15])
+        this.box('paint', '#5f6b79', [0.08, y, 0.08], [x + (s * width) / 2, y / 2, z]);
   }
 }
