@@ -330,5 +330,6 @@ export class FlowLedger {
     const able = users.filter((id) => !down(id));
     const floor = machineById.get(from)!.floorId;
     const cost = (id: string) => queued.get(id)! + (machineById.get(id)!.floorId === floor ? 0 : qty * 1.5);
+    return (able.length > 0 ? able : users).reduce((a, b) => (cost(b) < cost(a) ? b : a));
   }
 }
