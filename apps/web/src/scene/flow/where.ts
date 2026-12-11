@@ -35,3 +35,11 @@ export interface Standing {
   color: string;
   spots: Point3[];
 }
+
+export const CATEGORY = {
+  raw: '#3b82f6',
+  intermediate: '#22d3ee',
+  finished: '#22c55e',
+  waiting: '#f97316',
+  rejected: '#ef4444',
+} as const;
