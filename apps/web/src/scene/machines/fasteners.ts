@@ -596,4 +596,5 @@ export function pelletFeeder(): MachineModel {
 export function molding(): MachineModel {
   /** Where the mould halves meet, and the end of the clamping cylinder. */
   const face = -0.45;
+  const cylinder = -1.75;
 }
