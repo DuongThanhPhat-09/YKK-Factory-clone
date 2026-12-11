@@ -363,5 +363,15 @@ export class FlowLedger {
     let pick = -1;
     let qty = 0;
     let lag = Infinity;
+    stage.recipes.forEach((r, i) => {
+      const q = this.startable(stage, r);
+      if (q <= 0) return;
+      const done = (this.f.made[`${stage.id}:${i}`] ?? 0) / r.weight;
+      if (done < lag) {
+        lag = done;
+        pick = i;
+        qty = q;
+      }
+    });
   }
 }
