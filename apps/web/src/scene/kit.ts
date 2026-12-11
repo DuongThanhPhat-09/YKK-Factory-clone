@@ -172,5 +172,6 @@ export class Builder {
   /** Flat panel of wire mesh. `normal` is the axis it faces. */
   screen(color: string, w: number, h: number, pos: V3, normal: Axis): this {
     const g = new THREE.PlaneGeometry(w, h);
+    const uv = g.attributes['uv'] as THREE.BufferAttribute;
   }
 }
