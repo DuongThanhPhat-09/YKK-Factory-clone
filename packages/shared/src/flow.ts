@@ -494,3 +494,15 @@ export interface LogisticsLive {
   /** Congestion is the share of vehicles held up there lately, 0..1. */
   floors: { floorId: string; moving: number; waiting: number; congestion: number }[];
 }
+
+export interface LiftLive {
+  buildingId: BuildingId;
+  /** Height of the platform in the scene. */
+  y: number;
+  vehicleId: string | null;
+  phase: LiftPhase;
+  /** Vehicles that wait for it. */
+  queue: number;
+  /** Share of the time it was in use lately, 0..1. */
+  use: number;
+}
