@@ -203,6 +203,7 @@ export function storeyParts(b: BuildingDef, level: number): Part[] {
         0.16,
         s * (hw + 0.02),
       );
+    run(k, 'paint', '#858d94', 'x', hw, gapsOf(b, level, 'north', 0.05), 0.55, 1.1, 0.16, -hd - 0.02);
     k.box('paint', '#858d94', [w, 1.1, 0.16], [0, 0.55, -hd - 0.02]);
 
     DOCKS[b.id]!.forEach((x, n) => {
