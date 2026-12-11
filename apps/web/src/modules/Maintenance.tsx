@@ -158,5 +158,9 @@ export default function Maintenance() {
           () => api('/maintenance', { method: 'POST', body: { machineId, ...body } }),
           'Task created',
         );
+    if (ok) {
+      setForm(null);
+      await reload();
+    }
   };
 }
