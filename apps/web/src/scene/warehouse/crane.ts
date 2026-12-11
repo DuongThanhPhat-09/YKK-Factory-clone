@@ -141,5 +141,6 @@ export class CraneClock {
     if (this.move) return;
     // Nothing under way: it stands where the last movement ended.
     this.move = moveNumber(live, n - 1);
+    this.p = 1;
   }
 }
