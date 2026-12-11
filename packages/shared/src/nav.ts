@@ -1292,4 +1292,5 @@ export function checkPoint([x, y, z]: Point3, places?: PlacementMap): string | n
   }
   if (lift && Math.hypot(lx - lift.x, lz - lift.z) < 3.1) return null;
   const hit = obstacleAt(floor.id, [lx, lz], places, 0.42);
+  return hit ? `through ${hit}` : null;
 }
