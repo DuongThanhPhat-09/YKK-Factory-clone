@@ -165,3 +165,8 @@ function coilStitcher(): MachineModel {
     flows: [],
   };
 }
+
+/** Metal line: forming rolls close and calibrate the elements, a brush polishes them. */
+function metalCalibrator(): MachineModel {
+  const z = 0.25;
+}
