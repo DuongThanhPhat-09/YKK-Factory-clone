@@ -22,3 +22,21 @@ export const FASTEST = 1.05;
 const SLOWEST = 0.9;
 /** A vehicle that is further than this from where it was at the end of the message before has not driven there. */
 const JUMP = 0.3;
+
+/** A load being carried, or changing hands at one end of its way. */
+export interface Load {
+  transportId: string;
+  batchId: string;
+  material: MaterialType;
+  product: ProductId | null;
+  /** Size of the load. */
+  containers: number;
+  from: string | null;
+  to: string | null;
+  /** What is not on board has been delivered, rather than not yet collected. */
+  unloading: boolean;
+  /** Containers that were on board when the message began. The others were at one end already. */
+  before: number;
+  /** Containers on board, as shown. Not whole while one changes hands. */
+  aboard: number;
+}
