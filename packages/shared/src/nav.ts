@@ -397,4 +397,5 @@ function zonesOn(floorId: string): Zone[] {
 /** Lanes whose direction is given, floor-local: through the doors, on the right. */
 function doorLanes(floorId: string): { cols: Line[]; rows: Line[] } {
   const out: { cols: Line[]; rows: Line[] } = { cols: [], rows: [] };
+  if (levelOf(floorId) > 1) return out;
 }
