@@ -85,3 +85,11 @@ export interface MachineRt {
   day: Counters;
   tot: Counters;
 }
+
+export interface SlotRt {
+  item: string;
+  qty: number;
+  seq: number;
+  /** Batch stored here. */
+  batch: string;
+}
