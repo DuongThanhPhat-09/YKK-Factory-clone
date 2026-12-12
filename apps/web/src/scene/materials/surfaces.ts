@@ -9,6 +9,8 @@ export type Surface =
   | 'metal'
   | 'dark'
   | 'fabric'
+  /** Any of the four above, told apart by the `aKind` vertex attribute, so that they are drawn in one call. */
+  | 'solid'
   | 'glass'
   | 'glow'
   /** Building glazing: dark and reflective by day, lit at night. */
@@ -84,18 +86,59 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
   return m;
 }
 
+/** Painted, metallic, rubber and textile surfaces. They differ only in these numbers. */
+const SOLID = {
+  paint: { roughness: 0.46, metalness: 0.08, scale: 1.7, tint: 0.1, wear: 0.26, brushed: false },
+  metal: { roughness: 0.34, metalness: 0.82, scale: 2.6, tint: 0.16, wear: 0.3, brushed: true },
+  dark: { roughness: 0.78, metalness: 0.15, scale: 3, tint: 0.22, wear: 0.2, brushed: false },
+  fabric: { roughness: 0.94, metalness: 0, scale: 9, tint: 0.14, wear: 0, brushed: false },
+} as const;
+type Solid = keyof typeof SOLID;
+const SOLIDS = Object.keys(SOLID) as Solid[];
+/** Value of `aKind` for a surface that can be drawn as part of a solid one, or -1. */
+export const solidKind = (s: Surface): number => SOLIDS.indexOf(s as Solid);
+
 /** Uneven wear: broad changes in tone and sheen, without textures. */
-const worn = (key: string, scale: number, tint: number, rough: number, brushed = false): Patch => ({
-  key,
-  color: `
+const worn = (kind: Solid): Patch => {
+  const { scale, tint, wear, brushed } = SOLID[kind];
+  return {
+    key: kind,
+    color: `
     float tn = .5;
     if (uDetail > .5) {
       tn = tNoise(vObj * ${scale.toFixed(2)});
       ${brushed ? 'tn = tn * .55 + tNoise(vObj * vec3(3., 55., 55.)) * .45;' : ''}
     }
     diffuseColor.rgb *= 1. + (tn - .5) * ${tint.toFixed(2)};`,
-  rough: `roughnessFactor = clamp(roughnessFactor + (tn - .5) * ${rough.toFixed(2)}, .06, 1.);`,
-});
+    rough: `roughnessFactor = clamp(roughnessFactor + (tn - .5) * ${wear.toFixed(2)}, .06, 1.);`,
+  };
+};
+const perKind = (f: (k: (typeof SOLID)[Solid]) => number[]) =>
+  SOLIDS.map(
+    (k) =>
+      `vec3(${f(SOLID[k])
+        .map((v) => v.toFixed(2))
+        .join()})`,
+  ).join();
+/** The same as `worn`, for whichever of them the vertex says. */
+const wornAny: Patch = {
+  key: 'solid',
+  vertexHead: 'attribute float aKind; varying float vKind;',
+  vertexBody: 'vKind = aKind;',
+  fragmentHead: `varying float vKind;
+    const vec3 WEAR[4] = vec3[4](${perKind((k) => [k.scale, k.tint, k.wear])});
+    const vec3 BASE[4] = vec3[4](${perKind((k) => [k.roughness, k.metalness, k.brushed ? 1 : 0])});`,
+  color: `
+    int kind = int(vKind + .5);
+    vec3 wear = WEAR[kind];
+    float tn = .5;
+    if (uDetail > .5) {
+      tn = tNoise(vObj * wear.x);
+      if (BASE[kind].z > .5) tn = tn * .55 + tNoise(vObj * vec3(3., 55., 55.)) * .45;
+    }
+    diffuseColor.rgb *= 1. + (tn - .5) * wear.y;`,
+  rough: `roughnessFactor = clamp(BASE[kind].x + (tn - .5) * wear.z, .06, 1.); metalnessFactor = BASE[kind].y;`,
+};
 
 const std = (o: THREE.MeshStandardMaterialParameters) =>
   new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
@@ -120,11 +163,15 @@ const TEETH = `
   float tooth = lane * mix(.75, step(.42, fract(vWeb.x / .05)), clamp(1.4 - fw * 2.5 / .05, 0., 1.));
   diffuseColor.rgb *= 1. - .22 * ${band(0.4, 0, 0.06)} * (1. - lane);`;
 
+const solid = (k: Solid) =>
+  patch(std({ roughness: SOLID[k].roughness, metalness: SOLID[k].metalness }), worn(k));
+
 export const MATERIALS: Record<Surface, THREE.Material> = {
-  paint: patch(std({ roughness: 0.46, metalness: 0.08 }), worn('paint', 1.7, 0.1, 0.26)),
-  metal: patch(std({ roughness: 0.34, metalness: 0.82 }), worn('metal', 2.6, 0.16, 0.3, true)),
-  dark: patch(std({ roughness: 0.78, metalness: 0.15 }), worn('dark', 3, 0.22, 0.2)),
-  fabric: patch(std({ roughness: 0.94, metalness: 0 }), worn('fabric', 9, 0.14, 0)),
+  paint: solid('paint'),
+  metal: solid('metal'),
+  dark: solid('dark'),
+  fabric: solid('fabric'),
+  solid: patch(std({}), wornAny),
   glass: std({ roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false }),
   glow: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
   window: patch(std({ roughness: 0.1, metalness: 0.55 }), {

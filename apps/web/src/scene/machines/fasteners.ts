@@ -152,7 +152,7 @@ function coilStitcher(): MachineModel {
       }
       b.box('glass', '#b9dfee', [2.4, 0.42, 0.012], [-0.1, 1.3, 0.78]);
       b.box('metal', STEEL, [2.46, 0.03, 0.03], [-0.1, 1.52, 0.78]);
-      b.pendant(1.55, 0.85, 2.0, 0.35, 0.3);
+      b.panel(0.45, 1.22, 0.05);
     }),
     moving: [
       reels(z, LINE.coil.tape, 0.5),
@@ -216,7 +216,7 @@ function metalCalibrator(): MachineModel {
       b.motor(-0.65, 1.28, -0.75, 'x', 1.0);
       b.body(PAINT.yellow, [0.12, 0.7, 0.4], [-0.1, 1.35, -0.6], 0.04);
       b.hazard([1.2, 0.08, 0.02], [-0.65, 0.92, 1.03]);
-      b.pendant(1.55, 0.85, 2.0, 0.35, 0.3);
+      b.panel(0.45, 1.22, 0.05);
     }),
     moving: [
       reels(z, LINE.metal.tape, 0.44),
@@ -268,7 +268,7 @@ function vislonTrimmer(): MachineModel {
       b.box('metal', STEEL, [0.4, 0.03, 0.75], [-0.35, 0.9, 1.05], [0.5, 0, 0]);
       b.body('#2c6e57', [0.6, 0.5, 0.36], [-0.35, 0.28, 1.2], 0.03);
       b.guard(2.6, 0.9, 1.2, [-0.2, 0, z], 1.05);
-      b.pendant(1.55, 0.85, 2.0, 0.35, 0.3);
+      b.panel(0.45, 1.22, 0.05);
     }),
     moving: [
       reels(z, LINE.vislon.tape, 0.5),
@@ -391,7 +391,7 @@ export function coilFormer(): MachineModel {
       // cooling fans along the mandrels
       for (const x of [0.1, 0.7]) b.body('#39424d', [0.42, 0.12, 1.4], [x, 1.1, 0], 0.03, 'dark');
       b.guard(2.1, 0.75, 1.7, [0.3, 0, 0], 1.06);
-      b.pendant(1.6, 0.9, 2.0, 0.05, 0.3);
+      b.panel(0.2, 1.32, 0.05);
       // a flange-mounted servo drives each mandrel from the back of the head
       for (const z of lines) {
         b.box('metal', '#59636f', [0.03, 0.26, 0.26], [-1.745, y, z]);
@@ -686,7 +686,7 @@ export function pelletFeeder(): MachineModel {
       ] as const)
         b.body('#e9edf0', [0.7, 0.2, 0.5], [x, y + 0.02, z], 0.08, 'fabric');
       b.ladder([-0.4, 0.08, 1.05], 3.4, 0.4);
-      b.panel(1.35, 1.3, 0);
+      b.panel(-0.45, 1.4, 0);
     }),
     moving: [
       moving([0, 1.15, 0], { kind: 'spin', axis: 'y', speed: 3 }, (b) => {

@@ -1,5 +1,7 @@
 import { Builder, type Part, type V3 } from '../kit';
 import type { Key } from './motion';
+import type { PhaseWindow } from './phases';
+import type { Gate } from './quality';
 
 /**
  * Motion of a part around or along its pivot. Spinning and swinging parts run while the machine runs; frequencies are
@@ -33,6 +35,8 @@ export interface KeyedMotion {
   keys: Keyframe[];
   /** Machine cycles the whole sequence takes; one unless given. */
   period?: number;
+  /** The part hangs on the end of an arm: it goes round with it, and turns itself by `ratio` of its angle. */
+  arm?: { to: V3; ratio: number };
 }
 /**
  * Rotation that only happens while the cycle is between `from` and `to`, `turns` full turns each cycle, starting
@@ -68,8 +72,12 @@ export interface MovingPart {
   stagger: number;
   /** Relative speed difference between copies, so that rows of spools do not turn in unison. */
   jitter: number;
-  /** Material, rather than machinery: only there while the machine has a job to work on. */
+  /** Material, rather than machinery. It stays in the machine between jobs, like in a real one. */
   material?: boolean;
+  /** Only for accepted, or only for rejected goods. Material that is not meant is absent; a mechanism stays at rest. */
+  gate?: Gate;
+  /** Takes the colour of the batch: that of the present job in the second half of the cycle, the last one's before. */
+  tint?: boolean;
 }
 
 /** Items travelling along a polyline. */
@@ -81,12 +89,19 @@ export interface Flow {
   speed: number;
   /** Moves one place per machine cycle instead. */
   stepped?: boolean;
+  /**
+   * Marks on rejected goods: one place per place of the reject station (see `MachineModel.slot`), drawn only where
+   * something was rejected, from `from` metres along the path on, and turned along it.
+   */
+  marks?: { from: number };
 }
 
 /** Where material enters or leaves a machine, in its own frame, and which way it moves there. */
 export interface Port {
   at: V3;
   dir: V3;
+  /** Only to be seen from behind the machine. */
+  back?: boolean;
 }
 /** Where material comes in, where it is worked on, and where it goes out. */
 export interface Ports {
@@ -111,6 +126,12 @@ export interface MachineModel {
   belt?: number;
   /** Share of the cycle in which stepped material, webs and belts move, if not that of a press. */
   feed?: [number, number];
+  /** Inspects: what the server rejects is picked out. See quality.ts. */
+  rejects?: boolean;
+  /** Machine seconds per place of the reject station, for machines that run continuously; else a machine cycle. */
+  slot?: number;
+  /** What the machine does when, as shares of the job or of the machine cycle. */
+  phases?: PhaseWindow[];
   /** Vertical indicator showing batch progress, if the machine has one. `pos` is its bottom. */
   progress?: { pos: V3; height: number };
   ports?: Ports;
@@ -141,20 +162,37 @@ export const build = (f: (b: Builder) => unknown): Part[] => {
   f(b);
   return b.build();
 };
-const loose = (f: (b: Builder) => unknown): Part[] => {
+export const loose = (f: (b: Builder) => unknown): Part[] => {
   const b = new Builder();
   f(b);
   return b.build();
 };
 
+interface PartOptions {
+  stagger?: number;
+  jitter?: number;
+  material?: boolean;
+  gate?: Gate;
+  tint?: boolean;
+}
+
 export function moving(
   at: V3 | V3[],
   motion: Motion,
   f: (b: Builder) => unknown,
-  { stagger = 0, jitter = 0, material = false } = {},
+  { stagger = 0, jitter = 0, material = false, gate, tint = false }: PartOptions = {},
 ): MovingPart {
   const pivots = (Array.isArray(at[0]) ? at : [at]) as V3[];
-  return { at: pivots, motion, parts: loose(f), stagger, jitter, ...(material ? { material } : {}) };
+  return {
+    at: pivots,
+    motion,
+    parts: loose(f),
+    stagger,
+    jitter,
+    ...(material ? { material } : {}),
+    ...(gate ? { gate } : {}),
+    ...(tint ? { tint } : {}),
+  };
 }
 
 /** A part that goes through the same poses in every cycle. See `Keyframe`. */
@@ -163,8 +201,9 @@ export const keyed = (
   axis: 'x' | 'y' | 'z',
   keys: Keyframe[],
   f: (b: Builder) => unknown,
-  { period, ...opts }: { material?: boolean; period?: number } = {},
-): MovingPart => moving(at, { kind: 'keys', axis, keys, ...(period ? { period } : {}) }, f, opts);
+  { period, arm, ...opts }: PartOptions & Pick<KeyedMotion, 'period' | 'arm'> = {},
+): MovingPart =>
+  moving(at, { kind: 'keys', axis, keys, ...(period ? { period } : {}), ...(arm ? { arm } : {}) }, f, opts);
 
 /** A shaft that only turns between `from` and `to` in each cycle. See `TurnMotion`. */
 export const turning = (
@@ -176,6 +215,10 @@ export const turning = (
 ): MovingPart => moving(at, { kind: 'turn', axis, turns, from, to }, f);
 
 export const port = (at: V3, dir: V3): Port => ({ at, dir });
+
+/** Length of a polyline. */
+export const lengthOf = (path: readonly V3[]): number =>
+  path.slice(1).reduce((sum, p, i) => sum + Math.hypot(...p.map((v, k) => v - path[i]![k]!)), 0);
 
 export const flow = (path: V3[], count: number, speed: number, f: (b: Builder) => unknown): Flow => ({
   path,

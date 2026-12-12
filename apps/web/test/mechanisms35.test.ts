@@ -128,7 +128,8 @@ describe('surface line: the hoist', () => {
     for (let i = 1; i <= 4000; i++) {
       const [a, b] = [pose(hook, (i - 1) / 4000).at, pose(hook, i / 4000).at];
       const [x0, y0] = a;
-      if (Math.abs(b[0] - x0) > 1e-9) expect(y0).toBeCloseTo(rise, 9);
+      // (the step in which it arrives is partly travel, partly the start of the way down)
+      if (Math.abs(b[0] - x0) > 1e-9) expect(y0).toBeGreaterThan(rise - 0.002);
     }
   });
 
@@ -140,24 +141,23 @@ describe('surface line: the hoist', () => {
     }
   });
 
-  it('moves every carrier on by one place in a round, the last one out', () => {
+  it('moves every carrier on by one place in a round, and brings the last one back to the first', () => {
     carriers.forEach((keys, i) => {
       expect(pose(keys, 0).at).toEqual([PLACES[i], 0, 0]);
-      expect(pose(keys, 1).at).toEqual([PLACES[i + 1], 0, 0]);
+      expect(pose(keys, 1).at).toEqual([PLACES[(i + 1) % 4], 0, 0]);
       // Six-sided: it stands the way the next one does when it takes over.
       const sixths = pose(keys, 1).angle / (Math.PI / 3);
       expect(Math.abs(sixths - Math.round(sixths))).toBeLessThan(1e-9);
     });
   });
 
-  it('carriers turn in the tanks only', () => {
+  it('carriers turn only while they stand in their place', () => {
     for (const keys of carriers)
       for (let i = 1; i <= 2000; i++) {
         const [a, b] = [pose(keys, (i - 1) / 2000), pose(keys, i / 2000)];
         if (Math.abs(b.angle - a.angle) < 1e-9) continue;
         expect(a.at[1]).toBeLessThan(1e-9);
-        const place = PLACES.findIndex((x) => Math.abs(x - a.at[0]) < 1e-6);
-        expect([1, 2, 3]).toContain(place);
+        expect(PLACES.some((x) => Math.abs(x - a.at[0]) < 1e-6)).toBe(true);
       }
   });
 
@@ -273,8 +273,13 @@ describe('slider inspection', () => {
 describe('sorting', () => {
   for (const variant of ['SLD', 'PCK']) {
     const model = modelOf('sorter', variant);
-    const [pusher] = keyedParts(model).filter((k) => !k.material);
-    const [dropped, riding, pushed] = keyedParts(model).filter((k) => k.material);
+    // Bags are inspected as well: some of the places then depend on what was rejected. All of them are looked at here.
+    const pushers = keyedParts(model).filter((k) => !k.material && !k.gate?.bad);
+    const goods = keyedParts(model).filter((k) => k.material);
+    const dropped = goods.find((k) => at(k, 0).at[1] > 0.1)!;
+    const pushed = goods.filter((k) => !at(k, 1).show && !k.gate?.bad);
+    const riding = goods.filter((k) => k !== dropped && at(k, 1).show);
+    const [pusher] = pushers;
 
     it(`${variant}: pushers are only out while the belt stands still`, () => {
       for (const p of PHASES)
@@ -285,8 +290,8 @@ describe('sorting', () => {
     });
 
     it(`${variant}: every item stops in front of a pusher, or where the next cycle picks it up`, () => {
-      const stops = [...riding!.at, ...pushed!.at].map((v) => v[0]);
-      for (const part of [dropped!, riding!])
+      const stops = [...riding, ...pushed].flatMap((k) => k.at).map((v) => v[0]);
+      for (const part of [dropped, ...riding])
         for (const p of part.at) {
           const x = p[0] + at(part, 1).at[0];
           expect(
@@ -295,19 +300,21 @@ describe('sorting', () => {
           ).toBe(true);
         }
       // As many go in as go out.
-      expect(dropped!.at).toHaveLength(pushed!.at.length);
-      pushed!.at.forEach((v, i) => expect(v[0]).toBeCloseTo(SORT.bins[i]!, 9));
+      const places = pushed.flatMap((k) => k.at);
+      expect(dropped.at).toHaveLength(places.length);
+      places.forEach((v, i) => expect(v[0]).toBeCloseTo(SORT.bins[i]!, 9));
+      expect(pushers.flatMap((k) => k.at)).toHaveLength(places.length);
       expect(model.belt).toBe(SORT.step);
     });
 
     it(`${variant}: an item is pushed off by the pusher, and disappears only inside the bin`, () => {
       for (const p of PHASES.filter((p) => p <= SORT.push[1]))
-        expect(at(pushed!, p).at[2]).toBeCloseTo(at(pusher!, p).at[2], 9);
-      const last = PHASES.filter((p) => at(pushed!, p).show).at(-1)!;
-      const end = at(pushed!, last);
-      // Below the rim (0.67 m) and past the front wall of the bin.
-      expect(pushed!.at[0]![1] + end.at[1]).toBeLessThan(0.55);
-      expect(pushed!.at[0]![2] + end.at[2]).toBeGreaterThan(0.6);
+        expect(at(pushed[0]!, p).at[2]).toBeCloseTo(at(pusher!, p).at[2], 9);
+      const last = PHASES.filter((p) => at(pushed[0]!, p).show).at(-1)!;
+      const end = at(pushed[0]!, last);
+      // Below the rim (0.57 m) and past the front wall of the bin.
+      expect(pushed[0]!.at[0]![1] + end.at[1]).toBeLessThan(0.55);
+      expect(pushed[0]!.at[0]![2] + end.at[2]).toBeGreaterThan(0.6);
     });
   }
 });
@@ -344,9 +351,7 @@ describe('finishing and labelling', () => {
 describe('ports of the upgraded machines', () => {
   it('every machine that makes or moves goods says where they come in and go out', () => {
     const own = kinds.filter((d) => modelOf(d.type, variantOf(d)).ports);
-    const without = kinds.filter((d) => !own.includes(d)).map((d) => d.type);
-    // Weaving, unchanged since V3.4, uses the default.
-    expect(new Set(without)).toEqual(new Set(['loom', 'yarnCreel', 'tapeCollector']));
+    expect(own).toHaveLength(kinds.length);
     for (const d of own) expect(portsOf(modelOf(d.type, variantOf(d))).process).toHaveLength(3);
   });
 });

@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import type { Part } from '../kit';
+import { inOneDraw } from '../materials/solid';
+import { solidKind } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
 
 /**
@@ -47,7 +49,7 @@ const MATERIALS = {
 
 export function Outline({ parts, kind }: { parts: Part[]; kind: keyof typeof MATERIALS }) {
   const solid = useMemo(
-    () => parts.filter((p) => p.surface === 'paint' || p.surface === 'metal' || p.surface === 'dark'),
+    () => inOneDraw(parts).filter((p) => p.surface === 'solid' || solidKind(p.surface) >= 0),
     [parts],
   );
   return (

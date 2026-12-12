@@ -23,74 +23,107 @@ import {
  */
 const SHELL = '#c9d1d8';
 const GREIGE = '#e6dfcc';
-const DYED = '#b8517f';
 
 /**
- * Batch dyeing vessel with a transfer trolley: it lifts a beam of woven tape off the incoming stand and carries it
- * onto the vessel axis, the beam is pushed in along the rails, the lid closes, the liquor is circulated, the lid
- * opens, the dyed beam comes back out onto the trolley, and the trolley sets it down on the outgoing stand and runs
- * back empty. Every step is a share of the job the server reports, so the machine stops wherever the job stops.
+ * Batch dyeing vessel with its beam handling. A beam of woven tape waits in the beam store, behind a shutter. The
+ * trolley lifts it off and carries it onto the vessel axis; a shuttle under the beam takes it in along the rails and
+ * comes back; the lid closes, the liquor is circulated, the lid opens. The shuttle brings the dyed beam out, the
+ * trolley sets it down on the rack and runs back to the store empty. The dyed beam stays on the rack while the next
+ * one is fetched, then rolls on and is lowered into the wet-beam box, whose flaps shut over it. So a beam never appears
+ * or disappears in view: it comes out of the store and ends in the box. Every step is a share of the job the server
+ * reports, so the machine stops wherever the job stops.
  */
 export const DYE = {
   /** Vessel axis. */
   y: 1.7,
-  z: -0.35,
-  r: 0.92,
+  z: -0.2,
+  r: 0.78,
   /** Shell from the dished end to the door flange. */
   back: -2.0,
   front: 0.5,
-  /** Beam: wound radius, length, and its middle inside the vessel and on the loading table. */
-  beam: 0.45,
+  /** Beam: wound radius, radius of the end plates, length, and its middle inside the vessel and at the lanes. */
+  beam: 0.36,
+  plate: 0.4,
   length: 1.5,
   inside: -0.8,
   outside: 1.55,
-  /** Lanes of the loading area, across: incoming, vessel axis, outgoing. */
-  lanes: [-1.45, -0.35, 0.75] as const,
+  /** Axle stubs: radius and distance from the middle of the beam. They lie in the stands and roll on the rack. */
+  stub: 0.16,
+  ends: 0.87,
+  /** Lanes across: beam store, vessel axis, rack. */
+  lanes: [-1.56, -0.2, 0.64] as const,
+  /** Wet-beam box: its middle across, and the height of a beam in it. */
+  box: 1.57,
+  boxY: 0.5,
   /** Trolley: how far it lifts a beam off its stand, and how far it drops to run back under one. */
-  lift: 0.06,
+  lift: 0.09,
   under: -0.22,
   /** Lid hinge and how far it opens, in radians. */
-  hinge: [0.66, 2.74] as [number, number],
+  hinge: [0.66, 2.6] as [number, number],
   open: 1.75,
-  /** Shares of the job: beam in, lid shut, liquor circulating, lid open, beam out, trolley back. */
+  /** Shares of the job. Those up to `shut` load the machine, those from `lift` unload it. */
   at: {
-    cross: [0.02, 0.06],
-    push: [0.07, 0.13],
-    shut: [0.13, 0.17],
-    run: [0.18, 0.72],
-    lift: [0.73, 0.77],
-    pull: [0.77, 0.83],
-    out: [0.845, 0.89],
-    back: [0.915, 0.995],
+    /** The dyed beam of the job before: rolls off the rack, is lowered, flaps shut; the empty lift comes back up. */
+    roll: [0.02, 0.11],
+    lower: [0.12, 0.185],
+    cover: [0.19, 0.235],
+    rise: [0.32, 0.42],
+    /** The next beam: shutter, onto the axis, in, shuttle out, lid shut. */
+    door: [0, 0.042],
+    cross: [0.055, 0.12],
+    push: [0.135, 0.195],
+    clear: [0.2, 0.25],
+    shut: [0.255, 0.305],
+    run: [0.31, 0.61],
+    /** Lid open, shuttle in, beam out, onto the rack, trolley back into the store. */
+    lift: [0.615, 0.67],
+    reach: [0.672, 0.732],
+    pull: [0.745, 0.805],
+    out: [0.82, 0.87],
+    back: [0.9, 0.952],
   },
+  /** Both changes happen out of sight: the box is shut, and so is the vessel. */
+  swap: [0.5, 0.52],
 } as const;
 
 /** Wound beam of tape on its perforated core, with axle stubs, drawn around its middle. */
 function beam(b: Builder, color: string): void {
-  const { beam: r, length: l } = DYE;
+  const { beam: r, plate, length: l, stub } = DYE;
   b.cyl('fabric', color, r, l, [0, 0, 0], 'x', 30);
   for (const s of [-1, 1]) {
-    b.cyl('metal', '#aab4bf', r + 0.04, 0.03, [(s * (l + 0.03)) / 2, 0, 0], 'x', 30);
-    b.cyl('metal', '#8e99a6', 0.11, 0.18, [s * (l / 2 + 0.1), 0, 0], 'x', 14);
-    b.fine(() => {
-      for (const k of range(4))
-        b.box('dark', '#59636f', [0.012, r * 1.9, 0.05], [(s * (l + 0.07)) / 2, 0, 0], [(k * PI) / 4, 0, 0]);
-    });
+    b.cyl('metal', '#aab4bf', plate, 0.03, [(s * (l + 0.03)) / 2, 0, 0], 'x', 30);
+    b.cyl('metal', '#8e99a6', stub, 0.16, [s * (l / 2 + 0.09), 0, 0], 'x', 18);
+    // spokes, so that it is seen to roll
+    for (const k of range(3))
+      b.box(
+        'dark',
+        '#59636f',
+        [0.014, plate * 1.9, 0.05],
+        [(s * (l + 0.07)) / 2, 0, 0],
+        [(k * PI) / 3, 0, 0],
+      );
   }
 }
 
 export function dyeing(): MachineModel {
-  const { y, z, r, back, front, lanes, hinge } = DYE;
+  const { y, z, r, back, front, lanes, hinge, plate, stub, ends, box, boxY } = DYE;
   const mid = (back + front) / 2;
   const len = front - back;
   const t = DYE.at;
   const dx = DYE.outside - DYE.inside;
-  /** Flange of the beam, and the top of rails at `railZ` either side of the axis that carry it. */
-  const flange = DYE.beam + 0.04;
-  const railZ = 0.28;
-  const rail = y - Math.sqrt(flange * flange - railZ * railZ);
+  /** Top of rails at `railZ` either side of the axis that carry the beam by its end plates. */
+  const railZ = 0.24;
+  const rail = y - Math.sqrt(plate * plate - railZ * railZ);
   /** Stands hold the beam by its axle stubs, at either end of the trolley. */
-  const stands = [DYE.outside - 0.87, DYE.outside + 0.87];
+  const stands = [DYE.outside - ends, DYE.outside + ends];
+  /** The beam store behind the loading area: from, to across, and its roof. Its shutter has two leaves. */
+  const store = { z0: -2.06, z1: -1.07, x0: 0.6, x1: 2.5, top: 2.3, sill: 0.72 };
+  const leaf = (store.top - 0.1 - store.sill) / 2;
+  /** The wet-beam box in front of the rack. */
+  const bin = { z0: 1.1, z1: 2.04, top: 0.92 };
+  const flaps = [0.36, bin.z1 - bin.z0 - 0.36];
+  const drop = boxY - y;
+  const roll = (box - lanes[2]) / stub;
   /** Deck the trolley runs on. */
   const deck = 0.62;
   /** Addition tank: x, z, radius, height. */
@@ -104,11 +137,26 @@ export function dyeing(): MachineModel {
     { t: t.lift[1], angle: DYE.open },
     { t: 1, angle: DYE.open },
   ];
+  /** Head of the trolley: up under the beam, across, level with the rails of the vessel, and the same back. */
+  const head: Keyframe[] = [
+    { t: 0, at: [0, 0, lanes[0] - z] },
+    { t: t.door[1], at: [0, 0, lanes[0] - z] },
+    { t: t.cross[0], at: [0, DYE.lift, lanes[0] - z] },
+    { t: t.cross[1], at: [0, DYE.lift, 0] },
+    { t: t.push[0] - 0.005, at: [0, 0, 0] },
+    { t: t.pull[1], at: [0, 0, 0] },
+    { t: t.out[0], at: [0, DYE.lift, 0] },
+    { t: t.out[1], at: [0, DYE.lift, lanes[2] - z] },
+    { t: t.out[1] + 0.015, at: [0, 0, lanes[2] - z] },
+    { t: t.back[0], at: [0, DYE.under, lanes[2] - z] },
+    { t: t.back[1], at: [0, DYE.under, lanes[0] - z] },
+    { t: 1, at: [0, 0, lanes[0] - z] },
+  ];
   /** Needles: at the stop with the vessel open, up while it runs. */
   const needle = (high: number): Keyframe[] => [
     { t: 0, angle: 2.1 },
     { t: t.run[0], angle: 2.1 },
-    { t: t.run[0] + 0.12, angle: high },
+    { t: t.run[0] + 0.08, angle: high },
     { t: t.run[1] - 0.06, angle: high },
     { t: t.run[1], angle: 2.1 },
     { t: 1, angle: 2.1 },
@@ -118,7 +166,7 @@ export function dyeing(): MachineModel {
     [-1.1, y + 0.42, z + r + 0.16],
   ];
   return {
-    beacon: [2.3, 2.95, 1.55],
+    beacon: [0.5, 2.95, 1.82],
     progress: { pos: [-0.25, 1.05, 1.62], height: 0.95 },
     ports: {
       input: port([DYE.outside, y, lanes[0]], [0, 0, 1]),
@@ -126,8 +174,15 @@ export function dyeing(): MachineModel {
       process: [front + 0.1, y, z],
       output: port([DYE.outside, y, lanes[2]], [0, 0, 1]),
     },
+    phases: [
+      { from: 0, phase: 'MATERIAL_LOADING' },
+      { from: t.push[0], phase: 'MATERIAL_POSITIONING' },
+      { from: t.run[0], phase: 'PROCESSING' },
+      { from: t.lift[0], phase: 'MATERIAL_UNLOADING' },
+      { from: t.back[1], phase: 'CYCLE_COMPLETE' },
+    ],
     fixed: build((b) => {
-      b.box('dark', '#59636f', [5.0, 0.1, 3.9], [0, 0.05, 0]);
+      b.box('dark', '#59636f', [5.1, 0.1, 3.9], [0, 0.05, 0]);
       // ---- saddles
       for (const x of [back + 0.45, front - 0.55]) {
         b.box('paint', PAINT.slate, [0.24, y - r * 0.55, 1.5], [x, 0.1 + (y - r * 0.55) / 2, z]);
@@ -189,13 +244,13 @@ export function dyeing(): MachineModel {
       for (const x of [hx[0] - 0.8, hx[0] + 0.8]) b.flange([x, hx[1], hx[2]], 0.17, 'x');
       for (const x of [hx[0] - 0.55, hx[0] + 0.55])
         b.box('paint', PAINT.slate, [0.12, 0.26, 0.4], [x, 0.18, hx[2]]);
-      b.pump(0.25, 0.45, 1.15, 0.8);
+      b.pump(-0.02, 0.45, 1.15, 0.8);
       b.pipe(
         '#2f74a8',
         0.075,
         [
-          [0.62, 0.45, 1.15],
-          [0.62, 0.45, 0.6],
+          [0.35, 0.45, 1.15],
+          [0.35, 0.45, 0.6],
           [hx[0] + 0.8, 0.45, 0.6],
         ],
         'paint',
@@ -219,8 +274,8 @@ export function dyeing(): MachineModel {
           [mid, y - r - 0.02, z],
           [mid, 0.3, z],
           [mid, 0.3, 1.15],
-          [-0.17, 0.3, 1.15],
-          [-0.17, 0.45, 1.15],
+          [-0.44, 0.3, 1.15],
+          [-0.44, 0.45, 1.15],
         ],
         'paint',
       );
@@ -242,34 +297,70 @@ export function dyeing(): MachineModel {
         [tx + 0.6, 0.75, z + r * 0.75],
         [tx + 0.6, y - 0.4, z + r * 0.75],
       ]);
-      // ---- loading area: a stand for the axle at each end of both lanes, and the track of the trolley between them
+      // ---- stands for the axle at each end of a lane: in the store, and the rack
       for (const zz of [lanes[0], lanes[2]])
         for (const x of stands) {
-          b.box('paint', PAINT.yellow, [0.1, y - 0.2, 0.16], [x, (y - 0.2) / 2 + 0.05, zz]);
-          b.box('paint', PAINT.yellow, [0.26, 0.04, 0.42], [x, 0.12, zz]);
-          // cradle: the axle lies between two cheeks
-          b.box('dark', '#39424d', [0.12, 0.05, 0.3], [x, y - 0.135, zz]);
-          for (const s of [-1, 1]) b.box('dark', '#39424d', [0.12, 0.12, 0.05], [x, y - 0.06, zz + s * 0.14]);
+          b.box('paint', PAINT.yellow, [0.1, y - stub - 0.1, 0.14], [x, (y - stub) / 2 + 0.03, zz]);
+          b.box('paint', PAINT.yellow, [0.2, 0.04, 0.4], [x, 0.12, zz]);
         }
-      const track = lanes[2] - lanes[0] + 0.9;
-      const trackZ = (lanes[0] + lanes[2]) / 2;
-      for (const x of [1.05, 2.05]) {
-        b.box('paint', PAINT.slate, [0.14, 0.14, track], [x, deck - 0.1, trackZ]);
-        b.box('metal', STEEL, [0.05, 0.03, track], [x, deck - 0.015, trackZ]);
-        for (const zz of [-1, 0, 1])
-          b.box(
-            'paint',
-            PAINT.slate,
-            [0.12, deck - 0.25, 0.12],
-            [x, (deck - 0.05) / 2, trackZ + zz * (track / 2 - 0.1)],
-          );
+      for (const x of stands) {
+        // in the store the axle lies between two cheeks
+        b.box('dark', '#39424d', [0.1, 0.05, 0.42], [x, y - stub - 0.025, lanes[0]]);
+        for (const s of [-1, 1])
+          b.box('dark', '#39424d', [0.1, 0.08, 0.05], [x, y - stub + 0.02, lanes[0] + s * 0.19]);
+        // on the rack it rolls forward along a rail, up to the lift of the box
+        b.box('metal', STEEL, [0.1, 0.06, 1.02], [x, y - stub - 0.03, 0.91]);
+        b.box('dark', '#39424d', [0.1, 0.1, 0.05], [x, y - stub + 0.02, 0.43]);
       }
-      b.motor(1.55, deck - 0.12, lanes[2] + 0.5, 'x', 0.5);
-      b.box('dark', '#39424d', [0.06, 0.04, track - 0.1], [1.55, deck - 0.06, trackZ]);
+      // ---- track of the trolley, from the store to the rack
+      const track: [number, number] = [store.z0 + 0.06, lanes[2] + 0.36];
+      const [length, middle] = [track[1] - track[0], (track[0] + track[1]) / 2];
+      for (const x of [1.05, 2.05]) {
+        b.box('paint', PAINT.slate, [0.14, 0.14, length], [x, deck - 0.1, middle]);
+        b.box('metal', STEEL, [0.05, 0.03, length], [x, deck - 0.015, middle]);
+        for (const zz of [track[0] + 0.1, middle, track[1] - 0.1])
+          b.box('paint', PAINT.slate, [0.12, deck - 0.25, 0.12], [x, (deck - 0.05) / 2, zz]);
+      }
+      b.box('dark', '#39424d', [0.06, 0.04, length - 0.1], [1.55, deck - 0.06, middle]);
+      b.fine(() => b.dragChain([2.3, deck - 0.05, -0.4], 1.1, 0.08, 'z', 0.08));
+      // ---- beam store: walls, roof, and the guides of its shutter
+      const depth = store.z1 - store.z0;
+      const width = store.x1 - store.x0;
+      const [sx, sz] = [(store.x0 + store.x1) / 2, (store.z0 + store.z1) / 2];
+      for (const x of [store.x0 - 0.02, store.x1 + 0.02])
+        b.box('paint', PAINT.white, [0.04, store.top - 0.1, depth], [x, store.top / 2 + 0.05, sz]);
+      b.box(
+        'paint',
+        PAINT.white,
+        [width, store.top - 0.1, 0.04],
+        [sx, store.top / 2 + 0.05, store.z0 + 0.02],
+      );
+      b.body(PAINT.blue, [width + 0.12, 0.08, depth + 0.02], [sx, store.top + 0.04, sz], 0.02);
+      b.box('dark', '#10161e', [width - 0.02, 0.02, depth - 0.08], [sx, 0.115, sz]);
+      for (const x of [store.x0, store.x1])
+        b.box(
+          'metal',
+          IRON,
+          [0.04, store.top + leaf + 0.02, 0.09],
+          [x, (store.top + leaf) / 2 + 0.1, store.z1],
+        );
+      b.box('metal', IRON, [width, 0.06, 0.09], [sx, store.top + leaf + 0.08, store.z1]);
       b.fine(() => {
-        for (const zz of [lanes[0], lanes[2]]) b.hazard([1.6, 0.02, 0.12], [DYE.outside, 0.11, zz + 0.62]);
-        b.dragChain([2.42, deck - 0.05, lanes[0] + 0.3], 1.4, 0.08, 'z', 0.08);
+        b.louvre(0.6, 0.3, [sx, 0.35, store.z1 + 0.005]);
+        b.hazard([width - 0.1, 0.08, 0.01], [sx, store.sill - 0.06, store.z1 + 0.01]);
       });
+      // ---- wet-beam box: walls, and at each end the mast of the lift, outside the flaps
+      const bz = (bin.z0 + bin.z1) / 2;
+      const bd = bin.z1 - bin.z0;
+      for (const zz of [bin.z0 + 0.015, bin.z1 - 0.015])
+        b.box('metal', STEEL, [width, bin.top - 0.1, 0.03], [sx, bin.top / 2 + 0.05, zz]);
+      for (const x of [store.x0 + 0.015, store.x1 - 0.015])
+        b.box('metal', STEEL, [0.03, bin.top - 0.1, bd], [x, bin.top / 2 + 0.05, bz]);
+      b.box('dark', '#161a20', [width - 0.04, 0.02, bd - 0.04], [sx, 0.115, bz]);
+      b.box('paint', PAINT.teal, [width + 0.01, 0.08, 0.01], [sx, bin.top - 0.08, bin.z1 + 0.003]);
+      b.fine(() => b.plate([sx, 0.55, bin.z1 + 0.004], 0.4));
+      for (const s of [-1, 1])
+        b.box('metal', IRON, [0.05, y - 0.2, 0.12], [sx + s * 0.965, (y - 0.2) / 2 + 0.1, bin.z1 - 0.12]);
       // ---- operator side: control cabinet and screen
       b.cabinet(-0.75, 1.65, 0.85, 1.85, 0.5);
       b.screenUnit([0.15, 1.45, 1.75], 0);
@@ -320,6 +411,7 @@ export function dyeing(): MachineModel {
           { t: t.out[1], at: [0, 0, lanes[2] - z] },
           { t: t.back[0], at: [0, 0, lanes[2] - z] },
           { t: t.back[1], at: [0, 0, lanes[0] - z] },
+          { t: 1, at: [0, 0, lanes[0] - z] },
         ],
         (b) => {
           b.box('paint', PAINT.orange, [1.36, 0.1, 0.62], [0, 0.11, 0]);
@@ -330,67 +422,145 @@ export function dyeing(): MachineModel {
         },
       ),
       // ...and its head, with rails level with those in the vessel, goes up and down on two cylinders
+      keyed([DYE.outside, rail, z], 'x', head, (b) => {
+        for (const s of [-1, 1]) b.box('metal', STEEL, [1.6, 0.06, 0.06], [0, -0.03, s * railZ]);
+        for (const x of [-0.45, 0.45]) {
+          b.box('paint', PAINT.orange, [0.1, 0.08, 0.62], [x, -0.2, 0]);
+          for (const s of [-1, 1]) b.box('paint', PAINT.orange, [0.1, 0.12, 0.05], [x, -0.11, s * railZ]);
+          b.cyl('metal', CHROME, 0.05, 0.4, [x, -0.42, 0], 'y', 14);
+        }
+      }),
+      // shuttle that runs on those rails, under the beam: takes it in, comes back, and fetches it again
       keyed(
         [DYE.outside, rail, z],
         'x',
         [
-          { t: 0, at: [0, 0, lanes[0] - z] },
-          { t: t.cross[0], at: [0, DYE.lift, lanes[0] - z] },
-          { t: t.cross[1], at: [0, DYE.lift, 0] },
-          { t: t.push[0], at: [0, 0, 0] },
-          { t: t.pull[1], at: [0, 0, 0] },
-          { t: t.out[0], at: [0, DYE.lift, 0] },
-          { t: t.out[1], at: [0, DYE.lift, lanes[2] - z] },
-          { t: t.back[0] - 0.015, at: [0, 0, lanes[2] - z] },
-          { t: t.back[0], at: [0, DYE.under, lanes[2] - z] },
-          { t: t.back[1], at: [0, DYE.under, lanes[0] - z] },
-          { t: 1, at: [0, 0, lanes[0] - z] },
+          ...head.filter((k) => k.t < t.push[0]),
+          { t: t.push[0] },
+          { t: t.push[1], at: [-dx, 0, 0] },
+          { t: t.clear[0], at: [-dx, 0, 0] },
+          { t: t.clear[1] },
+          { t: t.reach[0] },
+          { t: t.reach[1], at: [-dx, 0, 0] },
+          { t: t.pull[0], at: [-dx, 0, 0] },
+          { t: t.pull[1] },
+          ...head.filter((k) => k.t > t.pull[1]),
         ],
         (b) => {
-          for (const s of [-1, 1]) b.box('metal', STEEL, [1.6, 0.06, 0.06], [0, -0.03, s * railZ]);
-          for (const x of [-0.45, 0.45]) {
-            b.box('paint', PAINT.orange, [0.1, 0.08, 0.62], [x, -0.1, 0]);
-            b.cyl('metal', CHROME, 0.05, 0.46, [x, -0.36, 0], 'y', 14);
+          b.body(PAINT.yellow, [0.9, 0.07, 0.3], [0, -0.095, 0], 0.015);
+          for (const x of [-0.36, 0.36]) {
+            b.box('dark', DARK, [0.14, 0.025, 0.2], [x, -0.05, 0]);
+            for (const s of [-1, 1]) b.cyl('dark', DARK, 0.04, 0.05, [x, -0.1, s * 0.18], 'z', 12);
           }
-          // pusher that takes the beam in and out
-          b.body(PAINT.slate, [0.16, 0.12, 0.2], [0.72, -0.08, 0], 0.02);
         },
       ),
-      // the beam of woven tape: across onto the axis, in, and left inside for the run
+      // shutter of the store: the upper leaf goes up its own height, the lower one twice that
+      ...[1, 2].map((n) =>
+        keyed(
+          [DYE.outside, store.sill + leaf * (2.5 - n), store.z1 + (n === 1 ? -0.015 : 0.015)],
+          'x',
+          [
+            { t: 0 },
+            { t: t.door[1], at: [0, leaf * n, 0] },
+            { t: 0.1, at: [0, leaf * n, 0] },
+            { t: 0.15 },
+            { t: 0.84 },
+            { t: t.out[1] + 0.02, at: [0, leaf * n, 0] },
+            { t: t.back[1] + 0.002, at: [0, leaf * n, 0] },
+            { t: 1 },
+          ],
+          (b) => {
+            b.box('paint', '#c9d1d8', [store.x1 - store.x0 - 0.05, leaf, 0.02], [0, 0, 0]);
+            b.fine(() =>
+              range(5).forEach((i) =>
+                b.box('dark', '#8a95a1', [store.x1 - store.x0 - 0.06, 0.012, 0.024], [0, (i - 2) * 0.14, 0]),
+              ),
+            );
+          },
+        ),
+      ),
+      // a beam of woven tape: out of the store, across onto the axis, in, and left inside for the run
       keyed(
         [DYE.inside, y, z],
         'x',
         [
           { t: 0, at: [dx, 0, lanes[0] - z] },
+          { t: t.door[1], at: [dx, 0, lanes[0] - z] },
           { t: t.cross[0], at: [dx, DYE.lift, lanes[0] - z] },
           { t: t.cross[1], at: [dx, DYE.lift, 0] },
+          { t: t.push[0] - 0.005, at: [dx, 0, 0] },
           { t: t.push[0], at: [dx, 0, 0] },
           { t: t.push[1], at: [0, 0, 0] },
-          { t: 0.5, at: [0, 0, 0], show: false },
+          { t: DYE.swap[1], at: [0, 0, 0], show: false },
           { t: 1, show: false },
         ],
         (b) => beam(b, GREIGE),
         { material: true },
       ),
-      // the same beam dyed: out, and across to the outgoing lane
+      // the dyed beam of the job before leaves the rack; then, from inside the vessel, the one of this job takes its place
       keyed(
         [DYE.inside, y, z],
         'x',
         [
-          { t: 0, show: false },
-          { t: 0.5, at: [0, 0, 0] },
+          { t: 0, at: [dx, 0, lanes[2] - z] },
+          { t: t.roll[0], at: [dx, 0, lanes[2] - z] },
+          { t: t.roll[1], at: [dx, 0, box - z], angle: roll },
+          { t: t.lower[0], at: [dx, 0, box - z], angle: roll },
+          { t: t.lower[1], at: [dx, drop, box - z], angle: roll },
+          { t: DYE.swap[0], at: [dx, drop, box - z], angle: roll, show: false },
+          { t: DYE.swap[1], at: [0, 0, 0] },
           { t: t.pull[0], at: [0, 0, 0] },
           { t: t.pull[1], at: [dx, 0, 0] },
           { t: t.out[0], at: [dx, DYE.lift, 0] },
           { t: t.out[1], at: [dx, DYE.lift, lanes[2] - z] },
-          { t: t.back[0] - 0.015, at: [dx, 0, lanes[2] - z] },
+          { t: t.out[1] + 0.015, at: [dx, 0, lanes[2] - z] },
           { t: 1, at: [dx, 0, lanes[2] - z] },
         ],
-        (b) => beam(b, DYED),
-        { material: true },
+        (b) => beam(b, '#ffffff'),
+        { material: true, tint: true },
+      ),
+      // lift of the box: two short rails on masts, level with the rack until the beam has rolled onto them
+      keyed(
+        [DYE.outside, y - stub, box],
+        'x',
+        [
+          { t: 0 },
+          { t: t.lower[0] },
+          { t: t.lower[1], at: [0, drop, 0] },
+          { t: t.rise[0], at: [0, drop, 0] },
+          { t: t.rise[1] },
+          { t: 1 },
+        ],
+        (b) => {
+          for (const s of [-1, 1]) {
+            b.box('metal', STEEL, [0.1, 0.06, 0.38], [s * ends, -0.03, 0.04]);
+            b.box('dark', '#39424d', [0.1, 0.14, 0.05], [s * ends, 0.05, 0.205]);
+            b.box('paint', PAINT.orange, [0.05, 0.2, 0.16], [s * 0.93, -0.12, 0.35]);
+            b.box('paint', PAINT.orange, [0.05, 0.06, 0.4], [s * 0.93, -0.09, 0.2]);
+          }
+        },
+      ),
+      // flaps of the box: stand up while the beam goes in, shut for the rest of the time
+      ...flaps.map((w, i) =>
+        keyed(
+          [DYE.outside, bin.top, i ? bin.z1 : bin.z0],
+          'x',
+          [
+            { t: 0 },
+            { t: 0.055, angle: (i ? 1 : -1) * (PI / 2) },
+            { t: t.cover[0], angle: (i ? 1 : -1) * (PI / 2) },
+            { t: t.cover[1] },
+            { t: 1 },
+          ],
+          (b) => {
+            b.box('metal', '#9aa5b1', [1.58, 0.02, w - 0.005], [0, 0.01, ((i ? -1 : 1) * w) / 2]);
+            b.cyl('metal', IRON, 0.02, 1.58, [0, 0, 0], 'x', 8);
+            b.fine(() => b.box('dark', DARK, [0.3, 0.03, 0.03], [0, 0.04, (i ? -1 : 1) * (w - 0.08)]));
+          },
+        ),
       ),
       // circulation pump coupling and agitator: only while the liquor circulates
-      turning([0.25 - 0.32 * 0.8, 0.45, 1.15], 'x', 25, [t.run[0], t.run[1]], (b) =>
+      turning([-0.02 - 0.32 * 0.8, 0.45, 1.15], 'x', 25, [t.run[0], t.run[1]], (b) =>
         b.box('paint', PAINT.yellow, [0.08, 0.18, 0.05], [0, 0, 0]),
       ),
       turning([tx, 0.63 + th + 0.12, tz], 'y', 18, [t.run[0], t.run[1]], (b) => {

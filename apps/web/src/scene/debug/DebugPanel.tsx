@@ -1,8 +1,14 @@
-import { checkPoint, DOOR_FAULTS, doorClearance, DOORS } from '@twin/shared';
+import { checkPoint, DOOR_FAULTS, doorClearance, DOORS, machineById } from '@twin/shared';
 import { useEffect, useState } from 'react';
 import { openOf } from '../building/Doors';
 import { playback } from '../flow/FlowGoods';
-import { useLive } from '../../store/live';
+import { driveOf } from '../machines/drive';
+import { machineModel, variantOf } from '../machines';
+import { machineCycles } from '../machines/MachineBatch';
+import { phaseOf } from '../machines/motion';
+import { PHASE_LABEL, phaseAt, phasesOf } from '../machines/phases';
+import { processing, statusOf, useLive } from '../../store/live';
+import { useUi } from '../../store/ui';
 import { type Layer, LAYERS, useDebug } from './store';
 
 /** What the fleet reports as wrong, and what the ground check finds. */
@@ -101,6 +107,35 @@ function DoorRows() {
   );
 }
 
+/** What the selected machine is doing, as drawn: phase, share of the cycle, batch and goods that came by lately. */
+function MachineRow() {
+  const id = useUi((s) => s.machineId);
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => tick((n) => n + 1), 100);
+    return () => clearInterval(timer);
+  }, []);
+  const def = id ? machineById.get(id) : undefined;
+  if (!id || !def || def.type === 'asrs') return null;
+  const drive = driveOf(id);
+  const model = machineModel(def.type, variantOf(def));
+  const p = phaseOf(machineCycles(drive, model));
+  const phase = phaseAt(phasesOf(model), p, statusOf(id), processing(id));
+  return (
+    <div className="mt-2 border-t border-line pt-2 text-[11px] text-ink-2">
+      <p>
+        {id}: {PHASE_LABEL[phase]} <span className="tnum">({Math.round(p * 100)}%)</span>
+      </p>
+      <p className="truncate">Batch {drive.batch ?? '–'}</p>
+      {model.rejects && (
+        <p className="tnum">
+          Last places {drive.rejects.bits.toString(2).padStart(12, '0').slice(-12)}, {drive.rejects.due} due
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function DebugPanel() {
   const { on, toggle } = useDebug();
   return (
@@ -117,6 +152,7 @@ export default function DebugPanel() {
         </label>
       ))}
       {on.doors && <DoorRows />}
+      <MachineRow />
       <Diagnostics />
     </section>
   );

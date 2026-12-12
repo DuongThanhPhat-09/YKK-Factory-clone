@@ -389,7 +389,17 @@ export class Builder {
     return this;
   }
   /** Belt conveyor along x with a belt that moves. `y` is the carrying surface; `rate` as for `ribbon`. */
-  conveyor(x0: number, x1: number, z: number, y: number, width: number, color = '#2b323b', rate = 1): this {
+  conveyor(
+    x0: number,
+    x1: number,
+    z: number,
+    y: number,
+    width: number,
+    color = '#2b323b',
+    rate = 1,
+    /** Stretches [from, to] without handrails, where goods are taken off sideways. */
+    open: readonly (readonly [number, number])[] = [],
+  ): this {
     const r = 0.06;
     const cx = (x0 + x1) / 2;
     const len = x1 - x0;
@@ -408,16 +418,17 @@ export class Builder {
       rate,
     );
     for (const s of [-1, 1]) {
-      this.box('metal', '#b9c3cd', [len + 0.1, 0.15, 0.035], [cx, cy, z + (s * width) / 2]);
+      // side frames end level with the belt, so that goods slide over them
+      this.box('metal', '#b9c3cd', [len + 0.1, 0.15, 0.035], [cx, y - 0.077, z + (s * width) / 2]);
       this.fine(() => {
-        this.rod(
-          'metal',
-          '#d5dce3',
-          0.014,
-          [x0 + 0.1, y + 0.16, z + s * width * 0.44],
-          [x1 - 0.1, y + 0.16, z + s * width * 0.44],
-          6,
-        );
+        let from = x0 + 0.1;
+        for (const [a, b] of [...open, [x1 - 0.1, x1] as const]) {
+          if (a - from > 0.05) {
+            const [h, w] = [y + 0.16, z + s * width * 0.44];
+            this.rod('metal', '#d5dce3', 0.014, [from, h, w], [a, h, w], 6);
+          }
+          from = b;
+        }
       });
     }
     for (const x of [x0, x1]) this.cyl('metal', '#8c97a4', r * 0.95, width * 0.9, [x, cy, z], 'z', 14);
@@ -428,6 +439,7 @@ export class Builder {
         this.box('metal', '#8f9aa6', [0.06, cy, 0.06], [x, cy / 2, z + (s * width) / 2]);
         this.fine(() => {
           this.cyl('dark', '#2a313a', 0.06, 0.03, [x, 0.015, z + (s * width) / 2], 'y', 10);
+          if (open.some(([a, b]) => x > a - 0.02 && x < b + 0.02)) return;
           this.rod(
             'metal',
             '#aeb9c4',
@@ -779,6 +791,26 @@ export class Builder {
           [x + 0.02, pos[1] + 0.34, pos[2] - 0.02],
         ]);
       });
+    }
+    return this;
+  }
+
+  /** Open bin standing on the floor, with a heap of what falls into it. */
+  bin(at: V3, size: V3, color: string, item: (b: this, i: number) => unknown, n = 10): this {
+    const [w, h, d] = size;
+    const [x, y, z] = at;
+    for (const s of [-1, 1]) {
+      this.box('paint', color, [w, h, 0.02], [x, y + h / 2, z + (s * (d - 0.02)) / 2]);
+      this.box('paint', color, [0.02, h, d], [x + (s * (w - 0.02)) / 2, y + h / 2, z]);
+    }
+    this.box('dark', '#161a20', [w - 0.03, h * 0.5, d - 0.03], [x, y + h * 0.25, z]);
+    for (let i = 0; i < n; i++) {
+      const [dx, dz] = [((i * 0.37) % 1) - 0.5, ((i * 0.61) % 1) - 0.5];
+      this.placed(
+        [x + dx * (w - 0.2), y + h * 0.5 + 0.03 + (i % 3) * 0.03, z + dz * (d - 0.2)],
+        i * 1.3,
+        (b) => item(b, i),
+      );
     }
     return this;
   }

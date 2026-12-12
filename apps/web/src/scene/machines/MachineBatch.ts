@@ -2,8 +2,10 @@ import type { MachineDef, MachinePlacement } from '@twin/shared';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
 import type { Part, V3 } from '../kit';
+import { inOneDraw } from '../materials/solid';
 import { castsShadow, isWeb, MATERIALS, WEB_SPEED } from '../materials/surfaces';
-import { advanceDrive, type Drive, driveOf, hasWork } from './drive';
+import { tintOf } from '../flow/goods';
+import { advanceDrive, type Drive, driveOf } from './drive';
 import {
   dialAngle,
   during,
@@ -16,6 +18,7 @@ import {
   trackAt,
   turnAngle,
 } from './motion';
+import { advanceWatch, countRejects, passes, REJECT_UNIT, rejectedToday } from './quality';
 import type { Flow, MachineModel, Motion, MovingPart } from './types';
 
 const IDENTITY = new THREE.Matrix4();
@@ -33,6 +36,7 @@ const spread = (i: number) => {
 
 const offset: V3 = [0, 0, 0];
 const key: KeyPose = { at: [0, 0, 0], angle: 0, show: true };
+const color = new THREE.Color();
 const NOWHERE = new THREE.Matrix4().makeScale(0, 0, 0);
 /** Radius, in metres, below which a moving part casts no shadow. */
 const SMALL = 0.2;
@@ -89,6 +93,15 @@ export function poseMotion(
       y += key.at[1];
       z += key.at[2];
       angle = key.angle;
+      if (m.arm) {
+        // the end of the arm, in the plane of rotation
+        const [ax, ay, az] = m.arm.to;
+        const [c, s] = [Math.cos(angle), Math.sin(angle)];
+        x += m.axis === 'x' ? ax : m.axis === 'y' ? ax * c + az * s : ax * c - ay * s;
+        y += m.axis === 'x' ? ay * c - az * s : m.axis === 'y' ? ay : ax * s + ay * c;
+        z += m.axis === 'x' ? ay * s + az * c : m.axis === 'y' ? az * c - ax * s : az;
+        angle *= m.arm.ratio;
+      }
       break;
   }
   if (angle === 0) out.identity();
@@ -121,6 +134,10 @@ export function webScroll(
   if (!step) return time % 900;
   return (((Math.floor(cycle) + stepOf(cycle, feed)) * step) / speed) % 900;
 }
+
+/** Places the reject station has seen: machine cycles, or for a machine that runs continuously a fixed time each. */
+export const rejectClock = (d: Pick<Drive, 'jobs' | 'work' | 'time'>, model: MachineModel): number =>
+  model.slot ? d.time / model.slot : machineCycles(d, model);
 
 interface FlowPath {
   flow: Flow;
@@ -164,11 +181,13 @@ export class MachineBatch {
       new THREE.InstancedBufferAttribute(new Float32Array(n), 1).setUsage(THREE.DynamicDrawUsage);
     this.scroll = scroll();
     this.beltScroll = scroll();
-    this.fixed = model.fixed.map((p) => this.mesh(p, n, false));
+    this.fixed = inOneDraw(model.fixed).map((p) => this.mesh(p, n, false));
     this.moving = model.moving.map((part) => ({
       part,
-      meshes: part.parts.map((p) => {
+      // what takes the colour of its batch stays apart from what does not
+      meshes: (part.tint ? part.parts : inOneDraw(part.parts)).map((p) => {
         const mesh = this.mesh(p, n * part.at.length, true);
+        if (part.tint && p.surface === 'fabric') mesh.setColorAt(0, color.set('#ffffff'));
         mesh.name = part.motion.kind;
         return mesh;
       }),
@@ -181,7 +200,7 @@ export class MachineBatch {
         points,
         lengths,
         total: lengths.reduce((a, b) => a + b, 0),
-        meshes: flow.parts.map((p) => this.mesh(p, n * flow.count, true)),
+        meshes: inOneDraw(flow.parts).map((p) => this.mesh(p, n * flow.count, true)),
       };
     });
     if (model.progress) {
@@ -243,6 +262,7 @@ export class MachineBatch {
     let changed = false;
     for (let i = 0; i < this.defs.length; i++) {
       const moved = dt > 0 && advanceDrive(this.drives[i]!, this.defs[i]!.id, dt);
+      if (this.model.rejects) this.watchRejects(i);
       if (!inView) {
         if (moved) this.stale[i] = true;
       } else if (moved || this.stale[i]) {
@@ -252,7 +272,11 @@ export class MachineBatch {
       }
     }
     if (changed) {
-      for (const g of this.moving) for (const m of g.meshes) m.instanceMatrix.needsUpdate = true;
+      for (const g of this.moving)
+        for (const m of g.meshes) {
+          m.instanceMatrix.needsUpdate = true;
+          if (m.instanceColor) m.instanceColor.needsUpdate = true;
+        }
       for (const g of this.flows) for (const m of g.meshes) m.instanceMatrix.needsUpdate = true;
       if (this.hasWeb) {
         this.scroll.needsUpdate = true;
@@ -261,6 +285,16 @@ export class MachineBatch {
     }
     this.gaugeTimer -= dt;
     if (this.gauge && (changed || this.gaugeTimer <= 0)) this.updateGauge();
+  }
+
+  /** Follows the server's count of rejects, and the goods that come past the reject station. */
+  private watchRejects(i: number): void {
+    const def = this.defs[i]!;
+    const drive = this.drives[i]!;
+    const m = useLive.getState().live?.machines[def.id];
+    const unit = REJECT_UNIT[def.stageId];
+    if (m && unit) countRejects(drive.rejects, rejectedToday(m), unit);
+    advanceWatch(drive.rejects, Math.floor(rejectClock(drive, this.model)));
   }
 
   private updateGauge(): void {
@@ -280,7 +314,8 @@ export class MachineBatch {
     const drive = this.drives[i]!;
     const t = drive.time;
     const cycle = machineCycles(drive, this.model);
-    const busy = hasWork(drive);
+    const { bits } = drive.rejects;
+    const places = this.model.rejects ? rejectClock(drive, this.model) : cycle;
     const { feed } = this.model;
     const step = stepOf(cycle, feed);
     // Wrapped to keep shader precision on long runs.
@@ -288,8 +323,11 @@ export class MachineBatch {
     this.beltScroll.array[i] = webScroll(t, cycle, this.model.belt, WEB_SPEED.belt, feed);
     for (const { part, meshes } of this.moving) {
       const n = part.at.length;
+      const on = !part.gate || passes(part.gate, bits);
+      if (part.tint)
+        tintOf('DYED_TAPE', (phaseOf(cycle) < 0.5 ? drive.last : drive.batch) ?? '', null, color);
       for (let k = 0; k < n; k++) {
-        if (part.material && !busy) local.copy(NOWHERE);
+        if (part.material && !on) local.copy(NOWHERE);
         else
           poseMotion(
             local,
@@ -297,24 +335,36 @@ export class MachineBatch {
             part.motion,
             t * (1 + part.jitter * spread(k)),
             part.stagger * k,
-            cycle,
+            // A mechanism that is not meant this time stays at rest.
+            part.gate ? (on ? places : 0) : cycle,
           );
         world.multiplyMatrices(base, local);
-        for (const m of meshes) m.setMatrixAt(i * n + k, world);
+        for (const m of meshes) {
+          m.setMatrixAt(i * n + k, world);
+          if (m.instanceColor) m.setColorAt(i * n + k, color);
+        }
       }
     }
     for (const f of this.flows) {
       const n = f.flow.count;
       for (let k = 0; k < n; k++) {
-        let d = f.flow.stepped
+        const { stepped, marks } = f.flow;
+        let d = stepped
           ? ((k + step) * f.total) / n
-          : (t * f.flow.speed + (k * f.total) / n) % f.total;
+          : marks
+            ? ((k + phaseOf(places)) * f.total) / n
+            : (t * f.flow.speed + (k * f.total) / n) % f.total;
+        const there = !marks || (d >= marks.from && ((bits >> k) & 1) === 1);
         let s = 0;
         while (s < f.lengths.length - 1 && d > f.lengths[s]!) d -= f.lengths[s++]!;
         const a = f.points[s]!;
         const b = f.points[s + 1]!;
         const u = d / f.lengths[s]!;
-        local.makeTranslation(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, a.z + (b.z - a.z) * u);
+        if (there) {
+          if (marks) local.makeRotationZ(Math.atan2(b.y - a.y, b.x - a.x));
+          else local.identity();
+          local.setPosition(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, a.z + (b.z - a.z) * u);
+        } else local.copy(NOWHERE);
         world.multiplyMatrices(base, local);
         for (const m of f.meshes) m.setMatrixAt(i * n + k, world);
       }
