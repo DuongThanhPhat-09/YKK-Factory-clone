@@ -4,7 +4,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { advanceDrive, type Drive, followJob, newDrive } from '../src/scene/machines/drive';
 import { machineModel, type ModelType, variantOf } from '../src/scene/machines/index';
 import { poseMotion } from '../src/scene/machines/MachineBatch';
-import { dialAngle, feedStep, PRESS, pressStroke, rollerSpeed, trackAt } from '../src/scene/machines/motion';
+import {
+  dialAngle,
+  feedStep,
+  type KeyPose,
+  keyPose,
+  PRESS,
+  pressStroke,
+  rollerSpeed,
+  trackAt,
+} from '../src/scene/machines/motion';
 import type { MovingPart, PressMotion } from '../src/scene/machines/types';
 import { loom, PICK_HZ, EYE_LAP, SHED_AMP, SHED_HZ, TAPE_SPEED, WARP } from '../src/scene/machines/weaving';
 import {
@@ -153,10 +162,14 @@ describe('presses on the machines', () => {
       const model = machineModel(type as ModelType, variant, 1);
       const part = model.moving.find((m) => m.motion.kind === 'press')!;
       const motion = part.motion as PressMotion;
-      const nest = model.moving.find((m) => m.motion.kind === 'dial');
-      const solids = [...model.fixed, ...(nest?.parts ?? [])].map((x) => {
+      // Nests, and the parts that lie in them while the tool is down.
+      const nests = model.moving.filter((m) => m.motion.kind === 'dial' || m.motion.kind === 'keys');
+      const solids = [
+        ...model.fixed.map((x) => ({ x, at: new THREE.Vector3() })),
+        ...nests.flatMap((n) => n.parts.map((x) => ({ x, at: pose(n, 0, 0.42).pos }))),
+      ].map(({ x, at }) => {
         const mesh = new THREE.Mesh(x.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
-        if (nest?.parts.includes(x)) mesh.position.set(...nest.at[0]!);
+        mesh.position.copy(at);
         mesh.updateMatrixWorld();
         return mesh;
       });
@@ -208,14 +221,16 @@ describe('machine motion in general', () => {
       }
   });
 
-  it('never scales a moving part', () => {
+  it('never scales a moving part: it is either there at full size, or not there at all', () => {
     const size = new THREE.Vector3();
+    const pose: KeyPose = { at: [0, 0, 0], angle: 0, show: true };
     for (const { model } of models)
       for (const part of model.moving)
         for (const s of [0, 0.2, 0.4, 0.6, 0.8]) {
           poseMotion(matrix, part.at[0]!, part.motion, s * 10, 0, s);
           size.setFromMatrixScale(matrix);
-          for (const v of size.toArray()) expect(v).toBeCloseTo(1, 6);
+          const away = part.motion.kind === 'keys' && !keyPose(part.motion.keys, s, pose).show;
+          for (const v of size.toArray()) expect(v).toBeCloseTo(away ? 0 : 1, 6);
         }
   });
 

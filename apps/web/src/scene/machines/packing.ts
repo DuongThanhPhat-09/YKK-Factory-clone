@@ -1,47 +1,115 @@
 import { arcZ, type Builder, range, type V3 } from '../kit';
 import { sliderPiece } from './slider';
-import { type Key, rollerSpeed } from './motion';
+import { type Key, PRESS, rollerSpeed } from './motion';
 import { WEB_SPEED } from '../materials/surfaces';
 import {
   build,
   CHROME,
   DARK,
-  flow,
   IRON,
+  keyed,
   type MachineModel,
   moving,
   PAINT,
   PI,
+  port,
   press,
   STEEL,
   stepped,
+  turning,
 } from './types';
 
 /* Conceptual equipment for inspection, sorting and packing. See the note in weaving.ts. */
 
-export const carton = (b: Builder) => {
+export const carton = (b: Builder, label = true) => {
   b.box('fabric', '#b88a56', [0.5, 0.36, 0.42], [0, 0.18, 0]);
   b.box('paint', '#e0cda4', [0.505, 0.006, 0.07], [0, 0.362, 0]);
-  b.box('paint', '#f3f5f7', [0.18, 0.12, 0.006], [0.08, 0.2, 0.212]);
+  if (label) b.box('paint', '#f3f5f7', [0.18, 0.12, 0.006], [0.08, 0.2, 0.212]);
 };
 
-/** Open carton on its way to the packing head. */
-const openCarton = (b: Builder, filled: boolean) => {
+/**
+ * Hood over the end of a conveyor, with strip curtains: what is carried comes from, or goes on to, somewhere else.
+ * `at` is the middle of the belt surface under it.
+ */
+function hood(b: Builder, at: V3, length: number, height: number, width = 0.7): void {
+  const [x, y, z] = at;
+  for (const s of [-1, 1]) {
+    b.box(
+      'paint',
+      PAINT.slate,
+      [length, height + 0.1, 0.03],
+      [x, y + height / 2 - 0.05, z + (s * width) / 2],
+    );
+    b.box(
+      'dark',
+      '#151b22',
+      [0.008, height - 0.01, width - 0.03],
+      [x + s * (length / 2 - 0.02), y + height / 2, z],
+    );
+    b.fine(() => {
+      for (const k of range(4))
+        b.box(
+          'dark',
+          '#2f3945',
+          [0.004, height - 0.02, 0.012],
+          [x + s * (length / 2 - 0.013), y + height / 2, z - width / 2 + ((k + 1) * width) / 5],
+        );
+    });
+  }
+  b.box('paint', PAINT.slate, [length, 0.04, width + 0.03], [x, y + height + 0.02, z]);
+  b.hazard([length * 0.9, 0.06, 0.008], [x, y + height - 0.06, z + width / 2 + 0.02]);
+}
+
+/** Open carton on its way to the packing head; at the sealer its flaps are folded down by `cartonFlap`. */
+const openCarton = (b: Builder, filled: boolean, flaps = true) => {
   const c = '#b88a56';
   b.box('fabric', c, [0.5, 0.02, 0.42], [0, 0.01, 0]);
   for (const s of [-1, 1]) {
     b.box('fabric', c, [0.5, 0.36, 0.015], [0, 0.18, s * 0.2]);
     b.box('fabric', c, [0.015, 0.36, 0.42], [s * 0.2425, 0.18, 0]);
-    b.box('fabric', '#a67a48', [0.5, 0.012, 0.16], [0, 0.33, s * 0.28], [s * 0.5, 0, 0]);
+    if (flaps) b.box('fabric', '#a67a48', [0.5, 0.012, 0.16], [0, 0.33, s * 0.28], [s * 0.5, 0, 0]);
   }
   if (filled) b.body('#c7d6e2', [0.28, 0.07, 0.34], [0, 0.075, 0], 0.03);
 };
+
+/** How far a carton flap stands open, about its hinge on the top edge. */
+export const FLAP_OPEN = 2.3;
+/** Shares of the packing cycle in which the flaps fold down, and the carton moves on under the tape head. */
+export const SEAL = { fold: [0.06, 0.3], out: [0.76, 1] } as const;
+
+/**
+ * One long flap of the carton at the sealer, hinged on the top edge at side `s` of the carton. It folds down while the
+ * carton stands under the head, then goes on with it; the next carton arrives with its flaps up.
+ */
+function cartonFlap(at: V3, s: -1 | 1, pitch: number) {
+  return keyed(
+    [at[0], at[1] + 0.36, at[2] + s * 0.205],
+    'x',
+    [
+      { t: 0, angle: s * FLAP_OPEN },
+      { t: SEAL.fold[0], angle: s * FLAP_OPEN },
+      { t: SEAL.fold[1], angle: 0 },
+      { t: SEAL.out[0], angle: 0 },
+      { t: SEAL.out[1], at: [pitch, 0, 0], angle: 0 },
+    ],
+    (b) => {
+      b.box('fabric', '#a67a48', [0.5, 0.012, 0.2], [0, 0.006, -s * 0.1]);
+      // tape across the seam, laid by the head as the carton leaves
+      if (s > 0) b.box('paint', '#e0cda4', [0.505, 0.004, 0.035], [0, 0.014, -0.195]);
+    },
+  );
+}
 
 /** Web inspection: tape or chain crosses a lit table under a scanning camera. */
 export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: string): MachineModel {
   const lanes = [-0.36, 0, 0.36];
   return {
     beacon: [1.95, 2.45, -1.05],
+    ports: {
+      input: port([-1.2, 1.15, lanes[2]!], [1, 0, 0]),
+      process: [0, 1.04, lanes[2]!],
+      output: port([1.2, 1.15, lanes[2]!], [1, 0, 0]),
+    },
     fixed: build((b) => {
       b.feet(3.6, 1.9);
       b.body(PAINT.white, [3.8, 0.7, 2.0], [0, 0.5, 0], 0.07);
@@ -93,7 +161,6 @@ export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: s
           for (const z of lanes) b.reel(color, 0.29, 0.28, [0, 0, z], 'z', '#7d8996');
           b.cyl('metal', IRON, 0.04, 1.7, [0, 0, 0], 'z', 10);
         },
-        { jitter: 0.06 },
       ),
       moving(
         [
@@ -111,18 +178,65 @@ export function webInspection(surface: 'tape' | 'chain' | 'chainMetal', color: s
   };
 }
 
-/** Sorting conveyor with scanner arches and swing diverters. Carries loose sliders or bagged zippers. */
+/**
+ * Sorting line, in metres along the belt. Items lie `gap` apart; in each cycle the belt moves three of them on, and
+ * the bins are placed so that every third item stops exactly in front of each pusher.
+ */
+export const SORT = {
+  bins: [-1.6, 0.2, 2.0],
+  gap: 0.45,
+  step: 1.35,
+  /** Shares of the cycle: pushers out, items down the chutes, pushers back, belt on. */
+  push: [0.05, 0.2] as [number, number],
+  fall: 0.4,
+  back: 0.36,
+  feed: [0.42, 1] as [number, number],
+  /** Stroke of the pushers: from the middle of the belt to the top of a chute. */
+  stroke: 0.42,
+} as const;
+
+/**
+ * Sorting conveyor: a feeder above the belt sets three items down under its scanner, the belt takes them on, and a
+ * pusher at each bin sends its own item down the chute while the belt stands still. Nothing passes the last bin.
+ */
 export function sorter(load: 'slider' | 'bag'): MachineModel {
-  const bins = range(3).map((i) => -1.6 + i * 1.8);
+  const { step, push, fall, back, feed, stroke, gap } = SORT;
+  const bins = [...SORT.bins];
   const z = -0.6;
+  const belt = 0.95;
+  /** Where the belt stops items that have just been set down: one step before the first pusher, and two between. */
+  const drops = range(3).map((i) => bins[0]! - step + i * gap);
+  /** Items on their way to the second and third bin. */
+  const riding = [drops[1]! + step, drops[2]! + step, drops[2]! + 2 * step];
+  const item = (b: Builder) => {
+    if (load === 'slider') sliderPiece(b);
+    else {
+      b.body('#c7d6e2', [0.3, 0.07, 0.4], [0, 0.035, 0], 0.03, 'paint');
+      b.box('paint', '#f3f5f7', [0.12, 0.005, 0.16], [0.04, 0.072, 0]);
+    }
+  };
+  const y = load === 'slider' ? belt + 0.026 : belt + 0.002;
+  /** Face of a pusher at rest, behind the item. */
+  const face = z - (load === 'slider' ? 0.07 : 0.215);
+  /** Rods reach this far back into their cylinders even when they are out. */
+  const tail = -1.04;
+  const tilt = 0.42;
   return {
     beacon: [3.35, 2.1, -1.2],
+    cycles: 4,
+    belt: step,
+    feed: [...feed],
+    ports: {
+      input: port([drops[1]!, 1.3, z], [0, -1, 0]),
+      process: [bins[1]!, belt + 0.05, z + 0.2],
+      output: port([bins[1]!, 0.6, 0.75], [0, 0, 1]),
+    },
     fixed: build((b) => {
-      b.conveyor(-3.4, 3.4, z, 0.95, 0.75);
+      b.conveyor(-3.4, 3.4, z, belt, 0.75);
       bins.forEach((x, i) => {
-        b.box('metal', STEEL, [0.62, 0.03, 0.95], [x, 0.76, 0.25], [0.42, 0, 0]);
+        b.box('metal', STEEL, [0.62, 0.03, 0.95], [x, 0.76, 0.25], [tilt, 0, 0]);
         for (const s of [-0.31, 0.31])
-          b.box('metal', '#9aa5b1', [0.025, 0.14, 0.95], [x + s, 0.82, 0.25], [0.42, 0, 0]);
+          b.box('metal', '#9aa5b1', [0.025, 0.14, 0.95], [x + s, 0.82, 0.25], [tilt, 0, 0]);
         // wheeled bin
         const c = ['#2b6cb0', '#1f8a8c', '#c8692a'][i]!;
         for (const [w, d, dx, dz] of [
@@ -133,64 +247,109 @@ export function sorter(load: 'slider' | 'bag'): MachineModel {
         ] as const)
           b.box('paint', c, [w, 0.5, d], [x + dx, 0.42, 0.98 + dz]);
         b.box('paint', c, [1.1, 0.04, 0.8], [x, 0.2, 0.98]);
-        b.box('metal', load === 'slider' ? '#d6b25a' : '#cfd9e2', [1.0, 0.24, 0.7], [x, 0.36, 0.98]);
+        // what is in it
+        for (const k of range(load === 'slider' ? 22 : 9)) {
+          const at: V3 = [
+            x + (((k * 0.618) % 1) - 0.5) * 0.8,
+            0.42 + (k % 3) * 0.03,
+            0.98 + (((k * 0.381) % 1) - 0.5) * 0.5,
+          ];
+          if (load === 'slider') b.box('metal', '#d6b25a', [0.13, 0.05, 0.1], at, [0.2, k * 1.3, 0.1]);
+          else b.body('#c7d6e2', [0.3, 0.07, 0.38], at, 0.03, 'paint', [0.1, k * 0.9, 0.06]);
+        }
+        b.box('metal', load === 'slider' ? '#b8963f' : '#aebdca', [1.0, 0.24, 0.7], [x, 0.3, 0.98]);
         for (const dx of [-0.45, 0.45])
           for (const dz of [-0.3, 0.3])
             b.cyl('dark', '#20262e', 0.07, 0.05, [x + dx, 0.08, 0.98 + dz], 'x', 12);
         b.plate([x, 0.5, 1.385], 0.3);
+        // cylinder of the pusher, on a post behind the belt, with its sensor over the belt
+        b.body(PAINT.slate, [0.14, 0.14, 0.42], [x, 1.08, -1.21], 0.02);
+        b.box('metal', IRON, [0.08, 1.0, 0.08], [x, 0.5, -1.3]);
+        b.box('metal', IRON, [0.2, 0.03, 0.2], [x, 0.015, -1.3]);
+        b.fine(() => {
+          b.box('paint', PAINT.yellow, [0.05, 0.16, 0.05], [x - 0.36, 1.06, z - 0.38]);
+          b.box('glow', '#d94a4a', [0.02, 0.02, 0.01], [x - 0.36, 1.1, z - 0.35]);
+        });
       });
-      for (const x of [-2.6, 2.85]) {
-        for (const dz of [-0.5, 0.5]) b.box('metal', STEEL, [0.07, 1.95, 0.07], [x, 0.98, z + dz]);
-        b.body(PAINT.white, [0.34, 0.28, 1.1], [x, 1.95, z], 0.04);
-        b.box('glow', '#2aa7c9', [0.03, 0.015, 0.7], [x, 1.8, z]);
-        b.fine(() => b.box('dark', '#10161e', [0.02, 0.14, 0.5], [x + 0.175, 1.95, z]));
+      // feeder over the belt: hopper, three spouts, and a scanner at its way out
+      const fx = drops[1]!;
+      for (const dx of [-0.62, 0.62])
+        for (const dz of [-0.5, 0.5]) b.box('metal', STEEL, [0.07, 1.75, 0.07], [fx + dx, 0.88, z + dz]);
+      b.body(PAINT.white, [1.4, 0.42, 1.1], [fx, 1.72, z], 0.04);
+      b.box('paint', PAINT.blue, [1.42, 0.06, 1.12], [fx, 1.88, z]);
+      b.cone('metal', STEEL, 0.62, 0.36, 0.34, [fx, 2.1, z], 28);
+      b.ring('metal', CHROME, 0.61, 0.025, [fx, 2.27, z], [PI / 2, 0, 0]);
+      for (const x of drops) {
+        for (const s of [-1, 1]) {
+          b.box('metal', STEEL, [0.015, 0.2, 0.46], [x + s * 0.18, 1.42, z]);
+          b.box('metal', STEEL, [0.36, 0.2, 0.015], [x, 1.42, z + s * 0.23]);
+        }
       }
+      b.box('dark', '#10161e', [0.1, 0.1, 0.8], [fx + 0.68, 1.48, z]);
+      b.box('glow', '#d94a4a', [0.02, 0.01, 0.7], [fx + 0.68, 1.425, z]);
+      // end of the line
+      for (const dz of [-0.5, 0.5]) b.box('metal', STEEL, [0.07, 1.95, 0.07], [2.85, 0.98, z + dz]);
+      b.body(PAINT.white, [0.34, 0.28, 1.1], [2.85, 1.95, z], 0.04);
+      b.box('glow', '#2aa7c9', [0.03, 0.015, 0.7], [2.85, 1.8, z]);
       b.motor(-3.2, 0.5, z - 0.6, 'x');
-      b.cabinet(0.2, -1.28, 0.8, 1.6, 0.36);
+      b.cabinet(1.1, -1.26, 0.8, 1.6, 0.36);
       b.panel(3.25, 0.5, 0.3);
     }),
     moving: [
-      moving(
-        bins.map((x): V3 => [x - 0.3, 1.06, z + 0.42]),
-        { kind: 'swing', axis: 'y', amp: 0.12, hz: 0.4 },
+      keyed(
+        bins.map((x): V3 => [x, belt + 0.11, face]),
+        'z',
+        [{ t: 0 }, { t: push[0] }, { t: push[1], at: [0, 0, stroke] }, { t: back }, { t: 1 }],
         (b) => {
-          b.body('#dba91b', [0.75, 0.13, 0.04], [0.36, 0, -0.15], 0.015);
-          b.cyl('metal', IRON, 0.07, 0.24, [0, -0.04, -0.06], 'y', 14);
+          const rod = face + stroke - tail;
+          b.box('paint', PAINT.yellow, [0.42, 0.1, 0.02], [0, 0, -0.01]);
+          b.cyl('metal', CHROME, 0.025, rod, [0, 0.02, -rod / 2], 'z', 10);
         },
-        { stagger: 2.1 },
       ),
-    ],
-    flows: [
-      flow(
+      // set down on the belt by the feeder, then taken on
+      keyed(
+        drops.map((x): V3 => [x, y, z]),
+        'x',
         [
-          [-3.4, load === 'slider' ? 0.976 : 0.956, z],
-          [3.4, load === 'slider' ? 0.976 : 0.956, z],
+          { t: 0, at: [0, 0.62, 0] },
+          { t: push[0], at: [0, 0.62, 0] },
+          { t: 0.3, at: [0, 0, 0] },
+          { t: feed[0], at: [0, 0, 0] },
+          { t: feed[1], at: [step, 0, 0] },
         ],
-        13,
-        0.5,
-        (b) => {
-          if (load === 'slider') sliderPiece(b);
-          else {
-            b.body('#c7d6e2', [0.3, 0.07, 0.4], [0, 0.03, 0], 0.03, 'paint');
-            b.box('paint', '#f3f5f7', [0.12, 0.005, 0.16], [0.04, 0.067, 0]);
-          }
-        },
+        item,
+        { material: true },
       ),
-      ...bins.map((x) =>
-        flow(
-          [
-            [x, 1.0, -0.15],
-            [x, 0.64, 0.65],
-          ],
-          2,
-          0.45,
-          (b) =>
-            load === 'slider' ? sliderPiece(b) : b.body('#c7d6e2', [0.3, 0.07, 0.3], [0, 0.03, 0], 0.03),
-        ),
+      keyed(
+        riding.map((x): V3 => [x, y, z]),
+        'x',
+        [{ t: 0 }, { t: feed[0] }, { t: feed[1], at: [step, 0, 0] }],
+        item,
+        { material: true },
+      ),
+      // pushed off the belt, down the chute, and into the bin
+      keyed(
+        bins.map((x): V3 => [x, y, z]),
+        'x',
+        [
+          { t: 0 },
+          { t: push[0] },
+          { t: push[1], at: [0, 0, stroke] },
+          { t: 0.25, at: [0, -0.03, stroke + 0.12], angle: tilt },
+          { t: 0.34, at: [0, -0.32, 1.12], angle: tilt },
+          { t: fall, at: [0, -0.5, 1.45], angle: tilt, show: false },
+          { t: 1, show: false },
+        ],
+        item,
+        { material: true },
       ),
     ],
+    flows: [],
   };
 }
+
+/** Slider mounted on a zipper that lies at the origin. */
+const mounted = (b: Builder) => b.box('metal', '#d6b25a', [0.1, 0.05, 0.07], [0, 0.03, 0]);
 
 /**
  * Zipper finishing: chain is cut to length and sliders are mounted by two press heads. All three tools stand over the
@@ -202,14 +361,24 @@ export function finishing(): MachineModel {
   /** Belt pitch: the second head is two places after the first. */
   const pitch = 0.6;
   const start = heads[0]! - pitch;
+  /** Top of the zipper on the belt, and the stroke of the mounting heads. */
+  const on = 0.957;
+  const stroke = 0.2;
   const zip = (b: Builder, slider: boolean) => {
     b.box('fabric', '#8a4168', [0.46, 0.012, 0.22], [0, 0, 0]);
     b.box('metal', '#e1e7ed', [0.46, 0.025, 0.035], [0, 0.008, 0]);
-    if (slider) b.box('metal', '#d6b25a', [0.1, 0.05, 0.07], [0, 0.03, 0]);
+    if (slider) mounted(b);
   };
   return {
     beacon: [2.2, 2.65, -1.15],
     cycles: 5,
+    step: pitch,
+    belt: pitch,
+    ports: {
+      input: port([-1.5, 1.25, bz], [1, 0, 0]),
+      process: [heads[0]!, on + 0.06, bz],
+      output: port([2.1, on, bz], [1, 0, 0]),
+    },
     fixed: build((b) => {
       b.conveyor(-2.3, 2.3, 0.45, 0.95, 0.6);
       b.body(PAINT.white, [3.4, 0.85, 1.0], [0, 0.5, -0.65], 0.06);
@@ -249,7 +418,8 @@ export function finishing(): MachineModel {
       b.panel(2.15, 1.1, 0.3);
     }),
     moving: [
-      moving([-1.9, 1.95, 0.45], { kind: 'spin', axis: 'z', speed: -1 }, (b) => {
+      // the reel lets out one zipper length of chain at a time
+      turning([-1.9, 1.95, 0.45], 'z', -pitch / (2 * PI * 0.3), [PRESS.feed, 1], (b) => {
         b.reel('#8a4168', 0.29, 0.34, [0, 0, 0], 'z', '#7d8996');
         b.cyl('metal', IRON, 0.04, 0.7, [0, 0, 0], 'z', 10);
       }),
@@ -261,11 +431,25 @@ export function finishing(): MachineModel {
       press(
         // the top of a slider on the belt
         heads.map((x): V3 => [x, 1.012, bz]),
-        { axis: 'y', stroke: -0.2, guide: 1.4 },
+        { axis: 'y', stroke: -stroke, guide: 1.4 },
         (b) => {
           b.box('dark', DARK, [0.14, 0.1, 0.14], [0, 0.05, 0]);
           b.cyl('metal', CHROME, 0.045, 0.6, [0, 0.4, 0], 'y', 12);
         },
+      ),
+      // the first head brings a slider down onto the zipper, which takes it along
+      keyed(
+        [heads[0]!, on + stroke, bz],
+        'y',
+        [
+          { t: 0 },
+          { t: PRESS.start },
+          { t: PRESS.bottom, at: [0, -stroke, 0] },
+          { t: PRESS.feed, at: [0, -stroke, 0] },
+          { t: 1, at: [pitch, -stroke, 0] },
+        ],
+        mounted,
+        { material: true },
       ),
       moving(
         [
@@ -288,20 +472,20 @@ export function finishing(): MachineModel {
     flows: [
       stepped(
         [
-          [start, 0.957, bz],
-          [start + pitch, 0.957, bz],
+          [start, on, bz],
+          [start + pitch * 2, on, bz],
         ],
-        1,
+        2,
         (b) => zip(b, false),
       ),
-      // five places, the last of them down the end of the belt
+      // four places with the slider on, the last of them down the end of the belt
       stepped(
         [
-          [start + pitch, 0.957, bz],
-          [start + pitch * 5.5, 0.957, bz],
-          [start + pitch * 5.5 + 0.1, 0.674, bz],
+          [start + pitch * 2, on, bz],
+          [start + pitch * 5.5, on, bz],
+          [start + pitch * 5.5 + 0.1, on - 0.283, bz],
         ],
-        5,
+        4,
         (b) => zip(b, true),
       ),
     ],
@@ -352,9 +536,19 @@ export function packer(): MachineModel {
   return {
     beacon: [2.2, 2.65, -1.25],
     cycles: 2,
+    belt: cartonPitch,
+    ports: {
+      input: port([gx - 1.95, bagY, bagZ], [1, 0, 0]),
+      process: [gx, boxY + 0.3, boxZ],
+      output: port(at(3), [1, 0, 0]),
+    },
     fixed: build((b) => {
       b.conveyor(-2.1, 2.35, boxZ, 0.75, 0.75);
-      b.conveyor(-2.2, 0.1, bagZ, 1.05, 0.5);
+      // bags lie closer together than cartons, so their belt moves less in each cycle
+      b.conveyor(-2.2, 0.1, bagZ, 1.05, 0.5, undefined, 1.95 / 4 / cartonPitch);
+      hood(b, [-1.82, 0.75, boxZ], 0.62, 0.5);
+      hood(b, [-2.12, 1.05, bagZ], 0.36, 0.26, 0.46);
+      hood(b, [2.2, 0.75, boxZ], 0.5, 0.5);
       b.body(PAINT.white, [1.1, 1.7, 0.95], [1.65, 0.9, -0.85], 0.06);
       b.body('#2f6db0', [1.14, 0.14, 0.99], [1.65, 1.6, -0.85], 0.03);
       b.screenUnit([1.65, 1.15, -0.33], 0);
@@ -405,14 +599,18 @@ export function packer(): MachineModel {
         b.cyl('metal', CHROME, 0.06, 1.4, [0, 0.84, 0], 'y', 14);
       }),
       moving([gx, bagY, bagZ], { kind: 'track', keys: bag }, bagPiece),
-      moving([1.65, 1.72, 0.55], { kind: 'spin', axis: 'z', speed: 2.2 }, (b) =>
+      // flaps of the filled carton under the sealer
+      cartonFlap(at(2), -1, cartonPitch),
+      cartonFlap(at(2), 1, cartonPitch),
+      // tape reel: lets out one carton length of tape while a carton passes under the head
+      turning([1.65, 1.72, 0.55], 'z', cartonPitch / (2 * PI * 0.2), [...SEAL.out], (b) =>
         b.reel('#d8c48f', 0.2, 0.1, [0, 0, 0], 'z', '#7d8996'),
       ),
     ],
     flows: [
       stepped([at(-2), at(1)], 3, (b) => openCarton(b, false)),
       stepped([at(1), at(2)], 1, (b) => openCarton(b, true)),
-      stepped([at(2), at(3)], 1, (b) => carton(b)),
+      stepped([at(2), at(3)], 1, (b) => openCarton(b, true, false)),
       stepped(
         [
           [gx - 1.95, bagY, bagZ],
@@ -425,63 +623,112 @@ export function packer(): MachineModel {
   };
 }
 
-/** Print-and-apply labeller with a tamp head and a verification scanner. Cartons stop in front of the head. */
+/** Labeller: distance between cartons, metres of label web per carton, and the stroke of the tamp. */
+export const LABEL = { pitch: 0.9, web: 0.2, stroke: 0.3 } as const;
+
+/**
+ * Print-and-apply labeller: cartons stop under the arm, the tamp sets a printed label down on top, and a scanner
+ * reads it at the next stop.
+ */
 export function labeler(): MachineModel {
-  const tx = 0.1;
-  const ty = 1.02;
-  /** Side of a carton on the belt, and the front of the cabinet the tamp comes out of. */
-  const side = 0.45 - 0.21;
-  const cabinet = -0.5;
+  const { pitch, web, stroke } = LABEL;
+  const [cz, belt] = [0.45, 0.75];
+  const at = (n: number): V3 => [n * pitch, belt + 0.002, cz];
+  /** Top of a carton on the belt, with a label on it; and the underside of the arm. */
+  const face = belt + 0.002 + 0.37;
+  const arm = 1.68;
+  /** Front of the arm, where the label web runs. */
+  const wz = 0.7;
+  const unwind: [number, number, number] = [-0.14, 2.06, 0.22];
+  const rewind: [number, number, number] = [0.4, 2.0, 0.12];
+  const feed: [number, number] = [PRESS.feed, 1];
   return {
     beacon: [1.9, 2.3, -1.05],
     cycles: 3,
+    step: web,
+    belt: pitch,
+    ports: {
+      input: port(at(-1), [1, 0, 0]),
+      process: [0, face, cz],
+      output: port(at(1), [1, 0, 0]),
+    },
     fixed: build((b) => {
-      b.conveyor(-2.05, 2.05, 0.45, 0.75, 0.75);
-      b.body(PAINT.white, [1.1, 1.55, 0.7], [0.1, 0.8, -0.85], 0.06);
-      b.body(PAINT.teal, [1.14, 0.1, 0.74], [0.1, 1.5, -0.85], 0.03);
-      b.body(PAINT.teal, [0.8, 0.75, 0.16], [0.1, 1.9, -0.6], 0.04);
+      b.conveyor(-2.05, 2.05, cz, belt, 0.75);
+      hood(b, [-1.8, belt, cz], 0.62, 0.5);
+      hood(b, [1.8, belt, cz], 0.62, 0.5);
+      // cabinet, and the arm that reaches over the belt
+      b.body(PAINT.white, [1.1, 1.75, 0.7], [0, 0.9, -0.85], 0.06);
+      b.body(PAINT.teal, [1.14, 0.1, 0.74], [0, 1.5, -0.85], 0.03);
+      b.body(PAINT.teal, [0.86, 0.3, 1.5], [0, arm + 0.15, -0.1], 0.04);
+      b.body(PAINT.teal, [0.95, 0.5, 0.06], [0.1, 2.05, 0.62], 0.02);
+      b.cyl('metal', IRON, 0.08, 0.06, [0, arm, cz], 'y', 16);
+      // label web: off the reel, round the peel plate, and up to the take-up
       b.ribbon(
         'tape',
         '#f3f5f7',
         [
-          [-0.1, 1.74, -0.42],
-          [-0.12, 1.4, -0.42],
-          [0.3, 1.36, -0.42],
-          [0.46, 1.7, -0.42],
+          [unwind[0] - unwind[2], unwind[1], wz],
+          [unwind[0] - unwind[2], 1.62, wz],
+          [-0.28, 1.54, wz],
+          [0.16, 1.54, wz],
+          [rewind[0] - rewind[2], 1.64, wz],
+          [rewind[0] - rewind[2], rewind[1], wz],
         ],
-        0.12,
+        0.1,
         'z',
       );
+      for (const [x, y] of [
+        [unwind[0] - unwind[2] + 0.035, 1.62],
+        [0.16, 1.575],
+      ] as const)
+        b.cyl('metal', CHROME, 0.03, 0.2, [x, y, wz], 'z', 12);
+      b.box('metal', STEEL, [0.4, 0.02, 0.16], [-0.06, 1.526, wz]);
       b.screenUnit([-1.3, 1.2, -0.7], 0);
-      b.cyl('metal', IRON, 0.08, 0.06, [tx, ty, cabinet + 0.02], 'z', 16);
-      // scanner arch
-      for (const z of [0.0, 0.9]) b.box('metal', STEEL, [0.07, 1.7, 0.07], [-1.1, 0.85, z]);
-      b.body(PAINT.white, [0.22, 0.2, 1.0], [-1.1, 1.72, 0.45], 0.04);
-      b.box('glow', '#d94a4a', [0.015, 0.01, 0.7], [-1.1, 1.615, 0.45]);
-      b.panel(1.75, 1.1, 0.2);
       b.cabinet(-1.3, -0.95, 0.7, 1.5, 0.4);
+      // scanner arch over the stop after the label
+      for (const z of [0.0, 0.9]) b.box('metal', STEEL, [0.07, 1.7, 0.07], [pitch, 0.85, z]);
+      b.body(PAINT.white, [0.22, 0.2, 1.0], [pitch, 1.72, cz], 0.04);
+      b.box('glow', '#d94a4a', [0.015, 0.01, 0.7], [pitch, 1.615, cz]);
+      b.panel(1.75, 1.1, 0.2);
     }),
     moving: [
-      moving([-0.1, 1.95, -0.44], { kind: 'spin', axis: 'z', speed: 1.6 }, (b) =>
-        b.reel('#f3f5f7', 0.26, 0.12, [0, 0, 0], 'z'),
+      turning([unwind[0], unwind[1], wz], 'z', web / (2 * PI * unwind[2]), feed, (b) =>
+        b.reel('#f3f5f7', unwind[2], 0.12, [0, 0, 0], 'z'),
       ),
-      moving([0.48, 1.8, -0.44], { kind: 'spin', axis: 'z', speed: 2.4 }, (b) =>
-        b.reel('#d5dbe1', 0.14, 0.12, [0, 0, 0], 'z'),
+      turning([rewind[0], rewind[1], wz], 'z', -web / (2 * PI * rewind[2]), feed, (b) =>
+        b.reel('#d5dbe1', rewind[2], 0.12, [0, 0, 0], 'z'),
       ),
-      press([tx, ty, side], { axis: 'z', stroke: 0.42, guide: cabinet }, (b) => {
-        b.box('dark', DARK, [0.2, 0.14, 0.05], [0, 0, -0.025]);
-        b.cyl('metal', CHROME, 0.035, 0.8, [0, 0, -0.44], 'z', 10);
+      press([0, face, cz], { axis: 'y', stroke: -stroke, guide: arm }, (b) => {
+        b.box('dark', DARK, [0.22, 0.05, 0.16], [0, 0.025, 0]);
+        b.cyl('metal', CHROME, 0.035, 0.8, [0, 0.44, 0], 'y', 10);
       }),
+      // the label: on the tamp, then on the carton, which takes it along
+      keyed(
+        [0, face + stroke, cz],
+        'y',
+        [
+          { t: 0 },
+          { t: PRESS.start },
+          { t: PRESS.bottom, at: [0, -stroke, 0] },
+          { t: PRESS.feed, at: [0, -stroke, 0] },
+          { t: 1, at: [pitch, -stroke, 0] },
+        ],
+        topLabel,
+        { material: true },
+      ),
     ],
     flows: [
-      stepped(
-        [
-          [tx - 2, 0.752, 0.45],
-          [tx + 2, 0.752, 0.45],
-        ],
-        4,
-        (b) => carton(b),
-      ),
+      stepped([at(-2), at(1)], 3, (b) => carton(b, false)),
+      stepped([at(1), at(2)], 1, (b) => {
+        carton(b, false);
+        b.placed([0, 0.37, 0], 0, topLabel);
+      }),
     ],
   };
+}
+
+/** Printed label lying on a surface at the origin. */
+function topLabel(b: Builder): void {
+  b.box('paint', '#f7f9fb', [0.2, 0.003, 0.14], [0, -0.0015, 0]);
+  for (const i of range(6)) b.box('dark', '#20262e', [0.012, 0.001, 0.07], [-0.07 + i * 0.028, 0.0005, 0.02]);
 }

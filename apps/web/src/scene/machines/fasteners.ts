@@ -1,26 +1,35 @@
 import * as THREE from 'three';
-import { arcZ, type Builder, range, type V3, type Surface } from '../kit';
+import { arcX, arcZ, type Builder, range, type V3, type Surface } from '../kit';
 import {
   build,
   CHROME,
   DARK,
   flow,
   IRON,
+  keyed,
   type MachineModel,
   moving,
   type MovingPart,
   PAINT,
   PI,
+  port,
+  type Ports,
   press,
   STEEL,
-  stepped,
+  turning,
 } from './types';
 import { WEB_SPEED } from '../materials/surfaces';
-import { rollerSpeed } from './motion';
+import { PRESS, rollerSpeed } from './motion';
 
 /* Conceptual equipment for the three fastener chains. See the note in weaving.ts. */
 
 const BRASS = '#cf9a4c';
+/** Coil former: nip rollers that pull the filament in, their height, radius and filament speed in m/s. */
+const NIP = { y: 1.74, r: 0.035, speed: 0.25 } as const;
+/** Metres of tape drawn through the mould between two shots. */
+export const MOLD_STEP = 0.12;
+/** Metal element machine: metres of tape moved, and of wire drawn in, per press stroke. */
+export const METAL_FEED = { step: 0.1, wire: 0.03 } as const;
 /** What each product line looks like while it is being made. */
 const LINE = {
   coil: { accent: PAINT.cream, trim: '#b07a12', tape: '#8a4168', surface: 'chain' as Surface },
@@ -50,7 +59,6 @@ const reels = (z: number, color: string, width: number): MovingPart =>
       b.reel(color, 0.45, width, [0, 0, 0], 'z', '#7d8996');
       b.cyl('metal', IRON, 0.05, width + 0.5, [0, 0, -0.2], 'z', 12);
     },
-    { jitter: 0.06 },
   );
 const guideRollers = (z: number, width: number): MovingPart =>
   moving(
@@ -85,12 +93,20 @@ function chainBench(b: Builder, line: Line, z: number): void {
 
 // ------------------------------------------------------------------ chain assembly
 
+/** The web comes in under the left guide roller, and goes out under the right one; `x` is where it is worked on. */
+const chainPorts = (z: number, x: number): Ports => ({
+  input: port([-1.5, DECK, z], [1, 0, 0]),
+  process: [x, DECK, z],
+  output: port([1.5, DECK, z], [1, 0, 0]),
+});
+
 /** Coil line: two sewing heads join the coil to a pair of tapes. */
 function coilStitcher(): MachineModel {
   const z = 0.25;
   const heads = [-0.75, 0.55];
   return {
     beacon: [1.5, 2.6, -0.95],
+    ports: chainPorts(z, heads[0]!),
     fixed: build((b) => {
       chainBench(b, 'coil', z);
       b.ribbon(
@@ -175,6 +191,7 @@ function metalCalibrator(): MachineModel {
   const stands = [-0.95, -0.35];
   return {
     beacon: [1.5, 2.6, -0.95],
+    ports: chainPorts(z, stands[1]!),
     fixed: build((b) => {
       chainBench(b, 'metal', z);
       b.ribbon('chainMetal', LINE.metal.tape, webPath(z), 0.4, 'z');
@@ -233,6 +250,7 @@ function vislonTrimmer(): MachineModel {
   const cutters = [-0.8, 0.1];
   return {
     beacon: [1.5, 2.6, -0.95],
+    ports: chainPorts(z, cutters[1]!),
     fixed: build((b) => {
       chainBench(b, 'vislon', z);
       b.ribbon('chain', LINE.vislon.tape, webPath(z), 0.46, 'z');
@@ -240,7 +258,7 @@ function vislonTrimmer(): MachineModel {
         b.body(PAINT.white, [0.6, 1.25, 0.4], [x, 1.6, -0.6], 0.06);
         b.body('#2f8f4a', [0.5, 0.2, 0.8], [x, 2.1, -0.15], 0.05);
         b.motor(x, 2.02, z, 'y', 0.85, '#39424d');
-        b.ring('glass', '#bfe6f5', 0.26, 0.09, [x, 1.36, z], [PI / 2, 0, 0]);
+        b.ring('glass', '#bfe6f5', 0.26, 0.07, [x, 1.2, z], [PI / 2, 0, 0]);
         b.box('metal', STEEL, [0.55, 0.05, 0.7], [x, 1.05, z]);
       }
       // joining wedge
@@ -256,12 +274,13 @@ function vislonTrimmer(): MachineModel {
       reels(z, LINE.vislon.tape, 0.5),
       guideRollers(z, 0.7),
       moving(
-        cutters.map((x): V3 => [x, 1.36, z]),
+        // blades just above the web, on the shaft of the motor over it
+        cutters.map((x): V3 => [x, DECK + 0.05, z]),
         { kind: 'spin', axis: 'y', speed: 11 },
         (b) => {
-          b.cyl('metal', CHROME, 0.045, 0.6, [0, 0.15, 0], 'y', 10);
+          b.cyl('metal', CHROME, 0.045, 0.75, [0, 0.39, 0], 'y', 10);
           for (const k of range(3))
-            b.box('metal', '#f3f5f7', [0.4, 0.05, 0.05], [0, -0.08, 0], [0, (k * PI) / 3, 0]);
+            b.box('metal', '#f3f5f7', [0.4, 0.03, 0.05], [0, 0, 0], [0, (k * PI) / 3, 0]);
         },
       ),
     ],
@@ -302,6 +321,11 @@ export function coilFormer(): MachineModel {
   const y = 1.5;
   return {
     beacon: [1.75, 2.5, -1.1],
+    ports: {
+      input: port([0.32, 2.05, -0.8], [0, -1, 1]),
+      process: [0.4, y, 0],
+      output: port([1.55, 1.42, 0], [1, 0, 0]),
+    },
     fixed: build((b) => {
       b.feet(3.4, 2.1);
       b.body(PAINT.cream, [3.6, 0.86, 2.2], [0, 0.56, 0], 0.07);
@@ -333,17 +357,37 @@ export function coilFormer(): MachineModel {
       for (const yy of [2.05, 2.42]) b.box('metal', STEEL, [1.4, 0.06, 0.06], [0.3, yy, -0.95]);
       // bearings of the wind-up shaft
       for (const z of [-0.88, 0.88]) b.box('metal', STEEL, [0.1, 0.46, 0.08], [1.55, 1.25, z]);
-      lines.forEach((z, i) =>
+      // each filament comes off the rim of its reel, down through a guide eye, and over to the nip rollers
+      b.box('metal', STEEL, [1.4, 0.04, 0.04], [0.3, 1.8, -0.95]);
+      lines.forEach((z, i) => {
+        const off = -0.1 + i * 0.42 - 0.18;
+        b.rod('metal', STEEL, 0.012, [off, 1.8, -0.95], [off, 1.8, -0.82], 6);
+        b.ring('metal', CHROME, 0.022, 0.007, [off, 1.8, -0.8], [PI / 2, 0, 0]);
         b.thread(
           i === 1 ? '#f3f5f7' : '#58b7cc',
           [
-            [-0.1 + i * 0.42, 2.05, -0.7],
-            [-0.35, 1.85, z * 0.6],
+            [off, 2.05, -0.8],
+            [off, 1.8, -0.8],
+            [-0.37, NIP.y + 0.03, z * 0.8],
+            [-0.37, NIP.y - 0.03, z * 0.8],
             [-0.4, y + 0.11, z],
           ],
           0.012,
-        ),
-      );
+        );
+      });
+      // nip roller stands, and the formed coil running from each mandrel up onto the wind-up reel
+      for (const z of lines) {
+        b.box('metal', IRON, [0.2, 0.04, 0.05], [-0.37, NIP.y - 0.06, z * 0.8 - 0.07]);
+        b.thread(
+          '#7fcbdc',
+          [
+            [1.15, y, z],
+            [1.4, 1.62, z],
+            [1.55, 1.68, z],
+          ],
+          0.022,
+        );
+      }
       // cooling fans along the mandrels
       for (const x of [0.1, 0.7]) b.body('#39424d', [0.42, 0.12, 1.4], [x, 1.1, 0], 0.03, 'dark');
       b.guard(2.1, 0.75, 1.7, [0.3, 0, 0], 1.06);
@@ -377,14 +421,25 @@ export function coilFormer(): MachineModel {
         },
         { jitter: 0.15 },
       ),
+      // nip rollers pulling the filament from the reels into the heated head: a pair per mandrel, turning against
+      // each other so that both surfaces move with the filament between them
+      ...[-1, 1].map((side) =>
+        moving(
+          lines.map((z): V3 => [-0.37 + side * NIP.r * 1.15, NIP.y, z * 0.8]),
+          { kind: 'spin', axis: 'z', speed: side * rollerSpeed(NIP.speed, NIP.r) },
+          (b) => {
+            b.cyl('metal', CHROME, NIP.r, 0.05, [0, 0, 0], 'z', 14);
+            b.box('dark', DARK, [NIP.r * 1.9, 0.01, 0.052], [0, 0, 0]);
+          },
+        ),
+      ),
       moving(
         range(3).map((i): V3 => [-0.1 + i * 0.42, 2.05, -0.8]),
-        { kind: 'spin', axis: 'z', speed: 2 },
+        { kind: 'spin', axis: 'z', speed: rollerSpeed(NIP.speed, 0.18) },
         (b) => {
           b.reel('#7fcbdc', 0.18, 0.22, [0, 0, 0], 'z', '#7d8996');
           b.cyl('metal', IRON, 0.03, 0.34, [0, 0, -0.03], 'z', 8);
         },
-        { jitter: 0.3 },
       ),
       moving([1.55, 1.42, 0], { kind: 'spin', axis: 'z', speed: -1.8 }, (b) => {
         for (const z of lines) b.reel('#cfe9ef', 0.26, 0.36, [0, 0, z], 'z', '#7d8996');
@@ -405,9 +460,21 @@ export function metalElement(): MachineModel {
   /** Top of the tape on the die, and the underside of the press head. */
   const tape = 1.322;
   const head = 1.925;
+  /** Where the tape comes up out of the bed, and the roller it turns over. */
+  const [tapeX, tapeR] = [-0.28, 0.055];
+  const { step, wire } = METAL_FEED;
+  /** The feed only turns while the press is clear. */
+  const feed: [number, number] = [PRESS.feed, 1];
   return {
     beacon: [1.65, 2.75, -1.05],
     cycles: 12,
+    step,
+    ports: {
+      input: port([-0.72, 1.49, tz], [1, 0, 0]),
+      process: [px, tape, tz],
+      under: true,
+      output: port([1.43, 1.2, tz], [1, 0, 0]),
+    },
     fixed: build((b) => {
       b.feet(3.2, 2);
       b.body(PAINT.navy, [3.4, 0.8, 2.1], [0, 0.5, 0], 0.07);
@@ -419,20 +486,42 @@ export function metalElement(): MachineModel {
       b.box('metal', STEEL, [0.7, 0.06, 0.7], [0.35, 1.28, tz]);
       b.bolts([0.35, 2.25, 0.71], 0.24, 6, 'z', 0.035);
       b.plate([0.35, 2.42, 0.71], 0.34);
-      for (const s of [-0.28, 0.28])
+      for (const s of [-0.28, 0.28]) {
         b.cyl('metal', CHROME, 0.04, head - 1.28, [px + s, (head + 1.28) / 2, tz], 'y', 12);
+        // guide bushings at the top of the columns, collars at the die
+        b.cyl('metal', IRON, 0.065, 0.16, [px + s, head + 0.02, tz], 'y', 14);
+        b.cyl('metal', IRON, 0.06, 0.05, [px + s, 1.335, tz], 'y', 14);
+      }
+      // lower die and stripper, with the tape guide the feed gripper runs on
+      b.box('dark', '#3d4650', [0.4, 0.03, 0.32], [px, 1.3, tz]);
+      for (const s of [-1, 1])
+        b.box('metal', STEEL, [0.42, 0.025, 0.05], [px - 0.38, tape - 0.03, tz + s * 0.17]);
       // wire decoiler and straightener
       b.box('paint', PAINT.slate, [0.14, 0.95, 0.14], [-1.35, 1.35, tz - 0.4]);
-      b.body('#59636f', [0.5, 0.34, 0.2], [-0.5, 1.42, tz - 0.1], 0.03);
+      b.body('#59636f', [0.5, 0.34, 0.2], [-0.56, 1.42, tz - 0.1], 0.03);
       b.rod('metal', BRASS, 0.016, [-1.02, 2.11, tz + 0.02], [-0.72, 1.49, tz + 0.02]);
       b.rod('metal', BRASS, 0.016, [-0.72, 1.49, tz + 0.02], [-0.3, 1.49, tz + 0.02]);
       b.rod('metal', BRASS, 0.016, [-0.3, 1.49, tz + 0.02], [px - 0.14, tape + 0.02, tz]);
-      // tape comes up through the die and leaves as chain over the top roller
+      // plain tape comes up out of the bed, over a roller and into the die...
+      b.box('dark', '#10161e', [0.07, 0.006, 0.32], [tapeX, 0.972, tz]);
+      b.ribbon(
+        'tape',
+        LINE.metal.tape,
+        [
+          [tapeX, 0.97, tz],
+          [tapeX, tape - tapeR, tz],
+          ...arcZ(tz, tapeX + tapeR, tape - tapeR, tapeR, PI, PI / 2, 4),
+          [px, tape, tz],
+        ],
+        0.26,
+        'z',
+      );
+      // ...and leaves it with elements on, over the top roller
       b.ribbon(
         'chainMetal',
         LINE.metal.tape,
         [
-          [px - 0.3, tape, tz],
+          [px, tape, tz],
           [px + 0.3, tape, tz],
           [0.8, 1.48, tz],
           [1.03, 1.85, tz],
@@ -465,7 +554,7 @@ export function metalElement(): MachineModel {
           [0.4, 2.62, -0.62],
         ]),
       );
-      b.guard(1.2, 0.9, 0.4, [0.2, 0, 0.9], 0.96, 'mesh');
+      b.guard(1.2, 0.9, 0.4, [0.2, 0, 0.9], 0.96);
       b.hazard([1.6, 0.1, 0.02], [-0.6, 0.86, 1.07]);
       b.screenUnit([-1.2, 1.3, 1.05], 0);
       b.box('metal', IRON, [0.08, 0.3, 0.08], [-1.2, 1.05, 1.0]);
@@ -475,8 +564,27 @@ export function metalElement(): MachineModel {
         b.box('metal', CHROME, [0.2, 0.12, 0.2], [0, 0.06, 0]);
         b.body(PAINT.orange, [0.68, 0.26, 0.4], [0, 0.24, 0], 0.03);
         b.cyl('metal', STEEL, 0.13, 0.58, [0, 0.65, 0], 'y', 18);
+        // bushings riding on the columns
+        for (const s of [-0.28, 0.28]) b.cyl('metal', IRON, 0.06, 0.2, [s, 0.24, 0], 'y', 14);
       }),
-      moving([-1.35, 1.82, tz], { kind: 'spin', axis: 'z', speed: -0.9 }, (b) => {
+      // gripper feed: forward one step while the press is clear, back while the stripper holds the tape
+      keyed(
+        [px - 0.42, tape + 0.035, tz],
+        'x',
+        [
+          { t: 0, at: [step, 0, 0] },
+          { t: PRESS.start, at: [step, 0, 0] },
+          { t: PRESS.bottom, at: [0, 0, 0] },
+          { t: PRESS.feed, at: [0, 0, 0] },
+          { t: 1, at: [step, 0, 0] },
+        ],
+        (b) => {
+          b.body(PAINT.yellow, [0.16, 0.07, 0.4], [0, 0, 0], 0.015);
+          b.box('dark', DARK, [0.1, 0.03, 0.3], [0, -0.035, 0]);
+        },
+      ),
+      // wire decoiler: turns by the wire drawn in each stroke
+      turning([-1.35, 1.82, tz], 'z', -wire / (2 * PI * 0.44), feed, (b) => {
         b.reel(BRASS, 0.44, 0.3, [0, 0, 0], 'z', '#7d8996');
         b.cyl('metal', IRON, 0.05, 0.7, [0, 0, -0.2], 'z', 12);
       }),
@@ -485,20 +593,29 @@ export function metalElement(): MachineModel {
         b.box('paint', PAINT.yellow, [0.13, 0.8, 0.08], [0, 0, 0]);
         b.box('metal', STEEL, [0.13, 0.08, 0.8], [0, 0, 0]);
       }),
-      moving([1.43, 1.2, tz], { kind: 'spin', axis: 'z', speed: -1.5 }, (b) => {
+      // take-up and the roller over the top: as far as the chain moves
+      turning([1.43, 1.2, tz], 'z', -step / (2 * PI * 0.2), feed, (b) => {
         b.reel(LINE.metal.tape, 0.19, 0.3, [0, 0, 0], 'z', '#7d8996');
         b.cyl('metal', IRON, 0.03, 0.52, [0, 0, 0], 'z', 10);
       }),
-      moving([1.12, 1.84, tz], { kind: 'spin', axis: 'z', speed: -3.4 }, (b) =>
-        b.cyl('metal', CHROME, 0.085, 0.5, [0, 0, 0], 'z', 14),
-      ),
-      moving(
+      turning([1.12, 1.84, tz], 'z', -step / (2 * PI * 0.09), feed, (b) => {
+        b.cyl('metal', CHROME, 0.085, 0.5, [0, 0, 0], 'z', 14);
+        b.box('dark', DARK, [0.172, 0.015, 0.46], [0, 0, 0]);
+      }),
+      turning([tapeX + tapeR, tape - tapeR, tz], 'z', -step / (2 * PI * tapeR), feed, (b) => {
+        b.cyl('metal', CHROME, tapeR - 0.004, 0.34, [0, 0, 0], 'z', 14);
+        b.box('dark', DARK, [tapeR * 2, 0.012, 0.33], [0, 0, 0]);
+      }),
+      // straightener rolls under the wire
+      turning(
         [
           [-0.62, 1.42, tz + 0.02],
           [-0.5, 1.42, tz + 0.02],
           [-0.38, 1.42, tz + 0.02],
         ],
-        { kind: 'spin', axis: 'z', speed: 5 },
+        'z',
+        -wire / (2 * PI * 0.055),
+        feed,
         (b) => {
           b.cyl('metal', CHROME, 0.055, 0.06, [0, 0, 0], 'z', 14);
           b.box('dark', DARK, [0.09, 0.02, 0.07], [0, 0, 0]);
@@ -513,6 +630,11 @@ export function metalElement(): MachineModel {
 export function pelletFeeder(): MachineModel {
   return {
     beacon: [1.45, 2.6, 1.35],
+    ports: {
+      input: port([-1.15, 1.0, 1.35], [0, 1, 0]),
+      process: [0, 2.8, 0.95],
+      output: port([0.7, 0.6, 0], [1, 0, 0]),
+    },
     fixed: build((b) => {
       b.box('dark', '#59636f', [3.1, 0.08, 3.1], [0, 0.04, 0]);
       for (const x of [-1, 1])
@@ -600,9 +722,17 @@ export function molding(): MachineModel {
   /** Where the mould halves meet, and the end of the clamping cylinder. */
   const face = -0.45;
   const cylinder = -1.75;
+  /** Take-up reel in front of the bed: height, distance, radius. */
+  const take = { y: 0.46, z: 1.12, r: 0.21 };
   return {
     beacon: [3.0, 2.6, -1.0],
     cycles: 4,
+    step: MOLD_STEP,
+    ports: {
+      input: port([2.15, 2.55, -0.1], [0, -1, 0]),
+      process: [face, 1.55, -0.1],
+      output: port([face, take.y + 0.2, take.z], [0, 0, 1]),
+    },
     fixed: build((b) => {
       b.feet(5.8, 1.9);
       b.body(PAINT.white, [6.3, 0.8, 1.9], [0, 0.55, -0.1], 0.08);
@@ -655,11 +785,37 @@ export function molding(): MachineModel {
           LINE.vislon.tape,
           [
             [face, 1.55, dz],
-            [face, 0.98, dz],
+            [face, 0.95, dz],
           ],
           0.24,
           'z',
         );
+      }
+      // the two chains go down into the bed, come out of its front over a roller, and are wound up
+      b.box('dark', '#10161e', [0.06, 0.006, 0.8], [face, 0.952, -0.1]);
+      b.box('dark', '#10161e', [0.8, 0.08, 0.008], [face, 0.82, 0.852]);
+      for (const dx of [-0.2, 0.2])
+        b.ribbon(
+          'chain',
+          LINE.vislon.tape,
+          [
+            [face + dx, 0.825, 0.84],
+            ...arcX(face + dx, 0.775, 0.95, 0.05, PI / 2, 0.15, 4),
+            [face + dx, take.y + take.r + 0.005, take.z - 0.05],
+            [face + dx, take.y + take.r + 0.005, take.z],
+          ],
+          0.24,
+          'x',
+        );
+      for (const s of [-1, 1]) {
+        b.box('metal', STEEL, [0.04, 0.06, 0.16], [face + s * 0.44, 0.775, 0.92]);
+        b.box(
+          'paint',
+          PAINT.slate,
+          [0.06, take.y + 0.08, 0.14],
+          [face + s * 0.5, (take.y + 0.08) / 2, take.z],
+        );
+        b.box('dark', '#39424d', [0.14, 0.03, 0.3], [face + s * 0.5, 0.015, take.z]);
       }
       for (const z of [-0.62, 0.42]) b.box('metal', STEEL, [0.07, 0.62, 0.07], [-0.95, 2.45, z]);
       for (const z of [-0.62, 0.42]) b.box('metal', STEEL, [1.2, 0.07, 0.07], [-0.5, 2.2, z]);
@@ -668,8 +824,7 @@ export function molding(): MachineModel {
       for (const x of [-2.65, -1.4, -0.15]) b.box('metal', STEEL, [0.05, 1.3, 0.05], [x, 1.6, 0.8]);
       for (const y of [0.97, 2.25]) b.box('metal', STEEL, [2.55, 0.05, 0.05], [-1.4, y, 0.8]);
       b.box('paint', '#c9302c', [0.08, 0.14, 0.05], [-0.3, 2.1, 0.83]);
-      b.hazard([2.0, 0.1, 0.02], [-1.4, 0.86, 0.87]);
-      b.conveyor(-3.0, 0.5, 1.1, 0.7, 0.5);
+      b.hazard([1.6, 0.1, 0.02], [-1.9, 0.86, 0.87]);
       b.pipe(
         '#2f74a8',
         0.05,
@@ -692,27 +847,26 @@ export function molding(): MachineModel {
         for (const y of [-0.43, 0.43])
           for (const z of [-0.58, 0.58]) b.cyl('metal', IRON, 0.11, 0.36, [-0.43, y, z], 'x', 14);
       }),
-      moving([3.1, 1.4, -0.1], { kind: 'spin', axis: 'x', speed: 5 }, (b) => {
+      // screw drive: turns to take in the next shot, once the mould is filled and while it opens
+      turning([3.1, 1.4, -0.1], 'x', 3, [PRESS.lift, PRESS.top], (b) => {
         b.cyl('metal', '#8e99a6', 0.26, 0.08, [0, 0, 0], 'x', 20);
         b.box('paint', PAINT.yellow, [0.09, 0.44, 0.06], [0, 0, 0]);
       }),
-      moving([-0.95, 2.6, -0.1], { kind: 'spin', axis: 'z', speed: -1.4 }, (b) => {
+      // tape reel: lets out one step of tape while the mould is open
+      turning([-0.95, 2.6, -0.1], 'z', -MOLD_STEP / (2 * PI * 0.22), [PRESS.feed, 1], (b) => {
         b.reel(LINE.vislon.tape, 0.22, 0.8, [0, 0, 0], 'z', '#7d8996');
         b.cyl('metal', IRON, 0.04, 1.1, [0, 0, 0], 'z', 10);
       }),
+      // the moulded chain is wound up by the same length
+      turning([face, take.y, take.z], 'x', MOLD_STEP / (2 * PI * take.r), [PRESS.feed, 1], (b) => {
+        b.reel(LINE.vislon.tape, take.r, 0.8, [0, 0, 0], 'x', '#7d8996');
+        b.cyl('metal', IRON, 0.035, 1.02, [0, 0, 0], 'x', 10);
+      }),
+      turning([face, 0.775, 0.95], 'x', MOLD_STEP / (2 * PI * 0.05), [PRESS.feed, 1], (b) => {
+        b.cyl('metal', CHROME, 0.047, 0.84, [0, 0, 0], 'x', 14);
+        b.box('dark', DARK, [0.82, 0.012, 0.1], [0, 0, 0]);
+      }),
     ],
-    flows: [
-      stepped(
-        [
-          [0.4, 0.71, 1.1],
-          [-2.95, 0.71, 1.1],
-        ],
-        6,
-        (b) => {
-          b.box('fabric', LINE.vislon.tape, [0.4, 0.015, 0.22], [0, 0, 0]);
-          b.box('paint', '#dfe7ec', [0.4, 0.03, 0.05], [0, 0.01, 0]);
-        },
-      ),
-    ],
+    flows: [],
   };
 }

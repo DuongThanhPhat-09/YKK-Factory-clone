@@ -27,12 +27,12 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { api, command } from '../api';
 import { useLive } from '../store/live';
 import { useTrace } from '../store/trace';
-import { useUi } from '../store/ui';
+import { type MachinePart, useUi } from '../store/ui';
 import { playback } from '../scene/flow/FlowGoods';
 import { BatchStatusBadge, quantityOf, showIn3d } from './batch';
 import { BatchDetails } from './BatchInspector';
 import { MachineDetails, ScopeDetails } from './Inspector';
-import { Button, DoorBadge, num, oeeTone, pct, SEVERITY_COLOR, StatusBadge } from './ui';
+import { Button, DoorBadge, num, oeeTone, pct, Segments, SEVERITY_COLOR, StatusBadge } from './ui';
 
 const TONE = { ok: 'text-emerald-400', warn: 'text-amber-400', crit: 'text-red-400' } as const;
 
@@ -120,11 +120,20 @@ function Frame({
   );
 }
 
+const PARTS: { id: MachinePart; label: string }[] = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'input', label: 'Input' },
+  { id: 'process', label: 'Process' },
+  { id: 'output', label: 'Output' },
+];
+
 function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
   const live = useLive((s) => s.live?.machines[id]);
   const alarm = useLive((s) => s.live?.alarms.find((a) => a.machineId === id) ?? null);
   const clear = useUi((s) => s.clearMachine);
+  const part = useUi((s) => s.machinePart);
+  const viewPart = useUi((s) => s.viewMachinePart);
   if (!live) return null;
   const broken = live.status === 'FAULT' || live.status === 'WARNING' || live.status === 'OFFLINE';
   return (
@@ -167,6 +176,11 @@ function MachineCard({ id }: { id: string }) {
               {alarm?.description ?? live.reason ?? 'No alarm'}
             </span>
           </p>
+          {def.type !== 'asrs' && (
+            <div className="px-3 pb-2">
+              <Segments label="Look at" value={part} options={PARTS} onPick={viewPart} />
+            </div>
+          )}
         </>
       }
       actions={
