@@ -120,7 +120,8 @@ The simulation leaves out:
 - Cost, individual orders and delivery dates.
 - Drivers' judgement. Vehicles follow timetables that reserve floor space in advance, so that they do not meet; real traffic rules, sensors and right of way are not modelled.
 - Batteries, drivers and breakdowns of vehicles.
-- Single pieces inside machines. A job is a batch; the sliders, cartons or lengths of chain seen in a machine show what it does with one, and their number is not a count. Rejects are counted by the simulation and not drawn one by one: the reject pusher of the slider inspection stands still.
+- Single pieces inside machines. A job is a batch; the sliders, cartons or lengths of chain seen in a machine show what it does with one, and their number is not a count. Rejects are counted by the simulation; one drawn reject stands for several (20 sliders, 10 m of tape, 1 m of chain, 5 bags), and which piece of the picture is rejected means nothing.
+- Real mechanisms. The store and wet box beside the dyeing vessel, the way barrels of sliders are filled, plated and emptied, the folding of cartons, and the way faults on tape and chain are marked are invented so that goods can be followed; they do not describe any real machine.
 - Forces. Speeds, strokes and turning follow set curves; there are no masses, friction or collisions.
 - Reversing. Vehicles only drive forwards and turn on the spot. When a door goes out of service, a vehicle that could only stop where another is planned to pass goes through the door first rather than block that one for good.
 - Lift timing. A ride takes the same 41 simulated seconds as before. Within it the platform travels 8 m in 12 seconds (about 0.67 m/s), and the time the gates and the turn leave is shared between driving on and off, so that no vehicle is drawn faster than it drives (at most 24 m/min, measured, for some 5.6 m on and 2.7 m off; a cart drives 26). Measured over 12 simulated hours, output is within 0.1 % of V3.3.

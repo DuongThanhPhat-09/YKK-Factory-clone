@@ -1,6 +1,7 @@
 import type { MachineStatus } from '@twin/shared';
 import { machineById } from '@twin/shared';
 import { processing, simRunning, simSpeed, statusOf, useLive } from '../../store/live';
+import { newWatch, type RejectWatch } from './quality';
 
 /** Animation pace for a status: stopped machines do not move. */
 export const PACE: Record<MachineStatus, number> = {
@@ -29,6 +30,8 @@ export interface Drive {
   /** Share of the present job that is shown as done, 0..1. Follows what the server reports. */
   work: number;
   job: string | null;
+  /** The job `work` belongs to: the one before `job` until that has been drawn to its end. */
+  drawn: string | null;
   /** Where `work` is heading, over 1 while the previous job is still being finished, and how fast. */
   target: number;
   rate: number;
@@ -37,6 +40,11 @@ export interface Drive {
   at: number;
   /** Jobs drawn to the end, so that machine cycles count on from one job to the next. */
   jobs: number;
+  /** Batch that is being made as drawn, the one made before it, and the one the server has moved on to. */
+  batch: string | null;
+  last: string | null;
+  next: string | null;
+  rejects: RejectWatch;
 }
 
 export const newDrive = (time = 0): Drive => ({
@@ -44,15 +52,17 @@ export const newDrive = (time = 0): Drive => ({
   pace: 0,
   work: 0,
   job: null,
+  drawn: null,
   target: 0,
   rate: 0,
   seen: null,
   at: -Infinity,
   jobs: 0,
+  batch: null,
+  last: null,
+  next: null,
+  rejects: newWatch(),
 });
-
-/** Whether a job is being drawn: the present one, or the last one being finished after the server moved on. */
-export const hasWork = (d: Drive): boolean => d.job !== null || d.target > d.work;
 
 /** Seconds between live messages: a step of the job is drawn over this long. */
 const STEP = 0.55;
@@ -82,19 +92,23 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
   if (live !== d.seen || fresh) {
     const job = live?.flow.machines[id]?.job ?? null;
     d.seen = live;
-    if (fresh || (job && job.id === d.job && job.progress < d.work - 1e-6)) {
+    d.next = job?.batchId ?? null;
+    if (fresh || (job && job.id === d.drawn && job.progress < d.work - 1e-6)) {
       d.target = job?.progress ?? 0;
       d.rate = 0;
       const moved = d.work !== d.target;
       d.work = d.target;
-      d.job = job?.id ?? null;
+      d.job = d.drawn = job?.id ?? null;
+      d.batch = d.next ?? d.batch;
       return moved;
     }
     // The previous job is finished first, then the next one begins.
-    if (job?.id === d.job) d.target = job ? job.progress : d.target;
-    else d.target = (d.job ? 1 : 0) + (job?.progress ?? 0);
-    if (!d.job && job) d.work = 0;
     d.job = job?.id ?? null;
+    d.drawn ??= d.job;
+    const owed = d.drawn !== d.job;
+    d.target = (owed ? 1 : 0) + (job?.progress ?? 0);
+    // While the previous job is still being finished, what is in the machine belongs to that one.
+    if (!owed) d.batch = d.next ?? d.batch;
     d.rate = Math.max(0, d.target - d.work) / STEP;
   }
   if (d.work >= d.target || !simRunning() || STOPPED.has(statusOf(id))) return false;
@@ -103,6 +117,9 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
     d.work -= 1;
     d.target -= 1;
     d.jobs = (d.jobs + 1) % 10000;
+    d.drawn = d.job;
+    d.last = d.batch;
+    d.batch = d.next;
   }
   return true;
 }

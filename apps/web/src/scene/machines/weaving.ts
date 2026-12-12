@@ -1,7 +1,7 @@
 import { arcX, range, type V3 } from '../kit';
 import { WEB_SPEED } from '../materials/surfaces';
 import { rollerSpeed } from './motion';
-import { build, CHROME, DARK, IRON, type MachineModel, moving, PAINT, PI, STEEL, TAPE } from './types';
+import { build, CHROME, DARK, IRON, type MachineModel, moving, PAINT, PI, port, STEEL, TAPE } from './types';
 
 /*
  * Conceptual equipment, drawn from the general principle of each process step and not from any real product.
@@ -38,6 +38,11 @@ export function loom(): MachineModel {
   const endX = (k: number) => -0.11 + k * spacing;
   return {
     beacon: [2.12, 2.95, -1.05],
+    ports: {
+      input: { ...port([0, 1.5, -1.0], [0, 0, 1]), back: true },
+      process: [0, WARP.y, WARP.fell],
+      output: port([0, 1.0, 1.1], [0, 0, 1]),
+    },
     fixed: build((b) => {
       // ---- end frames: cast bodies with covers, inspection plates and vents
       for (const s of [-1, 1]) {
@@ -95,11 +100,23 @@ export function loom(): MachineModel {
           if (k % Math.round(ends / shown) !== 0 && b.lod < 2) continue;
           const dx = endX(k);
           const low = k % 2 === 0;
-          b.thread(YARN, [
-            [x + dx * 1.5, low ? 1.1 : 1.9, low ? -1.2 : -1.28],
-            [x + dx * 1.3, low ? 1.5 : 2.06, -0.98],
-            [x + dx, WARP.y, WARP.lease],
-          ]);
+          // off the beam and over its guide roller, along the common tangent
+          b.thread(
+            YARN,
+            low
+              ? [
+                  [x + dx * 1.5, 1.106, -1.617],
+                  [x + dx * 1.3, 1.494, -1.014],
+                  [x + dx * 1.28, 1.502, -0.978],
+                  [x + dx, WARP.y, WARP.lease],
+                ]
+              : [
+                  [x + dx * 1.5, 1.968, -1.48],
+                  [x + dx * 1.3, 2.062, -0.992],
+                  [x + dx * 1.28, 2.034, -0.926],
+                  [x + dx, WARP.y, WARP.lease],
+                ],
+          );
         }
       // lease rods, and their brackets
       for (const dy of [-0.025, 0.025])
@@ -183,7 +200,7 @@ export function loom(): MachineModel {
         { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED * CRIMP, 0.36) },
         (b) => {
           b.cyl('metal', IRON, 0.05, 4.0, [0, 0, 0], 'x', 12);
-          for (const x of [-1.46, -0.49, 0.49, 1.46]) b.reel(YARN, 0.36, 0.82, [x, 0, 0], 'x', FLANGE);
+          for (const x of [-1.46, -0.49, 0.49, 1.46]) b.reel(YARN, 0.36, 0.89, [x, 0, 0], 'x', FLANGE);
         },
       ),
       moving(
@@ -191,7 +208,7 @@ export function loom(): MachineModel {
         { kind: 'spin', axis: 'x', speed: rollerSpeed(TAPE_SPEED * CRIMP, 0.31) },
         (b) => {
           b.cyl('metal', IRON, 0.05, 4.0, [0, 0, 0], 'x', 12);
-          for (const x of [-1.46, -0.49, 0.49, 1.46]) b.reel('#f6f1e6', 0.31, 0.82, [x, 0, 0], 'x', FLANGE);
+          for (const x of [-1.46, -0.49, 0.49, 1.46]) b.reel('#f6f1e6', 0.31, 0.89, [x, 0, 0], 'x', FLANGE);
         },
       ),
       // yarn guide rollers
@@ -326,9 +343,25 @@ function shedEnds(lanes: number[], ends: number, endX: (k: number) => number, sp
 
 /** Spool rack that feeds prepared yarn to the looms. */
 export function yarnCreel(): MachineModel {
-  const spools = range(9).flatMap((c) => [0.62, 1.4, 2.18, 2.9].map((y): V3 => [0, y, -3.8 + c * 0.85]));
+  const tiers = [0.62, 1.4, 2.18, 2.9];
+  const columns = range(9).map((c) => -3.8 + c * 0.85);
+  const spools = columns.flatMap((z) => tiers.map((y): V3 => [0, y, z]));
+  /** The guide board at the head of the rack, and its eye for the yarn from column `c`, tier `t`, side `s`. */
+  const board = 3.65;
+  const eye = (c: number, t: number, s: number): V3 => [
+    s * (0.42 + c * 0.065),
+    0.72 + t * 0.5,
+    board + 0.035,
+  ];
+  /** Guide rods above the spools: height over the axle, and distance along the rack. */
+  const [over, after] = [0.37, 0.43];
   return {
     beacon: [1.2, 3.5, 3.95],
+    ports: {
+      input: port([0.95, 1.9, 0.4], [-1, 0, 0]),
+      process: [0, 1.4, board],
+      output: port([0, 1.36, 4.02], [0, 0, 1]),
+    },
     fixed: build((b) => {
       const frame = '#2a5f9c';
       for (const z of [-4.1, -2.05, 0, 2.05, 3.45]) {
@@ -341,33 +374,32 @@ export function yarnCreel(): MachineModel {
       for (const x of [-0.95, 0.95])
         for (const y of [0.25, 0.62, 1.4, 2.18, 2.9, 3.22])
           b.box('paint', frame, [0.06, 0.06, 7.65], [x, y, -0.33]);
-      // yarns leave each spool for the guide board, then bundle into the collector head
-      const board = 3.65;
       for (const x of [-1.05, 1.05]) b.box('metal', STEEL, [0.08, 2.9, 0.1], [x, 1.45, board]);
-      for (const i of range(5)) b.box('metal', STEEL, [2.1, 0.05, 0.05], [0, 0.65 + i * 0.5, board]);
-      spools.forEach(([, y, z], i) => {
-        for (const s of [-1, 1])
-          b.thread(YARNS[i % 4]!, [
-            [s * 0.75, y + 0.2, z],
-            [s * 1.12, y + 0.08, z + 0.4],
-            [s * (1.0 - (i % 4) * 0.12), 0.75 + (i % 9) * 0.22, board],
-          ]);
-      });
-      b.fine(() =>
-        range(48).forEach((i) =>
-          b.ring('metal', '#eef2f5', 0.03, 0.01, [
-            -0.95 + (i % 12) * 0.172,
-            0.68 + Math.floor(i / 12) * 0.5,
-            board + 0.03,
-          ]),
-        ),
+      for (const i of range(5)) b.box('metal', STEEL, [2.1, 0.05, 0.05], [0, 0.69 + i * 0.5 - 0.02, board]);
+      // Each yarn leaves its spool at the top, goes over a rod and round its end, along the side of the rack to the
+      // head, through its own eye in the board, and into the collector.
+      columns.forEach((z, c) =>
+        tiers.forEach((y, t) => {
+          b.rod('metal', CHROME, 0.01, [-1.04, y + over, z + after], [1.04, y + over, z + after], 6);
+          for (const s of [-1, 1]) {
+            const side = s * (1.055 + c * 0.008);
+            b.thread(YARNS[s > 0 ? 2 : 0]!, [
+              [s * 0.58, y + 0.272, z],
+              [s * 0.58, y + over + 0.014, z + after],
+              [side, y + over + 0.01, z + after + 0.02],
+              [side, y + over, 3.42],
+              eye(c, t, s),
+              [s * (0.04 + c * 0.018), 1.36, 4.02],
+            ]);
+            b.fine(() => {
+              b.box('paint', frame, [0.025, over, 0.025], [s * 0.95, y + over / 2, z + after]);
+              b.cyl('metal', '#eef2f5', 0.018, 0.014, eye(c, t, s), 'z', 8);
+            });
+          }
+        }),
       );
-      range(24).forEach((i) =>
-        b.thread(YARNS[i % 4]!, [
-          [-0.9 + (i % 12) * 0.16, 0.68 + (i % 4) * 0.5, board + 0.03],
-          [-0.15 + (i % 12) * 0.027, 1.36, 4.02],
-        ]),
-      );
+      // the corner posts round which the yarns turn towards the board
+      for (const s of [-1, 1]) b.cyl('metal', CHROME, 0.02, 3.35, [s * 1.03, 1.675, 3.4], 'y', 10);
       b.body(PAINT.white, [1.0, 1.2, 0.36], [0, 0.62, 3.98], 0.06);
       b.body(PAINT.teal, [1.04, 0.12, 0.4], [0, 1.2, 3.98], 0.03);
       b.panel(-1.15, 3.9, -0.2);
@@ -406,6 +438,11 @@ export function tapeCollector(): MachineModel {
   const xs = [-1.2, 0, 1.2];
   return {
     beacon: [1.85, 2.75, -0.95],
+    ports: {
+      input: port([0, 1.5, -0.98], [0, 1, 0]),
+      process: [0, 1.85, -0.14],
+      output: port([0, 1.75, 0.5], [0, 0, 1]),
+    },
     fixed: build((b) => {
       b.feet(3.6, 1.9);
       b.body(PAINT.white, [3.9, 0.62, 2.2], [0, 0.47, 0], 0.07);

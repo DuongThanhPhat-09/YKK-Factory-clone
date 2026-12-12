@@ -18,6 +18,7 @@ import { simRunning, useLive } from '../../store/live';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
 import type { Part, Surface } from '../kit';
+import { inOneDraw } from '../materials/solid';
 import { castsShadow, MATERIALS } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
 import { type GoodsKind, goodsModel, tintOf } from './goods';
@@ -74,7 +75,6 @@ function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[
   return out;
 }
 const SMALL: readonly Surface[] = ['paint', 'dark'];
-const SMALL_VEHICLE: readonly Surface[] = ['paint', 'dark', 'metal', 'fabric'];
 
 /** Instances of one model. Instances are placed, never scaled. */
 class Pool {
@@ -171,8 +171,8 @@ class GoodsField {
     this.group.add(this.marks, this.picks);
     for (const type of VEHICLE_TYPE_IDS) {
       const m = vehicleModel(type);
-      this.bodies.set(type, new Pool(simplified(m.body, SMALL_VEHICLE), 64, false));
-      this.wheels.set(type, new Pool(simplified(m.wheel, SMALL_VEHICLE), 256, false, false));
+      this.bodies.set(type, new Pool(inOneDraw(m.body), 64, false));
+      this.wheels.set(type, new Pool(inOneDraw(m.wheel), 256, false, false));
     }
     for (const p of [...this.bodies.values(), ...this.wheels.values()]) this.group.add(...p.meshes);
   }

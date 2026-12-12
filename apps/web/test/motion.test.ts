@@ -229,7 +229,9 @@ describe('machine motion in general', () => {
         for (const s of [0, 0.2, 0.4, 0.6, 0.8]) {
           poseMotion(matrix, part.at[0]!, part.motion, s * 10, 0, s);
           size.setFromMatrixScale(matrix);
-          const away = part.motion.kind === 'keys' && !keyPose(part.motion.keys, s, pose).show;
+          const away =
+            part.motion.kind === 'keys' &&
+            !keyPose(part.motion.keys, s / (part.motion.period ?? 1), pose).show;
           for (const v of size.toArray()) expect(v).toBeCloseTo(away ? 0 : 1, 6);
         }
   });

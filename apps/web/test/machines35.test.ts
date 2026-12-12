@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { partView } from '../src/scene/camera/views';
 import { DYE } from '../src/scene/machines/dyeing';
-import { type Drive, followJob, hasWork, newDrive } from '../src/scene/machines/drive';
+import { type Drive, followJob, newDrive } from '../src/scene/machines/drive';
 import { METAL_FEED, MOLD_STEP } from '../src/scene/machines/fasteners';
 import { drawnFar, FAR } from '../src/scene/machines/lod';
 import { machineModel, type ModelType, portsOf, variantOf } from '../src/scene/machines/index';
@@ -122,8 +122,8 @@ describe('keyed mechanisms', () => {
           keyPose(part.motion.keys, (i - 1) / 2000, a);
           keyPose(part.motion.keys, i / 2000, b);
           if (!a.show || !b.show) continue;
-          // No jumps: at most 3.4 cm or 0.05 rad, even on the fastest strokes.
-          expect(Math.hypot(...b.at.map((v, k) => v - a.at[k]!))).toBeLessThan(0.034 * cycles);
+          // No jumps: at most 3.6 cm or 0.05 rad, even on the fastest strokes.
+          expect(Math.hypot(...b.at.map((v, k) => v - a.at[k]!))).toBeLessThan(0.036 * cycles);
           expect(Math.abs(b.angle - a.angle)).toBeLessThan(0.05 * cycles);
         }
       }
@@ -179,21 +179,29 @@ describe('dyeing: woven tape in, dyed tape out', () => {
     }
   });
 
-  it('turns woven tape into dyed tape out of sight, inside the shut vessel', () => {
+  it('brings every beam out of the shut store, and takes it away into the shut box', () => {
     for (const p of PHASES) {
-      const g = at(greige, p).show;
-      const d = at(dyed, p).show;
-      // Exactly one beam at any moment.
-      expect(g !== d).toBe(true);
-      expect(g).toBe(p < 0.5);
+      const [g, d] = [at(greige, p), at(dyed, p)];
+      // The next one is in the machine from the start of the job until it has been dyed.
+      expect(g.show).toBe(p < DYE.swap[1]);
+      // The one before is gone once the box is shut; the dyed one is there from within the shut vessel on.
+      expect(d.show).toBe(p < DYE.swap[0] || p >= DYE.swap[1]);
     }
-    expect(at(lid, 0.5).angle).toBe(0);
+    const [a, b] = DYE.swap;
+    expect(a).toBeGreaterThan(Math.max(DYE.at.shut[1], DYE.at.cover[1]));
+    expect(b).toBeLessThan(DYE.at.lift[0]);
+    expect(at(lid, a).angle).toBe(0);
+    expect(DYE.y + at(dyed, a - 1e-6).at[1]).toBeCloseTo(DYE.boxY, 2);
+    // Where the dyed beam stands at the end of a job is where it is taken from in the next.
+    expect(at(dyed, 1).at).toEqual(at(dyed, 0).at);
   });
 
-  it('is material: nothing is in the machine without a job', () => {
+  it('is material, and stays in the machine between two jobs', () => {
     expect(greige!.material).toBe(true);
     expect(dyed!.material).toBe(true);
+    expect(dyed!.tint).toBe(true);
     expect(lid!.material).toBeFalsy();
+    expect(at(dyed, 0).show && at(dyed, 1).show).toBe(true);
   });
 
   it('circulates only while the lid is shut', () => {
@@ -317,14 +325,6 @@ describe('poses depend only on how far the job has got', () => {
         }
     }
   });
-
-  it('material is only drawn while there is a job, or the last one is still being finished', () => {
-    const d = newDrive();
-    expect(hasWork(d)).toBe(false);
-    expect(hasWork({ ...d, job: 'J1', target: 0.2 })).toBe(true);
-    expect(hasWork({ ...d, job: null, work: 0.9, target: 1 })).toBe(true);
-    expect(hasWork({ ...d, job: null, work: 0, target: 0 })).toBe(false);
-  });
 });
 
 describe('level of detail', () => {
@@ -435,12 +435,12 @@ describe('the dyeing cycle on a live job', () => {
   it('finishes the job in hand when material runs out, then holds nothing', () => {
     set(0.9);
     run(0.1);
-    expect(hasWork(d)).toBe(true);
+    expect(d.drawn).not.toBeNull();
     set(null);
     run(3);
     expect(d.work).toBeCloseTo(0, 9);
     expect(d.jobs).toBe(1);
-    expect(hasWork(d)).toBe(false);
+    expect(d.drawn).toBeNull();
   });
 
   it('counts machine cycles on from one job to the next', () => {

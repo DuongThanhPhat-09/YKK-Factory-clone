@@ -7,6 +7,7 @@ import {
   IRON,
   keyed,
   type Keyframe,
+  lengthOf,
   type MachineModel,
   moving,
   PAINT,
@@ -18,6 +19,7 @@ import {
   turning,
 } from './types';
 import { PRESS } from './motion';
+import type { Gate } from './quality';
 
 /* Conceptual equipment for slider manufacturing. See the note in weaving.ts. */
 
@@ -32,12 +34,22 @@ export const sliderPiece = (b: Builder, color = GOLD) => {
 
 /** Melting and dosing: hopper, furnace drum and a cooled billet conveyor. */
 export function materialPrep(): MachineModel {
+  /** Billets come down a chute out of the furnace, ride on the belt, and drop into a bin at its end. */
+  const way: V3[] = [
+    [0.15, 1.17, 0.2],
+    [0.15, 0.765, 1.1],
+    [0.22, 0.68, 1.2],
+    [1.45, 0.68, 1.2],
+    [1.6, 0.6, 1.2],
+    [1.62, 0.4, 1.2],
+  ];
+  const billet = (b: Builder) => b.cyl('metal', ALLOY, 0.06, 0.24, [0, 0, 0], 'z', 10);
   return {
-    beacon: [1.55, 2.6, 1.35],
+    beacon: [1.7, 2.6, 0.7],
     ports: {
       input: port([0, 3.7, -0.15], [0, -1, 0]),
       process: [-0.2, 1.42, 0.5],
-      output: port([1.7, 0.68, 1.05], [1, 0, 0]),
+      output: port([1.4, 0.68, 1.2], [1, 0, 0]),
     },
     fixed: build((b) => {
       b.box('dark', '#59636f', [3.6, 0.08, 3.1], [0, 0.04, 0]);
@@ -75,8 +87,11 @@ export function materialPrep(): MachineModel {
         [-1.7, 0.2, -0.6],
       ]);
       b.motor(-1.45, 1.35, 0.2, 'x', 1.2);
-      b.conveyor(0.15, 1.8, 1.05, 0.62, 0.5);
-      b.box('metal', STEEL, [0.5, 0.04, 0.6], [0.15, 0.85, 0.75], [0.5, 0, 0]);
+      b.conveyor(0.1, 1.42, 1.2, 0.62, 0.5);
+      b.box('metal', STEEL, [0.4, 0.02, 0.85], [0.15, 0.865, 0.7], [0.4229, 0, 0]);
+      for (const s of [-1, 1])
+        b.box('metal', STEEL, [0.015, 0.08, 0.85], [0.15 + s * 0.2, 0.9, 0.7], [0.4229, 0, 0]);
+      b.bin([1.63, 0.08, 1.2], [0.36, 0.42, 0.46], PAINT.slate, (n) => billet(n), 7);
       b.cabinet(-1.35, 1.25, 0.8, 1.8, 0.45);
       b.ladder([1.35, 0.08, -1.0], 3.3, 0.4);
       b.panel(1.6, -0.2, PI / 2);
@@ -91,17 +106,7 @@ export function materialPrep(): MachineModel {
         for (const k of range(3)) b.box('dark', DARK, [0.14, 0.7, 0.07], [0, 0, 0], [(k * PI) / 3, 0, 0]);
       }),
     ],
-    flows: [
-      flow(
-        [
-          [0.2, 0.68, 1.05],
-          [1.8, 0.68, 1.05],
-        ],
-        6,
-        0.5,
-        (b) => b.cyl('metal', ALLOY, 0.06, 0.24, [0, 0, 0], 'z', 10),
-      ),
-    ],
+    flows: [flow(way, 8, 0.5, billet)],
   };
 }
 
@@ -121,19 +126,22 @@ export function formingPress(): MachineModel {
   const feed: [number, number] = [PRESS.feed, 1];
   /** Parts leave the die down a chute in front, onto the belt. */
   const parts: V3[] = [
-    [0.6, 1.06, 0.88],
-    [0.6, 0.64, 1.35],
-    [1.6, 0.626, 1.35],
+    [0.45, 1.21, 0.2],
+    [0.45, 0.885, 1.27],
+    [0.47, 0.665, 1.36],
+    [1.32, 0.665, 1.36],
+    [1.46, 0.58, 1.36],
+    [1.48, 0.4, 1.36],
   ];
   return {
     beacon: [1.15, 4.1, 0.75],
     cycles: 8,
-    belt: (Math.hypot(0.42, 0.47) + Math.hypot(1, 0.014)) / 6,
+    belt: lengthOf(parts) / 10,
     ports: {
       input: port([-1.5, 1.45, cz], [1, 0, 0]),
       process: [cx, strip, cz],
       under: true,
-      output: port(parts[2]!, [1, 0, 0]),
+      output: port(parts[3]!, [1, 0, 0]),
     },
     fixed: build((b) => {
       b.body(PAINT.navy, [2.6, 0.85, 2.3], [0.1, 0.45, 0], 0.06);
@@ -190,8 +198,12 @@ export function formingPress(): MachineModel {
       b.box('glass', '#b9dfee', [1.3, 1.5, 0.012], [0.15, 1.85, 0.82]);
       for (const x of [-0.5, 0.8]) b.box('metal', STEEL, [0.05, 1.55, 0.05], [x, 1.85, 0.82]);
       for (const x of [-0.82, 1.12]) b.body(PAINT.yellow, [0.1, 1.4, 0.1], [x, 1.8, 0.95], 0.02);
-      b.conveyor(0.5, 1.62, 1.35, 0.6, 0.36);
-      b.box('metal', STEEL, [0.4, 0.03, 0.6], [0.6, 0.9, 1.12], [0.6, 0, 0]);
+      b.conveyor(0.3, 1.3, 1.36, 0.64, 0.32);
+      b.box('dark', '#10161e', [0.2, 0.1, 0.006], [0.45, 1.2, cz + 0.402]);
+      b.box('metal', STEEL, [0.28, 0.015, 0.95], [0.45, 1.003, 0.83], [0.2943, 0, 0]);
+      for (const s of [-1, 1])
+        b.box('metal', STEEL, [0.012, 0.06, 0.95], [0.45 + s * 0.134, 1.03, 0.83], [0.2943, 0, 0]);
+      b.bin([1.49, 0, 1.36], [0.34, 0.5, 0.4], PAINT.slate, (n) => sliderPiece(n, ALLOY), 12);
       b.cabinet(1.2, -1.25, 0.75, 1.9, 0.45);
       b.panel(-1.3, 1.25, 0);
       // main motor on the crown, belted to the flywheel
@@ -259,7 +271,7 @@ export function formingPress(): MachineModel {
       ),
     ],
     flows: [
-      stepped(parts, 6, (b) => sliderPiece(b, ALLOY)),
+      stepped(parts, 10, (b) => sliderPiece(b, ALLOY)),
       // blanks punched out of the strip
       stepped(
         [
@@ -276,57 +288,156 @@ export function formingPress(): MachineModel {
 /** Where the carriers stand on the surface line, along it: a loading stand, three tanks and an unloading stand. */
 export const PLACES = range(5).map((i) => -2.6 + i * 1.25);
 /** Heights of a carrier: in a tank or on a stand, and hanging from the hoist. Cycles for one round of the hoist. */
-export const HOIST = { down: 1.3, up: 2.35, period: 3 } as const;
+export const HOIST = { down: 1.3, up: 2.35, period: 5 } as const;
+/** Places where a carrier is filled, gets its surface, and is emptied. */
+const FILL = 0;
+const PLATE = 2;
+const EMPTY = 4;
+
+/** A stretch of the round, as shares of it. */
+type Span = readonly [from: number, to: number];
+/** Two of the six faces of a barrel, by their angle from the top, in the order in which they come to lie lowest. */
+const SIDES = [
+  [270, 330],
+  [30, 90],
+  [150, 210],
+].map((pair) => pair.map((deg) => (deg * PI) / 180));
 
 /**
- * The round of the hoist: starting from the last tank, it lifts each carrier over to the next place, so that the one
- * it is going to is always empty. Move `n` takes the carrier at place 3 - n to place 4 - n.
+ * The round of the hoist. Starting from the last tank, it lifts each carrier over to the next place, so that the one
+ * it is going to is always empty; then it brings the emptied carrier back to the loading stand. Move `n` (0..3) takes
+ * the carrier at place 3 - n to place 4 - n. At the end every place holds what it held at the beginning: carrier i
+ * has become carrier i + 1, and the last one the first.
+ *
+ * Barrels turn while they stand. Where they are filled, plated or emptied they stop three times, each time with
+ * another third of their faces at the bottom; `fill`, `plate` and `empty` are those stops.
  */
-export function hoistRound(): { hook: Keyframe[]; carriers: Keyframe[][] } {
+export function hoistRound() {
   const rise = HOIST.up - HOIST.down;
-  const rest: Keyframe = { t: 0, at: [PLACES[3]!, rise, 0] };
-  const hook: Keyframe[] = [rest];
-  const carriers: Keyframe[][] = range(4).map(() => []);
-  /** Barrels turn this often in a round, in steps of a sixth: they have six sides. */
-  const turn = (share: number) => (Math.round(share * 10 * 6) / 6) * PI * 2;
-  for (const n of range(4)) {
-    const from = 3 - n;
-    const [x0, x1] = [PLACES[from]!, PLACES[from + 1]!];
-    const t = (u: number) => (n + u) / 4;
-    // Down to the carrier, up with it, across, down, and up again without it.
-    hook.push(
-      { t: t(0.03), at: [x0, rise, 0] },
-      { t: t(0.16), at: [x0, 0, 0] },
-      { t: t(0.2), at: [x0, 0, 0] },
-      { t: t(0.36), at: [x0, rise, 0] },
-      { t: t(0.52), at: [x1, rise, 0] },
-      { t: t(0.68), at: [x1, 0, 0] },
-      { t: t(0.72), at: [x1, 0, 0] },
-      { t: t(0.84), at: [x1, rise, 0] },
-    );
-    // It turns while it stands in a tank, and is still while the hoist has it.
-    const before = from > 0 ? turn(t(0.14)) : 0;
-    const after = from < 3 ? turn(1 - t(0.74)) : 0;
-    carriers[from] = [
-      { t: 0, at: [x0, 0, 0] },
-      { t: t(0.14), at: [x0, 0, 0], angle: before },
-      { t: t(0.2), at: [x0, 0, 0], angle: before },
-      { t: t(0.36), at: [x0, rise, 0], angle: before },
-      { t: t(0.52), at: [x1, rise, 0], angle: before },
-      { t: t(0.68), at: [x1, 0, 0], angle: before },
-      { t: t(0.74), at: [x1, 0, 0], angle: before },
-      { t: 1, at: [x1, 0, 0], angle: before + after },
-    ];
+  /** Times of one lift, in any unit: to go down, to take or leave a carrier, to lift it, to go up without it. */
+  const took = { down: 0.13, hold: 0.04, lift: 0.16, up: 0.12 };
+  /** Metres along the line in one such unit. */
+  const speed = 7.5;
+  const hook: Keyframe[] = [{ t: 0, at: [PLACES[3]!, rise, 0] }];
+  const moves: { i: number; from: number; to: number; keys: Keyframe[] }[] = [];
+  let t = 0;
+  for (const [i, from, to, next] of [
+    [3, 3, 4, 2],
+    [2, 2, 3, 1],
+    [1, 1, 2, 0],
+    [0, 0, 1, 4],
+    [3, 4, 0, 3],
+  ] as const) {
+    const [x0, x1, x2] = [PLACES[from]!, PLACES[to]!, PLACES[next]!];
+    const keys: Keyframe[] = [];
+    const go = (d: number, at: V3, loaded = false) => {
+      t += d;
+      hook.push({ t, at });
+      if (loaded) keys.push({ t, at });
+    };
+    // Down to the carrier, up with it, across, down, up again without it, and on to the next one.
+    go(took.down, [x0, 0, 0]);
+    go(took.hold, [x0, 0, 0], true);
+    go(took.lift, [x0, rise, 0], true);
+    go(Math.abs(x1 - x0) / speed, [x1, rise, 0], true);
+    go(took.lift, [x1, 0, 0], true);
+    go(took.hold, [x1, 0, 0]);
+    go(took.up, [x1, rise, 0]);
+    go(Math.abs(x2 - x1) / speed, [x2, rise, 0]);
+    moves.push({ i, from, to, keys });
   }
-  hook.push({ ...rest, t: 1 });
-  return { hook, carriers };
+  const round = t;
+  for (const k of [...hook, ...moves.flatMap((m) => m.keys)]) k.t /= round;
+
+  /** Where the load of each carrier changes in this round, if it does. */
+  const treated: (number | undefined)[] = [FILL, undefined, PLATE, EMPTY];
+  const stops: Record<number, Span[]> = {};
+  const carriers = range(4).map((i) => {
+    const keys: Keyframe[] = [];
+    let angle = 0;
+    /** Stands at `place`, and turns whenever the hook is clear of it. */
+    const stand = (place: number, from: number, to: number) => {
+      const at: V3 = [PLACES[place]!, 0, 0];
+      const steps = place === treated[i] ? 3 : 1;
+      const pause = steps > 1 ? 0.03 : 0;
+      const each = (to - from) / steps;
+      keys.push({ t: from, at, angle });
+      if (each < 0.02) return;
+      for (const k of range(steps)) {
+        const end = from + (k + 1) * each;
+        // whole turns and, with three stops, a third of one
+        const part = steps > 1 ? 1 / 3 : 0;
+        angle += (Math.round((each - pause) * 18 - part) + part) * PI * 2;
+        keys.push({ t: end - pause, at, angle });
+        if (pause) {
+          keys.push({ t: end - pause / 2, at, angle }, { t: end, at, angle });
+          (stops[place] ??= []).push([end - pause, end]);
+        }
+      }
+    };
+    let [place, since] = [i, 0];
+    for (const m of moves.filter((move) => move.i === i)) {
+      stand(place, since, Math.max(since, m.keys[0]!.t - (took.down + took.hold) / round));
+      keys.push(...m.keys.map((k) => ({ ...k, angle })));
+      [place, since] = [m.to, m.keys.at(-1)!.t + (took.hold + took.up) / round];
+    }
+    stand(place, since, 1);
+    return keys;
+  });
+  return { hook, carriers, fill: stops[FILL]!, plate: stops[PLATE]!, empty: stops[EMPTY]! };
 }
 
-/** Surface finishing: barrels of sliders are carried from tank to tank by a hoist, and turn in the tanks. */
+/**
+ * Surface finishing: barrels are filled with sliders at the first stand, carried from tank to tank by a hoist, turn in
+ * the tanks, and are emptied at the last stand. The surface comes on in the second tank, below the level of the bath.
+ */
 export function surfaceLine(): MachineModel {
   const bath = ['', '#2a5948', '#244e70', '#50562f', ''];
   const z = 0.05;
-  const { hook, carriers } = hoistRound();
+  const { hook, carriers, fill, plate, empty } = hoistRound();
+  /** The window plates of some faces of a barrel, through which its load is seen. */
+  const load = (b: Builder, color: string, faces: readonly number[], r = 0.262) => {
+    for (const a of faces)
+      for (const dz of [-0.25, 0.25])
+        b.box('metal', color, [0.012, 0.2, 0.36], [Math.sin(a) * r, Math.cos(a) * r, dz], [0, 0, PI / 2 - a]);
+  };
+  const period = HOIST.period;
+  /** A third of the load of carrier `i`, there from or until the middle of stop `k`. */
+  const third = (i: number, k: number, color: string, stop: Span, comes: boolean, r?: number) => {
+    const t = (stop[0] + stop[1]) / 2 - 1e-6;
+    return keyed(
+      [0, HOIST.down, z],
+      'z',
+      carriers[i]!.map((key) => ({ ...key, show: key.t >= t === comes })),
+      (b) => load(b, color, SIDES[k]!, r),
+      { period, material: true },
+    );
+  };
+  /** A few sliders that fall from one place to another during the first half of each stop. */
+  const shower = (from: V3, to: V3, stops: readonly Span[], color: string) =>
+    keyed(
+      from,
+      'y',
+      [
+        { t: 0, show: false },
+        ...stops.flatMap(([a, b]): Keyframe[] => [
+          { t: a, show: true },
+          { t: (a + b) / 2, at: [to[0] - from[0], to[1] - from[1], to[2] - from[2]], show: false },
+          { t: b, show: false },
+        ]),
+        { t: 1, show: false },
+      ],
+      (b) => {
+        for (const k of range(7))
+          b.placed([((k * 0.37) % 1) * 0.1 - 0.05, k * 0.035, ((k * 0.61) % 1) * 0.3 - 0.15], k * 1.3, (n) =>
+            sliderPiece(n, color),
+          );
+      },
+      { period, material: true },
+    );
+  /** Mouth of the filling chute, and the heap under the last stand. */
+  const mouth: V3 = [PLACES[FILL]! - 0.54, 1.8, z];
+  const heap: V3 = [PLACES[EMPTY]!, 0.4, z];
   const isTank = (i: number) => i > 0 && i < 4;
   return {
     beacon: [3.35, 3.25, -1.2],
@@ -359,6 +470,24 @@ export function surfaceLine(): MachineModel {
               b.box('dark', '#39424d', [0.04, 0.12, 0.1], [x + s * 0.075, top + 0.03, z + dz]);
           }
           b.hazard([0.9, 0.08, 0.01], [x, 0.22, z + 0.81]);
+          if (i === EMPTY)
+            b.bin([x, 0.26, z], [0.62, 0.26, 0.8], PAINT.teal, (n) => sliderPiece(n, GOLD), 14);
+          else {
+            // hopper with a chute over the edge of the barrel
+            b.box('paint', PAINT.slate, [0.1, 1.9, 0.1], [mouth[0] - 0.22, 1.05, z]);
+            b.cone('metal', STEEL, 0.3, 0.13, 0.4, [mouth[0] - 0.12, 2.18, z], 20);
+            b.box('metal', STEEL, [0.36, 0.015, 0.36], [mouth[0] + 0.02, 1.84, z], [0, 0, -0.6]);
+            for (const s of [-1, 1])
+              b.box('metal', STEEL, [0.36, 0.1, 0.015], [mouth[0] + 0.03, 1.88, z + s * 0.18], [0, 0, -0.6]);
+            b.fine(() => {
+              for (const k of range(10))
+                b.placed(
+                  [mouth[0] - 0.12 + Math.cos(k * 1.9) * 0.15, 2.36, z + Math.sin(k * 1.9) * 0.15],
+                  k,
+                  (n) => sliderPiece(n, ALLOY),
+                );
+            });
+          }
           return;
         }
         b.body('#7c8794', [1.12, 1.1, 1.7], [x, 0.7, z], 0.05);
@@ -453,32 +582,27 @@ export function surfaceLine(): MachineModel {
         },
         { period: HOIST.period },
       ),
-      // the four carriers, each from its place to the next: dull to begin with, bright after the second tank
+      // the four carriers, each from its place to the next
       ...carriers.map((keys, i) =>
         keyed(
           [0, HOIST.down, z],
           'z',
           keys,
           (b) => {
-            const load = i < 2 ? ALLOY : GOLD;
             b.cyl('metal', '#6d7986', 0.3, 1.0, [0, 0, 0], 'z', 6);
             for (const dz of [-0.5, 0, 0.5]) b.ring('metal', '#8e99a6', 0.3, 0.03, [0, 0, dz]);
-            for (const k of range(6)) {
-              const a = (k * PI) / 3 + PI / 6;
-              for (const dz of [-0.25, 0.25])
-                b.box(
-                  'metal',
-                  load,
-                  [0.012, 0.2, 0.36],
-                  [Math.sin(a) * 0.262, Math.cos(a) * 0.262, dz],
-                  [0, 0, PI / 2 - a],
-                );
-            }
+            if (i === 1 || i === 2) load(b, ALLOY, SIDES.flat());
             b.cyl('metal', IRON, 0.05, 1.9, [0, 0, 0], 'z', 8);
           },
-          { period: HOIST.period },
+          { period },
         ),
       ),
+      // what is in them: poured in at the first stand, plated in the second tank, and let out at the last stand
+      ...fill.map((stop, k) => third(0, k, ALLOY, stop, true)),
+      ...plate.map((stop, k) => third(2, k, GOLD, stop, true, 0.265)),
+      ...empty.map((stop, k) => third(3, k, GOLD, stop, false)),
+      shower([mouth[0] - 0.1, 1.98, z], [PLACES[FILL]! - 0.05, 1.3, z], fill, ALLOY),
+      shower([heap[0], 1.2, z], heap, empty, GOLD),
     ],
     flows: [],
   };
@@ -775,8 +899,9 @@ export function rotaryAssembly(): MachineModel {
 
 /**
  * Vision inspection of loose sliders. A feeder sets one on each place of a glass dial, which turns one place per
- * cycle under three cameras; at the end a pusher sends it down the accept chute. A second pusher, for rejects,
- * stands ready two stations before: rejects are counted by the simulation, not drawn one by one.
+ * cycle under three cameras. After the last camera comes the reject station: when the server has counted rejects, a
+ * pusher sends the slider that stands there down the red chute. The others ride on, and a second pusher sends them
+ * down the accept chute; it stays at rest when the place in front of it is empty.
  */
 export const INSPECT = {
   places: 12,
@@ -810,11 +935,28 @@ export function sliderInspection(): MachineModel {
     { k: accept, color: '#2f9e6b' },
     { k: reject, color: '#b8352f' },
   ];
-  /** Offset along the accept chute, outward by `d`. */
-  const slide = (d: number, dy: number): V3 => [
-    Math.cos(placeAngle(accept)) * d,
+  /** Offset along the chute at place `k`, outward by `d`. */
+  const slide = (k: number, d: number, dy: number): V3 => [
+    Math.cos(placeAngle(k)) * d,
     dy,
-    Math.sin(placeAngle(accept)) * d,
+    Math.sin(placeAngle(k)) * d,
+  ];
+  /** The two ways off the glass. What comes to the accept chute was at the reject station some places before. */
+  const exits: { k: number; gate: Gate }[] = [
+    { k: reject, gate: { lag: 0, bad: true } },
+    { k: accept, gate: { lag: accept - reject, bad: false } },
+  ];
+  /** Lamp beside the reject chute. */
+  const lamp: V3 = [
+    out(reject, 1.05, 0)[0] - Math.sin(placeAngle(reject)) * 0.17,
+    glass + 0.3,
+    out(reject, 1.05, 0)[2] + Math.cos(placeAngle(reject)) * 0.17,
+  ];
+  /** Rides on with the glass for one place. */
+  const ride: Keyframe[] = [
+    { t: 0, angle: 0 },
+    { t: PRESS.feed, angle: 0 },
+    { t: 1, angle: stepAngle },
   ];
   const pusher = (b: Builder, k: number) =>
     b.placed([0, 0, 0], -placeAngle(k), (n) => {
@@ -826,6 +968,12 @@ export function sliderInspection(): MachineModel {
   return {
     beacon: [1.9, 2.5, -1],
     cycles: places,
+    rejects: true,
+    phases: [
+      { from: 0, phase: 'MATERIAL_LOADING' },
+      { from: 0.3, phase: 'QUALITY_CHECK' },
+      { from: PRESS.feed, phase: 'MATERIAL_POSITIONING' },
+    ],
     ports: {
       input: port([bowl[0], bowl[1], 0], [1, 0, 0]),
       process: out(cameras[1]!, r, glass),
@@ -872,6 +1020,12 @@ export function sliderInspection(): MachineModel {
           for (const s of [-1, 1])
             n.box('metal', STEEL, [0.5, 0.06, 0.015], [0, 0.03, s * 0.1], [0, 0, -tilt]);
         });
+        if (k === reject) {
+          // lamp on a post beside the chute
+          const [lx, , lz] = lamp;
+          b.rod('metal', IRON, 0.012, [lx, 0.99, lz], [lx, lamp[1] - 0.04, lz], 6);
+          b.cyl('dark', '#4a2320', 0.035, 0.05, [lx, lamp[1], lz], 'y', 14);
+        }
         const o = out(k, 1.58, 0);
         b.placed([o[0], 0, o[2]], -placeAngle(k), (n) => {
           for (const s of [-1, 1]) {
@@ -879,8 +1033,9 @@ export function sliderInspection(): MachineModel {
             n.box('paint', color, [0.02, 0.2, 0.4], [s * 0.19, 1.09, 0]);
           }
           n.box('dark', '#161a20', [0.38, 0.02, 0.38], [0, 1.0, 0]);
-          if (k === accept)
-            for (const i of range(14))
+          // a few that came before: many good ones, some rejects
+          {
+            for (const i of range(k === accept ? 14 : 5))
               n.box(
                 'metal',
                 GOLD,
@@ -888,11 +1043,11 @@ export function sliderInspection(): MachineModel {
                 [((i * 0.37) % 1) * 0.24 - 0.12, 1.03 + (i % 3) * 0.02, ((i * 0.61) % 1) * 0.24 - 0.12],
                 [0, i, 0.2],
               );
+          }
         });
       }
       b.guard(3.7, 1.35, 2.15, [0, 0, 0], 1.0);
-      b.rod('metal', '#aeb9c4', 0.035, [1.95, 0.95, 1.1], [1.95, 1.65, 1.1]);
-      b.pendant(1.95, 1.1, 2.85, -0.4, 0);
+      b.panel(-0.9, 1.35, 0.05);
     }),
     moving: [
       moving([c[0], y, c[1]], { kind: 'dial', axis: 'y', steps: places }, (b) => {
@@ -927,42 +1082,54 @@ export function sliderInspection(): MachineModel {
         (b) => onGlass(b, 0),
         { material: true },
       ),
+      // up to the reject station all are there; from there on only the good ones
       keyed(
         [c[0], 0, c[1]],
         'y',
-        [
-          { t: 0, angle: 0 },
-          { t: PRESS.feed, angle: 0 },
-          { t: 1, angle: stepAngle },
-        ],
+        ride,
         (b) => {
-          for (const k of range(accept - 1)) onGlass(b, k + 1);
+          for (let k = 1; k < reject; k++) onGlass(b, k);
         },
         { material: true },
       ),
-      // accept pusher; the slider it sends off the glass, down the chute and into the bin
-      keyed(
-        [c[0], glass + 0.06, c[1]],
-        'y',
-        [{ t: 0 }, { t: 0.08 }, { t: 0.3, at: slide(push, 0) }, { t: 0.5 }, { t: 1 }],
-        (b) => pusher(b, accept),
+      ...range(accept - reject).map((lag) =>
+        keyed([c[0], 0, c[1]], 'y', ride, (b) => onGlass(b, reject + lag), {
+          material: true,
+          gate: { lag, bad: false },
+        }),
       ),
+      // at each chute, a pusher, and the slider it sends off the glass, down the chute and into the bin
+      ...exits.flatMap(({ k, gate }) => [
+        keyed(
+          [c[0], glass + 0.06, c[1]],
+          'y',
+          [{ t: 0 }, { t: 0.08 }, { t: 0.3, at: slide(k, push, 0) }, { t: 0.5 }, { t: 1 }],
+          (b) => pusher(b, k),
+          { gate },
+        ),
+        keyed(
+          [c[0], 0, c[1]],
+          'y',
+          [
+            { t: 0 },
+            { t: 0.08 },
+            { t: 0.3, at: slide(k, push, 0) },
+            { t: 0.46, at: slide(k, 0.66, spout - glass + 0.02) },
+            { t: 0.58, at: slide(k, 0.82, 1.05 - glass), show: false },
+            { t: 1, show: false },
+          ],
+          (b) => onGlass(b, k),
+          { material: true, gate },
+        ),
+      ]),
+      // lamp over the reject chute, lit while a reject is sent down it
       keyed(
-        [c[0], 0, c[1]],
+        lamp,
         'y',
-        [
-          { t: 0 },
-          { t: 0.08 },
-          { t: 0.3, at: slide(push, 0) },
-          { t: 0.46, at: slide(0.66, spout - glass + 0.02) },
-          { t: 0.58, at: slide(0.82, 1.05 - glass), show: false },
-          { t: 1, show: false },
-        ],
-        (b) => onGlass(b, accept),
-        { material: true },
+        [{ t: 0, show: false }, { t: 0.01 }, { t: 0.7, show: false }, { t: 1, show: false }],
+        (b) => b.cyl('glow', '#ff4a3d', 0.045, 0.06, [0, 0, 0], 'y', 14),
+        { gate: { lag: 0, bad: true } },
       ),
-      // the reject pusher, at rest
-      keyed([c[0], glass + 0.06, c[1]], 'y', [{ t: 0 }, { t: 1 }], (b) => pusher(b, reject)),
       moving([bowl[0], bowl[1] + 0.155, 0], { kind: 'swing', axis: 'y', amp: 0.05, hz: 8 }, (b) => {
         for (const i of range(16))
           b.box(

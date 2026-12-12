@@ -92,10 +92,10 @@ export function machineView(id: string, placements: Placements, closeUp = false)
 
 /** Where material goes in, is worked on and comes out, in the machine's own frame. */
 export interface PortsView {
-  input: { at: readonly number[]; dir: readonly number[] };
+  input: { at: readonly number[]; dir: readonly number[]; back?: boolean };
   process: readonly number[];
   under?: boolean;
-  output: { at: readonly number[]; dir: readonly number[] };
+  output: { at: readonly number[]; dir: readonly number[]; back?: boolean };
 }
 export type MachinePartView = 'overview' | 'input' | 'process' | 'output';
 
@@ -122,13 +122,14 @@ export function partView(
   // Upstream of an input, downstream of an output.
   const along = part === 'input' ? -1.2 : part === 'output' ? 1.2 : 0;
   const n = Math.hypot(dir[0]!, dir[2]!) || 1;
+  const back = part !== 'process' && ports[part].back;
   // Work done under a press is seen from lower down, below the ram.
   const steep = part === 'process' && !ports.under;
   const eye = [
     at[0]! + (dir[0]! / n) * along + 0.35,
     // looking down over the goods that stand in front of the machine, steepest where the work is done
     steep ? Math.max(at[1]! + 1.75, 2.85) : Math.max(at[1]! + (part === 'process' ? 0.75 : 1.3), 2),
-    at[2]! + (dir[2]! / n) * along + (steep ? 1.75 : 2.2),
+    back ? at[2]! - 2.2 : at[2]! + (dir[2]! / n) * along + (steep ? 1.75 : 2.2),
   ];
   return [...toFloor(eye), ...toFloor(at)];
 }
