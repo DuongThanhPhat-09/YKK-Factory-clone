@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
 import { useUi } from '../../store/ui';
+import { machinePorts } from '../machines';
 import { floorY, viewFor } from './views';
 
 /** Width covered by the details of what is selected, in CSS pixels. */
@@ -18,6 +19,7 @@ export function CameraRig() {
   const ref = useRef<CameraControls>(null);
   const tick = useUi((s) => s.cameraTick);
   const closeUp = useUi((s) => s.closeUp);
+  const part = useUi((s) => s.machinePart);
   const entered = useUi((s) => s.entered);
   const floorId = useUi((s) => s.floorId);
   const details = useUi((s) => s.details);
@@ -57,10 +59,13 @@ export function CameraRig() {
   useEffect(() => {
     const s = useUi.getState();
     const c = ref.current;
-    const v = viewFor(s, useLive.getState().placements);
+    const v = viewFor(s, useLive.getState().placements, machinePorts);
     if (!v || !c) return;
     // Poses are composed for a wide view; step back when the panels leave less room.
-    const k = THREE.MathUtils.clamp((s.machineId || s.focusId ? 1.25 : 1.6) / aspect.current, 1, 1.8);
+    const near = s.machineId && s.machinePart !== 'overview';
+    const k = near
+      ? 1
+      : THREE.MathUtils.clamp((s.machineId || s.focusId ? 1.25 : 1.6) / aspect.current, 1, 1.8);
     for (let i = 0; i < 3; i++) v[i] = v[i + 3]! + (v[i]! - v[i + 3]!) * k;
     if (first.current) {
       // Opening move: approach from further out.
@@ -73,7 +78,7 @@ export function CameraRig() {
     // Turn the short way round.
     c.normalizeRotations();
     void c.setLookAt(...v, !still());
-  }, [tick, closeUp, camera]);
+  }, [tick, closeUp, part, camera]);
 
   return (
     <CameraControls

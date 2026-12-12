@@ -1,13 +1,14 @@
-import type { MachineDef, MachineType } from '@twin/shared';
+import { machineById, type MachineDef, type MachineType } from '@twin/shared';
+import * as THREE from 'three';
 import { type Lod, withLod } from '../kit';
 import { dryer, dyeing } from './dyeing';
 import { chainAssembly, coilFormer, type Line, metalElement, molding, pelletFeeder } from './fasteners';
 import { finishing, labeler, packer, sorter, webInspection } from './packing';
 import { formingPress, materialPrep, rotaryAssembly, sliderInspection, surfaceLine } from './slider';
-import { type MachineModel, TAPE } from './types';
+import { type MachineModel, type Ports, TAPE } from './types';
 import { loom, tapeCollector, yarnCreel } from './weaving';
 
-export type { Flow, MachineModel, Motion, MovingPart } from './types';
+export type { Flow, MachineModel, Motion, MovingPart, Ports } from './types';
 
 export type ModelType = Exclude<MachineType, 'asrs'>;
 
@@ -68,3 +69,27 @@ export function machineModel(type: ModelType, variant = '', lod: Lod = 1): Machi
  * A listed type is loaded instead of its procedural model; node animations inside the file are not driven.
  */
 export const MODEL_OVERRIDES: Partial<Record<MachineType, string>> = {};
+
+/**
+ * Where material goes in, is worked on and comes out. Models that do not say are taken to work from left to right
+ * along their length, at the height of their working surface.
+ */
+export function portsOf(model: MachineModel): Ports {
+  if (model.ports) return model.ports;
+  const box = new THREE.Box3();
+  for (const p of model.fixed) box.union(p.geometry.boundingBox!);
+  const y = Math.min(1.3, box.min.y + (box.max.y - box.min.y) * 0.45);
+  const z = (box.min.z + box.max.z) / 2;
+  return {
+    input: { at: [box.min.x + 0.3, y, z], dir: [1, 0, 0] },
+    process: [(box.min.x + box.max.x) / 2, y, z],
+    output: { at: [box.max.x - 0.3, y, z], dir: [1, 0, 0] },
+  };
+}
+
+/** Ports of a machine on the floor, or null for one that has no model of its own. */
+export function machinePorts(id: string): Ports | null {
+  const def = machineById.get(id);
+  if (!def || def.type === 'asrs') return null;
+  return portsOf(machineModel(def.type, variantOf(def)));
+}

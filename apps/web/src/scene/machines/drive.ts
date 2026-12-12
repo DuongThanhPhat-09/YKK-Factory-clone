@@ -35,6 +35,8 @@ export interface Drive {
   /** Last live message taken into account, and when the drive was last looked at. */
   seen: unknown;
   at: number;
+  /** Jobs drawn to the end, so that machine cycles count on from one job to the next. */
+  jobs: number;
 }
 
 export const newDrive = (time = 0): Drive => ({
@@ -46,7 +48,11 @@ export const newDrive = (time = 0): Drive => ({
   rate: 0,
   seen: null,
   at: -Infinity,
+  jobs: 0,
 });
+
+/** Whether a job is being drawn: the present one, or the last one being finished after the server moved on. */
+export const hasWork = (d: Drive): boolean => d.job !== null || d.target > d.work;
 
 /** Seconds between live messages: a step of the job is drawn over this long. */
 const STEP = 0.55;
@@ -96,6 +102,7 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
   if (d.work >= 1) {
     d.work -= 1;
     d.target -= 1;
+    d.jobs = (d.jobs + 1) % 10000;
   }
   return true;
 }

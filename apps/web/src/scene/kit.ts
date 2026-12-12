@@ -46,6 +46,8 @@ export const arcZ = (z: number, cx: number, cy: number, r: number, a0: number, a
 /** Collects primitives and merges them into one vertex-coloured geometry per surface. */
 export class Builder {
   private parts = new Map<Surface, THREE.BufferGeometry[]>();
+  /** Set while drawing inside `placed`. */
+  private frame: THREE.Matrix4 | null = null;
   readonly lod = currentLod;
 
   /** `grounded` geometry stands on the floor, so its lower part is darkened like a contact shadow. */
@@ -58,6 +60,16 @@ export class Builder {
   /** Detail left out of the LOW preset. */
   fine(f: (b: this) => unknown): this {
     if (this.lod > 0) f(this);
+    return this;
+  }
+
+  /** Draws in a frame of its own: moved to `pos`, and turned by `angle` about the vertical. */
+  placed(pos: V3, angle: number, f: (b: this) => unknown): this {
+    const before = this.frame;
+    const m = new THREE.Matrix4().makeRotationY(angle).setPosition(...pos);
+    this.frame = before ? before.clone().multiply(m) : m;
+    f(this);
+    this.frame = before;
     return this;
   }
 
@@ -76,6 +88,7 @@ export class Builder {
         new THREE.Vector3(1, 1, 1),
       ),
     );
+    if (this.frame) g.applyMatrix4(this.frame);
     for (const name of Object.keys(g.attributes))
       if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name);
     g.clearGroups();
@@ -112,6 +125,34 @@ export class Builder {
       pos,
       AXIS_ROTATION[axis],
     );
+  }
+  /**
+   * Open-ended tube: something can be seen through it, or put in it. Surfaces are only drawn from the front, so the
+   * wall seen from inside is a second tube with `inside` set.
+   */
+  tube(
+    surface: Surface,
+    color: string,
+    r: number,
+    length: number,
+    pos: V3,
+    axis: Axis = 'y',
+    seg = 24,
+    inside = false,
+  ): this {
+    const g = new THREE.CylinderGeometry(r, r, length, this.seg(seg), 1, true);
+    if (inside) {
+      const normal = g.attributes['normal']!;
+      for (let i = 0; i < normal.count; i++)
+        normal.setXYZ(i, -normal.getX(i), -normal.getY(i), -normal.getZ(i));
+      const index = g.index!;
+      for (let i = 0; i < index.count; i += 3) {
+        const a = index.getX(i);
+        index.setX(i, index.getX(i + 1));
+        index.setX(i + 1, a);
+      }
+    }
+    return this.add(surface, color, g, pos, AXIS_ROTATION[axis]);
   }
   cone(
     surface: Surface,
@@ -182,8 +223,11 @@ export class Builder {
       normal === 'z' ? [0, 0, 0] : normal === 'x' ? [0, Math.PI / 2, 0] : [-Math.PI / 2, 0, 0],
     );
   }
-  /** Continuous web following `points`; `across` is the direction of its width. Scrolls on web surfaces. */
-  ribbon(surface: Surface, color: string, points: V3[], width: number, across: 'x' | 'z'): this {
+  /**
+   * Continuous web following `points`; `across` is the direction of its width. Scrolls on web surfaces. `rate` is how
+   * fast it moves compared with the other webs of the machine.
+   */
+  ribbon(surface: Surface, color: string, points: V3[], width: number, across: 'x' | 'z', rate = 1): this {
     const pos: number[] = [];
     const uv: number[] = [];
     const normal: number[] = [];
@@ -205,7 +249,7 @@ export class Builder {
         [b1, len + step, 1],
       ] as const) {
         pos.push(p.x, p.y, p.z);
-        uv.push(u, vv);
+        uv.push(u / rate, vv);
         normal.push(n.x, n.y, n.z);
       }
       len += step;
@@ -344,8 +388,8 @@ export class Builder {
     this.cone('paint', '#3f6f8f', r * 0.28, r * 0.34, h + 0.08, pos, 8);
     return this;
   }
-  /** Belt conveyor along x with a belt that moves. `y` is the carrying surface. */
-  conveyor(x0: number, x1: number, z: number, y: number, width: number, color = '#2b323b'): this {
+  /** Belt conveyor along x with a belt that moves. `y` is the carrying surface; `rate` as for `ribbon`. */
+  conveyor(x0: number, x1: number, z: number, y: number, width: number, color = '#2b323b', rate = 1): this {
     const r = 0.06;
     const cx = (x0 + x1) / 2;
     const len = x1 - x0;
@@ -361,6 +405,7 @@ export class Builder {
       ],
       width * 0.84,
       'z',
+      rate,
     );
     for (const s of [-1, 1]) {
       this.box('metal', '#b9c3cd', [len + 0.1, 0.15, 0.035], [cx, cy, z + (s * width) / 2]);

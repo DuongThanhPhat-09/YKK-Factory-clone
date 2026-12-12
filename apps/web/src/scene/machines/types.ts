@@ -12,7 +12,39 @@ export type Motion =
   | PressMotion
   | { kind: 'track'; keys: Key[] }
   /** Rotation from place to place. */
-  | { kind: 'dial'; axis: 'x' | 'y' | 'z'; steps: number };
+  | { kind: 'dial'; axis: 'x' | 'y' | 'z'; steps: number }
+  | KeyedMotion
+  | TurnMotion;
+
+/**
+ * Pose at a moment of the machine cycle (`t`, 0..1): offset from the pivot, angle about the motion axis, and whether
+ * the part is there at all. Between two keys the pose eases from one to the other; `show` changes at the key.
+ */
+export interface Keyframe {
+  t: number;
+  at?: V3;
+  angle?: number;
+  show?: boolean;
+}
+/** Doors, lids, loaders, flaps and gates: a fixed sequence of poses in every cycle. */
+export interface KeyedMotion {
+  kind: 'keys';
+  axis: 'x' | 'y' | 'z';
+  keys: Keyframe[];
+  /** Machine cycles the whole sequence takes; one unless given. */
+  period?: number;
+}
+/**
+ * Rotation that only happens while the cycle is between `from` and `to`, `turns` full turns each cycle, starting
+ * and stopping smoothly. A feed roller turned this way moves exactly as far as the material it feeds.
+ */
+export interface TurnMotion {
+  kind: 'turn';
+  axis: 'x' | 'y' | 'z';
+  turns: number;
+  from: number;
+  to: number;
+}
 
 /**
  * Tool on guides. The pivot is the working face of the tool at its upper limit, so the geometry lies behind it, and
@@ -36,6 +68,8 @@ export interface MovingPart {
   stagger: number;
   /** Relative speed difference between copies, so that rows of spools do not turn in unison. */
   jitter: number;
+  /** Material, rather than machinery: only there while the machine has a job to work on. */
+  material?: boolean;
 }
 
 /** Items travelling along a polyline. */
@@ -49,6 +83,20 @@ export interface Flow {
   stepped?: boolean;
 }
 
+/** Where material enters or leaves a machine, in its own frame, and which way it moves there. */
+export interface Port {
+  at: V3;
+  dir: V3;
+}
+/** Where material comes in, where it is worked on, and where it goes out. */
+export interface Ports {
+  input: Port;
+  process: V3;
+  output: Port;
+  /** The work is done under something that hides it from above. */
+  under?: boolean;
+}
+
 export interface MachineModel {
   fixed: Part[];
   moving: MovingPart[];
@@ -57,8 +105,15 @@ export interface MachineModel {
   beacon: V3;
   /** Machine cycles in one job, for models with presses and other parts that follow the job. */
   cycles?: number;
+  /** Metres the webs move in each cycle, only while the tools are clear. Without it they run continuously. */
+  step?: number;
+  /** The same for conveyor belts: the pitch of what they carry, so that nothing slides on its belt. */
+  belt?: number;
+  /** Share of the cycle in which stepped material, webs and belts move, if not that of a press. */
+  feed?: [number, number];
   /** Vertical indicator showing batch progress, if the machine has one. `pos` is its bottom. */
   progress?: { pos: V3; height: number };
+  ports?: Ports;
 }
 
 export const PAINT = {
@@ -96,11 +151,31 @@ export function moving(
   at: V3 | V3[],
   motion: Motion,
   f: (b: Builder) => unknown,
-  { stagger = 0, jitter = 0 } = {},
+  { stagger = 0, jitter = 0, material = false } = {},
 ): MovingPart {
   const pivots = (Array.isArray(at[0]) ? at : [at]) as V3[];
-  return { at: pivots, motion, parts: loose(f), stagger, jitter };
+  return { at: pivots, motion, parts: loose(f), stagger, jitter, ...(material ? { material } : {}) };
 }
+
+/** A part that goes through the same poses in every cycle. See `Keyframe`. */
+export const keyed = (
+  at: V3 | V3[],
+  axis: 'x' | 'y' | 'z',
+  keys: Keyframe[],
+  f: (b: Builder) => unknown,
+  { period, ...opts }: { material?: boolean; period?: number } = {},
+): MovingPart => moving(at, { kind: 'keys', axis, keys, ...(period ? { period } : {}) }, f, opts);
+
+/** A shaft that only turns between `from` and `to` in each cycle. See `TurnMotion`. */
+export const turning = (
+  at: V3 | V3[],
+  axis: 'x' | 'y' | 'z',
+  turns: number,
+  [from, to]: [number, number],
+  f: (b: Builder) => unknown,
+): MovingPart => moving(at, { kind: 'turn', axis, turns, from, to }, f);
+
+export const port = (at: V3, dir: V3): Port => ({ at, dir });
 
 export const flow = (path: V3[], count: number, speed: number, f: (b: Builder) => unknown): Flow => ({
   path,

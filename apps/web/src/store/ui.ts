@@ -23,6 +23,8 @@ export type ModuleId =
   | 'about';
 export type CameraPreset = 'overview' | 'iso' | 'top' | 'F1' | 'F2' | 'F3' | 'free';
 export type Quality = 'LOW' | 'MEDIUM' | 'HIGH';
+/** Where to look at a machine: all of it, where material goes in, where it is worked on, where it comes out. */
+export type MachinePart = 'overview' | 'input' | 'process' | 'output';
 /** Material flow view: the whole network, one product's route, or the actual batches. */
 export type FlowMode = 'overview' | 'route' | 'live';
 export const QUALITIES: Quality[] = ['LOW', 'MEDIUM', 'HIGH'];
@@ -51,6 +53,8 @@ interface UiStore {
   lighting: LightingPreset;
   /** Camera moved in close on the selected machine. */
   closeUp: boolean;
+  /** Part of the selected machine the camera looks at. */
+  machinePart: MachinePart;
   route: ProductId | null;
   flowMode: FlowMode;
   flowFilter: FlowFilter;
@@ -73,6 +77,7 @@ interface UiStore {
   selectMachine: (id: string) => void;
   /** Selects a machine and moves in close. */
   focusMachine: (id: string) => void;
+  viewMachinePart: (part: MachinePart) => void;
   /** Returns the camera to the standard view of whatever is selected. */
   resetView: () => void;
   clearMachine: () => void;
@@ -109,6 +114,7 @@ export const useUi = create<UiStore>((set) => {
     set((s) => ({
       module: 'twin',
       closeUp: false,
+      machinePart: 'overview',
       focusId: null,
       // Details follow from one machine to the next, but not out to a place.
       details: s.details && !!patch.machineId,
@@ -135,6 +141,7 @@ export const useUi = create<UiStore>((set) => {
     showShell: false,
     lighting: savedLighting(),
     closeUp: false,
+    machinePart: 'overview',
     route: null,
     flowMode: 'overview',
     flowFilter: NO_FILTER,
@@ -203,6 +210,7 @@ export const useUi = create<UiStore>((set) => {
       useUi.getState().selectMachine(id);
       set({ closeUp: true });
     },
+    viewMachinePart: (part) => set((s) => ({ machinePart: part, cameraTick: s.cameraTick + 1 })),
     resetView: () =>
       set((s) => ({
         closeUp: false,
@@ -211,6 +219,7 @@ export const useUi = create<UiStore>((set) => {
       })),
     clearMachine: () =>
       set((s) => ({
+        machinePart: 'overview',
         machineId: null,
         departmentId: null,
         focusId: null,

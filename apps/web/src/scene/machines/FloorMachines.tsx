@@ -15,10 +15,23 @@ import type { Lod } from '../kit';
 import { asrsBeacon, Warehouse3D } from '../warehouse/Warehouse3D';
 import { machineModel, MODEL_OVERRIDES, type ModelType, variantOf } from './index';
 import { MachineBatch } from './MachineBatch';
+import { drawnFar } from './lod';
 import { MachineFrame } from './MachineFrame';
 import { type Marked, StatusMarkers } from './StatusMarkers';
 
 export const LOD: Record<Quality, Lod> = { LOW: 0, MEDIUM: 1, HIGH: 2 };
+
+/**
+ * The detailed and the simplified drawing of one group of machines. Only the one in use is updated. The simplified one
+ * is made the first time the camera is far enough away, and then kept.
+ */
+interface Pair {
+  near: MachineBatch;
+  far: MachineBatch | null;
+  useFar: boolean;
+}
+
+const eye = new THREE.Vector3();
 
 const frustum = new THREE.Frustum();
 const projection = new THREE.Matrix4();
@@ -44,28 +57,38 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
       const key = `${d.type}:${variantOf(d)}`;
       groups.set(key, [...(groups.get(key) ?? []), d]);
     }
-    const batches = [...groups.values()].map(
-      (defs) => new MachineBatch(defs, machineModel(defs[0]!.type as ModelType, variantOf(defs[0]!), lod)),
-    );
+    const pairs: Pair[] = [...groups.values()].map((defs) => {
+      const type = defs[0]!.type as ModelType;
+      const near = new MachineBatch(defs, machineModel(type, variantOf(defs[0]!), lod));
+      return { near, far: null, useFar: false };
+    });
     const marked: Marked[] = machines.map((def) => ({
       def,
       beacon: modelOf(def, lod)?.beacon ?? asrsBeacon(stores.find((w) => w.machineId === def.id)!),
     }));
     const markers = new StatusMarkers(marked);
     const root = new THREE.Group();
-    root.add(markers.group, ...batches.map((b) => b.group));
-    return { root, batches, markers };
+    root.add(markers.group, ...pairs.map((p) => p.near.group));
+    return { root, pairs, markers };
   }, [machines, stores, lod]);
 
   useEffect(
     () => () => {
-      scene.batches.forEach((b) => b.dispose());
+      for (const p of scene.pairs) {
+        p.near.dispose();
+        p.far?.dispose();
+      }
       scene.markers.dispose();
     },
     [scene],
   );
   useLayoutEffect(() => {
-    scene.batches.forEach((b) => b.place(placements));
+    for (const p of scene.pairs) {
+      p.near.place(placements);
+      p.far?.place(placements);
+      // Placing poses both; only the one in use is drawn.
+      (p.useFar ? p.near : p.far)?.hide();
+    }
     scene.markers.place(placements);
   }, [scene, placements]);
   useLayoutEffect(() => scene.markers.setHighlight(departmentId), [scene, departmentId]);
@@ -75,7 +98,24 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     frustum.setFromProjectionMatrix(
       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
     );
-    for (const b of scene.batches) b.update(dt, frustum, scene.root.matrixWorld);
+    camera.getWorldPosition(eye);
+    const parent = scene.root.matrixWorld;
+    for (const p of scene.pairs) {
+      const far = lod > 0 && drawnFar(p.near.distanceTo(eye, parent), p.useFar);
+      if (far !== p.useFar) {
+        if (!p.far) {
+          const { defs } = p.near;
+          p.far = new MachineBatch(defs, modelOf(defs[0]!, 0)!);
+          p.far.place(useLive.getState().placements);
+          scene.root.add(p.far.group);
+        }
+        // The one going out stops drawing; the one coming in is posed afresh by its update.
+        p.near.hide();
+        p.far.hide();
+        p.useFar = far;
+      }
+      (p.useFar ? p.far! : p.near).update(dt, frustum, parent);
+    }
     scene.markers.update(clock.elapsedTime);
   });
 

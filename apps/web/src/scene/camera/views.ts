@@ -90,8 +90,52 @@ export function machineView(id: string, placements: Placements, closeUp = false)
   return [...best!.pos, ...target];
 }
 
+/** Where material goes in, is worked on and comes out, in the machine's own frame. */
+export interface PortsView {
+  input: { at: readonly number[]; dir: readonly number[] };
+  process: readonly number[];
+  under?: boolean;
+  output: { at: readonly number[]; dir: readonly number[] };
+}
+export type MachinePartView = 'overview' | 'input' | 'process' | 'output';
+
+/**
+ * Close view of one part of a machine: from the operator's side (+z of the machine) and above, and for the
+ * input and output a step back along the flow, so that the material is seen arriving or leaving. Floor coordinates.
+ */
+export function partView(
+  id: string,
+  part: Exclude<MachinePartView, 'overview'>,
+  ports: PortsView,
+  placements: Placements,
+): View {
+  const m = machineById.get(id)!;
+  const p = placements[id] ?? { machineId: id, x: m.x, z: m.z, rotation: m.rotation };
+  const r = (-p.rotation * Math.PI) / 180;
+  const toFloor = (l: readonly number[]): [number, number, number] => [
+    p.x + l[0]! * Math.cos(r) + l[2]! * Math.sin(r),
+    l[1]!,
+    p.z - l[0]! * Math.sin(r) + l[2]! * Math.cos(r),
+  ];
+  const at = part === 'process' ? ports.process : ports[part].at;
+  const dir = part === 'process' ? [0, 0, 0] : ports[part].dir;
+  // Upstream of an input, downstream of an output.
+  const along = part === 'input' ? -1.2 : part === 'output' ? 1.2 : 0;
+  const n = Math.hypot(dir[0]!, dir[2]!) || 1;
+  // Work done under a press is seen from lower down, below the ram.
+  const steep = part === 'process' && !ports.under;
+  const eye = [
+    at[0]! + (dir[0]! / n) * along + 0.35,
+    // looking down over the goods that stand in front of the machine, steepest where the work is done
+    steep ? Math.max(at[1]! + 1.75, 2.85) : Math.max(at[1]! + (part === 'process' ? 0.75 : 1.3), 2),
+    at[2]! + (dir[2]! / n) * along + (steep ? 1.75 : 2.2),
+  ];
+  return [...toFloor(eye), ...toFloor(at)];
+}
+
 export interface ViewState {
   machineId: string | null;
+  machinePart?: MachinePartView;
   focusId: string | null;
   entered: BuildingId | null;
   floorId: string | null;
@@ -101,13 +145,19 @@ export interface ViewState {
 }
 
 /** Camera pose for the current selection, in scene coordinates. `null` leaves the camera alone. */
-export function viewFor(s: ViewState, placements: Placements): View | null {
+export function viewFor(
+  s: ViewState,
+  placements: Placements,
+  portsOf: (id: string) => PortsView | null = () => null,
+): View | null {
   const id = s.machineId ?? s.focusId;
   if (id) {
     const m = machineById.get(id)!;
     const [bx, bz] = buildingById.get(m.buildingId)!.position;
     const y = floorY(m.buildingId, m.floorId);
-    const v = machineView(id, placements, s.closeUp);
+    const part = s.machineId && s.machinePart && s.machinePart !== 'overview' ? s.machinePart : null;
+    const ports = part ? portsOf(id) : null;
+    const v = part && ports ? partView(id, part, ports, placements) : machineView(id, placements, s.closeUp);
     return [v[0] + bx, v[1] + y, v[2] + bz, v[3] + bx, v[4] + y, v[5] + bz];
   }
   if (s.entered) {

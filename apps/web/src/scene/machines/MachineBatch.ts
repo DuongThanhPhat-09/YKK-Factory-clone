@@ -2,9 +2,20 @@ import type { MachineDef, MachinePlacement } from '@twin/shared';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
 import type { Part, V3 } from '../kit';
-import { castsShadow, isWeb, MATERIALS } from '../materials/surfaces';
-import { advanceDrive, type Drive, driveOf } from './drive';
-import { dialAngle, feedStep, phaseOf, pressStroke, shaftAngle, trackAt } from './motion';
+import { castsShadow, isWeb, MATERIALS, WEB_SPEED } from '../materials/surfaces';
+import { advanceDrive, type Drive, driveOf, hasWork } from './drive';
+import {
+  dialAngle,
+  during,
+  type KeyPose,
+  keyPose,
+  phaseOf,
+  PRESS,
+  pressStroke,
+  shaftAngle,
+  trackAt,
+  turnAngle,
+} from './motion';
 import type { Flow, MachineModel, Motion, MovingPart } from './types';
 
 const IDENTITY = new THREE.Matrix4();
@@ -21,6 +32,10 @@ const spread = (i: number) => {
 };
 
 const offset: V3 = [0, 0, 0];
+const key: KeyPose = { at: [0, 0, 0], angle: 0, show: true };
+const NOWHERE = new THREE.Matrix4().makeScale(0, 0, 0);
+/** Radius, in metres, below which a moving part casts no shadow. */
+const SMALL = 0.2;
 
 /** Local matrix of a moving part at machine time `t`, `cycle` machine cycles into the job. */
 export function poseMotion(
@@ -61,12 +76,50 @@ export function poseMotion(
     case 'dial':
       angle = dialAngle(cycle, m.steps);
       break;
+    case 'turn':
+      angle = turnAngle(cycle, m.turns, m.from, m.to);
+      break;
+    case 'keys':
+      keyPose(m.keys, phaseOf(cycle / (m.period ?? 1)), key);
+      if (!key.show) {
+        out.copy(NOWHERE);
+        return;
+      }
+      x += key.at[0];
+      y += key.at[1];
+      z += key.at[2];
+      angle = key.angle;
+      break;
   }
   if (angle === 0) out.identity();
   else if (m.axis === 'x') out.makeRotationX(angle);
   else if (m.axis === 'y') out.makeRotationY(angle);
   else out.makeRotationZ(angle);
   out.setPosition(x, y, z);
+}
+
+/** Machine cycles drawn so far: they count on across jobs, so nothing jumps when one job follows another. */
+export const machineCycles = (d: Pick<Drive, 'jobs' | 'work'>, model: Pick<MachineModel, 'cycles'>): number =>
+  (d.jobs + d.work) * (model.cycles ?? 1);
+
+/** Share of the present step that stepped material has moved. It moves while the tools are clear. */
+export const stepOf = (cycle: number, feed: readonly [number, number] = [PRESS.feed, 1]): number =>
+  during(phaseOf(cycle), feed[0], feed[1]);
+
+/**
+ * How far webs have moved, in the unit of the web shader: the distance over the speed the shader is written for.
+ * Webs and belts of machines with a `step` only move with the stepped material, that far per cycle; the others run
+ * with machine time.
+ */
+export function webScroll(
+  time: number,
+  cycle: number,
+  step?: number,
+  speed: number = WEB_SPEED.chain,
+  feed?: readonly [number, number],
+): number {
+  if (!step) return time % 900;
+  return (((Math.floor(cycle) + stepOf(cycle, feed)) * step) / speed) % 900;
 }
 
 interface FlowPath {
@@ -89,7 +142,9 @@ export class MachineBatch {
   private readonly fixed: THREE.InstancedMesh[];
   private readonly moving: { part: MovingPart; meshes: THREE.InstancedMesh[] }[];
   private readonly flows: FlowPath[];
+  /** How far webs, and belts, have moved on each machine. */
   private readonly scroll: THREE.InstancedBufferAttribute;
+  private readonly beltScroll: THREE.InstancedBufferAttribute;
   private readonly ownGeometry: THREE.BufferGeometry[] = [];
   private readonly gauge: THREE.InstancedMesh | null = null;
   private readonly sphere = new THREE.Sphere();
@@ -105,7 +160,10 @@ export class MachineBatch {
     this.base = defs.map(() => new THREE.Matrix4());
     this.drives = defs.map((d) => driveOf(d.id));
     this.stale = defs.map(() => true);
-    this.scroll = new THREE.InstancedBufferAttribute(new Float32Array(n), 1).setUsage(THREE.DynamicDrawUsage);
+    const scroll = () =>
+      new THREE.InstancedBufferAttribute(new Float32Array(n), 1).setUsage(THREE.DynamicDrawUsage);
+    this.scroll = scroll();
+    this.beltScroll = scroll();
     this.fixed = model.fixed.map((p) => this.mesh(p, n, false));
     this.moving = model.moving.map((part) => ({
       part,
@@ -144,12 +202,14 @@ export class MachineBatch {
     if (isWeb(p.surface) && !dynamic) {
       // Webs scroll with the machine, which takes one extra value per instance.
       geometry = p.geometry.clone();
-      geometry.setAttribute('aScroll', this.scroll);
+      geometry.setAttribute('aScroll', p.surface === 'belt' ? this.beltScroll : this.scroll);
       this.ownGeometry.push(geometry);
       this.hasWeb = true;
     }
     const m = new THREE.InstancedMesh(geometry, MATERIALS[p.surface], count);
-    m.castShadow = castsShadow(p.surface);
+    // Small moving parts cast no shadow: it could hardly be seen, and would double the cost of drawing them.
+    if (!p.geometry.boundingSphere) p.geometry.computeBoundingSphere();
+    m.castShadow = castsShadow(p.surface) && !(dynamic && p.geometry.boundingSphere!.radius < SMALL);
     m.receiveShadow = p.surface !== 'glow';
     for (let i = 0; i < count; i++) m.setMatrixAt(i, IDENTITY);
     this.add(m, dynamic);
@@ -194,7 +254,10 @@ export class MachineBatch {
     if (changed) {
       for (const g of this.moving) for (const m of g.meshes) m.instanceMatrix.needsUpdate = true;
       for (const g of this.flows) for (const m of g.meshes) m.instanceMatrix.needsUpdate = true;
-      if (this.hasWeb) this.scroll.needsUpdate = true;
+      if (this.hasWeb) {
+        this.scroll.needsUpdate = true;
+        this.beltScroll.needsUpdate = true;
+      }
     }
     this.gaugeTimer -= dt;
     if (this.gauge && (changed || this.gaugeTimer <= 0)) this.updateGauge();
@@ -214,22 +277,28 @@ export class MachineBatch {
 
   private pose(i: number): void {
     const base = this.base[i]!;
-    const t = this.drives[i]!.time;
-    const cycle = this.drives[i]!.work * (this.model.cycles ?? 1);
-    const step = feedStep(phaseOf(cycle));
+    const drive = this.drives[i]!;
+    const t = drive.time;
+    const cycle = machineCycles(drive, this.model);
+    const busy = hasWork(drive);
+    const { feed } = this.model;
+    const step = stepOf(cycle, feed);
     // Wrapped to keep shader precision on long runs.
-    this.scroll.array[i] = t % 900;
+    this.scroll.array[i] = webScroll(t, cycle, this.model.step, WEB_SPEED.chain, feed);
+    this.beltScroll.array[i] = webScroll(t, cycle, this.model.belt, WEB_SPEED.belt, feed);
     for (const { part, meshes } of this.moving) {
       const n = part.at.length;
       for (let k = 0; k < n; k++) {
-        poseMotion(
-          local,
-          part.at[k]!,
-          part.motion,
-          t * (1 + part.jitter * spread(k)),
-          part.stagger * k,
-          cycle,
-        );
+        if (part.material && !busy) local.copy(NOWHERE);
+        else
+          poseMotion(
+            local,
+            part.at[k]!,
+            part.motion,
+            t * (1 + part.jitter * spread(k)),
+            part.stagger * k,
+            cycle,
+          );
         world.multiplyMatrices(base, local);
         for (const m of meshes) m.setMatrixAt(i * n + k, world);
       }
@@ -250,6 +319,18 @@ export class MachineBatch {
         for (const m of f.meshes) m.setMatrixAt(i * n + k, world);
       }
     }
+  }
+
+  /** Distance from `eye` to the nearest point of the space these machines take up; 0 inside it. */
+  distanceTo(eye: THREE.Vector3, parent: THREE.Matrix4): number {
+    sphere.copy(this.sphere).applyMatrix4(parent);
+    return Math.max(0, sphere.center.distanceTo(eye) - sphere.radius);
+  }
+
+  /** Stops drawing this batch. It is posed afresh when it is shown again. */
+  hide(): void {
+    this.group.visible = false;
+    this.stale.fill(true);
   }
 
   /** Model geometry is cached and stays; only what this batch created is released. */

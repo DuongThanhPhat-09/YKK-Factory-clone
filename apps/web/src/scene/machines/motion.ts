@@ -1,4 +1,5 @@
 import type { V3 } from '../kit';
+import type { Keyframe } from './types';
 
 /*
  * Reusable machine movements. Every one is a pure function of how far a cycle has got (0..1), measured from a fixed
@@ -53,4 +54,35 @@ export function trackAt(keys: readonly Key[], p: number, out: V3): V3 {
   const u = during(p, a.t, b.t);
   for (let k = 0; k < 3; k++) out[k as 0 | 1 | 2] = a.at[k]! + (b.at[k]! - a.at[k]!) * u;
   return out;
+}
+
+/** Pose of a keyed part. */
+export interface KeyPose {
+  at: V3;
+  angle: number;
+  show: boolean;
+}
+/** Where a keyed part is at `p` in its cycle. Before the first key it is at the first, after the last at the last. */
+export function keyPose(keys: readonly Keyframe[], p: number, out: KeyPose): KeyPose {
+  let i = 1;
+  while (i < keys.length - 1 && p > keys[i]!.t) i++;
+  const a = keys[i - 1]!;
+  const b = keys[Math.min(i, keys.length - 1)]!;
+  const u = b === a ? 0 : during(p, a.t, b.t);
+  for (let k = 0; k < 3; k++) {
+    const from = a.at?.[k] ?? 0;
+    out.at[k as 0 | 1 | 2] = from + ((b.at?.[k] ?? 0) - from) * u;
+  }
+  out.angle = (a.angle ?? 0) + ((b.angle ?? 0) - (a.angle ?? 0)) * u;
+  out.show = (p >= b.t ? b.show : a.show) ?? true;
+  return out;
+}
+
+/**
+ * Angle of a shaft that turns `turns` times between `from` and `to` of every cycle, easing in and out like the
+ * stepped conveyors it drives, and stands still for the rest of the cycle. Only the fraction of a turn is kept.
+ */
+export function turnAngle(cycles: number, turns: number, from: number, to: number): number {
+  const done = (Math.floor(cycles) * turns) % 1;
+  return (done + turns * during(phaseOf(cycles), from, to)) * Math.PI * 2;
 }

@@ -60,6 +60,7 @@ There are 50 machines. All of the following are fictional:
 
 - Every machine's existence, count, name and position. Identifiers such as `WVG-01` were made up and match no real asset register.
 - Every machine's appearance. The models show the general kind of equipment and copy no manufacturer's product.
+- How every machine works: its mechanisms, the order in which they move, their strokes and speeds. They show a believable way to do the job, not the way it is done anywhere.
 - Footprints, production rates, power ratings, temperature and vibration limits.
 - Failure rates, repair times, fault descriptions and alarm codes.
 
@@ -98,7 +99,7 @@ These simplify real manufacturing, and someone with process knowledge should ass
 
 - **Routes.** Real sequences vary by product, colour, size and finish. Each category here has one route.
 - **Dyeing.** No dye recipe, chemical, temperature curve or dosing is represented. "Illustrative batch progress" is a visual aid only. Dyeing is modelled as a step with a speed.
-- **Surface processing.** A generic finishing step. No plating or coating chemistry is represented.
+- **Surface processing.** A generic finishing step: barrels of parts are lifted from tank to tank. The colours of the tanks mean nothing. No plating or coating chemistry is represented.
 - **Element forming.** Coil, Vislon and metal elements are modelled by speed and material use alone.
 - **Material use.** Figures such as 0.25 m of chain per zipper are placeholders.
 - **Mixing.** Stock of the same kind is interchangeable. Real dye lots, shades and sizes must be kept apart.
@@ -119,6 +120,7 @@ The simulation leaves out:
 - Cost, individual orders and delivery dates.
 - Drivers' judgement. Vehicles follow timetables that reserve floor space in advance, so that they do not meet; real traffic rules, sensors and right of way are not modelled.
 - Batteries, drivers and breakdowns of vehicles.
+- Single pieces inside machines. A job is a batch; the sliders, cartons or lengths of chain seen in a machine show what it does with one, and their number is not a count. Rejects are counted by the simulation and not drawn one by one: the reject pusher of the slider inspection stands still.
 - Forces. Speeds, strokes and turning follow set curves; there are no masses, friction or collisions.
 - Reversing. Vehicles only drive forwards and turn on the spot. When a door goes out of service, a vehicle that could only stop where another is planned to pass goes through the door first rather than block that one for good.
 - Lift timing. A ride takes the same 41 simulated seconds as before. Within it the platform travels 8 m in 12 seconds (about 0.67 m/s), and the time the gates and the turn leave is shared between driving on and off, so that no vehicle is drawn faster than it drives (at most 24 m/min, measured, for some 5.6 m on and 2.7 m off; a cart drives 26). Measured over 12 simulated hours, output is within 0.1 % of V3.3.
