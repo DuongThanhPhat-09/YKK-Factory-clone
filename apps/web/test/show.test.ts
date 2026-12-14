@@ -50,7 +50,7 @@ describe('the simulation in the browser', () => {
     runner.order({ action: 'speed', speed: 5 });
     const before = last().t;
     runner.tick();
-    expect(last().t - before).toBeCloseTo(1.25, 9);
+    expect(last().t - before).toBeCloseTo(5 * CALM_TICK_MIN, 9);
     // Only the speeds there are.
     runner.order({ action: 'speed', speed: 1000 });
     expect(last().speed).toBe(5);
