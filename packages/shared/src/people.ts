@@ -695,5 +695,6 @@ export function walkAreas(floorId: string): Obstacle[] {
     ...(w.narrow ?? []).map((path) => ({ path, h: NARROW / 2 })),
   ])
     for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1]!, path[i]!];
     }
 }
