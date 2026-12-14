@@ -8,4 +8,6 @@ import * as THREE from 'three';
  */
 export interface PersonAsset {
   url: string;
+  /** Animation for each activity. What is left out stands still. */
+  clips: Partial<Record<Activity, string>>;
 }
