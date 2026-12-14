@@ -321,6 +321,7 @@ export class Fleet {
     if (!this.table) {
       this.table = new Timetable();
       for (const v of this.all) this.hold(v);
+      this.flow.crew?.holdAll();
     }
     return this.table;
   }
