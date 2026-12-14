@@ -237,6 +237,7 @@ export class Crew {
     if (task.spot === last.spot) {
       p.steps.push({ ...stay(start, min), do: task.do } as PersonStep);
     } else {
+      const path = walkRoute(def.floorId, last.spot, task.spot);
     }
   }
 }
