@@ -68,6 +68,7 @@ export default function Scene({ active }: { active: boolean }) {
   const entered = useUi((s) => s.entered);
   const floorId = useUi((s) => s.floorId);
   const floor = entered ? buildingById.get(entered)!.floors.find((f) => f.id === floorId) : undefined;
+  const walked = useLive((s) => s.live?.flow.people !== undefined);
   const post = quality === 'HIGH';
   const [generation, setGeneration] = useState(0);
   const restart = useCallback(() => setGeneration((n) => n + 1), []);
