@@ -27,6 +27,7 @@ export const AISLE: Record<string, { z: number; x0: number; x1: number }> = {
 const FONT = '"Inter Variable", Arial, sans-serif';
 
 type Ground = CanvasRenderingContext2D;
+type ToPixels = (n: number) => number;
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
   floor: FloorDef,
