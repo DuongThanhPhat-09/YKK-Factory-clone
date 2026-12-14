@@ -63,6 +63,7 @@ export function soundsNow(driven: Odometers): Source[] {
       if (!processing(m.id) || STOPPED.has(statusOf(m.id))) continue;
       const p = placements[m.id] ?? m;
       const sound = SOUND_OF[m.type];
+      put(m.id, sound, bx + p.x, ground + 1.2, bz + p.z, GAIN[sound] ?? 0.45);
     }
   }
 }
