@@ -116,5 +116,6 @@ describe('sounds', () => {
     expect(pick(looms, ear, new Set()).map((s) => s.id)).toEqual(['L0', 'L1']);
     const all = SOUNDS.flatMap((s, i) => [at(`${s}1`, s, 5 + i), at(`${s}2`, s, 6 + i)]);
     expect(pick(all, ear, new Set())).toHaveLength(VOICES);
+    expect(pick([at('far', 'press', 200)], ear, new Set())).toEqual([]);
   });
 });
