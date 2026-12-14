@@ -40,4 +40,5 @@ const ringMaterial = new THREE.MeshBasicMaterial({
   color: '#00d4ff',
   transparent: true,
   opacity: 0.9,
+  depthWrite: false,
 });
