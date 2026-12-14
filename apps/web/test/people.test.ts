@@ -73,6 +73,7 @@ describe('how people move', () => {
             `${prev.kind === 'rest' ? prev.do : prev.kind}>${step.kind === 'rest' ? step.do : step.kind}`,
           );
         figureAt(step, t, i, f);
+        const [c, s] = [Math.cos(f.heading), Math.sin(f.heading)];
       }
     }
   });
