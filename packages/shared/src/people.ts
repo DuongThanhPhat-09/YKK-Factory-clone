@@ -930,4 +930,5 @@ export interface PersonLive {
 export const PERSON_BODY: MotionBody = { axle: 0.12, ramp: 0.02 };
 
 const ACTIVITY: Record<Doing, Activity> = {
+  INSPECT: 'MACHINE_INSPECTION',
 };
