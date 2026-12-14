@@ -21,6 +21,7 @@ import type { Part, Surface } from '../kit';
 import { inOneDraw } from '../materials/solid';
 import { castsShadow, MATERIALS } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
+import { useRelease } from '../useRelease';
 import { type GoodsKind, goodsModel, tintOf } from './goods';
 import { type Load, Playback, type Shown } from './playback';
 import { onBoard, vehicleModel } from './vehicles';
