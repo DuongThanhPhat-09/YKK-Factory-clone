@@ -176,6 +176,8 @@ function fakeAudio() {
       });
       return Object.assign(s, {
         start: () => void told.started++,
+        stop: () => {
+        },
       });
     },
   };
