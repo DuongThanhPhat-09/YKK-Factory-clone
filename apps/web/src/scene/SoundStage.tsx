@@ -116,6 +116,8 @@ export function SoundStage() {
       try {
         player.current = new Player();
       } catch {
+        // No sound card, or a browser without sound.
+        useAudio.setState({ on: false });
       }
     }
   }, [on, volume, running]);
