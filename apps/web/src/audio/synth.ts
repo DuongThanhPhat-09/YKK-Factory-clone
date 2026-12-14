@@ -125,6 +125,7 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
     layer: {
       hum: [
         [118, 0.12],
+        [236, 0.05],
       ],
     },
   },
