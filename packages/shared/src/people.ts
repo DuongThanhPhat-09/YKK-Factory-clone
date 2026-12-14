@@ -663,4 +663,7 @@ export function crossingStripes(floorId: string): Rect[] {
     ...w.paths.map((path) => ({ path, h: WALKWAY / 2 })),
     ...(w.narrow ?? []).map((path) => ({ path, h: NARROW / 2 })),
   ];
+  for (const { path, h } of lines)
+    for (let i = 1; i < path.length; i++) {
+    }
 }
