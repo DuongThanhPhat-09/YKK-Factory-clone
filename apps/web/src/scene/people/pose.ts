@@ -277,4 +277,5 @@ function walking(
       foot.down &&= w > 0.999 || d < 0.004;
     }
   });
+  const phase = (2 * Math.PI * s) / g.stride;
 }
