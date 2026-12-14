@@ -12,3 +12,15 @@ import {
   wrapAngle,
 } from '@twin/shared';
 import * as THREE from 'three';
+
+/*
+ * How somebody holds themselves at a moment, worked out from what they are doing and since when, and from how far they
+ * have walked. Nothing is kept from frame to frame: the same moment always looks the same, it stands still when the
+ * simulation is paused, and at a higher speed it simply goes faster. Feet are put down at places on the way and stay
+ * there until they are lifted, so they never slide.
+ *
+ * In the space of the figure +x is ahead, +y up and +z to the right. Lengths are metres.
+ */
+
+export const BONES = [
+] as const;
