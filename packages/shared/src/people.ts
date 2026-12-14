@@ -130,6 +130,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       loom5: { at: [-2.5, -4.6], face: 's' },
       watch: { at: [-15, -16], face: 's' },
       tableA: { at: [-6.7, -14.6], face: 's', has: 'table' },
+      tableB: { at: [11, -14.4], face: 's', has: 'table' },
     },
   },
 };
