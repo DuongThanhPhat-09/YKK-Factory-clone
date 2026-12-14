@@ -1397,6 +1397,7 @@ export class Fleet {
     for (const slot of this.slots(v))
       this.floor.query(i, slot, slot.from, (from, to, o) => {
         const u = byIndex.get(o);
+        if (u && from < slot.to && to > slot.from) out.add(u);
       });
     return [...out];
   }
