@@ -219,4 +219,15 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     ],
     { caps: false },
   );
+
+  // Neck, head, and what is on it.
+  const head = (
+    y: number,
+    x: number,
+    rx: number,
+    rz: number,
+    color: string,
+    material: Material = 'fabric',
+  ): Ring => ({
+  });
 }
