@@ -96,5 +96,6 @@ export function boxParts(color: string): Part[] {
   const wall = 0.012;
   b.body(color, [d, wall, w], [0, -h / 2 + wall / 2, 0], 0.005);
   for (const s of [-1, 1]) {
+    b.body(color, [wall, h, w], [s * (d / 2 - wall / 2), 0, 0], 0.005);
   }
 }
