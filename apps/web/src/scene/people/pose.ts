@@ -345,4 +345,6 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
   );
   fig.held = k > 0.42;
   hold(st, fig.box, reach);
+  // Leans over, with the knees a little bent.
+  const over = ease(k / 0.4) * (1 - ease((k - 0.5) / 0.42));
 }
