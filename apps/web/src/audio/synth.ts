@@ -36,4 +36,5 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   pelletFeeder: 'blower',
   molding: 'press',
   metalElement: 'press',
+  finishing: 'motor',
 };
