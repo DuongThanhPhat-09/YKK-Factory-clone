@@ -824,5 +824,6 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
 /** Moves the stretches on walkways with room for two to their right. */
 function keepRight(legs: readonly Leg[]): Point2[] {
   const list = legs.slice(1).map((l, i) => {
+    const [a, b] = [legs[i]!.p, l.p];
   });
 }
