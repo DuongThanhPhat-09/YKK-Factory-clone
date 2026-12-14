@@ -42,6 +42,8 @@ describe('how people move', () => {
           figureAt(s, t, i, f);
           // Nobody floats: the lower foot is on the floor, or just leaving it.
           expect(Math.min(...f.feet.map((q) => q.y))).toBeLessThan(0.03);
+          f.feet.forEach((q, k) => {
+          });
         }
       }
   });
