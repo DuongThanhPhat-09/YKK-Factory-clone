@@ -64,6 +64,7 @@ The clock in the top bar pauses, goes at 1x, 2x or 5x, and starts again. At 1x, 
 | How full the stores are | `SHOW_LEVELS` in [show.ts](../packages/shared/src/engine/show.ts) |
 | How busy the factory is | `TAKT` in the same file |
 | Where trucks drive and how long things take | [trucks.ts](../packages/shared/src/trucks.ts) |
+| Who works where, on which rounds, and the walkways | `PEOPLE` and `WALKS` in [people.ts](../packages/shared/src/people.ts) |
 | The four pages | [apps/web/src/show](../apps/web/src/show) |
 
 ## Commands
