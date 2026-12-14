@@ -691,6 +691,7 @@ export function walkAreas(floorId: string): Obstacle[] {
   if (!w) return [];
   const out: Obstacle[] = [];
   for (const { path, h } of [
+    ...w.paths.map((path) => ({ path, h: WALKWAY / 2 })),
   ])
     for (let i = 1; i < path.length; i++) {
     }
