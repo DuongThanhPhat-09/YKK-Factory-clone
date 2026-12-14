@@ -177,4 +177,5 @@ interface Stance {
 const arm = (): Arm => ({ swing: 0.04, out: 0.1, bend: 0.2, x: 0, y: 0, z: 0, reach: 0, grip: 0 });
 const foot = (side: number): Foot => ({
   x: 0,
+  y: 0,
 });
