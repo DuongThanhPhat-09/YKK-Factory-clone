@@ -29,4 +29,7 @@ export function TourCamera() {
   const path = useMemo(() => tourPath(size.width / size.height), [size]);
   const floor = useRef<string | null | undefined>(undefined);
   const on = state !== 'off';
+
+  useEffect(() => {
+  }, [controls, on]);
 }
