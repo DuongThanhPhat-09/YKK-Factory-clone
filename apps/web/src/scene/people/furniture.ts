@@ -78,3 +78,5 @@ function bottles(b: Builder, x: number, z: number): void {
   b.box('paint', '#dba91b', [1.36, 1.3, 0.03], [x, 0.65, z - 0.16]);
 }
 const STORE: Record<Store['kind'], (b: Builder, x: number, z: number) => void> = { shelf, pallets, bottles };
+
+export const DRAW: Record<Furniture['kind'], (b: Builder) => void> = { table, packing, bench };
