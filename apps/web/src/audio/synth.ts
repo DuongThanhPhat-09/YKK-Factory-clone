@@ -94,5 +94,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   },
   outdoors: { seconds: 8, layer: { hiss: [[90, 700, 0.8]], swell: [0.35, 3] } },
   press: {
+    seconds: 6,
   },
 };
