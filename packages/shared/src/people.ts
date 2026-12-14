@@ -860,3 +860,7 @@ function keepRight(legs: readonly Leg[]): Point2[] {
   out.push(legs.at(-1)!.p);
   return out.filter((p, i) => i === 0 || far(p, out[i - 1]!) > 0.02);
 }
+
+/** Cuts the corners a little, as people do. */
+function round(path: readonly Point2[], floorId: string): Point3[] {
+}
