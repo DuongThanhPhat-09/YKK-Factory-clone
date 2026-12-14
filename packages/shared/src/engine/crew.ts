@@ -148,5 +148,6 @@ export class Crew {
 
   /** Their places in the timetable come after those of the vehicles. */
   private index(p: PersonRt): number {
+    return FLEET.length + this.s.people.indexOf(p);
   }
 }
