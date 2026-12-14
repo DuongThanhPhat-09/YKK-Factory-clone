@@ -85,6 +85,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
 function walker(c: Ground): void {
   c.beginPath();
   c.arc(0.05, -0.86, 0.17, 0, Math.PI * 2);
+  c.fill();
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
