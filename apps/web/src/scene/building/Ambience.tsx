@@ -180,4 +180,13 @@ export function Contacts() {
     mesh.count = n;
     mesh.instanceMatrix.needsUpdate = true;
   });
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[blobGeometry, blobMaterial, MOST]}
+      frustumCulled={false}
+      raycast={noRaycast}
+      renderOrder={-1}
+    />
+  );
 }
