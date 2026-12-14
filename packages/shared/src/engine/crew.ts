@@ -297,6 +297,10 @@ export class Crew {
       let steps = times && plan(times);
       let waits = wait(times);
       if (times && waits > PATIENCE_MIN) {
+        // Straight on, as if nobody else were there, or else a little later: vehicles may be too close to stop.
+        const held = kerbs.find(
+          (k) => times.leave[k]! - (k === 0 ? start : times.arrive[k]!) > PATIENCE_MIN,
+        )!;
       }
     }
   }
