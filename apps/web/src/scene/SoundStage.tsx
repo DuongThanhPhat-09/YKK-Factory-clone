@@ -66,6 +66,7 @@ export function soundsNow(driven: Odometers): Source[] {
       put(m.id, sound, bx + p.x, ground + 1.2, bz + p.z, GAIN[sound] ?? 0.45);
     }
     for (const w of WAREHOUSES) {
+      const m = machineById.get(w.machineId)!;
     }
   }
 }
