@@ -659,4 +659,6 @@ export function crossingStripes(floorId: string): Rect[] {
   const w = WALKS[floorId];
   if (!w) return [];
   const runs: Rect[][] = [];
+  const lines = [
+  ];
 }
