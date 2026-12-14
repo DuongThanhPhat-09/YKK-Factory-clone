@@ -8,4 +8,5 @@ export const TOUR_STOPS = [
   'Slider manufacturing',
   'Weaving',
   'Dyeing',
+  'Coil fasteners',
 ] as const;
