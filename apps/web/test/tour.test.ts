@@ -15,3 +15,4 @@ import {
 import { floorY, viewFor } from '../src/scene/camera/views';
 import { floorProps } from '../src/scene/environment/props';
 import { useTour } from '../src/store/tour';
+import { useUi } from '../src/store/ui';
