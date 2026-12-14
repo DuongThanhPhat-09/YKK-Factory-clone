@@ -786,4 +786,5 @@ export function walkRoute(floorId: string, from: string, to: string): Point3[] {
   const key = `${floorId}|${from}|${to}`;
   let way = ways.get(key);
   if (!way) ways.set(key, (way = round(keepRight(shortest(floorId, from, to)), floorId)));
+  return way;
 }
