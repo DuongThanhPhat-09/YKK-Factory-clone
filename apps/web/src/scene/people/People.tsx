@@ -219,4 +219,8 @@ function Furniture({ floorId }: { floorId: string }) {
 export function People() {
   const floorId = useUi((s) => (s.entered ? s.floorId : null));
   const floors = floorId ? [YARD, floorId] : [YARD];
+  return (
+    <>
+    </>
+  );
 }
