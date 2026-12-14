@@ -788,3 +788,6 @@ export function walkRoute(floorId: string, from: string, to: string): Point3[] {
   if (!way) ways.set(key, (way = round(keepRight(shortest(floorId, from, to)), floorId)));
   return way;
 }
+
+interface Leg {
+}
