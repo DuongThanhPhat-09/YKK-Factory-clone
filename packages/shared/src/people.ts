@@ -885,4 +885,5 @@ function round(path: readonly Point2[], floorId: string): Point3[] {
 export function spotAt(floorId: string, spot: string): { at: Point3; heading: number } {
   const s = WALKS[floorId]?.spots[spot];
   if (!s) throw new Error(`No spot ${spot} on ${floorId}`);
+  return { at: toWorld({ floorId, x: s.at[0], z: s.at[1] }), heading: headingOf(s) };
 }
