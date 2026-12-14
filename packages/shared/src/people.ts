@@ -297,5 +297,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
   },
   // Beside the docks, away from where trucks and forklifts drive.
   [YARD]: {
+    paths: [
+    ],
   },
 };
