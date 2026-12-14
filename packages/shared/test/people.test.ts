@@ -159,6 +159,8 @@ function watch(hours: number, calm: boolean) {
     const { from, to } = f.window;
     out.moving += f.vehicles.filter((v) => v.status === 'MOVING').length / steps;
     for (const t of [(from + to) / 2, to]) {
+      const here = f.people!.map((p) => {
+      });
     }
   }
 }
