@@ -797,4 +797,5 @@ interface Leg {
 function shortest(floorId: string, from: string, to: string): Leg[] {
   const net = netOf(floorId);
   const [a, b] = [net.spot[from], net.spot[to]];
+  if (a === undefined || b === undefined) throw new Error(`No spot ${from} or ${to} on ${floorId}`);
 }
