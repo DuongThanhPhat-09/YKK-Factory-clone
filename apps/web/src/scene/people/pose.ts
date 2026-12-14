@@ -610,6 +610,7 @@ function solve(st: Stance, fig: Figure): void {
       dir.copy(down).normalize().lerp(side, 0.75);
       // Around a box the thumbs are up; on top of something the backs of the hands are.
       tmp.set(0.2, 1, 0).lerp(pole.set(-0.1, 0.25, s), 1 - a.grip);
+      pointing(dir, tmp, qa);
     }
   });
 }
