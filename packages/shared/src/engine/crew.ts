@@ -102,4 +102,5 @@ export const newCrew = (): CrewRt => ({
   }),
   crossed: 0,
   yielded: 0,
+  longest: 0,
 });
