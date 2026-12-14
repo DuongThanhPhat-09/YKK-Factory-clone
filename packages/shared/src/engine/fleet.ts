@@ -1687,6 +1687,7 @@ export class Fleet {
    * wants to cross has to wait. `i` is the place of that person in the timetable.
    */
   giveWay(i: number, slots: readonly Slot[]): boolean {
+    const met = new Set<number>();
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
