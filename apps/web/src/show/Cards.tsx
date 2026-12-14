@@ -192,6 +192,7 @@ function PersonCard({ id }: { id: string }) {
           <dl className="space-y-1 px-3 pb-2 text-xs">
             {(
               [
+                ['Activity', doing],
               ] as const
             ).map(([label, value]) => (
               <div key={label} className="flex gap-3">
