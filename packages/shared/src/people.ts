@@ -935,4 +935,5 @@ const ACTIVITY: Record<Doing, Activity> = {
   PLACE: 'MATERIAL_HANDLING',
   PACK: 'PACKING_ASSISTANCE',
   IDLE: 'IDLE',
+  REST: 'REST',
 };
