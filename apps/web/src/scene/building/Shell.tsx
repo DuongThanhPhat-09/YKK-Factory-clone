@@ -144,9 +144,7 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
       // wall fan
       b.box('paint', '#4a535d', [1.2, 1.2, 0.2], [x, 2.1, 0.14]);
       b.cyl('dark', '#1b2129', 0.5, 0.06, [x, 2.1, 0.23], 'z', 26);
-      for (const k of range(3))
-        b.box('metal', '#8e99a6', [0.94, 0.12, 0.02], [x, 2.1, 0.27], [0, 0, (k * Math.PI) / 3]);
-      for (const k of range(2)) b.ring('metal', '#aeb9c4', 0.25 + k * 0.25, 0.012, [x, 2.1, 0.3]);
+      for (const k of range(2)) b.ring('metal', '#aeb9c4', 0.25 + k * 0.25, 0.012, [x, 2.1, 0.33]);
     }
   }
   // services: ladder-type cable tray, air, water and sprinkler mains
