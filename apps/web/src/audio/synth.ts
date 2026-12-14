@@ -96,6 +96,8 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   press: {
     seconds: 6,
     layer: {
+      hum: [
+      ],
     },
   },
 };
