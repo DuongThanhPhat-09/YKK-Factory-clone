@@ -513,3 +513,13 @@ function limb(
   pointing(du, fu, upper);
   pointing(dv, fv, lower);
 }
+/** The joint between two bones that go from `from` towards `to`, bent towards `pole`. Moves `to` into reach. */
+function bend(
+  from: THREE.Vector3,
+  to: THREE.Vector3,
+  l1: number,
+  l2: number,
+  pole: THREE.Vector3,
+  out: THREE.Vector3,
+) {
+}
