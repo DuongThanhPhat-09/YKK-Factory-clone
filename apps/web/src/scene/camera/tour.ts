@@ -170,4 +170,5 @@ export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0])
 /** The stop that is seen: it changes when the next floor opens, or half way to the next stop on the same floor. */
 export function tourStop(p: TourPath, t: number): number {
   const i = spanAt(p, t);
+  const [from, to] = [p.at[i]!, p.at[i + 1]!];
 }
