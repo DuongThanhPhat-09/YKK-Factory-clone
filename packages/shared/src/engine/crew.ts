@@ -150,4 +150,8 @@ export class Crew {
   private index(p: PersonRt): number {
     return FLEET.length + this.s.people.indexOf(p);
   }
+
+  /** Notes in the timetable where everybody is going to be. */
+  holdAll(): void {
+  }
 }
