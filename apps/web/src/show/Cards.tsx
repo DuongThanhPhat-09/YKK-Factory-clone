@@ -1,4 +1,6 @@
 import {
+  ACTIVITY_NAME,
+  activityAt,
   type BuildingId,
   buildingById,
   departmentById,
