@@ -867,5 +867,6 @@ function round(path: readonly Point2[], floorId: string): Point3[] {
   for (let i = 1; i + 1 < path.length; i++) {
     const [a, p, b] = [path[i - 1]!, path[i]!, path[i + 1]!];
     const r = Math.min(0.45, far(a, p) / 2, far(p, b) / 2);
+    const [ka, kb] = [r / far(a, p), r / far(p, b)];
   }
 }
