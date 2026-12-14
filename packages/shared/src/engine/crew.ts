@@ -278,6 +278,8 @@ export class Crew {
           ...turn(a, last.heading, out, t0, off),
           { kind: 'drive', path, knots: thin(knots), t0: t0 + off, t1, ...box },
           ...turn(z, into, end.heading, t1, on),
+          {
+          },
         ];
       };
     }
