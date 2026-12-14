@@ -107,6 +107,7 @@ describe('sounds', () => {
     const at = (id: string, sound: Source['sound'], x: number): Source => ({
       id,
       sound,
+      x,
     });
   });
 });
