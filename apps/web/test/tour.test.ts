@@ -88,5 +88,6 @@ describe('the tour', () => {
 
   it('calls at every part of the factory in order, and ends where it began', () => {
     expect(TOUR_STOPS).toHaveLength(10);
+    const order = [...new Set(times.map((t) => tourStop(path, t)))];
   });
 });
