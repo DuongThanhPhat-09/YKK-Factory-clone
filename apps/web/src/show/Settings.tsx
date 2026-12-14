@@ -84,6 +84,7 @@ export default function Settings() {
           <Row label="All departments, about three minutes">
             <Button
               onClick={() => {
+                useUi.getState().setModule('twin');
               }}
             >
               Start tour
