@@ -157,5 +157,6 @@ export function Contacts() {
   const ref = useRef<THREE.InstancedMesh>(null);
   useFrame(() => {
     const mesh = ref.current;
+    if (!mesh) return;
   });
 }
