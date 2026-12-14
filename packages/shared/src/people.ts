@@ -347,6 +347,8 @@ const rest = (spot: string, min = 1.5): Task => ({ spot, do: 'REST', min });
 /** Every box that is picked up is put down again in the same round, and is back where it was at the end of it. */
 export const PEOPLE: readonly PersonDef[] = (
   [
+    [
+    ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
 }));
