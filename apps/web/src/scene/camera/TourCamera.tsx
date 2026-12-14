@@ -93,4 +93,5 @@ export function TourCamera() {
     }
     // Before the controls bring the camera to where it was told to be.
   }, -2);
+  return null;
 }
