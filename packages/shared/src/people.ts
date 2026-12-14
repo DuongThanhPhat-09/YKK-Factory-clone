@@ -330,4 +330,5 @@ export interface Task {
   min: number;
 }
 export interface PersonDef {
+  id: string;
 }
