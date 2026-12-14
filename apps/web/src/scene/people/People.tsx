@@ -23,3 +23,4 @@ import { Parts } from '../Parts';
 import { degraded, nearer } from '../quality';
 import { AssetPlayer, PERSON_ASSET, type PersonAsset } from './asset';
 import { figureGeometry, lookOf, newSkeleton } from './figure';
+import { boxParts, furnitureParts } from './furniture';
