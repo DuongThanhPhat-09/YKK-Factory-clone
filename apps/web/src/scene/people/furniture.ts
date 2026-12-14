@@ -74,4 +74,5 @@ function bottles(b: Builder, x: number, z: number): void {
     b.dome('paint', '#d9dde0', 0.115, [at, 1.26, z]);
     b.cyl('metal', '#aeb9c4', 0.035, 0.14, [at, 1.42, z], 'y', 10);
   }
+  for (const y of [0.45, 1.0]) b.box('metal', '#8e99a6', [1.36, 0.04, 0.02], [x, y, z + 0.14]);
 }
