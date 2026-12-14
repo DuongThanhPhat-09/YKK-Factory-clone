@@ -49,6 +49,8 @@ interface UiStore {
   /** Changes whenever the camera should move. */
   cameraTick: number;
   quality: Quality;
+  /** Leaves out detail when the picture is slow for long. */
+  adaptive: boolean;
   showLabels: boolean;
   showFlow: boolean;
   /** Keeps the walls of an open building as a transparent shell. */
