@@ -233,5 +233,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     r: [rx, rz],
     color,
     bones: [['head', 1]],
+    material,
   });
 }
