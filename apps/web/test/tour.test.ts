@@ -262,5 +262,6 @@ describe('tour controls', () => {
     useUi.getState().showFloor('F2-1');
     expect(useUi.getState()).toMatchObject({ entered: 'F2', floorId: 'F2-1', machineId: null });
     useUi.getState().showFloor(null);
+    expect(useUi.getState()).toMatchObject({ entered: null, floorId: null });
   });
 });
