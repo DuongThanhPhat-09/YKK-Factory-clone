@@ -90,6 +90,7 @@ class Skin {
     const along = lying ? 0 : 1;
     const point = (ring: Ring, a: number): number[] => {
       const [c, s] = [Math.cos(a), Math.sin(a)];
+      const [x, y, z] = ring.at;
     };
   }
 }
