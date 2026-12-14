@@ -382,6 +382,7 @@ export const PEOPLE: readonly PersonDef[] = (
       'WH1',
       YARD,
       [
+        inspect('recv', 1.1),
       ],
     ],
   ] as const
