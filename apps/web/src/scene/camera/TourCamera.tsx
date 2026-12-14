@@ -42,6 +42,7 @@ export function TourCamera() {
       controls.removeEventListener('controlstart', end);
       controls.removeEventListener('control', end);
       off();
+      if (shade.el) shade.el.style.opacity = '0';
     };
   }, [controls, on]);
 }
