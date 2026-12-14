@@ -827,5 +827,7 @@ function keepRight(legs: readonly Leg[]): Point2[] {
     const [a, b] = [legs[i]!.p, l.p];
     const len = far(a, b);
     const [ux, uz] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+    // Not where somebody only steps from one spot to the next.
+    const off = l.wide && len > 0.8 ? KEEP_RIGHT : 0;
   });
 }
