@@ -46,5 +46,6 @@ function solids(open: string | null): Box[] {
   for (const b of BUILDINGS) {
     const [bx, bz] = b.position;
     const [hw, hd] = [b.width / 2, b.depth / 2];
+    const floor = b.floors.find((f) => f.id === open);
   }
 }
