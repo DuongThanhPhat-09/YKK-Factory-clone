@@ -39,4 +39,5 @@ interface Ring {
   /** Half the size along x (or y, for what lies down) and along z. */
   r: [number, number];
   color: string;
+  bones: Weights;
 }
