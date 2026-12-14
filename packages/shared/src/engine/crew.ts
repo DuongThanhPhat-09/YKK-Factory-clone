@@ -26,3 +26,4 @@ import {
   wrapAngle,
 } from '../index';
 import type { Fleet } from './fleet';
+import type { CrewRt, FlowRt, PersonRt } from './state';
