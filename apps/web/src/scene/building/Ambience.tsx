@@ -158,5 +158,6 @@ export function Contacts() {
   useFrame(() => {
     const mesh = ref.current;
     if (!mesh) return;
+    const { entered, floorId } = useUi.getState();
   });
 }
