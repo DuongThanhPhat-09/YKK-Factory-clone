@@ -148,6 +148,8 @@ describe('the tour', () => {
       for (const part of floorProps(floor, b.width, b.depth)) {
         const g = part.geometry.index ? part.geometry.toNonIndexed() : part.geometry;
         const p = g.attributes['position'] as THREE.BufferAttribute;
+        for (let i = 0; i < p.count; i += 3) {
+        }
       }
     }
   });
