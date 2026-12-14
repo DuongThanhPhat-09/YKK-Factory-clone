@@ -24,5 +24,6 @@ describe('graphics that adjust themselves', () => {
     const a = new Adaptive();
     draw(a, 10, 60);
     a.feed(0.2);
+    a.feed(1.5);
   });
 });
