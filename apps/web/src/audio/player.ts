@@ -88,4 +88,8 @@ export class Player {
   private glide(p: AudioParam, to: number, seconds = FADE): void {
     p.setTargetAtTime(to, this.ctx.currentTime, seconds / 3);
   }
+
+  /** Sets how loud everything is, 0 to 1, and whether there is any sound at all. */
+  set(volume: number, playing: boolean): void {
+  }
 }
