@@ -20,4 +20,5 @@ export const TOUR_STOPS = [
 interface Key {
   /** Seconds since the moment before. */
   s: number;
+  stop: number;
 }
