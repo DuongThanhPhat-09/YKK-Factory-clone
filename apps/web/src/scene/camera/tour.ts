@@ -15,3 +15,7 @@ export const TOUR_STOPS = [
   'Automated warehouse',
   'Factory overview',
 ] as const;
+
+/** A moment of the tour. The floor it belongs to gives its coordinates: from the middle of the floor's surface. */
+interface Key {
+}
