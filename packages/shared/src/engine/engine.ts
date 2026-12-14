@@ -234,6 +234,8 @@ export class SimulationEngine {
   get tickMin(): number {
     return this.flow.tickMin;
   }
+  set tickMin(min: number) {
+  }
   step(): void {
     const s = this.state;
     const dt = TICK_MIN;
