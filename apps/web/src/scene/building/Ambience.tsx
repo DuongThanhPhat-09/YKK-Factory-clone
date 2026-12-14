@@ -61,6 +61,7 @@ export function Fans({
     drawn.current = angle.current;
     at.forEach(([x, y, z], i) => {
       o.position.set(x, y, z);
+      o.rotation.set(flat ? Math.PI / 2 : 0, 0, angle.current * (i % 2 ? 1.06 : 1) + i);
     });
   });
 }
