@@ -250,5 +250,6 @@ function walking(
     const foot = st.feet[f];
     const a = place(from, side);
     const b = u > 0 ? place(to, side) : a;
+    const k = ease(u);
   });
 }
