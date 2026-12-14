@@ -281,6 +281,7 @@ export class Crew {
           {
             kind: 'rest',
             at: end.at,
+            heading: end.heading,
           },
         ];
       };
