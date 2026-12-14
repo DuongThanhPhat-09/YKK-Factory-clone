@@ -287,4 +287,5 @@ function walking(
   st.lean = 0.045 * k;
   st.twist = 0.12 * left * k;
   st.arms[0].swing = 0.04 - 0.44 * left * k;
+  st.arms[1].swing = 0.04 + 0.44 * left * k;
 }
