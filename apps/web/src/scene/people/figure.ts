@@ -294,6 +294,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     });
     s.loft([glasses(1.66, 1), glasses(1.64, 1.02), glasses(1.618, 1)], { a0: -1.15, a1: 1.15, caps: false });
     s.loft([
+      { ...head(1.625, 0.104, 0.008, 0.009, look.skin) },
     ]);
   }
 }
