@@ -905,4 +905,5 @@ export const floorOrigin = (floorId: string): Point3 => {
  * Left out by those who have none.
  */
 interface Boxed {
+  box?: string | null;
 }
