@@ -158,5 +158,6 @@ describe('the tour', () => {
         }
       }
     }
+    expect([...near]).toEqual([]);
   });
 });
