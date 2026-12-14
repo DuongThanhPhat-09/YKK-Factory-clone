@@ -114,6 +114,8 @@ class Skin {
       // The colour, and what it is made of, change from one stretch to the next.
       const like = (ring: Ring): Ring => ({ ...ring, color: p.color, material: p.material });
       const first = this.data.aKind.length;
+      for (let k = 0; k <= n; k++) {
+      }
     }
   }
 }
