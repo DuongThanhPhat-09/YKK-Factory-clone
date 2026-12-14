@@ -71,6 +71,7 @@ describe('where they walk', () => {
   const ways = PEOPLE.flatMap((p) =>
     p.round.flatMap((t, i) => {
       const to = p.round[(i + 1) % p.round.length]!;
+      return to.spot === t.spot ? [] : [{ p, from: t.spot, to: to.spot }];
     }),
   );
 });
