@@ -52,3 +52,5 @@ const TURN = 50;
 const TURN_MIN = 0.012;
 /** Minutes of waiting at the kerb from which vehicles are asked to make way. */
 const PATIENCE_MIN = 0.1;
+/** How much later than at once, if they cannot. */
+const LATER_MIN = [0, 0.15, 0.3, 0.5, 0.8, 1.2];
