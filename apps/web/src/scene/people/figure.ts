@@ -42,3 +42,5 @@ interface Ring {
   bones: Weights;
   material?: Material;
 }
+
+const INDEX = Object.fromEntries(BONES.map((n, i) => [n, i])) as Record<BoneName, number>;
