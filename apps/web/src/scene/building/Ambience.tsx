@@ -60,6 +60,7 @@ export function Fans({
     angle.current += speed.current * dt * (flat ? 2.6 : 9);
     drawn.current = angle.current;
     at.forEach(([x, y, z], i) => {
+      o.position.set(x, y, z);
     });
   });
 }
