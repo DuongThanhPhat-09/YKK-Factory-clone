@@ -51,5 +51,6 @@ function solids(open: string | null): Box[] {
       out.push(box(b.id, bx, bz, hw + 0.5, hd + 0.5, 0, b.floors.length * b.floorHeight + ROOF));
       continue;
     }
+    const y = floorY(b.id, floor.id);
   }
 }
