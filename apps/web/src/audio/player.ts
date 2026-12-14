@@ -173,4 +173,7 @@ export class Player {
   get heard(): string[] {
     return this.voices.flatMap((v) => v.id ?? []);
   }
+
+  close(): void {
+  }
 }
