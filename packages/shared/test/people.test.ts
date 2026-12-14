@@ -280,6 +280,7 @@ describe('the steps of a person', () => {
         stepPose(q, q.t0, PERSON_BODY, b);
         expect(Math.hypot(a.x - b.x, a.z - b.z), id).toBeLessThan(0.02);
         const turn = Math.abs(Math.atan2(Math.sin(a.heading - b.heading), Math.cos(a.heading - b.heading)));
+        expect(turn, `${id} ${p.kind}>${q.kind}`).toBeLessThan(0.06);
       }
     }
   });
