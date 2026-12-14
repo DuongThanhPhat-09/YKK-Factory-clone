@@ -820,3 +820,7 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
     if (i === a) return out;
   }
 }
+
+/** Moves the stretches on walkways with room for two to their right. */
+function keepRight(legs: readonly Leg[]): Point2[] {
+}
