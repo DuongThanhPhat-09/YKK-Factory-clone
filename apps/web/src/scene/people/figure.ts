@@ -108,5 +108,6 @@ class Skin {
       const k = slope(i);
       return lying ? [k, u / len, w / len] : [u / len, k, w / len];
     };
+    const down = rings.at(-1)!.at[along]! < rings[0]!.at[along]!;
   }
 }
