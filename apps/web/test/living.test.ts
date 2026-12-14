@@ -222,5 +222,6 @@ describe('the player', () => {
   });
 
   it('gives its few voices to what is near, and takes them back', () => {
+    const { ctx, told } = fakeAudio();
   });
 });
