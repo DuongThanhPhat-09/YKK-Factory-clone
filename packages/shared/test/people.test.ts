@@ -149,4 +149,5 @@ function watch(hours: number, calm: boolean) {
     ]),
   );
   const last = new Map<string, { x: number; z: number; h: number; t: number; step: PersonStep }>();
+  const spot = newSpot();
 }
