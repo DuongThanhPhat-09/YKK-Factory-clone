@@ -120,5 +120,6 @@ export function CrossingLights({ floorId }: { floorId: string }) {
     );
     const flash = playback.time * 60 * 0.45 - Math.floor(playback.time * 60 * 0.45) < 0.5;
     const key = busy.map((b) => (b ? (flash ? 2 : 1) : 0)).join('');
+    if (key === shown.current) return;
   });
 }
