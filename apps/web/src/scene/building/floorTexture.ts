@@ -61,6 +61,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
   for (const { path, width } of all) {
     if (width < WALKWAY) continue;
     for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1]!, path[i]!];
     }
   }
 }
