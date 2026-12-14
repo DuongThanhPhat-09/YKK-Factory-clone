@@ -128,5 +128,8 @@ describe('how people move', () => {
   it('somebody who picks something up has it in their hands from then on, and not before', () => {
     const f = newFigure();
     let picked = 0;
+    for (const [i, steps] of rounds)
+      for (const s of steps) {
+      }
   });
 });
