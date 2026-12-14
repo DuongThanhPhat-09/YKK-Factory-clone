@@ -596,5 +596,6 @@ function solve(st: Stance, fig: Figure): void {
     qb.setFromEuler(euler.set(0, 0, a.bend)).premultiply(qa);
     end.set(0, -BODY.foreArm, 0).applyQuaternion(qb).add(knee);
     const hand = q[B.handL + i]!;
+    hand.copy(qb);
   });
 }
