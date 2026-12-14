@@ -92,5 +92,6 @@ export function soundsNow(driven: Odometers): Source[] {
   }
   DOORS.forEach((d, i) => {
     const state = playback.doorState(i);
+    if (state !== 'OPENING' && state !== 'CLOSING') return;
   });
 }
