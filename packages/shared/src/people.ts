@@ -730,4 +730,5 @@ reserveFloor(walkAreas);
 
 interface Net {
   nodes: Point2[];
+  edges: { to: number; len: number; wide: boolean }[][];
 }
