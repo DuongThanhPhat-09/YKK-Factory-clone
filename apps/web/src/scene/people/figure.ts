@@ -111,6 +111,8 @@ class Skin {
     const down = rings.at(-1)!.at[along]! < rings[0]!.at[along]!;
     for (let i = 0; i + 1 < rings.length; i++) {
       const [p, q] = [rings[i]!, rings[i + 1]!];
+      // The colour, and what it is made of, change from one stretch to the next.
+      const like = (ring: Ring): Ring => ({ ...ring, color: p.color, material: p.material });
     }
   }
 }
