@@ -254,6 +254,9 @@ export class Crew {
       const { ramp } = PERSON_BODY;
       const poses = marks.map((m, k): Pose => {
         const next = marks[k + 1];
+        const minutes = next
+          ? (next.s - m.s) / WALK_SPEED + (k === 0 ? off + ramp : 0) + (k === marks.length - 2 ? ramp : 0)
+          : 0;
       });
     }
   }
