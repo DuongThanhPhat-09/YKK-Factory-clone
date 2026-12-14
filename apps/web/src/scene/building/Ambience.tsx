@@ -51,5 +51,6 @@ export function Fans({
     ? (ceilingBlades ??= bladesOf(1.9, 5, 0.2, 0.2))
     : (wallBlades ??= bladesOf(0.46, 5, 0.15, 0.5));
   useFrame((_, raw) => {
+    const mesh = ref.current;
   });
 }
