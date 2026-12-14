@@ -4,6 +4,7 @@ import { buildingById } from '@twin/shared';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
+import { useTour } from '../../store/tour';
 import { useUi } from '../../store/ui';
 import { machinePorts } from '../machines';
 import { floorY, viewFor } from './views';
