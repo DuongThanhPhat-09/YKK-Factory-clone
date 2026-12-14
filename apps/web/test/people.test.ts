@@ -105,6 +105,7 @@ describe('how people move', () => {
           for (const k of ['L', 'R'] as const) {
             expect(far(`thigh${k}`, `shin${k}`)).toBeCloseTo(BODY.thigh, 3);
             expect(far(`shin${k}`, `foot${k}`)).toBeLessThan(BODY.shin + 0.002);
+            expect(far(`upperArm${k}`, `foreArm${k}`)).toBeCloseTo(BODY.upperArm, 3);
           }
         }
   });
