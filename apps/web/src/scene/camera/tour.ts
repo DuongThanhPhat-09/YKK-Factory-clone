@@ -30,3 +30,6 @@ interface Key {
   /** The view of this stop for people who asked for no movement. */
   best?: true;
 }
+
+/** View of the whole site, the same as the camera's own. */
+const SITE: Pick<Key, 'eye' | 'look'> = { eye: [-46, 98, 158], look: [2, 0, 8] };
