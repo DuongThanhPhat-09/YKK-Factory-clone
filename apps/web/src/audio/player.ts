@@ -14,3 +14,6 @@ interface Voice {
   source: AudioBufferSourceNode | null;
   id: string | null;
 }
+
+export interface Scene {
+}
