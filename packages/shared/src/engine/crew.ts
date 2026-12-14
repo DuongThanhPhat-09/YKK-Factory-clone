@@ -170,6 +170,7 @@ export class Crew {
         out.push({ level: levelOf(y), x0: x, z0: z, x1: x, z1: z, r: PERSON_R, from, to: until + GAP });
         return;
       }
+      const marks = marksOf(step.path, def, this.origin(def));
     });
   }
 }
