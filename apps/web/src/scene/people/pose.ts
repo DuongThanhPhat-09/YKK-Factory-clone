@@ -613,5 +613,6 @@ function solve(st: Stance, fig: Figure): void {
       pointing(dir, tmp, qa);
       hand.slerp(qa, a.reach);
     }
+    p[B.foreArmL + i]!.copy(knee);
   });
 }
