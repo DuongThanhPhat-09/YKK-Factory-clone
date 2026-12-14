@@ -102,6 +102,8 @@ describe('how people move', () => {
           figureAt(s, s.t0 + (s.t1 - s.t0) * u, i, f);
           const far = (a: (typeof BONES)[number], b: (typeof BONES)[number]) =>
             f.position[index(a)]!.distanceTo(f.position[index(b)]!);
+          for (const k of ['L', 'R'] as const) {
+          }
         }
   });
 });
