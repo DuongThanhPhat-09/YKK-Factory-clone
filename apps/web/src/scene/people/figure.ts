@@ -442,6 +442,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         look.trousers,
         [
           [of('shin'), 0.8],
+          [of('foot'), 0.2],
         ],
         0.003,
       ),
