@@ -122,6 +122,7 @@ export class Player {
       if (v.source || chosen.size === 0) continue;
       const s = chosen.values().next().value!;
       chosen.delete(s.id);
+      v.id = s.id;
     }
   }
 }
