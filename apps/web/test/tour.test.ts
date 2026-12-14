@@ -211,5 +211,7 @@ describe('the tour', () => {
     expect(worst.inside).toBeLessThan(4.5);
     // Degrees a second.
     expect(worst.turn).toBeLessThan(22);
+    // Change of speed from one frame to the next, in metres a second.
+    expect(worst.jerk).toBeLessThan(1);
   });
 });
