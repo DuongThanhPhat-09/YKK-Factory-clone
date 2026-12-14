@@ -220,4 +220,7 @@ describe('the player', () => {
     p.close();
     expect(told.close).toBe(1);
   });
+
+  it('gives its few voices to what is near, and takes them back', () => {
+  });
 });
