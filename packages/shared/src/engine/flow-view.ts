@@ -492,7 +492,7 @@ export function flowLive(e: SimulationEngine): FlowLive {
     bottlenecks: show ? [] : bottlenecks(e),
     balance: show ? [] : balance(e, deps),
     stats: show ? NO_STATS : flowStats(e, deps),
-    ...(show ? { trucks: e.flow.yard.live() } : {}),
+    ...(show ? { trucks: e.flow.yard.live(), people: e.flow.crew!.live() } : {}),
     truck: {
       loaded: f.truck.loaded.length,
       capacity: TRUCK_PALLETS,
