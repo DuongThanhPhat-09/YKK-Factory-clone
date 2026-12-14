@@ -162,5 +162,7 @@ class Skin {
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(d.skinIndex, 4));
     set('skinWeight', d.skinWeight, 4);
     g.setIndex(this.index);
+    // Round everything it can do, so that nothing is worked out from the bones.
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.95, 0), 1.35);
   }
 }
