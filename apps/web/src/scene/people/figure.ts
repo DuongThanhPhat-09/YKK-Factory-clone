@@ -54,5 +54,6 @@ class Skin {
     position: [] as number[],
     normal: [] as number[],
     color: [] as number[],
+    aKind: [] as number[],
   };
 }
