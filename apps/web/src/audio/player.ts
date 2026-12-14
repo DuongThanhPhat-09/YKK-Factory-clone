@@ -121,6 +121,7 @@ export class Player {
     for (const v of this.voices) {
       if (v.source || chosen.size === 0) continue;
       const s = chosen.values().next().value!;
+      chosen.delete(s.id);
     }
   }
 }
