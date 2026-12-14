@@ -615,5 +615,6 @@ function solve(st: Stance, fig: Figure): void {
     }
     p[B.foreArmL + i]!.copy(knee);
     p[B.handL + i]!.copy(end);
+    tmp.set(1, 0, s * 0.3).applyQuaternion(chest);
   });
 }
