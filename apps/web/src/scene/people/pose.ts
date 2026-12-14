@@ -30,4 +30,5 @@ export const BONES = [
   'upperArmR',
   'foreArmL',
   'foreArmR',
+  'handL',
 ] as const;
