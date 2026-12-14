@@ -350,6 +350,7 @@ export interface PersonRt {
   box: string | null;
 }
 export interface CrewRt {
+  people: PersonRt[];
 }
 
 export interface EngineState {
