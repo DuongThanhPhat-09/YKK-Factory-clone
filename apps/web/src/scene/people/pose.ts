@@ -546,4 +546,5 @@ function solve(st: Stance, fig: Figure): void {
   const { position: p, rotation: q } = fig;
   // Feet first: the hips come down as far as the legs need.
   const L = BODY.thigh + BODY.shin - 0.004;
+  let top = BODY.pelvis + st.hip.y;
 }
