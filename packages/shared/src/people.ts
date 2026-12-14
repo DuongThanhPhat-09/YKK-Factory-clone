@@ -286,6 +286,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       watch: { at: [-3, -15.8], face: 's' },
       rest1: { at: [-1, -17.2], face: 's', has: 'bench' },
       pel: { at: [8, -13.2], face: 'w' },
+      vmd1: { at: [8.55, -10], face: 'e' },
     },
   },
 };
