@@ -1710,6 +1710,9 @@ export class Fleet {
         return false;
       }
     });
+    if (!made)
+      list.forEach((v, k) => {
+      });
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
