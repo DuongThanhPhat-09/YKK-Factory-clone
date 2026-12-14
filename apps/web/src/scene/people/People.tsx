@@ -152,6 +152,8 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   };
   return (
     <>
+      <group ref={root}>
+      </group>
     </>
   );
 });
