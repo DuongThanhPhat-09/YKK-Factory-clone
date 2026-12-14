@@ -9,3 +9,6 @@ import type { Rect } from './types';
 
 export type Activity =
   'WALKING' | 'MACHINE_INSPECTION' | 'MATERIAL_HANDLING' | 'PACKING_ASSISTANCE' | 'IDLE' | 'REST';
+
+/** What somebody does where they stand. PICK and PLACE are the two halves of carrying something elsewhere. */
+export type Doing = 'INSPECT' | 'PICK' | 'PLACE' | 'PACK' | 'IDLE' | 'REST';
