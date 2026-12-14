@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { useLive } from '../../store/live';
 import { type Quality, useUi } from '../../store/ui';
 import type { Lod } from '../kit';
+import { degraded, nearer } from '../quality';
 import { asrsBeacon, Warehouse3D } from '../warehouse/Warehouse3D';
 import { machineModel, MODEL_OVERRIDES, type ModelType, variantOf } from './index';
 import { MachineBatch } from './MachineBatch';
