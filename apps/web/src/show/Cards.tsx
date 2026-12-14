@@ -193,6 +193,7 @@ function PersonCard({ id }: { id: string }) {
             {(
               [
                 ['Activity', doing],
+                ['Department', departmentById.get(def.departmentId)!.name],
               ] as const
             ).map(([label, value]) => (
               <div key={label} className="flex gap-3">
