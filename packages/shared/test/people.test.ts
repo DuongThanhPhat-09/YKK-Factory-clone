@@ -278,6 +278,7 @@ describe('the steps of a person', () => {
         expect(q.t0).toBeCloseTo(p.t1, 6);
         stepPose(p, p.t1, PERSON_BODY, a);
         stepPose(q, q.t0, PERSON_BODY, b);
+        expect(Math.hypot(a.x - b.x, a.z - b.z), id).toBeLessThan(0.02);
       }
     }
   });
