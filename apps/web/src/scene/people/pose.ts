@@ -499,4 +499,5 @@ function limb(
 ): void {
   du.subVectors(mid, from).normalize();
   dv.subVectors(to, mid).normalize();
+  const c = du.dot(dv);
 }
