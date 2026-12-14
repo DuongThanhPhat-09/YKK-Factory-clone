@@ -59,5 +59,6 @@ describe('graphics that adjust themselves', () => {
     draw(a, 30, 12);
     expect(a.level).toBeGreaterThan(0);
     a.reset();
+    expect(a.level).toBe(0);
   });
 });
