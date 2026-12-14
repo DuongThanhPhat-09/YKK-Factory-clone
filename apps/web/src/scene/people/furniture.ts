@@ -45,5 +45,12 @@ function bench(b: Builder): void {
     b.body('#a98a5f', [0.12, 0.035, width], [(k - 1) * 0.14, height - 0.018, 0], 0.01, 'fabric');
   for (const z of [-1, 1]) {
     b.box('paint', '#3f4a56', [depth - 0.04, 0.035, 0.05], [0, height - 0.052, z * (width / 2 - 0.25)]);
+    for (const x of [-1, 1])
+      b.box(
+        'paint',
+        '#3f4a56',
+        [0.04, height - 0.05, 0.05],
+        [x * (depth / 2 - 0.04), (height - 0.05) / 2, z * (width / 2 - 0.25)],
+      );
   }
 }
