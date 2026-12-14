@@ -593,6 +593,7 @@ export const FURNITURE: readonly Furniture[] = Object.entries(WALKS).flatMap(([f
       {
         kind: s.has,
         floorId,
+        spot,
       },
     ];
   }),
