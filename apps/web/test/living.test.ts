@@ -168,6 +168,8 @@ function fakeAudio() {
       copyToChannel: () => undefined,
     }),
     createBufferSource: () => {
+      const s = node({
+      });
     },
   };
 }
