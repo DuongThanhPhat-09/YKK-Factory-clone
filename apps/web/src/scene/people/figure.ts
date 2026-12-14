@@ -128,6 +128,7 @@ class Skin {
     }
     if (caps)
       for (const [ring, sign] of [
+        [rings[0]!, -1],
       ] as const) {
       }
   }
