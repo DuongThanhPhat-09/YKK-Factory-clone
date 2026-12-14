@@ -38,6 +38,7 @@ function wallBays(len: number, doorway: Doorway | null) {
   const reach = doorway?.kind === 'SLIDING' ? SLIDE_TRAVEL + SLIDE_LEAF + 0.2 : DOOR_WIDTH / 2 + 0.3;
   const clear = (x: number, half: number) => door === null || Math.abs(x - door) > reach + half;
   const bays = Math.max(3, Math.round(len / 8));
+  const step = (len - 0.8) / bays;
 }
 /**
  * One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. Nothing is
