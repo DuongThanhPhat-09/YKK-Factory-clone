@@ -36,4 +36,5 @@ export class Player {
   private readonly rooms: Record<'air' | 'outdoors', GainNode>;
   private resting: ReturnType<typeof setTimeout> | null = null;
   private playing = false;
+  private volume = 0;
 }
