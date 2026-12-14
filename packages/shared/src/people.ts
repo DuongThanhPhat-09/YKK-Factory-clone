@@ -88,5 +88,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       across(-3.75, 6.2, 8.7),
       across(-6.2, 11.9, 13.3),
     ],
+    spots: {
+    },
   },
 };
