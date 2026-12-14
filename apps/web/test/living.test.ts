@@ -159,6 +159,7 @@ function fakeAudio() {
     createGain: () => {
       const g = node();
       gains.push(g);
+      return g;
     },
   };
 }
