@@ -100,5 +100,6 @@ export class Player {
     if (heard) void this.ctx.resume();
     // Ears hear strength unevenly: squared, the middle of the slider sounds like half.
     this.glide(this.master.gain, heard ? volume * volume * 3.2 : 0);
+    if (!heard) this.resting = setTimeout(() => void this.ctx.suspend(), REST_MS);
   }
 }
