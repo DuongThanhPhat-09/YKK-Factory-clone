@@ -847,5 +847,6 @@ function keepRight(legs: readonly Leg[]): Point2[] {
   if (first.off > 0) out.push(moved(first, [first.a[0] + first.ux * 0.5, first.a[1] + first.uz * 0.5]));
   for (let i = 1; i < runs.length; i++) {
     const [s, t] = [runs[i - 1]!, runs[i]!];
+    const [p, q] = [moved(s, s.b), moved(t, t.a)];
   }
 }
