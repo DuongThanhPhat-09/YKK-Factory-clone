@@ -37,4 +37,6 @@ const HEADING: Record<Facing, number> = { e: 0, s: Math.PI / 2, w: Math.PI, n: -
 export interface Spot2 {
   at: Point2;
   face: Facing;
+  /** What is there: a small table, a packing table or a bench. They are drawn, and solid. */
+  has?: 'table' | 'packing' | 'bench';
 }
