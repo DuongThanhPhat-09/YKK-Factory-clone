@@ -206,7 +206,7 @@ export class SimulationEngine {
       const m = this.def(p.machineId);
       return p.x !== m.x || p.z !== m.z || p.rotation !== m.rotation;
     });
-    const next: Record<string, MachinePlacement> = {};
+    const next: Record<string, MachinePlacement | undefined> = this.state.show ? { ...WALKED_LAYOUT } : {};
     for (const { machineId, x, z, rotation } of moved.sort((a, b) => (a.machineId < b.machineId ? -1 : 1)))
       next[machineId] = { machineId, x, z, rotation };
     if (JSON.stringify(next) === JSON.stringify(this.state.layout ?? {})) return;
