@@ -842,4 +842,5 @@ function keepRight(legs: readonly Leg[]): Point2[] {
   }
   if (runs.length === 0) return [legs[0]!.p];
   const moved = (s: (typeof runs)[number], p: Point2): Point2 => [p[0] - s.uz * s.off, p[1] + s.ux * s.off];
+  const out: Point2[] = [legs[0]!.p];
 }
