@@ -148,3 +148,10 @@ const blobMaterial = new THREE.ShaderMaterial({
   fragmentShader: `varying vec2 p; void main(){ vec2 q = max(abs(p) - .45, 0.) / .55; float d = min(1., length(q)); gl_FragColor = vec4(0., 0., 0., .46 * (1. - d) * (1. - d)); }`,
 });
 const MOST = 80;
+
+/**
+ * Soft dark spots under people and vehicles, where light does not get. The shadows of lamps and sun alone leave them
+ * looking as if they hovered; without shadows, at low quality, this is all there is.
+ */
+export function Contacts() {
+}
