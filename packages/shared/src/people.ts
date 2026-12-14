@@ -779,3 +779,5 @@ function netOf(floorId: string): Net {
   nets.set(floorId, net);
   return net;
 }
+
+const ways = new Map<string, Point3[]>();
