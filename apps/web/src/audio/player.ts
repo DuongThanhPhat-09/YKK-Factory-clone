@@ -144,5 +144,6 @@ export class Player {
   private release(v: Voice): void {
     const { source } = v;
     v.id = null;
+    this.glide(v.gain.gain, 0, FADE / 2);
   }
 }
