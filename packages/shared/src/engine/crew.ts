@@ -307,6 +307,7 @@ export class Crew {
           const asked = poses.map((q, k) => (k === held + 1 ? { ...q, closed } : q));
           const sooner = plan(schedule(nobody, i, asked, start, GAP)!);
           if (!this.fleet.giveWay(i, this.slots(p, [...p.steps, ...sooner]))) continue;
+          steps = sooner;
         }
       }
     }
