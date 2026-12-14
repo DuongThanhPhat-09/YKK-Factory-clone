@@ -310,6 +310,7 @@ export class Crew {
           steps = sooner;
           waits = later;
           this.s.yielded++;
+          break;
         }
       }
     }
