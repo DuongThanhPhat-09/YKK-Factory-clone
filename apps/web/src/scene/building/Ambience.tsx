@@ -21,5 +21,12 @@ function bladesOf(radius: number, blades: number, width: number, pitch: number):
   const b = new Builder();
   for (const k of range(blades)) {
     const a = (k * 2 * Math.PI) / blades;
+    b.box(
+      'metal',
+      '#8e99a6',
+      [radius - 0.06, width, 0.02],
+      [(Math.cos(a) * (radius + 0.06)) / 2, (Math.sin(a) * (radius + 0.06)) / 2, 0],
+      [pitch, 0, a],
+    );
   }
 }
