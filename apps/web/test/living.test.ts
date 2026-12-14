@@ -291,6 +291,7 @@ describe('speeds', () => {
       runner.order({ action: 'speed', speed });
       const from = t;
       for (let i = 0; i < 4; i++) runner.tick();
+      times.push(t - from);
     }
   });
 });
