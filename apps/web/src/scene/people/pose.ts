@@ -138,4 +138,5 @@ export const newFigure = (): Figure => ({
 const clamp = (u: number, a = 0, b = 1) => Math.min(b, Math.max(a, u));
 const ease = (u: number) => {
   const k = clamp(u);
+  return k * k * (3 - 2 * k);
 };
