@@ -918,4 +918,6 @@ export interface PersonLive {
   id: string;
   departmentId: string;
   floorId: string;
+  /** What is done in the time of the message, and what comes right after it. */
+  steps: PersonStep[];
 }
