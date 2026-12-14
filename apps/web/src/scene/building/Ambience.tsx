@@ -160,5 +160,6 @@ export function Contacts() {
     if (!mesh) return;
     const { entered, floorId } = useUi.getState();
     const height = entered && floorId ? floorOrigin(floorId)[1] : null;
+    let n = 0;
   });
 }
