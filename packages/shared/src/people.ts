@@ -283,6 +283,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       cin: { at: [-7, -8.45], face: 's' },
       tableA: { at: [-11, -14.4], face: 's', has: 'table' },
       tableB: { at: [-18.3, -11.3], face: 's', has: 'table' },
+      watch: { at: [-3, -15.8], face: 's' },
     },
   },
 };
