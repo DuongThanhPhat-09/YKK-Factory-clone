@@ -126,5 +126,6 @@ describe('the tour', () => {
       }
       expect(y).toBeGreaterThan(4);
     }
+    expect([...new Set(near.map((n) => n.replace(/^\S+ s /, '').replace(/ \S+$/, '')))]).toEqual([]);
   });
 });
