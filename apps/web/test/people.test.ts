@@ -44,6 +44,7 @@ describe('how people move', () => {
           expect(Math.min(...f.feet.map((q) => q.y))).toBeLessThan(0.03);
           f.feet.forEach((q, k) => {
             expect(q.y).toBeGreaterThan(-0.005);
+            const w = was?.[k];
           });
         }
       }
