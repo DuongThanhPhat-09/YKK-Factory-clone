@@ -428,6 +428,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       ),
       leg(pelvis - 0.16, 0.087, 0.077, look.trousers, up),
       leg(knee + 0.1, 0.071, 0.065, look.trousers, up, 0.004),
+      leg(knee + 0.035, 0.065, 0.06, look.trousers, bent(0.25), 0.007),
     ]);
   }
 }
