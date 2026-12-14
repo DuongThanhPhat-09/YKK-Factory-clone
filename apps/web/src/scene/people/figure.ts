@@ -322,6 +322,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     ): Ring => ({
       at: [dx, y, z + side * dz],
       r: [rx, rz],
+      color,
     });
   }
 }
