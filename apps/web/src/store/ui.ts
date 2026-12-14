@@ -90,6 +90,7 @@ interface UiStore {
   clearMachine: () => void;
   overview: () => void;
   setQuality: (q: Quality) => void;
+  setAdaptive: (on: boolean) => void;
   setLighting: (l: LightingPreset) => void;
   toggle: (key: 'showLabels' | 'showFlow' | 'showShell' | 'showBottlenecks') => void;
   setFlowMode: (m: FlowMode) => void;
