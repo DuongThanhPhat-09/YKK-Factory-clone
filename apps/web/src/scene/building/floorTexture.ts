@@ -158,6 +158,7 @@ function paintContact(
   S: number,
 ): void {
   c.save();
+  c.shadowColor = 'rgba(8,11,16,.62)';
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
