@@ -222,6 +222,7 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
       x += (raw[i % n]! - x) * a;
       y += (x - y) * a;
       z += (y - z) * b;
+      if (i >= n) out[i - n]! += (y - z) * gain * 3;
     }
   }
 }
