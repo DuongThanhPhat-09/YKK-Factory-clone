@@ -529,4 +529,5 @@ function bend(
   const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
   const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
   side.copy(pole).addScaledVector(dir, -pole.dot(dir)).normalize();
+  out.copy(from).addScaledVector(dir, a).addScaledVector(side, h);
 }
