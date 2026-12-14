@@ -161,6 +161,8 @@ function paintContact(
   c.shadowColor = 'rgba(8,11,16,.62)';
   c.shadowBlur = 0.75 * S;
   c.fillStyle = 'rgba(24,29,35,.55)';
+  for (const o of [...obstaclesOn(floorId, placements), ...walkAreas(floorId)]) {
+  }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
