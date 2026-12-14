@@ -190,5 +190,7 @@ describe('figures from a file', () => {
     expect(between).toBeGreaterThan(0.2);
     for (let i = 0; i < 90; i++) player.show('IDLE', 2, 0, false, 1 / 30);
     expect(root.position.x).toBeCloseTo(0, 2);
+    // Something there is no animation for: standing.
+    player.show('REST', 1, 0, false, 1 / 30);
   });
 });
