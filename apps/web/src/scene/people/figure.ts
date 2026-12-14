@@ -31,3 +31,4 @@ export const lookOf = (i: number): Look => ({
 });
 
 type Weights = [BoneName, number][];
+type Material = 'fabric' | 'paint' | 'dark';
