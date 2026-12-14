@@ -5,4 +5,5 @@ export interface Source {
   id: string;
   sound: SoundId;
   x: number;
+  y: number;
 }
