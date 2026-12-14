@@ -176,6 +176,8 @@ export function floorTexture(
   d: number,
   placements: Record<string, MachinePlacement>,
   maxWidth: number,
+  /** Whether people walk here (see people.ts). */
+  walked = false,
 ): THREE.CanvasTexture {
   const S = maxWidth / w;
   return canvasTexture(Math.round(w * S), Math.round(d * S), (c) => {
