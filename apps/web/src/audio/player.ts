@@ -147,6 +147,7 @@ export class Player {
     this.glide(v.gain.gain, 0, FADE / 2);
     if (!source) return;
     source.onended = () => {
+      source.disconnect();
     };
   }
 }
