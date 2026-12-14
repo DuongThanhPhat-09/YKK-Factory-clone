@@ -5,3 +5,6 @@ import { shade, useTour } from '../../store/tour';
 import { useUi } from '../../store/ui';
 import { STILL_S, TOUR_STOPS, tourFloor, tourPath, tourShade, tourStill, tourStop, tourView } from './tour';
 import type { View } from './views';
+
+/** Seconds over which the picture goes dark when the tour starts from somewhere else than the whole site. */
+const CUT = 0.45;
