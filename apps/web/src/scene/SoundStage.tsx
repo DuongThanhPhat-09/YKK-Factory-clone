@@ -142,6 +142,7 @@ export function SoundStage() {
     camera.getWorldDirection(look);
     player.current.update({
       sources: soundsNow(driven.current),
+      ear: camera.position,
     });
   });
 }
