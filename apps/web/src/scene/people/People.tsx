@@ -214,3 +214,7 @@ function Furniture({ floorId }: { floorId: string }) {
     </group>
   );
 }
+
+/** Everybody on the open floor, and those out at the docks. */
+export function People() {
+}
