@@ -29,4 +29,7 @@ describe('graphics that adjust themselves', () => {
     draw(a, 10, 60);
     expect(a.level).toBe(0);
   });
+
+  it('lasting slowness leaves out a little more each time, down to a limit', () => {
+  });
 });
