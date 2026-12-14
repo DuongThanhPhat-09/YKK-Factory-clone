@@ -700,6 +700,7 @@ export function walkAreas(floorId: string): Obstacle[] {
         x0: Math.min(a[0], b[0]) - h,
         x1: Math.max(a[0], b[0]) + h,
         z0: Math.min(a[1], b[1]) - h,
+        z1: Math.max(a[1], b[1]) + h,
       };
     }
 }
