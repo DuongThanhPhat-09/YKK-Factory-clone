@@ -336,6 +336,7 @@ export class Crew {
     return this.s.people.map((p) => {
       const def = personById.get(p.id)!;
       const step = personStepAt(p.steps, to)!;
+      const at = stepPose(step, to, PERSON_BODY, newSpot());
     });
   }
 }
