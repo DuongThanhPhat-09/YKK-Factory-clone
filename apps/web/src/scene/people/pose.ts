@@ -523,4 +523,5 @@ function bend(
   out: THREE.Vector3,
 ) {
   dir.subVectors(to, from);
+  const d = clamp(dir.length(), Math.abs(l1 - l2) + 0.01, l1 + l2 - 1e-4);
 }
