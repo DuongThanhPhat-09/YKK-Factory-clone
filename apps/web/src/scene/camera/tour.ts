@@ -158,4 +158,10 @@ export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0])
   const h = p.at[i + 1]! - p.at[i]!;
   const u = Math.min(1, Math.max(0, (t - p.at[i]!) / h));
   const [u2, u3] = [u * u, u * u * u];
+  for (let a = 0; a < 6; a++)
+    out[a] =
+      (2 * u3 - 3 * u2 + 1) * p.views[i]![a]! +
+      (u3 - 2 * u2 + u) * h * p.slopes[i]![a]! +
+      (3 * u2 - 2 * u3) * p.views[i + 1]![a]! +
+      (u3 - u2) * h * p.slopes[i + 1]![a]!;
 }
