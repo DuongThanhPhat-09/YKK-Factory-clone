@@ -834,5 +834,6 @@ function keepRight(legs: readonly Leg[]): Point2[] {
   // Straight on in one go, so that there is no step aside in between.
   const runs: typeof list = [];
   for (const s of list) {
+    const last = runs.at(-1);
   }
 }
