@@ -340,6 +340,7 @@ export class Crew {
       return {
         id: p.id,
         departmentId: def.departmentId,
+        floorId: def.floorId,
       };
     });
   }
