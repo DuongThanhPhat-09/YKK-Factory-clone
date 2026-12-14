@@ -161,6 +161,7 @@ export class Player {
       this.glide(l.positionZ, ear.z, 0.1);
       this.glide(l.forwardX, look.x, 0.1);
       this.glide(l.forwardY, look.y, 0.1);
+      this.glide(l.forwardZ, look.z, 0.1);
     } else {
     }
   }
