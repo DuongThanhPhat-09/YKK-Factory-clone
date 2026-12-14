@@ -46,4 +46,5 @@ const B = Object.fromEntries(BONES.map((n, i) => [n, i])) as Record<BoneName, nu
 export const BODY = {
   pelvis: 0.925,
   waist: 1.07,
+  neck: 1.5,
 } as const;
