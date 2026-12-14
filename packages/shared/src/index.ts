@@ -12,3 +12,4 @@ export * from './trucks';
 export * from './motion';
 export * from './doors';
 export * from './storage';
+export * from './people';
