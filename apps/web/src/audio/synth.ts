@@ -219,6 +219,7 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     const b = 1 - Math.exp((-TAU * low) / rate);
     let [x, y, z] = [0, 0, 0];
     for (let i = 0; i < 2 * n; i++) {
+      x += (raw[i % n]! - x) * a;
     }
   }
 }
