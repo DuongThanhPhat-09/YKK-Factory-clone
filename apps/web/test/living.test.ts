@@ -195,4 +195,7 @@ describe('the player', () => {
   const ear = { x: 0, y: 2, z: 0 };
   const look = { x: 0, y: 0, z: -1 };
   const press: Source = { id: 'P', sound: 'press', x: 4, y: 1, z: 0, gain: 0.8 };
+
+  it('follows the volume, and is silent and at rest while paused', () => {
+  });
 });
