@@ -403,6 +403,7 @@ export const PEOPLE: readonly PersonDef[] = (
         inspect('loom5'),
         inspect('loom2'),
         pick('tableB'),
+        put('tableA'),
       ],
     ],
   ] as const
