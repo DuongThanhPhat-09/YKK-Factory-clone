@@ -221,3 +221,11 @@ export function footAt(g: Gait, f: 0 | 1, s: number): { from: number; to: number
   const land = Math.min(g.len, next * half - STANCE * g.stride);
   return { from: at(i), to: at(next), u: land > lift ? clamp((s - lift) / (land - lift)) : 0 };
 }
+
+function walking(
+  st: Stance,
+  step: Extract<PersonStep, { kind: 'drive' }>,
+  t: number,
+  root: typeof spot,
+): void {
+}
