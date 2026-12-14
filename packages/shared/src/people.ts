@@ -949,4 +949,5 @@ export const ACTIVITY_NAME: Record<Activity, string> = {
 export function personStepAt(steps: readonly PersonStep[], t: number): PersonStep | null {
   let found: PersonStep | null = steps[0] ?? null;
   for (const s of steps) if (s.t0 <= t + 1e-9) found = s;
+  return found;
 }
