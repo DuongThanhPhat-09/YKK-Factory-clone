@@ -65,5 +65,6 @@ export function Fans({
       o.updateMatrix();
       mesh.setMatrixAt(i, o.matrix);
     });
+    mesh.instanceMatrix.needsUpdate = true;
   });
 }
