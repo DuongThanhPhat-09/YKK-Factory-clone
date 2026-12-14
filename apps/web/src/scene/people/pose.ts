@@ -619,3 +619,7 @@ function solve(st: Stance, fig: Figure): void {
     limb(shoulder, knee, end, 1, tmp, q[B.upperArmL + i]!, q[B.foreArmL + i]!);
   });
 }
+
+/** How somebody holds themselves at a time, while they do `step`. `seed` makes people differ a little. */
+export function figureAt(step: PersonStep, t: number, seed: number, out: Figure): Figure {
+}
