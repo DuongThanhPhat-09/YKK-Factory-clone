@@ -97,4 +97,5 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       delete all[i];
     };
   }, [i, def]);
+  const last = useRef({ t: -1, step: null as PersonStep | null });
 });
