@@ -570,5 +570,6 @@ function solve(st: Stance, fig: Figure): void {
     p[B.shinL + i]!.copy(knee);
     p[B.footL + i]!.copy(end);
     limb(hip, knee, end, -1, pole, q[B.thighL + i]!, q[B.shinL + i]!);
+    q[B.footL + i]!.setFromEuler(euler.set(0, -f.yaw, -f.roll, 'YXZ'));
   });
 }
