@@ -137,5 +137,6 @@ export class Player {
     this.glide(positionX, s.x, 0.2);
     this.glide(positionY, s.y, 0.2);
     this.glide(positionZ, s.z, 0.2);
+    this.glide(v.gain.gain, s.gain * carry(Math.hypot(s.x - ear.x, s.y - ear.y, s.z - ear.z)));
   }
 }
