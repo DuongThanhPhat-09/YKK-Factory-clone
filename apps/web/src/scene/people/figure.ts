@@ -9,4 +9,5 @@ import { BODY, type BoneName, BONES, restOf } from './pose';
  */
 export interface Look {
   skin: string;
+  hair: string;
 }
