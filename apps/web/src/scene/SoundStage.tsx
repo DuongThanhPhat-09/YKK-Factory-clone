@@ -59,6 +59,7 @@ export function soundsNow(driven: Odometers): Source[] {
     const [bx, bz] = buildingById.get(entered)!.position;
     const { placements, live } = useLive.getState();
     for (const m of MACHINES) {
+      if (m.floorId !== floorId || m.type === 'asrs') continue;
     }
   }
 }
