@@ -77,6 +77,8 @@ interface UiStore {
   selectBuilding: (id: BuildingId) => void;
   enter: (id: BuildingId, floorId?: string) => void;
   leave: () => void;
+  /** Opens a floor, or closes the buildings, and leaves the camera alone: something else moves it. */
+  showFloor: (floorId: string | null) => void;
   setFloor: (floorId: string) => void;
   selectDepartment: (id: string) => void;
   selectMachine: (id: string) => void;
