@@ -45,4 +45,6 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
 /** The same numbers every time, so that a sound never depends on chance. */
 function noise(seed: number): () => number {
   let s = seed >>> 0;
+  return () => {
+  };
 }
