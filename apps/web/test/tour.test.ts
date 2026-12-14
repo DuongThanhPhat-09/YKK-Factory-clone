@@ -200,6 +200,7 @@ describe('the tour', () => {
         const low = v[1] - (tourFloor(path, t)?.endsWith('2') ? 8 : 0) < 6;
         worst = {
           speed: Math.max(worst.speed, speed),
+          inside: low ? Math.max(worst.inside, speed) : worst.inside,
         };
       } else was = { p, d, v: [0, 0, 0] };
     }
