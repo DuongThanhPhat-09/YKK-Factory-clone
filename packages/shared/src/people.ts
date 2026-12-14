@@ -215,6 +215,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     ],
     crossings: [{ x0: -23.3, x1: -19.1, z0: -4.4, z1: -1.75 }, cross(7, -3.1, -1.8), cross(7, 2.3, 3.9)],
     spots: {
+      cfm1: { at: [-22.3, -15.5], face: 'w' },
     },
   },
 };
