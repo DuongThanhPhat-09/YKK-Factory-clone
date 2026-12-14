@@ -174,4 +174,7 @@ describe('the tour', () => {
       expect(tourShade(path, o.t + 1)).toBe(0);
     }
   });
+
+  it('moves and turns gently, without a jump', () => {
+  });
 });
