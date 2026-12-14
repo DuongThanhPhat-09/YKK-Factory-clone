@@ -47,5 +47,6 @@ describe('graphics that adjust themselves', () => {
     const first = back(60);
     expect(first).toBeGreaterThan(8);
     expect(first).toBeLessThan(20);
+    draw(a, 9, 20);
   });
 });
