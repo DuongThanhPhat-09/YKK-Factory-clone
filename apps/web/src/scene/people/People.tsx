@@ -165,6 +165,15 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
             raycast={() => null}
           />
         )}
+        <mesh
+          geometry={reach}
+          material={hidden}
+          position={[0, 0.95, 0]}
+          onClick={pick}
+          onPointerOver={(e) => {
+          }}
+          onPointerOut={() => (document.body.style.cursor = '')}
+        />
       </group>
     </>
   );
