@@ -177,6 +177,8 @@ function watch(hours: number, calm: boolean) {
         last.set(p.id, { x: p.x, z: p.z, h: p.h, t, step: p.step });
         const [ox, oy, oz] = floorOrigin(p.floorId);
         if (p.floorId !== YARD && Math.abs(p.y - oy) > 1e-6) out.problems.add(`${p.id} off the floor`);
+        for (const o of solid.get(p.floorId)!)
+          if (gapTo(o.rect, p.x - ox, p.z - oz) < PERSON_R - 0.1) out.problems.add(`${p.id} in ${o.name}`);
       }
     }
   }
