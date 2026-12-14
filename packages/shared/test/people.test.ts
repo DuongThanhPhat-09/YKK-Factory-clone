@@ -291,5 +291,6 @@ describe('the steps of a person', () => {
   });
 
   it('without the visual simulation there is nobody', () => {
+    const plain = SimulationEngine.create();
   });
 });
