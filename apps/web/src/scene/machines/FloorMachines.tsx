@@ -7,7 +7,7 @@ import {
   type WarehouseDef,
   WAREHOUSES,
 } from '@twin/shared';
-import { useEffect, useLayoutEffect, useMemo } from 'react';
+import { useLayoutEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
 import { type Quality, useUi } from '../../store/ui';
