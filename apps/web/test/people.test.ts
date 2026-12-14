@@ -12,5 +12,6 @@ const rounds = new Map<number, PersonStep[]>();
 beforeAll(() => {
   let last: LiveState | null = null;
   const runner = new Runner((m) => {
+    last = m.data;
   });
 }, 60_000);
