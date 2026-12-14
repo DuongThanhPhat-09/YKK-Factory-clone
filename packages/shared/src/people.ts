@@ -91,6 +91,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     spots: {
       prep: { at: [-23, -14.35], face: 's' },
       tableA: { at: [-18.9, -14.4], face: 's', has: 'table' },
+      form1: { at: [-14.5, -14.25], face: 's' },
     },
   },
 };
