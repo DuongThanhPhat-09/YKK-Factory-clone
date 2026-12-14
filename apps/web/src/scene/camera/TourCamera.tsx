@@ -76,6 +76,7 @@ export function TourCamera() {
       useUi.getState().overview();
       return;
     }
+    const t = cuts ? tourStill(path, stop) : reel.t;
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
