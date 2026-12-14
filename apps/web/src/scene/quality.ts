@@ -27,4 +27,5 @@ const SETTLE_S = 2;
  */
 export class Adaptive {
   level = 0;
+  private time = 0;
 }
