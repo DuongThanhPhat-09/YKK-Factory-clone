@@ -113,6 +113,7 @@ describe('where they walk', () => {
       const stripes = crossingStripes(floorId);
       stripes.forEach((a, i) =>
         stripes.slice(i + 1).forEach((b) => {
+          expect(a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1).toBe(false);
         }),
       );
     }
