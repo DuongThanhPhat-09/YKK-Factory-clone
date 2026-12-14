@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { BUILDINGS, DISCLAIMER, DOORS, MACHINES, type ServerMessage } from '@twin/shared';
+import { BUILDINGS, DISCLAIMER, DOORS, MACHINES, PEOPLE, type ServerMessage } from '@twin/shared';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
