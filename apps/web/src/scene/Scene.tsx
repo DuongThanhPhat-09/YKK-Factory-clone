@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { AdaptiveQuality } from './AdaptiveQuality';
+import { Contacts } from './building/Ambience';
 import { Exterior } from './building/Exterior';
 import { Doors } from './building/Doors';
 import { Lifts } from './building/Logistics';
