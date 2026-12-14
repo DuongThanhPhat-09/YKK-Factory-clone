@@ -138,6 +138,7 @@ function fakeAudio() {
       disconnect: () => undefined,
       gain: param(),
       positionX: param(),
+      positionY: param(),
     };
   };
 }
