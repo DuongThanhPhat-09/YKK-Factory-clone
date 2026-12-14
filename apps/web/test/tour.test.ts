@@ -38,3 +38,4 @@ const box = (name: string, x: number, z: number, hw: number, hd: number, y0: num
 
 /** Height of the inner walls of an open floor, and of a building that is closed with what stands on its roof. */
 const WALL = 6.6;
+const ROOF = 4;
