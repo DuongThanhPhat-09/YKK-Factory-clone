@@ -114,6 +114,7 @@ export function SoundStage() {
   useEffect(() => {
     if (on && !player.current) {
       try {
+        player.current = new Player();
       } catch {
       }
     }
