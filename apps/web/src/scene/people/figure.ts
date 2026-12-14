@@ -56,5 +56,6 @@ class Skin {
     color: [] as number[],
     aKind: [] as number[],
     skinIndex: [] as number[],
+    skinWeight: [] as number[],
   };
 }
