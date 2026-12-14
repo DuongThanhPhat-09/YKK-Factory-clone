@@ -1680,6 +1680,14 @@ export class Fleet {
     const last = first.findIndex((x) => x.kind === 'work' && x.what === 'UNLOAD');
     return [...first.slice(0, last + 1), ...this.tasks(v, then, false)];
   }
+
+  /**
+   * Somebody on foot wants to cross. Vehicles that would be in the way slow down or stop before the crossing, if they
+   * still can and it does not hold them up for long. If one cannot, all of them go on as they were going to, and whoever
+   * wants to cross has to wait. `i` is the place of that person in the timetable.
+   */
+  giveWay(i: number, slots: readonly Slot[]): boolean {
+  }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
     let v: VehicleRt | null = null;
