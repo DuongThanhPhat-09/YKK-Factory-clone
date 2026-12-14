@@ -563,5 +563,6 @@ function solve(st: Stance, fig: Figure): void {
       .applyQuaternion(q[B.pelvis]!)
       .add(p[B.pelvis]!);
     end.copy(p[B.footL + i]!);
+    pole.set(Math.cos(f.yaw), 0, Math.sin(f.yaw));
   });
 }
