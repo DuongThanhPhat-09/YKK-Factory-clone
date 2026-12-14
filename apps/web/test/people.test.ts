@@ -103,6 +103,7 @@ describe('how people move', () => {
           const far = (a: (typeof BONES)[number], b: (typeof BONES)[number]) =>
             f.position[index(a)]!.distanceTo(f.position[index(b)]!);
           for (const k of ['L', 'R'] as const) {
+            expect(far(`thigh${k}`, `shin${k}`)).toBeCloseTo(BODY.thigh, 3);
           }
         }
   });
