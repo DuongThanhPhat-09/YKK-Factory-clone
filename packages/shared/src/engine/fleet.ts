@@ -1692,6 +1692,7 @@ export class Fleet {
       this.floor.query(i, slot, slot.from, (from, to, o) => {
         if (from < slot.to && to > slot.from) met.add(o);
       });
+    const list = this.all.filter((v) => met.has(this.bodies.get(v.id)!.i));
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
