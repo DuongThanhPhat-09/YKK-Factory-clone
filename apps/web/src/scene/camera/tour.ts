@@ -152,3 +152,6 @@ const spanAt = (p: TourPath, t: number): number => {
   while (i < p.at.length - 2 && p.at[i + 1]! <= t) i++;
   return i;
 };
+
+export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0]): View {
+}
