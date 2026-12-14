@@ -349,6 +349,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
       <group ref={overhead} visible={false}>
         <Parts parts={res.over.steel} shadows={false} />
         <Parts parts={res.over.lamps} shadows={false} />
+        <Fans at={res.over.fans} flat />
       </group>
     </group>
   );
