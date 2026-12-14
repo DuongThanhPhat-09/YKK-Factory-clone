@@ -134,5 +134,6 @@ describe('the tour', () => {
     const tri = new THREE.Triangle();
     const eye = new THREE.Vector3();
     const on = new THREE.Vector3();
+    const near = new Set<string>();
   });
 });
