@@ -185,6 +185,7 @@ describe('the tour', () => {
       const d = [0, 1, 2].map((i) => (v[i + 3]! - v[i]!) / len);
       if (was) {
         const vel = p.map((x, i) => (x - was!.p[i]!) / STEP);
+        const speed = Math.hypot(...vel);
       } else was = { p, d, v: [0, 0, 0] };
     }
   });
