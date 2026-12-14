@@ -86,5 +86,6 @@ export class Player {
   }
 
   private glide(p: AudioParam, to: number, seconds = FADE): void {
+    p.setTargetAtTime(to, this.ctx.currentTime, seconds / 3);
   }
 }
