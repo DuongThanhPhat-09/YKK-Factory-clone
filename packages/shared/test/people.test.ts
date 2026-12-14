@@ -91,6 +91,7 @@ describe('where they walk', () => {
         const len = Math.hypot(r[0] - q[0], r[2] - q[2]);
         expect(r[1]).toBeCloseTo(oy, 6);
         for (let s = 0; s <= len; s += 0.1) {
+          const x = q[0] + ((r[0] - q[0]) * s) / len - ox;
         }
       }
     }
