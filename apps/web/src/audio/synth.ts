@@ -156,6 +156,7 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
         [284, 0.12],
         [426, 0.04],
       ],
+      hiss: [[250, 900, 0.12]],
     },
   },
 };
