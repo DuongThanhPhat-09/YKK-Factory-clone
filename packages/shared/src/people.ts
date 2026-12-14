@@ -670,6 +670,7 @@ export function crossingStripes(floorId: string): Rect[] {
       const alongX = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
       const run: Rect[] = [];
       for (let s = 0.2; s < len; s += 0.7) {
+        const [x, z] = [a[0] + ((b[0] - a[0]) * s) / len, a[1] + ((b[1] - a[1]) * s) / len];
       }
     }
 }
