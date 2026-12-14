@@ -390,5 +390,6 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
       break;
     }
     default: // bends down to look closer
+      st.lean = 0.5 * k;
   }
 }
