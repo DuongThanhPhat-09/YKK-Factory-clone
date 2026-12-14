@@ -33,3 +33,12 @@ export function carry(distance: number): number {
 
 export const loudness = (s: Source, ear: Ear): number =>
   s.gain * carry(Math.hypot(s.x - ear.x, s.y - ear.y, s.z - ear.z));
+
+/** The loudest sources, at most two of them machines that sound alike, so that a row of looms does not fill the mix. */
+export function pick(
+  sources: readonly Source[],
+  ear: Ear,
+  held: ReadonlySet<string>,
+  most = VOICES,
+): Source[] {
+}
