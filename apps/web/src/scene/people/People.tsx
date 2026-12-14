@@ -156,6 +156,15 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
         <group scale={height}>
           {PERSON_ASSET ? <AssetFigure asset={PERSON_ASSET} i={i} /> : <primitive object={drawn.body} />}
         </group>
+        {selected && (
+          <mesh
+            geometry={ringGeometry}
+            material={ringMaterial}
+            rotation-x={-Math.PI / 2}
+            position={[0, 0.03, 0]}
+            raycast={() => null}
+          />
+        )}
       </group>
     </>
   );
