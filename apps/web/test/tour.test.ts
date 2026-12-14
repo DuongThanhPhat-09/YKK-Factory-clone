@@ -184,6 +184,7 @@ describe('the tour', () => {
       const len = Math.hypot(v[3] - v[0], v[4] - v[1], v[5] - v[2]);
       const d = [0, 1, 2].map((i) => (v[i + 3]! - v[i]!) / len);
       if (was) {
+        const vel = p.map((x, i) => (x - was!.p[i]!) / STEP);
       } else was = { p, d, v: [0, 0, 0] };
     }
   });
