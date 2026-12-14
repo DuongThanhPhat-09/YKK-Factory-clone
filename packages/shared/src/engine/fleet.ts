@@ -783,7 +783,9 @@ export class Fleet {
       if (this.record && !this.past) this.begin(this.clock);
     }
     const busy =
-      f.transports.length > 0 || this.all.some((v) => v.steps.length > 0 || v.trip || !this.atHome(v));
+      this.flow.crew !== null ||
+      f.transports.length > 0 ||
+      this.all.some((v) => v.steps.length > 0 || v.trip || !this.atHome(v));
     if (busy && pace > 0) {
       if (this.s.tick % 8 === 0) this.table?.tidy(this.clock - 1);
       for (const tr of f.transports) tr.urgent = f.waiting[tr.to] !== undefined;
