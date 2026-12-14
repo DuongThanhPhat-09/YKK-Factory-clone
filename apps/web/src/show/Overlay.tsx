@@ -89,15 +89,27 @@ function Toolbar() {
       </Popover>
       <Popover label="Graphics quality" icon={Gauge}>
         {(close) => (
-          <Choices<Quality>
-            label="Graphics quality"
-            value={quality}
-            options={QUALITIES.map((id) => ({ id, label: title(id) }))}
-            onPick={(id) => {
-              setQuality(id);
-              close();
-            }}
-          />
+          <div className="flex flex-col gap-2">
+            <Choices<Quality>
+              label="Graphics quality"
+              value={quality}
+              options={QUALITIES.map((id) => ({ id, label: title(id) }))}
+              onPick={(id) => {
+                setQuality(id);
+                close();
+              }}
+            />
+            <div className="border-t border-line px-1 pt-2">
+              <p className="mb-1 text-[11px] whitespace-nowrap text-ink-2">Adjust when slow</p>
+              <AdaptiveSwitch />
+            </div>
+          </div>
+        )}
+      </Popover>
+      <Popover label="Sound" icon={sound ? Volume2 : VolumeX} on={sound}>
+        {() => (
+          <div className="flex flex-col gap-2 p-1">
+          </div>
         )}
       </Popover>
     </div>
