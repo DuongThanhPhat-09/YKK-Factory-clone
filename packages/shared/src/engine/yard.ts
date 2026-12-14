@@ -16,6 +16,7 @@ import {
   WAREHOUSES,
   type WarehouseItemDef,
 } from '../index';
+import { newCrew } from './crew';
 import type { FlowLedger } from './flow';
 import { showTarget } from './show';
 import type { EngineState, ShowRt, TruckRt } from './state';
