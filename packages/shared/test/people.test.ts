@@ -107,6 +107,7 @@ describe('where they walk', () => {
     for (const [floorId, w] of Object.entries(WALKS)) {
       const kerbs = crossingKerbs(floorId);
       w.crossings.forEach((r, i) => {
+        expect(kerbs.filter((k) => k.crossing === i).length, `${floorId} ${i}`).toBeGreaterThanOrEqual(2);
       });
     }
   });
