@@ -131,6 +131,7 @@ export const useUi = create<UiStore>((set) => {
       // A batch stays selected while looking around, until something else is.
       batchId: patch.machineId || patch.departmentId ? null : s.batchId,
       doorId: null,
+      personId: null,
       ...patch,
       cameraTick: s.cameraTick + 1,
     }));
