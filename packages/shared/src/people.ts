@@ -943,4 +943,5 @@ export const ACTIVITY_NAME: Record<Activity, string> = {
   MATERIAL_HANDLING: 'Carrying material',
   PACKING_ASSISTANCE: 'Packing',
   IDLE: 'Standing by',
+  REST: 'Taking a break',
 };
