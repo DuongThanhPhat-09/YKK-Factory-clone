@@ -177,6 +177,7 @@ export class Crew {
         out.push({
           ...this.around(a, m, b),
           from: (i > 0 ? (times[i - 1]![1] + times[i]![0]) / 2 : step.t0) - GAP,
+          to: (b ? (times[i]![1] + times[i + 1]![0]) / 2 : step.t1) + GAP,
         });
       });
     });
