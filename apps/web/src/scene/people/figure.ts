@@ -48,3 +48,6 @@ const REFLECTIVE = '#d9dde0';
 const GLOVE = '#3b4048';
 const SHOE = '#22262b';
 const SOLE = '#4a3a2a';
+
+class Skin {
+}
