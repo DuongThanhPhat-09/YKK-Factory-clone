@@ -91,5 +91,6 @@ describe('how people move', () => {
     }
     // Eight metres a second would be a thrown arm: 13 cm in one picture.
     expect(worst, where).toBeLessThan(0.09);
+    expect(changes.size).toBeGreaterThan(8);
   });
 });
