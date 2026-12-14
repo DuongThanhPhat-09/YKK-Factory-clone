@@ -140,4 +140,9 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
 }
 
 export class Crew {
+  constructor(
+    private readonly s: CrewRt,
+    private readonly flow: FlowRt,
+    private readonly fleet: Fleet,
+  ) {}
 }
