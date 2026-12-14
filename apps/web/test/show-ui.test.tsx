@@ -242,5 +242,6 @@ describe('the visual simulation in the browser', () => {
     click(button('Resume tour', bar()));
     expect(tour()).toBe('running');
     act(() => useTour.setState({ stop: 4 }));
+    expect(bar().textContent).toContain('5/10 Coil fasteners');
   });
 });
