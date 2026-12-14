@@ -64,5 +64,6 @@ class Skin {
   constructor(private readonly segments: number) {}
 
   private vertex(p: readonly number[], n: readonly number[], ring: Ring): number {
+    const d = this.data;
   }
 }
