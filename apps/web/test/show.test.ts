@@ -82,7 +82,7 @@ describe('the simulation in the browser', () => {
     expect(sent).toHaveLength(1);
     runner.order({ action: 'wake' });
     runner.tick();
-    expect(last().t - t).toBeCloseTo(0.25, 9);
+    expect(last().t - t).toBeCloseTo(CALM_TICK_MIN, 9);
   });
 
   it('starts again from the same factory', () => {
