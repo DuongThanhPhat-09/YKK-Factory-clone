@@ -203,5 +203,6 @@ describe('the player', () => {
     p.set(0.5, true);
     const half = master();
     p.set(1, true);
+    expect(master()).toBeGreaterThan(half * 2);
   });
 });
