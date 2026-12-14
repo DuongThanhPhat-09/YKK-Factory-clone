@@ -172,6 +172,7 @@ export function Contacts() {
     };
     for (const v of playback.shown?.vehicles ?? []) {
       const m = motions.get(v.id);
+      const [l, w] = VEHICLES[v.type].size;
     }
   });
 }
