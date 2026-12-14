@@ -163,6 +163,7 @@ function watch(hours: number, calm: boolean) {
         const step = personStepAt(p.steps, t)!;
         const at = stepPose(step, t, PERSON_BODY, spot);
         const { activity, note } = activityAt(step, t);
+        out.activities.get(p.id)!.add(activity);
       });
     }
   }
