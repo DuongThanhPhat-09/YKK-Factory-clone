@@ -271,6 +271,7 @@ describe('the steps of a person', () => {
   it('each begins where and when the one before ended, facing the same way', () => {
     const [a, b] = [newSpot(), newSpot()];
     for (const [id, map] of all) {
+      const steps = [...map.values()].sort((x, y) => x.t0 - y.t0);
     }
   });
 });
