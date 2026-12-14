@@ -595,6 +595,7 @@ export const FURNITURE: readonly Furniture[] = Object.entries(WALKS).flatMap(([f
         floorId,
         spot,
         x: s.at[0] + Math.cos(h) * d,
+        z: s.at[1] + Math.sin(h) * d,
       },
     ];
   }),
