@@ -28,4 +28,5 @@ const HOLD = 1.3;
 export function carry(distance: number): number {
   if (distance >= GONE_M) return 0;
   const near = NEAR_M / Math.max(NEAR_M, distance);
+  return near * Math.min(1, (GONE_M - distance) / 20);
 }
