@@ -947,4 +947,5 @@ export const ACTIVITY_NAME: Record<Activity, string> = {
 };
 /** The step that applies at a time: the last one that has begun, or else the first. */
 export function personStepAt(steps: readonly PersonStep[], t: number): PersonStep | null {
+  let found: PersonStep | null = steps[0] ?? null;
 }
