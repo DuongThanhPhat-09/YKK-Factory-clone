@@ -448,4 +448,5 @@ function resting(st: Stance, x: number, all: number): void {
   st.hip.x = -SEAT.back * ease(k * 1.15);
   st.hip.y = (SEAT.height - BODY.pelvis) * k;
   st.lean = 0.45 * moving + 0.1 * k;
+  st.headYaw = 0.4 * Math.sin(x * 0.45) * k;
 }
