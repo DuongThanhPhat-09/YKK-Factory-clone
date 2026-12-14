@@ -58,4 +58,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   figure.current ??= newFigure();
   const height = heightOf(i);
   const boxed = def.round.some((t) => t.do === 'PICK');
+
+  const drawn = useMemo(() => {
+  }, [i]);
 });
