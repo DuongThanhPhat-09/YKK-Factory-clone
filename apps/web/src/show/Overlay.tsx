@@ -24,6 +24,7 @@ import { LIGHTING_PRESETS, type LightingPreset, QUALITIES, type Quality, useUi }
 import { Cards } from './Cards';
 import { AdaptiveSwitch, SoundSwitch, VolumeSlider } from './controls';
 import { PRODUCT_OPTIONS } from './products';
+import { TourBar, TourShade } from './Tour';
 
 const rule = <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />;
 
