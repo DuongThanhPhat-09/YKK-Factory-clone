@@ -102,4 +102,7 @@ describe('where they walk', () => {
     }
     expect([...new Set(near)]).toEqual([]);
   });
+
+  it('crossings have kerbs on both sides, and stripes that do not overlap', () => {
+  });
 });
