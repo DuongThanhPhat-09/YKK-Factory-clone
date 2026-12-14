@@ -20,4 +20,5 @@ function table(b: Builder): void {
 }
 function packing(b: Builder): void {
   const { width, depth } = furnitureSize('packing');
+  const h = TABLE.height;
 }
