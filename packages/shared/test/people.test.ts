@@ -78,6 +78,7 @@ describe('where they walk', () => {
   it('from place to place without touching a machine, a rack or a wall', () => {
     const near: string[] = [];
     for (const { p, from, to } of ways) {
+      const path = walkRoute(p.floorId, from, to);
     }
   });
 });
