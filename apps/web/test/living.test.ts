@@ -112,5 +112,6 @@ describe('sounds', () => {
       z: 0,
       gain: 0.6,
     });
+    const looms = Array.from({ length: 6 }, (_, i) => at(`L${i}`, 'loom', 8 + i * 3));
   });
 });
