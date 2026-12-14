@@ -119,5 +119,6 @@ describe('sounds', () => {
     expect(pick([at('far', 'press', 200)], ear, new Set())).toEqual([]);
     // L2 is a little further off than L1, but is heard already.
     const close = [at('A', 'loom', 10), at('B', 'loom', 11), at('C', 'loom', 12)];
+    expect(pick(close, ear, new Set(['C'])).map((s) => s.id)).toContain('C');
   });
 });
