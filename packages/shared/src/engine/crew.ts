@@ -305,6 +305,7 @@ export class Crew {
           if (later > waits - PATIENCE_MIN) break;
           const closed: [number, number][] = [[-EVER, (held === 0 ? start : times.arrive[held]!) + later]];
           const asked = poses.map((q, k) => (k === held + 1 ? { ...q, closed } : q));
+          const sooner = plan(schedule(nobody, i, asked, start, GAP)!);
         }
       }
     }
