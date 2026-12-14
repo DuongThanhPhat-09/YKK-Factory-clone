@@ -260,4 +260,10 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     head(1.515, 0.03, 0.056, 0.044, look.skin),
     head(1.502, 0.034, 0.026, 0.022, look.skin),
   ]);
+  // Hair at the back and the sides.
+  s.loft(
+    [
+    ],
+    { a0: 1.75, a1: 2 * Math.PI - 1.75, caps: false },
+  );
 }
