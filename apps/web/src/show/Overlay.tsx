@@ -22,6 +22,7 @@ import { useAudio } from '../store/audio';
 import { useTour } from '../store/tour';
 import { LIGHTING_PRESETS, type LightingPreset, QUALITIES, type Quality, useUi } from '../store/ui';
 import { Cards } from './Cards';
+import { AdaptiveSwitch, SoundSwitch, VolumeSlider } from './controls';
 import { PRODUCT_OPTIONS } from './products';
 
 const rule = <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />;
