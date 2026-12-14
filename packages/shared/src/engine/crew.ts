@@ -145,4 +145,8 @@ export class Crew {
     private readonly flow: FlowRt,
     private readonly fleet: Fleet,
   ) {}
+
+  /** Their places in the timetable come after those of the vehicles. */
+  private index(p: PersonRt): number {
+  }
 }
