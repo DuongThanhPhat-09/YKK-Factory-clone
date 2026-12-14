@@ -192,3 +192,5 @@ const upright = (): Stance => ({
   feet: [foot(-1), foot(1)],
   arms: [arm(), arm()],
 });
+
+const spot = newSpot();
