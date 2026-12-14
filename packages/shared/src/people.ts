@@ -614,4 +614,5 @@ const rectOf = (f: Furniture): Rect => {
 export const furnitureOn = (floorId: string): Obstacle[] =>
   FURNITURE.filter((f) => f.floorId === floorId).map((f) => ({
     name: f.kind === 'bench' ? 'Bench' : 'Table',
+    rect: rectOf(f),
   }));
