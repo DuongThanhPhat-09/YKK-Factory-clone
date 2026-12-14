@@ -51,4 +51,5 @@ const KEYS: readonly Key[] = [
   { s: 5, stop: 2, on: 'F2-2', eye: [-22, 22, 38], look: [-5, 0, 0], open: 'F2-2' },
   { s: 4, stop: 2, on: 'F2-2', eye: [-14, 10, 21], look: [-8, 1.2, -4] },
   { s: 4, stop: 2, on: 'F2-2', eye: [-14, 4.6, 11.5], look: [-8, 1.3, -5] },
+  { s: 7, stop: 2, on: 'F2-2', eye: [2, 4.2, 9], look: [0, 1.3, -5], best: true },
 ];
