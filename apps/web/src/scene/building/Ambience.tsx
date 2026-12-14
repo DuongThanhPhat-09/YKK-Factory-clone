@@ -135,3 +135,7 @@ export function CrossingLights({ floorId }: { floorId: string }) {
     />
   );
 }
+
+// ------------------------------------------------------------------ contact shadows
+
+const blobGeometry = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
