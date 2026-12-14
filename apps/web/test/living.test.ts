@@ -171,6 +171,7 @@ function fakeAudio() {
       const s = node({
         buffer: null,
         loop: false,
+        playbackRate: param(),
       });
     },
   };
