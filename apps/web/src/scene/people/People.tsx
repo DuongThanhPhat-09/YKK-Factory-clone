@@ -194,5 +194,6 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
   useEffect(() => () => player.dispose(), [player]);
   useFrame((_, dt) => {
     const now = personNow(i);
+    if (!now) return;
   });
 }
