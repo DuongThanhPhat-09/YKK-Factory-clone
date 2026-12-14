@@ -2,3 +2,13 @@
 import { buildingById, BUILDINGS, footprintRect, LIFT_HALF, LIFTS, MACHINES, PROFILES } from '@twin/shared';
 import * as THREE from 'three';
 import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  siteScale,
+  TOUR_STOPS,
+  tourFloor,
+  tourPath,
+  tourShade,
+  tourStill,
+  tourStop,
+  tourView,
+} from '../src/scene/camera/tour';
