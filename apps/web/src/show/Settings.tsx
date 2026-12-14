@@ -81,6 +81,8 @@ export default function Settings() {
           </Row>
         </Card>
         <Card title="Tour">
+          <Row label="All departments, about three minutes">
+          </Row>
         </Card>
         <Card title="About" className="md:col-span-2">
           <p className="text-xs leading-relaxed text-ink-2">
