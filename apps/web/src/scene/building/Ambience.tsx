@@ -52,5 +52,6 @@ export function Fans({
     : (wallBlades ??= bladesOf(0.46, 5, 0.15, 0.5));
   useFrame((_, raw) => {
     const mesh = ref.current;
+    if (!mesh || still(degraded.level)) return;
   });
 }
