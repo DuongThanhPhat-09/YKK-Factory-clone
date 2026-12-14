@@ -170,6 +170,7 @@ describe('the tour', () => {
         if (inside) expect(y).toBeGreaterThan(b.floors.length * b.floorHeight + ROOF);
       }
       expect(tourShade(path, o.t)).toBe(1);
+      expect(tourShade(path, o.t - 1)).toBe(0);
     }
   });
 });
