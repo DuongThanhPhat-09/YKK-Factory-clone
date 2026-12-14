@@ -465,6 +465,7 @@ export const PEOPLE: readonly PersonDef[] = (
       'WH3',
       'F3-1',
       [
+        inspect('rack', 1.1),
       ],
     ],
   ] as const
