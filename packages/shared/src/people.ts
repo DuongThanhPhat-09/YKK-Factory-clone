@@ -263,6 +263,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
         [8, -10],
       ],
       [
+        [17, -15.5],
       ],
     ],
   },
