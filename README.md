@@ -1,6 +1,6 @@
 # YKK Nhon Trach Digital Twin
 
-A zipper factory in miniature, in 3D: machines at work, vehicles on the move, cranes in the warehouses. It runs entirely in the browser.
+A zipper factory in miniature, in 3D: machines at work, people on their rounds, vehicles on the move, cranes in the warehouses. It runs entirely in the browser.
 
 ### 🚀 [Live demo: ykk-factory.onrender.com](https://ykk-factory.onrender.com/)
 
