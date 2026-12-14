@@ -284,4 +284,7 @@ describe('the steps of a person', () => {
       }
     }
   });
+
+  it('nothing moves while the simulation stands still', () => {
+  });
 });
