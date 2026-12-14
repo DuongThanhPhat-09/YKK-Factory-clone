@@ -209,5 +209,7 @@ describe('the tour', () => {
     }
     expect(worst.speed).toBeLessThan(32);
     expect(worst.inside).toBeLessThan(4.5);
+    // Degrees a second.
+    expect(worst.turn).toBeLessThan(22);
   });
 });
