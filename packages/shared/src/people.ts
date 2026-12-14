@@ -474,6 +474,8 @@ export const PEOPLE: readonly PersonDef[] = (
         put('tableE'),
       ],
     ],
+    [
+    ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
 }));
