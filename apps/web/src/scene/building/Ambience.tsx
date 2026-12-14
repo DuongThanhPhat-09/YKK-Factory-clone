@@ -112,4 +112,6 @@ export function CrossingLights({ floorId }: { floorId: string }) {
     if (ref.current) ref.current.instanceMatrix.needsUpdate = true;
     shown.current = '';
   }, [kerbs]);
+  useFrame(() => {
+  });
 }
