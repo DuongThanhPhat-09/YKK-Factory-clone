@@ -35,5 +35,8 @@ describe('how people move', () => {
   it('a foot on the floor stays where it is until it is lifted, and nobody floats', () => {
     const f = newFigure();
     let seen = 0;
+    for (const [i, steps] of rounds)
+      for (const s of steps.filter((x) => x.kind === 'drive').slice(0, 3)) {
+      }
   });
 });
