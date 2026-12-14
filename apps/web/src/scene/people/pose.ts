@@ -510,4 +510,5 @@ function limb(
   fv.normalize()
     .multiplyScalar(bent)
     .addScaledVector(front, 1 - bent);
+  pointing(du, fu, upper);
 }
