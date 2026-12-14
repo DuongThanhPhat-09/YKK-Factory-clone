@@ -127,4 +127,5 @@ export const newFigure = (): Figure => ({
   position: BONES.map(() => new THREE.Vector3()),
   rotation: BONES.map(() => new THREE.Quaternion()),
   held: false,
+  box: new THREE.Vector3(),
 });
