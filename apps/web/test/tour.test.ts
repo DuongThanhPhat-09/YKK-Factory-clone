@@ -167,6 +167,7 @@ describe('the tour', () => {
       for (const b of BUILDINGS) {
         const inside =
           Math.abs(x - b.position[0]) < b.width / 2 + 1 && Math.abs(z - b.position[1]) < b.depth / 2 + 1;
+        if (inside) expect(y).toBeGreaterThan(b.floors.length * b.floorHeight + ROOF);
       }
     }
   });
