@@ -50,3 +50,5 @@ const MARK = 0.5;
 /** Radians a minute when turning on the spot, and the time it takes to move the feet at all. */
 const TURN = 50;
 const TURN_MIN = 0.012;
+/** Minutes of waiting at the kerb from which vehicles are asked to make way. */
+const PATIENCE_MIN = 0.1;
