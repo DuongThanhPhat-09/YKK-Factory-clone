@@ -907,3 +907,9 @@ export const floorOrigin = (floorId: string): Point3 => {
 interface Boxed {
   box?: string | null;
 }
+/** A part of the timetable of a person. One begins when the one before ends. */
+export type PersonStep = Boxed &
+  (
+    | Extract<MotionStep, { kind: 'drive' | 'turn' }>
+    | { kind: 'rest'; at: Point3; heading: number; t0: number; t1: number; do: Doing; spot: string }
+  );
