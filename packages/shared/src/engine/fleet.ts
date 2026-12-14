@@ -1688,6 +1688,9 @@ export class Fleet {
    */
   giveWay(i: number, slots: readonly Slot[]): boolean {
     const met = new Set<number>();
+    for (const slot of slots)
+      this.floor.query(i, slot, slot.from, (from, to, o) => {
+      });
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
