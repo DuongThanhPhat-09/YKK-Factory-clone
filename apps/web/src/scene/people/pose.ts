@@ -131,5 +131,6 @@ export const newFigure = (): Figure => ({
   boxTilt: 0,
   feet: [
     { x: 0, y: 0, z: 0, down: true },
+    { x: 0, y: 0, z: 0, down: true },
   ],
 });
