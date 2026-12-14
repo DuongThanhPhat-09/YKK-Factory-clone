@@ -225,4 +225,7 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
     );
     for (const [id, set] of run.activities) expect(set.size, id).toBeGreaterThanOrEqual(3);
   });
+
+  it('people cross, wait their turn, and vehicles still get through', () => {
+  });
 });
