@@ -628,4 +628,5 @@ export const onCrossing = (floorId: string, x: number, z: number, m = 0): boolea
 export function crossingKerbs(
   floorId: string,
 ): { x: number; z: number; alongX: boolean; half: number; crossing: number }[] {
+  const w = WALKS[floorId];
 }
