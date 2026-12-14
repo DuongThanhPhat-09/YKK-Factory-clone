@@ -71,4 +71,6 @@ const beats = (n: number, hit: readonly [ring: number, hz: number, gain: number,
     // Not every blow falls quite alike.
     const [ring, hz, gain, rough] = hit;
     const off = Math.sin(i * 12.9898) * 0.5;
+    return [
+    ] as const;
   });
