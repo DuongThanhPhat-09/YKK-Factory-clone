@@ -133,5 +133,7 @@ function fakeAudio() {
     },
   });
   const node = (more: object = {}) => {
+    const n = {
+    };
   };
 }
