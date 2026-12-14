@@ -378,6 +378,8 @@ export const PEOPLE: readonly PersonDef[] = (
         idle('rack', 0.3),
       ],
     ],
+    [
+    ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
 }));
