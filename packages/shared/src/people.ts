@@ -581,3 +581,4 @@ export interface Furniture {
   z: number;
   heading: number;
 }
+const AHEAD = { table: REACH, packing: REACH + 0.03, bench: -BENCH.behind } as const;
