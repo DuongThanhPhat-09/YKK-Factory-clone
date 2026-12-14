@@ -333,6 +333,16 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       [of('foreArm'), k],
     ];
     s.loft([
+      ring(
+        shoulder + 0.044,
+        0.026,
+        0.028,
+        look.shirt,
+        [
+        ],
+        0,
+        -0.02,
+      ),
     ]);
   }
 }
