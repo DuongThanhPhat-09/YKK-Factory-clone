@@ -80,3 +80,6 @@ const gap = (b: Box, x: number, y: number, z: number) =>
     Math.max(b.y0 - y, 0, y - b.y1),
     Math.max(b.z0 - z, 0, z - b.z1),
   );
+
+describe('the tour', () => {
+});
