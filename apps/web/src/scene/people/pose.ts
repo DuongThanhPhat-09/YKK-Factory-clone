@@ -656,4 +656,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
     st.lean -= 0.05;
     hold(st, out.box, 1);
   }
+  // Breathing.
+  st.lean += 0.008 * Math.sin(seconds * 1.6 + seed);
 }
