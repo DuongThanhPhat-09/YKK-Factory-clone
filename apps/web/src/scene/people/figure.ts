@@ -403,5 +403,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       [of('thigh'), 1 - k],
       [of('shin'), k],
     ];
+    s.loft([
+    ]);
   }
 }
