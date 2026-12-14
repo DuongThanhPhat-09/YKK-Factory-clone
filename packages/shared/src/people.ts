@@ -638,6 +638,9 @@ export function crossingKerbs(
     path.slice(1).flatMap((b, i) => {
       const a = path[i]!;
       const alongX = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
+      const [lo, hi] = alongX
+        ? [Math.min(a[0], b[0]), Math.max(a[0], b[0])]
+        : [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
     }),
   );
 }
