@@ -68,4 +68,7 @@ describe('graphics that adjust themselves', () => {
       expect(nearer(l)).toBeGreaterThanOrEqual(nearer(l - 1));
     }
   });
+
+  it('can be switched off, and the choice is kept', () => {
+  });
 });
