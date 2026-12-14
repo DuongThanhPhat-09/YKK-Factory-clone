@@ -34,4 +34,8 @@ export class Adaptive {
   private fast = 0;
   private patience = FAST_WINDOWS;
   private raised = Infinity;
+
+  /** Takes in one picture that took `dt` seconds, and says whether the level has changed. */
+  feed(dt: number): boolean {
+  }
 }
