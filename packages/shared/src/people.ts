@@ -889,3 +889,5 @@ export function spotAt(floorId: string, spot: string): { at: Point3; heading: nu
 }
 export const walkLength = (floorId: string, from: string, to: string): number =>
   from === to ? 0 : lengthOf(walkRoute(floorId, from, to));
+export const furnitureAt = (floorId: string, spot: string): Furniture | undefined =>
+  FURNITURE.find((f) => f.floorId === floorId && f.spot === spot);
