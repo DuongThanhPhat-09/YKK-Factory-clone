@@ -111,4 +111,5 @@ export interface Figure {
   heading: number;
   /** Place and rotation of each bone, in the space of the figure. */
   position: THREE.Vector3[];
+  rotation: THREE.Quaternion[];
 }
