@@ -230,5 +230,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     material: Material = 'fabric',
   ): Ring => ({
     at: [x, y, 0],
+    r: [rx, rz],
   });
 }
