@@ -137,5 +137,6 @@ export function SoundStage() {
 
   useFrame(({ camera }, dt) => {
     due.current -= dt;
+    if (!on || !player.current || due.current > 0 || !simRunning()) return;
   });
 }
