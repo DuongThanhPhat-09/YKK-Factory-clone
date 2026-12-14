@@ -249,6 +249,7 @@ export class Crew {
         const by = Math.abs(wrapAngle(v - u));
         return by < 0.02 ? 0 : TURN_MIN + by / TURN;
       };
+      const off = turning(last.heading, out);
     }
   }
 }
