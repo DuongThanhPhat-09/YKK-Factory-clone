@@ -55,6 +55,7 @@ export class Adaptive {
       return this.change(1);
     }
     if (this.fast >= this.patience && this.level > 0) {
+      this.raised = 0;
     }
   }
 }
