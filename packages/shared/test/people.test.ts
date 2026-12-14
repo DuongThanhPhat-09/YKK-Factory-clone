@@ -37,5 +37,6 @@ const gapTo = (r: { x0: number; x1: number; z0: number; z1: number }, x: number,
 describe('who works here', () => {
   it('a dozen or so made-up workers, one at least in every department, known by a number only', () => {
     expect(PEOPLE.length).toBeGreaterThanOrEqual(12);
+    expect(PEOPLE.length).toBeLessThanOrEqual(16);
   });
 });
