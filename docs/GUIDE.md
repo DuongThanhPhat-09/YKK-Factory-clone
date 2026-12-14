@@ -67,6 +67,7 @@ The clock in the top bar pauses, goes at 1x, 2x or 5x, and starts again. At 1x, 
 | Who works where, on which rounds, and the walkways | `PEOPLE` and `WALKS` in [people.ts](../packages/shared/src/people.ts) |
 | How fast time goes at 1x | `CALM_TICK_MIN` in [state.ts](../packages/shared/src/engine/state.ts) |
 | The way of the tour | `KEYS` in [tour.ts](../apps/web/src/scene/camera/tour.ts): a test checks that it keeps clear of everything |
+| The sounds | `RECIPES` in [synth.ts](../apps/web/src/audio/synth.ts) |
 | The four pages | [apps/web/src/show](../apps/web/src/show) |
 
 ## Commands
