@@ -195,3 +195,4 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
     },
   },
 };
+export const SOUNDS = Object.keys(RECIPES) as SoundId[];
