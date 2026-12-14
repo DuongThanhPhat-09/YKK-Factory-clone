@@ -19,4 +19,5 @@ export const TourShade = () => (
 export function TourBar() {
   const { state, stop, pause, resume, end } = useTour();
   if (state === 'off') return null;
+  const running = state === 'running';
 }
