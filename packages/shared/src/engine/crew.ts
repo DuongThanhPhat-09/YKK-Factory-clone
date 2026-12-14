@@ -283,6 +283,7 @@ export class Crew {
             at: end.at,
             heading: end.heading,
             t0: t1 + on,
+            t1: t1 + on + min,
           },
         ];
       };
