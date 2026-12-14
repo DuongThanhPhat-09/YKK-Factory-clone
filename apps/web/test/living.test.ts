@@ -169,6 +169,7 @@ function fakeAudio() {
     }),
     createBufferSource: () => {
       const s = node({
+        buffer: null,
       });
     },
   };
