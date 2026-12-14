@@ -583,5 +583,6 @@ function solve(st: Stance, fig: Figure): void {
   q[B.head]!.setFromEuler(euler.set(0, -st.headYaw, -(st.headPitch + st.lean * 0.45), 'YXZ'));
 
   st.arms.forEach((a, i) => {
+    const s = i === 0 ? -1 : 1;
   });
 }
