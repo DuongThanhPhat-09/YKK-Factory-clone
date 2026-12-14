@@ -154,4 +154,5 @@ const MOST = 80;
  * looking as if they hovered; without shadows, at low quality, this is all there is.
  */
 export function Contacts() {
+  const ref = useRef<THREE.InstancedMesh>(null);
 }
