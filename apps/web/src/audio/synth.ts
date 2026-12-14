@@ -106,5 +106,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   },
   loom: {
     seconds: 5,
+    layer: { hum: [[82, 0.12]], hiss: [[300, 1400, 0.1]], hits: beats(26, [0.035, 420, 0.34, 0.6]) },
   },
 };
