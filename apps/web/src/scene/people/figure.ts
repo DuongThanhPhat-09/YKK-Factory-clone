@@ -26,4 +26,5 @@ export const lookOf = (i: number): Look => ({
   hair: HAIR[i % HAIR.length]!,
   shirt: SHIRT[(i * 2) % SHIRT.length]!,
   trousers: TROUSERS[(i + 1) % TROUSERS.length]!,
+  vest: VEST[i % VEST.length]!,
 });
