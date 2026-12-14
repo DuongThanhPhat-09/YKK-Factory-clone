@@ -99,3 +99,6 @@ export interface TourPath {
 
 /** How far the view of the whole site steps back when the window is narrow, as the camera itself does. */
 export const siteScale = (aspect: number) => Math.min(1.8, Math.max(1, 1.6 / aspect));
+
+function place(k: Key, aspect: number): View {
+}
