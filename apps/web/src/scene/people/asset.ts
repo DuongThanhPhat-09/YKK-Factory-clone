@@ -13,4 +13,5 @@ export interface PersonAsset {
   /** Metres walked in one round of the walking animation, so that its feet do not slide. */
   stride: number;
   turn?: number;
+  scale?: number;
 }
