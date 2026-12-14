@@ -90,5 +90,7 @@ describe('the tour', () => {
     expect(TOUR_STOPS).toHaveLength(10);
     const order = [...new Set(times.map((t) => tourStop(path, t)))];
     expect(order).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    // A stop is not announced before its floor is open.
+    for (const o of path.opens) expect(tourStop(path, o.t)).toBe(tourStop(path, o.t - 0.1) + 1);
   });
 });
