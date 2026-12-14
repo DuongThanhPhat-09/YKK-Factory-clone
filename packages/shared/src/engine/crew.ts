@@ -78,5 +78,6 @@ export const newCrew = (): CrewRt => ({
     let k = Math.floor(chance(i, 7) * n);
     while (def.round.slice(0, k + 1).filter((t) => t.do === 'PICK').length !== puts(def, k)) k = (k + 1) % n;
     const task = def.round[k]!;
+    const { at, heading } = spotAt(def.floorId, task.spot);
   }),
 });
