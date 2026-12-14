@@ -92,4 +92,5 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
       swell: [0.12, 2],
     },
   },
+  outdoors: { seconds: 8, layer: { hiss: [[90, 700, 0.8]], swell: [0.35, 3] } },
 };
