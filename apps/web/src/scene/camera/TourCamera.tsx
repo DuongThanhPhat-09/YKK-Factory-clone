@@ -51,6 +51,7 @@ export function TourCamera() {
     const [x, y, z] = tourView(path, 0, view);
     const there = camera.position.distanceTo({ x, y, z } as typeof camera.position) < 6;
     reel.t = 0;
+    reel.lead = there && useUi.getState().entered === null ? 0 : CUT;
     // The path is for this start only: a window that changes its size does not begin the tour again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on]);
