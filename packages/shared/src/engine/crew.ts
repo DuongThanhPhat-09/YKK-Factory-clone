@@ -238,6 +238,7 @@ export class Crew {
       p.steps.push({ ...stay(start, min), do: task.do } as PersonStep);
     } else {
       const path = walkRoute(def.floorId, last.spot, task.spot);
+      const marks = marksOf(path, def, this.origin(def));
     }
   }
 }
