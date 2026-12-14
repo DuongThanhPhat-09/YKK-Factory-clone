@@ -325,6 +325,9 @@ export class Fleet {
     }
     return this.table;
   }
+  /** Where vehicles and people are going to be, and when. People come after the vehicles. */
+  get timetable(): Timetable {
+  }
 
   /** Notes in the timetable what a vehicle is going to do. */
   private hold(v: VehicleRt): void {
