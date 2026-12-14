@@ -164,4 +164,5 @@ export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0])
       (u3 - 2 * u2 + u) * h * p.slopes[i]![a]! +
       (3 * u2 - 2 * u3) * p.views[i + 1]![a]! +
       (u3 - u2) * h * p.slopes[i + 1]![a]!;
+  return out;
 }
