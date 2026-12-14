@@ -147,6 +147,7 @@ describe('how people are drawn', () => {
       const tris = [true, false].map((near) => {
         const g = figureGeometry(lookOf(i), near);
         g.computeBoundingBox();
+        const size = g.boundingBox!.getSize(new THREE.Vector3());
       });
     }
   });
