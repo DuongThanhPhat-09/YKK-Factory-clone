@@ -1,0 +1,27 @@
+/**
+ * The people of the visual simulation (see people.ts). Each goes through the same round over and over. They note in the
+ * timetable of the vehicles where they are going to be, and when: nobody sets off before the whole way is free, so
+ * people and vehicles never meet, and never wait for each other in a ring. People wait at the kerb, not on a crossing,
+ * and vehicles make way for them if they can.
+ */
+import {
+  activityAt,
+  boxStart,
+  FLEET,
+  floorOrigin,
+  onCrossing,
+  PEOPLE,
+  PERSON_BODY,
+  PERSON_R,
+  personById,
+  type PersonDef,
+  type PersonLive,
+  type PersonStep,
+  personStepAt,
+  pose,
+  spotAt,
+  stepPose,
+  WALK_SPEED,
+  walkRoute,
+  wrapAngle,
+} from '../index';
