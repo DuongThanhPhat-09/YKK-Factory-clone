@@ -112,4 +112,5 @@ interface Mark {
   x: number;
   z: number;
   level: number;
+  crossing: boolean;
 }
