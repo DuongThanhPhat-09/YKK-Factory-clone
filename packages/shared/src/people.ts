@@ -56,3 +56,6 @@ const across = (z: number, x0: number, x1: number): Rect => ({ x0, x1, z0: z - 0
 
 const [dockX, , dockZ] = DOCK;
 const [recvX, , recvZ] = RECV;
+
+export const WALKS: Readonly<Record<string, Walks>> = {
+};
