@@ -58,4 +58,5 @@ class Skin {
     skinIndex: [] as number[],
     skinWeight: [] as number[],
   };
+  private readonly index: number[] = [];
 }
