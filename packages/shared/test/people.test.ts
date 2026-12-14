@@ -257,4 +257,5 @@ describe('two shifts', () => {
 });
 
 describe('the steps of a person', () => {
+  const e = SimulationEngine.create(undefined, true);
 });
