@@ -160,5 +160,6 @@ describe('how people are drawn', () => {
       expect(tris[0]).toBeLessThan(6000);
       expect(tris[1]).toBeLessThan(tris[0]! / 2);
     }
+    const { bones } = newSkeleton();
   });
 });
