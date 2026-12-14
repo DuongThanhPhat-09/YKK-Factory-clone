@@ -29,3 +29,5 @@ export const lookOf = (i: number): Look => ({
   vest: VEST[i % VEST.length]!,
   helmet: HELMET[(i * 5) % HELMET.length]!,
 });
+
+type Weights = [BoneName, number][];
