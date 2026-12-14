@@ -43,5 +43,6 @@ export class Adaptive {
       this.settle -= dt;
       return false;
     }
+    this.time += dt;
   }
 }
