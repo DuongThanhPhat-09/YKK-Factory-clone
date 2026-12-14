@@ -122,5 +122,6 @@ export function SoundStage() {
       }
       if (import.meta.env.DEV) Object.assign(window, { __twinSound: player.current });
     }
+    const apply = () => player.current?.set(volume, on && running && !document.hidden);
   }, [on, volume, running]);
 }
