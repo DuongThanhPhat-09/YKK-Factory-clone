@@ -372,6 +372,7 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
       st.headPitch = 0.12 * k;
       st.twist = 0.12 * Math.sin((c / each) * 2 * Math.PI) * k;
       reachFor(hand, 0.2, 1.17, side * 0.06, k * 0.9, 0.4);
+      break;
     case 1: {
     }
     default: // bends down to look closer
