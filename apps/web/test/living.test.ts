@@ -232,5 +232,6 @@ describe('the player', () => {
     const before = told.started;
     p.update({ sources: [{ ...press, x: 5 }], ear, look, inside: 1 });
     expect(told.started).toBe(before);
+    p.update({ sources: [], ear, look, inside: 0 });
   });
 });
