@@ -114,3 +114,4 @@ interface Mark {
   level: number;
   crossing: boolean;
 }
+const known = new WeakMap<readonly unknown[], Mark[]>();
