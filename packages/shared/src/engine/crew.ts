@@ -220,5 +220,7 @@ export class Crew {
     const task = def.round[(p.tasks + 1) % def.round.length]!;
     const boxed = boxStart(def) !== null;
     const box = boxed ? { box: p.box } : {};
+    // It cannot begin in the past.
+    if (last.t1 < this.flow.clock) last.t1 = this.flow.clock;
   }
 }
