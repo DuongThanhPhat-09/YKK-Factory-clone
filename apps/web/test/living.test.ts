@@ -217,5 +217,6 @@ describe('the player', () => {
     p.set(0.4, true);
     vi.advanceTimersByTime(3000);
     expect(told.suspend).toBe(1);
+    p.close();
   });
 });
