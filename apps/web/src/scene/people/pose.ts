@@ -24,4 +24,5 @@ import * as THREE from 'three';
 
 export const BONES = [
   'pelvis',
+  'chest',
 ] as const;
