@@ -214,5 +214,7 @@ describe('the visual simulation in the browser', () => {
   });
 
   it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
+    for (const p of PEOPLE) {
+    }
   });
 });
