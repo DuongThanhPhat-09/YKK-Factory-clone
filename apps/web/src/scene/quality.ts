@@ -71,5 +71,6 @@ export class Adaptive {
 
   private change(by: 1 | -1): boolean {
     this.level += by;
+    this.slow = this.fast = 0;
   }
 }
