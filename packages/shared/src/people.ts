@@ -357,6 +357,7 @@ export const PEOPLE: readonly PersonDef[] = (
         inspect('surf'),
         inspect('assy2', 1.1),
         inspect('form2'),
+        idle('watch'),
       ],
     ],
   ] as const
