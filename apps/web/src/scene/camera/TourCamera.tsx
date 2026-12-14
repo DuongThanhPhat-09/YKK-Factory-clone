@@ -35,5 +35,7 @@ export function TourCamera() {
     const { end } = useTour.getState();
     controls.addEventListener('controlstart', end);
     controls.addEventListener('control', end);
+    const off = useUi.subscribe((s, was) => {
+    });
   }, [controls, on]);
 }
