@@ -255,5 +255,6 @@ function walking(
     // Behind the body the heel comes up; ahead of it the toes do.
     const past = (s - from) / g.stride;
     const standing = u <= 0 || u >= 1;
+    const heel = 0.85 * ease((past - 0.08) / (STANCE - 0.08)) * far;
   });
 }
