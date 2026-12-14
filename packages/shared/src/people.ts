@@ -913,3 +913,6 @@ export type PersonStep = Boxed &
     | Extract<MotionStep, { kind: 'drive' | 'turn' }>
     | { kind: 'rest'; at: Point3; heading: number; t0: number; t1: number; do: Doing; spot: string }
   );
+
+export interface PersonLive {
+}
