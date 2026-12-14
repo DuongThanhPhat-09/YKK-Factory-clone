@@ -152,5 +152,6 @@ function watch(hours: number, calm: boolean) {
   const spot = newSpot();
   const steps = (hours * 60) / e.tickMin;
   for (let k = 0; k < steps; k++) {
+    e.step();
   }
 }
