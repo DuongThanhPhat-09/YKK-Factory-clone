@@ -257,6 +257,8 @@ export class Crew {
         const minutes = next
           ? (next.s - m.s) / WALK_SPEED + (k === 0 ? off + ramp : 0) + (k === marks.length - 2 ? ramp : 0)
           : 0;
+        // Nobody stops on a crossing.
+        return { areas: [this.around(marks[k - 1], m, next)], next: minutes, pass: m.crossing };
       });
     }
   }
