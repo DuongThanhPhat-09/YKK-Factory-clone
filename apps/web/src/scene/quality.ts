@@ -17,3 +17,5 @@ const SLOW_WINDOWS = 3;
 const FAST_WINDOWS = 6;
 /** A single longer wait is the browser doing something else, such as building up a floor: it does not count. */
 const HITCH_S = 0.25;
+/** After a change the picture settles for this long before it is judged again. */
+const SETTLE_S = 2;
