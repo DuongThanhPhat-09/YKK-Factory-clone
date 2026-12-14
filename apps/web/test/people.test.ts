@@ -134,6 +134,7 @@ describe('how people move', () => {
         picked++;
         figureAt(s, s.t0 + 1e-6, i, f);
         expect(f.held).toBe(s.do === 'PLACE');
+        figureAt(s, s.t1 - 1e-6, i, f);
       }
   });
 });
