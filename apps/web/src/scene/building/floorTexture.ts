@@ -131,6 +131,7 @@ function paintLight(
     [0, 0, 1, 0],
     [1, 0, 0, 0],
   ] as const) {
+    const [W, H] = [w * S, d * S];
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
