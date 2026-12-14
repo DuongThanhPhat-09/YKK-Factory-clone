@@ -125,6 +125,9 @@ function paintLight(
       c.fillStyle = g;
       c.fillRect(x - R, y - R, 2 * R, 2 * R);
     }
+  for (const [x0, y0, x1, y1] of [
+  ] as const) {
+  }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
