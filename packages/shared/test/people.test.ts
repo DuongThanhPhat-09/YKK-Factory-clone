@@ -127,4 +127,5 @@ function watch(hours: number, calm: boolean) {
   e.runFor(90);
   e.drainEvents();
   if (calm) e.tickMin = CALM_TICK_MIN;
+  e.flow.fleet.clearTrails();
 }
