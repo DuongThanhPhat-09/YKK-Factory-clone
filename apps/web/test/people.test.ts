@@ -150,6 +150,7 @@ describe('how people are drawn', () => {
         const size = g.boundingBox!.getSize(new THREE.Vector3());
         expect(size.y).toBeGreaterThan(1.6);
         expect(size.y).toBeLessThan(1.95);
+        expect(g.boundingBox!.min.y).toBeGreaterThan(-0.01);
       });
     }
   });
