@@ -170,6 +170,7 @@ function watch(hours: number, calm: boolean) {
       for (const p of here) {
         const was = last.get(p.id);
         if (was) {
+          const far = Math.hypot(p.x - was.x, p.z - was.z);
         }
       }
     }
