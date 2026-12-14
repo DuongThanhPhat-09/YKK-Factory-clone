@@ -39,5 +39,7 @@ describe('who works here', () => {
     expect(PEOPLE.length).toBeGreaterThanOrEqual(12);
     expect(PEOPLE.length).toBeLessThanOrEqual(16);
     expect(new Set(PEOPLE.map((p) => p.id)).size).toBe(PEOPLE.length);
+    for (const p of PEOPLE) {
+    }
   });
 });
