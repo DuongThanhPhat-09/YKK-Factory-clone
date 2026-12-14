@@ -32,6 +32,7 @@ type ToPixels = (n: number) => number;
 /** Walkways for people, between yellow lines, and crossings in white stripes where vehicles drive across them. */
 function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: number): void {
   const w = WALKS[floorId];
+  if (!w) return;
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
