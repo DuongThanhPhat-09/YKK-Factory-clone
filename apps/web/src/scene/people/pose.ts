@@ -384,6 +384,7 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
         k,
       );
       st.lean = 0.1 * k;
+      st.headPitch = 0.2 * k;
     }
     default: // bends down to look closer
   }
