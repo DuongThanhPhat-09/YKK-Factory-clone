@@ -229,5 +229,6 @@ describe('the player', () => {
     p.set(0.5, true);
     p.update({ sources: [press], ear, look, inside: 1 });
     expect(p.heard).toEqual(['P']);
+    const before = told.started;
   });
 });
