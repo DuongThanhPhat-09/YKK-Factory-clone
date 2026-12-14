@@ -90,6 +90,7 @@ export function Interior({ floor }: { floor: FloorDef }) {
       <FloorMachines floor={floor} />
       <FloorFlow floor={floor} />
       <Bays floorId={floor.id} />
+      {walked && <CrossingLights floorId={floor.id} />}
       {showLabels &&
         !machineOpen &&
         departmentsOnFloor(floor.id).map((d) => <DepartmentLabel key={d.id} id={d.id} />)}
