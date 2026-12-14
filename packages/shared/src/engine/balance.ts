@@ -18,7 +18,7 @@ import {
   STAGES,
   stageById,
   WAREHOUSES,
-} from '@twin/shared';
+} from '../index';
 import type { SimulationEngine } from './engine';
 import { isDown, SHORTAGE_SOON_MIN } from './flow-view';
 import { BUCKET_MIN, WINDOW_BUCKETS } from './state';
@@ -37,6 +37,7 @@ const SHORT = 0.9;
 /** Running at this share of capacity or more is running flat out. */
 const FLAT_OUT = 0.8;
 
+const mixOf = new Map<string, number>(PRODUCTS.map((p) => [p.id, p.mix]));
 const machinesOf = new Map(DEPARTMENTS.map((d) => [d.id, MACHINES.filter((m) => m.departmentId === d.id)]));
 
 /** Where a buffer's contents go next: past a warehouse, to the buffer the warehouse feeds, or to shipping. */
@@ -223,7 +224,8 @@ function warehouseBalance(
     bufferUse: safeDiv(stored, slotCount(w)),
     inputs,
   });
-  if (out.length > 0 && b.flags.length === 0) {
+  const held = rt.slots.some((x) => x !== null);
+  if (out.length > 0) {
     // Nothing stored, yet the lines are not short: what is made goes to them at once.
     const parts = out.map((i) => {
       if (i.source.kind !== 'buffer' || i.sink.kind !== 'buffer') return i.name;
@@ -232,10 +234,29 @@ function warehouseBalance(
       return `${i.name} (made ${fmtRate(made)}, used ${fmtRate(used)} ${i.unit}/min)`;
     });
     const starving = out.some((i) => i.sink.kind === 'buffer' && deps.get(i.sink.buffer)!.waiting.length > 0);
-    if (starving) b.flags.push('SHORTAGE');
-    b.note = starving
-      ? `None in stock and machines wait: ${parts.join('; ')}.`
-      : `No stock held: every pallet goes to the line as soon as it is stored. ${parts.join('; ')}.`;
+    b.stockNote = starving
+      ? `None ${held ? 'of these ' : ''}in stock and machines wait: ${parts.join('; ')}.`
+      : `${held ? 'None of these' : 'No stock'} held, because every pallet goes to the line as soon as it is stored: ${parts.join('; ')}.`;
+    if (b.flags.length === 0) {
+      if (starving) b.flags.push('SHORTAGE');
+      b.note = b.stockNote;
+    }
+  }
+  // Finished goods: orders that wait take every pallet there is.
+  const sold = w.items.filter(
+    (i) =>
+      i.sink.kind === 'shipping' &&
+      !rt.slots.some((x) => x?.item === i.id) &&
+      e.state.owed[i.sink.productId]! >= i.palletQty,
+  );
+  if (sold.length > 0) {
+    const packed = sumBy(sold, (i) => (i.source.kind === 'buffer' ? deps.get(i.source.buffer)!.inRate : 0));
+    const ordered = sumBy(sold, (i) =>
+      i.sink.kind === 'shipping' ? BASE_DEMAND * e.demandFactor() * mixOf.get(i.sink.productId)! : 0,
+    );
+    const late = sumBy(sold, (i) => (i.sink.kind === 'shipping' ? e.state.owed[i.sink.productId]! : 0));
+    b.stockNote = `${held ? `No ${sold.map((i) => i.name).join(' or ')}` : 'No stock'} held: ${Math.round(late).toLocaleString('en-US')} zippers on order are not shipped yet, so every pallet leaves as soon as it is stored. Packed ${fmtRate(packed)}, ordered ${fmtRate(ordered)} pcs/min.`;
+    if (b.flags.length === 0) b.note = b.stockNote;
   }
   return b;
 }
@@ -322,6 +343,7 @@ function finish(
     shortageMin: shortageMin === null ? null : r2(shortageMin),
     flags,
     note,
+    stockNote: null,
   };
 }
 

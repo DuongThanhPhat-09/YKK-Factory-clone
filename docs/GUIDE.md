@@ -4,16 +4,99 @@
 
 > **Independent demonstration.** This is not an official YKK system. It has no connection to any YKK system, equipment or data. Layouts, machines, identifiers, capacities and metrics are simulated. See [FACTORY_ASSUMPTIONS.md](../FACTORY_ASSUMPTIONS.md).
 
-A local web application that shows a conceptual zipper factory in 3D and simulates how it runs. You can walk from the whole complex down to a single weaving machine, stop it, and watch the alarm, the OEE and the downstream departments react. Every pallet, roll and cart you see moving is a batch that the simulation is tracking, and any of them can be traced back to its raw material.
+A zipper factory in miniature, in 3D, to look at and walk around in. Machines work, carts and forklifts carry what they make, cranes fill and empty the stores, and trucks come and go. It runs in the browser: there is no server to start and no database to set up.
+
+There is also a [full version](#the-full-version-with-a-server) with a server, for production figures, alarms, maintenance, tracing and what-if scenarios. It is the app as it was before V4.0.
 
 ## Quick start
 
-You need Node.js 20.19 or newer. Everything runs on your own computer.
+You need Node.js 20.19 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open **http://127.0.0.1:5173**.
+
+## Looking around
+
+| Page | What it shows |
+|---|---|
+| **Factory** | The 3D view. Click a building, then **Enter**; click machines, doors, vehicles' loads and goods |
+| **Processes** | How a coil, Vislon or metal zipper is made, step by step. Click a step to see it at work |
+| **Warehouse** | What is on each place of the racks, what the crane is doing, and the trucks at the docks |
+| **Settings** | Graphics, lighting, labels, speed, start again |
+
+Good places to start:
+
+- **Factory 3, outside:** forklifts bring pallets through the big door, and trucks take them up on their tail lifts and leave.
+- **Factory 1, outside:** trucks bring raw material the same way in reverse.
+- **Any warehouse:** choose it in the list at the left of the location bar and watch the crane.
+- **A dyeing machine, a molding machine or the slider inspection:** select it, then **Process**.
+
+The clock in the top bar pauses, goes at 1x, 2x or 5x, and starts again. At 1x, one real second is 30 simulated seconds. [Using the 3D view](#using-the-3d-view) explains the toolbar.
+
+## How the visual simulation works
+
+```
+ packages/shared/src/engine   the simulation: machines, batches, vehicles, doors, lifts, cranes, trucks
+        |
+ apps/web/src/sim/worker.ts   runs it twice a second, beside the page
+        |
+ apps/web/src/show, scene     draws it
+```
+
+- **One clock.** Everything on screen follows the same simulated time. Pausing stops all of it. While the browser tab is hidden, nothing is calculated.
+- **The same engine as the full version,** so goods, vehicles, doors and lifts behave as they do there: nothing is made without input, no vehicle drives through another, and doors are open before a vehicle reaches them. It starts in its *show* mode (`SimulationEngine.create(seed, true)`), which leaves out faults, wear, alarms, orders, OEE and history.
+- **The same start every time.** There is no chance involved that is not fixed by the seed.
+- **Stores that stay filled.** Each item has a level it is aimed at, which slowly rises and falls ([show.ts](../packages/shared/src/engine/show.ts), `SHOW_LEVELS`). Machines work a little faster when the stock they fill is low and slower when it is high, trucks with raw material are sent for what is furthest below its aim, and finished goods leave when there are enough. Nothing is put into a rack or taken out of it in any other way than by the crane. The levels are fictional: 50 to 70 % for Factory 1, 55 to 75 % for Factory 2 and 60 to 80 % for Factory 3.
+- **Trucks** ([yard.ts](../packages/shared/src/engine/yard.ts), [trucks.ts](../packages/shared/src/trucks.ts)) have two bays at each dock and carry four pallets. One sets off only if it keeps clear of every other truck on its whole way.
+
+| To change | Edit |
+|---|---|
+| How full the stores are | `SHOW_LEVELS` in [show.ts](../packages/shared/src/engine/show.ts) |
+| How busy the factory is | `TAKT` in the same file |
+| Where trucks drive and how long things take | [trucks.ts](../packages/shared/src/trucks.ts) |
+| The four pages | [apps/web/src/show](../apps/web/src/show) |
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | The visual simulation on port 5173 |
+| `npm run build` | Type check, then build it into `apps/web/dist`: plain files that any web server can serve |
+| `npm run preview` | Look at what was built |
+| `npm run dev:server` | The full version: server on port 4000, web app on port 5173 |
+| `npm run build:server` | Type check, then build the web app of the full version |
+| `npm start` | Serve what was built last, and the API, on http://127.0.0.1:4000 |
+| `npm test` | Run the tests once |
+| `npm run typecheck` | Strict TypeScript check of all three packages |
+| `npm run lint` / `npm run format` | ESLint / Prettier |
+
+## Going back
+
+Nothing of the earlier version was removed, so there are two ways back.
+
+- **The full version beside the new one:** `npm run dev:server`, or `npm run build:server` and `npm start`. Same pages and same database as before.
+- **The code as it was:** `git checkout fdac2312` (V3.6).
+
+What the move to the browser still leaves to be done, once the full version is no longer wanted: delete `apps/server`, the pages in `apps/web/src/modules` with `App.tsx`, `api.ts` and the components only they use, and the packages Fastify, Prisma and Recharts; then turn the service in `render.yaml` into a static site. Until then they are only used by the full version. The page that visitors load contains none of them.
+
+---
+
+# The full version, with a server
+
+Walk from the whole complex down to a single weaving machine, stop it, and watch the alarm, the OEE and the downstream departments react. Every pallet, roll and cart you see moving is a batch that the simulation is tracking, and any of them can be traced back to its raw material.
+
+## Setting it up
+
+Everything runs on your own computer.
 
 ```bash
 npm install
 npm run setup     # creates the local SQLite database and simulates 24 hours of history
-npm run dev
+npm run dev:server
 ```
 
 Open **http://127.0.0.1:5173**.
@@ -74,20 +157,11 @@ The top bar shows output, OEE, running machines and active alarms, and starts, p
 
 The interface works from 1366 x 768 up. On narrower screens the navigation moves to the bottom and the machine card opens from below. Animations follow the system setting for reduced motion.
 
-## Commands
-
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Server on port 4000 and web app on port 5173, both reloading on change |
-| `npm run build` | Type check, then build the web app |
-| `npm start` | Serve the built app and the API together on http://127.0.0.1:4000 |
-| `npm test` | Run the tests once |
-| `npm run typecheck` | Strict TypeScript check of all three packages |
-| `npm run lint` / `npm run format` | ESLint / Prettier |
-
 ## Deploying to Render
 
 [render.yaml](../render.yaml) describes the service. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint**, connect this repository and press **Deploy Blueprint**. Every push to `main` deploys again.
+
+As the blueprint stands, it builds the visual simulation and starts the server, which then only hands out the page. For the full version, change `npm run build` to `npm run build:server` in `buildCommand`. What follows is about the full version.
 
 Know before you share the address:
 
@@ -134,8 +208,8 @@ The schema is in [schema.prisma](../apps/server/prisma/schema.prisma). The simul
 ## Architecture
 
 ```
-packages/shared     Factory definition, process graph, OEE maths and types, used by both sides
-apps/server         Simulation engine, REST API, WebSocket feed, database
+packages/shared     Factory definition, process graph, simulation engine, OEE maths and types
+apps/server         Runs the engine: REST API, WebSocket feed, database
 apps/web            React interface and 3D scene
 ```
 
@@ -158,7 +232,7 @@ apps/web            React interface and 3D scene
 | Batch | A quantity of one material, with a status and a place. Fourteen material types, from yarn to packaged zippers |
 | Job | One machine making one batch. It starts when at least half a batch of input is there and the output has room. The input is reserved at the start and used up at the end |
 | Transport | A batch on its way between two machines, in as many trips as its containers need. It takes simulated time, and waits if its destination is full |
-| Vehicle | One of 60 carts, yard shuttles and forklifts, with a fixed size and capacity. It drives on floors and the ground, and changes floors only in a goods lift |
+| Vehicle | One of 62 carts, yard shuttles and forklifts, with a fixed size and capacity. It drives on floors and the ground, and changes floors only in a goods lift |
 | Buffer | The stock between two stages. It is the sum of its batches, so the two can never disagree |
 | Link | How much of one batch went into another. Tracing follows these links |
 
@@ -169,7 +243,7 @@ Recipes, batch sizes and stocks are in [process.ts](../packages/shared/src/proce
 ### How things move
 
 - **Vehicles** have the dimensions in [vehicles.ts](../packages/shared/src/vehicles.ts) and are never scaled. A larger load shows as more containers on the deck; what does not fit waits for another trip. [nav.ts](../packages/shared/src/nav.ts) plans each route around machines, walls and fixtures, through doors, lanes and lifts. If there is no route, the vehicle stops, its status becomes BLOCKED, and the reason appears in the batch card and in the event list. It tries again every simulated minute, so moving the obstacle in the layout editor frees it.
-- **Traffic** is managed centrally on the server ([fleet.ts](../apps/server/src/engine/fleet.ts), [traffic.ts](../apps/server/src/engine/traffic.ts)). Before a vehicle sets off, it reserves the floor it will cover, for the time it will be there, all the way to its parking bay. A plan that would touch anybody else's reservation is not accepted: the vehicle waits where it may, as close as possible to what it waits for. This one rule gives collision avoidance, following distance, crossings that are used one at a time, queues at stations and lifts, and no circular waiting. Loading stations and lifts are taken one vehicle at a time, in the order their reservations were made. A load goes to a free vehicle of the right kind that is near; the longer it waits, and if a machine stands still for it, the further a vehicle comes for it. Waiting vehicles look for a better plan regularly. If no plan fits, as after every vehicle was stopped where it was, they go on one after the other; one that has been stuck for a few minutes moves a little way on along an aisle, so that a neighbour has room to turn, but never so as to stop at an angle in a corner. What a vehicle reserves always covers the whole vehicle. Vehicles turn on the spot only where the floor around them is free.
+- **Traffic** is managed centrally on the server ([fleet.ts](../packages/shared/src/engine/fleet.ts), [traffic.ts](../packages/shared/src/engine/traffic.ts)). Before a vehicle sets off, it reserves the floor it will cover, for the time it will be there, all the way to its parking bay. A plan that would touch anybody else's reservation is not accepted: the vehicle waits where it may, as close as possible to what it waits for. This one rule gives collision avoidance, following distance, crossings that are used one at a time, queues at stations and lifts, and no circular waiting. Loading stations and lifts are taken one vehicle at a time, in the order their reservations were made. A load goes to a free vehicle of the right kind that is near; the longer it waits, and if a machine stands still for it, the further a vehicle comes for it. Waiting vehicles look for a better plan regularly. If no plan fits, as after every vehicle was stopped where it was, they go on one after the other; one that has been stuck for a few minutes moves a little way on along an aisle, so that a neighbour has room to turn, but never so as to stop at an angle in a corner. What a vehicle reserves always covers the whole vehicle. Vehicles turn on the spot only where the floor around them is free.
 - **Automatic doors** close the buildings: sliding doors, rolling shutters and sectional doors, each with its own invented opening, closing and hold-open times ([nav.ts](../packages/shared/src/nav.ts), `DOORS`). The server owns their state: CLOSED, OPENING, OPEN, CLOSING, BLOCKED (held open by a vehicle standing in it) or FAULT. A vehicle's reservation includes the approach, the doorway and the way out; the door starts opening early enough to be fully open when the vehicle reaches it, slows the vehicle near it, lets one vehicle through at a time, stays open while anybody is in it and for its hold time after, and starts closing again only then. A vehicle that comes while it closes makes it open again. **Simulate fault** on the door card asks which fault to simulate: motor failure, power failure or a jammed door leave the leaves where they are; a sensor failure opens the door fully and keeps it open (fail safe). Vehicles that can still stop short do so and plan again, another way if there is one, else they wait at home and their transports say why. A vehicle that has nowhere to stop without blocking another for good (vehicles cannot back up) is stopped in an emergency if the plans of the others allow; otherwise it passes only through an opening its size clears, and the door opens for it first if it must (the safety interlock). No vehicle is ever in a doorway that the opening does not clear. **Recover** releases everything held up. Only the simulation is affected.
 - **Doors are built in their own frame** ([doors.ts](../packages/shared/src/doors.ts)): origin in the middle of the doorway at floor level, +x out of the building, +z along the wall. The walls have real openings where the doors are, the leaves run inside the doorway that traffic reserves, and each kind moves like the real thing without stretching: sliding leaves on a rail, the slats of a shutter winding onto a drum in its housing, the sections of a sectional door hinged to each other on curved tracks ([doorMotion.ts](../apps/web/src/scene/building/doorMotion.ts)). The opening that the drawn leaves leave is the one the server lets vehicles through (`doorClearance`). Safety sensors see who comes up to the door, who is in the doorway and who drives away; the door card shows them as the door is drawn, and the door never closes while a vehicle is in it.
 - **Goods lifts** carry a vehicle in steps: it drives on, no faster than it drives anywhere, the gate shuts, the platform travels with the vehicle standing on it, the gate opens, the vehicle turns round on the platform and drives off. A ride takes as long as before; what the vehicle holds while it gets on and off follows these steps.
@@ -180,8 +254,9 @@ Recipes, batch sizes and stocks are in [process.ts](../packages/shared/src/proce
 - **Small parts are drawn together.** Paint, metal, dark and fabric surfaces that belong to one moving part are merged into one draw call ([solid.ts](../apps/web/src/scene/materials/solid.ts)); the look is the same.
 - **Far away, machines are drawn simplified.** Groups of machines more than 38 m from the camera use the model of the LOW preset; it is built the first time it is needed.
 - **Storage cranes** follow the progress of the movement on the server; see [crane.ts](../apps/web/src/scene/warehouse/crane.ts).
+- **Racks show the stock, and only the stock.** Every place that the server says is taken holds one pallet, and an empty place stays empty ([stock.ts](../apps/web/src/scene/warehouse/stock.ts)). A pallet carries as many containers as its quantity fills, 6 to 12, of the same kind and size as on the vehicles ([loads.ts](../apps/web/src/scene/warehouse/loads.ts)). To change what is seen for a quantity, change `palletQty` in [process.ts](../packages/shared/src/process.ts) or `PER_CONTAINER` in [vehicles.ts](../packages/shared/src/vehicles.ts); [storage.ts](../packages/shared/src/storage.ts) works out the rest. Pallets more than 9 m from the camera, and all of them at LOW quality, are drawn with a simpler model of the same size and colour. The stacks of empty pallets behind the racks are part of the building and not stock. When a store has none of an item, the Storage page and the details of the store say why.
 
-**Debug view.** With `npm run dev`, add `?debug` to the address of the web app for a panel that shows machine pivots, local axes, bounding boxes, waypoints, navigation paths, floor elevation with obstacles, vehicle bounds and press stroke limits, lists the cycle phase, batch and last rejects of the selected machine, and checks that every vehicle is on the ground. It is not part of the normal interface or of the production build.
+**Debug view.** With `npm run dev` or `npm run dev:server`, add `?debug` to the address of the web app for a panel that shows machine pivots, local axes, bounding boxes, waypoints, navigation paths, floor elevation with obstacles, vehicle bounds and press stroke limits, lists the cycle phase, batch and last rejects of the selected machine, and checks that every vehicle is on the ground. It is not part of the normal interface or of the production build.
 
 **What is kept.** Batches, their links and the chart samples for two simulated days; events, jobs and movements for eight simulated hours. A trace follows at most 14 batches per step, the largest first, so a widely shared batch does not show its whole family.
 
@@ -192,12 +267,12 @@ Recipes, batch sizes and stocks are in [process.ts](../packages/shared/src/proce
 | Buildings, departments, machines | [plant.ts](../packages/shared/src/plant.ts) |
 | Process stages, buffers, warehouses | [process.ts](../packages/shared/src/process.ts) |
 | Scenarios | [scenarios.ts](../packages/shared/src/scenarios.ts) |
-| Simulation behaviour | [engine.ts](../apps/server/src/engine/engine.ts) |
-| Batches, jobs and transport | [engine/flow.ts](../apps/server/src/engine/flow.ts) |
-| Vehicles and lifts | [engine/fleet.ts](../apps/server/src/engine/fleet.ts) |
-| Reservations of floor space | [engine/traffic.ts](../apps/server/src/engine/traffic.ts) |
+| Simulation behaviour | [engine.ts](../packages/shared/src/engine/engine.ts) |
+| Batches, jobs and transport | [engine/flow.ts](../packages/shared/src/engine/flow.ts) |
+| Vehicles and lifts | [engine/fleet.ts](../packages/shared/src/engine/fleet.ts) |
+| Reservations of floor space | [engine/traffic.ts](../packages/shared/src/engine/traffic.ts) |
 | Navigation and the interface | [nav.ts](../apps/web/src/nav.ts), [components](../apps/web/src/components) |
-| Shortages, bottlenecks and flow figures | [engine/flow-view.ts](../apps/server/src/engine/flow-view.ts) |
+| Shortages, bottlenecks and flow figures | [engine/flow-view.ts](../packages/shared/src/engine/flow-view.ts) |
 | Goods in the 3D view | [scene/flow](../apps/web/src/scene/flow) |
 | Machine appearance | [scene/machines](../apps/web/src/scene/machines) |
 | Building exteriors and interiors | [scene/building](../apps/web/src/scene/building) |
@@ -235,7 +310,9 @@ The full list, including what is unverified, is in [FACTORY_ASSUMPTIONS.md](../F
 
 ## Using the 3D view
 
-The toolbar at the bottom of the 3D view has, from the left: reset camera, top view, isometric view, floor, building cutaway, material flow, bottlenecks, labels, lighting and graphics quality.
+This is the same in both versions, apart from what is marked as *full version*.
+
+The toolbar at the bottom of the 3D view has, from the left: reset camera, top view, isometric view, floor, building cutaway, material flow, bottlenecks (*full version*), labels, lighting and graphics quality.
 
 | To | Do this |
 |---|---|
@@ -246,9 +323,9 @@ The toolbar at the bottom of the 3D view has, from the left: reset camera, top v
 | Move close to a machine | Double-click it |
 | See what a machine does | Select it, then **Input**, **Process** or **Output** in its card. **Overview** goes back to the whole machine |
 | Return to the standard view | **Reset camera** |
-| See what moves between departments | **Material flow**. *Overview* shows the whole network, *Route* one product, *Live* every batch, with filters. From outside, the buildings open up |
-| Follow a batch | Click it, or find it under **Production > Batches** |
-| Find what holds up production | **Bottlenecks** |
+| See what moves between departments | **Material flow**, for all products or one. In the *full version*, *Overview* shows the whole network, *Route* one product, *Live* every batch, with filters. From outside, the buildings open up |
+| Follow a batch (*full version*) | Click it, or find it under **Production > Batches** |
+| Find what holds up production (*full version*) | **Bottlenecks** |
 | Change the light | **Lighting**: Day, Night or Inspection (bright and even, with soft shadows) |
 | Close what is open | **Esc** |
 
@@ -319,7 +396,7 @@ There is no sign-in, so the server accepts connections from your own computer on
 npm test
 ```
 
-508 automated tests cover the OEE maths, layout validation, routes and navigation, the simulation engine (including batches, vehicles, traffic between them, automatic doors and their faults, department balance, shortages, traceability, failures and scenarios), the REST API, the logic behind the 3D view (model sizes, press strokes and alignment, the sequence of every mechanism, feeds and belts that move as far as the goods on them, crane movements, animation following the server, where goods stand and travel, where they enter and leave machines, and camera positions, door states as shown and labels kept clear of panels, wall openings, door frames and leaves that keep their size, the opening each leaves, the loom kept in step and rollers turning with their webs, goods that never appear or vanish in the open, batches that change hands once, rejects that follow the count of the server, and the phases of a cycle) and the screens around it: navigation, the machine card, the door card, the KPIs, the toolbar, Material Flow and the simulation controls, run in a simulated browser (jsdom). The 3D picture itself is not tested automatically; check it with the tour above.
+650 automated tests cover the OEE maths, layout validation, routes and navigation, the simulation engine (including batches, vehicles, traffic between them, automatic doors and their faults, department balance, shortages, traceability, failures and scenarios), the REST API, the logic behind the 3D view (model sizes, press strokes and alignment, the sequence of every mechanism, feeds and belts that move as far as the goods on them, crane movements, animation following the server, where goods stand and travel, where they enter and leave machines, and camera positions, door states as shown and labels kept clear of panels, wall openings, door frames and leaves that keep their size, the opening each leaves, the loom kept in step and rollers turning with their webs, goods that never appear or vanish in the open, batches that change hands once, rejects that follow the count of the server, the phases of a cycle, and racks that show exactly the stock), the visual simulation that runs in the browser (warehouses that stay inside their fill ranges, pallets that exist once, trucks that keep clear of each other and of what stands beside the road, vehicles that never jump, the same run for the same seed, pause, speed and reset, and its pages without a server) and the screens around it: navigation, the machine card, the door card, the KPIs, the toolbar, Material Flow and the simulation controls, run in a simulated browser (jsdom). The 3D picture itself is not tested automatically; check it with the tour above.
 
 On Windows, run the tests from a folder path that starts with a capital drive letter (`C:`). With `c:`, Vitest can fail with "Cannot read properties of undefined".
 

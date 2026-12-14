@@ -13,8 +13,11 @@
   },
   "scripts": {
     "setup": "npm run db:generate && npm run db:migrate && npm run db:seed",
-    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @twin/server\" \"npm run dev -w @twin/web\"",
+    "dev": "npm run dev -w @twin/web",
     "build": "npm run typecheck && npm run build -w @twin/web",
+    "preview": "npm run preview -w @twin/web",
+    "dev:server": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @twin/server\" \"npm run dev:server -w @twin/web\"",
+    "build:server": "npm run typecheck && npm run build:server -w @twin/web",
     "start": "npm run start -w @twin/server",
     "db:generate": "npm run db:generate -w @twin/server",
     "db:migrate": "npm run db:migrate -w @twin/server",

@@ -451,12 +451,19 @@ function TrendMini({ title, dept }: { title: string; dept: string | null }) {
   );
 }
 
+/** Why a store holds little, when it does. The simulation says so; nothing is worked out here. */
+export function StockNote({ id }: { id: string }) {
+  const note = useLive((s) => s.live?.flow.balance.find((b) => b.departmentId === id)?.stockNote);
+  return note ? <p className="mb-3 text-xs text-amber-300">{note}</p> : null;
+}
+
 function WarehouseSummary({ id }: { id: string }) {
   const w = useLive((s) => s.live?.warehouses.find((x) => x.id === id));
   const def = warehouseById.get(id)!;
   if (!w) return null;
   return (
     <>
+      <StockNote id={id} />
       <div className="grid grid-cols-2 gap-2">
         <Stat label="Stored" value={`${w.occupied} / ${w.total}`} />
         <Stat label="Queue" value={w.queue} tone={w.queue >= 5 ? 'warn' : undefined} />

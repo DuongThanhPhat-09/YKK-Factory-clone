@@ -1,4 +1,4 @@
-import { type Knot, lengthOf, newSpot, type Point3, pose, type Spot } from '@twin/shared';
+import { type Knot, lengthOf, newSpot, type Point3, pose, type Spot } from '../index';
 
 export {
   along,
@@ -10,7 +10,7 @@ export {
   smoothDistance,
   type Spot,
   stretch,
-} from '@twin/shared';
+} from '../index';
 
 /** Floor held by a vehicle for a while: everything within `r` of a stretch. */
 export interface Slot {

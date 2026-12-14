@@ -1,5 +1,5 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
-import { type BuildingDef } from '@twin/shared';
+import { type BuildingDef, MACHINES } from '@twin/shared';
 import { Bell, DoorOpen } from 'lucide-react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -206,6 +206,7 @@ const steamMaterial = new THREE.MeshBasicMaterial({
   }),
 });
 const obj = new THREE.Object3D();
+const DYEING = MACHINES.filter((m) => m.stageId === 'dye-dye').map((m) => m.id);
 
 /** Light vapour above the dyeing building's stacks, only while dyeing runs. */
 function Steam({ y }: { y: number }) {
@@ -214,8 +215,9 @@ function Steam({ y }: { y: number }) {
   useFrame(({ camera }, dt) => {
     if (!ref.current) return;
     obj.quaternion.copy(camera.quaternion);
-    const rate = useLive.getState().live?.kpis.departments['DYE']?.rate ?? 0;
-    if (simRunning() && rate > 1) t.current += Math.min(dt, 0.1) * 0.22;
+    const { live } = useLive.getState();
+    if (simRunning() && live && DYEING.some((id) => live.machines[id]!.rate > 1))
+      t.current += Math.min(dt, 0.1) * 0.22;
     for (let i = 0; i < 42; i++) {
       const f = (t.current + i / 14) % 1;
       const stack = i % 3;
@@ -256,6 +258,7 @@ export function Exterior({ b }: { b: BuildingDef }) {
   const showLabels = useUi((s) => s.showLabels);
   // Seen from outside, material flow needs the buildings opened up.
   const xray = useUi((s) => s.showFlow && s.entered === null);
+  const server = useLive((s) => s.source === 'server');
   const oee = useLive((s) => Math.round((s.live?.kpis.buildings[b.id]?.oee ?? 0) * 100));
   const alarms = useLive((s) => s.live?.kpis.buildings[b.id]?.activeAlarms ?? 0);
   const [hover, setHover] = useState(false);
@@ -338,7 +341,11 @@ export function Exterior({ b }: { b: BuildingDef }) {
                     </span>
                   )}
                 </span>
-                {!xray && <span className="tnum block text-[11px] text-ink-2">OEE {oee}%</span>}
+                {!xray && (
+                  <span className="tnum block text-[11px] text-ink-2">
+                    {server ? `OEE ${oee}%` : b.focus}
+                  </span>
+                )}
               </button>
               {selected && (
                 <button

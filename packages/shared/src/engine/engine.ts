@@ -26,6 +26,7 @@ import {
   SHARED_TAPE_STAGES,
   simTimeToIso,
   slotCount,
+  stageById,
   STAGES,
   type StageDef,
   type WarehouseDef,
@@ -34,7 +35,7 @@ import {
   doorById,
   type DoorFault,
   type DoorLive,
-} from '@twin/shared';
+} from '../index';
 import { hashString, nextRandom } from './rng';
 import {
   addCounters,
@@ -53,13 +54,14 @@ import {
 } from './state';
 import { FlowLedger, newFlow } from './flow';
 import { flowLive, takeSample } from './flow-view';
+import { DEFECT_SCALE, fedItem, showLimit, showRate, showStart, showTarget } from './show';
+import { newShow } from './yard';
 
 const AMBIENT = 27;
 /** Lines normally run slightly below ideal speed. */
 const LINE_SPEED = 0.92;
-/** Demo pacing: failures and defects arrive a little more often than the profile values. */
+/** Demo pacing: failures arrive a little more often than the profile values. */
 const FAILURE_PACE = 1.4;
-const DEFECT_SCALE = 1.7;
 const TREND_POINTS = 180;
 /** A machine between two jobs counts as running for this long before it counts as idle. */
 const CHANGEOVER_MIN = 1;
@@ -104,7 +106,8 @@ export class SimulationEngine {
     this.flow.adoptTransports();
   }
 
-  static create(seed = 20260105): SimulationEngine {
+  /** `show` starts the visual simulation (see show.ts) instead of the full one. */
+  static create(seed = 20260105, show = false): SimulationEngine {
     const machines: Record<string, MachineRt> = {};
     for (const m of MACHINES) {
       const p = PROFILES[m.type];
@@ -114,7 +117,7 @@ export class SimulationEngine {
         reason: null,
         statusSince: 0,
         rng,
-        health: 82 + (Math.abs(rng) % 17),
+        health: show ? 100 : 82 + (Math.abs(rng) % 17),
         temperature: p.nominalTemp,
         vibration: p.nominalVib,
         power: p.powerRun,
@@ -148,7 +151,8 @@ export class SimulationEngine {
         rng: hashString(w.id, seed),
       };
       for (const item of w.items) {
-        for (let i = 0; i < item.initialPallets; i++) {
+        const pallets = show ? showStart(item.id) : item.initialPallets;
+        for (let i = 0; i < pallets; i++) {
           const slot = pickFreeSlot(rt);
           if (slot >= 0) rt.slots[slot] = { item: item.id, qty: item.palletQty, seq: seq++, batch: '' };
         }
@@ -175,6 +179,7 @@ export class SimulationEngine {
       shippedTotal: 0,
       trend: [],
       trendAcc: {},
+      ...(show ? { show: newShow() } : {}),
     };
     return new SimulationEngine(state as EngineState);
   }
@@ -247,16 +252,18 @@ export class SimulationEngine {
       }
     }
 
-    this.addDemand(dt);
+    if (!s.show) this.addDemand(dt);
     for (const w of WAREHOUSES) this.runWarehouse(w, dt, good);
-    const shipped = this.flow.dispatchTruck();
+    const shipped = s.show ? this.flow.yard.step(dt) : this.flow.dispatchTruck();
     s.shippedToday += shipped;
     s.shippedTotal += shipped;
     this.flow.updateJobStatus();
 
     for (const def of MACHINES) this.updateMeters(def, dt, good[def.id] ?? 0, noise[def.id] ?? 0);
-    this.updateTrend(good);
-    this.updateProcessAlarms();
+    if (!s.show) {
+      this.updateTrend(good);
+      this.updateProcessAlarms();
+    }
 
     if (Math.abs(s.t % BUCKET_MIN) < 1e-9) this.closeBucket();
   }
@@ -291,6 +298,7 @@ export class SimulationEngine {
       u.push(r.value);
     }
     const [hazard, detail, noise] = u as [number, number, number];
+    if (this.state.show) return noise * 2 - 1;
     const t = this.state.t;
 
     if (m.status === 'FAULT' || m.status === 'MAINTENANCE') {
@@ -312,12 +320,29 @@ export class SimulationEngine {
   }
 
   private rateFactor(def: MachineDef): number {
-    let f = this.lineSpeed();
+    let f = this.state.show ? this.showSpeed(def) : this.lineSpeed();
     for (const mod of this.state.mods) {
       if (mod.kind === 'stageRate' && mod.stageIds.includes(def.stageId)) f *= mod.factor;
     }
     if (this.machine(def.id).status === 'WARNING') f *= 0.7;
     return f * (1 + 0.015 * Math.sin(this.state.t / 23 + (hashString(def.id) % 100)));
+  }
+
+  /** In the visual simulation a stage follows the stock it works for. */
+  private showSpeed(def: MachineDef): number {
+    const stage = stageById.get(def.stageId);
+    if (!stage) return 1;
+    const id = fedItem(stage.id);
+    return showRate(stage, id === null ? null : this.stockOf(id), this.state.t);
+  }
+
+  /** Pallets of an item in its store, with what stands ready to be stored. */
+  private stockOf(itemId: string): number {
+    const w = WAREHOUSES.find((x) => x.items.some((i) => i.id === itemId))!;
+    const item = w.items.find((i) => i.id === itemId)!;
+    const loose =
+      item.source.kind === 'buffer' ? this.state.buffers[item.source.buffer]! / item.palletQty : 0;
+    return palletCount(this.state.warehouses[w.id]!, itemId) + loose;
   }
 
   /** Higher demand pushes lines toward ideal speed. */
@@ -407,7 +432,8 @@ export class SimulationEngine {
     const m = this.machine(w.machineId);
 
     for (const item of w.items) {
-      if (item.source.kind !== 'supplier') continue;
+      // Trucks of the visual simulation bring what is ordered to the receiving dock (see Yard).
+      if (item.source.kind !== 'supplier' || s.show) continue;
       const blocked = s.mods.some((x) => x.kind === 'noSupply' && x.itemId === item.id);
       const onOrder = rt.arrivals.filter((a) => a.itemId === item.id).reduce((n, a) => n + a.pallets, 0);
       const have = palletCount(rt, item.id) + (rt.receiving[item.id] ?? 0) + onOrder;
@@ -469,6 +495,7 @@ export class SimulationEngine {
     const out: { item: WarehouseItemDef; direction: 'INBOUND' | 'OUTBOUND'; urgency: number }[] = [];
     for (const item of w.items) {
       const pallets = palletCount(rt, item.id);
+      const most = s.show ? showLimit(item.id) : item.maxPallets;
       if (pallets > 0) {
         if (item.sink.kind === 'buffer') {
           // Pallets already on the way count, so that one shortage is not ordered twice.
@@ -476,6 +503,11 @@ export class SimulationEngine {
           if (level < item.sink.reorderPoint && this.flow.room(item.sink.buffer) >= item.palletQty) {
             out.push({ item, direction: 'OUTBOUND', urgency: 0.4 + 1 - level / item.sink.reorderPoint });
           }
+        } else if (s.show) {
+          // Ships what is above its aim, as long as there is a place on the dock.
+          const aim = showTarget(item.id, s.t);
+          if (pallets > aim && this.flow.yard.hasRoom)
+            out.push({ item, direction: 'OUTBOUND', urgency: 0.4 + (pallets - aim) / aim });
         } else {
           const owed = s.owed[item.sink.productId]!;
           const early = pallets > item.maxPallets * 0.7;
@@ -488,7 +520,7 @@ export class SimulationEngine {
           }
         }
       }
-      if (free && pallets < item.maxPallets) {
+      if (free && pallets < most) {
         if (item.source.kind === 'supplier') {
           if ((rt.receiving[item.id] ?? 0) > 0)
             out.push({ item, direction: 'INBOUND', urgency: pallets <= 2 ? 1.2 : 0.35 });
@@ -544,7 +576,7 @@ export class SimulationEngine {
       rt.inboundToday++;
     } else {
       this.flow.release(task.batch, w.machineId, item);
-      if (item.sink.kind === 'shipping') s.owed[item.sink.productId]! -= task.qty;
+      if (item.sink.kind === 'shipping' && !s.show) s.owed[item.sink.productId]! -= task.qty;
       rt.outboundToday++;
     }
     rt.lastSlot = task.slot;
@@ -638,7 +670,7 @@ export class SimulationEngine {
       m.cur = newCounters();
     }
     this.flow.closeBucket();
-    this.sample();
+    if (!this.state.show) this.sample();
   }
 
   private sample(): void {
@@ -1255,21 +1287,26 @@ export class SimulationEngine {
           recent: rt.recent,
         };
       }),
-      kpis: {
-        site: this.kpis(MACHINES, HEADLINE_DEPARTMENT['site']!),
-        buildings: Object.fromEntries(
-          BUILDINGS.map((b) => [
-            b.id,
-            this.kpis(
-              MACHINES.filter((m) => m.buildingId === b.id),
-              HEADLINE_DEPARTMENT[b.id]!,
+      kpis: s.show
+        ? { site: NO_KPIS, buildings: {}, departments: {} }
+        : {
+            site: this.kpis(MACHINES, HEADLINE_DEPARTMENT['site']!),
+            buildings: Object.fromEntries(
+              BUILDINGS.map((b) => [
+                b.id,
+                this.kpis(
+                  MACHINES.filter((m) => m.buildingId === b.id),
+                  HEADLINE_DEPARTMENT[b.id]!,
+                ),
+              ]),
             ),
-          ]),
-        ),
-        departments: Object.fromEntries(
-          DEPARTMENTS.map((d) => [d.id, this.kpis(machinesByDept.get(d.id)!, d.outputStage ? d.id : null)]),
-        ),
-      },
+            departments: Object.fromEntries(
+              DEPARTMENTS.map((d) => [
+                d.id,
+                this.kpis(machinesByDept.get(d.id)!, d.outputStage ? d.id : null),
+              ]),
+            ),
+          },
       alarms: Object.values(s.alarms),
       demand: {
         ratePerMin: BASE_DEMAND * this.demandFactor(),
@@ -1282,6 +1319,24 @@ export class SimulationEngine {
     };
   }
 }
+
+/** The visual simulation is not for managing: performance figures are neither worked out nor sent. */
+const NO_KPIS: KpiSet = {
+  unit: '',
+  rate: 0,
+  output: 0,
+  target: 0,
+  achievement: 0,
+  availability: 0,
+  performance: 0,
+  quality: 0,
+  oee: 0,
+  defectRate: 0,
+  downtimeMin: 0,
+  energyKwh: 0,
+  utilization: 0,
+  activeAlarms: 0,
+};
 
 function palletCount(rt: WarehouseRt, itemId: string): number {
   let n = 0;

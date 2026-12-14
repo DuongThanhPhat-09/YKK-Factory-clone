@@ -11,8 +11,8 @@ import {
   STAGES,
   WAREHOUSES,
 } from '@twin/shared';
-import type { SimulationEngine } from './engine';
-import { addCounters, type Counters, newCounters } from './state';
+import type { SimulationEngine } from '@twin/shared/engine/engine';
+import { addCounters, type Counters, newCounters } from '@twin/shared/engine/state';
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 const sum = (list: Counters[]): Counters => {

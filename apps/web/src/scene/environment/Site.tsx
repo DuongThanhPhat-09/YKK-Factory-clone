@@ -6,11 +6,18 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { uniforms } from '../materials/surfaces';
 import { useLive } from '../../store/live';
 import { useUi } from '../../store/ui';
+import { dockParts, truckParts, Trucks } from './Trucks';
 import { yardParts } from '../building/Logistics';
 import { ProductRoutes } from '../effects/ProductRoutes';
 import { Builder } from '../kit';
 import { canvasTexture, seeded, speckle } from '../materials/textures';
 import { noRaycast, Parts } from '../Parts';
+
+/** Street lights, along both sides of the yard road and clear of the gate and the truck bays. */
+const LAMPS: [x: number, z: number][] = [];
+for (let x = -100; x <= 110; x += 21)
+  for (const z of [33, 48])
+    if (z !== 48 || Math.abs(x) >= 8) LAMPS.push([z === 33 && x === 68 ? 77.5 : x, z]);
 
 const SITE = { w: 290, d: 190 };
 const LAWN = '#3f5231';
@@ -98,7 +105,11 @@ function surroundings() {
   b.body('#c9d1d9', [5, 3.2, 4], [13, 1.6, 73], 0.1);
   b.box('glow', '#b99d63', [4.2, 1.1, 0.06], [13, 2.0, 71]);
   b.box('paint', '#2f7fd0', [6, 0.3, 5], [13, 3.3, 73]);
-  b.hazard([9, 0.2, 0.15], [4, 1.1, 74.5]);
+  // The barrier stands open: both arms are raised.
+  for (const x of [-5.2, 9.4]) {
+    b.body('#dba91b', [0.5, 1.1, 0.5], [x, 0.55, 74.5], 0.05);
+    b.hazard([0.14, 4.6, 0.14], [x, 3.3, 74.5]);
+  }
   // tank farm beside Factory 1
   for (const z of [-26, -18]) {
     b.cyl('metal', '#cdd6de', 2.6, 8, [-100, 4.4, z], 'y', 34);
@@ -122,26 +133,11 @@ function surroundings() {
     b.cyl('dark', '#1b2129', 1.8, 0.1, [x, 4.05, -27], 'y', 30);
   }
   // street lights
-  for (let x = -100; x <= 110; x += 21)
-    for (const z of [33, 48]) {
-      if (z === 48 && Math.abs(x) < 8) continue;
-      b.cyl('metal', '#59636f', 0.1, 7, [x, 3.5, z], 'y', 8);
-      b.box('metal', '#59636f', [0.1, 0.1, 1.6], [x, 7, z + (z < 40 ? 0.7 : -0.7)]);
-      b.box('glow', '#ffe0b0', [0.3, 0.06, 0.8], [x, 6.94, z + (z < 40 ? 1.2 : -1.2)]);
-    }
-  return b.build();
-}
-
-function truckParts(color: string) {
-  const b = new Builder();
-  b.body('#e4e9ee', [2.6, 2.9, 8], [0, 2.5, 1], 0.06);
-  b.box('paint', color, [2.64, 0.5, 8.02], [0, 3.2, 1]);
-  b.body(color, [2.5, 2.2, 2.3], [0, 1.9, -4.4], 0.2);
-  b.box('dark', '#10151c', [2.3, 0.8, 0.1], [0, 2.4, -5.53]);
-  b.box('dark', '#20262e', [2.2, 0.3, 11], [0, 0.85, -0.2]);
-  for (const z of [-4.4, 2.2, 3.4])
-    for (const x of [-1.1, 1.1]) b.cyl('dark', '#14181d', 0.5, 0.35, [x, 0.5, z], 'x', 18);
-  for (const x of [-0.8, 0.8]) b.box('glow', '#ffeccb', [0.4, 0.18, 0.05], [x, 1.1, -5.56]);
+  for (const [x, z] of LAMPS) {
+    b.cyl('metal', '#59636f', 0.1, 7, [x, 3.5, z], 'y', 8);
+    b.box('metal', '#59636f', [0.1, 0.1, 1.6], [x, 7, z + (z < 40 ? 0.7 : -0.7)]);
+    b.box('glow', '#ffe0b0', [0.3, 0.06, 0.8], [x, 6.94, z + (z < 40 ? 1.2 : -1.2)]);
+  }
   return b.build();
 }
 
@@ -190,9 +186,7 @@ function crownGeometry(detail: number, count = 5): THREE.BufferGeometry {
 }
 
 /** Where lamps reach the ground at night: x, z, radius. */
-const POOLS: [number, number, number][] = [];
-for (let x = -100; x <= 110; x += 21)
-  for (const z of [33, 48]) if (z !== 48 || Math.abs(x) >= 8) POOLS.push([x, z + (z < 40 ? 1.2 : -1.2), 8]);
+const POOLS: [number, number, number][] = LAMPS.map(([x, z]) => [x, z + (z < 40 ? 1.2 : -1.2), 8]);
 for (const b of buildingById.values())
   for (let x = -b.width / 2 + 5; x < b.width / 2; x += 11)
     POOLS.push([b.position[0] + x, b.depth / 2 + 3, 6]);
@@ -403,7 +397,7 @@ function Cars() {
   );
 }
 
-/** Waits at the shipping dock until the simulation sends it off with finished goods. */
+/** Without road trucks in the simulation: waits at the shipping dock until it is sent off with finished goods. */
 function DeliveryTruck() {
   const ref = useRef<THREE.Group>(null);
   const parts = useMemo(() => truckParts('#2f7fd0'), []);
@@ -412,8 +406,8 @@ function DeliveryTruck() {
     () =>
       new THREE.CatmullRomCurve3(
         [
-          [66, 31],
-          [66.5, 37],
+          [68.7, 31.9],
+          [68.7, 37],
           [60, 40],
           [20, 40],
           [6, 44],
@@ -458,7 +452,9 @@ export function Site() {
   }, []);
   const parts = useMemo(surroundings, []);
   const yard = useMemo(yardParts, []);
-  const trucks = useMemo(() => [truckParts('#2f7fd0'), truckParts('#d0782f'), truckParts('#1fa39a')], []);
+  const docks = useMemo(dockParts, []);
+  const parked = useMemo(() => [truckParts('#2f7fd0'), truckParts('#d0782f'), truckParts('#1fa39a')], []);
+  const trucks = useLive((s) => s.live?.flow.trucks !== undefined);
   return (
     <group>
       <Surroundings />
@@ -470,21 +466,19 @@ export function Site() {
       </mesh>
       <Parts parts={parts} />
       <Parts parts={yard} />
+      <Parts parts={docks} />
       <Trees />
       <Cars />
-      <DeliveryTruck />
+      {trucks ? <Trucks /> : <DeliveryTruck />}
       {(
         [
           [44, 0],
           [55, 1],
-          [60.5, 2],
-          [-54, 0],
-          [-44, 1],
           [-16, 2],
         ] as const
       ).map(([x, i]) => (
         <group key={x} position={[x, 0, 27.5]} rotation={[0, Math.PI, 0]}>
-          <Parts parts={trucks[i]!} />
+          <Parts parts={parked[i]!} />
         </group>
       ))}
       {showFlow && !inside && <ProductRoutes />}

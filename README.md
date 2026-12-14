@@ -1,6 +1,6 @@
 # YKK Nhon Trach Digital Twin
 
-A conceptual zipper factory in 3D, with a live simulation of its machines, vehicles and materials.
+A zipper factory in miniature, in 3D: machines at work, vehicles on the move, cranes in the warehouses. It runs entirely in the browser.
 
 ### 🚀 [Live demo: ykk-factory.onrender.com](https://ykk-factory.onrender.com/)
 
@@ -10,15 +10,17 @@ _Hosted on a free plan: the first visit can take about a minute to wake the serv
 
 ## Features
 
-- **3D factory:** walk from the whole site down to a single machine
-- **Live production:** output, OEE, alarms and maintenance
-- **Material tracking:** trace every batch back to its raw material
-- **Logistics:** automated warehouses and vehicles on the move
-- **Simulation Lab:** nine what-if scenarios, such as a machine failure
+- **Three buildings to walk through:** from the whole site down to the inside of a machine
+- **Machines that work:** weaving, dyeing, molding, stamping, assembly, inspection and packing, each with its own mechanism
+- **Vehicles, doors, lifts and trucks:** one shared clock, no collisions
+- **Automated warehouses:** cranes store and fetch pallets around the clock
+- **Processes step by step:** how coil, Vislon and metal zippers are made
+
+A [full version](docs/GUIDE.md#the-full-version-with-a-server) with a server adds production figures, alarms, maintenance, tracing and what-if scenarios.
 
 ## Tech stack
 
-React · Three.js · TypeScript · Tailwind CSS · Fastify · WebSocket · Prisma · SQLite
+React · Three.js · React Three Fiber · TypeScript · Zustand · Tailwind CSS
 
 ## Run locally
 
@@ -26,7 +28,6 @@ Needs Node.js 20.19 or newer.
 
 ```bash
 npm install
-npm run setup
 npm run dev
 ```
 

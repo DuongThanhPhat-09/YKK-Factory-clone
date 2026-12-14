@@ -1,8 +1,8 @@
 import { useFrame } from '@react-three/fiber';
-import { departmentsOnFloor, type FloorDef, type ProductRouteDto } from '@twin/shared';
+import { departmentsOnFloor, type FloorDef } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useResource } from '../../api';
+import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
 import { noRaycast } from '../Parts';
 import { onRoute, routeDepartments } from './routes';
@@ -13,7 +13,7 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const selected = useUi((s) => (s.machineId ? null : s.departmentId));
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
-  const { data } = useResource<ProductRouteDto[]>('/routes');
+  const { data } = useRoutes();
   const route = showFlow && product ? data?.find((r) => r.id === product) : undefined;
   const marked = useMemo(() => new Set(route ? routeDepartments(route) : []), [route]);
   const materials = useMemo(

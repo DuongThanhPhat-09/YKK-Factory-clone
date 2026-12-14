@@ -22,9 +22,10 @@ import {
   transportPlan,
   WAREHOUSES,
   type WarehouseItemDef,
-} from '@twin/shared';
+} from '../index';
 import { hashString, nextRandom } from './rng';
 import { Fleet, newFleet, newDoors, newLifts, newTrips } from './fleet';
+import { materialOf, suppliedItem, Yard } from './yard';
 import type { BatchRt, EngineEvents, EngineState, FlowRt, JobRt, TransportRt } from './state';
 
 const EPS = 1e-6;
@@ -76,6 +77,7 @@ export class FlowLedger {
   /** Detailed rows (events, jobs, transports) before this minute are not recorded. */
   logFrom = 0;
   readonly fleet: Fleet;
+  readonly yard: Yard;
 
   constructor(
     private readonly s: EngineState,
@@ -84,6 +86,7 @@ export class FlowLedger {
     private readonly record: boolean,
   ) {
     this.fleet = new Fleet(s, this, record);
+    this.yard = new Yard(s, this);
   }
 
   get f(): FlowRt {
@@ -593,9 +596,10 @@ export class FlowLedger {
 
   /** Whether the destination has room for the batch. If not, the batch is held outside. */
   accepts(tr: TransportRt): boolean {
-    if (tr.to === 'DOCK') return true;
     const batch = this.get(tr.batch);
-    const buffer = batch.buf!;
+    // Only goods for a production line have a stock of limited size.
+    if (batch.buf === null) return true;
+    const buffer = batch.buf;
     const full = this.level(buffer) + batch.qty > bufferById.get(buffer)!.capacity + EPS;
     if (full !== tr.held) {
       tr.held = full;
@@ -618,7 +622,14 @@ export class FlowLedger {
     });
     if (tr.to === 'DOCK') {
       this.move(batch, 'WAITING', { dest: 'DOCK' });
-      this.f.truck.loaded.push(batch.id);
+      if (!this.s.show) this.f.truck.loaded.push(batch.id);
+      return;
+    }
+    if (tr.from === 'RECV') {
+      this.move(batch, 'WAITING', { at: tr.to, dest: null, slot: null });
+      const rt = this.s.warehouses[machineById.get(tr.to)!.departmentId]!;
+      rt.receiving[batch.item!] = (rt.receiving[batch.item!] ?? 0) + 1;
+      (this.f.dock[batch.item!] ??= []).push(batch.id);
       return;
     }
     this.move(batch, 'WAITING', { at: tr.to, dest: null });
@@ -639,6 +650,59 @@ export class FlowLedger {
       this.retire(batch);
     }
     return qty;
+  }
+
+  // ---------------------------------------------------------------- road trucks (visual simulation)
+
+  /** A pallet that a supplier sends. It is on a truck until that has been unloaded. */
+  supply(item: WarehouseItemDef): string {
+    const batch = this.create({
+      ...materialOf(item),
+      qty: item.palletQty,
+      status: 'IN_TRANSIT',
+      dest: 'RECV',
+      item: item.id,
+    });
+    this.log('MATERIAL_RECEIVED', { batch, note: item.name });
+    return batch.id;
+  }
+
+  /** A pallet has been taken off a truck and waits for a forklift. */
+  unload(id: string, spot: number): void {
+    const batch = this.get(id);
+    const store = WAREHOUSES.find((w) => w.items.includes(suppliedItem(batch.item!)))!;
+    this.send(batch, 'RECV', store.machineId);
+    batch.slot = spot;
+  }
+
+  /** Whether all or some of a pallet is still on its place at the receiving dock. */
+  waitsOnDock(id: string): boolean {
+    const tr = this.f.transports.find((t) => t.batch === id);
+    return tr !== undefined && tr.from === 'RECV' && this.fleet.custody(tr).source > 0;
+  }
+  /** Whether a pallet stands at the shipping dock, put down before this step: the forklift has let go of it. */
+  standsOnDock(id: string): boolean {
+    const batch = this.get(id);
+    return batch.status === 'WAITING' && batch.dest === 'DOCK' && batch.updated < this.s.t;
+  }
+  onTruck(id: string): void {
+    this.move(this.get(id), 'IN_TRANSIT', { dest: 'DOCK', slot: null });
+  }
+  /** A truck has left the site with a pallet. Returns the quantity. */
+  ship(id: string): number {
+    const batch = this.get(id);
+    const { qty } = batch;
+    this.log('TRANSPORT_STARTED', { machineId: batch.at, batch, note: 'shipped' });
+    this.retire(batch);
+    return qty;
+  }
+
+  /** Pallets that are on their way to a store, by item. */
+  supplyOnTheWay(): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const b of Object.values(this.f.batches))
+      if (b.item && b.dest !== null) out[b.item] = (out[b.item] ?? 0) + 1;
+    return out;
   }
 
   // ---------------------------------------------------------------- warehouses
@@ -709,7 +773,11 @@ export class FlowLedger {
     if (item.sink.kind === 'buffer') {
       batch.buf = item.sink.buffer;
       this.send(batch, machineId, this.consumer(item.sink.buffer, machineId, batch.qty));
-    } else this.send(batch, machineId, 'DOCK');
+    } else {
+      const spot = this.s.show ? this.yard.reserve(id) : null;
+      this.send(batch, machineId, 'DOCK');
+      batch.slot = spot;
+    }
   }
 
   /** Stock taken away by a scenario. */

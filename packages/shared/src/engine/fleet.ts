@@ -44,7 +44,7 @@ import {
   DOOR_FAULTS,
   type DoorFault,
   DOORWAY_R,
-} from '@twin/shared';
+} from '../index';
 import type { FlowLedger } from './flow';
 import type { DoorRt, EngineState, Goal, LiftRt, StepRt, TransportRt, TripRt, VehicleRt } from './state';
 import {
@@ -769,7 +769,11 @@ export class Fleet {
 
   step(dt: number, pace: number): void {
     const f = this.s.flow;
-    if (this.pieces.size === 0) this.lastSample = this.clock;
+    if (this.pieces.size === 0) {
+      this.lastSample = this.clock;
+      // Before anything moves: a message has to go on from the step, and the door opening, that the last one ended with.
+      if (this.record && !this.past) this.begin(this.clock);
+    }
     const busy =
       f.transports.length > 0 || this.all.some((v) => v.steps.length > 0 || v.trip || !this.atHome(v));
     if (busy && pace > 0) {
@@ -2000,7 +2004,8 @@ export class Fleet {
       const still = step === null && last.step === null && v.pos.every((x, i) => x === last.at[i]);
       if (step !== last.step && !still)
         list.push({
-          from: Math.max(this.lastSample, step?.t0 ?? this.lastSample),
+          // With nothing left to do, it comes to rest when its last step ends.
+          from: Math.max(this.lastSample, step?.t0 ?? Math.min(now, last.step?.t1 ?? now)),
           step,
           at: v.pos,
           heading: v.heading,
@@ -2218,6 +2223,15 @@ export class Fleet {
   /** Snapshots from before there were timetables: vehicles start from their bays, with what they had on board. */
   adopt(): void {
     const f = this.s.flow;
+    // Vehicles and doors added since the snapshot was saved. The others keep what they have.
+    if (f.vehicles.length < FLEET.length) {
+      const had = new Map(f.vehicles.map((v) => [v.id, v]));
+      f.vehicles = newFleet().map((v) => had.get(v.id) ?? v);
+    }
+    if (f.doors && f.doors.length < DOORS.length) {
+      const had = new Map(f.doors.map((d) => [d.id, d]));
+      f.doors = newDoors().map((d) => had.get(d.id) ?? d);
+    }
     if ((f as Partial<typeof f>).clock !== undefined) return;
     f.clock = 0;
     f.jam = {};

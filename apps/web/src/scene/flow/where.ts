@@ -8,12 +8,16 @@ import {
   bufferUsers,
   containersFor,
   DECK_Y,
+  type DockId,
   dockSpot,
   type FlowLive,
+  handlingAt,
   INSPECTION_STAGES,
+  isDock,
   machineById,
   materialById,
   type MaterialType,
+  palletPath,
   type PlacementMap,
   type Point3,
   type ProductId,
@@ -21,6 +25,7 @@ import {
   standCount,
   standSpot,
   type TransportLive,
+  type TruckLive,
   transportPath,
 } from '@twin/shared';
 import { floorY } from '../camera/views';
@@ -83,7 +88,7 @@ export function matches(
 // ------------------------------------------------------------------ stands
 
 /** Containers on one stand: along, across, and on top of each other. */
-const STACK = [2, 2, 4] as const;
+export const STACK = [2, 2, 4] as const;
 export const STAND_CAPACITY = STACK[0] * STACK[1] * STACK[2];
 
 /** Place `i` on a stand, in the scene. */
@@ -94,12 +99,15 @@ export function onStand(machineId: string, k: number, i: number, places: Placeme
   const [dx, dy, dz] = stackSpot(i, STACK);
   return [bx + x + dx, floorY(m.buildingId, m.floorId) + DECK_Y + dy, bz + z + dz];
 }
-/** Place `i` of pallet `n` on the dock. */
-export function onDock(n: number, i: number): Point3 {
-  const [x, z] = dockSpot(n);
+/** Place `i` of pallet `n` on a dock. */
+export function onDock(n: number, i: number, dock: DockId = 'DOCK'): Point3 {
+  const [x, z] = dockSpot(n, dock);
   const [dx, dy, dz] = stackSpot(i, STACK);
-  return [x + dx, 0.14 + dy, z + dz];
+  return [x + dx, DOCK_BED + dy, z + dz];
 }
+
+/** Height of the roller beds that pallets stand on at the docks. */
+export const DOCK_BED = 0.14;
 
 const inputs = new Map<string, MaterialType[]>();
 /** Materials a machine works on. Each has a stand of its own. */
@@ -125,6 +133,18 @@ export function inputStands(machineId: string, material: MaterialType): number[]
   for (let k = list.length + 1; k <= n - (inspects ? 1 : 0); k++) if (k !== own) spare.push(k);
   return [own, ...spare];
 }
+/**
+ * Stands for goods that wait for a vehicle. A store hands out whole pallets, up to 12 containers each, and needs a
+ * second stand: the one between its inputs and its output, on floor that vehicles keep off already.
+ */
+export function outputStands(machineId: string): number[] {
+  return machineById.get(machineId)!.type === 'asrs' ? [0, standCount(machineId)] : [0];
+}
+/** Every stand that is drawn at a machine. */
+export const standsOf = (machineId: string): number[] => [
+  ...Array.from({ length: standCount(machineId) }, (_, k) => k),
+  ...outputStands(machineId).slice(1),
+];
 /** The stand for rejects is the last one. */
 const rejectStand = (machineId: string) => standCount(machineId) - 1;
 
@@ -159,6 +179,8 @@ export class Stands {
     return onStand(machineId, at.k, Math.min(STAND_CAPACITY - 1, at.i + j), this.places);
   }
   dock = 0;
+  /** Place kept for a batch at a dock, where the simulation gives it one. */
+  readonly kept = new Map<string, number>();
 }
 
 /** Where a vehicle's containers come from or go to. */
@@ -168,9 +190,14 @@ export function handlingSpot(
   machineId: string,
   material: MaterialType,
   j: number,
+  batchId = '',
 ): Point3 {
-  if (machineId === 'DOCK') return onDock(stands.dock, j);
-  return stands.spot(machineId, side === 'LOAD' ? [0] : inputStands(machineId, material), j);
+  if (isDock(machineId)) return onDock(stands.kept.get(batchId) ?? stands.dock, j, machineId);
+  return stands.spot(
+    machineId,
+    side === 'LOAD' ? outputStands(machineId) : inputStands(machineId, material),
+    j,
+  );
 }
 
 /** Everything that stands still: queues, work in progress, loads waiting for a vehicle, rejects, and the dock. */
@@ -180,6 +207,8 @@ export function standing(
   keep: (b: BatchDto) => boolean,
   /** Containers that are drawn with their vehicle, by transport. */
   handled: ReadonlyMap<string, number> = new Map(),
+  /** Batches that are drawn with a road truck. */
+  trucked: ReadonlySet<string> = new Set(),
 ): { goods: Standing[]; stands: Stands } {
   const goods: Standing[] = [];
   const stands = new Stands(places);
@@ -231,13 +260,22 @@ export function standing(
   for (const t of flow.transports) {
     const b = byId.get(t.batchId);
     if (!b) continue;
-    const left = t.waiting - (handled.get(t.id) ?? 0);
-    const { floorId } = machineById.get(t.from)!;
-    add(b, b.material, floorId, stands.take(t.from, [0], Math.max(0, left)));
+    const left = Math.max(0, t.waiting - (handled.get(t.id) ?? 0));
+    if ((isDock(t.from) || isDock(t.to)) && b.slot !== null) stands.kept.set(b.id, b.slot);
+    if (isDock(t.from)) {
+      const { from } = t;
+      add(
+        b,
+        b.material,
+        null,
+        Array.from({ length: left }, (_, i) => onDock(b.slot ?? 0, i, from)),
+      );
+    } else
+      add(b, b.material, machineById.get(t.from)!.floorId, stands.take(t.from, outputStands(t.from), left));
     const to = machineById.get(t.to);
     if (to) add(b, b.material, to.floorId, stands.take(to.id, inputStands(to.id, b.material), t.delivered));
     else if (t.delivered > 0) {
-      const n = stands.dock++;
+      const n = b.slot ?? stands.dock++;
       add(
         b,
         b.material,
@@ -250,11 +288,12 @@ export function standing(
   for (const b of flow.batches) {
     if (!b.machineId) continue;
     const n = containersFor(b.material, b.quantity);
-    if (b.status === 'REJECTED') {
+    if (b.status === 'REJECTED' && machineById.has(b.machineId)) {
       const spots = stands.take(b.machineId, [rejectStand(b.machineId)], Math.min(n, 2));
       add(b, 'REJECT', machineById.get(b.machineId)!.floorId, spots);
     } else if (b.status === 'WAITING' && b.destination === 'DOCK') {
-      const pallet = stands.dock++;
+      if (trucked.has(b.id)) continue;
+      const pallet = b.slot ?? stands.dock++;
       add(
         b,
         b.material,
@@ -264,6 +303,38 @@ export function standing(
     }
   }
   return { goods, stands };
+}
+
+const NO_TRUCKS: ReadonlySet<string> = new Set();
+/** Pallets that belong to a truck at the shipping dock from now on, in the message that is being played. */
+export const truckedIn = (flow: FlowLive | null): ReadonlySet<string> =>
+  flow?.trucks?.length
+    ? new Set(flow.trucks.flatMap((k) => (k.dock === 'DOCK' ? k.pallets.map((p) => p.batchId) : [])))
+    : NO_TRUCKS;
+
+type TruckPallet = TruckLive['pallets'][number];
+/**
+ * Pallets that are in a truck with its back open, or on their way between it and the dock, and where the middle of
+ * each underside is. `shown` is what stands still at that moment, `trucks` is where the trucks have got to.
+ */
+export function truckPallets(
+  shown: FlowLive,
+  trucks: readonly TruckLive[],
+): { pallet: TruckPallet; at: { x: number; y: number; z: number } }[] {
+  const out: ReturnType<typeof truckPallets> = [];
+  for (const k of trucks) {
+    if (k.phase === 'ARRIVING' || k.phase === 'LEAVING') continue;
+    const now = k.phase === 'HANDLING' ? handlingAt(k.dock, k.progress) : null;
+    k.pallets.forEach((pallet, i) => {
+      // Once it has been taken off, it stands on the dock like any other goods.
+      if (k.dock === 'RECV' && shown.transports.some((t) => t.batchId === pallet.batchId)) return;
+      // Loading fills a truck from the first pallet on, and unloading empties it from the last one back.
+      const aboard = now === null || i < now.k;
+      const { x, y, z } = palletPath(k.dock, k.bay, i, i === now?.k ? now.t : aboard ? 1 : 0);
+      out.push({ pallet, at: { x, y: DOCK_BED + y, z } });
+    });
+  }
+  return out;
 }
 
 const paths = new Map<string, { path: Point3[]; length: number[] }>();

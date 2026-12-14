@@ -127,7 +127,7 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
         return model ? <MachineFrame key={m.id} def={m} outline={model.fixed} /> : null;
       })}
       {stores.map((w) => (
-        <Warehouse3D key={w.id} w={w} />
+        <Warehouse3D key={w.id} w={w} lod={lod} />
       ))}
     </>
   );

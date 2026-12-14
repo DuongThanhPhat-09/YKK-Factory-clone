@@ -18,6 +18,7 @@ function DepartmentLabel({ id }: { id: string }) {
   const d = departmentById.get(id)!;
   const selected = useUi((s) => s.departmentId === id);
   const select = useUi((s) => s.selectDepartment);
+  const server = useLive((s) => s.source === 'server');
   const oee = useLive((s) => Math.round((s.live?.kpis.departments[id]?.oee ?? 0) * 100));
   const alarms = useLive((s) => s.live?.kpis.departments[id]?.activeAlarms ?? 0);
   return (
@@ -29,7 +30,7 @@ function DepartmentLabel({ id }: { id: string }) {
       >
         <i className="h-3 w-1 rounded-full" style={{ background: d.color }} />
         {d.name}
-        {d.outputStage && <span className="tnum font-normal text-ink-2">OEE {oee}%</span>}
+        {server && d.outputStage && <span className="tnum font-normal text-ink-2">OEE {oee}%</span>}
         {alarms > 0 && (
           <span className="tnum rounded bg-crit/20 px-1 text-[11px] text-red-300">{alarms}</span>
         )}

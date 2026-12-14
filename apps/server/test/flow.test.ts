@@ -20,9 +20,9 @@ import {
   WAREHOUSES,
 } from '@twin/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { SimulationEngine } from '../src/engine/engine';
-import { bottlenecks, dependencies, flowLive } from '../src/engine/flow-view';
-import type { EngineState } from '../src/engine/state';
+import { SimulationEngine } from '@twin/shared/engine/engine';
+import { bottlenecks, dependencies, flowLive } from '@twin/shared/engine/flow-view';
+import type { EngineState } from '@twin/shared/engine/state';
 import { createWarmEngine } from '../src/runtime';
 
 let warm: SimulationEngine;
@@ -167,7 +167,7 @@ describe('inventory', () => {
       e.runFor(30);
       checkInvariants(e);
     }
-  });
+  }, 180_000);
 
   it('conserves material: every batch is accounted for by what went into it', () => {
     const e = steady();

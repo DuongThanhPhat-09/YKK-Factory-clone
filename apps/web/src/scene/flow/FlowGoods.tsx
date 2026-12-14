@@ -1,12 +1,12 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import {
   cargoSpot,
-  dockSpot,
+  type FlowLive,
   machineById,
   MACHINES,
   type PlacementMap,
   type ProductId,
-  standCount,
+  stackSpot,
   VEHICLE_TYPE_IDS,
   VEHICLES,
   type VehicleType,
@@ -32,9 +32,14 @@ import {
   NO_FILTER,
   onFloor,
   onStand,
+  STACK,
+  STAND_CAPACITY,
   type Standing,
   standing,
+  standsOf,
   type Stands,
+  truckedIn,
+  truckPallets,
 } from './where';
 
 const MARKS = 512;
@@ -298,23 +303,28 @@ function putStanding(field: GoodsField, s: Standing, models: boolean, far: boole
   field.mark(s.batchId, cx, y, cz, 0, [1.12 * k, Math.max(0.5, top + 0.34 - y), 0.9 * k], s.color);
 }
 
-/** What goods stand on: in front of the machines of the open floor, and on the dock. */
-function putFurniture(field: GoodsField, floorId: string | null, places: PlacementMap, stands: Stands): void {
+/** What goods stand on in front of the machines of the open floor. The docks have roller beds (see the yard). */
+function putFurniture(field: GoodsField, floorId: string | null, places: PlacementMap): void {
   for (const m of MACHINES) {
     if (m.floorId !== floorId) continue;
     const y = floorOf(floorId);
-    for (let k = 0; k < standCount(m.id); k++) {
+    for (const k of standsOf(m.id)) {
       const [x, , z] = onStand(m.id, k, 0, places);
       const [x2, , z2] = onStand(m.id, k, 3, places);
       pose((x + x2) / 2, y, (z + z2) / 2, 0, 0);
       field.container('STAND', '', null);
     }
   }
-  for (let n = 0; n < Math.max(1, stands.dock); n++) {
-    const [x, z] = dockSpot(n);
-    pose(x, 0, z, 0, 0);
-    field.container('PALLET', '', null);
-  }
+}
+
+/** Pallets on their way between the dock and a truck that stands there with its back open, and those on board. */
+function putTruckPallets(field: GoodsField, shown: FlowLive): void {
+  for (const { pallet, at } of truckPallets(shown, playback.trucks()))
+    for (let j = 0; j < Math.min(pallet.containers, STAND_CAPACITY); j++) {
+      const [dx, dy, dz] = stackSpot(j, STACK);
+      pose(at.x + dx, at.y + dy, at.z + dz, 0, 0);
+      field.container(pallet.material, pallet.batchId, pallet.product);
+    }
 }
 
 /** The load of a vehicle: on its deck, or on the way between the deck and the stand. */
@@ -340,7 +350,14 @@ function putCargo(
     if (share < 1) {
       const id = c.unloading ? c.to : c.from;
       if (!id) continue;
-      const spot = handlingSpot(stands, c.unloading ? 'UNLOAD' : 'LOAD', id, c.material, n - 1 - i);
+      const spot = handlingSpot(
+        stands,
+        c.unloading ? 'UNLOAD' : 'LOAD',
+        id,
+        c.material,
+        n - 1 - i,
+        c.batchId,
+      );
       point.setFromMatrixPosition(child);
       const k = share * share * (3 - 2 * share);
       pose(
@@ -394,16 +411,24 @@ export function Goods() {
     if (!same) {
       built.current = key;
       field.clear();
-      const { goods, stands } = standing(flow, placements, (b) => matches(b, filter), playback.handled());
+      const trucked = truckedIn(playback.playing);
+      const { goods, stands } = standing(
+        flow,
+        placements,
+        (b) => matches(b, filter),
+        playback.handled(),
+        trucked,
+      );
       places.current = stands;
       for (const s of goods) {
         const visible = s.floorId === null || (inside ? s.floorId === floorId : live3d);
         // From afar, what stands inside a building is only marked.
         if (visible) putStanding(field, s, inside || s.floorId === null, far);
       }
-      putFurniture(field, inside ? floorId : null, placements, stands);
+      putFurniture(field, inside ? floorId : null, placements);
       field.markFixed();
     } else field.rewind();
+    if (flow.trucks) putTruckPallets(field, flow);
 
     for (const v of live.flow.vehicles) {
       const m = motions.get(v.id);

@@ -13,8 +13,8 @@ import {
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useResource } from '../../api';
 import { statusOf, useLive } from '../../store/live';
+import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
 import { Label } from '../Label';
@@ -295,7 +295,7 @@ function LaneLabel({
 /** How goods travel between departments, seen from outside. A view only: it never affects the simulation. */
 export function ProductRoutes() {
   const chosen = useUi((s) => s.route);
-  const { data } = useResource<ProductRouteDto[]>('/routes');
+  const { data } = useRoutes();
   const net = useMemo(() => (data ? buildNetwork(data) : null), [data]);
   const lit = useMemo(
     () => net?.hops.filter((h) => !chosen || h.products.includes(chosen)) ?? [],

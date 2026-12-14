@@ -17,6 +17,8 @@ interface LiveStore {
   live: LiveState | null;
   trend: TrendPoint[];
   connection: 'connecting' | 'open' | 'lost';
+  /** Where the simulation runs: in this browser, or on the optional server. */
+  source: 'browser' | 'server';
   placements: Placements;
   setPlacements: (rows: MachinePlacement[]) => void;
 }
@@ -29,6 +31,7 @@ export const useLive = create<LiveStore>((set) => ({
   live: null,
   trend: [],
   connection: 'connecting',
+  source: 'browser',
   placements: defaults,
   setPlacements: (rows) =>
     set({ placements: { ...defaults, ...Object.fromEntries(rows.map((r) => [r.machineId, r])) } }),
@@ -66,7 +69,8 @@ function announce(alarms: AlarmDto[]): void {
   known = new Set(alarms.map((a) => a.id));
 }
 
-function receive(message: ServerMessage): void {
+/** Takes in a message of the simulation, wherever it runs. */
+export function receive(message: ServerMessage): void {
   const { data } = message;
   if (message.type === 'snapshot') known = null;
   announce(data.alarms);
@@ -82,12 +86,13 @@ function receive(message: ServerMessage): void {
   });
 }
 
-/** Opens the live feed and keeps it open, backing off up to 5 seconds. Returns a cleanup function. */
+/** Opens the live feed of the server and keeps it open, backing off up to 5 seconds. Returns a cleanup function. */
 export function connectLive(): () => void {
   let socket: WebSocket | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let delay = 500;
   let closed = false;
+  useLive.setState({ source: 'server' });
 
   const loadLayout = () => {
     api<MachinePlacement[]>('/layout')

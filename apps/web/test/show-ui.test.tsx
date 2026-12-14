@@ -1,0 +1,213 @@
+// @vitest-environment jsdom
+import { BUILDINGS, DISCLAIMER, DOORS, MACHINES, type ServerMessage } from '@twin/shared';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+/** Set before anything is imported: the stores read them as they load. */
+const net = vi.hoisted(() => {
+  const g = globalThis as unknown as Record<string, unknown>;
+  const calls: string[] = [];
+  g.IS_REACT_ACT_ENVIRONMENT = true;
+  g.matchMedia = (query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  });
+  g.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  // There is no server. Whoever asks for one is noted.
+  g.WebSocket = class {
+    constructor(url: string) {
+      calls.push(url);
+    }
+    close() {}
+  };
+  g.fetch = (url: string) => {
+    calls.push(String(url));
+    return Promise.reject(new Error('There is no server'));
+  };
+  return { calls };
+});
+vi.mock('../src/scene/Scene', () => ({ default: () => <div data-testid="scene" /> }));
+
+const { App } = await import('../src/show/App');
+const { Runner } = await import('../src/sim/runner');
+const { useLive } = await import('../src/store/live');
+const { useUi } = await import('../src/store/ui');
+
+let runner: InstanceType<typeof Runner>;
+/** The simulation, beside the page as in a worker, but run by hand. */
+class FakeWorker {
+  onmessage: ((e: { data: ServerMessage }) => void) | null = null;
+  onerror: unknown = null;
+  constructor() {
+    runner = new Runner((data) => this.onmessage?.({ data }));
+  }
+  postMessage(o: Parameters<typeof runner.order>[0]) {
+    runner.order(o);
+  }
+  terminate() {
+    this.onmessage = null;
+  }
+}
+vi.stubGlobal('Worker', FakeWorker);
+
+let root: Root;
+let host: HTMLElement;
+const pristine = useUi.getState();
+const ui = () => useUi.getState();
+const live = () => useLive.getState().live!;
+const settle = () => act(async () => void (await new Promise((r) => setTimeout(r, 20))));
+const nameOf = (e: Element) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim();
+const buttons = (within: ParentNode = host) => [...within.querySelectorAll('button')];
+function button(name: string, within: ParentNode = host): HTMLButtonElement {
+  const found = buttons(within).find((b) => nameOf(b) === name);
+  if (!found) throw new Error(`No button "${name}". There are: ${buttons(within).map(nameOf).join(', ')}`);
+  return found;
+}
+const region = (label: string) => {
+  const found = host.querySelector<HTMLElement>(`[aria-label="${label}"]`);
+  if (!found) throw new Error(`No "${label}"`);
+  return found;
+};
+const click = (e: Element) => act(() => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+async function waitFor(text: string): Promise<void> {
+  for (let i = 0; !host.textContent?.includes(text); i++) {
+    if (i > 200) throw new Error(`"${text}" is not shown: ${host.textContent?.slice(0, 300)}`);
+    await settle();
+  }
+}
+const open = async (page: string, text: string) => {
+  click(button(page, region('Main')));
+  await waitFor(text);
+};
+
+beforeEach(async () => {
+  net.calls.length = 0;
+  localStorage.clear();
+  useUi.setState(pristine, true);
+  host = document.body.appendChild(document.createElement('div'));
+  root = createRoot(host);
+  act(() => root.render(<App />));
+  act(() => runner.publish('snapshot'));
+  await waitFor(DISCLAIMER);
+});
+afterEach(() => {
+  act(() => root.unmount());
+  host.remove();
+});
+
+describe('the visual simulation in the browser', () => {
+  it('has four pages, and no server behind any of them', async () => {
+    expect(buttons(region('Main')).map(nameOf)).toEqual(['Factory', 'Processes', 'Warehouse', 'Settings']);
+    await open('Processes', 'Conceptual route');
+    await open('Warehouse', 'places taken');
+    await open('Settings', 'About');
+    await open('Factory', DISCLAIMER);
+    act(() => void runner.tick());
+    expect(net.calls).toEqual([]);
+  });
+
+  it('pauses, goes on, changes its speed and starts again', () => {
+    const bar = region('Simulation');
+    click(button('Pause', bar));
+    expect(live().running).toBe(false);
+    click(button('Resume', bar));
+    expect(live().running).toBe(true);
+    click(button('5×', bar));
+    expect(live().speed).toBe(5);
+    act(() => void runner.tick());
+    const t = live().t;
+    click(button('Start again', bar));
+    click(button('Start again', region('Simulation').querySelector('.pop')!));
+    expect(live().t).toBeLessThan(t);
+  });
+
+  it('leads into every building and to each of its floors', () => {
+    for (const b of BUILDINGS) {
+      act(() => ui().overview());
+      click(button(b.name, region('Location')));
+      expect([ui().building, ui().entered]).toEqual([b.id, null]);
+      expect(region('Selection').textContent).toContain(b.focus);
+      click(button('Enter', region('Selection')));
+      expect(ui().entered).toBe(b.id);
+      for (const f of b.floors.length > 1 ? b.floors : []) {
+        click(button(f.name, region('Location')));
+        expect(ui().floorId).toBe(f.id);
+      }
+      click(button('Leave building', region('Location')));
+      expect(ui().entered).toBeNull();
+    }
+  });
+
+  it.each(MACHINES.map((m) => [m.id, m.name] as const))(
+    '%s has a card without production figures',
+    (id, name) => {
+      act(() => ui().selectMachine(id));
+      const card = region('Selection');
+      expect(card.textContent).toContain(name);
+      expect(card.textContent).not.toMatch(/OEE|alarm|maintenance|defect|undefined|NaN/i);
+      if (MACHINES.find((m) => m.id === id)!.type !== 'asrs') {
+        click(button('Process', card));
+        expect(ui().machinePart).toBe('process');
+        click(button('Close-up', card));
+        expect(ui().closeUp).toBe(true);
+      }
+    },
+  );
+
+  it('every door has a card, and none of them a control that does nothing', () => {
+    for (const d of DOORS) {
+      act(() => ui().selectDoor(d.id));
+      expect(region('Selection').textContent).toContain(d.name);
+      expect(buttons(region('Selection')).map(nameOf)).toEqual(['Close']);
+    }
+  });
+
+  it('goods say what they are and where they go', () => {
+    const t = live().flow.transports[0]!;
+    act(() => ui().selectBatch(t.batchId));
+    expect(region('Selection').textContent).toMatch(/(From|At).+/);
+    act(() => ui().selectBatch('BATCH-0'));
+    expect(region('Selection').textContent).toContain('No longer on the floor');
+  });
+
+  it('shows each store as it is, with its trucks', async () => {
+    await open('Warehouse', 'places taken');
+    for (const w of live().warehouses) {
+      click(button(`Factory ${w.id.slice(-1)}`, region('Warehouse')));
+      expect(host.textContent).toContain(`${w.occupied} of ${w.total} places taken`);
+      expect(host.textContent!.includes('dock')).toBe(w.id !== 'WH2');
+    }
+    click(button('Show in 3D'));
+    expect([ui().module, ui().departmentId]).toEqual(['twin', 'WH3']);
+  });
+
+  it('a step of a process opens where it happens', async () => {
+    await open('Processes', 'Conceptual route');
+    const step = [...region('Steps').querySelectorAll('button')].find((b) =>
+      b.textContent!.startsWith('Dyeing'),
+    )!;
+    click(step);
+    expect(ui().machineId).toBe('DYE-01');
+    await open('Processes', 'Conceptual route');
+    click(button('Metal', region('Product')));
+    click(button('Show route in 3D'));
+    expect([ui().module, ui().route, ui().showFlow]).toEqual(['twin', 'metal', true]);
+  });
+
+  it('keeps the settings for graphics and light', async () => {
+    await open('Settings', 'About');
+    click(button('High', region('Graphics quality')));
+    click(button('Night', region('Lighting')));
+    expect([ui().quality, ui().lighting]).toEqual(['HIGH', 'NIGHT']);
+    expect(localStorage.getItem('twin.quality')).toBe('HIGH');
+  });
+});

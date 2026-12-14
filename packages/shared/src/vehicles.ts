@@ -151,6 +151,7 @@ export const FLEET: FleetEntry[] = [
     ['CART', 8],
     ['TUGGER', 3],
   ]),
+  ...bays('F1-1', 17.2, 16.5, [['FORKLIFT', 2]]),
   ...bays('F2-1', 17.2, -17.4, [
     ['CART', 6],
     ['TUGGER', 6],

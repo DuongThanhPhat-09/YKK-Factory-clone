@@ -14,9 +14,9 @@ import {
   type VehicleType,
 } from '@twin/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { SimulationEngine } from '../src/engine/engine';
-import { flowLive } from '../src/engine/flow-view';
-import { TICK_MIN } from '../src/engine/state';
+import { SimulationEngine } from '@twin/shared/engine/engine';
+import { flowLive } from '@twin/shared/engine/flow-view';
+import { TICK_MIN } from '@twin/shared/engine/state';
 
 let warm: SimulationEngine;
 beforeAll(() => {
@@ -281,8 +281,9 @@ describe('door faults, interlock and sensors', () => {
             const was = order.get(key) ?? [];
             if (was.at(-1) !== zone) order.set(key, [...was, zone]);
           }
-        if (door.sensors.threshold.length > 0) expect(['OPEN', 'OPENING']).toContain(door.state);
-        if (door.sensors.threshold.length > 0 && door.state === 'OPEN') expect(door.open).toBe(1);
+        // BLOCKED is a door held fully open by what stands in it.
+        if (door.sensors.threshold.length > 0) expect(['OPEN', 'OPENING', 'BLOCKED']).toContain(door.state);
+        if (door.sensors.threshold.length > 0 && door.state !== 'OPENING') expect(door.open).toBe(1);
       });
     }
     expect(Math.min(seen.approach, seen.threshold, seen.exit)).toBeGreaterThan(0);

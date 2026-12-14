@@ -1,18 +1,22 @@
 import { useFrame } from '@react-three/fiber';
-import { machineById, slotCount, type WarehouseDef } from '@twin/shared';
+import { machineById, type WarehouseDef } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { simRunning, statusOf, useLive } from '../../store/live';
-import { Builder, range, type V3 } from '../kit';
+import { Builder, type Lod, range, type V3, withLod } from '../kit';
 import { STOPPED } from '../machines/drive';
 import { MachineFrame } from '../machines/MachineFrame';
-import { MATERIALS } from '../materials/surfaces';
-import { noRaycast, Parts } from '../Parts';
+import { Parts } from '../Parts';
 import { craneAt, CraneClock, newPose } from './crane';
-import { BASE, BAY, LEVEL, RACK_D, RACK_X, slotPosition } from './slots';
+import { pallet, PALLET_H } from './loads';
+import { BASE, BAY, LEVEL, RACK_D, RACK_X } from './slots';
+import { RackStock } from './stock';
 
 const BLUE = '#2b5f9e';
 const ORANGE = '#d9732a';
+
+/** Distance of the empty pallets from the end of the racks. */
+const EMPTIES = 0.95;
 
 /** Where the status light of a storage system stands. */
 export const asrsBeacon = (w: WarehouseDef): V3 => [3.5, 2.3, (w.bays * BAY) / 2 + 0.6];
@@ -90,6 +94,13 @@ function rackParts(w: WarehouseDef) {
     b.motor(s * RACK_X + 0.2, 0.4, len / 2 + 1.5, 'x', 0.8);
     b.hazard([1.35, 0.08, 0.02], [s * RACK_X, 0.55, len / 2 + 2.78]);
   }
+  // Empty pallets, behind the racks. They are part of the building, not stock: nothing ever stands on them.
+  for (const [s, n] of [
+    [-1, 7],
+    [1, 4],
+  ] as const)
+    for (const i of range(n))
+      b.placed([s * RACK_X, i * PALLET_H, -len / 2 - EMPTIES], (i % 2) * 0.03, pallet);
   // fence and operator station between the two beds
   for (const x of [-1.4, -0.5, 0.5, 1.4])
     b.box('paint', '#dba91b', [0.06, 2.1, 0.06], [x, 1.05, len / 2 + 2.6]);
@@ -148,37 +159,10 @@ const bladeParts = () => {
   return b.build();
 };
 
-/** A unit load on its pallet. Vertex colours are multiplied by the item colour of each instance. */
-const loadGeometry = (() => {
-  const b = new Builder();
-  for (const x of [-0.29, 0.29])
-    for (const z of [-0.33, 0.33])
-      for (const [y, c] of [
-        [-0.2, '#ffffff'],
-        [0.19, '#e9e9e9'],
-      ] as const)
-        b.box('paint', c, [0.55, 0.37, 0.63], [x, y, z]);
-  for (const z of [-0.33, 0.33]) b.box('paint', '#777777', [1.14, 0.765, 0.03], [0, 0, z]);
-  return b.build()[0]!.geometry.translate(0, 0.51, 0);
-})();
-/** Pallet open toward the aisle: the runners lie along x. Both geometries stand on y = 0. */
-const palletGeometry = (() => {
-  const b = new Builder();
-  for (const x of [-0.54, -0.27, 0, 0.27, 0.54]) b.box('fabric', '#9a7850', [0.17, 0.03, 1.4], [x, 0.105, 0]);
-  for (const z of [-0.6, 0, 0.6]) b.box('fabric', '#80623f', [1.25, 0.09, 0.1], [0, 0.045, z]);
-  return b.build()[0]!.geometry;
-})();
-const loadMaterial = new THREE.MeshStandardMaterial({ roughness: 0.75, vertexColors: true });
-const matrix = new THREE.Matrix4();
-const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0);
-const color = new THREE.Color();
-const CARDBOARD = new THREE.Color('#b99b6f');
-/** Item colour toned down, so that full racks read as goods rather than as signage. */
-const loadColor = (hex: string) => color.set(hex).lerp(CARDBOARD, 0.4);
+const eye = new THREE.Vector3();
 
 /** Pallets and stacker crane, straight from what the server says is in the slots and what the crane is doing. */
-function Storage({ w }: { w: WarehouseDef }) {
-  const n = slotCount(w);
+function Storage({ w, lod }: { w: WarehouseDef; lod: Lod }) {
   const h = BASE + w.levels * LEVEL;
   const parts = useMemo(
     () => ({ mast: mastParts(h), carriage: carriageParts(), stage: stageParts(), blades: bladeParts() }),
@@ -191,21 +175,18 @@ function Storage({ w }: { w: WarehouseDef }) {
         .forEach((p) => p.geometry.dispose()),
     [parts],
   );
-  const loads = useRef<THREE.InstancedMesh>(null);
-  const pallets = useRef<THREE.InstancedMesh>(null);
+  const stock = useMemo(() => withLod(lod, () => new RackStock(w, lod > 0)), [w, lod]);
+  useEffect(() => () => stock.dispose(), [stock]);
   const mast = useRef<THREE.Group>(null);
   const carriage = useRef<THREE.Group>(null);
   const stage = useRef<THREE.Group>(null);
   const blades = useRef<THREE.Group>(null);
-  /** What the instances show: the item in each slot, and the pallet the crane moves as the last one. */
-  const shown = useRef({ slots: null as number[] | null, taken: -1, item: '' });
   const clock = useMemo(() => new CraneClock(), []);
   const pose = useMemo(newPose, []);
 
-  useFrame((_, rawDt) => {
-    const [l, p] = [loads.current, pallets.current];
+  useFrame(({ camera }, rawDt) => {
     const live = useLive.getState().live?.warehouses.find((x) => x.id === w.id);
-    if (!l || !p || !live || !mast.current || !carriage.current || !stage.current || !blades.current) return;
+    if (!live || !mast.current || !carriage.current || !stage.current || !blades.current) return;
     const status = statusOf(w.machineId);
     clock.advance(live, Math.min(rawDt, 0.1), simRunning() && !STOPPED.has(status));
     const move = clock.move;
@@ -216,52 +197,14 @@ function Storage({ w }: { w: WarehouseDef }) {
     stage.current.position.x = pose.x / 2;
     blades.current.position.x = pose.x;
 
-    // The pallet under way is drawn on its own, so its slot is empty until it has been put there.
-    const s = shown.current;
     const moving = move !== null && clock.p < 1;
-    const taken = moving ? move.slot : -1;
-    if (live.slots !== s.slots || taken !== s.taken) {
-      live.slots.forEach((v, i) => {
-        const item = i === taken ? undefined : w.items[v];
-        const at = slotPosition(w, i);
-        const m = item ? matrix.makeTranslation(at.x, at.y, at.z) : HIDDEN;
-        l.setMatrixAt(i, m);
-        p.setMatrixAt(i, m);
-        l.setColorAt(i, loadColor(item?.color ?? '#000000'));
-      });
-      s.slots = live.slots;
-      s.taken = taken;
-      if (l.instanceColor) l.instanceColor.needsUpdate = true;
-    }
-    const m = moving ? matrix.makeTranslation(...pose.load) : HIDDEN;
-    l.setMatrixAt(n, m);
-    p.setMatrixAt(n, m);
-    if (move && move.itemId !== s.item) {
-      s.item = move.itemId ?? '';
-      l.setColorAt(n, loadColor(w.items.find((i) => i.id === s.item)?.color ?? '#888888'));
-      if (l.instanceColor) l.instanceColor.needsUpdate = true;
-    }
-    l.instanceMatrix.needsUpdate = true;
-    p.instanceMatrix.needsUpdate = true;
+    stock.group.worldToLocal(camera.getWorldPosition(eye));
+    stock.show(live.slots, moving ? move : null, pose.load, eye);
   });
 
   return (
     <>
-      <instancedMesh
-        ref={pallets}
-        args={[palletGeometry, MATERIALS.fabric, n + 1]}
-        frustumCulled={false}
-        receiveShadow
-        raycast={noRaycast}
-      />
-      <instancedMesh
-        ref={loads}
-        args={[loadGeometry, loadMaterial, n + 1]}
-        frustumCulled={false}
-        castShadow
-        receiveShadow
-        raycast={noRaycast}
-      />
+      <primitive object={stock.group} />
       <group ref={mast} userData={{ crane: w.machineId }}>
         <Parts parts={parts.mast} />
         <group ref={carriage}>
@@ -278,14 +221,14 @@ function Storage({ w }: { w: WarehouseDef }) {
   );
 }
 
-export function Warehouse3D({ w }: { w: WarehouseDef }) {
+export function Warehouse3D({ w, lod }: { w: WarehouseDef; lod: Lod }) {
   const def = machineById.get(w.machineId)!;
   const racks = useMemo(() => rackParts(w), [w]);
   useEffect(() => () => racks.forEach((p) => p.geometry.dispose()), [racks]);
   return (
     <MachineFrame def={def}>
       <Parts parts={racks} />
-      <Storage w={w} />
+      <Storage w={w} lod={lod} />
     </MachineFrame>
   );
 }

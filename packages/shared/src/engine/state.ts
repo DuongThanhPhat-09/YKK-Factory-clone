@@ -7,6 +7,7 @@ import type {
   FlowEventDto,
   FlowSample,
   DoorFault,
+  DockId,
   DoorState,
   LiftPhase,
   MachineStatus,
@@ -20,7 +21,8 @@ import type {
   QualityDto,
   TransportMode,
   TrendPoint,
-} from '@twin/shared';
+  TruckPhase,
+} from '../index';
 
 /** Minutes of simulated time per engine step. */
 export const TICK_MIN = 0.25;
@@ -152,6 +154,8 @@ export interface BatchRt {
   updated: number;
   /** Mean minute at which its raw material left storage. */
   born: number;
+  /** Warehouse item, for raw material on its way to storage. */
+  item?: string;
 }
 
 export interface JobRt {
@@ -304,6 +308,30 @@ export interface FlowRt {
   recent: FlowEventDto[];
 }
 
+/** A road truck of the visual simulation, and how long it has been in its phase. */
+export interface TruckRt {
+  id: string;
+  dock: DockId;
+  bay: number;
+  phase: TruckPhase;
+  t: number;
+  /** Pallets it has on board, or is loading or unloading, by their place in the bay. */
+  pallets: string[];
+  /** How many of them have been moved, and whether that is finished. */
+  moved: number;
+  done?: boolean;
+}
+
+/** Only in the visual simulation. */
+export interface ShowRt {
+  trucks: TruckRt[];
+  /** Batch on each place of the docks. */
+  spots: Record<DockId, (string | null)[]>;
+  /** Place to be used next. */
+  next: Record<DockId, number>;
+  truck: number;
+}
+
 export interface EngineState {
   version: 1;
   seed: number;
@@ -329,6 +357,8 @@ export interface EngineState {
   /** Machines that were moved from where they stand by default. */
   layout?: PlacementMap;
   flow: FlowRt;
+  /** Present in the visual simulation (see show.ts). */
+  show?: ShowRt;
 }
 
 export interface JobRow {

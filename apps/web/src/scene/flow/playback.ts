@@ -11,6 +11,7 @@ import {
   type RidePhase,
   sensorsAt,
   type ProductId,
+  type TruckLive,
   vehicleAt,
   type VehicleLive,
 } from '@twin/shared';
@@ -232,6 +233,29 @@ export class Playback {
       return liftRide(step.path, step.heading, t - step.t0).phase;
     }
     return null;
+  }
+
+  /** The road trucks at the time shown. One that changes its phase first finishes the one before. */
+  trucks(): TruckLive[] {
+    const before = this.shown?.trucks;
+    if (!before) return [];
+    const after = this.queue[0]?.flow.trucks ?? before;
+    const u = this.progress;
+    const share = (a: number, b: number, t: number) => a + (b - a) * Math.min(1, Math.max(0, t));
+    const out: TruckLive[] = [];
+    for (const k of before) {
+      const next = after.find((x) => x.id === k.id);
+      if (next?.phase === k.phase) out.push({ ...next, progress: share(k.progress, next.progress, u) });
+      else if (k.phase === 'DOCKED' ? !next : !next || u < 0.5)
+        out.push({ ...k, progress: share(k.progress, 1, next ? u * 2 : u) });
+      else if (next) {
+        const from = k.phase === 'DOCKED' ? u : u * 2 - 1;
+        out.push({ ...next, progress: share(0, next.progress, next.phase === 'DOCKED' ? 1 : from) });
+      }
+    }
+    for (const k of after)
+      if (!before.some((x) => x.id === k.id)) out.push({ ...k, progress: share(0, k.progress, u) });
+    return out;
   }
 
   /** What the sensors of a door see at the time shown: with the vehicles and the door as they are drawn. */

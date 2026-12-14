@@ -17,10 +17,10 @@ import {
   vehicleAt,
 } from '@twin/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { SimulationEngine } from '../src/engine/engine';
-import { SUBSTEPS } from '../src/engine/fleet';
-import { flowLive } from '../src/engine/flow-view';
-import { type EngineState, TICK_MIN, type VehicleRt } from '../src/engine/state';
+import { SimulationEngine } from '@twin/shared/engine/engine';
+import { SUBSTEPS } from '@twin/shared/engine/fleet';
+import { flowLive } from '@twin/shared/engine/flow-view';
+import { type EngineState, TICK_MIN, type VehicleRt } from '@twin/shared/engine/state';
 
 let warm: SimulationEngine;
 beforeAll(() => {

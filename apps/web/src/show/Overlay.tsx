@@ -1,0 +1,152 @@
+import { DISCLAIMER } from '@twin/shared';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Box, Gauge, Grid2x2, Layers, RotateCcw, SquareDashed, Sun, Tag, Workflow } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Explorer } from '../components/Explorer';
+import { FLOORS, Location } from '../components/Location';
+import { Choices, IconButton, Popover, Segments, title } from '../components/ui';
+import { LIGHTING_PRESETS, type LightingPreset, QUALITIES, type Quality, useUi } from '../store/ui';
+import { Cards } from './Cards';
+import { PRODUCT_OPTIONS } from './products';
+
+const rule = <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />;
+
+function Toolbar() {
+  const { preset, entered, building, floorId, showShell, showFlow, showLabels, lighting, quality } = useUi();
+  const { setPreset, resetView, toggle, enter, setLighting, setQuality } = useUi.getState();
+  return (
+    <div
+      role="toolbar"
+      aria-label="3D view"
+      data-occluder
+      className="glass pointer-events-auto flex items-center rounded-xl p-1"
+    >
+      <IconButton label="Reset camera" icon={RotateCcw} onClick={resetView} />
+      <IconButton label="Top view" icon={Grid2x2} on={preset === 'top'} onClick={() => setPreset('top')} />
+      <IconButton label="Isometric view" icon={Box} on={preset === 'iso'} onClick={() => setPreset('iso')} />
+      {rule}
+      <Popover label="Floor" icon={Layers} on={entered !== null}>
+        {(close) => (
+          <Choices
+            label="Floor"
+            value={floorId}
+            options={FLOORS}
+            onPick={(id) => {
+              enter(id.slice(0, 2) as 'F1', id);
+              close();
+            }}
+          />
+        )}
+      </Popover>
+      <IconButton
+        label="Building cutaway"
+        icon={SquareDashed}
+        on={entered !== null && showShell}
+        disabled={!building}
+        onClick={() => (entered ? toggle('showShell') : building && enter(building))}
+      />
+      {rule}
+      <IconButton label="Material flow" icon={Workflow} on={showFlow} onClick={() => toggle('showFlow')} />
+      <IconButton label="Labels" icon={Tag} on={showLabels} onClick={() => toggle('showLabels')} />
+      {rule}
+      <Popover label="Lighting" icon={Sun}>
+        {(close) => (
+          <Choices<LightingPreset>
+            label="Lighting"
+            value={lighting}
+            options={LIGHTING_PRESETS.map((id) => ({ id, label: title(id) }))}
+            onPick={(id) => {
+              setLighting(id);
+              close();
+            }}
+          />
+        )}
+      </Popover>
+      <Popover label="Graphics quality" icon={Gauge}>
+        {(close) => (
+          <Choices<Quality>
+            label="Graphics quality"
+            value={quality}
+            options={QUALITIES.map((id) => ({ id, label: title(id) }))}
+            onPick={(id) => {
+              setQuality(id);
+              close();
+            }}
+          />
+        )}
+      </Popover>
+    </div>
+  );
+}
+
+/** Which product's way through the factory is lit up. */
+function Route() {
+  const route = useUi((s) => s.route);
+  const { setRoute, setFlowMode } = useUi.getState();
+  return (
+    <div data-occluder className="glass pointer-events-auto rounded-xl p-1.5">
+      <Segments
+        label="Product"
+        value={route ?? 'all'}
+        options={[{ id: 'all' as const, label: 'All products' }, ...PRODUCT_OPTIONS]}
+        onPick={(id) => (id === 'all' ? setFlowMode('overview') : setRoute(id))}
+      />
+    </div>
+  );
+}
+
+/** What floats over the 3D view. The view comes first: nothing stays open here unless it is wanted. */
+export function Overlay() {
+  const [explorer, setExplorer] = useState(false);
+  const showFlow = useUi((s) => s.showFlow);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.defaultPrevented) useUi.getState().back();
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, []);
+
+  return (
+    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-2 p-2.5">
+      <div className="flex min-h-0 flex-1 items-start justify-between gap-2">
+        <div className="flex max-h-full min-h-0 flex-col gap-2">
+          <div className="flex">
+            <Location explorer={explorer} setExplorer={setExplorer} />
+          </div>
+          <AnimatePresence>
+            {explorer && (
+              <motion.div
+                key="explorer"
+                className="flex min-h-0"
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.16 }}
+              >
+                <Explorer />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        {/* A drawer from below where there is no room beside the scene. */}
+        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex max-h-[60%] md:contents">
+          <Cards />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 items-end gap-2 lg:grid-cols-[1fr_auto_1fr]">
+        <span className="hidden lg:block" />
+        <div className="flex flex-col items-center gap-2">
+          {showFlow && <Route />}
+          <Toolbar />
+        </div>
+        <div className="flex justify-center lg:justify-end">
+          <span className="rounded-md bg-black/45 px-2 py-0.5 text-center text-[10px] text-white/80">
+            {DISCLAIMER}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}

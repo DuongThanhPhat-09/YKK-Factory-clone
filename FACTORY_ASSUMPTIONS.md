@@ -50,9 +50,19 @@ Invented so that the factory could be drawn and simulated.
 - The size of every stock between two stages, and when storage is asked for more.
 - The rule that a machine starts with half a batch or more, and takes the oldest stock first unless some is already beside it.
 - Every transport route, carrier and speed. Goods go by cart on a floor, by shuttle and goods lift between floors and along covered lanes at ground level between buildings, by forklift to the shipping dock, and by truck from there.
-- The fleet of 60 vehicles: their number, size, capacity, parking places and speed. Speeds were chosen so that movements can be followed on screen. How long loading takes, how much room a vehicle keeps around it, and the order in which loads are given out are invented.
+- The fleet of 62 vehicles: their number, size, capacity, parking places and speed. Speeds were chosen so that movements can be followed on screen. How long loading takes, how much room a vehicle keeps around it, and the order in which loads are given out are invented.
 - The standard container, and how much of each material it holds.
-- A truck that leaves with four pallets and is back eight minutes later.
+- A truck that leaves with four pallets and is back eight minutes later (full version only).
+- The receiving dock of Factory 1 with its door, and the two bays for trucks at each dock.
+
+**The visual simulation**
+
+The version that runs in the browser is made to be looked at. These are choices for a lively picture, not statements about any factory:
+
+- How full the stores are: 50 to 70 % in Factory 1, 55 to 75 % in Factory 2 and 60 to 80 % in Factory 3. They are not inventory levels of YKK or anybody else.
+- That every stage keeps step with the others at about 235 zippers a minute, and speeds up or slows down by itself when the stock it fills is low or high.
+- That no machine breaks down, wears or is serviced, and that nobody places orders.
+- Road trucks: the way they drive, four pallets each, 9 minutes to arrive, 6 to load or unload, 8 to leave, the tail lift, and the roller beds the pallets stand on. Unloading is done without a person or a pallet jack in sight.
 
 ## 3. Fictional machine configurations
 
@@ -105,7 +115,11 @@ These simplify real manufacturing, and someone with process knowledge should ass
 - **Mixing.** Stock of the same kind is interchangeable. Real dye lots, shades and sizes must be kept apart.
 - **Inspection.** Modelled as a chance of rejection that grows with machine wear and warnings. No real quality standard or defect type is represented. Seven stages inspect and set rejects aside as batches of their own; losses elsewhere count as scrap.
 - **Storage.** Rack sizes, crane speeds, reorder points and delivery times are placeholders.
-- **The chain warehouse (WH2) is often nearly empty.** This is how the invented figures behave, not an accounting error: over 24 simulated hours every pallet stored was taken out again (for example 171 of 171 coil chain pallets), and none was made up or lost. Chain is made about as fast as assembly uses it, because chain making is limited by dyed tape (2 m of tape per metre of chain), so each pallet goes on to the line soon after it is stored. Packing is not held up by it. The model shows this as it is instead of adding stock that was never made.
+- **The warehouses of Factory 2 and Factory 3 run empty in a long run of the full version.** This does not happen in the visual simulation. It follows from the invented figures. It is not an accounting error, and not a fault of the 3D view, which draws one pallet for every place that is taken.
+  - *Tape and chain (WH2)* is down to a few pallets after about two days. The plant can dye about 144 m of tape a minute, and the chain lines could use about 150 (2 m per metre of chain), so the first stock is used up and from then on each pallet goes to the line as soon as it is stored. Packing is hardly held up by it: most of the tape and chain is beside the machines and on the way to them.
+  - *Finished goods (WH3)* are about half full on the first days and run down within a few weeks (22 of 120 places after 7 simulated days and 1 after 25, in the run that was looked at). Customers order 280 zippers a minute and the plant packs about 270 to 275 in the long run, so orders that have not been shipped add up. While any wait, a pallet leaves as soon as it is stored. Orders never lapse, so the store stays empty until output is above demand for long enough.
+  - Machines that are never serviced wear down, which lowers output further. Servicing them is up to the user.
+  - The limits for each item (`maxPallets`) add up to 54 of the 80 places in WH2 and 104 of the 120 in WH3, so neither can be completely full.
 
 ## 6. Limitations
 
@@ -125,7 +139,7 @@ The simulation leaves out:
 - Forces. Speeds, strokes and turning follow set curves; there are no masses, friction or collisions.
 - Reversing. Vehicles only drive forwards and turn on the spot. When a door goes out of service, a vehicle that could only stop where another is planned to pass goes through the door first rather than block that one for good.
 - Lift timing. A ride takes the same 41 simulated seconds as before. Within it the platform travels 8 m in 12 seconds (about 0.67 m/s), and the time the gates and the turn leave is shared between driving on and off, so that no vehicle is drawn faster than it drives (at most 24 m/min, measured, for some 5.6 m on and 2.7 m off; a cart drives 26). Measured over 12 simulated hours, output is within 0.1 % of V3.3.
-- Parked trucks, which are scenery. The truck at the shipping dock is the exception: it leaves when the simulation sends it.
+- Parked trucks and cars, which are scenery. The trucks that use the docks are the exception: the simulation moves them.
 
 Three features may appear to do more, or less, than they do:
 

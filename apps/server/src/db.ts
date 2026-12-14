@@ -20,8 +20,8 @@ import {
   warehouseById,
   WAREHOUSES,
 } from '@twin/shared';
-import type { SimulationEngine } from './engine/engine';
-import { type BatchRt, BUCKET_MIN, type EngineEvents } from './engine/state';
+import type { SimulationEngine } from '@twin/shared/engine/engine';
+import { type BatchRt, BUCKET_MIN, type EngineEvents } from '@twin/shared/engine/state';
 
 export type Db = PrismaClient;
 export const createDb = (url?: string): Db => new PrismaClient(url ? { datasourceUrl: url } : undefined);

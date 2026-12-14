@@ -376,7 +376,7 @@ export interface TransportLive {
   material: MaterialType;
   product: ProductId | null;
   quantity: number;
-  /** Machine ids; "DOCK" for the shipping dock. */
+  /** Machine ids; "DOCK" for the shipping dock, "RECV" for the receiving dock. */
   from: string;
   to: string;
   mode: TransportMode;
@@ -395,6 +395,17 @@ export interface TransportLive {
   vehicles: string[];
   /** Why it cannot go on, if it cannot. */
   note: string | null;
+}
+
+/** A road truck and its pallets, by their place in the bay. They are on board, or being loaded or unloaded. */
+export interface TruckLive {
+  id: string;
+  dock: 'DOCK' | 'RECV';
+  bay: number;
+  phase: 'ARRIVING' | 'DOCKED' | 'HANDLING' | 'LEAVING';
+  /** Of the phase, 0..1. */
+  progress: number;
+  pallets: { batchId: string; material: MaterialType; product: ProductId | null; containers: number }[];
 }
 
 export interface VehicleLive {
@@ -656,6 +667,8 @@ export interface BalanceLive {
   flags: BalanceFlag[];
   /** What the figures say, in a sentence. */
   note: string;
+  /** For a warehouse that has none of an item it could hand out: why. Null otherwise. */
+  stockNote: string | null;
 }
 
 export type BottleneckCause = 'FAILURE' | 'QUEUE' | 'SHORTAGE' | 'FULL_BUFFER' | 'TRANSPORT';
@@ -737,6 +750,8 @@ export interface FlowLive {
   stats: FlowStats;
   /** The shipping truck: pallets loaded, and how far it has driven once it leaves. */
   truck: { loaded: number; capacity: number; progress: number | null; totalMin: number };
+  /** Road trucks with their pallets. Only in the visual simulation, which has no `truck`. */
+  trucks?: TruckLive[];
   /** Raw material deliveries on the way. */
   deliveries: { itemId: string; pallets: number; inMin: number }[];
   /** Latest events, newest first. */

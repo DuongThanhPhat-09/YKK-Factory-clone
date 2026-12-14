@@ -13,9 +13,9 @@ import {
 } from '@twin/shared';
 import type { MaterialBatch, Prisma, ProductionEvent } from '@prisma/client';
 import type { Db } from './db';
-import { type SimulationEngine, SimulationError } from './engine/engine';
-import { batchDto } from './engine/flow-view';
-import type { BatchRt } from './engine/state';
+import { type SimulationEngine, SimulationError } from '@twin/shared/engine/engine';
+import { batchDto } from '@twin/shared/engine/flow-view';
+import type { BatchRt } from '@twin/shared/engine/state';
 
 const MAX_DEPTH = 24;
 /** Batches followed per step. Every branch keeps its largest contributor before any gets a second one. */

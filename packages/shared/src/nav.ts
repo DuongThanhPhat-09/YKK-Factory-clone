@@ -157,8 +157,9 @@ const wallX = (id: BuildingId, s: -1 | 1) => {
   const b = buildingById.get(id)!;
   return b.position[0] + (s * b.width) / 2;
 };
-/** Middle of the shipping door, floor-local. */
+/** Middle of the shipping door and of the receiving door, floor-local. */
 const DOCK_DOOR_X = -2;
+const RECV_DOOR_X = 12;
 export const DOORS: DoorDef[] = [
   door('F1', 'east', wallX('F1', 1), LANE_Z, 'SLIDING', 'Covered lane to Factory 2'),
   door('F2', 'west', wallX('F2', -1), LANE_Z, 'SLIDING', 'Covered lane to Factory 1'),
@@ -172,6 +173,14 @@ export const DOORS: DoorDef[] = [
     'SECTIONAL',
     'Shipping dock',
   ),
+  door(
+    'F1',
+    'south',
+    buildingById.get('F1')!.position[0] + RECV_DOOR_X,
+    buildingById.get('F1')!.depth / 2,
+    'SECTIONAL',
+    'Receiving dock',
+  ),
 ];
 export const doorById = new Map(DOORS.map((d) => [d.id, d]));
 const doorOf = (b: BuildingId, side: DoorDef['side']) =>
@@ -179,10 +188,30 @@ const doorOf = (b: BuildingId, side: DoorDef['side']) =>
 /** Direction out of a door. */
 export const OUTWARD: Record<DoorDef['side'], Point2> = { west: [-1, 0], east: [1, 0], south: [0, 1] };
 
-/** Where forklifts set down finished goods, scene coordinates. */
-export const DOCK: Point3 = [doorOf('F3', 'south').x, 0, 24.4];
-/** Place of pallet `i` that waits for the truck, scene coordinates. */
-export const dockSpot = (i: number): Point2 => [DOCK[0] + 2.1 + (i % 6) * 1.25, 23.6];
+/** Where forklifts set down finished goods, and where they collect raw materials, scene coordinates. */
+export const DOCK: Point3 = [doorOf('F3', 'south').x, 0, doorOf('F3', 'south').z + 4.4];
+export const RECV: Point3 = [doorOf('F1', 'south').x, 0, doorOf('F1', 'south').z + 4.4];
+export type DockId = 'DOCK' | 'RECV';
+export const isDock = (id: string | null): id is DockId => id === 'DOCK' || id === 'RECV';
+export const DOCKS: Record<DockId, Point3> = { DOCK, RECV };
+/** The factory a place in the yard in front of the docks belongs to. */
+const dockOf = (x: number): BuildingId => (x < buildingById.get('F2')!.position[0] ? 'F1' : 'F3');
+
+/** Truck bays beside a dock, and the pallets one truck takes: two across and two deep. */
+export const TRUCK_BAYS = 2;
+export const BAY_PALLETS = 4;
+export const DOCK_SPOTS = TRUCK_BAYS * BAY_PALLETS;
+/** Middle of truck bay `k` of a dock, scene x. */
+export const truckBayX = (dock: DockId, k: number): number => DOCKS[dock][0] + 2.725 + k * 3.8;
+/** Place of pallet `i` at a dock, scene coordinates. The places of a bay lie right behind its truck. */
+export const dockSpot = (i: number, dock: DockId = 'DOCK'): Point2 => {
+  const k = i % DOCK_SPOTS;
+  const n = k % BAY_PALLETS;
+  return [
+    truckBayX(dock, Math.floor(k / BAY_PALLETS)) + ((n % 2) - 0.5) * 1.25,
+    DOCKS[dock][2] + (n < 2 ? 0.5 : -0.8),
+  ];
+};
 
 const levelOf = (floorId: string) => Number(floorId.slice(-1));
 const buildingAt = (floorId: string) => buildingById.get(floorId.slice(0, 2) as BuildingId)!;
@@ -1000,7 +1029,7 @@ const ORDER: BuildingId[] = ['F1', 'F2', 'F3'];
 
 /** The door through which to leave the yard. */
 function doorFrom(a: Place, target: BuildingId): DoorDef {
-  const dock = doorOf('F3', 'south');
+  const dock = doorOf(dockOf(a.x), 'south');
   if (a.z > dock.z - 1) return dock;
   // Between two buildings: into the one on the way.
   const east = ORDER.findIndex((b) => buildingById.get(b)!.position[0] > a.x);
@@ -1174,7 +1203,7 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
   };
 
   if (a.floorId !== b.floorId || a.floorId === YARD) {
-    const target = b.floorId === YARD ? 'F3' : (b.floorId.slice(0, 2) as BuildingId);
+    const target = b.floorId === YARD ? dockOf(b.x) : (b.floorId.slice(0, 2) as BuildingId);
     if (a.floorId === YARD && b.floorId === YARD) {
       line.push([a.x, a.z], [b.x, b.z]);
       finish(b);
@@ -1204,7 +1233,7 @@ function buildRoute(a: Place, b: Place, places: PlacementMap | undefined, option
       facing = step > 0 ? 0 : Math.PI;
     }
     if (b.floorId === YARD) {
-      const door = through(doorOf('F3', 'south'));
+      const door = through(doorOf(target, 'south'));
       walk(inside(door, 1));
       line.push([door.x - LANE_HALF, b.z - 2], [b.x, b.z]);
       finish(b);

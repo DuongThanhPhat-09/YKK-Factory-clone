@@ -24,7 +24,7 @@ import {
   STAGES,
   type TransportLive,
   WAREHOUSES,
-} from '@twin/shared';
+} from '../index';
 import { balance } from './balance';
 import type { SimulationEngine } from './engine';
 import { SUBSTEPS } from './fleet';
@@ -32,7 +32,13 @@ import { departmentAt, TRUCK_MIN, TRUCK_PALLETS } from './flow';
 import { type BatchRt, BUCKET_MIN, type Io, TICK_MIN } from './state';
 
 const nameOf = (id: string | null) =>
-  id === 'DOCK' ? 'Shipping dock' : id ? (machineById.get(id)?.name ?? id) : 'Unknown';
+  id === 'DOCK'
+    ? 'Shipping dock'
+    : id === 'RECV'
+      ? 'Receiving dock'
+      : id
+        ? (machineById.get(id)?.name ?? id)
+        : 'Unknown';
 export const isDown = (status: string) =>
   status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE';
 const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
@@ -442,9 +448,26 @@ export function transportsLive(e: SimulationEngine): TransportLive[] {
   });
 }
 
+const NO_STATS: FlowStats = {
+  rawKg: 0,
+  wipBatches: 0,
+  finishedPcs: 0,
+  activeTransfers: 0,
+  processing: 0,
+  waiting: 0,
+  stored: 0,
+  blockedMachines: 0,
+  shortages: 0,
+  throughput: 0,
+  leadTimeMin: null,
+  rejectRate: 0,
+};
+
 export function flowLive(e: SimulationEngine): FlowLive {
   const { f } = e.flow;
-  const deps = dependencies(e);
+  // The visual simulation is not for managing: what only its analyses need is neither worked out nor sent.
+  const show = e.state.show !== undefined;
+  const deps = show ? [] : dependencies(e);
   return {
     batches: Object.values(f.batches)
       .filter((b) => b.status !== 'IN_STORAGE')
@@ -466,9 +489,10 @@ export function flowLive(e: SimulationEngine): FlowLive {
     logistics: e.flow.fleet.logistics(),
     machines: Object.fromEntries(MACHINES.map((m) => [m.id, queueLive(e, m.id)])),
     dependencies: deps,
-    bottlenecks: bottlenecks(e),
-    balance: balance(e, deps),
-    stats: flowStats(e, deps),
+    bottlenecks: show ? [] : bottlenecks(e),
+    balance: show ? [] : balance(e, deps),
+    stats: show ? NO_STATS : flowStats(e, deps),
+    ...(show ? { trucks: e.flow.yard.live() } : {}),
     truck: {
       loaded: f.truck.loaded.length,
       capacity: TRUCK_PALLETS,
@@ -482,7 +506,7 @@ export function flowLive(e: SimulationEngine): FlowLive {
         inMin: Math.max(0, a.at - e.state.t),
       })),
     ),
-    events: f.recent.slice(0, 12),
+    events: show ? [] : f.recent.slice(0, 12),
   };
 }
 

@@ -8,5 +8,7 @@ export * from './flow';
 export * from './vehicles';
 export * from './nav';
 export * from './transport';
+export * from './trucks';
 export * from './motion';
 export * from './doors';
+export * from './storage';

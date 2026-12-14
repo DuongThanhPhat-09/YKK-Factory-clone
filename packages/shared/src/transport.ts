@@ -1,7 +1,8 @@
 /** Conceptual transports between machines. They follow the fictional layout and are not real routes. */
 import type { TransportMode } from './flow';
 import {
-  DOCK,
+  DOCKS,
+  isDock,
   type Place,
   type PlacementMap,
   planRoute,
@@ -15,9 +16,9 @@ import {
 import { machineById } from './plant';
 import { driveMinutes, HANDLING_MIN, VEHICLES, type VehicleType } from './vehicles';
 
-/** Where a vehicle stops to collect from a machine or to deliver to one. DOCK is the shipping dock. */
+/** Where a vehicle stops to collect from a machine or to deliver to one. DOCK and RECV are places in the yard. */
 export function stopPlace(id: string, side: 'in' | 'out', places?: PlacementMap): Place {
-  if (id === 'DOCK') return { floorId: YARD, x: DOCK[0], z: DOCK[2] };
+  if (isDock(id)) return { floorId: YARD, x: DOCKS[id][0], z: DOCKS[id][2] };
   const [x, z] = stopSpot(id, side, places);
   return { floorId: machineById.get(id)!.floorId, x, z };
 }
@@ -27,7 +28,7 @@ export const handover = (id: string, side: 'in' | 'out', places?: PlacementMap):
   standSpot(id, side === 'out' ? 0 : 1, places);
 
 export function transportMode(from: string, to: string): TransportMode {
-  if (to === 'DOCK') return 'DOCK';
+  if (isDock(to) || isDock(from)) return 'DOCK';
   const a = machineById.get(from)!;
   const b = machineById.get(to)!;
   return a.buildingId !== b.buildingId ? 'YARD' : a.floorId !== b.floorId ? 'LIFT' : 'CART';

@@ -1,8 +1,8 @@
 import { BASE_DEMAND, DEPARTMENTS, WAREHOUSES } from '@twin/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { balance } from '../src/engine/balance';
-import { SimulationEngine } from '../src/engine/engine';
-import { dependencies, flowLive } from '../src/engine/flow-view';
+import { balance } from '@twin/shared/engine/balance';
+import { SimulationEngine } from '@twin/shared/engine/engine';
+import { dependencies, flowLive } from '@twin/shared/engine/flow-view';
 
 let warm: SimulationEngine;
 beforeAll(() => {

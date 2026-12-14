@@ -7,8 +7,8 @@ import {
   type ScenarioResult,
   type ScenarioResultSide,
 } from '@twin/shared';
-import { SimulationEngine, SimulationError } from './engine';
-import { BUCKET_MIN, type Counters } from './state';
+import { SimulationEngine, SimulationError } from '@twin/shared/engine/engine';
+import { BUCKET_MIN, type Counters } from '@twin/shared/engine/state';
 
 const SERIES_STEP = 15;
 

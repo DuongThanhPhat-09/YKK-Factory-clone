@@ -1,9 +1,9 @@
 import { useFrame } from '@react-three/fiber';
-import { type FloorDef, PRODUCTS, type ProductRouteDto } from '@twin/shared';
+import { type FloorDef, PRODUCTS } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useResource } from '../../api';
 import { useLive } from '../../store/live';
+import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
 import { visualSpeed } from '../machines/drive';
 import { noRaycast } from '../Parts';
@@ -113,7 +113,7 @@ export function FloorFlow({ floor }: { floor: FloorDef }) {
   const placements = useLive((s) => s.placements);
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
-  const { data } = useResource<ProductRouteDto[]>('/routes');
+  const { data } = useRoutes();
   const links = useMemo(
     () => buildLinks(floor.id, placements).filter((l) => l.path.length > 1 && l.length > 0.2),
     [floor.id, placements],
