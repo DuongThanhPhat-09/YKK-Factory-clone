@@ -152,6 +152,8 @@ describe('the tour', () => {
           tri.setFromAttributeAndIndices(p, i, i + 1, i + 2);
           for (const e of eyes) {
             if (Math.abs(tri.a.x - e[0]) > 4 || Math.abs(tri.a.z - e[2]) > 4) continue;
+            if (tri.closestPointToPoint(eye.set(...e), on).distanceTo(eye) < 1)
+              near.add(`${id} ${e.map((v) => v.toFixed(0)).join(' ')}`);
           }
         }
       }
