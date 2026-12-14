@@ -78,5 +78,6 @@ export function soundsNow(driven: Odometers): Source[] {
     const moved = Math.abs(m.odo - (driven.get(v.id) ?? m.odo)) > 0.02;
     driven.set(v.id, m.odo);
     if (!moved) continue;
+    const here = ground === null ? m.y < 0.2 : Math.abs(m.y - ground) < 1.5 && around(m.x, m.z);
   }
 }
