@@ -40,3 +40,4 @@ export const BONES = [
   'footR',
 ] as const;
 export type BoneName = (typeof BONES)[number];
+const B = Object.fromEntries(BONES.map((n, i) => [n, i])) as Record<BoneName, number>;
