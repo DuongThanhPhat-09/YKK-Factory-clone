@@ -141,6 +141,7 @@ export function SoundStage() {
     due.current = EVERY_S;
     camera.getWorldDirection(look);
     player.current.update({
+      sources: soundsNow(driven.current),
     });
   });
 }
