@@ -89,6 +89,7 @@ describe('sounds', () => {
       expect(top, id).toBeLessThanOrEqual(PEAK + 1e-6);
       // The step over the seam is like any other step.
       let step = 0;
+      for (let i = 1; i < s.length; i++) step = Math.max(step, Math.abs(s[i]! - s[i - 1]!));
     }
   });
 });
