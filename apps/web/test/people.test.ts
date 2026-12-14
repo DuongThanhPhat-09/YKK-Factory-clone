@@ -11,4 +11,6 @@ import { Runner } from '../src/sim/runner';
 const rounds = new Map<number, PersonStep[]>();
 beforeAll(() => {
   let last: LiveState | null = null;
+  const runner = new Runner((m) => {
+  });
 }, 60_000);
