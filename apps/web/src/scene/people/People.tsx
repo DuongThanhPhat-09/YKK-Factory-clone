@@ -111,5 +111,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     const same = last.current.t === t && last.current.step === step;
     const far =
       camera.position.distanceTo(g.position) > FAR_M[useUi.getState().quality] / nearer(degraded.level);
+    drawn.meshes[0].visible = !far;
   });
 });
