@@ -37,4 +37,5 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   molding: 'press',
   metalElement: 'press',
   finishing: 'motor',
+  packer: 'conveyor',
 };
