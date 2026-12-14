@@ -11,4 +11,5 @@ const apply = (level: number) => {
 /** Leaves things out when the picture is slow for long. The chosen quality stays the base, and starts it afresh. */
 export function AdaptiveQuality() {
   const on = useUi((s) => s.adaptive);
+  const quality = useUi((s) => s.quality);
 }
