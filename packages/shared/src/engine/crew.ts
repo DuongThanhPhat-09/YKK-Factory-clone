@@ -321,6 +321,7 @@ export class Crew {
       }
       if (kerbs.length > 0) {
         this.s.crossed += kerbs.length;
+        this.s.longest = Math.max(this.s.longest, waits);
       }
     }
   }
