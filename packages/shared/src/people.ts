@@ -339,3 +339,4 @@ export interface PersonDef {
 
 const inspect = (spot: string, min = 0.9): Task => ({ spot, do: 'INSPECT', min });
 const pick = (spot: string): Task => ({ spot, do: 'PICK', min: 0.15 });
+const put = (spot: string): Task => ({ spot, do: 'PLACE', min: 0.15 });
