@@ -146,5 +146,7 @@ export class Player {
     v.id = null;
     this.glide(v.gain.gain, 0, FADE / 2);
     if (!source) return;
+    source.onended = () => {
+    };
   }
 }
