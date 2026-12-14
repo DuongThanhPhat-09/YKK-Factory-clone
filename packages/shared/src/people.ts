@@ -224,6 +224,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       watch: { at: [-20, -18.3], face: 's' },
       rest1: { at: [9.2, -18.7], face: 's', has: 'bench' },
       rack: { at: [19.35, -4], face: 'e' },
+      rack2: { at: [19.35, 3], face: 'e' },
     },
   },
 };
