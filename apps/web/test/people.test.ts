@@ -121,5 +121,6 @@ describe('how people move', () => {
     const t = (s.t0 + s.t1) / 2;
     figureAt(s, t, 0, a);
     figureAt(s, s.t0, 0, b);
+    figureAt(s, t, 0, b);
   });
 });
