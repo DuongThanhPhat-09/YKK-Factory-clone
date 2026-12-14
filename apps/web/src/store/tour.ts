@@ -18,3 +18,6 @@ export const useTour = create<TourStore>((set) => ({
   resume: () => set((s) => (s.state === 'paused' ? { state: 'running' } : s)),
   end: () => set((s) => (s.state === 'off' ? s : { state: 'off' })),
 }));
+
+/** The dark layer over the picture between two floors. Changed every frame, so not through React. */
+export const shade: { el: HTMLElement | null } = { el: null };
