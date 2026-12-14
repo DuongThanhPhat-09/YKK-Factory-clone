@@ -810,6 +810,7 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
     for (const e of net.edges[i]!)
       if (dist[i]! + e.len < dist[e.to]!) {
         dist[e.to] = dist[i]! + e.len;
+        back[e.to] = { from: i, wide: e.wide };
       }
   }
 }
