@@ -708,6 +708,7 @@ export function walkAreas(floorId: string): Obstacle[] {
       let parts = [r];
       for (const c of w.crossings)
         parts = parts.flatMap((p) => {
+          if (c.x0 >= p.x1 || c.x1 <= p.x0 || c.z0 >= p.z1 || c.z1 <= p.z0) return [p];
         });
     }
 }
