@@ -55,5 +55,6 @@ class Skin {
     normal: [] as number[],
     color: [] as number[],
     aKind: [] as number[],
+    skinIndex: [] as number[],
   };
 }
