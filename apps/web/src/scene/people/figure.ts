@@ -284,6 +284,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     [shell(1.694, 0.128, 0.1, 0.045), shell(1.682, 0.132, 0.1, 0.05), shell(1.676, 0.126, 0.096, 0.046)],
     {
       a0: -1.1,
+      a1: 1.1,
     },
   );
 }
