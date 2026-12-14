@@ -231,5 +231,6 @@ describe('the visual simulation in the browser', () => {
   });
 
   it('the tour is started, paused, resumed and stopped from the toolbar', () => {
+    const tour = () => useTour.getState().state;
   });
 });
