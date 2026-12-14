@@ -275,6 +275,7 @@ describe('the steps of a person', () => {
       expect(steps.length, id).toBeGreaterThan(5);
       for (let i = 1; i < steps.length; i++) {
         const [p, q] = [steps[i - 1]!, steps[i]!];
+        expect(q.t0).toBeCloseTo(p.t1, 6);
       }
     }
   });
