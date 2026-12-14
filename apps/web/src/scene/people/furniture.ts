@@ -41,4 +41,6 @@ function packing(b: Builder): void {
 }
 function bench(b: Builder): void {
   const { width, depth, height } = BENCH;
+  for (const k of range(3))
+    b.body('#a98a5f', [0.12, 0.035, width], [(k - 1) * 0.14, height - 0.018, 0], 0.01, 'fabric');
 }
