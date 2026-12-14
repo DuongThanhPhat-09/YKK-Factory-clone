@@ -215,5 +215,6 @@ describe('the player', () => {
     // On again before it went to rest: it does not go to rest after all.
     p.set(0, true);
     p.set(0.4, true);
+    vi.advanceTimersByTime(3000);
   });
 });
