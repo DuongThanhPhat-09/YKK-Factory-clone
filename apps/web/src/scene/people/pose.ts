@@ -352,3 +352,7 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
   st.hip.y = -0.035 * over;
   st.headPitch = 0.28 * over + 0.06;
 }
+
+/** 0 at both ends of something that takes `all` seconds, 1 in between. */
+const during = (x: number, all: number, edge = 0.7) =>
+  ease(x / Math.min(edge, all / 2)) * ease((all - x) / Math.min(edge, all / 2));
