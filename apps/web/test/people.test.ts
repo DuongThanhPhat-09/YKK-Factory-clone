@@ -181,5 +181,7 @@ describe('figures from a file', () => {
     const root = new THREE.Object3D();
     const player = new AssetPlayer(root, [clip('walk', 1), clip('stand', 4)], asset);
     for (let i = 0; i < 60; i++) player.show('WALKING', i, 0.7, true, 1 / 30);
+    // Half a stride is half of the animation.
+    expect(root.position.x).toBeCloseTo(0.5, 2);
   });
 });
