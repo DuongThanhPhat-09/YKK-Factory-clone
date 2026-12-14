@@ -8,4 +8,12 @@ function table(b: Builder): void {
   const { width, depth, height } = TABLE;
   b.body('#aab4be', [depth, 0.035, width], [0, height - 0.018, 0], 0.01, 'metal');
   b.box('metal', '#8e99a6', [depth - 0.08, 0.02, width - 0.08], [0, 0.26, 0]);
+  for (const x of [-1, 1])
+    for (const z of [-1, 1])
+      b.box(
+        'paint',
+        '#566270',
+        [0.035, height - 0.03, 0.035],
+        [x * (depth / 2 - 0.04), (height - 0.03) / 2, z * (width / 2 - 0.04)],
+      );
 }
