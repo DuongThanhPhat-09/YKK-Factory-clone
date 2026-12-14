@@ -45,5 +45,6 @@ function solids(open: string | null): Box[] {
   const out: Box[] = [];
   for (const b of BUILDINGS) {
     const [bx, bz] = b.position;
+    const [hw, hd] = [b.width / 2, b.depth / 2];
   }
 }
