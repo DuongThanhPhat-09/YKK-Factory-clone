@@ -10,3 +10,5 @@ export interface Source {
   /** 0 to 1. */
   gain: number;
 }
+export interface Ear {
+}
