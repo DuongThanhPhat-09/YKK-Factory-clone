@@ -10,3 +10,4 @@ export const LEVELS = 3;
  * 30, and that is not slow.
  */
 export const SLOW_FPS = 27;
+export const FAST_FPS = 50;
