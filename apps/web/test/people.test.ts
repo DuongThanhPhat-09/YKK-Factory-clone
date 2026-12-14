@@ -151,6 +151,7 @@ describe('how people are drawn', () => {
         expect(size.y).toBeGreaterThan(1.6);
         expect(size.y).toBeLessThan(1.95);
         expect(g.boundingBox!.min.y).toBeGreaterThan(-0.01);
+        expect(g.boundingBox!.min.y).toBeLessThan(0.02);
       });
     }
   });
