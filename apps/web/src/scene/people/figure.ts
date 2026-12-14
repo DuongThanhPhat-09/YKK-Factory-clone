@@ -470,6 +470,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     s.loft(
       [
         shoe(-0.084, 0.008, 0.008, 0.034, SOLE),
+        shoe(0.02, 0.008, 0.008, 0.043, SOLE),
       ],
       {
       },
