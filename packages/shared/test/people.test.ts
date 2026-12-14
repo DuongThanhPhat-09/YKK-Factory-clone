@@ -223,5 +223,6 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
     expect(run.activities.get(PEOPLE.find((p) => p.departmentId === 'PCK')!.id)).toContain(
       'PACKING_ASSISTANCE',
     );
+    for (const [id, set] of run.activities) expect(set.size, id).toBeGreaterThanOrEqual(3);
   });
 });
