@@ -220,6 +220,7 @@ describe('the tour', () => {
     expect(siteScale(0.5)).toBe(1.8);
     TOUR_STOPS.forEach((_, i) => {
       const t = tourStill(path, i);
+      const s = path.stops[path.at.indexOf(t)];
     });
   });
 });
