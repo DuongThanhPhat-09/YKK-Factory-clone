@@ -192,4 +192,6 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
   const copy = useMemo(() => cloneRigged(scene), [scene]);
   const player = useMemo(() => new AssetPlayer(copy, animations, asset), [copy, animations, asset]);
   useEffect(() => () => player.dispose(), [player]);
+  useFrame((_, dt) => {
+  });
 }
