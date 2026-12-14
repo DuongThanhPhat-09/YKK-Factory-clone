@@ -56,4 +56,5 @@ export const BODY = {
   hipZ: 0.09,
   thigh: 0.415,
   shin: 0.42,
+  ankle: 0.09,
 } as const;
