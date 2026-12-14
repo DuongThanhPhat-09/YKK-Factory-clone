@@ -548,5 +548,6 @@ function solve(st: Stance, fig: Figure): void {
   const L = BODY.thigh + BODY.shin - 0.004;
   let top = BODY.pelvis + st.hip.y;
   st.feet.forEach((f, i) => {
+    ankleOf(f, end);
   });
 }
