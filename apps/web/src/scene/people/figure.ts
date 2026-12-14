@@ -121,6 +121,9 @@ class Skin {
       }
       for (let k = 0; k < n; k++) {
         const v = first + 2 * k;
+        // Seen from outside, whichever way it goes.
+        if (down !== lying) this.index.push(v, v + 2, v + 1, v + 1, v + 2, v + 3);
+        else this.index.push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
       }
     }
   }
