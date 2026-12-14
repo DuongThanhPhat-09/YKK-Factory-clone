@@ -114,5 +114,6 @@ describe('sounds', () => {
     });
     const looms = Array.from({ length: 6 }, (_, i) => at(`L${i}`, 'loom', 8 + i * 3));
     expect(pick(looms, ear, new Set()).map((s) => s.id)).toEqual(['L0', 'L1']);
+    const all = SOUNDS.flatMap((s, i) => [at(`${s}1`, s, 5 + i), at(`${s}2`, s, 6 + i)]);
   });
 });
