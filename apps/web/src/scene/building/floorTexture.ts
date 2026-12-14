@@ -56,6 +56,8 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
       trace(path);
     }
   }
+  // Now and then, somebody on foot.
+  c.fillStyle = 'rgba(232,238,242,.5)';
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
