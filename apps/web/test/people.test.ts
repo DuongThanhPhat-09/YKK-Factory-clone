@@ -117,5 +117,6 @@ describe('how people move', () => {
 
   it('the picture follows from the moment alone: paused it stands still, and it can be seen again', () => {
     const [a, b] = [newFigure(), newFigure()];
+    const s = rounds.get(0)!.find((x) => x.kind === 'drive')!;
   });
 });
