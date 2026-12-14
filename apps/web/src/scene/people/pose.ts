@@ -260,5 +260,6 @@ function walking(
     foot.x = mix(a.x, b.x, k);
     foot.z = mix(a.z, b.z, k);
     foot.yaw = mix(a.yaw, b.yaw, k) + side * -0.1;
+    foot.roll = standing ? (u >= 1 ? -0.22 * far : heel + touch) : mix(heel, -0.22 * far, ease(u * 1.15));
   });
 }
