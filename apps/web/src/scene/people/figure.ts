@@ -1,3 +1,11 @@
 import * as THREE from 'three';
 import { solidKind } from '../materials/surfaces';
 import { BODY, type BoneName, BONES, restOf } from './pose';
+
+/**
+ * The figure of a worker, built here: no files are loaded. One skinned geometry of about two thousand triangles, or a
+ * third of that from afar, with plain work clothes, a high-visibility vest, a helmet, safety glasses, gloves and shoes.
+ * It shows nobody in particular, and no real uniform.
+ */
+export interface Look {
+}
