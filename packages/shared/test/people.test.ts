@@ -192,6 +192,7 @@ function watch(hours: number, calm: boolean) {
           const along = Math.abs(dx * Math.cos(h) + dz * Math.sin(h)) - L / 2;
           const beside = Math.abs(-dx * Math.sin(h) + dz * Math.cos(h)) - W / 2;
           const gap = Math.hypot(Math.max(along, 0), Math.max(beside, 0));
+          out.nearest = Math.min(out.nearest, gap);
         }
       }
     }
