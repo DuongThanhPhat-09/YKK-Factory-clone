@@ -179,6 +179,7 @@ function PersonCard({ id }: { id: string }) {
   };
   const [doing, setDoing] = useState(read);
   useEffect(() => {
+    const timer = setInterval(() => setDoing(read()), 250);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read polls what is drawn
   }, [id]);
 }
