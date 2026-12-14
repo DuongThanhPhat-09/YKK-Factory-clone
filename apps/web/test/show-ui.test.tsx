@@ -234,5 +234,6 @@ describe('the visual simulation in the browser', () => {
     const tour = () => useTour.getState().state;
     expect(host.querySelector('[aria-label="Factory tour"][role="group"]')).toBeNull();
     click(button('Factory tour', region('3D view')));
+    expect(tour()).toBe('running');
   });
 });
