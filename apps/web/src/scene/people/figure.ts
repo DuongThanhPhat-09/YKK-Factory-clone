@@ -88,5 +88,7 @@ class Skin {
   ): this {
     const n = Math.max(3, Math.round((this.segments * (a1 - a0)) / (2 * Math.PI)));
     const along = lying ? 0 : 1;
+    const point = (ring: Ring, a: number): number[] => {
+    };
   }
 }
