@@ -29,3 +29,4 @@ beforeAll(() => {
 
 /** A picture in minutes of the simulation, at 60 a second. */
 const FRAME = 1 / 60 / SECONDS;
+const index = (name: (typeof BONES)[number]) => BONES.indexOf(name);
