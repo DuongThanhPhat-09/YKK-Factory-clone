@@ -228,4 +228,5 @@ function walking(
   t: number,
   root: typeof spot,
 ): void {
+  const { ramp, axle } = PERSON_BODY;
 }
