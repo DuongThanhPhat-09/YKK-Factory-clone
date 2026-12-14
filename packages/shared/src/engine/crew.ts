@@ -266,6 +266,7 @@ export class Crew {
         const t1 = times.arrive[marks.length - 1]!;
         const knots: Knot[] = [];
         marks.forEach((m, k) => {
+          const [came, left] = [times.arrive[k]!, times.leave[k]!];
         });
       };
     }
