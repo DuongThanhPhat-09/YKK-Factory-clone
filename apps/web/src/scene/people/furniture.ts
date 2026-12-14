@@ -16,4 +16,5 @@ function table(b: Builder): void {
         [0.035, height - 0.03, 0.035],
         [x * (depth / 2 - 0.04), (height - 0.03) / 2, z * (width / 2 - 0.04)],
       );
+  b.fine(() => b.box('paint', '#2f6db0', [0.26, 0.09, 0.4], [0, 0.315, 0.06]));
 }
