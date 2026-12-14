@@ -469,6 +469,7 @@ export const PEOPLE: readonly PersonDef[] = (
         pick('tableE'),
         put('tableF'),
         inspect('rack2'),
+        idle('wait', 0.3),
       ],
     ],
   ] as const
