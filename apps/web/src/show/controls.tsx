@@ -4,3 +4,6 @@ import { useAudio } from '../store/audio';
 import { useUi } from '../store/ui';
 
 const onOff = (on: boolean) => (on ? 'On' : 'Off');
+
+export function SoundSwitch() {
+}
