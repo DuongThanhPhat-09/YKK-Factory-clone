@@ -83,4 +83,5 @@ const gap = (b: Box, x: number, y: number, z: number) =>
 
 describe('the tour', () => {
   const path = tourPath();
+  const STEP = 1 / 30;
 });
