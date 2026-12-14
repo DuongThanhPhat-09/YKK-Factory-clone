@@ -244,7 +244,7 @@ export class SimulationEngine {
     const dt = this.tickMin;
     const dayBefore = Math.floor(s.t / DAY_MIN);
     s.tick++;
-    s.t = s.tick * dt;
+    s.t += dt;
     if (Math.floor(s.t / DAY_MIN) !== dayBefore) this.startDay();
 
     this.expireModifiers();
