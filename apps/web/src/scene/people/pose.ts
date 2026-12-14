@@ -65,4 +65,5 @@ export const BODY = {
 /** Place of a bone's joint in that upright position. */
 export function restOf(bone: BoneName): [number, number, number] {
   const z = bone.endsWith('L') ? -1 : 1;
+  const b = BODY;
 }
