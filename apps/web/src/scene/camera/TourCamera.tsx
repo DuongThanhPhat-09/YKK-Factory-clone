@@ -87,6 +87,8 @@ export function TourCamera() {
     void controls.setLookAt(...view, false);
     if (shade.el) {
       const dark = cuts ? 0 : tourShade(path, t);
+      // Coming back from the first cut.
+      const back = fresh || reel.t < CUT ? Number(shade.el.style.opacity) - dt / CUT : 0;
     }
     // Before the controls bring the camera to where it was told to be.
   }, -2);
