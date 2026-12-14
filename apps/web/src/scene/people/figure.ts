@@ -305,4 +305,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         { ...head(1.596, 0.0, 0.01, 0.008, look.skin), at: [0.002, 1.596, z * 0.081] },
       ]);
   }
+
+  for (const side of [-1, 1] as const) {
+  }
 }
