@@ -442,3 +442,5 @@ function idling(st: Stance, x: number, all: number, seed: number): void {
 
 /** The seat is this far behind, and this high above the floor. */
 const SEAT = { back: 0.36, height: 0.46 + 0.1 } as const;
+function resting(st: Stance, x: number, all: number): void {
+}
