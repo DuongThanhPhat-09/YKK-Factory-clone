@@ -66,6 +66,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
       for (let s = 2.2; s < len - 1.5; s += 8) {
         c.save();
         c.translate(px(a[0] + ((b[0] - a[0]) * s) / len), pz(a[1] + ((b[1] - a[1]) * s) / len));
+        c.scale(S * 0.42, S * 0.42);
       }
     }
   }
