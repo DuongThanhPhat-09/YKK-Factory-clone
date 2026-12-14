@@ -257,5 +257,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     head(1.625, 0.012, 0.1, 0.08, look.skin),
     head(1.58, 0.016, 0.093, 0.074, look.skin),
     head(1.545, 0.022, 0.079, 0.062, look.skin),
+    head(1.515, 0.03, 0.056, 0.044, look.skin),
   ]);
 }
