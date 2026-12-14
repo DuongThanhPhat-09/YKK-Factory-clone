@@ -252,5 +252,7 @@ function walking(
     const b = u > 0 ? place(to, side) : a;
     const k = ease(u);
     const far = Math.min(1, (to - from) / 0.6);
+    // Behind the body the heel comes up; ahead of it the toes do.
+    const past = (s - from) / g.stride;
   });
 }
