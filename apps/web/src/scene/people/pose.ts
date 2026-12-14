@@ -531,3 +531,6 @@ function bend(
   side.copy(pole).addScaledVector(dir, -pole.dot(dir)).normalize();
   out.copy(from).addScaledVector(dir, a).addScaledVector(side, h);
 }
+/** Ankle above a foot whose ball, or heel, stays on the floor. */
+function ankleOf(f: Foot, out: THREE.Vector3): void {
+}
