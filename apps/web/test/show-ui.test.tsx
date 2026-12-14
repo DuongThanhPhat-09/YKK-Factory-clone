@@ -224,5 +224,6 @@ describe('the visual simulation in the browser', () => {
     }
     // One selection at a time, and Escape puts it away.
     act(() => ui().selectDoor(DOORS[0]!.id));
+    expect(ui().personId).toBeNull();
   });
 });
