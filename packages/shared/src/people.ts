@@ -29,3 +29,5 @@ export const TABLE = { width: 0.7, depth: 0.5, height: 0.86 } as const;
 const REACH = 0.62;
 /** Benches: length, depth, height of the seat, and how far behind somebody in front of it the seat is. */
 export const BENCH = { width: 1.8, depth: 0.42, height: 0.46, behind: 0.36 } as const;
+
+type Facing = 'n' | 's' | 'e' | 'w';
