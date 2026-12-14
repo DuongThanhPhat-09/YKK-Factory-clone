@@ -105,6 +105,7 @@ export default function Scene({ active }: { active: boolean }) {
           {floor && <Interior key={floor.id} floor={floor} />}
           <Goods />
           <Contacts />
+          {walked && <People />}
           <Lifts />
           <Doors />
           <FlowFocus />
