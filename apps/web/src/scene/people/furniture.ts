@@ -104,4 +104,5 @@ export function boxParts(color: string): Part[] {
   // Samples inside: rolls of tape.
   for (const [k, c] of ['#d9d2c4', '#4d79a8', '#b9564c'].entries())
     b.cyl('fabric', c, 0.05, 0.14, [0, -0.02, (k - 1) * 0.11], 'y', 12);
+  return b.build();
 }
