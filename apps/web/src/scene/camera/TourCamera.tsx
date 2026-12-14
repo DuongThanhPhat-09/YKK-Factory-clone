@@ -77,6 +77,7 @@ export function TourCamera() {
       return;
     }
     const t = cuts ? tourStill(path, stop) : reel.t;
+    const open = tourFloor(path, t);
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
