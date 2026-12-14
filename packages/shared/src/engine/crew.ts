@@ -68,4 +68,5 @@ const round = (n: number) => Math.round(n * 1000) / 1000;
 function chance(a: number, b: number): number {
   let h = Math.imul(a * 374761393 + b * 668265263 + 1274126177, 1103515245);
   h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
