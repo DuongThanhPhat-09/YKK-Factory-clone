@@ -668,4 +668,5 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
     o.y = f.y;
     o.down = f.down;
   });
+  return out;
 }
