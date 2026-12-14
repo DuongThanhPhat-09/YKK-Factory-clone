@@ -136,6 +136,11 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       const on = step.kind === 'rest' && step.do === 'PLACE' ? step.spot : step.box!;
       const at = furnitureAt(def.floorId, on)!;
       const [ox, oy, oz] = floorOrigin(def.floorId);
+      b.position.set(
+        ox + at.x,
+        oy + (def.floorId === YARD ? f.y : 0) + TABLE.height + BOX.height / 2,
+        oz + at.z,
+      );
     }
   });
 });
