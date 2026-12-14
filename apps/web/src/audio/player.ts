@@ -5,3 +5,5 @@ import { type SoundId, synth } from './synth';
 const FADE = 0.5;
 /** After this long in silence the sound card is let go. */
 const REST_MS = 1500;
+/** Enough for sounds this dull, and a third of the memory. */
+const RATE = 16_000;
