@@ -131,5 +131,6 @@ function watch(hours: number, calm: boolean) {
   const out = {
     problems: new Set<string>(),
     nearest: Infinity,
+    activities: new Map<string, Set<Activity>>(PEOPLE.map((p) => [p.id, new Set()])),
   };
 }
