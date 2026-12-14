@@ -578,4 +578,5 @@ export interface Furniture {
   spot: string;
   /** Middle, and the direction from it to where people stand. */
   x: number;
+  z: number;
 }
