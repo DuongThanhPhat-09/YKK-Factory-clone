@@ -189,6 +189,8 @@ function PersonCard({ id }: { id: string }) {
       onClose={() => select(null)}
       facts={
         <>
+          <dl className="space-y-1 px-3 pb-2 text-xs">
+          </dl>
         </>
       }
     />
