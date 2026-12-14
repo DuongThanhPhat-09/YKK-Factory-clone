@@ -1,2 +1,5 @@
 import { carry, type Ear, pick, type Source, VOICES } from './mix';
 import { type SoundId, synth } from './synth';
+
+/** Seconds over which a sound comes and goes. */
+const FADE = 0.5;
