@@ -68,4 +68,6 @@ function pallets(b: Builder, x: number, z: number): void {
   }
 }
 function bottles(b: Builder, x: number, z: number): void {
+  for (const k of range(4)) {
+  }
 }
