@@ -23,3 +23,7 @@ export const NEAR_M = 7;
 export const GONE_M = 70;
 /** A sound that is heard already stays until another is this much louder, so that they do not keep changing places. */
 const HOLD = 1.3;
+
+/** Strength left at a distance: falls with it, and reaches nothing. */
+export function carry(distance: number): number {
+}
