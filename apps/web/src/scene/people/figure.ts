@@ -168,3 +168,4 @@ class Skin {
     return g;
   }
 }
+const clampSlope = (k: number) => Math.max(-3, Math.min(3, k));
