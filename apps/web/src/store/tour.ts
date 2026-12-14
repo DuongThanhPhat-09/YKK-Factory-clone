@@ -13,4 +13,5 @@ export interface TourStore {
 export const useTour = create<TourStore>((set) => ({
   state: 'off',
   stop: 0,
+  start: () => set((s) => (s.state === 'off' ? { state: 'running', stop: 0 } : s)),
 }));
