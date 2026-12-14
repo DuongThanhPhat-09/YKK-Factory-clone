@@ -92,3 +92,6 @@ export function restOf(bone: BoneName): [number, number, number] {
       return [0, b.ankle, z * b.hipZ];
   }
 }
+
+/** What people carry about: along their shoulders, height, depth. */
+export const BOX = { width: 0.36, height: 0.22, depth: 0.28 } as const;
