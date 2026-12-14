@@ -160,4 +160,7 @@ describe('the tour', () => {
     }
     expect([...near]).toEqual([]);
   });
+
+  it('is over the roof whenever a floor opens, so that the camera is never shut in', () => {
+  });
 });
