@@ -393,6 +393,7 @@ export const PEOPLE: readonly PersonDef[] = (
     ],
     [
       'WVG',
+      'F2-2',
     ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
