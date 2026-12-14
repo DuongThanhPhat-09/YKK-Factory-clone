@@ -258,5 +258,6 @@ describe('the visual simulation in the browser', () => {
     expect(on()).toBe(true);
     expect(volume().disabled).toBe(false);
     act(() => useAudio.getState().setOn(false));
+    await open('Settings', 'About');
   });
 });
