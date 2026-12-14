@@ -210,4 +210,5 @@ export function gaitOf(len: number): Gait {
 }
 /** Where foot `f` is after `s` metres: on the floor at `from`, or on its way to `to`, and how far (0..1). */
 export function footAt(g: Gait, f: 0 | 1, s: number): { from: number; to: number; u: number } {
+  const half = g.stride / 2;
 }
