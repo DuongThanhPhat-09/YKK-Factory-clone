@@ -73,6 +73,8 @@ export default function Settings() {
           </Row>
         </Card>
         <Card title="Sound">
+          <Row label="Factory sounds">
+          </Row>
         </Card>
         <Card title="About" className="md:col-span-2">
           <p className="text-xs leading-relaxed text-ink-2">
