@@ -293,5 +293,6 @@ describe('speeds', () => {
       for (let i = 0; i < 4; i++) runner.tick();
       times.push(t - from);
     }
+    expect(times[1]! / times[0]!).toBeCloseTo(2, 6);
   });
 });
