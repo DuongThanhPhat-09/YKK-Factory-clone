@@ -29,4 +29,5 @@ export interface Scene {
  * sound that was asked for. Silence costs nothing: the audio clock is stopped while paused.
  */
 export class Player {
+  private readonly ctx: AudioContext;
 }
