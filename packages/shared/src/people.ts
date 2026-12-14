@@ -42,4 +42,6 @@ export interface Spot2 {
 }
 
 export interface Walks {
+  /** Lines people walk along. Where one begins or ends on another, they are connected. */
+  paths: Point2[][];
 }
