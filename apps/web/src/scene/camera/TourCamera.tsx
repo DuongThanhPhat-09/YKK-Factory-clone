@@ -38,5 +38,7 @@ export function TourCamera() {
     const off = useUi.subscribe((s, was) => {
       if (s.cameraTick !== was.cameraTick) end();
     });
+    return () => {
+    };
   }, [controls, on]);
 }
