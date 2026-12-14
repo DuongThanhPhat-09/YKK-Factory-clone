@@ -955,4 +955,9 @@ export function activityAt(step: PersonStep, t: number): { activity: Activity; n
   if (step.kind === 'rest') return { activity: ACTIVITY[step.do], note: null };
   const activity = step.box === null ? 'MATERIAL_HANDLING' : 'WALKING';
   const d = PERSON_BODY.ramp;
+  const still =
+    step.kind === 'drive' &&
+    t > step.t0 + d &&
+    t < step.t1 - d &&
+    distanceAt(step.knots, t + d) - distanceAt(step.knots, t - d) < 1e-3;
 }
