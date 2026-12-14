@@ -122,4 +122,5 @@ export interface Figure {
 export const newFigure = (): Figure => ({
   x: 0,
   y: 0,
+  z: 0,
 });
