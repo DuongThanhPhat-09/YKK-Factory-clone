@@ -185,3 +185,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     </>
   );
 });
+
+/** A figure from a file (see asset.ts). */
+function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
+}
