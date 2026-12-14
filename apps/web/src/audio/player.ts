@@ -77,5 +77,6 @@ export class Player {
       this.buffers.set(id, buffer);
     }
     const node = this.ctx.createBufferSource();
+    node.buffer = buffer;
   }
 }
