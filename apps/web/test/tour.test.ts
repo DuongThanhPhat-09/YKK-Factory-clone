@@ -64,6 +64,7 @@ function solids(open: string | null): Box[] {
         x0: r.x0 + bx,
         x1: r.x1 + bx,
         z0: r.z0 + bz,
+        z1: r.z1 + bz,
       });
     }
   }
