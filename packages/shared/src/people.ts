@@ -804,5 +804,6 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
   dist[a] = 0;
   while (open.size > 0) {
     let i = -1;
+    for (const k of open) if (i < 0 || dist[k]! < dist[i]!) i = k;
   }
 }
