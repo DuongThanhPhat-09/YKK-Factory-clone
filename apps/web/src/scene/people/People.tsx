@@ -102,5 +102,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   useFrame(({ camera, clock }) => {
     const g = root.current;
     const now = personNow(i);
+    if (!g) return;
   });
 });
