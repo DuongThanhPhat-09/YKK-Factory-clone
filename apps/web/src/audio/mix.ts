@@ -15,3 +15,6 @@ export interface Ear {
   y: number;
   z: number;
 }
+
+/** Sounds heard at the same time. The browser mixes them all on the processor. */
+export const VOICES = 8;
