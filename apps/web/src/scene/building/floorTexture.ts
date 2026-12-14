@@ -119,6 +119,7 @@ function paintLight(
     for (let k = 0; k < 4; k++) {
       const [x, y] = [px(-w / 2 + 0.4 + (i + 0.5) * step), pz(-d / 2 + ((k + 0.5) * d) / 4)];
       const R = 4.4 * S;
+      const g = c.createRadialGradient(x, y, 0, x, y, R);
     }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
