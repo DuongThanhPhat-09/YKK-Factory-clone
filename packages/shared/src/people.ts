@@ -937,3 +937,5 @@ const ACTIVITY: Record<Doing, Activity> = {
   IDLE: 'IDLE',
   REST: 'REST',
 };
+export const ACTIVITY_NAME: Record<Activity, string> = {
+};
