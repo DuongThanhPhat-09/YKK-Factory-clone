@@ -96,5 +96,6 @@ export class Player {
     this.playing = playing;
     const heard = playing && volume > 0;
     if (this.resting) clearTimeout(this.resting);
+    this.resting = null;
   }
 }
