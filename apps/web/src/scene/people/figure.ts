@@ -17,3 +17,4 @@ export interface Look {
 }
 const SKIN = ['#c98f67', '#b87c55', '#d8a57f', '#a96f4b'];
 const HAIR = ['#1a1512', '#241a14', '#2c2420'];
+const SHIRT = ['#46566a', '#525a63', '#3f5a5f'];
