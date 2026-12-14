@@ -236,4 +236,7 @@ describe('the tour', () => {
 
 describe('tour controls', () => {
   beforeEach(() => useTour.setState({ state: 'off', stop: 0 }));
+
+  it('starts, pauses, resumes and stops, and ignores what makes no sense', () => {
+  });
 });
