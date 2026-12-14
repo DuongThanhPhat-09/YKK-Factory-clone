@@ -248,5 +248,6 @@ function walking(
     const side = f === 0 ? -1 : 1;
     const { from, to, u } = footAt(g, f, s);
     const foot = st.feet[f];
+    const a = place(from, side);
   });
 }
