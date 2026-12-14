@@ -59,4 +59,5 @@ export const BODY = {
   ankle: 0.09,
   /** From the ankle to the ball of the foot, and to the heel. */
   ball: 0.13,
+  heel: 0.06,
 } as const;
