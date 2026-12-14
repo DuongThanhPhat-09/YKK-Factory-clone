@@ -151,6 +151,7 @@ function fakeAudio() {
     listener: {
       positionX: param(),
       positionY: param(),
+      positionZ: param(),
     },
   };
 }
