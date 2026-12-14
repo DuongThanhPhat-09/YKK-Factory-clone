@@ -199,4 +199,5 @@ const at = newSpot();
 // ------------------------------------------------------------------ walking
 
 interface Gait {
+  len: number;
 }
