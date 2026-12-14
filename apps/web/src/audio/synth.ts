@@ -230,5 +230,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     for (let i = 0; i < n; i++) out[i]! *= 1 - depth * (0.5 + 0.5 * Math.cos((TAU * times * i) / n));
   }
   for (const [at, ring, hz, gain, rough] of layer.hits ?? []) {
+    const from = Math.round(at * n);
   }
 }
