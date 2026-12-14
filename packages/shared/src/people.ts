@@ -579,4 +579,5 @@ export interface Furniture {
   /** Middle, and the direction from it to where people stand. */
   x: number;
   z: number;
+  heading: number;
 }
