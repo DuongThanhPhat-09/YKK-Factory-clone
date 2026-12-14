@@ -153,5 +153,6 @@ export class Crew {
 
   /** Notes in the timetable where everybody is going to be. */
   holdAll(): void {
+    for (const p of this.s.people) this.hold(p);
   }
 }
