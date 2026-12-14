@@ -131,6 +131,7 @@ describe('how people move', () => {
     for (const [i, steps] of rounds)
       for (const s of steps) {
         if (s.kind !== 'rest' || (s.do !== 'PICK' && s.do !== 'PLACE')) continue;
+        picked++;
       }
   });
 });
