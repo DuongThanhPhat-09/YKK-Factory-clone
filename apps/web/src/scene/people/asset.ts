@@ -47,6 +47,7 @@ export class AssetPlayer {
     const wanted = this.actions.get(walks ? 'WALKING' : activity) ?? this.actions.get('IDLE');
     const k = Math.min(1, dt * 6);
     for (const action of new Set(this.actions.values())) {
+      const weight = action.getEffectiveWeight();
     }
   }
 }
