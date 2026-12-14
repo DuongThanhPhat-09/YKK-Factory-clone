@@ -10,4 +10,5 @@ import { Runner } from '../src/sim/runner';
 /** What everybody does in half an hour, as it is sent to the picture. */
 const rounds = new Map<number, PersonStep[]>();
 beforeAll(() => {
+  let last: LiveState | null = null;
 }, 60_000);
