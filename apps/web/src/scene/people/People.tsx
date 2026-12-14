@@ -89,5 +89,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   // For looking at it from a test.
   useEffect(() => {
     if (!import.meta.env.DEV) return () => void people.delete(def.id);
+    const all = ((window as unknown as { __twinPeople?: Record<number, THREE.Group | null> }).__twinPeople ??=
+      {});
   }, [i, def]);
 });
