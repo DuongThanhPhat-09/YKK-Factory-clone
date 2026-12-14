@@ -142,5 +142,6 @@ function fakeAudio() {
       positionZ: param(),
       ...more,
     };
+    return n;
   };
 }
