@@ -173,6 +173,7 @@ export function Contacts() {
     for (const v of playback.shown?.vehicles ?? []) {
       const m = motions.get(v.id);
       const [l, w] = VEHICLES[v.type].size;
+      if (m) put(m.x, m.y, m.z, m.heading, l + 0.5, w + 0.45);
     }
   });
 }
