@@ -53,5 +53,6 @@ describe('how people move', () => {
           was = f.feet.map((q) => ({ x: q.x, z: q.z, down: q.down }));
         }
       }
+    expect(seen).toBeGreaterThan(5000);
   });
 });
