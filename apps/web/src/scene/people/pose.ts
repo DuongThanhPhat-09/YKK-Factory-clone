@@ -208,3 +208,6 @@ export function gaitOf(len: number): Gait {
   const n = Math.max(1, Math.round(len / (STRIDE / 2)));
   return { len, n, stride: (2 * len) / n };
 }
+/** Where foot `f` is after `s` metres: on the floor at `from`, or on its way to `to`, and how far (0..1). */
+export function footAt(g: Gait, f: 0 | 1, s: number): { from: number; to: number; u: number } {
+}
