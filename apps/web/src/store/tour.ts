@@ -5,4 +5,5 @@ export interface TourStore {
   state: 'off' | 'running' | 'paused';
   stop: number;
   start: () => void;
+  pause: () => void;
 }
