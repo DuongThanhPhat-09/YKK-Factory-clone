@@ -6,3 +6,4 @@ import { simRunning } from '../../store/live';
 import { useUi } from '../../store/ui';
 import { motions, playback } from '../flow/FlowGoods';
 import { Builder, range } from '../kit';
+import { inOneDraw } from '../materials/solid';
