@@ -39,5 +39,6 @@ describe('graphics that adjust themselves', () => {
 
   it('comes back when there is time to spare, and tries less often if that does not last', () => {
     const a = new Adaptive();
+    draw(a, 9, 20);
   });
 });
