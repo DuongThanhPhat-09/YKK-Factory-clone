@@ -679,4 +679,5 @@ export function crossingStripes(floorId: string): Rect[] {
     }
   // Where a path turns on a crossing, the way across it is marked first and the other goes round it.
   const out: Rect[] = [];
+  const touch = (p: Rect, q: Rect) => p.x0 < q.x1 && q.x0 < p.x1 && p.z0 < q.z1 && q.z0 < p.z1;
 }
