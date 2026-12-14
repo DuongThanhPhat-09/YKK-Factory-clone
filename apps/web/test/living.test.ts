@@ -161,5 +161,6 @@ function fakeAudio() {
       gains.push(g);
       return g;
     },
+    createPanner: () => node({ panningModel: '', rolloffFactor: 1 }),
   };
 }
