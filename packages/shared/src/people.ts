@@ -40,3 +40,6 @@ export interface Spot2 {
   /** What is there: a small table, a packing table or a bench. They are drawn, and solid. */
   has?: 'table' | 'packing' | 'bench';
 }
+
+export interface Walks {
+}
