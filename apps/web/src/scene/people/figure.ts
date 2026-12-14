@@ -209,6 +209,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     [
       vest(1.446, 0.088, 0.128, look.vest),
       vest(1.415, 0.107, 0.16, look.vest),
+      vest(1.35, 0.126, 0.172, look.vest),
     ],
     { caps: false },
   );
