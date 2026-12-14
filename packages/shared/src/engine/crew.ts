@@ -262,6 +262,7 @@ export class Crew {
       });
       const table = this.fleet.timetable;
       const plan = (times: { arrive: number[]; leave: number[] }): PersonStep[] => {
+        const t0 = times.leave[0]!;
       };
     }
   }
