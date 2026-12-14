@@ -69,8 +69,6 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
           ];
     for (const [x0, x1] of spans) b.box('paint', color, [x1 - x0, hh, t], [(x0 + x1) / 2, y, z]);
   };
-  const bays = Math.max(3, Math.round(len / 8));
-  const step = (len - 0.8) / bays;
   // kick wall with a capping rail and a crash barrier
   run('#8d969d', 0.575, 0.07, 1.15, 0.14);
   run('#a5adb3', 1.18, 0.1, 0.06, 0.2);
