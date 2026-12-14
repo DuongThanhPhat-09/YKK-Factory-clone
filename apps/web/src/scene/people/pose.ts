@@ -562,5 +562,6 @@ function solve(st: Stance, fig: Figure): void {
       .set(0, 0, s * BODY.hipZ)
       .applyQuaternion(q[B.pelvis]!)
       .add(p[B.pelvis]!);
+    end.copy(p[B.footL + i]!);
   });
 }
