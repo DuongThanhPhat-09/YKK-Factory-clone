@@ -203,4 +203,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     body(0.86, -0.004, 0.1, 0.15, look.trousers, 0),
     body(0.83, -0.002, 0.06, 0.1, look.trousers, 0),
   ]);
+  // Vest, a little looser than the shirt, with two reflective bands.
+  const vest = (y: number, rx: number, rz: number, color: string, k = 1) => body(y, 0.002, rx, rz, color, k);
 }
