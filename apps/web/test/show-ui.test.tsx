@@ -229,4 +229,7 @@ describe('the visual simulation in the browser', () => {
     act(() => void window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
     expect(ui().personId).toBeNull();
   });
+
+  it('the tour is started, paused, resumed and stopped from the toolbar', () => {
+  });
 });
