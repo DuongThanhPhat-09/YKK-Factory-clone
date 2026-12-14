@@ -150,4 +150,8 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     e.stopPropagation();
     useUi.getState().selectPerson(def.id);
   };
+  return (
+    <>
+    </>
+  );
 });
