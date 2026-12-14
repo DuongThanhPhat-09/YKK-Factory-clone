@@ -356,3 +356,5 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
 /** 0 at both ends of something that takes `all` seconds, 1 in between. */
 const during = (x: number, all: number, edge = 0.7) =>
   ease(x / Math.min(edge, all / 2)) * ease((all - x) / Math.min(edge, all / 2));
+
+const GESTURE_S = 4.4;
