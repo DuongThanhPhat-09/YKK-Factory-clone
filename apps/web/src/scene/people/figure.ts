@@ -451,6 +451,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       at: [x, y, zl + side * 0.004],
       r: [ry, rz],
       color,
+      bones: [[of('foot'), 1]],
     });
   }
 }
