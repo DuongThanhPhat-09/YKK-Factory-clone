@@ -222,5 +222,7 @@ describe('the visual simulation in the browser', () => {
       expect(card.textContent).toContain('Fictional');
       expect(buttons(card).map(nameOf)).toEqual(['Close']);
     }
+    // One selection at a time, and Escape puts it away.
+    act(() => ui().selectDoor(DOORS[0]!.id));
   });
 });
