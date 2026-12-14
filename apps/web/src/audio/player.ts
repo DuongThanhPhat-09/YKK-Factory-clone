@@ -52,6 +52,7 @@ export class Player {
       const gain = ctx.createGain();
       gain.gain.value = 0;
       const panner = ctx.createPanner();
+      panner.panningModel = 'equalpower';
     }
   }
 }
