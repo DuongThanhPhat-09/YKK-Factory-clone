@@ -27,3 +27,7 @@ export function VolumeSlider() {
     />
   );
 }
+
+/** Says what it is doing, since the picture changes by itself. */
+export function AdaptiveSwitch() {
+}
