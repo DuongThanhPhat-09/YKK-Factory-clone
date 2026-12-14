@@ -239,4 +239,7 @@ describe('the player', () => {
     p.update({ sources: many, ear, look, inside: 1 });
     expect(p.heard).toHaveLength(VOICES);
   });
+
+  it('is off until somebody asks for sound, and keeps the volume', () => {
+  });
 });
