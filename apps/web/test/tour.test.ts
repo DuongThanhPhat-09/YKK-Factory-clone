@@ -18,4 +18,5 @@ import { useTour } from '../src/store/tour';
 import { useUi } from '../src/store/ui';
 
 interface Box {
+  name: string;
 }
