@@ -76,5 +76,6 @@ describe('where they walk', () => {
   );
 
   it('from place to place without touching a machine, a rack or a wall', () => {
+    const near: string[] = [];
   });
 });
