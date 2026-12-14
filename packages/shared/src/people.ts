@@ -816,5 +816,6 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
   if (dist[b] === Infinity) throw new Error(`No way from ${from} to ${to} on ${floorId}`);
   const out: Leg[] = [];
   for (let i = b; ; i = back[i]!.from) {
+    out.unshift({ p: net.nodes[i]!, wide: back[i]?.wide ?? false });
   }
 }
