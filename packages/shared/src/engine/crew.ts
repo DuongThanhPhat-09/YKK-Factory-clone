@@ -75,5 +75,6 @@ export const newCrew = (): CrewRt => ({
   people: PEOPLE.map((def, i): PersonRt => {
     // Not all of them begin at the same point of their rounds, but none of them in the middle of carrying something.
     const n = def.round.length;
+    let k = Math.floor(chance(i, 7) * n);
   }),
 });
