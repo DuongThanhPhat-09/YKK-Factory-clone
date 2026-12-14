@@ -265,6 +265,7 @@ describe('what is heard in the factory', () => {
     for (let i = 0; i < 60; i++) {
       runner.tick();
       for (const s of soundsNow(driven)) {
+        heard.add(s.id);
       }
     }
   });
