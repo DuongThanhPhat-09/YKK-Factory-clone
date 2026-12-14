@@ -757,4 +757,6 @@ function netOf(floorId: string): Net {
   const cut = (wide: boolean) => (p: Point2[]) =>
     p.slice(1).map((b, i): [Point2, Point2, boolean] => [p[i]!, b, wide]);
   const stretches = [...w.paths.flatMap(cut(true)), ...(w.narrow ?? []).flatMap(cut(false))];
+  const feet = Object.entries(w.spots).map(([id, s]) => {
+  });
 }
