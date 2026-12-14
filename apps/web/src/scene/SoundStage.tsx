@@ -136,5 +136,6 @@ export function SoundStage() {
   );
 
   useFrame(({ camera }, dt) => {
+    due.current -= dt;
   });
 }
