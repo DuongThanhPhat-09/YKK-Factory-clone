@@ -630,4 +630,6 @@ export function crossingKerbs(
 ): { x: number; z: number; alongX: boolean; half: number; crossing: number }[] {
   const w = WALKS[floorId];
   if (!w) return [];
+  const lines = [
+  ];
 }
