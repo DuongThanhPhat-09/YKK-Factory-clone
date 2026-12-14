@@ -138,5 +138,6 @@ export function tourPath(aspect = 1.6): TourPath {
   for (const k of KEYS) at.push((t += k.s));
   const views = KEYS.map((k) => place(k, aspect));
   return {
+    at,
   };
 }
