@@ -602,6 +602,8 @@ function solve(st: Stance, fig: Figure): void {
       pole.set(a.x, a.y, a.z).sub(shoulder).normalize();
       tmp.set(a.x - pole.x * BODY.palm, a.y - pole.y * BODY.palm * 0.5, a.z - pole.z * BODY.palm);
       end.lerp(tmp, a.reach);
+      // Elbows point down and out.
+      pole.set(-0.45, -0.8, s * 0.45);
     }
   });
 }
