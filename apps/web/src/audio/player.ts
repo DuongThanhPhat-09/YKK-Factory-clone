@@ -50,6 +50,7 @@ export class Player {
     this.master.connect(limit).connect(ctx.destination);
     for (let i = 0; i < VOICES; i++) {
       const gain = ctx.createGain();
+      gain.gain.value = 0;
     }
   }
 }
