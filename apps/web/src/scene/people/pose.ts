@@ -66,4 +66,20 @@ export const BODY = {
 export function restOf(bone: BoneName): [number, number, number] {
   const z = bone.endsWith('L') ? -1 : 1;
   const b = BODY;
+  switch (bone) {
+    case 'pelvis':
+    case 'chest':
+    case 'head':
+    case 'upperArmL':
+    case 'upperArmR':
+    case 'foreArmL':
+    case 'foreArmR':
+    case 'handL':
+    case 'handR':
+    case 'thighL':
+    case 'thighR':
+    case 'shinL':
+    case 'shinR':
+    default:
+  }
 }
