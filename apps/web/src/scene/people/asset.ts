@@ -34,6 +34,7 @@ export class AssetPlayer {
     for (const [activity, name] of Object.entries(asset.clips) as [Activity, string][]) {
       const clip = clips.find((c) => c.name === name);
       if (!clip) throw new Error(`No animation "${name}" in ${asset.url}`);
+      const action = this.mixer.clipAction(clip);
     }
   }
 }
