@@ -289,4 +289,6 @@ function walking(
   st.arms[0].swing = 0.04 - 0.44 * left * k;
   st.arms[1].swing = 0.04 + 0.44 * left * k;
   for (const a of st.arms) a.bend = 0.2 + (0.22 + Math.max(0, a.swing) * 0.6) * k;
+  // Looks left and right before crossing.
+  if (pace < 0.05 && waits > 0.9) st.headYaw = 0.7 * Math.sin(t * SECONDS * 1.3);
 }
