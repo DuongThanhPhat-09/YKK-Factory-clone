@@ -181,3 +181,5 @@ export function tourFloor(p: TourPath, t: number): string | null {
   for (const o of p.opens) if (o.t <= t) floorId = o.floorId;
   return floorId;
 }
+
+const DIP = 0.45;
