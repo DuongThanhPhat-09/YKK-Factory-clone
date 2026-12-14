@@ -25,3 +25,4 @@ import {
   walkRoute,
   wrapAngle,
 } from '../index';
+import type { Fleet } from './fleet';
