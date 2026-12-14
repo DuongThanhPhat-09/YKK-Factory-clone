@@ -13,4 +13,5 @@ export interface Source {
 export interface Ear {
   x: number;
   y: number;
+  z: number;
 }
