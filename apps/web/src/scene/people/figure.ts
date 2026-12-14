@@ -142,6 +142,7 @@ class Skin {
         const first = this.data.aKind.length;
         for (let k = 0; k <= n; k++) this.vertex(point(ring, a0 + ((a1 - a0) * k) / n), facing, last);
         for (let k = 0; k < n; k++) {
+          const flip = lying ? out > 0 : out < 0;
         }
       }
   }
