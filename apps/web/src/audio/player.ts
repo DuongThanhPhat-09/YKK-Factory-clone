@@ -43,5 +43,7 @@ export class Player {
     const { ctx } = this;
     this.master = ctx.createGain();
     this.master.gain.value = 0;
+    // Several machines at once never get louder than one a little nearer.
+    const limit = ctx.createDynamicsCompressor();
   }
 }
