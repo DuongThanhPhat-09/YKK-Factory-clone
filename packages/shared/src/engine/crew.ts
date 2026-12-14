@@ -134,4 +134,5 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
     const kerb = !m.crossing && at(Math.min(len, (k + 1) * fine)).crossing;
     if (m.s - last.s >= MARK - 1e-9 || kerb) out.push((last = m));
   }
+  out.push({ ...at(len), crossing: false });
 }
