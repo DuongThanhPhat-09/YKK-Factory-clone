@@ -123,6 +123,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     people.set(def.id, { floorId: def.floorId, x: f.x, y: f.y, z: f.z, heading: f.heading });
     drawn.bones.forEach((b, k) => {
       b.position.copy(f.position[k]!);
+      b.quaternion.copy(f.rotation[k]!);
     });
   });
 });
