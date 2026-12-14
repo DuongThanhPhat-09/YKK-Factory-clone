@@ -197,6 +197,7 @@ function overheadParts(
     0,
   ]);
   for (const [x, y, z] of fans) {
+    s.cyl('paint', '#59636f', 0.04, 1.25, [x, y + 0.65, z], 'y', 10);
   }
 }
 
