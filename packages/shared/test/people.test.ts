@@ -68,4 +68,8 @@ describe('who works here', () => {
 });
 
 describe('where they walk', () => {
+  const ways = PEOPLE.flatMap((p) =>
+    p.round.flatMap((t, i) => {
+    }),
+  );
 });
