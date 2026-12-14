@@ -471,3 +471,4 @@ const [hip, knee, end, dir, pole, side, down, tmp, ax, ay, az] = Array.from({ le
   THREE.Vector3,
 ];
 const basis = new THREE.Matrix4();
+const [qa, qb] = [new THREE.Quaternion(), new THREE.Quaternion()];
