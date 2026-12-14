@@ -38,6 +38,7 @@ Good places to start:
 
 **Sound** is off until you switch it on, in the toolbar or in Settings. It is calculated in the browser: there are no sound files.
 
+
 ## How the visual simulation works
 
 ```
