@@ -149,5 +149,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
     layer: { hum: [[74, 0.14]], hiss: [[200, 1100, 0.18]], hits: beats(17, [0.04, 240, 0.16, 0.5]) },
   },
   vehicle: {
+    seconds: 4,
   },
 };
