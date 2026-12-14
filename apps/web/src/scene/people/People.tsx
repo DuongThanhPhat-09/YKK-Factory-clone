@@ -79,6 +79,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   }, [i]);
   useEffect(
     () => () => {
+      drawn.meshes.forEach((m) => m.geometry.dispose());
     },
     [drawn],
   );
