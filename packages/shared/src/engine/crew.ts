@@ -58,3 +58,6 @@ const LATER_MIN = [0, 0.15, 0.3, 0.5, 0.8, 1.2];
 const RETRY_MIN = 0.5;
 /** Air in front of somebody who waits at the kerb. */
 const KERB = 0.35;
+
+/** A floor with nobody else on it. */
+const nobody = new Timetable();
