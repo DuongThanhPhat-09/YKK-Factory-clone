@@ -768,4 +768,6 @@ function netOf(floorId: string): Net {
     net.edges[b]!.push({ to: a, len, wide });
   };
   const points = [...stretches.flatMap(([a, b]) => [a, b]), ...feet.map((f) => f.foot)];
+  for (const [a, b, wide] of stretches) {
+  }
 }
