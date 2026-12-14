@@ -21,3 +21,4 @@ export const WALK_SPEED = 20;
 export const KEEP_RIGHT = 0.31;
 /** Width of a painted walkway. */
 export const WALKWAY = 1.3;
+export const NARROW = 0.84;
