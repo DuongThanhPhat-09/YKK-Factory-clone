@@ -535,4 +535,5 @@ function bend(
 function ankleOf(f: Foot, out: THREE.Vector3): void {
   const r = f.roll;
   const { ball, heel, ankle } = BODY;
+  const [c, s] = [Math.cos(r), Math.sin(r)];
 }
