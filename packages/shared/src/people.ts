@@ -320,3 +320,8 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     },
   },
 };
+
+// ------------------------------------------------------------------ who there is
+
+export interface Task {
+}
