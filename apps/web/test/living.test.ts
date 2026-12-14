@@ -31,5 +31,6 @@ describe('graphics that adjust themselves', () => {
   });
 
   it('lasting slowness leaves out a little more each time, down to a limit', () => {
+    const a = new Adaptive();
   });
 });
