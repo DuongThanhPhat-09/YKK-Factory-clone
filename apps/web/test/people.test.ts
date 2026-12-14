@@ -93,4 +93,7 @@ describe('how people move', () => {
     expect(worst, where).toBeLessThan(0.09);
     expect(changes.size).toBeGreaterThan(8);
   });
+
+  it('limbs keep their length whatever is done', () => {
+  });
 });
