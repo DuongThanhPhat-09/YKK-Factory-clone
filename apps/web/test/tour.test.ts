@@ -235,4 +235,5 @@ describe('the tour', () => {
 });
 
 describe('tour controls', () => {
+  beforeEach(() => useTour.setState({ state: 'off', stop: 0 }));
 });
