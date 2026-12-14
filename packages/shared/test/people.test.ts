@@ -79,6 +79,7 @@ describe('where they walk', () => {
     const near: string[] = [];
     for (const { p, from, to } of ways) {
       const path = walkRoute(p.floorId, from, to);
+      const [ox, oy, oz] = floorOrigin(p.floorId);
     }
   });
 });
