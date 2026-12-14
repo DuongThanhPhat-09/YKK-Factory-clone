@@ -68,4 +68,7 @@ export class Adaptive {
     this.patience = FAST_WINDOWS;
     this.raised = Infinity;
   }
+
+  private change(by: 1 | -1): boolean {
+  }
 }
