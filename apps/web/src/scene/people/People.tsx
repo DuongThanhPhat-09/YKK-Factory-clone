@@ -128,6 +128,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     const b = box.current;
     if (!b) return;
     if (f.held) {
+      const [c, s] = [Math.cos(f.heading), Math.sin(f.heading)];
     } else {
     }
   });
