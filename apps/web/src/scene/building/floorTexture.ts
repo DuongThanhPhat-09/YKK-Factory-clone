@@ -1,4 +1,5 @@
 import {
+  crossingStripes,
   departmentsOnFloor,
   type FloorDef,
   MACHINES,
