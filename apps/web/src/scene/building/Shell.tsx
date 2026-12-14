@@ -343,6 +343,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
           rotation={[0, a, 0]}
         >
           <Parts parts={res.walls[i]!} shadows={false} />
+          <Fans at={res.fans[i]!} />
         </group>
       ))}
       <group ref={overhead} visible={false}>
