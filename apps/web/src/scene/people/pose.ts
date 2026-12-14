@@ -147,4 +147,5 @@ interface Foot {
   x: number;
   y: number;
   z: number;
+  yaw: number;
 }
