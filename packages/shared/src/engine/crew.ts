@@ -335,6 +335,7 @@ export class Crew {
     const { from, to } = this.fleet.window;
     return this.s.people.map((p) => {
       const def = personById.get(p.id)!;
+      const step = personStepAt(p.steps, to)!;
     });
   }
 }
