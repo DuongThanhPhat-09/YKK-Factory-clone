@@ -238,4 +238,6 @@ function walking(
   const [c, sn] = [Math.cos(root.heading), Math.sin(root.heading)];
   // Somebody who has to wait on the way puts their feet side by side.
   const waits = ease(Math.min(s, g.len - s) / 0.5);
+  const place = (d: number, side: number) => {
+  };
 }
