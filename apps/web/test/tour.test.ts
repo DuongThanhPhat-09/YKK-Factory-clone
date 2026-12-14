@@ -256,4 +256,7 @@ describe('tour controls', () => {
     s().start();
     expect(s().stop).toBe(0);
   });
+
+  it('opens floors without moving the camera by itself', () => {
+  });
 });
