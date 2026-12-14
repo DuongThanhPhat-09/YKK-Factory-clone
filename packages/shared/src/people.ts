@@ -316,6 +316,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       recv: { at: [recvX - 3, recvZ - 1.6], face: 'e' },
       recvT: { at: [recvX - 5, recvZ - 2.7], face: 'n', has: 'table' },
       recvU: { at: [recvX - 8, recvZ - 2.2], face: 'w', has: 'table' },
+      recvR: { at: [recvX - 6.6, recvZ - 3], face: 's', has: 'bench' },
     },
   },
 };
