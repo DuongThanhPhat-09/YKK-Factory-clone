@@ -195,5 +195,6 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
   useFrame((_, dt) => {
     const now = personNow(i);
     if (!now) return;
+    const { step, t } = now;
   });
 }
