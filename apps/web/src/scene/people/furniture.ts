@@ -86,4 +86,5 @@ export function furnitureParts(floorId: string): Part[] {
   const b = new Builder(true);
   for (const f of FURNITURE) if (f.floorId === floorId) b.placed([f.x, 0, f.z], -f.heading, DRAW[f.kind]);
   for (const { kind, x, z } of STORES[floorId] ?? []) STORE[kind](b, x, z);
+  return b.build();
 }
