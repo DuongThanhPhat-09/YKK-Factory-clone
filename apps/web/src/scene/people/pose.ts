@@ -246,5 +246,6 @@ function walking(
   };
   ([0, 1] as const).forEach((f) => {
     const side = f === 0 ? -1 : 1;
+    const { from, to, u } = footAt(g, f, s);
   });
 }
