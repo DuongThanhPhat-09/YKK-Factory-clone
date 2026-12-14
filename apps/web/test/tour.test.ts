@@ -60,6 +60,7 @@ function solids(open: string | null): Box[] {
     for (const m of MACHINES.filter((x) => x.floorId === floor.id)) {
       const r = footprintRect({ machineId: m.id, x: m.x, z: m.z, rotation: m.rotation });
       out.push({
+        name: m.id,
       });
     }
   }
