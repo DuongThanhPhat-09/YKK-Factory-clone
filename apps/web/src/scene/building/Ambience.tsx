@@ -119,5 +119,6 @@ export function CrossingLights({ floorId }: { floorId: string }) {
       [...people.values()].some((p) => p.floorId === floorId && within(r, p.x - ox, p.z - oz, 0.75)),
     );
     const flash = playback.time * 60 * 0.45 - Math.floor(playback.time * 60 * 0.45) < 0.5;
+    const key = busy.map((b) => (b ? (flash ? 2 : 1) : 0)).join('');
   });
 }
