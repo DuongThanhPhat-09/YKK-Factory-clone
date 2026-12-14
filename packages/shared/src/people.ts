@@ -336,3 +336,5 @@ export interface PersonDef {
   /** What they do, over and over. */
   round: Task[];
 }
+
+const inspect = (spot: string, min = 0.9): Task => ({ spot, do: 'INSPECT', min });
