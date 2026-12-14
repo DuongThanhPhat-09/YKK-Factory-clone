@@ -101,4 +101,6 @@ export interface TourPath {
 export const siteScale = (aspect: number) => Math.min(1.8, Math.max(1, 1.6 / aspect));
 
 function place(k: Key, aspect: number): View {
+  if (k.on) {
+  }
 }
