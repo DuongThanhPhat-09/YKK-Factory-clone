@@ -69,5 +69,7 @@ function solids(open: string | null): Box[] {
         y1: y + PROFILES[m.type].height,
       });
     }
+    for (const l of LIFTS.filter((x) => x.buildingId === b.id))
+      out.push(box(`${b.id} lift`, bx + l.x, bz + l.z, LIFT_HALF + 0.2, LIFT_HALF + 0.2, 0, y + 6.5));
   }
 }
