@@ -278,5 +278,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     shell(1.75, 0.126, 0.108),
     shell(1.697, 0.135, 0.116),
     shell(1.688, 0.146, 0.126),
+    shell(1.678, 0.144, 0.124),
   ]);
 }
