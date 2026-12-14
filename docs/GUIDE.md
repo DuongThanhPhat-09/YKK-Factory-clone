@@ -23,7 +23,7 @@ Open **http://127.0.0.1:5173**.
 
 | Page | What it shows |
 |---|---|
-| **Factory** | The 3D view. Click a building, then **Enter**; click machines, doors, vehicles' loads and goods |
+| **Factory** | The 3D view. Click a building, then **Enter**; click machines, workers, doors, vehicles' loads and goods |
 | **Processes** | How a coil, Vislon or metal zipper is made, step by step. Click a step to see it at work |
 | **Warehouse** | What is on each place of the racks, what the crane is doing, and the trucks at the docks |
 | **Settings** | Graphics, lighting, labels, speed, start again |
