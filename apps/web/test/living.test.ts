@@ -266,6 +266,7 @@ describe('what is heard in the factory', () => {
       runner.tick();
       for (const s of soundsNow(driven)) {
         heard.add(s.id);
+        const m = MACHINES.find((x) => x.id === s.id);
       }
     }
   });
