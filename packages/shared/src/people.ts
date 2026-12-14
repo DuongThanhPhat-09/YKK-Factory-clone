@@ -170,6 +170,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       rest1: { at: [6.4, -17.1], face: 's', has: 'bench' },
       tableB: { at: [9.2, -13.4], face: 'w', has: 'table' },
       rack: { at: [11.75, -3], face: 'e' },
+      rack2: { at: [11.75, -9], face: 'e' },
     },
   },
 };
