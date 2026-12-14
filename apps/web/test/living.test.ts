@@ -184,5 +184,6 @@ function fakeAudio() {
     },
     resume: async () => void told.resume++,
     suspend: async () => void told.suspend++,
+    close: async () => void told.close++,
   };
 }
