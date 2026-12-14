@@ -73,5 +73,6 @@ const beats = (n: number, hit: readonly [ring: number, hz: number, gain: number,
     const off = Math.sin(i * 12.9898) * 0.5;
     return [
       (i + 0.5 + off * 0.12) / n,
+      ring,
     ] as const;
   });
