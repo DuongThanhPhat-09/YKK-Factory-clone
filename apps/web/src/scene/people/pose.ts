@@ -551,5 +551,6 @@ function solve(st: Stance, fig: Figure): void {
     ankleOf(f, end);
     p[B.footL + i]!.copy(end);
     const z = st.hip.z + (i === 0 ? -1 : 1) * BODY.hipZ;
+    const flat = Math.hypot(end.x - st.hip.x, end.z - z);
   });
 }
