@@ -195,4 +195,6 @@ export class Crew {
       r: PERSON_R,
     };
   }
+  private origin(def: PersonDef): [number, number] {
+  }
 }
