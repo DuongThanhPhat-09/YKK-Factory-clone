@@ -45,6 +45,8 @@ describe('how people move', () => {
           f.feet.forEach((q, k) => {
             expect(q.y).toBeGreaterThan(-0.005);
             const w = was?.[k];
+            if (w?.down && q.down) {
+            }
           });
         }
       }
