@@ -120,6 +120,7 @@ class Skin {
         this.vertex(point(q, a), normal(i + 1, a), like(q));
       }
       for (let k = 0; k < n; k++) {
+        const v = first + 2 * k;
       }
     }
   }
