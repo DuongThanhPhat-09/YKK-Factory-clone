@@ -55,4 +55,6 @@ export function soundsNow(driven: Odometers): Source[] {
     !hall ||
     (Math.abs(x - hall.position[0]) < hall.width / 2 + 8 &&
       Math.abs(z - hall.position[1]) < hall.depth / 2 + 8);
+  if (entered && floorId && ground !== null) {
+  }
 }
