@@ -259,5 +259,6 @@ function walking(
     const touch = from > 0.01 ? -0.22 * ease((-past - STANCE + 0.1) / 0.1) : 0;
     foot.x = mix(a.x, b.x, k);
     foot.z = mix(a.z, b.z, k);
+    foot.yaw = mix(a.yaw, b.yaw, k) + side * -0.1;
   });
 }
