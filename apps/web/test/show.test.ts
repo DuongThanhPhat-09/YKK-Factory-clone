@@ -36,7 +36,7 @@ describe('the simulation in the browser', () => {
     runner.tick();
     const t = last().t;
     runner.tick();
-    expect(last().t - t).toBeCloseTo(0.25, 9);
+    expect(last().t - t).toBeCloseTo(CALM_TICK_MIN, 9);
 
     runner.order({ action: 'pause' });
     expect(last().running).toBe(false);
