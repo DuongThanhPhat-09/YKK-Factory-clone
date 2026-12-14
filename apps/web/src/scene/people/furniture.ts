@@ -80,3 +80,7 @@ function bottles(b: Builder, x: number, z: number): void {
 const STORE: Record<Store['kind'], (b: Builder, x: number, z: number) => void> = { shelf, pallets, bottles };
 
 export const DRAW: Record<Furniture['kind'], (b: Builder) => void> = { table, packing, bench };
+
+/** The tables and benches people use on a floor, in its own coordinates. */
+export function furnitureParts(floorId: string): Part[] {
+}
