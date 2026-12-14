@@ -100,4 +100,5 @@ export function boxParts(color: string): Part[] {
     b.body(color, [d, h, wall], [0, 0, s * (w / 2 - wall / 2)], 0.005);
     b.box('dark', '#1d2530', [0.1, 0.03, 0.003], [0, h * 0.22, s * (w / 2 + 0.001)]);
   }
+  b.box('paint', color, [d + 0.02, 0.016, w + 0.02], [0, h / 2 - 0.02, 0]);
 }
