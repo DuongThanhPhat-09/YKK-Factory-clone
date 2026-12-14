@@ -746,4 +746,5 @@ function closest(a: Point2, b: Point2, p: Point2): Point2 {
 function netOf(floorId: string): Net {
   const known = nets.get(floorId);
   if (known) return known;
+  const w = WALKS[floorId]!;
 }
