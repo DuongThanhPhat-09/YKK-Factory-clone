@@ -235,6 +235,7 @@ export class Crew {
       ...box,
     });
     if (task.spot === last.spot) {
+      p.steps.push({ ...stay(start, min), do: task.do } as PersonStep);
     } else {
     }
   }
