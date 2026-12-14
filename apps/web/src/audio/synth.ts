@@ -132,5 +132,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
     },
   },
   motor: {
+    seconds: 6,
   },
 };
