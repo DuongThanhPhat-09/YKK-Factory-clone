@@ -129,6 +129,7 @@ function fakeAudio() {
   const param = () => ({
     value: 0,
     setTargetAtTime(v: number) {
+      this.value = v;
     },
   });
 }
