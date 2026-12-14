@@ -271,6 +271,7 @@ function walking(
       foot.x *= 1 - w;
       foot.z = mix(foot.z, side * LATERAL, w);
       foot.yaw *= 1 - w;
+      foot.roll *= 1 - w;
     }
   });
 }
