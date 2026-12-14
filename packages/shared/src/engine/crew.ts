@@ -286,6 +286,7 @@ export class Crew {
             t1: t1 + on + min,
             do: task.do,
             spot: task.spot,
+            ...box,
           },
         ];
       };
