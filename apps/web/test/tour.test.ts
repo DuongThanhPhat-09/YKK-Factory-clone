@@ -244,5 +244,6 @@ describe('tour controls', () => {
     expect(s().state).toBe('off');
     s().start();
     expect(s().state).toBe('running');
+    useTour.setState({ stop: 4 });
   });
 });
