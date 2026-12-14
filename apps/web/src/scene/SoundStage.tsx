@@ -108,4 +108,5 @@ export function SoundStage() {
   const volume = useAudio((s) => s.volume);
   const running = useLive((s) => s.connection === 'open' && (s.live?.running ?? false));
   const player = useRef<Player | null>(null);
+  const driven = useRef<Odometers>(new Map());
 }
