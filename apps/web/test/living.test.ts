@@ -108,6 +108,7 @@ describe('sounds', () => {
       id,
       sound,
       x,
+      y: 1,
     });
   });
 });
