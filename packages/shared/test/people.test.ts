@@ -183,6 +183,8 @@ function watch(hours: number, calm: boolean) {
           if (q.id > p.id && Math.abs(q.y - p.y) < 2 && Math.hypot(q.x - p.x, q.z - p.z) < 0.5)
             out.problems.add(`${p.id} meets ${q.id}`);
       }
+      for (const v of f.vehicles) {
+      }
     }
   }
 }
