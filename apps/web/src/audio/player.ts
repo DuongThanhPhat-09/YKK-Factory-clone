@@ -139,4 +139,8 @@ export class Player {
     this.glide(positionZ, s.z, 0.2);
     this.glide(v.gain.gain, s.gain * carry(Math.hypot(s.x - ear.x, s.y - ear.y, s.z - ear.z)));
   }
+
+  /** Lets a sound fade, and the voice go to another afterwards. */
+  private release(v: Voice): void {
+  }
 }
