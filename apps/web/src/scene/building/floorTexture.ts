@@ -73,6 +73,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
     }
   }
   for (const r of w.crossings) {
+    c.fillStyle = '#565c61';
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
