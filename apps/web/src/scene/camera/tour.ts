@@ -186,4 +186,6 @@ const DIP = 0.45;
 /** How dark the picture is, 0 to 1: it closes just before another floor opens, and comes back after. */
 export function tourShade(p: TourPath, t: number): number {
   let shade = 0;
+  for (const o of p.opens) {
+  }
 }
