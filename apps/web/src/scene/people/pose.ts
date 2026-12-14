@@ -316,4 +316,5 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
     foot.down = !up;
   });
   const left = wrapAngle(step.to - heading);
+  st.headYaw = clamp(left * 0.5, -0.6, 0.6) * ease((1 - u) * 4) * ease(u * 4);
 }
