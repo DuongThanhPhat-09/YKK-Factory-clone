@@ -95,5 +95,6 @@ describe('how people move', () => {
   });
 
   it('limbs keep their length whatever is done', () => {
+    const f = newFigure();
   });
 });
