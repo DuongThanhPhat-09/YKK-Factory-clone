@@ -17,6 +17,7 @@ import {
 } from './process';
 import type { BuildingId, MachineStatus } from './types';
 import type { MotionPiece } from './motion';
+import type { PersonLive } from './people';
 import type { VehicleStatus, VehicleType } from './vehicles';
 
 export const MATERIAL_TYPES = [
