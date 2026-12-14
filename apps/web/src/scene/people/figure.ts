@@ -129,6 +129,7 @@ class Skin {
     if (caps)
       for (const [ring, sign] of [
         [rings[0]!, -1],
+        [rings.at(-1)!, 1],
       ] as const) {
       }
   }
