@@ -268,6 +268,7 @@ describe('what is heard in the factory', () => {
         heard.add(s.id);
         const m = MACHINES.find((x) => x.id === s.id);
         if (!m) continue;
+        expect(m.floorId).toBe('F2-2');
       }
     }
   });
