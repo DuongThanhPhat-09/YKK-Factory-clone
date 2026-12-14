@@ -45,4 +45,5 @@ export function Fans({
 }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const angle = useRef(0);
+  const speed = useRef(0);
 }
