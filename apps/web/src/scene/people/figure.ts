@@ -340,6 +340,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         look.shirt,
         [
           ['chest', 0.6],
+          [of('upperArm'), 0.4],
         ],
         0,
         -0.02,
