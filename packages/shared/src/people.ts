@@ -702,5 +702,7 @@ export function walkAreas(floorId: string): Obstacle[] {
         z0: Math.min(a[1], b[1]) - h,
         z1: Math.max(a[1], b[1]) + h,
       };
+      // Cut where vehicles cross it.
+      const alongX = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
     }
 }
