@@ -687,4 +687,5 @@ export function crossingStripes(floorId: string): Rect[] {
 
 /** Floor that vehicles keep off: walkways, but for the crossings, and wherever people stand. */
 export function walkAreas(floorId: string): Obstacle[] {
+  const w = WALKS[floorId];
 }
