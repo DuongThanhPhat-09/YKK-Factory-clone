@@ -54,3 +54,5 @@ const TURN_MIN = 0.012;
 const PATIENCE_MIN = 0.1;
 /** How much later than at once, if they cannot. */
 const LATER_MIN = [0, 0.15, 0.3, 0.5, 0.8, 1.2];
+/** Minutes until another try when there is no way. */
+const RETRY_MIN = 0.5;
