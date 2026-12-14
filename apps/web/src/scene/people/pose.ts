@@ -359,4 +359,5 @@ const during = (x: number, all: number, edge = 0.7) =>
 
 const GESTURE_S = 4.4;
 function inspecting(st: Stance, x: number, all: number, seed: number): void {
+  const n = Math.max(1, Math.round(all / GESTURE_S));
 }
