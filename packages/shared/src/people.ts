@@ -431,6 +431,7 @@ export const PEOPLE: readonly PersonDef[] = (
       [inspect('rack', 1.1), inspect('dry2'), inspect('rack2'), idle('tableC', 0.3), inspect('rack')],
     ],
     [
+      'COL1',
     ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
