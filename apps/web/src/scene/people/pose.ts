@@ -383,6 +383,7 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
         side * (0.1 + 0.06 * Math.sin(c * 2.1)),
         k,
       );
+      st.lean = 0.1 * k;
     }
     default: // bends down to look closer
   }
