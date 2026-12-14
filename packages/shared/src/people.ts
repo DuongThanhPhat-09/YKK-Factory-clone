@@ -446,6 +446,8 @@ export const PEOPLE: readonly PersonDef[] = (
         idle('watch'),
       ],
     ],
+    [
+    ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
 }));
