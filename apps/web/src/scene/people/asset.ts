@@ -12,4 +12,5 @@ export interface PersonAsset {
   clips: Partial<Record<Activity, string>>;
   /** Metres walked in one round of the walking animation, so that its feet do not slide. */
   stride: number;
+  turn?: number;
 }
