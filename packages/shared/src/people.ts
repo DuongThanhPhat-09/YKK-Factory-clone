@@ -50,3 +50,5 @@ export interface Walks {
   crossings: Rect[];
   spots: Record<string, Spot2>;
 }
+
+const cross = (x: number, z0: number, z1: number): Rect => ({ x0: x - 0.8, x1: x + 0.8, z0, z1 });
