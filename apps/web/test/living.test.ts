@@ -41,6 +41,7 @@ describe('graphics that adjust themselves', () => {
     const a = new Adaptive();
     draw(a, 9, 20);
     const back = (max: number) => {
+      for (let s = 1; s <= max; s++) if (draw(a, 1, 60).length > 0) return s;
     };
   });
 });
