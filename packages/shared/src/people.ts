@@ -576,4 +576,6 @@ export interface Furniture {
   kind: NonNullable<Spot2['has']>;
   floorId: string;
   spot: string;
+  /** Middle, and the direction from it to where people stand. */
+  x: number;
 }
