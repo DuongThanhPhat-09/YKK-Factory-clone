@@ -150,6 +150,7 @@ function fakeAudio() {
     destination: {},
     listener: {
       positionX: param(),
+      positionY: param(),
     },
   };
 }
