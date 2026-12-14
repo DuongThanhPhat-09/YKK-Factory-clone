@@ -25,3 +25,5 @@ export const NARROW = 0.84;
 
 /** Small tables between which people carry boxes: size along the wall, depth, height of the top. */
 export const TABLE = { width: 0.7, depth: 0.5, height: 0.86 } as const;
+/** Distance between somebody at a table and the middle of it. */
+const REACH = 0.62;
