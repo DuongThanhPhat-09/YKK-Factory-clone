@@ -329,4 +329,5 @@ function reachFor(a: Arm, x: number, y: number, z: number, reach: number, grip =
   Object.assign(a, { x, y, z, reach, grip });
 }
 function hold(st: Stance, box: THREE.Vector3, reach: number): void {
+  reachFor(st.arms[0], box.x, box.y, box.z - BOX.width / 2 - 0.02, reach, 1);
 }
