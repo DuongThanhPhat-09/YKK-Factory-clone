@@ -58,5 +58,6 @@ export class Adaptive {
       this.raised = 0;
       return this.change(-1);
     }
+    return false;
   }
 }
