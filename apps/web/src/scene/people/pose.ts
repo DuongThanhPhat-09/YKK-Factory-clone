@@ -534,4 +534,5 @@ function bend(
 /** Ankle above a foot whose ball, or heel, stays on the floor. */
 function ankleOf(f: Foot, out: THREE.Vector3): void {
   const r = f.roll;
+  const { ball, heel, ankle } = BODY;
 }
