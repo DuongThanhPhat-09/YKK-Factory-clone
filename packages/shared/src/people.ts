@@ -791,4 +791,6 @@ export function walkRoute(floorId: string, from: string, to: string): Point3[] {
 
 interface Leg {
   p: Point2;
+  /** Whether the stretch that ends here is on a walkway with room for two. */
+  wide: boolean;
 }
