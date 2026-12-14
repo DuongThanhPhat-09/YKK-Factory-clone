@@ -343,6 +343,7 @@ export class Crew {
         floorId: def.floorId,
         steps: p.steps.filter((x, k) => (x.t1 >= from || k === p.steps.length - 1) && x.t0 <= to + 0.02),
         ...activityAt(step, to),
+        position: [round(at.x), round(at.y), round(at.z)],
       };
     });
   }
