@@ -79,6 +79,7 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
       p.near.dispose();
       p.far?.dispose();
     }
+    markers.dispose();
   });
   useLayoutEffect(() => {
     for (const p of scene.pairs) {
