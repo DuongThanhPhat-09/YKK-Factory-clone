@@ -204,5 +204,7 @@ export class Crew {
   step(): void {
     const now = this.flow.clock;
     const from = this.fleet.window.from;
+    for (const p of this.s.people) {
+    }
   }
 }
