@@ -29,7 +29,7 @@ import { balance } from './balance';
 import type { SimulationEngine } from './engine';
 import { SUBSTEPS } from './fleet';
 import { departmentAt, TRUCK_MIN, TRUCK_PALLETS } from './flow';
-import { type BatchRt, BUCKET_MIN, type Io, TICK_MIN } from './state';
+import { type BatchRt, BUCKET_MIN, type Io } from './state';
 
 const nameOf = (id: string | null) =>
   id === 'DOCK'
