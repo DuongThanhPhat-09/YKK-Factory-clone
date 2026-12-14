@@ -7,6 +7,7 @@ import {
   processNodeById,
   type ServerMessage,
 } from '@twin/shared';
+import { CALM_TICK_MIN } from '@twin/shared/engine/state';
 import { describe, expect, it } from 'vitest';
 import { Playback } from '../src/scene/flow/playback';
 import { onBoard } from '../src/scene/flow/vehicles';
