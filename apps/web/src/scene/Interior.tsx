@@ -3,6 +3,7 @@ import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
+import { CrossingLights } from './building/Ambience';
 import { floorTexture } from './building/floorTexture';
 import { Bays } from './building/Logistics';
 import { Shell } from './building/Shell';
