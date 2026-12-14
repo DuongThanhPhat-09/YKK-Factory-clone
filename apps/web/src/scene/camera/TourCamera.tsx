@@ -56,4 +56,8 @@ export function TourCamera() {
     // The path is for this start only: a window that changes its size does not begin the tour again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on]);
+
+  useFrame((_, frame) => {
+    // Before the controls bring the camera to where it was told to be.
+  }, -2);
 }
