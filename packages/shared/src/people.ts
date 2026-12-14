@@ -673,6 +673,7 @@ export function crossingStripes(floorId: string): Rect[] {
         const [x, z] = [a[0] + ((b[0] - a[0]) * s) / len, a[1] + ((b[1] - a[1]) * s) / len];
         if (!onCrossing(floorId, x, z, -0.15)) continue;
         const [hx, hz] = alongX ? [0.19, h + 0.1] : [h + 0.1, 0.19];
+        run.push({ x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz });
       }
     }
 }
