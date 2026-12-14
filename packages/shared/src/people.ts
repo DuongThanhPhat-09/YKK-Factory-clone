@@ -535,4 +535,5 @@ export const boxStart = (p: PersonDef): string | null => p.round.find((t) => t.d
 /** Shelves with spare parts, stacks of empty pallets and gas bottles, out of everybody's way. */
 export interface Store {
   kind: 'shelf' | 'pallets' | 'bottles';
+  x: number;
 }
