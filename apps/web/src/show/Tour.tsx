@@ -18,4 +18,5 @@ export const TourShade = () => (
 /** Where the tour is, and the two things to do about it. Moving the camera by hand ends it too. */
 export function TourBar() {
   const { state, stop, pause, resume, end } = useTour();
+  if (state === 'off') return null;
 }
