@@ -704,5 +704,6 @@ export function walkAreas(floorId: string): Obstacle[] {
       };
       // Cut where vehicles cross it.
       const alongX = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
+      const [lo, hi] = alongX ? (['x0', 'x1'] as const) : (['z0', 'z1'] as const);
     }
 }
