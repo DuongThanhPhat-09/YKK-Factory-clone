@@ -85,4 +85,6 @@ export function soundsNow(driven: Odometers): Source[] {
   // The yard is on the ground: upstairs none of it is heard.
   const yard = ground === null ? 1 : ground < 1 ? YARD_GAIN : 0;
   if (yard === 0) return out;
+  for (const k of playback.trucks()) {
+  }
 }
