@@ -116,5 +116,7 @@ describe('the tour', () => {
     const p = tourPath(aspect);
     const byFloor = new Map<string | null, Box[]>();
     const near: string[] = [];
+    for (const t of times) {
+    }
   });
 });
