@@ -25,6 +25,13 @@ export const visualSpeed = () => (simRunning() ? Math.sqrt(simSpeed()) : 0);
 
 /** Simulated minutes between two samples when the simulation runs at 30 times real time. */
 const BRISK_SAMPLE_MIN = 0.25 / 8;
+/**
+ * Machine cycles drawn for each one a model counts in a job. At a calmer pace a job takes longer to watch, and the tools
+ * make as many strokes more, so that a press works at the same rate on screen. Always a whole number: every job still
+ * begins and ends with a cycle.
+ */
+export const tempo = (): number => {
+};
 export interface Drive {
   /** Elapsed machine time. It eases toward the target pace, so stops and starts look mechanical. */
   time: number;
