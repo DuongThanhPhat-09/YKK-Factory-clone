@@ -131,6 +131,7 @@ class Skin {
         [rings[0]!, -1],
         [rings.at(-1)!, 1],
       ] as const) {
+        if (ring.r[0] < 0.004) continue;
       }
   }
 }
