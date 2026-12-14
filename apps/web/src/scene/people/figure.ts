@@ -157,5 +157,6 @@ class Skin {
       g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
     set('position', d.position, 3);
     set('normal', d.normal, 3);
+    set('color', d.color, 3);
   }
 }
