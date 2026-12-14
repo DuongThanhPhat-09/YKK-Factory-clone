@@ -200,3 +200,7 @@ export const SOUNDS = Object.keys(RECIPES) as SoundId[];
 /** Strength all loops have on average (root mean square), and the most any sample may reach. */
 export const LOUDNESS = 0.1;
 export const PEAK = 0.7;
+
+/** One loop, as samples between -1 and 1. */
+export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
+}
