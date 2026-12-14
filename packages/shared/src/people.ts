@@ -825,5 +825,6 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
 function keepRight(legs: readonly Leg[]): Point2[] {
   const list = legs.slice(1).map((l, i) => {
     const [a, b] = [legs[i]!.p, l.p];
+    const len = far(a, b);
   });
 }
