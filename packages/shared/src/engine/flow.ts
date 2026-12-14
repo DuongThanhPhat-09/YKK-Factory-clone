@@ -26,7 +26,7 @@ import {
 import { hashString, nextRandom } from './rng';
 import { Fleet, newFleet, newDoors, newLifts, newTrips } from './fleet';
 import { materialOf, suppliedItem, Yard } from './yard';
-import type { BatchRt, EngineEvents, EngineState, FlowRt, JobRt, TransportRt } from './state';
+import { Crew } from './crew';
 
 const EPS = 1e-6;
 /** Rejected goods stay visible this long before they are cleared away. */
