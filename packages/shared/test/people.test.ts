@@ -144,6 +144,7 @@ function watch(hours: number, calm: boolean) {
       [
         ...(p.floorId === YARD ? [] : obstaclesOn(p.floorId)),
         ...storesOn(p.floorId),
+        ...furnitureOn(p.floorId).filter((f) => f.name !== 'Bench'),
       ],
     ]),
   );
