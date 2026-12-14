@@ -397,6 +397,7 @@ export const PEOPLE: readonly PersonDef[] = (
       [
         inspect('creel'),
         inspect('loom1', 1.1),
+        pick('tableA'),
       ],
     ],
   ] as const
