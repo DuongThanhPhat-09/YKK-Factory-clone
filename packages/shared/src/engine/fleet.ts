@@ -1703,6 +1703,7 @@ export class Fleet {
         const tasks = this.left(v);
         const steps = tasks && this.draft(v, this.startFor(v), tasks);
         if (!steps || this.doneBy(steps) > this.doneBy(v.steps) + WAY_MIN) return false;
+        this.commit(v, steps);
       } catch (error) {
       }
     });
