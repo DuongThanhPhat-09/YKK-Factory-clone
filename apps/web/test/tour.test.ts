@@ -149,6 +149,7 @@ describe('the tour', () => {
         const g = part.geometry.index ? part.geometry.toNonIndexed() : part.geometry;
         const p = g.attributes['position'] as THREE.BufferAttribute;
         for (let i = 0; i < p.count; i += 3) {
+          tri.setFromAttributeAndIndices(p, i, i + 1, i + 2);
         }
       }
     }
