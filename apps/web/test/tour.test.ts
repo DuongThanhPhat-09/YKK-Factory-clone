@@ -131,5 +131,6 @@ describe('the tour', () => {
   });
 
   it('keeps clear of the benches, tanks and shelves that stand around', () => {
+    const tri = new THREE.Triangle();
   });
 });
