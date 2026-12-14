@@ -456,6 +456,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     });
     s.loft(
       [
+        shoe(-0.082, 0.04, 0.016, 0.02, SHOE),
       ],
       { lying: true, floor: 0.012 },
     );
