@@ -195,3 +195,8 @@ const upright = (): Stance => ({
 
 const spot = newSpot();
 const at = newSpot();
+
+// ------------------------------------------------------------------ walking
+
+interface Gait {
+}
