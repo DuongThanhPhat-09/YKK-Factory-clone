@@ -168,6 +168,7 @@ function paintContact(
   }
   c.restore();
 }
+
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
   floor: FloorDef,
