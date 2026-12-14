@@ -365,4 +365,5 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
   const c = x - i * each;
   const k = during(c, each, 0.9);
   const hand = st.arms[(seed + i) % 2 === 0 ? 1 : 0]!;
+  const side = hand === st.arms[1] ? 1 : -1;
 }
