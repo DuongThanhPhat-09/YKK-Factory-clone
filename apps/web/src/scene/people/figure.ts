@@ -126,5 +126,9 @@ class Skin {
         else this.index.push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
       }
     }
+    if (caps)
+      for (const [ring, sign] of [
+      ] as const) {
+      }
   }
 }
