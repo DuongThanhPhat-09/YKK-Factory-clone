@@ -84,6 +84,7 @@ export const newCrew = (): CrewRt => ({
     const box = last?.spot ?? start;
     return {
       id: def.id,
+      tasks: k,
     };
   }),
 });
