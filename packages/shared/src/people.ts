@@ -689,4 +689,5 @@ export function crossingStripes(floorId: string): Rect[] {
 export function walkAreas(floorId: string): Obstacle[] {
   const w = WALKS[floorId];
   if (!w) return [];
+  const out: Obstacle[] = [];
 }
