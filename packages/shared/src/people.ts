@@ -98,6 +98,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       tableB: { at: [7.2, -14.4], face: 's', has: 'table' },
       watch: { at: [-10.6, -15.8], face: 's' },
       rest1: { at: [12.6, -16.9], face: 's', has: 'bench' },
+      assy1: { at: [4, -3.75], face: 's' },
     },
   },
 };
