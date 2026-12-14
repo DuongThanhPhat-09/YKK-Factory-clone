@@ -6,4 +6,5 @@ interface AudioStore {
   /** 0 to 1. */
   volume: number;
   setOn: (on: boolean) => void;
+  setVolume: (volume: number) => void;
 }
