@@ -433,4 +433,5 @@ function idling(st: Stance, x: number, all: number, seed: number): void {
   const shift = Math.sin(x * 0.55);
   st.hip.z = 0.03 * shift * k;
   st.hip.roll = -0.04 * shift * k;
+  st.headYaw = (0.45 * Math.sin(x * 0.6 + seed) + 0.15 * Math.sin(x * 1.7)) * k;
 }
