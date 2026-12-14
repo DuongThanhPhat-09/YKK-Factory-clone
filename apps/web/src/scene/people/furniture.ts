@@ -39,3 +39,5 @@ function packing(b: Builder): void {
   b.box('paint', '#566270', [depth - 0.06, 0.03, width - 0.1], [0, 0.27, 0]);
   b.fine(() => b.cyl('paint', '#d8c49a', 0.055, 0.05, [0.12, h + 0.025, 0.46], 'y', 16));
 }
+function bench(b: Builder): void {
+}
