@@ -443,6 +443,7 @@ export const PEOPLE: readonly PersonDef[] = (
         pick('tableB'),
         put('tableA'),
         inspect('cin'),
+        idle('watch'),
       ],
     ],
   ] as const
