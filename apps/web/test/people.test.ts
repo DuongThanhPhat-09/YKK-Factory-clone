@@ -74,6 +74,9 @@ describe('how people move', () => {
           );
         figureAt(step, t, i, f);
         const [c, s] = [Math.cos(f.heading), Math.sin(f.heading)];
+        const now = f.position.map((p) =>
+          point.set(f.x + p.x * c - p.z * s, f.y + p.y, f.z + p.x * s + p.z * c).clone(),
+        );
       }
     }
   });
