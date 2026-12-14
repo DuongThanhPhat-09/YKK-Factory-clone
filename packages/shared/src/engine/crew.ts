@@ -341,6 +341,7 @@ export class Crew {
         id: p.id,
         departmentId: def.departmentId,
         floorId: def.floorId,
+        steps: p.steps.filter((x, k) => (x.t1 >= from || k === p.steps.length - 1) && x.t0 <= to + 0.02),
       };
     });
   }
