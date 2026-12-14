@@ -387,6 +387,7 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
       st.headPitch = 0.2 * k;
       st.headYaw = side * -0.12 * k;
       st.twist = side * 0.12 * k;
+      break;
     }
     default: // bends down to look closer
   }
