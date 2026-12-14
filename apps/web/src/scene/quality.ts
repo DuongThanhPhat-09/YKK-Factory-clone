@@ -26,4 +26,5 @@ const SETTLE_S = 2;
  * again soon after, the next attempt waits twice as long, so that the picture does not go back and forth.
  */
 export class Adaptive {
+  level = 0;
 }
