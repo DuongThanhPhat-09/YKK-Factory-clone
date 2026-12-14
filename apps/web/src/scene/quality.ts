@@ -38,5 +38,6 @@ export class Adaptive {
   /** Takes in one picture that took `dt` seconds, and says whether the level has changed. */
   feed(dt: number): boolean {
     this.raised += dt;
+    if (!(dt > 0) || dt > HITCH_S) return false;
   }
 }
