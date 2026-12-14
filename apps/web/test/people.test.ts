@@ -132,6 +132,7 @@ describe('how people move', () => {
       for (const s of steps) {
         if (s.kind !== 'rest' || (s.do !== 'PICK' && s.do !== 'PLACE')) continue;
         picked++;
+        figureAt(s, s.t0 + 1e-6, i, f);
       }
   });
 });
