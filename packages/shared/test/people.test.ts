@@ -42,6 +42,7 @@ describe('who works here', () => {
     for (const p of PEOPLE) {
       expect(p.id).toMatch(/^W-\d\d$/);
       expect(Object.keys(p).sort()).toEqual(['departmentId', 'floorId', 'id', 'round']);
+      expect(personById.get(p.id)).toBe(p);
     }
   });
 });
