@@ -166,6 +166,7 @@ export function Contacts() {
       if (n >= MOST || (y > 0.2 && (height === null || Math.abs(y - height) > 0.3))) return;
       o.position.set(x, y + 0.016, z);
       o.rotation.set(0, -heading, 0);
+      o.scale.set(l, 1, w);
     };
   });
 }
