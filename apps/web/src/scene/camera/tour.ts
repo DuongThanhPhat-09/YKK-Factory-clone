@@ -1,2 +1,7 @@
 import { buildingById, type BuildingId } from '@twin/shared';
 import { floorY, type View } from './views';
+
+/** The tour as a film: where the camera is and what it looks at, at any second. No state, nothing random. */
+
+export const TOUR_STOPS = [
+] as const;
