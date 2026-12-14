@@ -483,3 +483,4 @@ function pointing(along: THREE.Vector3, front: THREE.Vector3, out: THREE.Quatern
   az.crossVectors(ax, ay);
   out.setFromRotationMatrix(basis.makeBasis(ax, ay, az));
 }
+const [du, dv, fu, fv] = [v(), v(), v(), v()];
