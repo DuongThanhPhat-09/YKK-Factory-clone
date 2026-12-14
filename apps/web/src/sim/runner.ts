@@ -1,5 +1,6 @@
 import type { LiveState, ServerMessage } from '@twin/shared';
 import { SimulationEngine } from '@twin/shared/engine/engine';
+import { CALM_TICK_MIN } from '@twin/shared/engine/state';
 
 /** Real time between two messages. At 1x, one step of a quarter of a simulated minute runs in that time. */
 export const LOOP_MS = 500;
