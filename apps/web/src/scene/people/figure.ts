@@ -99,6 +99,7 @@ class Skin {
       const [p, q] = [rings[Math.max(0, i - 1)]!, rings[Math.min(rings.length - 1, i + 1)]!];
       const d = q.at[along]! - p.at[along]!;
       const grows = (q.r[0] + q.r[1] - p.r[0] - p.r[1]) / 2;
+      return Math.abs(d) < 1e-5 ? Math.sign(-grows) * 4 : clampSlope(-grows / d);
     };
   }
 }
