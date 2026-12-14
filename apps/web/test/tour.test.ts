@@ -261,5 +261,6 @@ describe('tour controls', () => {
     const tick = useUi.getState().cameraTick;
     useUi.getState().showFloor('F2-1');
     expect(useUi.getState()).toMatchObject({ entered: 'F2', floorId: 'F2-1', machineId: null });
+    useUi.getState().showFloor(null);
   });
 });
