@@ -62,6 +62,7 @@ export class Player {
       const gain = ctx.createGain();
       gain.gain.value = 0;
       gain.connect(this.master);
+      this.loop(id, 1).connect(gain);
     };
   }
 }
