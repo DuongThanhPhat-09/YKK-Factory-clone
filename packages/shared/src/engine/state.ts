@@ -353,6 +353,7 @@ export interface CrewRt {
   people: PersonRt[];
   /** Crossings walked over, how many of them a vehicle made way at, and the longest wait at one, in minutes. */
   crossed: number;
+  yielded: number;
 }
 
 export interface EngineState {
