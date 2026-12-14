@@ -288,5 +288,8 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     },
   );
   if (near) {
+    // Safety glasses, nose and ears.
+    const glasses = (y: number, k: number): Ring => ({
+    });
   }
 }
