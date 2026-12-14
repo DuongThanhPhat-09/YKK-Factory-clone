@@ -171,6 +171,7 @@ export class Crew {
         return;
       }
       const marks = marksOf(step.path, def, this.origin(def));
+      const times = marks.map((m) => timesAt(step.knots, m.s));
     });
   }
 }
