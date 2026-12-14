@@ -582,3 +582,4 @@ export interface Furniture {
   heading: number;
 }
 const AHEAD = { table: REACH, packing: REACH + 0.03, bench: -BENCH.behind } as const;
+export const headingOf = (s: Spot2): number => HEADING[s.face];
