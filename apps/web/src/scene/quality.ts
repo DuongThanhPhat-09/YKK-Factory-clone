@@ -44,5 +44,6 @@ export class Adaptive {
       return false;
     }
     this.time += dt;
+    this.frames++;
   }
 }
