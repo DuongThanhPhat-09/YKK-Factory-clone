@@ -45,5 +45,6 @@ describe('graphics that adjust themselves', () => {
       return Infinity;
     };
     const first = back(60);
+    expect(first).toBeGreaterThan(8);
   });
 });
