@@ -27,4 +27,5 @@ export function TourCamera() {
   const size = useThree((s) => s.size);
   const state = useTour((s) => s.state);
   const path = useMemo(() => tourPath(size.width / size.height), [size]);
+  const floor = useRef<string | null | undefined>(undefined);
 }
