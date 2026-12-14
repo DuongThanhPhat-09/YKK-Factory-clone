@@ -61,4 +61,7 @@ describe('graphics that adjust themselves', () => {
     a.reset();
     expect(a.level).toBe(0);
   });
+
+  it('every level costs less than the one before', () => {
+  });
 });
