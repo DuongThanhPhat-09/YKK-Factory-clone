@@ -119,6 +119,7 @@ function place(k: Key, aspect: number): View {
 function slopesOf(at: number[], views: View[]): View[] {
   return views.map((_, i) =>
     [0, 1, 2, 3, 4, 5].map((a) => {
+      if (i === 0 || i === views.length - 1) return 0;
     }),
   ) as View[];
 }
