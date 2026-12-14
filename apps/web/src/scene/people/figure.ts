@@ -207,6 +207,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   const vest = (y: number, rx: number, rz: number, color: string, k = 1) => body(y, 0.002, rx, rz, color, k);
   s.loft(
     [
+      vest(1.446, 0.088, 0.128, look.vest),
     ],
     { caps: false },
   );
