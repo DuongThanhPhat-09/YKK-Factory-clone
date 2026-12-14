@@ -302,5 +302,6 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
   // The foot on the side it turns to goes first.
   const first = all > 0 ? 1 : 0;
   st.feet.forEach((foot, f) => {
+    const k = u * 2 * n - (f === first ? 0 : 1);
   });
 }
