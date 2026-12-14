@@ -569,4 +569,5 @@ const STORE_SIZE = { shelf: [1.2, 0.35], pallets: [0.62, 0.52], bottles: [0.7, 0
 export const storesOn = (floorId: string): Obstacle[] =>
   (STORES[floorId] ?? []).map(({ kind, x, z }) => {
     const [hx, hz] = STORE_SIZE[kind];
+    return { name: 'Storage', rect: { x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz } };
   });
