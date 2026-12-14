@@ -158,4 +158,7 @@ export class Crew {
   private hold(p: PersonRt): void {
     this.fleet.timetable.set(this.index(p), this.slots(p, p.steps));
   }
+
+  private slots(p: PersonRt, steps: readonly PersonStep[]): Slot[] {
+  }
 }
