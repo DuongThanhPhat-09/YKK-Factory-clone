@@ -184,6 +184,7 @@ function watch(hours: number, calm: boolean) {
             out.problems.add(`${p.id} meets ${q.id}`);
       }
       for (const v of f.vehicles) {
+        const [x, y, z, h] = vehicleAt(v, t);
       }
     }
   }
