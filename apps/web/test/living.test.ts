@@ -273,5 +273,6 @@ describe('what is heard in the factory', () => {
       }
     }
     expect([...heard].some((id) => id.startsWith('WVG'))).toBe(true);
+    expect([...heard].some((id) => id.startsWith('CART-F2-2'))).toBe(true);
   });
 });
