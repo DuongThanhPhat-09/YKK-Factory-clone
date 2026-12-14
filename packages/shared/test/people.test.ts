@@ -264,5 +264,7 @@ describe('the steps of a person', () => {
   for (let k = 0; k < 20 / CALM_TICK_MIN; k++) {
     e.step();
     e.drainEvents();
+    for (const p of e.live({ running: true, speed: 1 }, 0).flow.people!)
+      for (const s of p.steps) all.get(p.id)!.set(s.t0, s);
   }
 });
