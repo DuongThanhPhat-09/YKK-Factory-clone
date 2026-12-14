@@ -155,4 +155,6 @@ export class Crew {
   holdAll(): void {
     for (const p of this.s.people) this.hold(p);
   }
+  private hold(p: PersonRt): void {
+  }
 }
