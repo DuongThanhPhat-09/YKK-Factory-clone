@@ -186,6 +186,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         : k >= 1
           ? [['chest', 1]]
           : [
+              ['chest', k],
             ],
   });
 }
