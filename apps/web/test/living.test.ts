@@ -254,5 +254,7 @@ describe('the player', () => {
 
 describe('what is heard in the factory', () => {
   it('only what is at work on the open floor, and from outside only the roofs, the yard and its traffic', () => {
+    const runner = new Runner((m: ServerMessage) => {
+    });
   });
 });
