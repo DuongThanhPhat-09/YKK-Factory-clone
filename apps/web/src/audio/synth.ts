@@ -105,5 +105,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
     },
   },
   loom: {
+    seconds: 5,
   },
 };
