@@ -31,3 +31,4 @@ const REACH = 0.62;
 export const BENCH = { width: 1.8, depth: 0.42, height: 0.46, behind: 0.36 } as const;
 
 type Facing = 'n' | 's' | 'e' | 'w';
+const HEADING: Record<Facing, number> = { e: 0, s: Math.PI / 2, w: Math.PI, n: -Math.PI / 2 };
