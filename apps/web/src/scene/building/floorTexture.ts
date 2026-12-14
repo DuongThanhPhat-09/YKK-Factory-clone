@@ -43,6 +43,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
   c.lineCap = 'square';
   const all = [
     ...w.paths.map((path) => ({ path, width: WALKWAY })),
+    ...(w.narrow ?? []).map((path) => ({ path, width: NARROW })),
   ];
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
