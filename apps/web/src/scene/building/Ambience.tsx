@@ -98,4 +98,5 @@ export function CrossingLights({ floorId }: { floorId: string }) {
   const kerbs = useMemo(() => crossingKerbs(floorId), [floorId]);
   const crossings = WALKS[floorId]?.crossings ?? [];
   const [ox, , oz] = floorOrigin(floorId);
+  const shown = useRef<string>('');
 }
