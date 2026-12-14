@@ -35,4 +35,5 @@ const HEADING: Record<Facing, number> = { e: 0, s: Math.PI / 2, w: Math.PI, n: -
 
 /** A place to stand, with what somebody there looks at. Floor-local; in the yard, scene coordinates. */
 export interface Spot2 {
+  at: Point2;
 }
