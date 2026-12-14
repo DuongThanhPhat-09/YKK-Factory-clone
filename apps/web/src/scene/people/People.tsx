@@ -207,4 +207,5 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
 function Furniture({ floorId }: { floorId: string }) {
   const quality = useUi((s) => s.quality);
   const parts = useMemo(() => withLod(LOD[quality], () => furnitureParts(floorId)), [floorId, quality]);
+  useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts]);
 }
