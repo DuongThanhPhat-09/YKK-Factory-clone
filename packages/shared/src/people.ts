@@ -241,5 +241,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     },
   },
   'F3-2': {
+    paths: [
+    ],
   },
 };
