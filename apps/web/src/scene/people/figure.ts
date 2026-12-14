@@ -97,6 +97,7 @@ class Skin {
     };
     const slope = (i: number) => {
       const [p, q] = [rings[Math.max(0, i - 1)]!, rings[Math.min(rings.length - 1, i + 1)]!];
+      const d = q.at[along]! - p.at[along]!;
     };
   }
 }
