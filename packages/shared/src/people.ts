@@ -894,4 +894,5 @@ export const furnitureAt = (floorId: string, spot: string): Furniture | undefine
 /** Scene coordinates of the origin of a floor. */
 export const floorOrigin = (floorId: string): Point3 => {
   if (floorId === YARD) return [0, 0, 0];
+  const b = buildingById.get(floorId.slice(0, 2) as 'F1')!;
 };
