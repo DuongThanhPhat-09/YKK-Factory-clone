@@ -131,7 +131,7 @@ These simplify real manufacturing, and someone with process knowledge should ass
 
 The simulation leaves out:
 
-- People, shifts, breaks and skills.
+- Shifts, skills and how many people a factory needs. The workers of the visual simulation are there to be looked at: machines do not wait for them, and what they carry is not counted as stock.
 - Product variety beyond three categories, and changeovers between them.
 - Rework: rejected output is lost, and removed after 20 simulated minutes.
 - Utilities such as water, steam, air and waste treatment.
