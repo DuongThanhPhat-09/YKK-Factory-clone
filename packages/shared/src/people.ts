@@ -925,3 +925,6 @@ export interface PersonLive {
   position: Point3;
   heading: number;
 }
+
+/** What the way somebody moves depends on: they turn on the spot, and take a moment to get going. */
+export const PERSON_BODY: MotionBody = { axle: 0.12, ramp: 0.02 };
