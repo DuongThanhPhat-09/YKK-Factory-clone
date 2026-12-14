@@ -6,9 +6,8 @@ import { BAY_PALLETS, type DockId, DOCKS, truckBayX } from './nav';
 
 export type TruckPhase = 'ARRIVING' | 'DOCKED' | 'HANDLING' | 'LEAVING';
 
-/** Minutes for each movement. A truck covers about as many metres a minute as a yard shuttle. */
-export const TRUCK_ARRIVE_MIN = 9;
-export const TRUCK_LEAVE_MIN = 8;
+/** Minutes for each movement: about 12 km/h as the visual simulation shows it, a pace for a factory yard. */
+export const TRUCK_ARRIVE_MIN = 6;
 /** Minutes to move one pallet between a truck and the dock. */
 export const PALLET_HANDLING_MIN = 1.5;
 /** Share of an arrival that is driven forwards; the rest is backing up. */
