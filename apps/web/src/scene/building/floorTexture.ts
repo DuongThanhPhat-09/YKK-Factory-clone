@@ -309,5 +309,6 @@ export function floorTexture(
         c.stroke();
       }
     }
+    paintLight(c, floor.id, w, d, px, pz, S);
   });
 }
