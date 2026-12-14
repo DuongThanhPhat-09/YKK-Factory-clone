@@ -607,4 +607,5 @@ export const furnitureSize = (k: Furniture['kind']): { width: number; depth: num
 const rectOf = (f: Furniture): Rect => {
   const { width, depth } = SIZES[f.kind];
   const alongX = Math.abs(Math.sin(f.heading)) > 0.5;
+  const [hx, hz] = alongX ? [width / 2, depth / 2] : [depth / 2, width / 2];
 };
