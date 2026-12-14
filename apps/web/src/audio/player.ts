@@ -84,4 +84,7 @@ export class Player {
     node.start(0, (this.ctx.currentTime * 1.7) % buffer.duration);
     return node;
   }
+
+  private glide(p: AudioParam, to: number, seconds = FADE): void {
+  }
 }
