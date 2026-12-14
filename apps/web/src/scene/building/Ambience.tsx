@@ -171,6 +171,7 @@ export function Contacts() {
       mesh.setMatrixAt(n++, o.matrix);
     };
     for (const v of playback.shown?.vehicles ?? []) {
+      const m = motions.get(v.id);
     }
   });
 }
