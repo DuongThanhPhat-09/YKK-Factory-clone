@@ -33,6 +33,8 @@ type ToPixels = (n: number) => number;
 function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: number): void {
   const w = WALKS[floorId];
   if (!w) return;
+  const trace = (path: readonly (readonly [number, number])[]) => {
+  };
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
