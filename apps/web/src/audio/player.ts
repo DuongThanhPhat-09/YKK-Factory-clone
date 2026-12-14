@@ -74,6 +74,7 @@ export class Player {
       const samples = synth(id, RATE);
       buffer = this.ctx.createBuffer(1, samples.length, RATE);
       buffer.copyToChannel(samples, 0);
+      this.buffers.set(id, buffer);
     }
   }
 }
