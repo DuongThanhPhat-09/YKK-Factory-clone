@@ -938,4 +938,5 @@ const ACTIVITY: Record<Doing, Activity> = {
   REST: 'REST',
 };
 export const ACTIVITY_NAME: Record<Activity, string> = {
+  WALKING: 'Walking',
 };
