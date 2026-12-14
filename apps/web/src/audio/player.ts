@@ -115,6 +115,7 @@ export class Player {
       const s = v.id ? chosen.get(v.id) : undefined;
       if (s) {
         this.aim(v, s, ear);
+        chosen.delete(s.id);
       } else if (v.id) this.release(v);
     }
   }
