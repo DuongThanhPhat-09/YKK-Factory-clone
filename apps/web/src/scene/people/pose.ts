@@ -639,5 +639,9 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
     const x = Math.max(0, (t - step.t0) * SECONDS);
     const all = (step.t1 - step.t0) * SECONDS;
     const u = clamp(x / all);
+    if (step.do === 'PICK') handling(st, out, u, false);
+    else if (step.do === 'PLACE') handling(st, out, u, true);
+    else if (x < all) {
+    }
   }
 }
