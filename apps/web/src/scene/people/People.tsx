@@ -126,5 +126,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       b.quaternion.copy(f.rotation[k]!);
     });
     const b = box.current;
+    if (!b) return;
   });
 });
