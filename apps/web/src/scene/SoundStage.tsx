@@ -134,4 +134,7 @@ export function SoundStage() {
     },
     [],
   );
+
+  useFrame(({ camera }, dt) => {
+  });
 }
