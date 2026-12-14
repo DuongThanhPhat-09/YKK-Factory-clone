@@ -120,6 +120,7 @@ export function SoundStage() {
         useAudio.setState({ on: false });
         return;
       }
+      if (import.meta.env.DEV) Object.assign(window, { __twinSound: player.current });
     }
   }, [on, volume, running]);
 }
