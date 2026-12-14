@@ -47,4 +47,7 @@ export function Fans({
   const angle = useRef(0);
   const speed = useRef(0);
   const drawn = useRef(-1);
+  const geometry = flat
+    ? (ceilingBlades ??= bladesOf(1.9, 5, 0.2, 0.2))
+    : (wallBlades ??= bladesOf(0.46, 5, 0.15, 0.5));
 }
