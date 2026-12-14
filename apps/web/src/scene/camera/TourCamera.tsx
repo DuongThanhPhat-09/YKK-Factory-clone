@@ -12,3 +12,6 @@ const CUT = 0.45;
 const LONGEST_FRAME = 1 / 20;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const view: View = [0, 0, 0, 0, 0, 0];
+
+/** Where the tour is. Kept apart from React, and from the store, because it changes every frame. */
+export const reel = { t: 0, lead: 0 };
