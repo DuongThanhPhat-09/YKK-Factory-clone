@@ -141,6 +141,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
         oy + (def.floorId === YARD ? f.y : 0) + TABLE.height + BOX.height / 2,
         oz + at.z,
       );
+      b.rotation.y = -at.heading;
     }
   });
 });
