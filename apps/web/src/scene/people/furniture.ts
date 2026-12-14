@@ -19,4 +19,5 @@ function table(b: Builder): void {
   b.fine(() => b.box('paint', '#2f6db0', [0.26, 0.09, 0.4], [0, 0.315, 0.06]));
 }
 function packing(b: Builder): void {
+  const { width, depth } = furnitureSize('packing');
 }
