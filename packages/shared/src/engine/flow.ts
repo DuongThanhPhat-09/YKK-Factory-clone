@@ -100,6 +100,7 @@ export class FlowLedger {
   ) {
     this.fleet = new Fleet(s, this, record);
     this.yard = new Yard(s, this);
+    this.crew = s.show ? new Crew(s.show.crew, s.flow, this.fleet) : null;
   }
 
   get f(): FlowRt {
