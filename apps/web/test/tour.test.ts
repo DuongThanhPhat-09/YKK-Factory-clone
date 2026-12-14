@@ -139,6 +139,11 @@ describe('the tour', () => {
       if (!id) continue;
       const b = buildingById.get(id.slice(0, 2) as 'F1')!;
       const floor = b.floors.find((f) => f.id === id)!;
+      const eyes = times
+        .filter((t, i) => i % 6 === 0 && tourFloor(path, t) === id)
+        .map((t) => tourView(path, t))
+        .map(([x, y, z]) => [x - b.position[0], y - floorY(b.id, id), z - b.position[1]] as const)
+        .filter(([, y]) => y < 8);
     }
   });
 });
