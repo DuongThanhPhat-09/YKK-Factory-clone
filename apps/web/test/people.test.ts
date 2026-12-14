@@ -47,6 +47,7 @@ describe('how people move', () => {
             const w = was?.[k];
             if (w?.down && q.down) {
               seen++;
+              expect(Math.hypot(q.x - w.x, q.z - w.z), `${PEOPLE[i]!.id} slides`).toBeLessThan(0.004);
             }
           });
         }
