@@ -58,5 +58,7 @@ export class Player {
       gain.connect(panner).connect(this.master);
       this.voices.push({ gain, panner, source: null, id: null });
     }
+    const room = (id: 'air' | 'outdoors') => {
+    };
   }
 }
