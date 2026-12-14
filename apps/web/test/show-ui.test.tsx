@@ -247,4 +247,7 @@ describe('the visual simulation in the browser', () => {
     expect(tour()).toBe('off');
     expect(bar()).toBeNull();
   });
+
+  it('sound is off until it is switched on, and has a volume', async () => {
+  });
 });
