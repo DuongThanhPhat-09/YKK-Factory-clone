@@ -22,4 +22,5 @@ export const PERSON_ASSET: PersonAsset | null = null;
  * distance walked, not from the time that has passed on screen. From one activity to the next it changes over softly.
  */
 export class AssetPlayer {
+  private readonly mixer: THREE.AnimationMixer;
 }
