@@ -642,6 +642,10 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
     if (step.do === 'PICK') handling(st, out, u, false);
     else if (step.do === 'PLACE') handling(st, out, u, true);
     else if (x < all) {
+      if (step.do === 'INSPECT') inspecting(st, x, all, seed);
+      else if (step.do === 'PACK') packing(st, x, all);
+      else if (step.do === 'REST') resting(st, x, all);
+      else if (!carries) idling(st, x, all, seed);
     }
   }
 }
