@@ -5,3 +5,4 @@ import { carry, GONE_M, pick, type Source, VOICES } from '../src/audio/mix';
 import { Player } from '../src/audio/player';
 import { LOUDNESS, PEAK, SOUND_OF, SOUNDS, synth } from '../src/audio/synth';
 import { playback } from '../src/scene/flow/FlowGoods';
+import { Adaptive, LEVELS, nearer, shadowEvery } from '../src/scene/quality';
