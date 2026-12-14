@@ -221,6 +221,7 @@ describe('the tour', () => {
     TOUR_STOPS.forEach((_, i) => {
       const t = tourStill(path, i);
       const s = path.stops[path.at.indexOf(t)];
+      expect(s).toBe(i);
     });
   });
 });
