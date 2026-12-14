@@ -179,8 +179,8 @@ describe('the visual simulation over a day and a half', () => {
       expect(v.phases, id).toEqual(['ARRIVING', 'DOCKED', 'HANDLING', 'DOCKED', 'LEAVING']);
       expect(v.pallets, id).toBe(4);
     }
-    // No jumps: 15 simulated seconds are at most a few truck lengths, also from one phase to the next.
-    expect(drawnJump).toBeLessThan(12);
+    // No jumps: a step of this run is four seconds on screen, in which a truck drives 16 m at most: 15 km/h.
+    expect(drawnJump).toBeLessThan(17);
   });
 
   it('raises no alarms and keeps no history', () => {
