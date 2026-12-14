@@ -52,5 +52,6 @@ const SOLE = '#4a3a2a';
 class Skin {
   private readonly data = {
     position: [] as number[],
+    normal: [] as number[],
   };
 }
