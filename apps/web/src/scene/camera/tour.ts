@@ -93,4 +93,5 @@ export interface TourPath {
   views: View[];
   slopes: View[];
   stops: number[];
+  opens: { t: number; floorId: string | null }[];
 }
