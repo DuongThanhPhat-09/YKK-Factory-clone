@@ -13,4 +13,5 @@ export interface Look {
   shirt: string;
   trousers: string;
   vest: string;
+  helmet: string;
 }
