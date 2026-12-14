@@ -917,4 +917,5 @@ export type PersonStep = Boxed &
 export interface PersonLive {
   id: string;
   departmentId: string;
+  floorId: string;
 }
