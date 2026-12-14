@@ -109,6 +109,7 @@ export default function Scene({ active }: { active: boolean }) {
           <Lifts />
           <Doors />
           <FlowFocus />
+          <SoundStage />
           {DebugScene && DEBUG && <DebugScene />}
           {post && <Effects />}
         </Suspense>
