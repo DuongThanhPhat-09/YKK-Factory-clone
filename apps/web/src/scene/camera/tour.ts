@@ -141,5 +141,6 @@ export function tourPath(aspect = 1.6): TourPath {
     at,
     views,
     slopes: slopesOf(at, views),
+    stops: KEYS.map((k) => k.stop),
   };
 }
