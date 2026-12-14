@@ -93,6 +93,7 @@ export const newCrew = (): CrewRt => ({
           heading,
           t0: 0,
           t1: 0.2 + chance(i, 3) * task.min,
+          do: task.do === 'PLACE' ? 'IDLE' : task.do,
         },
       ],
     };
