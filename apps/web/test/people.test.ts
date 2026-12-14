@@ -20,5 +20,9 @@ beforeAll(() => {
     last!.flow.people!.forEach((p, k) => p.steps.forEach((s) => found[k]!.set(s.t0, s)));
   }
   found.forEach((m, k) => {
+    rounds.set(
+      k,
+      [...m.values()].sort((a, b) => a.t0 - b.t0),
+    );
   });
 }, 60_000);
