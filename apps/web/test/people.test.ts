@@ -60,5 +60,6 @@ describe('how people move', () => {
     const f = newFigure();
     const point = new THREE.Vector3();
     let worst = 0;
+    let where = '';
   });
 });
