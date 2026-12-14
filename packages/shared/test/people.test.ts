@@ -293,5 +293,6 @@ describe('the steps of a person', () => {
   it('without the visual simulation there is nobody', () => {
     const plain = SimulationEngine.create();
     plain.step();
+    expect(plain.live({ running: true, speed: 1 }, 0).flow.people).toBeUndefined();
   });
 });
