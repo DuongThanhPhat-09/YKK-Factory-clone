@@ -39,4 +39,5 @@ const ringGeometry = new THREE.RingGeometry(0.4, 0.47, 40);
 const ringMaterial = new THREE.MeshBasicMaterial({
   color: '#00d4ff',
   transparent: true,
+  opacity: 0.9,
 });
