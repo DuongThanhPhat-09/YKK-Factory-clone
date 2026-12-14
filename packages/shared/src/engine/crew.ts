@@ -174,6 +174,8 @@ export class Crew {
       const times = marks.map((m) => timesAt(step.knots, m.s));
       marks.forEach((m, i) => {
         const [a, b] = [marks[i - 1], marks[i + 1]];
+        out.push({
+        });
       });
     });
   }
