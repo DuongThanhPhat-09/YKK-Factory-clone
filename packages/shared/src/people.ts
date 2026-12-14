@@ -1,0 +1,5 @@
+/**
+ * The people of the visual simulation: where they can walk, where they stand, and what they do there. All of them are
+ * fictional, and so are their rounds; they stand for no real person, uniform or way of working.
+ */
+import { buildingById } from './plant';
