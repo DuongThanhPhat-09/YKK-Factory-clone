@@ -188,6 +188,7 @@ function watch(hours: number, calm: boolean) {
         const [L, W] = VEHICLES[v.type].size;
         for (const p of here) {
           const [dx, dz] = [p.x - x, p.z - z];
+          if (Math.abs(p.y - y) > 2 || dx * dx + dz * dz > 16) continue;
         }
       }
     }
