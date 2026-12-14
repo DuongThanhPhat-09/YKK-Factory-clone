@@ -181,5 +181,6 @@ export class Crew {
         });
       });
     });
+    return out;
   }
 }
