@@ -17,4 +17,5 @@ interface Voice {
 
 export interface Scene {
   sources: readonly Source[];
+  ear: Ear;
 }
