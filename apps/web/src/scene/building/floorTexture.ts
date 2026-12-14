@@ -45,6 +45,10 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
     ...w.paths.map((path) => ({ path, width: WALKWAY })),
     ...(w.narrow ?? []).map((path) => ({ path, width: NARROW })),
   ];
+  // First the lines on either side, then the walkway over them: so they stay open where walkways meet.
+  for (const [extra, color] of [
+  ] as const) {
+  }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
