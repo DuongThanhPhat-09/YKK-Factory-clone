@@ -361,6 +361,7 @@ export const PEOPLE: readonly PersonDef[] = (
         inspect('form1'),
         pick('tableB'),
         put('tableA'),
+        rest('rest1'),
       ],
     ],
   ] as const
