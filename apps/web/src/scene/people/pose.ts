@@ -178,4 +178,5 @@ const arm = (): Arm => ({ swing: 0.04, out: 0.1, bend: 0.2, x: 0, y: 0, z: 0, re
 const foot = (side: number): Foot => ({
   x: 0,
   y: 0,
+  z: side * LATERAL,
 });
