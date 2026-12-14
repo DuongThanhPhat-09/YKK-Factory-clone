@@ -569,5 +569,6 @@ function solve(st: Stance, fig: Figure): void {
     p[B.thighL + i]!.copy(hip);
     p[B.shinL + i]!.copy(knee);
     p[B.footL + i]!.copy(end);
+    limb(hip, knee, end, -1, pole, q[B.thighL + i]!, q[B.shinL + i]!);
   });
 }
