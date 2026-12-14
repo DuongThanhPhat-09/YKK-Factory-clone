@@ -26,3 +26,10 @@ const YARD_GAIN = 0.4;
 
 /** Metres each vehicle had driven when last asked, to know which of them move. */
 export type Odometers = Map<string, number>;
+
+/**
+ * What makes a noise at this moment, where it is drawn: only what is really at work in the simulation. Of a closed
+ * building only the ventilation on its roof is heard, and indoors little of what goes on in the yard.
+ */
+export function soundsNow(driven: Odometers): Source[] {
+}
