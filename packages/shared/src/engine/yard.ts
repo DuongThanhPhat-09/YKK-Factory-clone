@@ -34,6 +34,7 @@ export const newShow = (): ShowRt => ({
   },
   next: { DOCK: 0, RECV: 0 },
   truck: 1,
+  crew: newCrew(),
 });
 
 const SUPPLIED: readonly (readonly [string, WarehouseItemDef])[] = WAREHOUSES.flatMap((w) =>
