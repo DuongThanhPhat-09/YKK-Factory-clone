@@ -287,4 +287,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       a1: 1.1,
     },
   );
+  if (near) {
+  }
 }
