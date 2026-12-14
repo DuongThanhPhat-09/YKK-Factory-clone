@@ -100,7 +100,7 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     camera.getWorldPosition(eye);
     const parent = scene.root.matrixWorld;
     for (const p of scene.pairs) {
-      const far = lod > 0 && drawnFar(p.near.distanceTo(eye, parent), p.useFar);
+      const far = lod > 0 && drawnFar(p.near.distanceTo(eye, parent) * nearer(degraded.level), p.useFar);
       if (far !== p.useFar) {
         if (!p.far) {
           const { defs } = p.near;
