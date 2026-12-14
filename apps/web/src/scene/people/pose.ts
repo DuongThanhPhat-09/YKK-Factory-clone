@@ -630,4 +630,5 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   const st = upright();
   const seconds = t * SECONDS;
   const carries = step.box === null;
+  out.held = carries;
 }
