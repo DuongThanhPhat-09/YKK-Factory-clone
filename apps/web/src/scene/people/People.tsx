@@ -70,6 +70,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       mesh.raycast = () => {};
+      return mesh;
     }) as [THREE.SkinnedMesh, THREE.SkinnedMesh];
   }, [i]);
 });
