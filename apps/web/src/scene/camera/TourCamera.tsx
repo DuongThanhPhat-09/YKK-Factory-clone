@@ -82,6 +82,7 @@ export function TourCamera() {
       floor.current = open;
       useUi.getState().showFloor(open);
     }
+    if (stop !== tour.stop) useTour.setState({ stop });
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
