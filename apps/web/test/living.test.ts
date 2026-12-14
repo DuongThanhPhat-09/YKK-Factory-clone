@@ -262,5 +262,7 @@ describe('what is heard in the factory', () => {
     const driven = new Map<string, number>();
     useUi.getState().enter('F2', 'F2-2');
     const heard = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+    }
   });
 });
