@@ -86,6 +86,7 @@ export function TourCamera() {
     tourView(path, t, view);
     void controls.setLookAt(...view, false);
     if (shade.el) {
+      const dark = cuts ? 0 : tourShade(path, t);
     }
     // Before the controls bring the camera to where it was told to be.
   }, -2);
