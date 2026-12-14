@@ -143,5 +143,6 @@ export function tourPath(aspect = 1.6): TourPath {
     slopes: slopesOf(at, views),
     stops: KEYS.map((k) => k.stop),
     opens: KEYS.flatMap((k, i) => (k.open === undefined ? [] : [{ t: at[i]!, floorId: k.open }])),
+    length: t,
   };
 }
