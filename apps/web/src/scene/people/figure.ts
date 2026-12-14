@@ -151,5 +151,6 @@ class Skin {
   }
 
   build(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry();
   }
 }
