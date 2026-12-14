@@ -350,4 +350,5 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
   st.lean = 0.32 * over;
   st.hip.x = -0.06 * over;
   st.hip.y = -0.035 * over;
+  st.headPitch = 0.28 * over + 0.06;
 }
