@@ -241,6 +241,8 @@ export class Crew {
       const marks = marksOf(path, def, this.origin(def));
       const end = spotAt(def.floorId, task.spot);
       const [a, z] = [path[0]!, path.at(-1)!];
+      // The way somebody faces as they are drawn, which a corner right at the end of the way does not change at once.
+      const facing = (s: number) => pose(path, s, PERSON_BODY.axle, newSpot()).heading;
     }
   }
 }
