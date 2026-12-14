@@ -41,3 +41,7 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   labeler: 'conveyor',
   asrs: 'crane',
 };
+
+/** The same numbers every time, so that a sound never depends on chance. */
+function noise(seed: number): () => number {
+}
