@@ -50,4 +50,5 @@ export const BODY = {
   shoulder: 1.415,
   shoulderZ: 0.185,
   upperArm: 0.285,
+  foreArm: 0.25,
 } as const;
