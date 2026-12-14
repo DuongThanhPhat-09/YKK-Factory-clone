@@ -143,6 +143,7 @@ function watch(hours: number, calm: boolean) {
       p.floorId,
       [
         ...(p.floorId === YARD ? [] : obstaclesOn(p.floorId)),
+        ...storesOn(p.floorId),
       ],
     ]),
   );
