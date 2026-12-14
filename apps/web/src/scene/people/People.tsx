@@ -210,6 +210,7 @@ function Furniture({ floorId }: { floorId: string }) {
   useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts]);
   return (
     <group position={floorOrigin(floorId)}>
+      <Parts parts={parts} />
     </group>
   );
 }
