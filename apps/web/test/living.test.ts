@@ -64,6 +64,7 @@ describe('graphics that adjust themselves', () => {
 
   it('every level costs less than the one before', () => {
     for (let l = 1; l <= LEVELS; l++) {
+      expect(shadowEvery(l)).toBeGreaterThanOrEqual(shadowEvery(l - 1));
     }
   });
 });
