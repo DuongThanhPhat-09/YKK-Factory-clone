@@ -108,4 +108,5 @@ export interface Figure {
   x: number;
   y: number;
   z: number;
+  heading: number;
 }
