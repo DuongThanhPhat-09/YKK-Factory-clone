@@ -1,1 +1,2 @@
 import { BENCH, FURNITURE, type Store, STORES, type Furniture, furnitureSize, TABLE } from '@twin/shared';
+import { shelf } from '../environment/props';
