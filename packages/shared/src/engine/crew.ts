@@ -239,6 +239,7 @@ export class Crew {
     } else {
       const path = walkRoute(def.floorId, last.spot, task.spot);
       const marks = marksOf(path, def, this.origin(def));
+      const end = spotAt(def.floorId, task.spot);
     }
   }
 }
