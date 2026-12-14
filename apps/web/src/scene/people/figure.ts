@@ -77,4 +77,14 @@ class Skin {
     d.skinWeight.push(a[1], b?.[1] ?? 0, 0, 0);
     return i;
   }
+
+  /**
+   * A skin over cross-sections from the top down, or from back to front if `lying`. From `a0` to `a1` around it:
+   * 0 is ahead (or up, if lying), a quarter turn is to the right. `floor` keeps it from going below that height.
+   */
+  loft(
+    rings: readonly Ring[],
+    { lying = false, a0 = 0, a1 = 2 * Math.PI, floor = -1, caps = true } = {},
+  ): this {
+  }
 }
