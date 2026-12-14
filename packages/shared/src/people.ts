@@ -829,5 +829,6 @@ function keepRight(legs: readonly Leg[]): Point2[] {
     const [ux, uz] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
     // Not where somebody only steps from one spot to the next.
     const off = l.wide && len > 0.8 ? KEEP_RIGHT : 0;
+    return { a, b, ux, uz, off };
   });
 }
