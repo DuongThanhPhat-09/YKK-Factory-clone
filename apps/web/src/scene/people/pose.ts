@@ -411,3 +411,5 @@ const PACKING: readonly (readonly number[])[] = [
   [5.6, 0.66, 1.03, -0.25, 0.58, 1.03, 0.25],
   [6.4, 0.6, 1.2, -0.3, 0.6, 1.2, 0.3],
 ];
+/** Height of the top of a carton on the packing table, and its size. */
+export const CARTON = { width: 0.44, height: 0.27, depth: 0.32 } as const;
