@@ -12,4 +12,5 @@ export const TOUR_STOPS = [
   'Vislon fasteners',
   'Metal fasteners',
   'Packing',
+  'Automated warehouse',
 ] as const;
