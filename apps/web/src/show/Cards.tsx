@@ -173,6 +173,7 @@ function PersonCard({ id }: { id: string }) {
   const select = useUi((s) => s.selectPerson);
   const read = () => {
     const now = personNow(PEOPLE.indexOf(def));
+    if (!now) return '–';
   };
 }
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
