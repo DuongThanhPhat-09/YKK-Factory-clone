@@ -115,3 +115,6 @@ interface Mark {
   crossing: boolean;
 }
 const known = new WeakMap<readonly unknown[], Mark[]>();
+/** Points of a way, with one just before each crossing. */
+function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [number, number]): Mark[] {
+}
