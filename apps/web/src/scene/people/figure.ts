@@ -398,5 +398,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       bones,
     });
     const up: Weights = [[of('thigh'), 1]];
+    const low: Weights = [[of('shin'), 1]];
   }
 }
