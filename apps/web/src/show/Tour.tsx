@@ -33,6 +33,11 @@ export function TourBar() {
         </span>{' '}
         <span className="font-semibold text-ink">{TOUR_STOPS[stop]}</span>
       </span>
+      <IconButton
+        label={running ? 'Pause tour' : 'Resume tour'}
+        icon={running ? Pause : Play}
+        onClick={running ? pause : resume}
+      />
     </div>
   );
 }
