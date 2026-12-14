@@ -160,5 +160,6 @@ class Skin {
     set('color', d.color, 3);
     set('aKind', d.aKind, 1);
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(d.skinIndex, 4));
+    set('skinWeight', d.skinWeight, 4);
   }
 }
