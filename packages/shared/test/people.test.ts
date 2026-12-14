@@ -89,6 +89,7 @@ describe('where they walk', () => {
       for (let i = 1; i < path.length; i++) {
         const [q, r] = [path[i - 1]!, path[i]!];
         const len = Math.hypot(r[0] - q[0], r[2] - q[2]);
+        expect(r[1]).toBeCloseTo(oy, 6);
       }
     }
   });
