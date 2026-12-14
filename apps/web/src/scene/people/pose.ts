@@ -522,4 +522,5 @@ function bend(
   pole: THREE.Vector3,
   out: THREE.Vector3,
 ) {
+  dir.subVectors(to, from);
 }
