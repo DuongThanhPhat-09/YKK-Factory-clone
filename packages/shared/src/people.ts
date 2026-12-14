@@ -312,6 +312,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       dock: { at: [dockX - 3, dockZ - 1.6], face: 'e' },
       dockT: { at: [dockX - 5, dockZ - 2.7], face: 'n', has: 'table' },
       dockU: { at: [dockX - 8, dockZ - 2.2], face: 'w', has: 'table' },
+      dockR: { at: [dockX - 6.6, dockZ - 3], face: 's', has: 'bench' },
     },
   },
 };
