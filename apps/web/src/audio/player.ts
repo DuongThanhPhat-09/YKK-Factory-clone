@@ -107,5 +107,6 @@ export class Player {
     if (!this.playing) return;
     this.listen(ear, look);
     this.glide(this.rooms.air.gain, 0.34 * inside, 1.5);
+    this.glide(this.rooms.outdoors.gain, 0.2 * (1 - inside), 1.5);
   }
 }
