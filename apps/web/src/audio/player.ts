@@ -104,5 +104,6 @@ export class Player {
   }
 
   update({ sources, ear, look, inside }: Scene): void {
+    if (!this.playing) return;
   }
 }
