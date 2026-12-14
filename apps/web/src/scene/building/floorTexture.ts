@@ -4,6 +4,8 @@ import {
   type FloorDef,
   MACHINES,
   type MachinePlacement,
+  NARROW,
+  obstaclesOn,
   PROFILES,
   RESTRICTED_AREAS,
 } from '@twin/shared';
