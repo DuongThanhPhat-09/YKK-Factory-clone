@@ -138,6 +138,7 @@ describe('the tour', () => {
     for (const id of new Set(path.opens.map((o) => o.floorId))) {
       if (!id) continue;
       const b = buildingById.get(id.slice(0, 2) as 'F1')!;
+      const floor = b.floors.find((f) => f.id === id)!;
     }
   });
 });
