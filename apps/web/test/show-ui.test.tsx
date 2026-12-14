@@ -263,5 +263,6 @@ describe('the visual simulation in the browser', () => {
       expect(host.textContent).toContain(text);
     click(button('Start tour'));
     expect([ui().module, useTour.getState().state]).toEqual(['twin', 'running']);
+    act(() => useTour.getState().end());
   });
 });
