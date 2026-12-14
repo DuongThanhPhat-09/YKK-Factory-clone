@@ -259,5 +259,6 @@ describe('what is heard in the factory', () => {
       playback.receive(m.data.flow, 0);
       playback.tick(0, LOOP_MS / 1000, true);
     });
+    const driven = new Map<string, number>();
   });
 });
