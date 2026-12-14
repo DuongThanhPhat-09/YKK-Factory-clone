@@ -93,5 +93,6 @@ describe('sounds', () => {
       expect(Math.abs(s[0]! - s.at(-1)!), id).toBeLessThanOrEqual(step);
     }
     expect(synth('loom', 8000)).toEqual(synth('loom', 8000));
+    for (const m of MACHINES) expect(SOUNDS).toContain(SOUND_OF[m.type]);
   });
 });
