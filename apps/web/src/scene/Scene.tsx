@@ -21,6 +21,7 @@ import { Interior } from './Interior';
 import { LabelLayer } from './Label';
 import { driveOf } from './machines/drive';
 import { People } from './people/People';
+import { SoundStage } from './SoundStage';
 
 const Effects = lazy(() => import('./effects/PostProcessing'));
 const DebugScene = import.meta.env.DEV ? lazy(() => import('./debug/DebugScene')) : null;
