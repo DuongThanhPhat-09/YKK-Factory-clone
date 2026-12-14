@@ -122,3 +122,7 @@ describe('sounds', () => {
     expect(pick(close, ear, new Set(['C'])).map((s) => s.id)).toContain('C');
   });
 });
+
+/** As much of the sound of a browser as the player uses, with a record of what it was told. */
+function fakeAudio() {
+}
