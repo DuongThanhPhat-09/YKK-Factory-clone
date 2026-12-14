@@ -87,6 +87,8 @@ describe('sounds', () => {
       expect(rms, id).toBeLessThanOrEqual(LOUDNESS + 1e-6);
       expect(rms, id).toBeGreaterThan(LOUDNESS * 0.5);
       expect(top, id).toBeLessThanOrEqual(PEAK + 1e-6);
+      // The step over the seam is like any other step.
+      let step = 0;
     }
   });
 });
