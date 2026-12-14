@@ -579,4 +579,6 @@ function solve(st: Stance, fig: Figure): void {
   q[B.chest]!.setFromEuler(euler.set(-st.hip.roll * 0.5, st.twist, -st.lean, 'YXZ'));
   tmp.set(0, BODY.neck - BODY.waist, 0).applyQuaternion(q[B.chest]!);
   p[B.head]!.copy(p[B.chest]!).add(tmp);
+  // The head stays level, but for where it looks.
+  q[B.head]!.setFromEuler(euler.set(0, -st.headYaw, -(st.headPitch + st.lean * 0.45), 'YXZ'));
 }
