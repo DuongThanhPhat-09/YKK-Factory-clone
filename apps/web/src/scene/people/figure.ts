@@ -134,6 +134,10 @@ class Skin {
         if (ring.r[0] < 0.004) continue;
         const out = sign * (down ? -1 : 1);
         const facing = lying ? [out, 0, 0] : [0, out, 0];
+        const last =
+          ring === rings[0]
+            ? ring
+            : { ...ring, color: rings.at(-2)!.color, material: rings.at(-2)!.material };
       }
   }
 }
