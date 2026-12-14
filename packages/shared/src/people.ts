@@ -618,3 +618,8 @@ export const furnitureOn = (floorId: string): Obstacle[] =>
   }));
 
 const inRect = (r: Rect, x: number, z: number) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
+/** Whether a place on a floor is on a crossing, `m` metres around it included. */
+export const onCrossing = (floorId: string, x: number, z: number, m = 0): boolean =>
+  (WALKS[floorId]?.crossings ?? []).some((r) =>
+    inRect({ x0: r.x0 - m, x1: r.x1 + m, z0: r.z0 - m, z1: r.z1 + m }, x, z),
+  );
