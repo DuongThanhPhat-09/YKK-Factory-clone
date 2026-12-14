@@ -227,6 +227,12 @@ export class SimulationEngine {
 
   // ---------------------------------------------------------------- step
 
+  /**
+   * Minutes in one step. A whole power of two, so that no rounding errors add up over any number of steps. Shorter steps
+   * let the same factory be watched at a calmer pace without its movements being cut into visible pieces.
+   */
+  get tickMin(): number {
+  }
   step(): void {
     const s = this.state;
     const dt = TICK_MIN;
