@@ -100,5 +100,6 @@ describe('where they walk', () => {
         }
       }
     }
+    expect([...new Set(near)]).toEqual([]);
   });
 });
