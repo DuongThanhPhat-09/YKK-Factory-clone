@@ -165,3 +165,5 @@ interface Arm {
   /** 1: the palm faces in, as around a box. 0: it faces down. */
   grip: number;
 }
+interface Stance {
+}
