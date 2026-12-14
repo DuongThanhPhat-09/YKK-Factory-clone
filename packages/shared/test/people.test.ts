@@ -161,6 +161,7 @@ function watch(hours: number, calm: boolean) {
     for (const t of [(from + to) / 2, to]) {
       const here = f.people!.map((p) => {
         const step = personStepAt(p.steps, t)!;
+        const at = stepPose(step, t, PERSON_BODY, spot);
       });
     }
   }
