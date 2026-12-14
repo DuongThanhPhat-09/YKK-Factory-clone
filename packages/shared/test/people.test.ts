@@ -193,6 +193,7 @@ function watch(hours: number, calm: boolean) {
           const beside = Math.abs(-dx * Math.sin(h) + dz * Math.cos(h)) - W / 2;
           const gap = Math.hypot(Math.max(along, 0), Math.max(beside, 0));
           out.nearest = Math.min(out.nearest, gap);
+          if (gap < PERSON_R - 0.05) out.problems.add(`${p.id} touches ${v.id}`);
         }
       }
     }
