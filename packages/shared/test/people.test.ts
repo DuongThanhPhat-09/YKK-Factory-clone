@@ -174,6 +174,7 @@ function watch(hours: number, calm: boolean) {
           if (far > (t - was.t) * WALK_SPEED * 1.05 + 0.02)
             out.problems.add(`${p.id} jumped ${far.toFixed(2)} m`);
         }
+        last.set(p.id, { x: p.x, z: p.z, h: p.h, t, step: p.step });
       }
     }
   }
