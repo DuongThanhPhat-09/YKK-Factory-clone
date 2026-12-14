@@ -235,6 +235,7 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
   it('stores stay in their range', () => {
     const band: Record<string, [number, number]> = { WH1: [0.5, 0.7], WH2: [0.55, 0.75], WH3: [0.6, 0.8] };
     for (const { id, share } of run.stores) {
+      expect(share, id).toBeGreaterThanOrEqual(band[id]![0]);
     }
   });
 });
