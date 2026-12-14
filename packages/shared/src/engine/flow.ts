@@ -89,6 +89,8 @@ export class FlowLedger {
   tickMin = TICK_MIN;
   readonly fleet: Fleet;
   readonly yard: Yard;
+  /** People on foot. Only in the visual simulation. */
+  readonly crew: Crew | null;
 
   constructor(
     private readonly s: EngineState,
