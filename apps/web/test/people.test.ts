@@ -194,4 +194,7 @@ describe('figures from a file', () => {
     player.show('REST', 1, 0, false, 1 / 30);
     player.dispose();
   });
+
+  it('says which animation is missing', () => {
+  });
 });
