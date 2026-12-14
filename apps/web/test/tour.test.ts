@@ -241,5 +241,6 @@ describe('tour controls', () => {
     const s = () => useTour.getState();
     s().pause();
     s().resume();
+    expect(s().state).toBe('off');
   });
 });
