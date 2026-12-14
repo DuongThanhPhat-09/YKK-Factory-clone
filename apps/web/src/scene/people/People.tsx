@@ -177,6 +177,10 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           onPointerOut={() => (document.body.style.cursor = '')}
         />
       </group>
+      {tote && (
+        <group ref={box}>
+        </group>
+      )}
     </>
   );
 });
