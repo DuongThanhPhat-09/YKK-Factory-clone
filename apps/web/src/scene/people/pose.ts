@@ -284,4 +284,5 @@ function walking(
   st.hip.z = -0.02 * Math.cos(phase) * k;
   st.hip.yaw = -0.09 * left * k;
   st.hip.roll = 0.035 * Math.cos(phase) * k;
+  st.lean = 0.045 * k;
 }
