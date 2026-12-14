@@ -29,3 +29,5 @@ import { BOX, type Figure, figureAt, newFigure, SECONDS } from './pose';
 
 /** Distance from the camera beyond which the simple figure is drawn. */
 const FAR_M = { LOW: 12, MEDIUM: 30, HIGH: 55 } as const;
+/** People differ in height, but only so much that their hands still reach what they work at. */
+const heightOf = (i: number) => 0.96 + ((i * 5) % 7) * 0.012;
