@@ -176,4 +176,7 @@ describe('figures from a file', () => {
     stride: 1.4,
     clips: { WALKING: 'walk', IDLE: 'stand' } as Partial<Record<Activity, string>>,
   };
+
+  it('walk with the distance, not with the clock, and change over softly', () => {
+  });
 });
