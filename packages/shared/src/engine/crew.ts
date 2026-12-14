@@ -261,6 +261,8 @@ export class Crew {
         return { areas: [this.around(marks[k - 1], m, next)], next: minutes, pass: m.crossing };
       });
       const table = this.fleet.timetable;
+      const plan = (times: { arrive: number[]; leave: number[] }): PersonStep[] => {
+      };
     }
   }
 }
