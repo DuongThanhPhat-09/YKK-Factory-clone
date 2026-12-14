@@ -261,5 +261,6 @@ describe('the visual simulation in the browser', () => {
     await open('Settings', 'About');
     for (const text of ['Factory sounds', 'Adjust when slow', 'Start tour'])
       expect(host.textContent).toContain(text);
+    click(button('Start tour'));
   });
 });
