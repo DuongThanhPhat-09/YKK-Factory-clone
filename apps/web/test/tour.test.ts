@@ -96,6 +96,7 @@ describe('the tour', () => {
     expect(floors).toEqual([null, 'F1-1', 'F2-2', 'F2-1', 'F3-2', 'F3-1', null]);
     const home = viewFor(
       {
+        machineId: null,
       },
       {},
     );
