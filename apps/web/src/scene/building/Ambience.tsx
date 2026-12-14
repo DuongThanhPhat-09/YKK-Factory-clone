@@ -100,5 +100,7 @@ export function CrossingLights({ floorId }: { floorId: string }) {
   const [ox, , oz] = floorOrigin(floorId);
   const shown = useRef<string>('');
   useEffect(() => {
+    kerbs.forEach((k, i) => {
+    });
   }, [kerbs]);
 }
