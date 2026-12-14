@@ -167,6 +167,7 @@ export function Contacts() {
       o.position.set(x, y + 0.016, z);
       o.rotation.set(0, -heading, 0);
       o.scale.set(l, 1, w);
+      o.updateMatrix();
     };
   });
 }
