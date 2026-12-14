@@ -30,3 +30,6 @@ export function carry(distance: number): number {
   const near = NEAR_M / Math.max(NEAR_M, distance);
   return near * Math.min(1, (GONE_M - distance) / 20);
 }
+
+export const loudness = (s: Source, ear: Ear): number =>
+  s.gain * carry(Math.hypot(s.x - ear.x, s.y - ear.y, s.z - ear.z));
