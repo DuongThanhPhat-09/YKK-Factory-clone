@@ -413,6 +413,7 @@ export const PEOPLE: readonly PersonDef[] = (
       'F2-1',
       [
         inspect('dye1'),
+        inspect('dye1e', 1.1),
       ],
     ],
   ] as const
