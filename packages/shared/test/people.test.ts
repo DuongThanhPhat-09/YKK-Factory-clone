@@ -269,5 +269,6 @@ describe('the steps of a person', () => {
   }
 
   it('each begins where and when the one before ended, facing the same way', () => {
+    const [a, b] = [newSpot(), newSpot()];
   });
 });
