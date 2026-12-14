@@ -227,6 +227,7 @@ export class Crew {
     const stay = (t0: number, minutes: number): PersonStep => ({
       kind: 'rest',
       at: last.at,
+      heading: last.heading,
     });
   }
 }
