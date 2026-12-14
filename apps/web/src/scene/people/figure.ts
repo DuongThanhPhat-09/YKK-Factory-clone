@@ -72,5 +72,6 @@ class Skin {
     this.tint.set(ring.color);
     d.color.push(this.tint.r, this.tint.g, this.tint.b);
     d.aKind.push(solidKind(ring.material ?? 'fabric'));
+    const [a, b] = [ring.bones[0]!, ring.bones[1]];
   }
 }
