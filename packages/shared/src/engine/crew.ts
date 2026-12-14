@@ -199,4 +199,8 @@ export class Crew {
     const [x, , z] = floorOrigin(def.floorId);
     return [x, z];
   }
+
+  /** Plans what comes next for everybody who is soon done. Called before anything moves. */
+  step(): void {
+  }
 }
