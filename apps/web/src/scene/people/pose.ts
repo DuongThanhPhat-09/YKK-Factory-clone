@@ -235,4 +235,5 @@ function walking(
     (distanceAt(step.knots, t + 1.5 * ramp) - distanceAt(step.knots, t - 1.5 * ramp)) /
       (3 * ramp * WALK_SPEED),
   );
+  const [c, sn] = [Math.cos(root.heading), Math.sin(root.heading)];
 }
