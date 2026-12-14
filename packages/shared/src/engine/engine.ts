@@ -179,7 +179,7 @@ export class SimulationEngine {
       shippedTotal: 0,
       trend: [],
       trendAcc: {},
-      ...(show ? { show: newShow() } : {}),
+      ...(show ? { show: newShow(), layout: WALKED_LAYOUT } : {}),
     };
     return new SimulationEngine(state as EngineState);
   }
