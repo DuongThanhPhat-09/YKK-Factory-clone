@@ -97,5 +97,6 @@ export function boxParts(color: string): Part[] {
   b.body(color, [d, wall, w], [0, -h / 2 + wall / 2, 0], 0.005);
   for (const s of [-1, 1]) {
     b.body(color, [wall, h, w], [s * (d / 2 - wall / 2), 0, 0], 0.005);
+    b.body(color, [d, h, wall], [0, 0, s * (w / 2 - wall / 2)], 0.005);
   }
 }
