@@ -212,4 +212,6 @@ export function gaitOf(len: number): Gait {
 export function footAt(g: Gait, f: 0 | 1, s: number): { from: number; to: number; u: number } {
   const half = g.stride / 2;
   const at = (i: number) => clamp(i * half, 0, g.len);
+  // The step this foot took last. The feet take turns; both begin side by side.
+  let i = 2 * Math.floor((s / half + 2 * STANCE - f) / 2) + f;
 }
