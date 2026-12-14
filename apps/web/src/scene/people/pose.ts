@@ -543,4 +543,5 @@ function ankleOf(f: Foot, out: THREE.Vector3): void {
 }
 
 function solve(st: Stance, fig: Figure): void {
+  const { position: p, rotation: q } = fig;
 }
