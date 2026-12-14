@@ -558,5 +558,9 @@ function solve(st: Stance, fig: Figure): void {
   q[B.pelvis]!.setFromEuler(euler.set(st.hip.roll, st.hip.yaw, -st.lean * 0.35, 'YXZ'));
   st.feet.forEach((f, i) => {
     const s = i === 0 ? -1 : 1;
+    hip
+      .set(0, 0, s * BODY.hipZ)
+      .applyQuaternion(q[B.pelvis]!)
+      .add(p[B.pelvis]!);
   });
 }
