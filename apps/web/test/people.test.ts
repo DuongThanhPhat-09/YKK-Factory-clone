@@ -122,5 +122,6 @@ describe('how people move', () => {
     figureAt(s, t, 0, a);
     figureAt(s, s.t0, 0, b);
     figureAt(s, t, 0, b);
+    expect(b).toEqual(a);
   });
 });
