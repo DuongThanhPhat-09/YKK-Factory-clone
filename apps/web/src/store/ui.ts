@@ -200,6 +200,7 @@ export const useUi = create<UiStore>((set) => {
         batchId: null,
         focusId: null,
         closeUp: false,
+        machinePart: 'overview',
       });
     },
     leave: () =>
