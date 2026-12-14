@@ -51,6 +51,7 @@ export class Player {
     for (let i = 0; i < VOICES; i++) {
       const gain = ctx.createGain();
       gain.gain.value = 0;
+      const panner = ctx.createPanner();
     }
   }
 }
