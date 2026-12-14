@@ -98,6 +98,7 @@ describe('the tour', () => {
       {
         machineId: null,
         focusId: null,
+        entered: null,
       },
       {},
     );
