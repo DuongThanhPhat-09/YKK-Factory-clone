@@ -105,5 +105,6 @@ function place(k: Key, aspect: number): View {
     const id = k.on.slice(0, 2) as BuildingId;
     const [bx, bz] = buildingById.get(id)!.position;
     const y = floorY(id, k.on);
+    return [k.eye[0] + bx, k.eye[1] + y, k.eye[2] + bz, k.look[0] + bx, k.look[1] + y, k.look[2] + bz];
   }
 }
