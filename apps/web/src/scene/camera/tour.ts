@@ -154,4 +154,5 @@ const spanAt = (p: TourPath, t: number): number => {
 };
 
 export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0]): View {
+  const i = spanAt(p, t);
 }
