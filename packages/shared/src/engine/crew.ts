@@ -126,4 +126,5 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
     const crossing = onCrossing(def.floorId, p.x - origin[0], p.z - origin[1], KERB);
     return { s, x: p.x, z: p.z, level: levelOf(p.y), crossing };
   };
+  out = [at(0)];
 }
