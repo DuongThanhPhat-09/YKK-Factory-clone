@@ -178,6 +178,9 @@ function PersonCard({ id }: { id: string }) {
     return note ?? ACTIVITY_NAME[activity];
   };
   const [doing, setDoing] = useState(read);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read polls what is drawn
+  }, [id]);
 }
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
   const b = buildingById.get(building)!;
