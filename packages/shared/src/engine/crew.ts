@@ -136,4 +136,5 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
   }
   out.push({ ...at(len), crossing: false });
   known.set(path, out);
+  return out;
 }
