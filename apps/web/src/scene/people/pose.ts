@@ -444,4 +444,5 @@ function idling(st: Stance, x: number, all: number, seed: number): void {
 const SEAT = { back: 0.36, height: 0.46 + 0.1 } as const;
 function resting(st: Stance, x: number, all: number): void {
   const k = ease(x / 1.5) * ease((all - x) / 1.5);
+  const moving = 4 * k * (1 - k);
 }
