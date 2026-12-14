@@ -157,6 +157,7 @@ describe('how people are drawn', () => {
         g.dispose();
         return n;
       });
+      expect(tris[0]).toBeLessThan(6000);
     }
   });
 });
