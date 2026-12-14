@@ -56,4 +56,5 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   const box = useRef<THREE.Group>(null);
   const figure = useRef<Figure>(null);
   figure.current ??= newFigure();
+  const height = heightOf(i);
 });
