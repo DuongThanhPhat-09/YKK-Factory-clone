@@ -364,6 +364,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       ring(shoulder - 0.09, 0.055, 0.052, look.shirt, upper),
       ring(shoulder - 0.2, 0.048, 0.046, look.shirt, upper),
       ring(elbow + 0.03, 0.045, 0.043, look.shirt, both(0.25)),
+      ring(elbow, 0.045, 0.043, look.shirt, both(0.5)),
     ]);
   }
 }
