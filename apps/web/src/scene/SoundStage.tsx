@@ -86,5 +86,6 @@ export function soundsNow(driven: Odometers): Source[] {
   const yard = ground === null ? 1 : ground < 1 ? YARD_GAIN : 0;
   if (yard === 0) return out;
   for (const k of playback.trucks()) {
+    if (k.phase !== 'ARRIVING' && k.phase !== 'LEAVING') continue;
   }
 }
