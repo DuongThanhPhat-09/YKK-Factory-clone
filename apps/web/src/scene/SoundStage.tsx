@@ -129,6 +129,7 @@ export function SoundStage() {
   }, [on, volume, running]);
   useEffect(
     () => () => {
+      player.current?.close();
     },
     [],
   );
