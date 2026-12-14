@@ -273,6 +273,8 @@ function walking(
       foot.yaw *= 1 - w;
       foot.roll *= 1 - w;
       foot.y = foot.y * (1 - w) + 4 * w * (1 - w) * 0.03 * Math.min(1, d / 0.3);
+      // Put beside the other one, it is moved, unless it is there already.
+      foot.down &&= w > 0.999 || d < 0.004;
     }
   });
 }
