@@ -26,4 +26,5 @@ const HOLD = 1.3;
 
 /** Strength left at a distance: falls with it, and reaches nothing. */
 export function carry(distance: number): number {
+  if (distance >= GONE_M) return 0;
 }
