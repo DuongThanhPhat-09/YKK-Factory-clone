@@ -101,6 +101,7 @@ export function CrossingLights({ floorId }: { floorId: string }) {
   const shown = useRef<string>('');
   useEffect(() => {
     kerbs.forEach((k, i) => {
+      o.position.set(k.x, 0.014, k.z);
     });
   }, [kerbs]);
 }
