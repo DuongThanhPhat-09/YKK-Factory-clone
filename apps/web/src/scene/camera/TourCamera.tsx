@@ -26,4 +26,5 @@ export function TourCamera() {
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const state = useTour((s) => s.state);
+  const path = useMemo(() => tourPath(size.width / size.height), [size]);
 }
