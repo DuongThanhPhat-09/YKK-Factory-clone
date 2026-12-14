@@ -110,4 +110,7 @@ export function SoundStage() {
   const player = useRef<Player | null>(null);
   const driven = useRef<Odometers>(new Map());
   const due = useRef(0);
+
+  useEffect(() => {
+  }, [on, volume, running]);
 }
