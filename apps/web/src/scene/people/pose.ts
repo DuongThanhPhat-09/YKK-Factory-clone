@@ -632,4 +632,5 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   const carries = step.box === null;
   out.held = carries;
   out.box.set(HOLD.x, HOLD.y, 0);
+  out.boxTilt = 0;
 }
