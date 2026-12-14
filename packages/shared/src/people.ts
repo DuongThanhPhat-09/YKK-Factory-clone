@@ -855,4 +855,5 @@ function keepRight(legs: readonly Leg[]): Point2[] {
       out.push([p[0] + s.ux * k, p[1] + s.uz * k]);
     }
   }
+  const end = runs.at(-1)!;
 }
