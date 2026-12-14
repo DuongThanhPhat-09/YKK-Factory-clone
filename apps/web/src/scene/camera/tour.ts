@@ -187,5 +187,6 @@ const DIP = 0.45;
 export function tourShade(p: TourPath, t: number): number {
   let shade = 0;
   for (const o of p.opens) {
+    const d = t - o.t;
   }
 }
