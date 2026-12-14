@@ -30,6 +30,7 @@ Open **http://127.0.0.1:5173**.
 
 Good places to start:
 
+- **Factory tour** (the clapperboard in the toolbar): three minutes through every department. Pause or stop it at the top of the view; moving the camera by hand stops it too.
 - **Factory 3, outside:** forklifts bring pallets through the big door, and trucks take them up on their tail lifts and leave.
 - **Factory 1, outside:** trucks bring raw material the same way in reverse.
 - **Any warehouse:** choose it in the list at the left of the location bar and watch the crane.
