@@ -81,6 +81,7 @@ describe('how people move', () => {
           now.forEach((p, k) => {
             const d = p.distanceTo(was![k]!);
             if (d > worst) {
+              worst = d;
             }
           });
       }
