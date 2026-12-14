@@ -761,4 +761,6 @@ function netOf(floorId: string): Net {
     const all = stretches.map(([a, b]) => closest(a, b, s.at));
     return { id, at: s.at, foot: all.reduce((p, q) => (far(q, s.at) < far(p, s.at) - 1e-9 ? q : p)) };
   });
+  const link = (a: number, b: number, wide: boolean) => {
+  };
 }
