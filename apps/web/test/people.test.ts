@@ -108,6 +108,8 @@ describe('how people move', () => {
             expect(far(`upperArm${k}`, `foreArm${k}`)).toBeCloseTo(BODY.upperArm, 3);
             expect(far(`foreArm${k}`, `hand${k}`)).toBeLessThan(BODY.foreArm + 0.002);
           }
+          // Feet stay within what somebody takes up, hips between sitting and standing.
+          const hip = f.position[index('pelvis')]!.y;
         }
   });
 });
