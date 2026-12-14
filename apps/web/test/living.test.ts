@@ -106,6 +106,7 @@ describe('sounds', () => {
     const ear = { x: 0, y: 2, z: 0 };
     const at = (id: string, sound: Source['sound'], x: number): Source => ({
       id,
+      sound,
     });
   });
 });
