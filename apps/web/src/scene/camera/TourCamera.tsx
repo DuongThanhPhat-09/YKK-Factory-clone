@@ -60,6 +60,7 @@ export function TourCamera() {
   useFrame((_, frame) => {
     const tour = useTour.getState();
     if (tour.state !== 'running' || !controls) return;
+    const dt = Math.min(frame, LONGEST_FRAME);
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
