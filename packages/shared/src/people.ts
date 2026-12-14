@@ -817,5 +817,6 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
   const out: Leg[] = [];
   for (let i = b; ; i = back[i]!.from) {
     out.unshift({ p: net.nodes[i]!, wide: back[i]?.wide ?? false });
+    if (i === a) return out;
   }
 }
