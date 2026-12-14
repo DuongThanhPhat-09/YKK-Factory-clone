@@ -183,3 +183,5 @@ const foot = (side: number): Foot => ({
   roll: 0,
   down: true,
 });
+const upright = (): Stance => ({
+});
