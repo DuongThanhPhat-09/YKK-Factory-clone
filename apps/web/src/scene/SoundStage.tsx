@@ -47,4 +47,6 @@ export function soundsNow(driven: Odometers): Source[] {
         b.position[1],
         entered ? 0.15 : 0.5,
       );
+
+  const ground = entered && floorId ? floorY(entered, floorId) : null;
 }
