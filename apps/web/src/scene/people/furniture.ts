@@ -58,5 +58,12 @@ function pallets(b: Builder, x: number, z: number): void {
   for (const k of range(6)) {
     const y = k * 0.145;
     for (const i of range(3)) b.box('fabric', '#8d6f48', [0.1, 0.09, 1], [x + (i - 1) * 0.5, y + 0.045, z]);
+    for (const i of range(5))
+      b.box(
+        'fabric',
+        i % 2 ? '#a5855a' : '#b39468',
+        [1.2, 0.022, 0.14],
+        [x + (k % 2) * 0.015, y + 0.1, z + (i - 2) * 0.21],
+      );
   }
 }
