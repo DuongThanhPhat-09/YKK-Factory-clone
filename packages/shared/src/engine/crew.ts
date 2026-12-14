@@ -187,6 +187,7 @@ export class Crew {
   private around(a: Mark | undefined, m: Mark, b: Mark | undefined) {
     const [p, q] = [a ?? m, b ?? m];
     return {
+      level: m.level,
     };
   }
 }
