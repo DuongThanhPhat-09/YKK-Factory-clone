@@ -54,5 +54,7 @@ export class Adaptive {
       if (this.raised < 60) this.patience = Math.min(this.patience * 2, 96);
       return this.change(1);
     }
+    if (this.fast >= this.patience && this.level > 0) {
+    }
   }
 }
