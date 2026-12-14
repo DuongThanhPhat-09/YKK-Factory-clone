@@ -831,4 +831,6 @@ function keepRight(legs: readonly Leg[]): Point2[] {
     const off = l.wide && len > 0.8 ? KEEP_RIGHT : 0;
     return { a, b, ux, uz, off };
   });
+  // Straight on in one go, so that there is no step aside in between.
+  const runs: typeof list = [];
 }
