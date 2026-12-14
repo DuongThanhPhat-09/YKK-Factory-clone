@@ -85,6 +85,8 @@ interface Taken {
 export class FlowLedger {
   /** Detailed rows (events, jobs, transports) before this minute are not recorded. */
   logFrom = 0;
+  /** Minutes in one step of the engine. */
+  tickMin = TICK_MIN;
   readonly fleet: Fleet;
   readonly yard: Yard;
 
