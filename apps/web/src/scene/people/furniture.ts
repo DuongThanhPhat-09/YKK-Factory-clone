@@ -88,3 +88,7 @@ export function furnitureParts(floorId: string): Part[] {
   for (const { kind, x, z } of STORES[floorId] ?? []) STORE[kind](b, x, z);
   return b.build();
 }
+
+/** The box somebody carries about, around its middle. Its long side is across. */
+export function boxParts(color: string): Part[] {
+}
