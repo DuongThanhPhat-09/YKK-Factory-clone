@@ -186,6 +186,16 @@ describe('the tour', () => {
       if (was) {
         const vel = p.map((x, i) => (x - was!.p[i]!) / STEP);
         const speed = Math.hypot(...vel);
+        const turn =
+          (Math.acos(
+            Math.min(
+              1,
+              d.reduce((s, x, i) => s + x * was!.d[i]!, 0),
+            ),
+          ) *
+            180) /
+          Math.PI /
+          STEP;
       } else was = { p, d, v: [0, 0, 0] };
     }
   });
