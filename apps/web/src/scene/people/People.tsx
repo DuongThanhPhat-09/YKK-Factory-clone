@@ -120,5 +120,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     figureAt(step, t, i, f);
     g.position.set(f.x, f.y, f.z);
     g.rotation.y = -f.heading;
+    people.set(def.id, { floorId: def.floorId, x: f.x, y: f.y, z: f.z, heading: f.heading });
   });
 });
