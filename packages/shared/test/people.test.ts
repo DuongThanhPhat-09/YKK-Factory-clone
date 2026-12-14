@@ -54,6 +54,7 @@ describe('who works here', () => {
       for (const t of p.round) {
         expect(WALKS[p.floorId]!.spots[t.spot], `${p.id} ${t.spot}`).toBeDefined();
         if (t.do === 'PICK') {
+          expect(carries).toBe(false);
         } else if (t.do === 'PLACE') {
         } else if (t.do !== 'IDLE') expect(carries, `${p.id} ${t.do} with a box`).toBe(false);
       }
