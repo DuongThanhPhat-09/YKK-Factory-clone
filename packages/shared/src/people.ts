@@ -17,3 +17,5 @@ export type Doing = 'INSPECT' | 'PICK' | 'PLACE' | 'PACK' | 'IDLE' | 'REST';
 export const PERSON_R = 0.3;
 /** Walking speed, metres a minute: 1.25 m/s on the screen at normal speed. */
 export const WALK_SPEED = 20;
+/** How far from the middle of a walkway people keep to the right, so that two can pass each other. */
+export const KEEP_RIGHT = 0.31;
