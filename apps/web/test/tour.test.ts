@@ -196,6 +196,7 @@ describe('the tour', () => {
             180) /
           Math.PI /
           STEP;
+        const jerk = Math.hypot(...vel.map((x, i) => x - was!.v[i]!));
       } else was = { p, d, v: [0, 0, 0] };
     }
   });
