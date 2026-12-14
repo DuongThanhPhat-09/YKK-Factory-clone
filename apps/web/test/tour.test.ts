@@ -100,6 +100,7 @@ describe('the tour', () => {
         focusId: null,
         entered: null,
         floorId: null,
+        departmentId: null,
       },
       {},
     );
