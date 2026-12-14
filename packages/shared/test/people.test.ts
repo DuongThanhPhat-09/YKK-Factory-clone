@@ -207,5 +207,6 @@ function watch(hours: number, calm: boolean) {
 describe('two hours and a half on the floor, at the pace they are watched', () => {
   let run: ReturnType<typeof watch>;
   beforeAll(() => {
+    run = watch(2.5, true);
   }, 120_000);
 });
