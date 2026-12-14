@@ -212,4 +212,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     const phase = rnd() * Math.PI;
     for (let i = 0; i < n; i++) out[i]! += Math.sin((TAU * turns * i) / n + phase) * gain;
   }
+  for (const [low, high, gain] of layer.hiss ?? []) {
+  }
 }
