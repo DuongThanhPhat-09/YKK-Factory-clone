@@ -122,6 +122,7 @@ describe('the tour', () => {
       const [x, y, z] = tourView(p, t);
       for (const b of byFloor.get(open)!) {
         const d = gap(b, x, y, z);
+        if (d < 0.9) near.push(`${t.toFixed(1)} s ${b.name} ${d.toFixed(2)}`);
       }
     }
   });
