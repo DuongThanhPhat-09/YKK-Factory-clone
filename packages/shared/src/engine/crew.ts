@@ -127,4 +127,5 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
     return { s, x: p.x, z: p.z, level: levelOf(p.y), crossing };
   };
   out = [at(0)];
+  const fine = 0.05;
 }
