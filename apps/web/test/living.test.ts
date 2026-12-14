@@ -241,5 +241,6 @@ describe('the player', () => {
   });
 
   it('is off until somebody asks for sound, and keeps the volume', () => {
+    expect(useAudio.getState()).toMatchObject({ on: false, volume: DEFAULT_VOLUME });
   });
 });
