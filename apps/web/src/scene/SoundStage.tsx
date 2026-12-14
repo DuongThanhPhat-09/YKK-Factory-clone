@@ -67,6 +67,8 @@ export function soundsNow(driven: Odometers): Source[] {
     }
     for (const w of WAREHOUSES) {
       const m = machineById.get(w.machineId)!;
+      if (m.floorId === floorId && live?.warehouses.find((x) => x.id === w.id)?.crane.busy)
+        put(m.id, 'crane', bx + m.x, ground + 2.5, bz + m.z, 0.6);
     }
   }
 }
