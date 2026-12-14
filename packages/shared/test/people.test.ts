@@ -179,6 +179,9 @@ function watch(hours: number, calm: boolean) {
         if (p.floorId !== YARD && Math.abs(p.y - oy) > 1e-6) out.problems.add(`${p.id} off the floor`);
         for (const o of solid.get(p.floorId)!)
           if (gapTo(o.rect, p.x - ox, p.z - oz) < PERSON_R - 0.1) out.problems.add(`${p.id} in ${o.name}`);
+        for (const q of here)
+          if (q.id > p.id && Math.abs(q.y - p.y) < 2 && Math.hypot(q.x - p.x, q.z - p.z) < 0.5)
+            out.problems.add(`${p.id} meets ${q.id}`);
       }
     }
   }
