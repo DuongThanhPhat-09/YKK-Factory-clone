@@ -224,6 +224,7 @@ export function People() {
       {floors.map((f) => (
         <Furniture key={f} floorId={f} />
       ))}
+      {PEOPLE.map((def, i) => floors.includes(def.floorId) && <Person key={def.id} def={def} i={i} />)}
     </>
   );
 }
