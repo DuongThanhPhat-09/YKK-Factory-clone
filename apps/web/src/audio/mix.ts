@@ -18,3 +18,5 @@ export interface Ear {
 
 /** Sounds heard at the same time. The browser mixes them all on the processor. */
 export const VOICES = 8;
+/** Full strength up to this distance, then less with every metre, and nothing beyond the last. */
+export const NEAR_M = 7;
