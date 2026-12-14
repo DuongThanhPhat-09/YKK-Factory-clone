@@ -280,6 +280,7 @@ export class Crew {
           ...turn(z, into, end.heading, t1, on),
           {
             kind: 'rest',
+            at: end.at,
           },
         ];
       };
