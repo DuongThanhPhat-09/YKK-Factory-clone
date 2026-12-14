@@ -32,6 +32,7 @@ export class AssetPlayer {
   ) {
     this.mixer = new THREE.AnimationMixer(root);
     for (const [activity, name] of Object.entries(asset.clips) as [Activity, string][]) {
+      const clip = clips.find((c) => c.name === name);
     }
   }
 }
