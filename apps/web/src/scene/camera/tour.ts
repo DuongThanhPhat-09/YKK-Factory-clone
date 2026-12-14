@@ -25,4 +25,6 @@ interface Key {
   on?: string;
   eye: readonly [number, number, number];
   look: readonly [number, number, number];
+  /** Opens this floor, or closes the building. The picture is dark for a blink. */
+  open?: string | null;
 }
