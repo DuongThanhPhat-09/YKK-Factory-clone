@@ -110,6 +110,7 @@ function Toolbar() {
         {() => (
           <div className="flex flex-col gap-2 p-1">
             <SoundSwitch />
+            <VolumeSlider />
           </div>
         )}
       </Popover>
