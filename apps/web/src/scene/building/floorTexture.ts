@@ -28,6 +28,10 @@ const FONT = '"Inter Variable", Arial, sans-serif';
 
 type Ground = CanvasRenderingContext2D;
 type ToPixels = (n: number) => number;
+
+/** Walkways for people, between yellow lines, and crossings in white stripes where vehicles drive across them. */
+function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: number): void {
+}
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
   floor: FloorDef,
