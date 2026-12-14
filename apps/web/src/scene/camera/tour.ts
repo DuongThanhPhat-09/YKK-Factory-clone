@@ -135,4 +135,5 @@ function slopesOf(at: number[], views: View[]): View[] {
 export function tourPath(aspect = 1.6): TourPath {
   const at: number[] = [];
   let t = 0;
+  for (const k of KEYS) at.push((t += k.s));
 }
