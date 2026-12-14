@@ -274,5 +274,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   s.loft([
     shell(1.828, 0.022, 0.018),
     shell(1.82, 0.066, 0.056),
+    shell(1.795, 0.102, 0.088),
   ]);
 }
