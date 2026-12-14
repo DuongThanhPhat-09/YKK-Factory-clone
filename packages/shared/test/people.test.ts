@@ -141,6 +141,8 @@ function watch(hours: number, calm: boolean) {
   const solid = new Map(
     PEOPLE.map((p) => [
       p.floorId,
+      [
+      ],
     ]),
   );
 }
