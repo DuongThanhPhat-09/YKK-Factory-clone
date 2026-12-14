@@ -7,4 +7,5 @@ export interface TourStore {
   start: () => void;
   pause: () => void;
   resume: () => void;
+  end: () => void;
 }
