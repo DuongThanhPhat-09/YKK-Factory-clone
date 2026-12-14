@@ -15,5 +15,6 @@ import { useUi } from '../src/store/ui';
 describe('graphics that adjust themselves', () => {
   /** Draws for a time at a number of pictures a second. */
   const draw = (a: Adaptive, seconds: number, fps: number) => {
+    const levels: number[] = [];
   };
 });
