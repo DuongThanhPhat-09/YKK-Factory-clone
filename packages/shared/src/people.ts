@@ -333,4 +333,6 @@ export interface PersonDef {
   id: string;
   departmentId: string;
   floorId: string;
+  /** What they do, over and over. */
+  round: Task[];
 }
