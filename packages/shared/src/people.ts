@@ -603,3 +603,4 @@ export const FURNITURE: readonly Furniture[] = Object.entries(WALKS).flatMap(([f
 );
 
 const SIZES = { table: TABLE, packing: { width: 1.3, depth: 0.56 }, bench: BENCH } as const;
+export const furnitureSize = (k: Furniture['kind']): { width: number; depth: number } => SIZES[k];
