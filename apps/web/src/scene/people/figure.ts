@@ -272,5 +272,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   // Helmet: shell, rim and peak.
   const shell = (y: number, rx: number, rz: number, x = -0.002) => head(y, x, rx, rz, look.helmet, 'paint');
   s.loft([
+    shell(1.828, 0.022, 0.018),
   ]);
 }
