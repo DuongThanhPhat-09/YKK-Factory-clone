@@ -42,3 +42,9 @@ const ringMaterial = new THREE.MeshBasicMaterial({
   opacity: 0.9,
   depthWrite: false,
 });
+
+/** Where everybody is who is drawn. */
+export const people = new Map<
+  string,
+  { floorId: string; x: number; y: number; z: number; heading: number }
+>();
