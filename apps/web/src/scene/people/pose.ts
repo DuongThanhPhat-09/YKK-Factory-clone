@@ -134,3 +134,5 @@ export const newFigure = (): Figure => ({
     { x: 0, y: 0, z: 0, down: true },
   ],
 });
+
+const clamp = (u: number, a = 0, b = 1) => Math.min(b, Math.max(a, u));
