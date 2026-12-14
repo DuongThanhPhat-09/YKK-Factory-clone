@@ -398,3 +398,7 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
       reachFor(hand, 0.5, 0.94 + 0.02 * Math.sin(c * 2), side * 0.16, k);
   }
 }
+
+/** Places of both hands over a carton on the packing table: seconds, left x y z, right x y z. */
+const PACKING: readonly (readonly number[])[] = [
+];
