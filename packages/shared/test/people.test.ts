@@ -1,3 +1,32 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { SimulationEngine } from '../src/engine/engine';
 import { CALM_TICK_MIN } from '../src/engine/state';
+import {
+  type Activity,
+  activityAt,
+  buildingById,
+  crossingKerbs,
+  crossingStripes,
+  DEPARTMENTS,
+  floorOrigin,
+  furnitureAt,
+  furnitureOn,
+  newSpot,
+  obstaclesOn,
+  onCrossing,
+  PEOPLE,
+  PERSON_BODY,
+  PERSON_R,
+  personById,
+  type PersonStep,
+  personStepAt,
+  spotAt,
+  stepPose,
+  storesOn,
+  VEHICLES,
+  vehicleAt,
+  WALK_SPEED,
+  walkRoute,
+  WALKS,
+  YARD,
+} from '../src/index';
