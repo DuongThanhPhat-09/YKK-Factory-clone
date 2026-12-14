@@ -109,4 +109,6 @@ export interface Figure {
   y: number;
   z: number;
   heading: number;
+  /** Place and rotation of each bone, in the space of the figure. */
+  position: THREE.Vector3[];
 }
