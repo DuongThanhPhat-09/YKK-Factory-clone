@@ -16,3 +16,4 @@ import { Player } from '../audio/player';
 import { SOUND_OF, type SoundId } from '../audio/synth';
 import { useAudio } from '../store/audio';
 import { processing, simRunning, statusOf, useLive } from '../store/live';
+import { useUi } from '../store/ui';
