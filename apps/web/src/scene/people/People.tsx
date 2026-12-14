@@ -107,5 +107,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     if (!now) return;
     const { step, t } = now;
     const f = figure.current!;
+    // Nothing has changed, as when the simulation is paused.
+    const same = last.current.t === t && last.current.step === step;
   });
 });
