@@ -94,6 +94,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       form1: { at: [-14.5, -14.25], face: 's' },
       form2: { at: [-5.65, -12.2], face: 'w' },
       assy2: { at: [-4.9, -3.75], face: 's' },
+      surf: { at: [2, -14.25], face: 's' },
     },
   },
 };
