@@ -5,3 +5,8 @@ export const degraded = { level: 0 };
 export const useDegraded = create<{ level: number }>(() => ({ level: 0 }));
 
 export const LEVELS = 3;
+/**
+ * Pictures a second below which something is left out, and above which it comes back. A browser that saves power draws
+ * 30, and that is not slow.
+ */
+export const SLOW_FPS = 27;
