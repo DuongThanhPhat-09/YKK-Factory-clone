@@ -230,4 +230,5 @@ function walking(
 ): void {
   const { ramp, axle } = PERSON_BODY;
   const s = smoothDistance(step.knots, t, ramp);
+  const g = gaitOf(lengthOf(step.path));
 }
