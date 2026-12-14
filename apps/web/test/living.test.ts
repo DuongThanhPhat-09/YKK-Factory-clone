@@ -208,5 +208,6 @@ describe('the player', () => {
     p.set(1, false);
     expect(master()).toBe(0);
     expect(told.suspend).toBe(0);
+    vi.advanceTimersByTime(3000);
   });
 });
