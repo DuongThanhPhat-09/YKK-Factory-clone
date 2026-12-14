@@ -12,4 +12,18 @@ export function SoundSwitch() {
 
 export function VolumeSlider() {
   const { on, volume, setVolume } = useAudio();
+  return (
+    <input
+      type="range"
+      aria-label="Volume"
+      aria-valuetext={`${Math.round(volume * 100)}%`}
+      min={0}
+      max={100}
+      step={5}
+      value={Math.round(volume * 100)}
+      disabled={!on}
+      onChange={(e) => setVolume(Number(e.target.value) / 100)}
+      className="h-5 w-32 accent-accent disabled:opacity-40"
+    />
+  );
 }
