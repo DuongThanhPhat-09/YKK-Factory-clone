@@ -269,6 +269,7 @@ describe('what is heard in the factory', () => {
         const m = MACHINES.find((x) => x.id === s.id);
         if (!m) continue;
         expect(m.floorId).toBe('F2-2');
+        expect(useLive.getState().live!.flow.machines[m.id]!.state).toBe('PROCESSING');
       }
     }
   });
