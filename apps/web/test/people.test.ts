@@ -16,5 +16,6 @@ beforeAll(() => {
   });
   const found = PEOPLE.map(() => new Map<number, PersonStep>());
   for (let i = 0; i < 30 * 32; i++) {
+    runner.tick();
   }
 }, 60_000);
