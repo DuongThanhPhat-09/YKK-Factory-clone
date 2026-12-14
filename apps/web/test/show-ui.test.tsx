@@ -226,5 +226,6 @@ describe('the visual simulation in the browser', () => {
     act(() => ui().selectDoor(DOORS[0]!.id));
     expect(ui().personId).toBeNull();
     act(() => ui().selectPerson('W-01'));
+    act(() => void window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
   });
 });
