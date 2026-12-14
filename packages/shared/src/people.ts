@@ -951,3 +951,5 @@ export function personStepAt(steps: readonly PersonStep[], t: number): PersonSte
   for (const s of steps) if (s.t0 <= t + 1e-9) found = s;
   return found;
 }
+export function activityAt(step: PersonStep, t: number): { activity: Activity; note: string | null } {
+}
