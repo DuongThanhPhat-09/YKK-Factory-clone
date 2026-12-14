@@ -25,3 +25,4 @@ import { AssetPlayer, PERSON_ASSET, type PersonAsset } from './asset';
 import { figureGeometry, lookOf, newSkeleton } from './figure';
 import { boxParts, furnitureParts } from './furniture';
 import { personNow } from './now';
+import { BOX, type Figure, figureAt, newFigure, SECONDS } from './pose';
