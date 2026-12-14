@@ -386,5 +386,8 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         ring(wrist - 0.095, 0.012, 0.011, GLOVE, hand, 0.058, -0.02),
         ring(wrist - 0.105, 0.004, 0.004, GLOVE, hand, 0.058, -0.021),
       ]);
+
+    // Legs: the trousers fall over the shoes.
+    const zl = side * hipZ;
   }
 }
