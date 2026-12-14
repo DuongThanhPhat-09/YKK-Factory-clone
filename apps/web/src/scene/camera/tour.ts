@@ -21,4 +21,6 @@ interface Key {
   /** Seconds since the moment before. */
   s: number;
   stop: number;
+  /** Floor the coordinates are measured on; without it they are those of the site. */
+  on?: string;
 }
