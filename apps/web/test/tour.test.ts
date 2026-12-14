@@ -171,6 +171,7 @@ describe('the tour', () => {
       }
       expect(tourShade(path, o.t)).toBe(1);
       expect(tourShade(path, o.t - 1)).toBe(0);
+      expect(tourShade(path, o.t + 1)).toBe(0);
     }
   });
 });
