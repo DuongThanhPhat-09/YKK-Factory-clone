@@ -314,6 +314,7 @@ export const reserveFloor = (areas: typeof reserved): void => {
 const WALKED = '#people';
 export const WALKED_LAYOUT: PlacementMap = { [WALKED]: undefined };
 const isWalked = (places?: PlacementMap): boolean => places !== undefined && WALKED in places;
+
 /** Everything solid on a floor. */
 export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] {
   const b = buildingAt(floorId);
