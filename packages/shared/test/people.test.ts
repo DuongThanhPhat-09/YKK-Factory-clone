@@ -156,5 +156,6 @@ function watch(hours: number, calm: boolean) {
     e.drainEvents();
     const f = e.live({ running: true, speed: 1 }, 0).flow;
     e.flow.fleet.clearTrails();
+    const { from, to } = f.window;
   }
 }
