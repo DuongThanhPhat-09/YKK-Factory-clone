@@ -96,6 +96,7 @@ class Skin {
         : [x + c * ring.r[0], y, z + s * ring.r[1]];
     };
     const slope = (i: number) => {
+      const [p, q] = [rings[Math.max(0, i - 1)]!, rings[Math.min(rings.length - 1, i + 1)]!];
     };
   }
 }
