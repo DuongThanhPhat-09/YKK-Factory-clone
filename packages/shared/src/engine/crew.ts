@@ -110,4 +110,5 @@ const puts = (def: PersonDef, k: number) => def.round.slice(0, k + 1).filter((t)
 interface Mark {
   s: number;
   x: number;
+  z: number;
 }
