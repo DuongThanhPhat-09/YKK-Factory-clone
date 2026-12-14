@@ -920,4 +920,5 @@ export interface PersonLive {
   floorId: string;
   /** What is done in the time of the message, and what comes right after it. */
   steps: PersonStep[];
+  activity: Activity;
 }
