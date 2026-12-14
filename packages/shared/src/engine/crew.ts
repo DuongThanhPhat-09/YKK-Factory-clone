@@ -243,6 +243,7 @@ export class Crew {
       const [a, z] = [path[0]!, path.at(-1)!];
       // The way somebody faces as they are drawn, which a corner right at the end of the way does not change at once.
       const facing = (s: number) => pose(path, s, PERSON_BODY.axle, newSpot()).heading;
+      const out = facing(0);
     }
   }
 }
