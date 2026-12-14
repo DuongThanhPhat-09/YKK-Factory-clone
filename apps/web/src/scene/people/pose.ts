@@ -541,3 +541,6 @@ function ankleOf(f: Foot, out: THREE.Vector3): void {
   const y = r >= 0 ? ball * s + ankle * c : ankle * c - heel * s;
   out.set(f.x + x * Math.cos(f.yaw), f.y + y, f.z + x * Math.sin(f.yaw));
 }
+
+function solve(st: Stance, fig: Figure): void {
+}
