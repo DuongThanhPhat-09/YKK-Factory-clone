@@ -124,6 +124,7 @@ describe('the tour', () => {
         const d = gap(b, x, y, z);
         if (d < 0.9) near.push(`${t.toFixed(1)} s ${b.name} ${d.toFixed(2)}`);
       }
+      expect(y).toBeGreaterThan(4);
     }
   });
 });
