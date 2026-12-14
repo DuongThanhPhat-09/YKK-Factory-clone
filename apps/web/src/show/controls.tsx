@@ -9,3 +9,6 @@ export function SoundSwitch() {
   const on = useAudio((s) => s.on);
   return <Switch label={`Sound ${onOff(on).toLowerCase()}`} on={on} onChange={useAudio.getState().setOn} />;
 }
+
+export function VolumeSlider() {
+}
