@@ -92,6 +92,7 @@ export const newCrew = (): CrewRt => ({
           at,
           heading,
           t0: 0,
+          t1: 0.2 + chance(i, 3) * task.min,
         },
       ],
     };
