@@ -4,4 +4,5 @@ import { create } from 'zustand';
 export interface TourStore {
   state: 'off' | 'running' | 'paused';
   stop: number;
+  start: () => void;
 }
