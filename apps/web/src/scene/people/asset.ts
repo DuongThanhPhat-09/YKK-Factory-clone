@@ -1,2 +1,10 @@
 import type { Activity } from '@twin/shared';
 import * as THREE from 'three';
+
+/**
+ * Figures from a file instead of the built-in one. Put a rigged GLB in `public/models`, set `url` to it, and name its
+ * animations here: everything else stays as it is. Ahead has to be +z in the file, as is usual; `turn` is there for
+ * files in which it is not.
+ */
+export interface PersonAsset {
+}
