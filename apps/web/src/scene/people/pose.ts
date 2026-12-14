@@ -102,3 +102,6 @@ const STRIDE = 1.24;
 /** Share of a stride for which a foot stays on the floor, before and after the body is over it. */
 const STANCE = 0.27;
 const LATERAL = BODY.hipZ;
+
+export interface Figure {
+}
