@@ -69,5 +69,6 @@ export class Player {
   }
 
   private loop(id: SoundId, pace: number): AudioBufferSourceNode {
+    let buffer = this.buffers.get(id);
   }
 }
