@@ -623,3 +623,9 @@ export const onCrossing = (floorId: string, x: number, z: number, m = 0): boolea
   (WALKS[floorId]?.crossings ?? []).some((r) =>
     inRect({ x0: r.x0 - m, x1: r.x1 + m, z0: r.z0 - m, z1: r.z1 + m }, x, z),
   );
+
+/** Where walkways enter and leave the crossings of a floor: across the way people go. */
+export function crossingKerbs(
+  floorId: string,
+): { x: number; z: number; alongX: boolean; half: number; crossing: number }[] {
+}
