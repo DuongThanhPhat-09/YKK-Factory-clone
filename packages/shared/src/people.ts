@@ -794,3 +794,5 @@ interface Leg {
   /** Whether the stretch that ends here is on a walkway with room for two. */
   wide: boolean;
 }
+function shortest(floorId: string, from: string, to: string): Leg[] {
+}
