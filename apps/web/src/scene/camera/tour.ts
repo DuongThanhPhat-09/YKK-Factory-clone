@@ -131,3 +131,6 @@ function slopesOf(at: number[], views: View[]): View[] {
     }),
   ) as View[];
 }
+
+export function tourPath(aspect = 1.6): TourPath {
+}
