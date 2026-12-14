@@ -135,5 +135,7 @@ describe('the tour', () => {
     const eye = new THREE.Vector3();
     const on = new THREE.Vector3();
     const near = new Set<string>();
+    for (const id of new Set(path.opens.map((o) => o.floorId))) {
+    }
   });
 });
