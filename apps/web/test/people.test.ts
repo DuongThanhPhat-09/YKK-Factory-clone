@@ -155,6 +155,7 @@ describe('how people are drawn', () => {
         expect(size.z / 2).toBeLessThan(PERSON_R + 0.06);
         const n = (g.index?.count ?? g.attributes['position']!.count) / 3;
         g.dispose();
+        return n;
       });
     }
   });
