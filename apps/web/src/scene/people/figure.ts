@@ -174,4 +174,8 @@ const clampSlope = (k: number) => Math.max(-3, Math.min(3, k));
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 14 : 7);
   const { waist, shoulder, upperArm, foreArm, pelvis, thigh, shin, hipZ, shoulderZ } = BODY;
+
+  // Torso: hips in trousers, then the shirt.
+  const body = (y: number, x: number, rx: number, rz: number, color: string, k: number): Ring => ({
+  });
 }
