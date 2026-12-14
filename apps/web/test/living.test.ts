@@ -244,5 +244,6 @@ describe('the player', () => {
     expect(useAudio.getState()).toMatchObject({ on: false, volume: DEFAULT_VOLUME });
     useAudio.getState().setVolume(7);
     expect(useAudio.getState().volume).toBe(1);
+    useAudio.getState().setVolume(0.3);
   });
 });
