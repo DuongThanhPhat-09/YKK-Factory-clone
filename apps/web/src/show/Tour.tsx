@@ -14,3 +14,7 @@ export const TourShade = () => (
     style={{ opacity: 0 }}
   />
 );
+
+/** Where the tour is, and the two things to do about it. Moving the camera by hand ends it too. */
+export function TourBar() {
+}
