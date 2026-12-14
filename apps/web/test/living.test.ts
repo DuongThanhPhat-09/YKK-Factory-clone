@@ -97,5 +97,6 @@ describe('sounds', () => {
   });
 
   it('fade with distance, down to nothing', () => {
+    expect(carry(0)).toBe(1);
   });
 });
