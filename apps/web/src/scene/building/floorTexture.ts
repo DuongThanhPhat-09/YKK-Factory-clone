@@ -146,6 +146,7 @@ function paintLight(
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
   }
+  void floorId;
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
