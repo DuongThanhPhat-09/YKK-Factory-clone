@@ -185,5 +185,6 @@ export class Crew {
   }
   /** The floor somebody needs between half way from the point before and half way to the next one. */
   private around(a: Mark | undefined, m: Mark, b: Mark | undefined) {
+    const [p, q] = [a ?? m, b ?? m];
   }
 }
