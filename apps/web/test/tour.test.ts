@@ -66,6 +66,7 @@ function solids(open: string | null): Box[] {
         z0: r.z0 + bz,
         z1: r.z1 + bz,
         y0: y,
+        y1: y + PROFILES[m.type].height,
       });
     }
   }
