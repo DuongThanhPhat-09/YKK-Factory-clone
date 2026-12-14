@@ -172,4 +172,5 @@ interface Stance {
   headYaw: number;
   headPitch: number;
   feet: [Foot, Foot];
+  arms: [Arm, Arm];
 }
