@@ -114,6 +114,7 @@ function paintLight(
   S: number,
 ): void {
   const bays = Math.max(3, Math.round(w / 8));
+  const step = (w - 0.8) / bays;
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
