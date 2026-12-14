@@ -159,4 +159,5 @@ interface Arm {
   bend: number;
   /** Where the palm goes instead, and how far it has got there. */
   x: number;
+  y: number;
 }
