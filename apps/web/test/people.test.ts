@@ -96,5 +96,9 @@ describe('how people move', () => {
 
   it('limbs keep their length whatever is done', () => {
     const f = newFigure();
+    for (const [i, steps] of rounds)
+      for (const s of steps.slice(0, 14))
+        for (const u of [0.1, 0.35, 0.5, 0.8]) {
+        }
   });
 });
