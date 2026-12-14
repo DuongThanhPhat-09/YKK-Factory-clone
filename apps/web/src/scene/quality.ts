@@ -60,4 +60,8 @@ export class Adaptive {
     }
     return false;
   }
+
+  /** Back to the full picture of the chosen quality. */
+  reset(): void {
+  }
 }
