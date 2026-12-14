@@ -144,6 +144,7 @@ export function SoundStage() {
       sources: soundsNow(driven.current),
       ear: camera.position,
       look,
+      inside: useUi.getState().entered ? 1 : 0,
     });
   });
 }
