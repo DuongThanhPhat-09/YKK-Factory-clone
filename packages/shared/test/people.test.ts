@@ -93,6 +93,8 @@ describe('where they walk', () => {
         for (let s = 0; s <= len; s += 0.1) {
           const x = q[0] + ((r[0] - q[0]) * s) / len - ox;
           const zz = q[2] + ((r[2] - q[2]) * s) / len - oz;
+          for (const o of solid)
+            if (gapTo(o.rect, x, zz) < PERSON_R - 0.05) near.push(`${p.id} ${from}>${to} ${o.name}`);
         }
       }
     }
