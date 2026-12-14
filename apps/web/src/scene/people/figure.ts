@@ -8,4 +8,5 @@ import { BODY, type BoneName, BONES, restOf } from './pose';
  * It shows nobody in particular, and no real uniform.
  */
 export interface Look {
+  skin: string;
 }
