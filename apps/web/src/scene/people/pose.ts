@@ -344,4 +344,5 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
     0,
   );
   fig.held = k > 0.42;
+  hold(st, fig.box, reach);
 }
