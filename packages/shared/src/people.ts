@@ -613,4 +613,5 @@ const rectOf = (f: Furniture): Rect => {
 /** The tables and benches of a floor, as solid things. */
 export const furnitureOn = (floorId: string): Obstacle[] =>
   FURNITURE.filter((f) => f.floorId === floorId).map((f) => ({
+    name: f.kind === 'bench' ? 'Bench' : 'Table',
   }));
