@@ -289,6 +289,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       vmd1: { at: [8.55, -10], face: 'e' },
       vmd1e: { at: [16.45, -10], face: 'w' },
       tableC: { at: [12.5, -13.6], face: 's', has: 'table' },
+      vch: { at: [22.5, -8.55], face: 's' },
     },
   },
 };
