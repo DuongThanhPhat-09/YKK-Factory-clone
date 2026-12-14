@@ -144,4 +144,5 @@ function fakeAudio() {
     };
     return n;
   };
+  const gains: ReturnType<typeof node>[] = [];
 }
