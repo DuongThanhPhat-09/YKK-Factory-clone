@@ -158,6 +158,7 @@ export class Player {
     if (l.positionX) {
       this.glide(l.positionX, ear.x, 0.1);
       this.glide(l.positionY, ear.y, 0.1);
+      this.glide(l.positionZ, ear.z, 0.1);
     } else {
     }
   }
