@@ -120,6 +120,8 @@ describe('the tour', () => {
       const open = tourFloor(p, t);
       if (!byFloor.has(open)) byFloor.set(open, solids(open));
       const [x, y, z] = tourView(p, t);
+      for (const b of byFloor.get(open)!) {
+      }
     }
   });
 });
