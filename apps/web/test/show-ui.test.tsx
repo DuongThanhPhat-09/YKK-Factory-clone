@@ -220,6 +220,7 @@ describe('the visual simulation in the browser', () => {
       expect(card.textContent).toContain(`Worker ${p.id}`);
       expect([...card.querySelectorAll('dt')].map((x) => x.textContent)).toEqual(['Activity', 'Department']);
       expect(card.textContent).toContain('Fictional');
+      expect(buttons(card).map(nameOf)).toEqual(['Close']);
     }
   });
 });
