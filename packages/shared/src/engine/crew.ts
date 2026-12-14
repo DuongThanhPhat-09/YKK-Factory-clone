@@ -105,3 +105,4 @@ export const newCrew = (): CrewRt => ({
   longest: 0,
   stayed: 0,
 });
+const puts = (def: PersonDef, k: number) => def.round.slice(0, k + 1).filter((t) => t.do === 'PLACE').length;
