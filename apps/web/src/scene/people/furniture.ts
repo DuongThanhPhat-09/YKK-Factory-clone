@@ -30,4 +30,6 @@ function packing(b: Builder): void {
         [0.05, h - 0.05, 0.05],
         [x * (depth / 2 - 0.04), (h - 0.05) / 2, z * (width / 2 - 0.05)],
       );
+  // The carton being packed, flat ones below, and tape.
+  const { width: w, height: t, depth: d } = CARTON;
 }
