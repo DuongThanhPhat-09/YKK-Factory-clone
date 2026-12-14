@@ -164,6 +164,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       dye1e: { at: [-14.65, -12.2], face: 'w' },
       dye2: { at: [-9.5, -14.75], face: 's' },
       dye2e: { at: [-6.1, -11.8], face: 'w' },
+      tableA: { at: [-3.2, -14.5], face: 's', has: 'table' },
     },
   },
 };
