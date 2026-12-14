@@ -148,4 +148,6 @@ interface Foot {
   y: number;
   z: number;
   yaw: number;
+  /** Heel up, or toes up if negative. */
+  roll: number;
 }
