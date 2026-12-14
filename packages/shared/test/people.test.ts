@@ -211,5 +211,6 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
   }, 120_000);
 
   it('nobody touches a vehicle, a machine or one another, and nobody jumps', () => {
+    expect([...run.problems]).toEqual([]);
   });
 });
