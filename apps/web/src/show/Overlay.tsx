@@ -43,6 +43,12 @@ function Toolbar() {
       <IconButton label="Reset camera" icon={RotateCcw} onClick={resetView} />
       <IconButton label="Top view" icon={Grid2x2} on={preset === 'top'} onClick={() => setPreset('top')} />
       <IconButton label="Isometric view" icon={Box} on={preset === 'iso'} onClick={() => setPreset('iso')} />
+      <IconButton
+        label={touring ? 'Stop tour' : 'Factory tour'}
+        icon={Clapperboard}
+        on={touring}
+        onClick={() => (touring ? useTour.getState().end() : useTour.getState().start())}
+      />
       {rule}
       <Popover label="Floor" icon={Layers} on={entered !== null}>
         {(close) => (
