@@ -1700,6 +1700,7 @@ export class Fleet {
       const now = this.current(v);
       if (v.blocked || !now || (now.kind !== 'drive' && now.kind !== 'turn')) return false;
       try {
+        const tasks = this.left(v);
       } catch (error) {
       }
     });
