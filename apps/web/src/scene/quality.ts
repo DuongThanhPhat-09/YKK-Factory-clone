@@ -41,6 +41,7 @@ export class Adaptive {
     if (!(dt > 0) || dt > HITCH_S) return false;
     if (this.settle > 0) {
       this.settle -= dt;
+      return false;
     }
   }
 }
