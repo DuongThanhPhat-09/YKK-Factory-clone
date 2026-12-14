@@ -191,4 +191,5 @@ function fakeAudio() {
 
 describe('the player', () => {
   beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
 });
