@@ -55,6 +55,7 @@ export class Player {
       panner.panningModel = 'equalpower';
       // The distance is in the strength already (see carry): the panner only gives the direction.
       panner.rolloffFactor = 0;
+      gain.connect(panner).connect(this.master);
     }
   }
 }
