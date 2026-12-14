@@ -276,6 +276,7 @@ export class Crew {
         return [
           ...(t0 > start + 1e-6 ? [stay(start, t0 - start)] : []),
           ...turn(a, last.heading, out, t0, off),
+          { kind: 'drive', path, knots: thin(knots), t0: t0 + off, t1, ...box },
         ];
       };
     }
