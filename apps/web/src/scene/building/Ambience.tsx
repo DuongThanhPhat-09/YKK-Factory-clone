@@ -13,3 +13,9 @@ import { people } from '../people/People';
 import { degraded, still } from '../quality';
 
 const o = new THREE.Object3D();
+
+// ------------------------------------------------------------------ fans
+
+/** Blades around the origin, turning about z. */
+function bladesOf(radius: number, blades: number, width: number, pitch: number): THREE.BufferGeometry {
+}
