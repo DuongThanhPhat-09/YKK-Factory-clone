@@ -107,5 +107,6 @@ describe('the tour', () => {
       {},
     );
     expect(tourView(path, 0)).toEqual(home);
+    tourView(path, path.length).forEach((v, i) => expect(v).toBeCloseTo(home![i]!, 6));
   });
 });
