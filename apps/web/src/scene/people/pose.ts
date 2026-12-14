@@ -585,5 +585,6 @@ function solve(st: Stance, fig: Figure): void {
   st.arms.forEach((a, i) => {
     const s = i === 0 ? -1 : 1;
     const chest = q[B.chest]!;
+    const shoulder = p[B.upperArmL + i]!;
   });
 }
