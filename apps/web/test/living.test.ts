@@ -206,5 +206,6 @@ describe('the player', () => {
     expect(master()).toBeGreaterThan(half * 2);
     expect(told.resume).toBeGreaterThan(0);
     p.set(1, false);
+    expect(master()).toBe(0);
   });
 });
