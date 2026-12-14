@@ -18,4 +18,6 @@ export const TOUR_STOPS = [
 
 /** A moment of the tour. The floor it belongs to gives its coordinates: from the middle of the floor's surface. */
 interface Key {
+  /** Seconds since the moment before. */
+  s: number;
 }
