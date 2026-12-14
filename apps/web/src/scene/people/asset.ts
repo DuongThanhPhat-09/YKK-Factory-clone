@@ -40,4 +40,8 @@ export class AssetPlayer {
       this.actions.set(activity, action);
     }
   }
+
+  /** `seconds` since the activity began, `walked` metres on this way, `dt` seconds since the last picture. */
+  show(activity: Activity, seconds: number, walked: number, moving: boolean, dt: number): void {
+  }
 }
