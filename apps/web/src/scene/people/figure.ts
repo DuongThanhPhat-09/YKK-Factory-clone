@@ -179,5 +179,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   const body = (y: number, x: number, rx: number, rz: number, color: string, k: number): Ring => ({
     at: [x, y, 0],
     r: [rx, rz],
+    color,
   });
 }
