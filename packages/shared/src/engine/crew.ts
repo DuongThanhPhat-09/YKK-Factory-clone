@@ -284,6 +284,7 @@ export class Crew {
             heading: end.heading,
             t0: t1 + on,
             t1: t1 + on + min,
+            do: task.do,
           },
         ];
       };
