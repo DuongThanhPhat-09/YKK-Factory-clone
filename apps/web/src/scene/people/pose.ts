@@ -403,4 +403,5 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
 const PACKING: readonly (readonly number[])[] = [
   [0, 0.6, 1.2, -0.3, 0.6, 1.2, 0.3],
   [0.9, 0.62, 1.19, -0.05, 0.62, 1.19, 0.05],
+  [1.5, 0.62, 1.17, -0.05, 0.62, 1.17, 0.05],
 ];
