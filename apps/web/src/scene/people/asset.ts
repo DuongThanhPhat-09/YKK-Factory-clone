@@ -56,4 +56,6 @@ export class AssetPlayer {
     }
     this.mixer.update(0);
   }
+  dispose(): void {
+  }
 }
