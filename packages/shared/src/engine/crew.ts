@@ -282,6 +282,7 @@ export class Crew {
             kind: 'rest',
             at: end.at,
             heading: end.heading,
+            t0: t1 + on,
           },
         ];
       };
