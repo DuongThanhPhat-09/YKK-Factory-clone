@@ -105,4 +105,5 @@ const look = new THREE.Vector3();
 /** Sound of the factory around the camera. Nothing is made, or calculated, until it is switched on. */
 export function SoundStage() {
   const on = useAudio((s) => s.on);
+  const volume = useAudio((s) => s.volume);
 }
