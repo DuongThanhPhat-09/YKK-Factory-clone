@@ -266,5 +266,7 @@ function walking(
     // One foot after the other.
     const going = ease(f === 0 ? pace * 2 : pace * 2 - 0.6);
     const w = (1 - going) * waits;
+    if (w > 0) {
+    }
   });
 }
