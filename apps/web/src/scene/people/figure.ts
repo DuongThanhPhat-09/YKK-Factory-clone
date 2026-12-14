@@ -242,6 +242,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         ...head(1.5, -0.003, 0.054, 0.054, look.skin),
         bones: [
           ['head', 0.5],
+          ['chest', 0.5],
         ],
       },
     ],
