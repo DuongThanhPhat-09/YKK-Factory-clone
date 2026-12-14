@@ -205,4 +205,5 @@ interface Gait {
   stride: number;
 }
 export function gaitOf(len: number): Gait {
+  const n = Math.max(1, Math.round(len / (STRIDE / 2)));
 }
