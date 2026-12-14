@@ -665,5 +665,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
     const o = out.feet[i]!;
     o.x = root.x + f.x * c - f.z * s;
     o.z = root.z + f.x * s + f.z * c;
+    o.y = f.y;
   });
 }
