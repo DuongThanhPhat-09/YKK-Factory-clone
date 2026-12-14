@@ -250,5 +250,6 @@ describe('the visual simulation in the browser', () => {
 
   it('sound is off until it is switched on, and has a volume', async () => {
     const on = () => useAudio.getState().on;
+    expect(on()).toBe(false);
   });
 });
