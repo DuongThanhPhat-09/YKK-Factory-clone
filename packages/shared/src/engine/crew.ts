@@ -208,6 +208,7 @@ export class Crew {
       const gone = p.steps.findIndex((x) => x.t1 >= from - 0.05);
       if (gone > 0) p.steps.splice(0, gone);
       else if (gone < 0) p.steps.splice(0, p.steps.length - 1);
+      if (p.steps.at(-1)!.t1 - now < AHEAD_MIN) this.next(p);
     }
   }
 }
