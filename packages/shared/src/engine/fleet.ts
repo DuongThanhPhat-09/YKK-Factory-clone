@@ -1701,6 +1701,7 @@ export class Fleet {
       if (v.blocked || !now || (now.kind !== 'drive' && now.kind !== 'turn')) return false;
       try {
         const tasks = this.left(v);
+        const steps = tasks && this.draft(v, this.startFor(v), tasks);
       } catch (error) {
       }
     });
