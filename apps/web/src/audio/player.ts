@@ -53,6 +53,8 @@ export class Player {
       gain.gain.value = 0;
       const panner = ctx.createPanner();
       panner.panningModel = 'equalpower';
+      // The distance is in the strength already (see carry): the panner only gives the direction.
+      panner.rolloffFactor = 0;
     }
   }
 }
