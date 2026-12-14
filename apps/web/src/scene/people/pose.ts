@@ -648,4 +648,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
       else if (!carries) idling(st, x, all, seed);
     }
   }
+  if (carries && !(step.kind === 'rest' && step.do === 'PLACE')) {
+  }
 }
