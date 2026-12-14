@@ -606,4 +606,5 @@ const SIZES = { table: TABLE, packing: { width: 1.3, depth: 0.56 }, bench: BENCH
 export const furnitureSize = (k: Furniture['kind']): { width: number; depth: number } => SIZES[k];
 const rectOf = (f: Furniture): Rect => {
   const { width, depth } = SIZES[f.kind];
+  const alongX = Math.abs(Math.sin(f.heading)) > 0.5;
 };
