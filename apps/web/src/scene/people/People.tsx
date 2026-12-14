@@ -26,3 +26,6 @@ import { figureGeometry, lookOf, newSkeleton } from './figure';
 import { boxParts, furnitureParts } from './furniture';
 import { personNow } from './now';
 import { BOX, type Figure, figureAt, newFigure, SECONDS } from './pose';
+
+/** Distance from the camera beyond which the simple figure is drawn. */
+const FAR_M = { LOW: 12, MEDIUM: 30, HIGH: 55 } as const;
