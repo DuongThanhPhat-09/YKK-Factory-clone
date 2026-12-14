@@ -68,6 +68,7 @@ export function TourCamera() {
       if (reel.lead > 0) return;
     }
     const fresh = floor.current === undefined;
+    if (!fresh) reel.t += dt;
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
