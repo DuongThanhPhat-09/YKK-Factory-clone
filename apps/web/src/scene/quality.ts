@@ -66,5 +66,6 @@ export class Adaptive {
     this.level = this.time = this.frames = this.slow = this.fast = 0;
     this.settle = SETTLE_S;
     this.patience = FAST_WINDOWS;
+    this.raised = Infinity;
   }
 }
