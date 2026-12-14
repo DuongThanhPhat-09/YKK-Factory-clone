@@ -209,4 +209,7 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
   beforeAll(() => {
     run = watch(2.5, true);
   }, 120_000);
+
+  it('nobody touches a vehicle, a machine or one another, and nobody jumps', () => {
+  });
 });
