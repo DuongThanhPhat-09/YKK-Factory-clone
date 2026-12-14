@@ -196,5 +196,6 @@ describe('figures from a file', () => {
   });
 
   it('says which animation is missing', () => {
+    expect(() => new AssetPlayer(new THREE.Object3D(), [clip('walk', 1)], asset)).toThrow(/stand/);
   });
 });
