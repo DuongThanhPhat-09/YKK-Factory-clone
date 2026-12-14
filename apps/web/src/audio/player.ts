@@ -165,6 +165,7 @@ export class Player {
     } else {
       // Firefox
       l.setPosition(ear.x, ear.y, ear.z);
+      l.setOrientation(look.x, look.y, look.z, 0, 1, 0);
     }
   }
 }
