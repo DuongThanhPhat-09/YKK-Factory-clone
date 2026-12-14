@@ -790,4 +790,5 @@ export function walkRoute(floorId: string, from: string, to: string): Point3[] {
 }
 
 interface Leg {
+  p: Point2;
 }
