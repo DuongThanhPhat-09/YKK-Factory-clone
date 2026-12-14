@@ -9,4 +9,7 @@ const inUse = new Set<object>();
  * there leaves the graphics card drawing from deleted ones, so it waits to see whether the object is kept.
  */
 export function useRelease<T extends object>(owner: T, free: (owner: T) => void): void {
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `free` only touches its argument
+  }, [owner]);
 }
