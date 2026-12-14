@@ -272,6 +272,7 @@ function walking(
       foot.z = mix(foot.z, side * LATERAL, w);
       foot.yaw *= 1 - w;
       foot.roll *= 1 - w;
+      foot.y = foot.y * (1 - w) + 4 * w * (1 - w) * 0.03 * Math.min(1, d / 0.3);
     }
   });
 }
