@@ -51,4 +51,5 @@ export const people = new Map<
 
 /** Somebody at work: the figure, the box they carry about, and what can be clicked. */
 const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
+  const selected = useUi((s) => s.personId === def.id);
 });
