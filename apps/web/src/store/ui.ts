@@ -44,6 +44,7 @@ interface UiStore {
   selectDoor: (id: string | null) => void;
   /** Person whose card is open. */
   personId: string | null;
+  selectPerson: (id: string | null) => void;
   preset: CameraPreset;
   /** Changes whenever the camera should move. */
   cameraTick: number;
