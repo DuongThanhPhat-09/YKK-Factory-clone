@@ -140,5 +140,6 @@ export function tourPath(aspect = 1.6): TourPath {
   return {
     at,
     views,
+    slopes: slopesOf(at, views),
   };
 }
