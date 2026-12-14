@@ -271,6 +271,8 @@ export class Crew {
           if (k < marks.length - 1 && (k === 0 || left > came + 1e-6))
             knots.push([left + (k === 0 ? off + ramp : 0), m.s]);
         });
+        const turn = (at: typeof a, from: number, to: number, t: number, minutes: number): PersonStep[] =>
+          minutes > 0.001 ? [{ kind: 'turn', at, heading: from, to, t0: t, t1: t + minutes, ...box }] : [];
       };
     }
   }
