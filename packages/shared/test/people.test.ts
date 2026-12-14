@@ -167,6 +167,8 @@ function watch(hours: number, calm: boolean) {
         if (note) out.waited++;
         return { id: p.id, floorId: p.floorId, step, x: at.x, y: at.y, z: at.z, h: at.heading };
       });
+      for (const p of here) {
+      }
     }
   }
 }
