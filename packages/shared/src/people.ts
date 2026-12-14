@@ -202,6 +202,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       // metal line, along the west wall and over to the chain machine
       [
         [-28.4, 7],
+        [-28.4, -3.55],
       ],
     ],
   },
