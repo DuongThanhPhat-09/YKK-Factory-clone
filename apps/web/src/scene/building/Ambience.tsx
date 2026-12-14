@@ -54,5 +54,7 @@ export function Fans({
     const mesh = ref.current;
     if (!mesh || still(degraded.level)) return;
     const dt = Math.min(raw, 0.1);
+    // They take a moment to get going, and to stop.
+    speed.current += ((simRunning() ? 1 : 0) - speed.current) * Math.min(1, dt * 1.5);
   });
 }
