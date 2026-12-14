@@ -135,6 +135,12 @@ function paintLight(
     const reach = 1.9 * S;
     const at = (u: number, size: number) => u * size;
     const along = (a: number, b: number, size: number) => (a === b ? 0 : a < b ? reach : size - reach);
+    const g = c.createLinearGradient(
+      at(x0, W),
+      at(y0, H),
+      x0 === x1 ? 0 : along(x0, x1, W),
+      y0 === y1 ? 0 : along(y0, y1, H),
+    );
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
