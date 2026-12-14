@@ -72,5 +72,6 @@ describe('graphics that adjust themselves', () => {
   it('can be switched off, and the choice is kept', () => {
     expect(useUi.getState().adaptive).toBe(true);
     useUi.getState().setAdaptive(false);
+    expect(localStorage.getItem('twin.adaptive')).toBe('off');
   });
 });
