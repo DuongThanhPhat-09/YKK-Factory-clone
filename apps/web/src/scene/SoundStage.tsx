@@ -32,4 +32,5 @@ export type Odometers = Map<string, number>;
  * building only the ventilation on its roof is heard, and indoors little of what goes on in the yard.
  */
 export function soundsNow(driven: Odometers): Source[] {
+  const { entered, floorId } = useUi.getState();
 }
