@@ -112,6 +112,7 @@ const savedQuality = (): Quality => {
   return q === 'LOW' || q === 'HIGH' ? q : 'MEDIUM';
 };
 
+const ADAPTIVE_KEY = 'twin.adaptive';
 const LIGHTING_KEY = 'twin.lighting';
 const savedLighting = (): LightingPreset =>
   LIGHTING_PRESETS.find((l) => l === localStorage.getItem(LIGHTING_KEY)) ?? 'DAY';
