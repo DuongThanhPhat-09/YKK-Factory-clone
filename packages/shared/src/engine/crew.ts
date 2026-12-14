@@ -190,6 +190,7 @@ export class Crew {
       level: m.level,
       x0: (p.x + m.x) / 2,
       z0: (p.z + m.z) / 2,
+      x1: (q.x + m.x) / 2,
     };
   }
 }
