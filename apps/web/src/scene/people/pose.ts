@@ -245,5 +245,6 @@ function walking(
     return { x: x * c + z * sn, z: -x * sn + z * c, yaw: wrapAngle(at.heading - root.heading) };
   };
   ([0, 1] as const).forEach((f) => {
+    const side = f === 0 ? -1 : 1;
   });
 }
