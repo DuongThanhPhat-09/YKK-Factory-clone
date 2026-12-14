@@ -192,6 +192,7 @@ function overheadParts(
     }
   // Large slow fans between the trusses.
   const fans = [0.25, 0.75].map((k): [number, number, number] => [
+    -w / 2 + 0.4 + (Math.floor(bays * k) + 0.5) * step,
   ]);
 }
 
