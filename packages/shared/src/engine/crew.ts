@@ -332,5 +332,6 @@ export class Crew {
   }
 
   live(): PersonLive[] {
+    const { from, to } = this.fleet.window;
   }
 }
