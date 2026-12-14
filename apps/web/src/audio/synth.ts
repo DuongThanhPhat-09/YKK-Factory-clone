@@ -250,4 +250,5 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     top = Math.max(top, Math.abs(out[i]!));
   }
   const k = Math.min(LOUDNESS / Math.sqrt(sum / n), PEAK / top);
+  for (let i = 0; i < n; i++) out[i]! *= k;
 }
