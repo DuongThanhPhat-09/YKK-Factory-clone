@@ -13,4 +13,5 @@ const VOLUME_KEY = 'twin.volume';
 export const DEFAULT_VOLUME = 0.5;
 const savedVolume = (): number => {
   const v = Number.parseFloat(localStorage.getItem(VOLUME_KEY) ?? '');
+  return v >= 0 && v <= 1 ? v : DEFAULT_VOLUME;
 };
