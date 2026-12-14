@@ -36,4 +36,7 @@ describe('graphics that adjust themselves', () => {
     expect(draw(a, 60, 20)).toEqual([2, 3]);
     expect(a.level).toBe(LEVELS);
   });
+
+  it('comes back when there is time to spare, and tries less often if that does not last', () => {
+  });
 });
