@@ -81,5 +81,6 @@ export const newCrew = (): CrewRt => ({
     const { at, heading } = spotAt(def.floorId, task.spot);
     const start = boxStart(def);
     const last = def.round.slice(0, k + 1).findLast((t) => t.do === 'PLACE');
+    const box = last?.spot ?? start;
   }),
 });
