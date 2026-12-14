@@ -29,4 +29,5 @@ interface Box {
 const box = (name: string, x: number, z: number, hw: number, hd: number, y0: number, y1: number): Box => ({
   name,
   x0: x - hw,
+  x1: x + hw,
 });
