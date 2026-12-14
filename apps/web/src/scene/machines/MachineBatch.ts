@@ -5,7 +5,7 @@ import type { Part, V3 } from '../kit';
 import { inOneDraw } from '../materials/solid';
 import { castsShadow, isWeb, MATERIALS, WEB_SPEED } from '../materials/surfaces';
 import { tintOf } from '../flow/goods';
-import { advanceDrive, type Drive, driveOf } from './drive';
+import { advanceDrive, type Drive, driveOf, tempo } from './drive';
 import {
   dialAngle,
   during,
