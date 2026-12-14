@@ -5,6 +5,7 @@ import { order } from '../sim/link';
 import { SPEEDS } from '../sim/runner';
 import { useLive } from '../store/live';
 import { LIGHTING_PRESETS, QUALITIES, useUi } from '../store/ui';
+import { useTour } from '../store/tour';
 import { Sheet } from './Sheet';
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
