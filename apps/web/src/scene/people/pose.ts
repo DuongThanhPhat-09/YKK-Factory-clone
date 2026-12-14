@@ -590,5 +590,7 @@ function solve(st: Stance, fig: Figure): void {
       .set(0, BODY.shoulder - BODY.waist, s * BODY.shoulderZ)
       .applyQuaternion(chest)
       .add(p[B.chest]!);
+    // Hanging and swinging.
+    qa.setFromEuler(euler.set(-s * a.out, 0, a.swing, 'ZXY')).premultiply(chest);
   });
 }
