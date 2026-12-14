@@ -188,6 +188,7 @@ export class Crew {
     const [p, q] = [a ?? m, b ?? m];
     return {
       level: m.level,
+      x0: (p.x + m.x) / 2,
     };
   }
 }
