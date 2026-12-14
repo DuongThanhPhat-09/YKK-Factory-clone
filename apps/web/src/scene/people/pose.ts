@@ -304,5 +304,6 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
   st.feet.forEach((foot, f) => {
     const k = u * 2 * n - (f === first ? 0 : 1);
     const j = Math.floor(k / 2);
+    const go = clamp(k - 2 * j);
   });
 }
