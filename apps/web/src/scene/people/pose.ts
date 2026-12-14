@@ -538,4 +538,5 @@ function ankleOf(f: Foot, out: THREE.Vector3): void {
   const [c, s] = [Math.cos(r), Math.sin(r)];
   // x is measured from where the ankle is when the foot is flat.
   const x = r >= 0 ? ball - ball * c + ankle * s : -heel + heel * c + ankle * s;
+  const y = r >= 0 ? ball * s + ankle * c : ankle * c - heel * s;
 }
