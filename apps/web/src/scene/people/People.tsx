@@ -114,5 +114,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     drawn.meshes[0].visible = !far;
     drawn.meshes[1].visible = far;
     if (same && !PERSON_ASSET) return;
+    // Seen small, every other picture will do.
+    if (far && degraded.level >= 3 && Math.floor(clock.elapsedTime * 60 + i) % 2 === 0) return;
   });
 });
