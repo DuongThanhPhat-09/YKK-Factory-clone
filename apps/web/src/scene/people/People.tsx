@@ -179,6 +179,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       </group>
       {tote && (
         <group ref={box}>
+          <Parts parts={tote} />
         </group>
       )}
     </>
