@@ -84,4 +84,5 @@ export const DRAW: Record<Furniture['kind'], (b: Builder) => void> = { table, pa
 /** The tables and benches people use on a floor, in its own coordinates. */
 export function furnitureParts(floorId: string): Part[] {
   const b = new Builder(true);
+  for (const f of FURNITURE) if (f.floorId === floorId) b.placed([f.x, 0, f.z], -f.heading, DRAW[f.kind]);
 }
