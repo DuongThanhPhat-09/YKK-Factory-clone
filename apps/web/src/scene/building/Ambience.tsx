@@ -67,4 +67,5 @@ export function Fans({
     });
     mesh.instanceMatrix.needsUpdate = true;
   });
+  if (at.length === 0) return null;
 }
