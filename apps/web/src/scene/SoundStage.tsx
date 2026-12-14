@@ -97,3 +97,6 @@ export function soundsNow(driven: Odometers): Source[] {
   });
   return out;
 }
+
+/** Seconds between two looks at what makes a noise. */
+const EVERY_S = 0.25;
