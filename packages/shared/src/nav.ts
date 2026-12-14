@@ -327,6 +327,7 @@ export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] 
     // crash barriers where the aisle meets the walls
     ...[-1, 1].map((s) => at('Crash barrier', s * (b.width / 2 - 0.5), b.depth / 2 - 3, 0.12, 2.1)),
     ...(lift ? [at('Goods lift', lift.x, lift.z, LIFT_HALF + 0.1, LIFT_HALF + 0.1)] : []),
+    ...(isWalked(places) ? reserved(floorId) : []),
   ];
 }
 
