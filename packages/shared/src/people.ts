@@ -769,5 +769,6 @@ function netOf(floorId: string): Net {
   };
   const points = [...stretches.flatMap(([a, b]) => [a, b]), ...feet.map((f) => f.foot)];
   for (const [a, b, wide] of stretches) {
+    const on = points.filter((p) => far(p, closest(a, b, p)) < 0.02).sort((p, q) => far(a, p) - far(a, q));
   }
 }
