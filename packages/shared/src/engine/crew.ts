@@ -40,3 +40,6 @@ import {
   timesAt,
   Timetable,
 } from './traffic';
+
+/** Minutes before somebody is done with one thing at which the next one is planned: vehicles take it into account. */
+const AHEAD_MIN = 0.4;
