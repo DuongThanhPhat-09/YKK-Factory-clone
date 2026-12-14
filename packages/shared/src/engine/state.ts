@@ -16,6 +16,7 @@ import type {
   MovementDto,
   PlacementMap,
   Point3,
+  PersonStep,
   ProductId,
   VehicleStatus,
   QualityDto,
