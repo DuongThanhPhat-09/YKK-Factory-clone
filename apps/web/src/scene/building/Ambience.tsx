@@ -126,4 +126,12 @@ export function CrossingLights({ floorId }: { floorId: string }) {
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   });
   if (kerbs.length === 0) return null;
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[studGeometry, studMaterial, kerbs.length]}
+      frustumCulled={false}
+      raycast={noRaycast}
+    />
+  );
 }
