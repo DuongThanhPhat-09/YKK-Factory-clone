@@ -453,3 +453,7 @@ function resting(st: Stance, x: number, all: number): void {
   st.arms.forEach((a, f) => reachFor(a, 0.0, 0.64, (f === 0 ? -1 : 1) * 0.13, k));
   for (const foot of st.feet) foot.yaw *= 1 + k;
 }
+
+// ------------------------------------------------------------------ bones
+
+const v = () => new THREE.Vector3();
