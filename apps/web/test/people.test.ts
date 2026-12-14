@@ -38,6 +38,8 @@ describe('how people move', () => {
     for (const [i, steps] of rounds)
       for (const s of steps.filter((x) => x.kind === 'drive').slice(0, 3)) {
         let was: { x: number; z: number; down: boolean }[] | null = null;
+        for (let t = s.t0; t < s.t1; t += FRAME) {
+        }
       }
   });
 });
