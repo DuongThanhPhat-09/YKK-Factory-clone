@@ -751,5 +751,6 @@ function netOf(floorId: string): Net {
   const node = (p: Point2) => {
     const i = net.nodes.findIndex((q) => far(p, q) < 0.02);
     if (i >= 0) return i;
+    net.edges.push([]);
   };
 }
