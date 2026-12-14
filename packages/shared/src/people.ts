@@ -923,4 +923,5 @@ export interface PersonLive {
   activity: Activity;
   note: string | null;
   position: Point3;
+  heading: number;
 }
