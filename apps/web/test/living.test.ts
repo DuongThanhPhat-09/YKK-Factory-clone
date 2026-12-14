@@ -162,5 +162,6 @@ function fakeAudio() {
       return g;
     },
     createPanner: () => node({ panningModel: '', rolloffFactor: 1 }),
+    createDynamicsCompressor: () => node({ threshold: param(), ratio: param() }),
   };
 }
