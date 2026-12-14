@@ -840,4 +840,5 @@ function keepRight(legs: readonly Leg[]): Point2[] {
       last.off = Math.max(last.off, s.off);
     } else runs.push({ ...s });
   }
+  if (runs.length === 0) return [legs[0]!.p];
 }
