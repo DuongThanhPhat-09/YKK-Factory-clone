@@ -203,3 +203,6 @@ function watch(hours: number, calm: boolean) {
   out.stores = live.warehouses.map((w) => ({ id: w.id, share: w.occupied / w.total }));
   return out;
 }
+
+describe('two hours and a half on the floor, at the pace they are watched', () => {
+});
