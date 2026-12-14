@@ -63,3 +63,4 @@ const KERB = 0.35;
 const nobody = new Timetable();
 
 const levelOf = (y: number) => (y > 4 ? 2 : 1);
+const round = (n: number) => Math.round(n * 1000) / 1000;
