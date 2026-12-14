@@ -301,6 +301,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     for (const z of [-1, 1])
       s.loft([
         { ...head(1.648, 0.0, 0.015, 0.008, look.skin), at: [-0.004, 1.648, z * 0.084] },
+        { ...head(1.625, 0.0, 0.02, 0.011, look.skin), at: [-0.002, 1.625, z * 0.087] },
       ]);
   }
 }
