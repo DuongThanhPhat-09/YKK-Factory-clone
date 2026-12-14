@@ -49,5 +49,6 @@ export class Adaptive {
     const fps = this.frames / this.time;
     this.time = this.frames = 0;
     this.slow = fps < SLOW_FPS ? this.slow + 1 : 0;
+    this.fast = fps > FAST_FPS ? this.fast + 1 : 0;
   }
 }
