@@ -185,4 +185,5 @@ const foot = (side: number): Foot => ({
 });
 const upright = (): Stance => ({
   hip: { x: 0, y: 0, z: 0, yaw: 0, roll: 0 },
+  lean: 0,
 });
