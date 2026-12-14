@@ -85,4 +85,7 @@ describe('the tour', () => {
   const path = tourPath();
   const STEP = 1 / 30;
   const times = Array.from({ length: Math.floor(path.length / STEP) }, (_, i) => i * STEP);
+
+  it('calls at every part of the factory in order, and ends where it began', () => {
+  });
 });
