@@ -496,6 +496,7 @@ export const PEOPLE: readonly PersonDef[] = (
         put('tableA'),
         inspect('cin', 1.1),
         idle('watch', 0.3),
+        rest('rest1'),
       ],
     ],
   ] as const
