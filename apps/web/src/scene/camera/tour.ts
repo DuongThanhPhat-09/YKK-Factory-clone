@@ -188,5 +188,7 @@ export function tourShade(p: TourPath, t: number): number {
   let shade = 0;
   for (const o of p.opens) {
     const d = t - o.t;
+    // Building up the next floor may take a moment: it is dark until a little after.
+    shade = Math.max(shade, d < 0 ? 1 + d / DIP : 1 - (d - 0.15) / DIP);
   }
 }
