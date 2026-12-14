@@ -327,6 +327,7 @@ export class Fleet {
   }
   /** Where vehicles and people are going to be, and when. People come after the vehicles. */
   get timetable(): Timetable {
+    return this.floor;
   }
 
   /** Notes in the timetable what a vehicle is going to do. */
