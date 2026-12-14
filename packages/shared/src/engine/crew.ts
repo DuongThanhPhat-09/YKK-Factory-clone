@@ -339,6 +339,7 @@ export class Crew {
       const at = stepPose(step, to, PERSON_BODY, newSpot());
       return {
         id: p.id,
+        departmentId: def.departmentId,
       };
     });
   }
