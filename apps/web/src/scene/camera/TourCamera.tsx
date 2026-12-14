@@ -16,3 +16,10 @@ const view: View = [0, 0, 0, 0, 0, 0];
 /** Where the tour is. Kept apart from React, and from the store, because it changes every frame. */
 export const reel = { t: 0, lead: 0 };
 if (import.meta.env.DEV) Object.assign(window, { __reel: reel });
+
+/**
+ * Takes the camera round while the tour runs. Any movement of the camera by hand, and any choice that moves it, ends
+ * the tour where it is.
+ */
+export function TourCamera() {
+}
