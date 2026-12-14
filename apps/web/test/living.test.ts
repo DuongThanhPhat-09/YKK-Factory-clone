@@ -234,5 +234,6 @@ describe('the player', () => {
     expect(told.started).toBe(before);
     p.update({ sources: [], ear, look, inside: 0 });
     expect(p.heard).toEqual([]);
+    expect(told.stopped).toBe(1);
   });
 });
