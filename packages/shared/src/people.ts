@@ -772,4 +772,6 @@ function netOf(floorId: string): Net {
     const on = points.filter((p) => far(p, closest(a, b, p)) < 0.02).sort((p, q) => far(a, p) - far(a, q));
     for (let i = 1; i < on.length; i++) link(node(on[i - 1]!), node(on[i]!), wide);
   }
+  for (const f of feet) {
+  }
 }
