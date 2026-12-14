@@ -164,6 +164,8 @@ describe('the tour', () => {
   it('is over the roof whenever a floor opens, so that the camera is never shut in', () => {
     for (const o of path.opens) {
       const [x, y, z] = tourView(path, o.t);
+      for (const b of BUILDINGS) {
+      }
     }
   });
 });
