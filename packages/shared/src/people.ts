@@ -575,4 +575,5 @@ export const storesOn = (floorId: string): Obstacle[] =>
 export interface Furniture {
   kind: NonNullable<Spot2['has']>;
   floorId: string;
+  spot: string;
 }
