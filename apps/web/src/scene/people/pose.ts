@@ -97,3 +97,5 @@ export function restOf(bone: BoneName): [number, number, number] {
 export const BOX = { width: 0.36, height: 0.22, depth: 0.28 } as const;
 /** Simulated minutes to seconds on the screen at normal speed. */
 export const SECONDS = 16;
+/** Length of two steps. */
+const STRIDE = 1.24;
