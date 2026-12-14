@@ -308,7 +308,8 @@ export const useUi = create<UiStore>((set) => {
       else return false;
       return true;
     },
-    selectBatch: (batchId) => set((s) => ({ batchId, details: batchId !== null && s.details })),
+    selectBatch: (batchId) =>
+      set((s) => ({ batchId, personId: null, details: batchId !== null && s.details })),
     showBatch: (id, at) => {
       const m = at ? machineById.get(at) : undefined;
       if (m)
