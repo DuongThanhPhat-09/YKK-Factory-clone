@@ -11,4 +11,5 @@ const RATE = 16_000;
 interface Voice {
   gain: GainNode;
   panner: PannerNode;
+  source: AudioBufferSourceNode | null;
 }
