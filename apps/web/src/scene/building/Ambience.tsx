@@ -57,5 +57,6 @@ export function Fans({
     // They take a moment to get going, and to stop.
     speed.current += ((simRunning() ? 1 : 0) - speed.current) * Math.min(1, dt * 1.5);
     if (speed.current < 0.002 && drawn.current === angle.current) return;
+    angle.current += speed.current * dt * (flat ? 2.6 : 9);
   });
 }
