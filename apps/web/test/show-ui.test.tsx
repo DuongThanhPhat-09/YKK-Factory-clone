@@ -42,6 +42,7 @@ const { Runner } = await import('../src/sim/runner');
 const { useLive } = await import('../src/store/live');
 const { useUi } = await import('../src/store/ui');
 const { useTour } = await import('../src/store/tour');
+const { useAudio } = await import('../src/store/audio');
 
 let runner: InstanceType<typeof Runner>;
 /** The simulation, beside the page as in a worker, but run by hand. */
