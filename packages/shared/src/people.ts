@@ -723,3 +723,5 @@ export function walkAreas(floorId: string): Obstacle[] {
     });
   return [...out, ...furnitureOn(floorId), ...storesOn(floorId)];
 }
+
+reserveFloor(walkAreas);
