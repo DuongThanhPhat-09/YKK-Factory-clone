@@ -189,5 +189,6 @@ describe('figures from a file', () => {
     const between = root.position.x;
     expect(between).toBeGreaterThan(0.2);
     for (let i = 0; i < 90; i++) player.show('IDLE', 2, 0, false, 1 / 30);
+    expect(root.position.x).toBeCloseTo(0, 2);
   });
 });
