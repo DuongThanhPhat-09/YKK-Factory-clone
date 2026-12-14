@@ -246,5 +246,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
   for (const v of out) mean += v / n;
   for (let i = 0; i < n; i++) {
     out[i]! -= mean;
+    sum += out[i]! ** 2;
   }
 }
