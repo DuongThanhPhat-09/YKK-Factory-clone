@@ -50,6 +50,7 @@ describe('how people move', () => {
               expect(Math.hypot(q.x - w.x, q.z - w.z), `${PEOPLE[i]!.id} slides`).toBeLessThan(0.004);
             }
           });
+          was = f.feet.map((q) => ({ x: q.x, z: q.z, down: q.down }));
         }
       }
   });
