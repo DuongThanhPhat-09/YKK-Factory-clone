@@ -8,6 +8,7 @@ export type TruckPhase = 'ARRIVING' | 'DOCKED' | 'HANDLING' | 'LEAVING';
 
 /** Minutes for each movement: about 12 km/h as the visual simulation shows it, a pace for a factory yard. */
 export const TRUCK_ARRIVE_MIN = 6;
+export const TRUCK_LEAVE_MIN = 5;
 /** Minutes to move one pallet between a truck and the dock. */
 export const PALLET_HANDLING_MIN = 1.5;
 /** Share of an arrival that is driven forwards; the rest is backing up. */
