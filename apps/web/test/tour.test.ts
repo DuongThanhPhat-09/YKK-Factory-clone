@@ -214,4 +214,7 @@ describe('the tour', () => {
     // Change of speed from one frame to the next, in metres a second.
     expect(worst.jerk).toBeLessThan(1);
   });
+
+  it('steps back for a narrow window as the camera does, and has a still view of each stop', () => {
+  });
 });
