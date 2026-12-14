@@ -8,3 +8,5 @@ interface AudioStore {
   setOn: (on: boolean) => void;
   setVolume: (volume: number) => void;
 }
+
+const VOLUME_KEY = 'twin.volume';
