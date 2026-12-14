@@ -163,6 +163,8 @@ export class Player {
       this.glide(l.forwardY, look.y, 0.1);
       this.glide(l.forwardZ, look.z, 0.1);
     } else {
+      // Firefox
+      l.setPosition(ear.x, ear.y, ear.z);
     }
   }
 }
