@@ -272,5 +272,6 @@ describe('what is heard in the factory', () => {
         expect(useLive.getState().live!.flow.machines[m.id]!.state).toBe('PROCESSING');
       }
     }
+    expect([...heard].some((id) => id.startsWith('WVG'))).toBe(true);
   });
 });
