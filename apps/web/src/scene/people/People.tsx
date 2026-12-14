@@ -203,3 +203,6 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
   });
   return <primitive object={copy} rotation-y={Math.PI / 2 + (asset.turn ?? 0)} scale={asset.scale ?? 1} />;
 }
+
+function Furniture({ floorId }: { floorId: string }) {
+}
