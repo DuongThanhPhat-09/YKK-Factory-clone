@@ -148,6 +148,16 @@ function paintLight(
   }
   void floorId;
 }
+/** Soft dark rims around whatever stands on the floor. */
+function paintContact(
+  c: Ground,
+  floorId: string,
+  placements: Record<string, MachinePlacement>,
+  px: ToPixels,
+  pz: ToPixels,
+  S: number,
+): void {
+}
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
   floor: FloorDef,
