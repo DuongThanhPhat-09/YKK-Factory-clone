@@ -371,6 +371,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       ring(wrist + 0.03, 0.039, 0.034, GLOVE, fore),
       ring(wrist + 0.005, 0.036, 0.03, GLOVE, [
         [of('foreArm'), 0.4],
+        [of('hand'), 0.6],
       ]),
     ]);
   }
