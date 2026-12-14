@@ -111,5 +111,7 @@ export class Player {
 
     const held = new Set(this.voices.flatMap((v) => v.id ?? []));
     const chosen = new Map(pick(sources, ear, held).map((s) => [s.id, s]));
+    for (const v of this.voices) {
+    }
   }
 }
