@@ -66,3 +66,6 @@ describe('who works here', () => {
     }
   });
 });
+
+describe('where they walk', () => {
+});
