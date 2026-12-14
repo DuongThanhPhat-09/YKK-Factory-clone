@@ -1676,6 +1676,7 @@ export class Fleet {
     if (!this.due(v, 'UNLOAD')) return null;
     const first = this.tasks(v, this.transport(v), this.trip(v).state === 'LOADED');
     const then = v.next && this.s.flow.transports.find((t) => t.id === v.next!.tr);
+    if (!then) return first;
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
