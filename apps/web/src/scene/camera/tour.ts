@@ -157,4 +157,5 @@ export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0])
   const i = spanAt(p, t);
   const h = p.at[i + 1]! - p.at[i]!;
   const u = Math.min(1, Math.max(0, (t - p.at[i]!) / h));
+  const [u2, u3] = [u * u, u * u * u];
 }
