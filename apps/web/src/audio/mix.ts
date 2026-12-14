@@ -48,6 +48,7 @@ export function pick(
     .sort((a, b) => b.v - a.v || (a.s.id < b.s.id ? -1 : 1))
     .filter(({ s }) => {
       const n = same.get(s.sound) ?? 0;
+      same.set(s.sound, n + 1);
     })
     .slice(0, most)
     .map((x) => x.s);
