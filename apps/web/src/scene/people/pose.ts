@@ -376,6 +376,13 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
     case 1: {
       // works at a panel
       const tap = Math.sin(c * 5.2);
+      reachFor(
+        hand,
+        0.47 + 0.025 * tap,
+        1.26 + 0.05 * Math.sin(c * 1.7),
+        side * (0.1 + 0.06 * Math.sin(c * 2.1)),
+        k,
+      );
     }
     default: // bends down to look closer
   }
