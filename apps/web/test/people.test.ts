@@ -19,4 +19,6 @@ beforeAll(() => {
     runner.tick();
     last!.flow.people!.forEach((p, k) => p.steps.forEach((s) => found[k]!.set(s.t0, s)));
   }
+  found.forEach((m, k) => {
+  });
 }, 60_000);
