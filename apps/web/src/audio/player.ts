@@ -91,5 +91,6 @@ export class Player {
 
   /** Sets how loud everything is, 0 to 1, and whether there is any sound at all. */
   set(volume: number, playing: boolean): void {
+    if (volume === this.volume && playing === this.playing) return;
   }
 }
