@@ -212,5 +212,7 @@ describe('the player', () => {
     expect(told.suspend).toBe(1);
     p.set(1, true);
     expect(master()).toBeGreaterThan(half);
+    // On again before it went to rest: it does not go to rest after all.
+    p.set(0, true);
   });
 });
