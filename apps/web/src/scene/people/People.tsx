@@ -37,4 +37,5 @@ const hidden = new THREE.MeshBasicMaterial({ visible: false });
 const reach = new THREE.CapsuleGeometry(0.42, 1.15, 2, 8);
 const ringGeometry = new THREE.RingGeometry(0.4, 0.47, 40);
 const ringMaterial = new THREE.MeshBasicMaterial({
+  color: '#00d4ff',
 });
