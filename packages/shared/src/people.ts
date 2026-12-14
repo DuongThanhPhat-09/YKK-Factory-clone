@@ -836,6 +836,7 @@ function keepRight(legs: readonly Leg[]): Point2[] {
   for (const s of list) {
     const last = runs.at(-1);
     if (last && last.ux * s.ux + last.uz * s.uz > 0.999) {
+      last.b = s.b;
     } else runs.push({ ...s });
   }
 }
