@@ -153,5 +153,6 @@ function watch(hours: number, calm: boolean) {
   const steps = (hours * 60) / e.tickMin;
   for (let k = 0; k < steps; k++) {
     e.step();
+    e.drainEvents();
   }
 }
