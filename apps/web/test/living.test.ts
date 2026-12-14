@@ -110,6 +110,7 @@ describe('sounds', () => {
       x,
       y: 1,
       z: 0,
+      gain: 0.6,
     });
   });
 });
