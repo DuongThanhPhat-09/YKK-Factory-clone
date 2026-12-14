@@ -4,7 +4,7 @@
 
 > **Independent demonstration.** This is not an official YKK system. It has no connection to any YKK system, equipment or data. Layouts, machines, identifiers, capacities and metrics are simulated. See [FACTORY_ASSUMPTIONS.md](../FACTORY_ASSUMPTIONS.md).
 
-A zipper factory in miniature, in 3D, to look at and walk around in. Machines work, carts and forklifts carry what they make, cranes fill and empty the stores, and trucks come and go. It runs in the browser: there is no server to start and no database to set up.
+A zipper factory in miniature, in 3D, to look at and walk around in. Machines work, people look after them, carts and forklifts carry what they make, cranes fill and empty the stores, and trucks come and go. It runs in the browser: there is no server to start and no database to set up.
 
 There is also a [full version](#the-full-version-with-a-server) with a server, for production figures, alarms, maintenance, tracing and what-if scenarios. It is the app as it was before V4.0.
 
