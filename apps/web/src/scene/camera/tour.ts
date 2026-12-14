@@ -178,4 +178,5 @@ export function tourStop(p: TourPath, t: number): number {
 /** The floor that is open at a moment. */
 export function tourFloor(p: TourPath, t: number): string | null {
   let floorId: string | null = null;
+  for (const o of p.opens) if (o.t <= t) floorId = o.floorId;
 }
