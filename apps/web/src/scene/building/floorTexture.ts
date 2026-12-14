@@ -90,6 +90,7 @@ function walker(c: Ground): void {
   c.strokeStyle = c.fillStyle;
   c.lineCap = 'round';
   for (const line of [
+    [0, -0.5, 0, 0.1],
   ] as const) {
   }
 }
