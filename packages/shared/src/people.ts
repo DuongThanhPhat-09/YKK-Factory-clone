@@ -922,4 +922,5 @@ export interface PersonLive {
   steps: PersonStep[];
   activity: Activity;
   note: string | null;
+  position: Point3;
 }
