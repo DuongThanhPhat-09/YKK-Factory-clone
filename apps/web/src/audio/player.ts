@@ -30,4 +30,5 @@ export interface Scene {
  */
 export class Player {
   private readonly ctx: AudioContext;
+  private readonly master: GainNode;
 }
