@@ -644,6 +644,7 @@ export function crossingKerbs(
       const across = alongX ? a[1] : a[0];
       return w.crossings.flatMap((r, crossing) => {
         const [from, to, s0, s1] = alongX ? [r.x0, r.x1, r.z0, r.z1] : [r.z0, r.z1, r.x0, r.x1];
+        if (across < s0 || across > s1) return [];
       });
     }),
   );
