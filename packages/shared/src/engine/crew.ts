@@ -214,5 +214,6 @@ export class Crew {
 
   private next(p: PersonRt): void {
     const def = personById.get(p.id)!;
+    const i = this.index(p);
   }
 }
