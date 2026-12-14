@@ -109,6 +109,7 @@ describe('sounds', () => {
       sound,
       x,
       y: 1,
+      z: 0,
     });
   });
 });
