@@ -383,6 +383,7 @@ export const PEOPLE: readonly PersonDef[] = (
       YARD,
       [
         inspect('recv', 1.1),
+        pick('recvT'),
       ],
     ],
   ] as const
