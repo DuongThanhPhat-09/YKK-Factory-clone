@@ -87,6 +87,7 @@ describe('where they walk', () => {
       expect(Math.hypot(path[0]![0] - a[0], path[0]![2] - a[2])).toBeLessThan(0.01);
       expect(Math.hypot(path.at(-1)![0] - z[0], path.at(-1)![2] - z[2])).toBeLessThan(0.01);
       for (let i = 1; i < path.length; i++) {
+        const [q, r] = [path[i - 1]!, path[i]!];
       }
     }
   });
