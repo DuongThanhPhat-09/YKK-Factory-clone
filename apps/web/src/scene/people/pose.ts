@@ -99,3 +99,5 @@ export const BOX = { width: 0.36, height: 0.22, depth: 0.28 } as const;
 export const SECONDS = 16;
 /** Length of two steps. */
 const STRIDE = 1.24;
+/** Share of a stride for which a foot stays on the floor, before and after the body is over it. */
+const STANCE = 0.27;
