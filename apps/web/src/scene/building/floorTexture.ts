@@ -60,6 +60,8 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
   c.fillStyle = 'rgba(232,238,242,.5)';
   for (const { path, width } of all) {
     if (width < WALKWAY) continue;
+    for (let i = 1; i < path.length; i++) {
+    }
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
