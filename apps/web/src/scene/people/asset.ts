@@ -36,6 +36,7 @@ export class AssetPlayer {
       if (!clip) throw new Error(`No animation "${name}" in ${asset.url}`);
       const action = this.mixer.clipAction(clip);
       action.play();
+      action.setEffectiveWeight(0);
     }
   }
 }
