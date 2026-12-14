@@ -118,6 +118,7 @@ describe('the tour', () => {
     const near: string[] = [];
     for (const t of times) {
       const open = tourFloor(p, t);
+      if (!byFloor.has(open)) byFloor.set(open, solids(open));
     }
   });
 });
