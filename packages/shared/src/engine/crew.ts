@@ -47,3 +47,5 @@ const AHEAD_MIN = 0.4;
 const GAP = 0.05;
 /** Distance between the points of a way that are looked at, in metres. */
 const MARK = 0.5;
+/** Radians a minute when turning on the spot, and the time it takes to move the feet at all. */
+const TURN = 50;
