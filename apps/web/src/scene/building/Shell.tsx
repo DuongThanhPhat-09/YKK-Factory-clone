@@ -200,6 +200,7 @@ function overheadParts(
     s.cyl('paint', '#59636f', 0.04, 1.25, [x, y + 0.65, z], 'y', 10);
     s.cyl('paint', '#e8ecef', 0.16, 0.2, [x, y + 0.12, z], 'y', 18);
   }
+  return { steel: s.build(), lamps: l.build(), fans };
 }
 
 /** Truss spanning z at `x`, between two heights. */
