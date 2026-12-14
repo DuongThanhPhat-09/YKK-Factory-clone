@@ -172,4 +172,5 @@ export function tourStop(p: TourPath, t: number): number {
   const i = spanAt(p, t);
   const [from, to] = [p.at[i]!, p.at[i + 1]!];
   const opens = p.opens.some((o) => o.t === to);
+  return p.stops[t >= to || (!opens && t > (from + to) / 2) ? i + 1 : i]!;
 }
