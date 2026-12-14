@@ -165,5 +165,6 @@ class Skin {
     // Round everything it can do, so that nothing is worked out from the bones.
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.95, 0), 1.35);
     g.boundingBox = new THREE.Box3(new THREE.Vector3(-0.9, 0, -0.7), new THREE.Vector3(0.9, 1.9, 0.7));
+    return g;
   }
 }
