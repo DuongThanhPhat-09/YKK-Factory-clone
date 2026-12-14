@@ -104,4 +104,6 @@ const STANCE = 0.27;
 const LATERAL = BODY.hipZ;
 
 export interface Figure {
+  /** Place in the scene, on the floor, and direction. */
+  x: number;
 }
