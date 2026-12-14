@@ -58,6 +58,7 @@ export function TourCamera() {
   }, [on]);
 
   useFrame((_, frame) => {
+    const tour = useTour.getState();
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
