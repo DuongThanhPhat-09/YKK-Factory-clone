@@ -262,5 +262,6 @@ describe('the visual simulation in the browser', () => {
     for (const text of ['Factory sounds', 'Adjust when slow', 'Start tour'])
       expect(host.textContent).toContain(text);
     click(button('Start tour'));
+    expect([ui().module, useTour.getState().state]).toEqual(['twin', 'running']);
   });
 });
