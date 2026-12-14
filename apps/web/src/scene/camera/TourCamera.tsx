@@ -33,5 +33,6 @@ export function TourCamera() {
   useEffect(() => {
     if (!controls || !on) return;
     const { end } = useTour.getState();
+    controls.addEventListener('controlstart', end);
   }, [controls, on]);
 }
