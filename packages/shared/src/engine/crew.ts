@@ -230,6 +230,7 @@ export class Crew {
       heading: last.heading,
       t0,
       t1: t0 + minutes,
+      do: 'IDLE',
     });
   }
 }
