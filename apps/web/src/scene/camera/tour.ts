@@ -196,3 +196,5 @@ export function tourShade(p: TourPath, t: number): number {
 
 /** Without movement, for people who asked for that: the best view of each stop, for a few seconds each. */
 export const STILL_S = 7;
+export const tourStill = (p: TourPath, stop: number): number =>
+  p.at[KEYS.findIndex((k) => k.stop === stop && k.best)]!;
