@@ -308,6 +308,7 @@ export class Crew {
           const sooner = plan(schedule(nobody, i, asked, start, GAP)!);
           if (!this.fleet.giveWay(i, this.slots(p, [...p.steps, ...sooner]))) continue;
           steps = sooner;
+          waits = later;
         }
       }
     }
