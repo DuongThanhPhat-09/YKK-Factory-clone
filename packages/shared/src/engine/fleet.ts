@@ -1716,6 +1716,7 @@ export class Fleet {
         v.steps = was[k]!;
         this.hold(v);
       });
+    return made;
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
