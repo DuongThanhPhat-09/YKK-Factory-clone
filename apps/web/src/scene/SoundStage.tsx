@@ -130,6 +130,7 @@ export function SoundStage() {
   useEffect(
     () => () => {
       player.current?.close();
+      player.current = null;
     },
     [],
   );
