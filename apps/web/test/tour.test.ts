@@ -150,6 +150,8 @@ describe('the tour', () => {
         const p = g.attributes['position'] as THREE.BufferAttribute;
         for (let i = 0; i < p.count; i += 3) {
           tri.setFromAttributeAndIndices(p, i, i + 1, i + 2);
+          for (const e of eyes) {
+          }
         }
       }
     }
