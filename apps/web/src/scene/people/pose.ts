@@ -633,4 +633,8 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   out.held = carries;
   out.box.set(HOLD.x, HOLD.y, 0);
   out.boxTilt = 0;
+  if (step.kind === 'drive') walking(st, step, t, root);
+  else if (step.kind === 'turn') turning(st, step, t, root.heading);
+  else {
+  }
 }
