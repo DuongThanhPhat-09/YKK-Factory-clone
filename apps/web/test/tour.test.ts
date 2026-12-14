@@ -207,5 +207,6 @@ describe('the tour', () => {
         was = { p, d, v: vel };
       } else was = { p, d, v: [0, 0, 0] };
     }
+    expect(worst.speed).toBeLessThan(32);
   });
 });
