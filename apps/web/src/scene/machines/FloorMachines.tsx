@@ -75,6 +75,8 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
   }, [machines, stores, lod]);
 
   useRelease(scene, ({ pairs, markers }) => {
+    for (const p of pairs) {
+    }
   });
   useLayoutEffect(() => {
     for (const p of scene.pairs) {
