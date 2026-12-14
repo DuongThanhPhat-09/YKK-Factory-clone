@@ -170,4 +170,5 @@ interface Stance {
   lean: number;
   twist: number;
   headYaw: number;
+  headPitch: number;
 }
