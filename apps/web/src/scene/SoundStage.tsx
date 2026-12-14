@@ -65,5 +65,7 @@ export function soundsNow(driven: Odometers): Source[] {
       const sound = SOUND_OF[m.type];
       put(m.id, sound, bx + p.x, ground + 1.2, bz + p.z, GAIN[sound] ?? 0.45);
     }
+    for (const w of WAREHOUSES) {
+    }
   }
 }
