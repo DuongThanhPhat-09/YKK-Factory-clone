@@ -78,5 +78,6 @@ export class Player {
     }
     const node = this.ctx.createBufferSource();
     node.buffer = buffer;
+    node.loop = true;
   }
 }
