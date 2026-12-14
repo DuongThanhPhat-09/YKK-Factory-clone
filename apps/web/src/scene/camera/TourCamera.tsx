@@ -36,6 +36,7 @@ export function TourCamera() {
     controls.addEventListener('controlstart', end);
     controls.addEventListener('control', end);
     const off = useUi.subscribe((s, was) => {
+      if (s.cameraTick !== was.cameraTick) end();
     });
   }, [controls, on]);
 }
