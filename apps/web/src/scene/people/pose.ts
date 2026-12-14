@@ -457,3 +457,16 @@ function resting(st: Stance, x: number, all: number): void {
 // ------------------------------------------------------------------ bones
 
 const v = () => new THREE.Vector3();
+const [hip, knee, end, dir, pole, side, down, tmp, ax, ay, az] = Array.from({ length: 11 }, v) as [
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+  THREE.Vector3,
+];
