@@ -101,5 +101,7 @@ class Skin {
       const grows = (q.r[0] + q.r[1] - p.r[0] - p.r[1]) / 2;
       return Math.abs(d) < 1e-5 ? Math.sign(-grows) * 4 : clampSlope(-grows / d);
     };
+    const normal = (i: number, a: number): number[] => {
+    };
   }
 }
