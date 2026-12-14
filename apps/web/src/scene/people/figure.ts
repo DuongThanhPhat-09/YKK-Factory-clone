@@ -86,5 +86,6 @@ class Skin {
     rings: readonly Ring[],
     { lying = false, a0 = 0, a1 = 2 * Math.PI, floor = -1, caps = true } = {},
   ): this {
+    const n = Math.max(3, Math.round((this.segments * (a1 - a0)) / (2 * Math.PI)));
   }
 }
