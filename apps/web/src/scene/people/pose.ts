@@ -501,4 +501,5 @@ function limb(
   dv.subVectors(to, mid).normalize();
   const c = du.dot(dv);
   fu.copy(dv).addScaledVector(du, -c).multiplyScalar(way);
+  fv.copy(du).addScaledVector(dv, -c).multiplyScalar(-way);
 }
