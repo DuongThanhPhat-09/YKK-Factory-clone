@@ -332,5 +332,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       [of('upperArm'), 1 - k],
       [of('foreArm'), k],
     ];
+    s.loft([
+    ]);
   }
 }
