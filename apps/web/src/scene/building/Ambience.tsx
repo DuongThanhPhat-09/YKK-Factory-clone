@@ -87,4 +87,5 @@ const studGeometry = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 const studMaterial = new THREE.MeshBasicMaterial({
   toneMapped: false,
   polygonOffset: true,
+  polygonOffsetFactor: -3,
 });
