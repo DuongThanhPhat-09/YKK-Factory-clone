@@ -83,6 +83,7 @@ describe('sounds', () => {
       const s = synth(id, 8000);
       expect(s.length).toBeGreaterThan(8000 * 3);
       const rms = Math.sqrt(s.reduce((a, v) => a + v * v, 0) / s.length);
+      const top = s.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
     }
   });
 });
