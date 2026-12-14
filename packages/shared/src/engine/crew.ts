@@ -49,3 +49,4 @@ const GAP = 0.05;
 const MARK = 0.5;
 /** Radians a minute when turning on the spot, and the time it takes to move the feet at all. */
 const TURN = 50;
+const TURN_MIN = 0.012;
