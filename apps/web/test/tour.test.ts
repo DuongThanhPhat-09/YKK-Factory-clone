@@ -33,4 +33,5 @@ const box = (name: string, x: number, z: number, hw: number, hd: number, y0: num
   z0: z - hd,
   z1: z + hd,
   y0,
+  y1,
 });
