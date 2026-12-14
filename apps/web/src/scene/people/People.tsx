@@ -66,6 +66,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       const geometry = figureGeometry(look, near);
       const mesh = new THREE.SkinnedMesh(geometry, MATERIALS.solid);
       mesh.boundingSphere = geometry.boundingSphere!;
+      mesh.boundingBox = geometry.boundingBox!;
     }) as [THREE.SkinnedMesh, THREE.SkinnedMesh];
   }, [i]);
 });
