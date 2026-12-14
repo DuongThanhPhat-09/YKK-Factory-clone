@@ -200,4 +200,5 @@ function watch(hours: number, calm: boolean) {
   }
   out.tasks = e.state.show!.crew.people.map((p) => p.tasks);
   const live = e.live({ running: true, speed: 1 }, 0);
+  out.stores = live.warehouses.map((w) => ({ id: w.id, share: w.occupied / w.total }));
 }
