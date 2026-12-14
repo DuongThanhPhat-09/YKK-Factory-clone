@@ -254,5 +254,6 @@ describe('the visual simulation in the browser', () => {
     click(button('Sound', region('3D view')));
     const volume = () => host.querySelector<HTMLInputElement>('input[aria-label="Volume"]')!;
     expect(volume().disabled).toBe(true);
+    click(host.querySelector('[role="switch"]')!);
   });
 });
