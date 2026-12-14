@@ -14,6 +14,7 @@ _Hosted on a free plan: the first visit can take about a minute to wake the serv
 - **Machines that work:** weaving, dyeing, molding, stamping, assembly, inspection and packing, each with its own mechanism
 - **People:** fictional workers who walk, inspect, carry, pack and take breaks, and wait for traffic at crossings
 - **Vehicles, doors, lifts and trucks:** one shared clock, no collisions
+- **Guided tour and sound:** a three-minute flight through every department, and factory sounds made in the browser
 - **Automated warehouses:** cranes store and fetch pallets around the clock
 - **Processes step by step:** how coil, Vislon and metal zippers are made
 
