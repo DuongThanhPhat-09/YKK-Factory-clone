@@ -77,6 +77,7 @@ export default function Settings() {
             <SoundSwitch />
           </Row>
           <Row label="Volume">
+            <VolumeSlider />
           </Row>
         </Card>
         <Card title="About" className="md:col-span-2">
