@@ -478,4 +478,5 @@ const euler = new THREE.Euler();
 function pointing(along: THREE.Vector3, front: THREE.Vector3, out: THREE.Quaternion): void {
   ay.copy(along).normalize().negate();
   ax.copy(front).addScaledVector(ay, -front.dot(ay));
+  if (ax.lengthSq() < 1e-6) ax.set(1, 0, 0).addScaledVector(ay, -ay.x);
 }
