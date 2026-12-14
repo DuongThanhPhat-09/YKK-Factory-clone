@@ -119,6 +119,7 @@ export class Player {
       } else if (v.id) this.release(v);
     }
     for (const v of this.voices) {
+      if (v.source || chosen.size === 0) continue;
     }
   }
 }
