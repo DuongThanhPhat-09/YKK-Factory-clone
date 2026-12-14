@@ -593,5 +593,6 @@ function solve(st: Stance, fig: Figure): void {
     // Hanging and swinging.
     qa.setFromEuler(euler.set(-s * a.out, 0, a.swing, 'ZXY')).premultiply(chest);
     knee.set(0, -BODY.upperArm, 0).applyQuaternion(qa).add(shoulder);
+    qb.setFromEuler(euler.set(0, 0, a.bend)).premultiply(qa);
   });
 }
