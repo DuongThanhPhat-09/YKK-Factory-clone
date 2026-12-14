@@ -711,6 +711,7 @@ export function walkAreas(floorId: string): Obstacle[] {
           if (c.x0 >= p.x1 || c.x1 <= p.x0 || c.z0 >= p.z1 || c.z1 <= p.z0) return [p];
           return [
             { ...p, [hi]: c[lo] },
+            { ...p, [lo]: c[hi] },
           ].filter((q) => q[hi] - q[lo] > 0.2);
         });
     }
