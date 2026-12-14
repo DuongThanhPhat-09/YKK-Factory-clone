@@ -597,5 +597,7 @@ function solve(st: Stance, fig: Figure): void {
     end.set(0, -BODY.foreArm, 0).applyQuaternion(qb).add(knee);
     const hand = q[B.handL + i]!;
     hand.copy(qb);
+    if (a.reach > 0) {
+    }
   });
 }
