@@ -497,4 +497,5 @@ function limb(
   upper: THREE.Quaternion,
   lower: THREE.Quaternion,
 ): void {
+  du.subVectors(mid, from).normalize();
 }
