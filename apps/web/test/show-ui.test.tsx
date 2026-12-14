@@ -233,5 +233,6 @@ describe('the visual simulation in the browser', () => {
   it('the tour is started, paused, resumed and stopped from the toolbar', () => {
     const tour = () => useTour.getState().state;
     expect(host.querySelector('[aria-label="Factory tour"][role="group"]')).toBeNull();
+    click(button('Factory tour', region('3D view')));
   });
 });
