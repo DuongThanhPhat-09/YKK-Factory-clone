@@ -876,4 +876,7 @@ function round(path: readonly Point2[], floorId: string): Point3[] {
     }
   }
   if (path.length > 1) out.push(path.at(-1)!);
+  return out
+    .filter((p, i) => i === 0 || i === out.length - 1 || far(p, out[i - 1]!) > 0.01)
+    .map(([x, z]) => toWorld({ floorId, x, z }));
 }
