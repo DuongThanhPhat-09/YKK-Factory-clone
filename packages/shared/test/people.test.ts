@@ -169,6 +169,8 @@ function watch(hours: number, calm: boolean) {
       });
       for (const p of here) {
         const was = last.get(p.id);
+        if (was) {
+        }
       }
     }
   }
