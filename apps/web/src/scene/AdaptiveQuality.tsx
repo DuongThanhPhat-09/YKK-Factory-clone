@@ -16,5 +16,6 @@ export function AdaptiveQuality() {
   useEffect(() => {
     judge.reset();
     apply(0);
+    return () => apply(0);
   }, [judge, on, quality]);
 }
