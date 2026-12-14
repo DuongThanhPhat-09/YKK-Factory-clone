@@ -82,6 +82,7 @@ describe('sounds', () => {
     for (const id of SOUNDS) {
       const s = synth(id, 8000);
       expect(s.length).toBeGreaterThan(8000 * 3);
+      const rms = Math.sqrt(s.reduce((a, v) => a + v * v, 0) / s.length);
     }
   });
 });
