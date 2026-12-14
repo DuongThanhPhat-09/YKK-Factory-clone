@@ -23,3 +23,6 @@ import { STOPPED } from './machines/drive';
 
 const GAIN: Partial<Record<SoundId, number>> = { press: 0.85, loom: 0.6, blower: 0.5, pump: 0.6 };
 const YARD_GAIN = 0.4;
+
+/** Metres each vehicle had driven when last asked, to know which of them move. */
+export type Odometers = Map<string, number>;
