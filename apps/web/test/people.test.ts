@@ -66,6 +66,8 @@ describe('how people move', () => {
       let was: THREE.Vector3[] | null = null;
       const [from, to] = [steps[0]!.t0, Math.min(steps.at(-1)!.t1, steps[0]!.t0 + 12)];
       let prev: PersonStep | null = null;
+      for (let t = from; t < to; t += FRAME) {
+      }
     }
   });
 });
