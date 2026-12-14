@@ -45,5 +45,6 @@ export class AssetPlayer {
   show(activity: Activity, seconds: number, walked: number, moving: boolean, dt: number): void {
     const walks = moving && this.actions.has('WALKING');
     const wanted = this.actions.get(walks ? 'WALKING' : activity) ?? this.actions.get('IDLE');
+    const k = Math.min(1, dt * 6);
   }
 }
