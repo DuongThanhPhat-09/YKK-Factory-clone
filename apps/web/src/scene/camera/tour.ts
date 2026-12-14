@@ -109,4 +109,5 @@ function place(k: Key, aspect: number): View {
   }
   const f = siteScale(aspect);
   const far = k.look.map((v, i) => v + (k.eye[i]! - v) * f);
+  return [far[0]!, far[1]!, far[2]!, ...k.look];
 }
