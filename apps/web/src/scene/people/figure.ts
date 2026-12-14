@@ -40,4 +40,5 @@ interface Ring {
   r: [number, number];
   color: string;
   bones: Weights;
+  material?: Material;
 }
