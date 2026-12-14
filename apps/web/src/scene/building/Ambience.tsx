@@ -53,5 +53,6 @@ export function Fans({
   useFrame((_, raw) => {
     const mesh = ref.current;
     if (!mesh || still(degraded.level)) return;
+    const dt = Math.min(raw, 0.1);
   });
 }
