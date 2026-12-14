@@ -395,6 +395,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       at: [dx, y, zl + side * dz],
       r: [rx, rz],
       color,
+      bones,
     });
   }
 }
