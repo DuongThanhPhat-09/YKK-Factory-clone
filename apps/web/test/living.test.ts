@@ -289,6 +289,7 @@ describe('speeds', () => {
         t = m.data.t;
       });
       runner.order({ action: 'speed', speed });
+      const from = t;
     }
   });
 });
