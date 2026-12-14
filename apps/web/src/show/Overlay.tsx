@@ -31,6 +31,7 @@ const rule = <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />;
 function Toolbar() {
   const { preset, entered, building, floorId, showShell, showFlow, showLabels, lighting, quality } = useUi();
   const sound = useAudio((s) => s.on);
+  const touring = useTour((s) => s.state !== 'off');
   const { setPreset, resetView, toggle, enter, setLighting, setQuality } = useUi.getState();
   return (
     <div
