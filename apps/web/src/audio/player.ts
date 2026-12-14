@@ -176,5 +176,6 @@ export class Player {
 
   close(): void {
     if (this.resting) clearTimeout(this.resting);
+    void this.ctx.close();
   }
 }
