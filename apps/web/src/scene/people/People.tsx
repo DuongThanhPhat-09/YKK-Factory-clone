@@ -198,5 +198,6 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
     const { step, t } = now;
     const { activity, note } = activityAt(step, t);
     const drives = step.kind === 'drive';
+    const walked = drives ? smoothDistance(step.knots, t, PERSON_BODY.ramp) : 0;
   });
 }
