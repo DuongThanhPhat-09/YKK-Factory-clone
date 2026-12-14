@@ -150,5 +150,6 @@ export class Player {
       source.disconnect();
       if (v.source === source) v.source = null;
     };
+    source.stop(this.ctx.currentTime + FADE);
   }
 }
