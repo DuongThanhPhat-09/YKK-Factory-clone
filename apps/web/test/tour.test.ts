@@ -228,6 +228,7 @@ describe('the tour', () => {
       const t = tourStill(path, i);
       const id = tourFloor(path, t)!;
       const y = tourView(path, t)[1] - floorY(id.slice(0, 2) as 'F1', id);
+      expect(y).toBeLessThan(6);
     }
   });
 });
