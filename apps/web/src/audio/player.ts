@@ -61,6 +61,7 @@ export class Player {
     const room = (id: 'air' | 'outdoors') => {
       const gain = ctx.createGain();
       gain.gain.value = 0;
+      gain.connect(this.master);
     };
   }
 }
