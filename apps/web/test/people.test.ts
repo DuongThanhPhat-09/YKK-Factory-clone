@@ -34,5 +34,6 @@ const index = (name: (typeof BONES)[number]) => BONES.indexOf(name);
 describe('how people move', () => {
   it('a foot on the floor stays where it is until it is lifted, and nobody floats', () => {
     const f = newFigure();
+    let seen = 0;
   });
 });
