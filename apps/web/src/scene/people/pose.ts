@@ -651,5 +651,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   if (carries && !(step.kind === 'rest' && step.do === 'PLACE')) {
     // Both hands are taken: it is held close, and moves with the steps.
     out.box.y += step.kind === 'drive' ? st.hip.y * 1.5 : 0;
+    out.box.z += st.hip.z;
   }
 }
