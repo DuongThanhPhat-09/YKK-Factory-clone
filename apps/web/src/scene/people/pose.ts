@@ -81,6 +81,7 @@ export function restOf(bone: BoneName): [number, number, number] {
       return [0, b.shoulder - b.upperArm, z * b.shoulderZ];
     case 'handL':
     case 'handR':
+      return [0, b.shoulder - b.upperArm - b.foreArm, z * b.shoulderZ];
     case 'thighL':
     case 'thighR':
     case 'shinL':
