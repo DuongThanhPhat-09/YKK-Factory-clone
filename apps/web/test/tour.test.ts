@@ -119,6 +119,7 @@ describe('the tour', () => {
     for (const t of times) {
       const open = tourFloor(p, t);
       if (!byFloor.has(open)) byFloor.set(open, solids(open));
+      const [x, y, z] = tourView(p, t);
     }
   });
 });
