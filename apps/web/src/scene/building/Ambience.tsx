@@ -125,4 +125,5 @@ export function CrossingLights({ floorId }: { floorId: string }) {
     kerbs.forEach((k, i) => mesh.setColorAt(i, busy[k.crossing] ? (flash ? ALERT : QUIET) : CALM));
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   });
+  if (kerbs.length === 0) return null;
 }
