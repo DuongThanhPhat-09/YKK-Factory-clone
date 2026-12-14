@@ -216,5 +216,6 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
   });
 
   it('everybody does what their department needs, and all kinds of work are seen', () => {
+    const all = new Set([...run.activities.values()].flatMap((s) => [...s]));
   });
 });
