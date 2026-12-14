@@ -7,4 +7,6 @@ export interface Source {
   x: number;
   y: number;
   z: number;
+  /** 0 to 1. */
+  gain: number;
 }
