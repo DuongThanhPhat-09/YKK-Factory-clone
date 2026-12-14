@@ -201,6 +201,7 @@ describe('the tour', () => {
         worst = {
           speed: Math.max(worst.speed, speed),
           inside: low ? Math.max(worst.inside, speed) : worst.inside,
+          turn: Math.max(worst.turn, turn),
         };
       } else was = { p, d, v: [0, 0, 0] };
     }
