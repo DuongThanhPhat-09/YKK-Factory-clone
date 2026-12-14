@@ -753,6 +753,8 @@ export interface FlowLive {
   truck: { loaded: number; capacity: number; progress: number | null; totalMin: number };
   /** Road trucks with their pallets. Only in the visual simulation, which has no `truck`. */
   trucks?: TruckLive[];
+  /** People on foot. Only in the visual simulation. */
+  people?: PersonLive[];
   /** Raw material deliveries on the way. */
   deliveries: { itemId: string; pallets: number; inMin: number }[];
   /** Latest events, newest first. */
