@@ -152,3 +152,5 @@ interface Foot {
   roll: number;
   down: boolean;
 }
+interface Arm {
+}
