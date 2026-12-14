@@ -610,3 +610,7 @@ const rectOf = (f: Furniture): Rect => {
   const [hx, hz] = alongX ? [width / 2, depth / 2] : [depth / 2, width / 2];
   return { x0: f.x - hx, x1: f.x + hx, z0: f.z - hz, z1: f.z + hz };
 };
+/** The tables and benches of a floor, as solid things. */
+export const furnitureOn = (floorId: string): Obstacle[] =>
+  FURNITURE.filter((f) => f.floorId === floorId).map((f) => ({
+  }));
