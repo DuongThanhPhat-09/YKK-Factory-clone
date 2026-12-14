@@ -140,6 +140,7 @@ class Skin {
             : { ...ring, color: rings.at(-2)!.color, material: rings.at(-2)!.material };
         const mid = this.vertex([ring.at[0], Math.max(floor, ring.at[1]), ring.at[2]], facing, last);
         const first = this.data.aKind.length;
+        for (let k = 0; k <= n; k++) this.vertex(point(ring, a0 + ((a1 - a0) * k) / n), facing, last);
       }
   }
 }
