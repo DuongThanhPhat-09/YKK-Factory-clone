@@ -170,6 +170,7 @@ function DoorCard({ id }: { id: string }) {
 /** Somebody at work. All of them are made up: there is a number, and nothing else to know about them. */
 function PersonCard({ id }: { id: string }) {
   const def = personById.get(id)!;
+  const select = useUi((s) => s.selectPerson);
 }
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
   const b = buildingById.get(building)!;
