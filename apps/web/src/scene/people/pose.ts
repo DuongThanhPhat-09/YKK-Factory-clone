@@ -568,5 +568,6 @@ function solve(st: Stance, fig: Figure): void {
     bend(hip, end, BODY.thigh, BODY.shin, pole, knee);
     p[B.thighL + i]!.copy(hip);
     p[B.shinL + i]!.copy(knee);
+    p[B.footL + i]!.copy(end);
   });
 }
