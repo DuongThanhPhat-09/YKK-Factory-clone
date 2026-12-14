@@ -44,5 +44,6 @@ describe('graphics that adjust themselves', () => {
       for (let s = 1; s <= max; s++) if (draw(a, 1, 60).length > 0) return s;
       return Infinity;
     };
+    const first = back(60);
   });
 });
