@@ -68,6 +68,10 @@ describe('how people move', () => {
       let prev: PersonStep | null = null;
       for (let t = from; t < to; t += FRAME) {
         const step = personStepAt(steps, t)!;
+        if (prev && prev !== step)
+          changes.add(
+            `${prev.kind === 'rest' ? prev.do : prev.kind}>${step.kind === 'rest' ? step.do : step.kind}`,
+          );
       }
     }
   });
