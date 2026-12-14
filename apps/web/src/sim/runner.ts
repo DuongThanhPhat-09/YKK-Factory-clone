@@ -33,6 +33,7 @@ export class Runner {
     const engine = SimulationEngine.create(undefined, true);
     engine.runFor(WARM_UP_MIN);
     engine.drainEvents();
+    engine.tickMin = CALM_TICK_MIN;
     return engine;
   }
 
