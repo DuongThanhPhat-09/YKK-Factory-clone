@@ -88,5 +88,6 @@ export function soundsNow(driven: Odometers): Source[] {
   for (const k of playback.trucks()) {
     if (k.phase !== 'ARRIVING' && k.phase !== 'LEAVING') continue;
     const at = truckPose(k.dock, k.bay, k.phase, k.progress);
+    put(k.id, 'truck', at.x, 1, at.z, 0.9 * yard);
   }
 }
