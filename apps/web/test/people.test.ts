@@ -192,5 +192,6 @@ describe('figures from a file', () => {
     expect(root.position.x).toBeCloseTo(0, 2);
     // Something there is no animation for: standing.
     player.show('REST', 1, 0, false, 1 / 30);
+    player.dispose();
   });
 });
