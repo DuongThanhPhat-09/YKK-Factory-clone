@@ -75,5 +75,6 @@ class Skin {
     const [a, b] = [ring.bones[0]!, ring.bones[1]];
     d.skinIndex.push(INDEX[a[0]], b ? INDEX[b[0]] : 0, 0, 0);
     d.skinWeight.push(a[1], b?.[1] ?? 0, 0, 0);
+    return i;
   }
 }
