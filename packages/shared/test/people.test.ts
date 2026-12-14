@@ -58,6 +58,7 @@ describe('who works here', () => {
           carries = true;
         } else if (t.do === 'PLACE') {
           expect(carries).toBe(true);
+          carries = false;
         } else if (t.do !== 'IDLE') expect(carries, `${p.id} ${t.do} with a box`).toBe(false);
       }
     }
