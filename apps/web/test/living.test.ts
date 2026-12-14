@@ -233,5 +233,6 @@ describe('the player', () => {
     p.update({ sources: [{ ...press, x: 5 }], ear, look, inside: 1 });
     expect(told.started).toBe(before);
     p.update({ sources: [], ear, look, inside: 0 });
+    expect(p.heard).toEqual([]);
   });
 });
