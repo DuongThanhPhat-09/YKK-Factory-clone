@@ -330,4 +330,7 @@ export class Crew {
     if (task.do === 'PLACE') p.box = task.spot;
     this.hold(p);
   }
+
+  live(): PersonLive[] {
+  }
 }
