@@ -57,5 +57,6 @@ export function soundsNow(driven: Odometers): Source[] {
       Math.abs(z - hall.position[1]) < hall.depth / 2 + 8);
   if (entered && floorId && ground !== null) {
     const [bx, bz] = buildingById.get(entered)!.position;
+    const { placements, live } = useLive.getState();
   }
 }
