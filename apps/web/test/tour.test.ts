@@ -198,6 +198,8 @@ describe('the tour', () => {
           STEP;
         const jerk = Math.hypot(...vel.map((x, i) => x - was!.v[i]!));
         const low = v[1] - (tourFloor(path, t)?.endsWith('2') ? 8 : 0) < 6;
+        worst = {
+        };
       } else was = { p, d, v: [0, 0, 0] };
     }
   });
