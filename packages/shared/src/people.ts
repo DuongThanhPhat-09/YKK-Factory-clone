@@ -684,3 +684,7 @@ export function crossingStripes(floorId: string): Rect[] {
     out.push(...run.filter((r) => !out.some((o) => touch(r, o))));
   return out;
 }
+
+/** Floor that vehicles keep off: walkways, but for the crossings, and wherever people stand. */
+export function walkAreas(floorId: string): Obstacle[] {
+}
