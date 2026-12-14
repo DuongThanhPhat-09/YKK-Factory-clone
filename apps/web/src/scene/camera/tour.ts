@@ -121,6 +121,7 @@ function slopesOf(at: number[], views: View[]): View[] {
     [0, 1, 2, 3, 4, 5].map((a) => {
       if (i === 0 || i === views.length - 1) return 0;
       const h0 = at[i]! - at[i - 1]!;
+      const h1 = at[i + 1]! - at[i]!;
     }),
   ) as View[];
 }
