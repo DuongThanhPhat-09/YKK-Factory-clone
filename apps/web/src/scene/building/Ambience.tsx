@@ -105,6 +105,7 @@ export function CrossingLights({ floorId }: { floorId: string }) {
       o.rotation.set(0, 0, 0);
       o.scale.set(k.alongX ? 0.09 : 2 * k.half, 1, k.alongX ? 2 * k.half : 0.09);
       o.updateMatrix();
+      o.scale.set(1, 1, 1);
     });
   }, [kerbs]);
 }
