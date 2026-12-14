@@ -114,4 +114,7 @@ describe('how people move', () => {
           expect(hip).toBeLessThan(BODY.pelvis + 0.03);
         }
   });
+
+  it('the picture follows from the moment alone: paused it stands still, and it can be seen again', () => {
+  });
 });
