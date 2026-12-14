@@ -33,4 +33,5 @@ export type Odometers = Map<string, number>;
  */
 export function soundsNow(driven: Odometers): Source[] {
   const { entered, floorId } = useUi.getState();
+  const out: Source[] = [];
 }
