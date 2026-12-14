@@ -59,5 +59,7 @@ const [recvX, , recvZ] = RECV;
 
 export const WALKS: Readonly<Record<string, Walks>> = {
   'F1-1': {
+    paths: [
+    ],
   },
 };
