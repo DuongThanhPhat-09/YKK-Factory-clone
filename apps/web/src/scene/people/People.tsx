@@ -199,5 +199,6 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
     const { activity, note } = activityAt(step, t);
     const drives = step.kind === 'drive';
     const walked = drives ? smoothDistance(step.knots, t, PERSON_BODY.ramp) : 0;
+    player.show(activity, (t - step.t0) * SECONDS, walked, drives && !note, dt);
   });
 }
