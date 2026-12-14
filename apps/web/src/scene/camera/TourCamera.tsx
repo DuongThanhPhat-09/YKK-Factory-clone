@@ -73,6 +73,7 @@ export function TourCamera() {
     const stop = cuts ? Math.floor(reel.t / STILL_S) : tourStop(path, reel.t);
     if (cuts ? stop >= TOUR_STOPS.length : reel.t >= path.length) {
       tour.end();
+      useUi.getState().overview();
     }
     // Before the controls bring the camera to where it was told to be.
   }, -2);
