@@ -33,4 +33,5 @@ function packing(b: Builder): void {
   // The carton being packed, flat ones below, and tape.
   const { width: w, height: t, depth: d } = CARTON;
   b.body('#b98f5f', [d, t, w], [0, h + t / 2, 0], 0.008, 'fabric');
+  b.box('paint', '#d8c49a', [0.05, 0.004, w + 0.004], [0, h + t + 0.001, 0]);
 }
