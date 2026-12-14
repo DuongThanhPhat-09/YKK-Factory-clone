@@ -263,5 +263,7 @@ function walking(
     foot.roll = standing ? (u >= 1 ? -0.22 * far : heel + touch) : mix(heel, -0.22 * far, ease(u * 1.15));
     foot.y = standing ? 0 : Math.sin(Math.PI * u) * 0.075 * far;
     foot.down = standing;
+    // One foot after the other.
+    const going = ease(f === 0 ? pace * 2 : pace * 2 - 0.6);
   });
 }
