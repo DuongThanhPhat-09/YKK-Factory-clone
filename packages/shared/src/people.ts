@@ -342,3 +342,4 @@ const pick = (spot: string): Task => ({ spot, do: 'PICK', min: 0.15 });
 const put = (spot: string): Task => ({ spot, do: 'PLACE', min: 0.15 });
 const idle = (spot: string, min = 0.5): Task => ({ spot, do: 'IDLE', min });
 const pack = (spot: string, min = 0.9): Task => ({ spot, do: 'PACK', min });
+const rest = (spot: string, min = 1.5): Task => ({ spot, do: 'REST', min });
