@@ -106,5 +106,6 @@ export class Player {
   update({ sources, ear, look, inside }: Scene): void {
     if (!this.playing) return;
     this.listen(ear, look);
+    this.glide(this.rooms.air.gain, 0.34 * inside, 1.5);
   }
 }
