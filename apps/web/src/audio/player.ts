@@ -47,5 +47,6 @@ export class Player {
     const limit = ctx.createDynamicsCompressor();
     limit.threshold.value = -20;
     limit.ratio.value = 6;
+    this.master.connect(limit).connect(ctx.destination);
   }
 }
