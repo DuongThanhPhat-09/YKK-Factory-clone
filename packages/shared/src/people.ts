@@ -482,6 +482,7 @@ export const PEOPLE: readonly PersonDef[] = (
         pick('dockT'),
         put('dockU'),
         idle('dock'),
+        pick('dockU'),
       ],
     ],
   ] as const
