@@ -941,4 +941,5 @@ export const ACTIVITY_NAME: Record<Activity, string> = {
   WALKING: 'Walking',
   MACHINE_INSPECTION: 'Inspecting a machine',
   MATERIAL_HANDLING: 'Carrying material',
+  PACKING_ASSISTANCE: 'Packing',
 };
