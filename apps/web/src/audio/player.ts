@@ -65,5 +65,6 @@ export class Player {
       this.loop(id, 1).connect(gain);
       return gain;
     };
+    this.rooms = { air: room('air'), outdoors: room('outdoors') };
   }
 }
