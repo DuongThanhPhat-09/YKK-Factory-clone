@@ -62,6 +62,7 @@ describe('who works here', () => {
           expect(furnitureAt(p.floorId, t.spot)).toBeDefined();
         } else if (t.do !== 'IDLE') expect(carries, `${p.id} ${t.do} with a box`).toBe(false);
       }
+      expect(carries).toBe(false);
     }
   });
 });
