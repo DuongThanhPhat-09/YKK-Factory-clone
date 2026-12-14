@@ -22,5 +22,6 @@ describe('graphics that adjust themselves', () => {
 
   it('a slow picture, or a few, change nothing', () => {
     const a = new Adaptive();
+    draw(a, 10, 60);
   });
 });
