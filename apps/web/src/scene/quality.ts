@@ -79,3 +79,5 @@ export class Adaptive {
 
 /** Pictures between two updates of the shadows. At the last level there are none. */
 export const shadowEvery = (level: number): number => [2, 4, 8, 8][level]!;
+/** How much nearer simplified machines and people begin. */
+export const nearer = (level: number): number => [1, 1, 1.6, 2.2][level]!;
