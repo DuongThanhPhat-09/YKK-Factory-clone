@@ -41,6 +41,9 @@ function wallBays(len: number, doorway: Doorway | null) {
   const step = (len - 0.8) / bays;
   return { door, reach, clear, bays, step };
 }
+/** Middles of the fans on a wall, whose blades turn and so are drawn on their own. */
+function wallFans(len: number, seed: number, doorway: Doorway | null): [number, number, number][] {
+}
 /**
  * One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. Nothing is
  * fixed across a doorway, nor where the leaves of a sliding door run beside it.
