@@ -114,4 +114,5 @@ export interface Figure {
   rotation: THREE.Quaternion[];
   /** The box this person carries about, if any: in the space of the figure while held, or else on a table. */
   held: boolean;
+  box: THREE.Vector3;
 }
