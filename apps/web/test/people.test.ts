@@ -126,5 +126,6 @@ describe('how people move', () => {
   });
 
   it('somebody who picks something up has it in their hands from then on, and not before', () => {
+    const f = newFigure();
   });
 });
