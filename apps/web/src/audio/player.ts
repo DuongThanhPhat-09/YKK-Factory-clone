@@ -39,5 +39,6 @@ export class Player {
   private volume = 0;
 
   constructor(make: () => AudioContext = () => new AudioContext({ latencyHint: 'playback' })) {
+    this.ctx = make();
   }
 }
