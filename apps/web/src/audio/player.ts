@@ -35,4 +35,5 @@ export class Player {
   private readonly buffers = new Map<SoundId, AudioBuffer>();
   private readonly rooms: Record<'air' | 'outdoors', GainNode>;
   private resting: ReturnType<typeof setTimeout> | null = null;
+  private playing = false;
 }
