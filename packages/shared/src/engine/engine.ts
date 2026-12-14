@@ -236,6 +236,7 @@ export class SimulationEngine {
   }
   set tickMin(min: number) {
     if (!(min > 0) || !Number.isInteger(Math.log2(min))) throw new Error('A step has to be a power of two');
+    this.flow.tickMin = min;
   }
   step(): void {
     const s = this.state;
