@@ -188,3 +188,6 @@ function fakeAudio() {
   };
   return { ctx: ctx as unknown as AudioContext, told, master: () => gains[0]!.gain.value };
 }
+
+describe('the player', () => {
+});
