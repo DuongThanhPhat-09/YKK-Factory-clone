@@ -147,5 +147,6 @@ class Skin {
           else this.index.push(mid, first + k + 1, first + k);
         }
       }
+    return this;
   }
 }
