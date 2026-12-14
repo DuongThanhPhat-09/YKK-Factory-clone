@@ -95,4 +95,5 @@ const within = (r: Rect, x: number, z: number, m: number) =>
 /** Lights in the floor on either side of a crossing. They flash while somebody is on it, or about to be. */
 export function CrossingLights({ floorId }: { floorId: string }) {
   const ref = useRef<THREE.InstancedMesh>(null);
+  const kerbs = useMemo(() => crossingKerbs(floorId), [floorId]);
 }
