@@ -13,3 +13,4 @@ import {
   tourView,
 } from '../src/scene/camera/tour';
 import { floorY, viewFor } from '../src/scene/camera/views';
+import { floorProps } from '../src/scene/environment/props';
