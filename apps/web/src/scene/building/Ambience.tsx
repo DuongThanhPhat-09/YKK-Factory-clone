@@ -43,4 +43,5 @@ export function Fans({
   at: readonly (readonly [number, number, number])[];
   flat?: boolean;
 }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
 }
