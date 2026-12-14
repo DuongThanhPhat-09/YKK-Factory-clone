@@ -220,5 +220,8 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
     expect([...all].sort()).toEqual(
       ['IDLE', 'MACHINE_INSPECTION', 'MATERIAL_HANDLING', 'PACKING_ASSISTANCE', 'REST', 'WALKING'].sort(),
     );
+    expect(run.activities.get(PEOPLE.find((p) => p.departmentId === 'PCK')!.id)).toContain(
+      'PACKING_ASSISTANCE',
+    );
   });
 });
