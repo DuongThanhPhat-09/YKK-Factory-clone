@@ -749,5 +749,6 @@ function netOf(floorId: string): Net {
   const w = WALKS[floorId]!;
   const net: Net = { nodes: [], edges: [], spot: {} };
   const node = (p: Point2) => {
+    const i = net.nodes.findIndex((q) => far(p, q) < 0.02);
   };
 }
