@@ -167,6 +167,7 @@ export class Crew {
       if (step.kind !== 'drive') {
         const [x, y, z] = step.at;
         const from = k === 0 ? -EVER : step.t0 - GAP;
+        out.push({ level: levelOf(y), x0: x, z0: z, x1: x, z1: z, r: PERSON_R, from, to: until + GAP });
       }
     });
   }
