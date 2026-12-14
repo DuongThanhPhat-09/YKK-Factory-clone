@@ -279,3 +279,6 @@ describe('what is heard in the factory', () => {
     expect(soundsNow(driven).filter((s) => s.id.startsWith('roof'))).toHaveLength(3);
   });
 });
+
+describe('speeds', () => {
+});
