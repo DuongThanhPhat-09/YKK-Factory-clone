@@ -233,3 +233,6 @@ describe('the tour', () => {
     }
   });
 });
+
+describe('tour controls', () => {
+});
