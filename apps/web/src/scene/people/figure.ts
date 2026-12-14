@@ -32,3 +32,6 @@ export const lookOf = (i: number): Look => ({
 
 type Weights = [BoneName, number][];
 type Material = 'fabric' | 'paint' | 'dark';
+/** A cross-section, and what goes on from it to the next one. */
+interface Ring {
+}
