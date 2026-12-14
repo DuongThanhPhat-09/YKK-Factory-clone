@@ -314,6 +314,7 @@ export class Crew {
         }
       }
       if (!steps) {
+        this.s.stayed++;
       }
     }
   }
