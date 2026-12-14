@@ -84,6 +84,7 @@ export function TourCamera() {
     }
     if (stop !== tour.stop) useTour.setState({ stop });
     tourView(path, t, view);
+    void controls.setLookAt(...view, false);
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
