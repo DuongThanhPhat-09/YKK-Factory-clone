@@ -91,5 +91,6 @@ export function soundsNow(driven: Odometers): Source[] {
     put(k.id, 'truck', at.x, 1, at.z, 0.9 * yard);
   }
   DOORS.forEach((d, i) => {
+    const state = playback.doorState(i);
   });
 }
