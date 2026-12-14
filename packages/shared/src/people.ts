@@ -813,4 +813,5 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
         back[e.to] = { from: i, wide: e.wide };
       }
   }
+  if (dist[b] === Infinity) throw new Error(`No way from ${from} to ${to} on ${floorId}`);
 }
