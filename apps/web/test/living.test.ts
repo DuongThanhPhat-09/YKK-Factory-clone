@@ -247,5 +247,6 @@ describe('the player', () => {
     useAudio.getState().setVolume(0.3);
     expect(localStorage.getItem('twin.volume')).toBe('0.3');
     useAudio.getState().setOn(true);
+    expect(useAudio.getState().on).toBe(true);
   });
 });
