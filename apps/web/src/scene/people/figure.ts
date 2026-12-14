@@ -310,5 +310,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     const of = (n: string) => (n + (side < 0 ? 'L' : 'R')) as BoneName;
     const z = side * shoulderZ;
     const elbow = shoulder - upperArm;
+    const wrist = elbow - foreArm;
   }
 }
