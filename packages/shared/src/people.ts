@@ -642,6 +642,8 @@ export function crossingKerbs(
         ? [Math.min(a[0], b[0]), Math.max(a[0], b[0])]
         : [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
       const across = alongX ? a[1] : a[0];
+      return w.crossings.flatMap((r, crossing) => {
+      });
     }),
   );
 }
