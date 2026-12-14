@@ -76,3 +76,6 @@ describe('graphics that adjust themselves', () => {
     useUi.getState().setAdaptive(true);
   });
 });
+
+describe('sounds', () => {
+});
