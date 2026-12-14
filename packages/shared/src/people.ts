@@ -616,3 +616,5 @@ export const furnitureOn = (floorId: string): Obstacle[] =>
     name: f.kind === 'bench' ? 'Bench' : 'Table',
     rect: rectOf(f),
   }));
+
+const inRect = (r: Rect, x: number, z: number) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
