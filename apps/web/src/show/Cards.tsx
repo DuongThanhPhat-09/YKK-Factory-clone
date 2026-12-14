@@ -306,7 +306,7 @@ function GoodsCard({ id }: { id: string }) {
 
 /** Whatever is selected. Nothing is shown while nothing is. */
 export function Cards() {
-  const { batchId, machineId, departmentId, building, doorId, entered } = useUi();
+  const { batchId, machineId, departmentId, building, doorId, personId, entered } = useUi();
   if (doorId) return <DoorCard id={doorId} />;
   if (batchId) return <GoodsCard key={batchId} id={batchId} />;
   if (machineId) return <MachineCard id={machineId} />;
