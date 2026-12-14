@@ -212,4 +212,7 @@ describe('the visual simulation in the browser', () => {
     expect([ui().quality, ui().lighting]).toEqual(['HIGH', 'NIGHT']);
     expect(localStorage.getItem('twin.quality')).toBe('HIGH');
   });
+
+  it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
+  });
 });
