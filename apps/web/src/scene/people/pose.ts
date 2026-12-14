@@ -167,4 +167,5 @@ interface Arm {
 }
 interface Stance {
   hip: { x: number; y: number; z: number; yaw: number; roll: number };
+  lean: number;
 }
