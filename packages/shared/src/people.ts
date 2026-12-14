@@ -566,3 +566,6 @@ export const STORES: Readonly<Record<string, readonly Store[]>> = {
   ]),
 };
 const STORE_SIZE = { shelf: [1.2, 0.35], pallets: [0.62, 0.52], bottles: [0.7, 0.3] } as const;
+export const storesOn = (floorId: string): Obstacle[] =>
+  (STORES[floorId] ?? []).map(({ kind, x, z }) => {
+  });
