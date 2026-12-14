@@ -9,4 +9,5 @@ const REST_MS = 1500;
 const RATE = 16_000;
 
 interface Voice {
+  gain: GainNode;
 }
