@@ -2,4 +2,5 @@ import type { SoundId } from './synth';
 
 /** Something that can be heard, and where it is in the scene. */
 export interface Source {
+  id: string;
 }
