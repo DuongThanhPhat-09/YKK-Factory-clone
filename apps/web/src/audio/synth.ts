@@ -233,5 +233,7 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     const from = Math.round(at * n);
     const long = Math.round(ring * 7 * rate);
     let dull = 0;
+    for (let i = 0; i < long; i++) {
+    }
   }
 }
