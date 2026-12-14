@@ -491,5 +491,6 @@ export function newSkeleton(): { bones: THREE.Bone[]; skeleton: THREE.Skeleton }
     b.name = name;
     b.position.set(...restOf(name));
     b.updateMatrixWorld(true);
+    return b;
   });
 }
