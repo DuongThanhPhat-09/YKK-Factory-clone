@@ -56,4 +56,6 @@ function noise(seed: number): () => number {
 const TAU = Math.PI * 2;
 
 interface Layer {
+  /** Steady tones: frequency, strength. Moved to the nearest one that fits the loop. */
+  hum?: readonly (readonly [hz: number, gain: number])[];
 }
