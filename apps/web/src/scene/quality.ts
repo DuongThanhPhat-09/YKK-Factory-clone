@@ -73,5 +73,6 @@ export class Adaptive {
     this.level += by;
     this.slow = this.fast = 0;
     this.settle = SETTLE_S;
+    return true;
   }
 }
