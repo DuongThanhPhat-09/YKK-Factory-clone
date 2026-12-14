@@ -502,4 +502,6 @@ function limb(
   const c = du.dot(dv);
   fu.copy(dv).addScaledVector(du, -c).multiplyScalar(way);
   fv.copy(du).addScaledVector(dv, -c).multiplyScalar(-way);
+  // How much the bend says about it: next to nothing for a limb that is almost straight.
+  const bent = ease((fu.length() - 0.03) / 0.2);
 }
