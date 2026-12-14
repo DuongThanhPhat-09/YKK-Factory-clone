@@ -196,5 +196,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     body(1.42, -0.008, 0.094, 0.162, look.shirt, 1),
     body(1.36, -0.002, 0.112, 0.178, look.shirt, 1),
     body(1.24, 0.004, 0.118, 0.166, look.shirt, 1),
+    body(1.12, 0.004, 0.11, 0.15, look.shirt, 0.75),
   ]);
 }
