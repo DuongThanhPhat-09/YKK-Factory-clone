@@ -81,3 +81,5 @@ export class Adaptive {
 export const shadowEvery = (level: number): number => [2, 4, 8, 8][level]!;
 /** How much nearer simplified machines and people begin. */
 export const nearer = (level: number): number => [1, 1, 1.6, 2.2][level]!;
+/** Whether the fans stand still. */
+export const still = (level: number): boolean => level >= 1;
