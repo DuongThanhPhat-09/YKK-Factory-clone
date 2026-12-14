@@ -536,4 +536,5 @@ export const boxStart = (p: PersonDef): string | null => p.round.find((t) => t.d
 export interface Store {
   kind: 'shelf' | 'pallets' | 'bottles';
   x: number;
+  z: number;
 }
