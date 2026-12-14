@@ -29,4 +29,5 @@ function bladesOf(radius: number, blades: number, width: number, pitch: number):
       [pitch, 0, a],
     );
   }
+  b.cyl('dark', '#39424d', 0.09, 0.07, [0, 0, 0], 'z', 14);
 }
