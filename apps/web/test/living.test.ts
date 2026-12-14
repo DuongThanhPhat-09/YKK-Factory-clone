@@ -86,6 +86,7 @@ describe('sounds', () => {
       const top = s.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
       expect(rms, id).toBeLessThanOrEqual(LOUDNESS + 1e-6);
       expect(rms, id).toBeGreaterThan(LOUDNESS * 0.5);
+      expect(top, id).toBeLessThanOrEqual(PEAK + 1e-6);
     }
   });
 });
