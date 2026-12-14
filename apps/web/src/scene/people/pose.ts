@@ -229,4 +229,5 @@ function walking(
   root: typeof spot,
 ): void {
   const { ramp, axle } = PERSON_BODY;
+  const s = smoothDistance(step.knots, t, ramp);
 }
