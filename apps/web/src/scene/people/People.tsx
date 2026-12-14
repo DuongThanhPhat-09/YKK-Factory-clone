@@ -20,3 +20,4 @@ import { withLod } from '../kit';
 import { LOD } from '../machines/FloorMachines';
 import { MATERIALS } from '../materials/surfaces';
 import { Parts } from '../Parts';
+import { degraded, nearer } from '../quality';
