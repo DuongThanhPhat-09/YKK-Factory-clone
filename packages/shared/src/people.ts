@@ -744,4 +744,5 @@ function closest(a: Point2, b: Point2, p: Point2): Point2 {
 
 /** The walkways of a floor as a graph. Spots are connected to the closest walkway, straight. */
 function netOf(floorId: string): Net {
+  const known = nets.get(floorId);
 }
