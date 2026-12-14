@@ -884,4 +884,5 @@ function round(path: readonly Point2[], floorId: string): Point3[] {
 /** Where a spot is in the scene. */
 export function spotAt(floorId: string, spot: string): { at: Point3; heading: number } {
   const s = WALKS[floorId]?.spots[spot];
+  if (!s) throw new Error(`No spot ${spot} on ${floorId}`);
 }
