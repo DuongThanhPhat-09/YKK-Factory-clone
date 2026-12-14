@@ -767,4 +767,5 @@ function netOf(floorId: string): Net {
     net.edges[a]!.push({ to: b, len, wide });
     net.edges[b]!.push({ to: a, len, wide });
   };
+  const points = [...stretches.flatMap(([a, b]) => [a, b]), ...feet.map((f) => f.foot)];
 }
