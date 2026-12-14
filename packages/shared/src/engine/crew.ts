@@ -156,5 +156,6 @@ export class Crew {
     for (const p of this.s.people) this.hold(p);
   }
   private hold(p: PersonRt): void {
+    this.fleet.timetable.set(this.index(p), this.slots(p, p.steps));
   }
 }
