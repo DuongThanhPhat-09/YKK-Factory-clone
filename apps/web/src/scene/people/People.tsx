@@ -19,3 +19,4 @@ import { useUi } from '../../store/ui';
 import { withLod } from '../kit';
 import { LOD } from '../machines/FloorMachines';
 import { MATERIALS } from '../materials/surfaces';
+import { Parts } from '../Parts';
