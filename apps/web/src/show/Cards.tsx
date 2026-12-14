@@ -190,6 +190,13 @@ function PersonCard({ id }: { id: string }) {
       facts={
         <>
           <dl className="space-y-1 px-3 pb-2 text-xs">
+            {(
+              [
+              ] as const
+            ).map(([label, value]) => (
+              <div key={label} className="flex gap-3">
+              </div>
+            ))}
           </dl>
         </>
       }
