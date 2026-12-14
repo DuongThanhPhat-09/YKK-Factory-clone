@@ -355,6 +355,8 @@ export interface CrewRt {
   crossed: number;
   yielded: number;
   longest: number;
+  /** Times that somebody had to stay, as there was no way. */
+  stayed: number;
 }
 
 export interface EngineState {
