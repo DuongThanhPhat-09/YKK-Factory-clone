@@ -738,4 +738,5 @@ const far = (a: Point2, b: Point2) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /** The point of a stretch that is closest to a place. */
 function closest(a: Point2, b: Point2, p: Point2): Point2 {
   const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+  const k = Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz)));
 }
