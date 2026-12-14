@@ -122,5 +122,6 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
   const spot = newSpot();
   const len = lengthOf(path);
   const at = (s: number): Mark => {
+    const p = along(path, s, spot);
   };
 }
