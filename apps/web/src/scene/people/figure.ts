@@ -237,6 +237,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   });
   s.loft(
     [
+      { ...head(1.56, 0.0, 0.054, 0.052, look.skin) },
     ],
     { caps: false },
   );
