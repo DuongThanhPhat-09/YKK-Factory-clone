@@ -102,6 +102,18 @@ function walker(c: Ground): void {
     c.stroke();
   }
 }
+
+/** Light that does not get into corners and under things, and the pools of light below the lamps. */
+function paintLight(
+  c: Ground,
+  floorId: string,
+  w: number,
+  d: number,
+  px: ToPixels,
+  pz: ToPixels,
+  S: number,
+): void {
+}
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
   floor: FloorDef,
