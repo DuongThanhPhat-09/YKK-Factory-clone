@@ -174,3 +174,7 @@ export function tourStop(p: TourPath, t: number): number {
   const opens = p.opens.some((o) => o.t === to);
   return p.stops[t >= to || (!opens && t > (from + to) / 2) ? i + 1 : i]!;
 }
+
+/** The floor that is open at a moment. */
+export function tourFloor(p: TourPath, t: number): string | null {
+}
