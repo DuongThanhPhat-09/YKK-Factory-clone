@@ -114,5 +114,6 @@ export function CrossingLights({ floorId }: { floorId: string }) {
   }, [kerbs]);
   useFrame(() => {
     const mesh = ref.current;
+    if (!mesh) return;
   });
 }
