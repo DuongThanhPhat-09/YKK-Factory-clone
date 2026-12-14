@@ -562,5 +562,6 @@ export const STORES: Readonly<Record<string, readonly Store[]>> = {
     ['shelf', -18.6],
     ['pallets', -10.8],
     ['shelf', 5],
+    ['bottles', 20.8],
   ]),
 };
