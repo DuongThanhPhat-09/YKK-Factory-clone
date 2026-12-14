@@ -292,5 +292,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     const glasses = (y: number, k: number): Ring => ({
       ...head(y, 0.012, 0.106 * k, 0.086 * k, '#6f8494', 'paint'),
     });
+    s.loft([glasses(1.66, 1), glasses(1.64, 1.02), glasses(1.618, 1)], { a0: -1.15, a1: 1.15, caps: false });
   }
 }
