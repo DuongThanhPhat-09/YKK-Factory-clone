@@ -64,6 +64,7 @@ describe('how people move', () => {
     const changes = new Set<string>();
     for (const [i, steps] of rounds) {
       let was: THREE.Vector3[] | null = null;
+      const [from, to] = [steps[0]!.t0, Math.min(steps.at(-1)!.t1, steps[0]!.t0 + 12)];
     }
   });
 });
