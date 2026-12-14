@@ -279,6 +279,7 @@ export class Crew {
           { kind: 'drive', path, knots: thin(knots), t0: t0 + off, t1, ...box },
           ...turn(z, into, end.heading, t1, on),
           {
+            kind: 'rest',
           },
         ];
       };
