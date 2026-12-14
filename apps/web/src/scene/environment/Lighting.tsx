@@ -149,7 +149,7 @@ export function Lighting() {
         key={size}
         ref={sun}
         target={target}
-        castShadow={quality !== 'LOW'}
+        castShadow={quality !== 'LOW' && !bare}
         shadow-mapSize={[size, size]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.05}
