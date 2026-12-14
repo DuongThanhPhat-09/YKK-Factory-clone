@@ -290,6 +290,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   if (near) {
     // Safety glasses, nose and ears.
     const glasses = (y: number, k: number): Ring => ({
+      ...head(y, 0.012, 0.106 * k, 0.086 * k, '#6f8494', 'paint'),
     });
   }
 }
