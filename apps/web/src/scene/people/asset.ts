@@ -31,5 +31,7 @@ export class AssetPlayer {
     private readonly asset: PersonAsset,
   ) {
     this.mixer = new THREE.AnimationMixer(root);
+    for (const [activity, name] of Object.entries(asset.clips) as [Activity, string][]) {
+    }
   }
 }
