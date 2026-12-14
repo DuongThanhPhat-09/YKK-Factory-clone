@@ -102,5 +102,6 @@ export const siteScale = (aspect: number) => Math.min(1.8, Math.max(1, 1.6 / asp
 
 function place(k: Key, aspect: number): View {
   if (k.on) {
+    const id = k.on.slice(0, 2) as BuildingId;
   }
 }
