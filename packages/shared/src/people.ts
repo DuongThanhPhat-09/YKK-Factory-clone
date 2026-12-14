@@ -634,4 +634,8 @@ export function crossingKerbs(
     ...w.paths.map((path) => ({ path, half: WALKWAY / 2 })),
     ...(w.narrow ?? []).map((path) => ({ path, half: NARROW / 2 })),
   ];
+  return lines.flatMap(({ path, half }) =>
+    path.slice(1).flatMap((b, i) => {
+    }),
+  );
 }
