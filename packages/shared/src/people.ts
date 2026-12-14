@@ -870,5 +870,7 @@ function round(path: readonly Point2[], floorId: string): Point3[] {
     const [ka, kb] = [r / far(a, p), r / far(p, b)];
     const s: Point2 = [p[0] + (a[0] - p[0]) * ka, p[1] + (a[1] - p[1]) * ka];
     const e: Point2 = [p[0] + (b[0] - p[0]) * kb, p[1] + (b[1] - p[1]) * kb];
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+    }
   }
 }
