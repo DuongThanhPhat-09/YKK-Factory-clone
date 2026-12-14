@@ -197,5 +197,6 @@ export class Crew {
   }
   private origin(def: PersonDef): [number, number] {
     const [x, , z] = floorOrigin(def.floorId);
+    return [x, z];
   }
 }
