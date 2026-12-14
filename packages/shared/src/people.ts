@@ -945,3 +945,6 @@ export const ACTIVITY_NAME: Record<Activity, string> = {
   IDLE: 'Standing by',
   REST: 'Taking a break',
 };
+/** The step that applies at a time: the last one that has begun, or else the first. */
+export function personStepAt(steps: readonly PersonStep[], t: number): PersonStep | null {
+}
