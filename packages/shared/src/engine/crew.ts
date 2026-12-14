@@ -111,4 +111,5 @@ interface Mark {
   s: number;
   x: number;
   z: number;
+  level: number;
 }
