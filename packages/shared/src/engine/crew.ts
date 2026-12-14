@@ -232,6 +232,7 @@ export class Crew {
       t1: t0 + minutes,
       do: 'IDLE',
       spot: last.spot,
+      ...box,
     });
   }
 }
