@@ -353,6 +353,7 @@ export const PEOPLE: readonly PersonDef[] = (
       [
         inspect('prep'),
         pick('tableA'),
+        put('tableB'),
       ],
     ],
   ] as const
