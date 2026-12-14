@@ -22,3 +22,6 @@ export const KEEP_RIGHT = 0.31;
 /** Width of a painted walkway. */
 export const WALKWAY = 1.3;
 export const NARROW = 0.84;
+
+/** Small tables between which people carry boxes: size along the wall, depth, height of the top. */
+export const TABLE = { width: 0.7, depth: 0.5, height: 0.86 } as const;
