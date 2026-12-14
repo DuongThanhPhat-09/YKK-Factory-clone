@@ -773,5 +773,6 @@ function netOf(floorId: string): Net {
     for (let i = 1; i < on.length; i++) link(node(on[i - 1]!), node(on[i]!), wide);
   }
   for (const f of feet) {
+    net.spot[f.id] = node(f.at);
   }
 }
