@@ -146,5 +146,6 @@ function fakeAudio() {
   };
   const gains: ReturnType<typeof node>[] = [];
   const ctx = {
+    currentTime: 1,
   };
 }
