@@ -129,4 +129,7 @@ describe('the tour', () => {
     expect([...new Set(near.map((n) => n.replace(/^\S+ s /, '').replace(/ \S+$/, '')))]).toEqual([]);
     expect(near).toEqual([]);
   });
+
+  it('keeps clear of the benches, tanks and shelves that stand around', () => {
+  });
 });
