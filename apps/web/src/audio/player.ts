@@ -171,5 +171,6 @@ export class Player {
 
   /** Names of what is heard, for tests and measurements. */
   get heard(): string[] {
+    return this.voices.flatMap((v) => v.id ?? []);
   }
 }
