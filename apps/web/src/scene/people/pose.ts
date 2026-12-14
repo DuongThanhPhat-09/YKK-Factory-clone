@@ -417,4 +417,5 @@ function packing(st: Stance, x: number, all: number): void {
   const end = PACKING.at(-1)![0]!;
   const c = x % end;
   const i = PACKING.findIndex((p) => p[0]! > c);
+  const [a, b] = [PACKING[i - 1]!, PACKING[i]!];
 }
