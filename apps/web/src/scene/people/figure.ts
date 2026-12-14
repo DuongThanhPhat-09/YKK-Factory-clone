@@ -23,4 +23,5 @@ const VEST = ['#e2641c', '#c9d424'];
 const HELMET = ['#e9ecef', '#e6b422', '#3d82c4', '#e9ecef'];
 export const lookOf = (i: number): Look => ({
   skin: SKIN[(i * 3) % SKIN.length]!,
+  hair: HAIR[i % HAIR.length]!,
 });
