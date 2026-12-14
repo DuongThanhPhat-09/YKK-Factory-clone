@@ -435,4 +435,7 @@ function idling(st: Stance, x: number, all: number, seed: number): void {
   st.hip.roll = -0.04 * shift * k;
   st.headYaw = (0.45 * Math.sin(x * 0.6 + seed) + 0.15 * Math.sin(x * 1.7)) * k;
   st.headPitch = 0.05 * Math.sin(x * 0.9) * k;
+  if (seed % 2 === 0)
+    // Hands on the hips.
+    st.arms.forEach((a, f) => reachFor(a, 0.03, 1.0, (f === 0 ? -1 : 1) * 0.2, k, 1));
 }
