@@ -318,3 +318,8 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
   const left = wrapAngle(step.to - heading);
   st.headYaw = clamp(left * 0.5, -0.6, 0.6) * ease((1 - u) * 4) * ease(u * 4);
 }
+
+// ------------------------------------------------------------------ doing something
+
+/** Ahead of the body, where a box is held. */
+const HOLD = { x: 0.33, y: 1.06 } as const;
