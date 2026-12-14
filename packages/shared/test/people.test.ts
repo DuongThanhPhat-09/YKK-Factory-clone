@@ -263,5 +263,6 @@ describe('the steps of a person', () => {
   const all = new Map<string, Map<number, PersonStep>>(PEOPLE.map((p) => [p.id, new Map()]));
   for (let k = 0; k < 20 / CALM_TICK_MIN; k++) {
     e.step();
+    e.drainEvents();
   }
 });
