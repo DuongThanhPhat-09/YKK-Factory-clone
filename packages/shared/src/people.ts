@@ -864,4 +864,6 @@ function keepRight(legs: readonly Leg[]): Point2[] {
 /** Cuts the corners a little, as people do. */
 function round(path: readonly Point2[], floorId: string): Point3[] {
   const out: Point2[] = [path[0]!];
+  for (let i = 1; i + 1 < path.length; i++) {
+  }
 }
