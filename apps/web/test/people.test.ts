@@ -86,6 +86,7 @@ describe('how people move', () => {
             }
           });
         was = now;
+        prev = step;
       }
     }
   });
