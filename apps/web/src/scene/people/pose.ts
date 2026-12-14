@@ -349,4 +349,5 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
   const over = ease(k / 0.4) * (1 - ease((k - 0.5) / 0.42));
   st.lean = 0.32 * over;
   st.hip.x = -0.06 * over;
+  st.hip.y = -0.035 * over;
 }
