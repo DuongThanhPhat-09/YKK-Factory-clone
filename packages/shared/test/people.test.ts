@@ -231,4 +231,7 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
     expect(run.waited).toBeGreaterThan(0);
     expect(run.moving).toBeGreaterThan(15);
   });
+
+  it('stores stay in their range', () => {
+  });
 });
