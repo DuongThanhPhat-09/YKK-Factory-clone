@@ -172,6 +172,7 @@ function fakeAudio() {
         buffer: null,
         loop: false,
         playbackRate: param(),
+        onended: null as null | (() => void),
       });
     },
   };
