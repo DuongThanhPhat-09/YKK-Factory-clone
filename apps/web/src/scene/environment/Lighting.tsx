@@ -109,7 +109,7 @@ export function Lighting() {
   const frame = useRef(0);
 
   useFrame((_, dt) => {
-    if (frame.current++ % 2 === 0) gl.shadowMap.needsUpdate = true;
+    if (frame.current++ % shadowEvery(degraded.level) === 0) gl.shadowMap.needsUpdate = true;
     // three uploads instances once per frame number, and counts on only after it has collected what to draw. What cast
     // a shadow in the last frame is then taken for done, and would be drawn one frame late whenever shadows are kept.
     gl.info.render.frame++;
