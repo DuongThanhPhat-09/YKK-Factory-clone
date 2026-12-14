@@ -93,5 +93,6 @@ describe('the tour', () => {
     // A stop is not announced before its floor is open.
     for (const o of path.opens) expect(tourStop(path, o.t)).toBe(tourStop(path, o.t - 0.1) + 1);
     const floors = times.map((t) => tourFloor(path, t)).filter((f, i, all) => i === 0 || f !== all[i - 1]);
+    expect(floors).toEqual([null, 'F1-1', 'F2-2', 'F2-1', 'F3-2', 'F3-1', null]);
   });
 });
