@@ -581,4 +581,7 @@ function solve(st: Stance, fig: Figure): void {
   p[B.head]!.copy(p[B.chest]!).add(tmp);
   // The head stays level, but for where it looks.
   q[B.head]!.setFromEuler(euler.set(0, -st.headYaw, -(st.headPitch + st.lean * 0.45), 'YXZ'));
+
+  st.arms.forEach((a, i) => {
+  });
 }
