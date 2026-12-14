@@ -598,6 +598,8 @@ function solve(st: Stance, fig: Figure): void {
     const hand = q[B.handL + i]!;
     hand.copy(qb);
     if (a.reach > 0) {
+      // The palm is ahead of the wrist, and for something held from the side it is beside it.
+      pole.set(a.x, a.y, a.z).sub(shoulder).normalize();
     }
   });
 }
