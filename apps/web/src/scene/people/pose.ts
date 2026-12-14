@@ -68,6 +68,7 @@ export function restOf(bone: BoneName): [number, number, number] {
   const b = BODY;
   switch (bone) {
     case 'pelvis':
+      return [0, b.pelvis, 0];
     case 'chest':
     case 'head':
     case 'upperArmL':
