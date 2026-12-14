@@ -954,4 +954,5 @@ export function personStepAt(steps: readonly PersonStep[], t: number): PersonSte
 export function activityAt(step: PersonStep, t: number): { activity: Activity; note: string | null } {
   if (step.kind === 'rest') return { activity: ACTIVITY[step.do], note: null };
   const activity = step.box === null ? 'MATERIAL_HANDLING' : 'WALKING';
+  const d = PERSON_BODY.ramp;
 }
