@@ -799,4 +799,5 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
   const [a, b] = [net.spot[from], net.spot[to]];
   if (a === undefined || b === undefined) throw new Error(`No spot ${from} or ${to} on ${floorId}`);
   const dist = net.nodes.map(() => Infinity);
+  const back = net.nodes.map((): { from: number; wide: boolean } | null => null);
 }
