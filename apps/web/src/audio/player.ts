@@ -110,5 +110,6 @@ export class Player {
     this.glide(this.rooms.outdoors.gain, 0.2 * (1 - inside), 1.5);
 
     const held = new Set(this.voices.flatMap((v) => v.id ?? []));
+    const chosen = new Map(pick(sources, ear, held).map((s) => [s.id, s]));
   }
 }
