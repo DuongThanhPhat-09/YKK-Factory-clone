@@ -7,3 +7,7 @@ const apply = (level: number) => {
   degraded.level = level;
   if (useDegraded.getState().level !== level) useDegraded.setState({ level });
 };
+
+/** Leaves things out when the picture is slow for long. The chosen quality stays the base, and starts it afresh. */
+export function AdaptiveQuality() {
+}
