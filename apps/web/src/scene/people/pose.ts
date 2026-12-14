@@ -268,6 +268,7 @@ function walking(
     const w = (1 - going) * waits;
     if (w > 0) {
       const d = Math.hypot(foot.x, foot.z - side * LATERAL);
+      foot.x *= 1 - w;
     }
   });
 }
