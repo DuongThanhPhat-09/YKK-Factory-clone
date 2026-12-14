@@ -880,3 +880,7 @@ function round(path: readonly Point2[], floorId: string): Point3[] {
     .filter((p, i) => i === 0 || i === out.length - 1 || far(p, out[i - 1]!) > 0.01)
     .map(([x, z]) => toWorld({ floorId, x, z }));
 }
+
+/** Where a spot is in the scene. */
+export function spotAt(floorId: string, spot: string): { at: Point3; heading: number } {
+}
