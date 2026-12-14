@@ -10,3 +10,4 @@ import { soundsNow } from '../src/scene/SoundStage';
 import { LOOP_MS, Runner, SPEEDS } from '../src/sim/runner';
 import { DEFAULT_VOLUME, useAudio } from '../src/store/audio';
 import { receive, useLive } from '../src/store/live';
+import { useUi } from '../src/store/ui';
