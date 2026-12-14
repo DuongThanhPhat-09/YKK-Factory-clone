@@ -91,3 +91,7 @@ const studMaterial = new THREE.MeshBasicMaterial({
 });
 const within = (r: Rect, x: number, z: number, m: number) =>
   x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m;
+
+/** Lights in the floor on either side of a crossing. They flash while somebody is on it, or about to be. */
+export function CrossingLights({ floorId }: { floorId: string }) {
+}
