@@ -171,6 +171,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           position={[0, 0.95, 0]}
           onClick={pick}
           onPointerOver={(e) => {
+            e.stopPropagation();
           }}
           onPointerOut={() => (document.body.style.cursor = '')}
         />
