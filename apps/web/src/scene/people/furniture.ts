@@ -57,5 +57,6 @@ function bench(b: Builder): void {
 function pallets(b: Builder, x: number, z: number): void {
   for (const k of range(6)) {
     const y = k * 0.145;
+    for (const i of range(3)) b.box('fabric', '#8d6f48', [0.1, 0.09, 1], [x + (i - 1) * 0.5, y + 0.045, z]);
   }
 }
