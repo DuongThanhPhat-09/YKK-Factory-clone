@@ -125,4 +125,5 @@ describe('sounds', () => {
 
 /** As much of the sound of a browser as the player uses, with a record of what it was told. */
 function fakeAudio() {
+  const told = { resume: 0, suspend: 0, close: 0, started: 0, stopped: 0 };
 }
