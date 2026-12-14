@@ -721,4 +721,5 @@ export function walkAreas(floorId: string): Obstacle[] {
       name: 'Walkway',
       rect: { x0: s.at[0] - 0.35, x1: s.at[0] + 0.35, z0: s.at[1] - 0.35, z1: s.at[1] + 0.35 },
     });
+  return [...out, ...furnitureOn(floorId), ...storesOn(floorId)];
 }
