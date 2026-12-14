@@ -484,3 +484,17 @@ function pointing(along: THREE.Vector3, front: THREE.Vector3, out: THREE.Quatern
   out.setFromRotationMatrix(basis.makeBasis(ax, ay, az));
 }
 const [du, dv, fu, fv] = [v(), v(), v(), v()];
+/**
+ * Turns the two bones of a limb along it. Their fronts stay on the same side of it while it bends, however far: `way` is
+ * 1 for an elbow, which bends to the front, and -1 for a knee. `front` is for a limb that is straight.
+ */
+function limb(
+  from: THREE.Vector3,
+  mid: THREE.Vector3,
+  to: THREE.Vector3,
+  way: 1 | -1,
+  front: THREE.Vector3,
+  upper: THREE.Quaternion,
+  lower: THREE.Quaternion,
+): void {
+}
