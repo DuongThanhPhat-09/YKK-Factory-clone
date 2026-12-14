@@ -259,5 +259,6 @@ describe('tour controls', () => {
 
   it('opens floors without moving the camera by itself', () => {
     const tick = useUi.getState().cameraTick;
+    useUi.getState().showFloor('F2-1');
   });
 });
