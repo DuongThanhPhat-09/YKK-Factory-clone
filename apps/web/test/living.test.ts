@@ -193,4 +193,5 @@ describe('the player', () => {
   beforeEach(() => void vi.useFakeTimers());
   afterEach(() => void vi.useRealTimers());
   const ear = { x: 0, y: 2, z: 0 };
+  const look = { x: 0, y: 0, z: -1 };
 });
