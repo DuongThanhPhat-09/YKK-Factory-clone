@@ -336,6 +336,20 @@ export interface ShowRt {
   /** Place to be used next. */
   next: Record<DockId, number>;
   truck: number;
+  crew: CrewRt;
+}
+
+/** Somebody on foot (see people.ts). */
+export interface PersonRt {
+  id: string;
+  /** Its timetable. The last step lasts until there is another one. */
+  steps: PersonStep[];
+  /** Tasks planned so far, counted on from round to round. */
+  tasks: number;
+  /** Where the box is after the last step. Null: in their hands. */
+  box: string | null;
+}
+export interface CrewRt {
 }
 
 export interface EngineState {
