@@ -99,6 +99,7 @@ describe('how people move', () => {
     for (const [i, steps] of rounds)
       for (const s of steps.slice(0, 14))
         for (const u of [0.1, 0.35, 0.5, 0.8]) {
+          figureAt(s, s.t0 + (s.t1 - s.t0) * u, i, f);
         }
   });
 });
