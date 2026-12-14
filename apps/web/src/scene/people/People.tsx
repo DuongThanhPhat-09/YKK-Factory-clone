@@ -60,5 +60,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   const boxed = def.round.some((t) => t.do === 'PICK');
 
   const drawn = useMemo(() => {
+    const look = lookOf(i);
   }, [i]);
 });
