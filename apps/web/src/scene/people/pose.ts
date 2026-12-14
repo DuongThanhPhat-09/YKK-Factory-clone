@@ -11,3 +11,4 @@ import {
   WALK_SPEED,
   wrapAngle,
 } from '@twin/shared';
+import * as THREE from 'three';
