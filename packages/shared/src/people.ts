@@ -631,5 +631,6 @@ export function crossingKerbs(
   const w = WALKS[floorId];
   if (!w) return [];
   const lines = [
+    ...w.paths.map((path) => ({ path, half: WALKWAY / 2 })),
   ];
 }
