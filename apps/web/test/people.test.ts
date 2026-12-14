@@ -82,6 +82,7 @@ describe('how people move', () => {
             const d = p.distanceTo(was![k]!);
             if (d > worst) {
               worst = d;
+              where = `${PEOPLE[i]!.id} ${BONES[k]} ${step.kind === 'rest' ? step.do : step.kind} ${(t - step.t0).toFixed(3)}`;
             }
           });
       }
