@@ -70,5 +70,6 @@ class Skin {
     const len = Math.hypot(n[0]!, n[1]!, n[2]!) || 1;
     d.normal.push(n[0]! / len, n[1]! / len, n[2]! / len);
     this.tint.set(ring.color);
+    d.color.push(this.tint.r, this.tint.g, this.tint.b);
   }
 }
