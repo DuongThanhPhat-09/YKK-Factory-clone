@@ -21,3 +21,5 @@ export const VOICES = 8;
 /** Full strength up to this distance, then less with every metre, and nothing beyond the last. */
 export const NEAR_M = 7;
 export const GONE_M = 70;
+/** A sound that is heard already stays until another is this much louder, so that they do not keep changing places. */
+const HOLD = 1.3;
