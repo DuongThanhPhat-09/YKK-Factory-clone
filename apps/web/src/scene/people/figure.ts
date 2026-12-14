@@ -180,5 +180,12 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     at: [x, y, 0],
     r: [rx, rz],
     color,
+    bones:
+      k <= 0
+        ? [['pelvis', 1]]
+        : k >= 1
+          ? [['chest', 1]]
+          : [
+            ],
   });
 }
