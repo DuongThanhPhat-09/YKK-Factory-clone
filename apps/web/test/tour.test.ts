@@ -101,6 +101,7 @@ describe('the tour', () => {
         entered: null,
         floorId: null,
         departmentId: null,
+        preset: 'overview',
       },
       {},
     );
