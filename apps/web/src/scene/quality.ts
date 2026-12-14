@@ -11,3 +11,5 @@ export const LEVELS = 3;
  */
 export const SLOW_FPS = 27;
 export const FAST_FPS = 50;
+/** Time over which speed is averaged, in seconds, and how many of these in a row it takes to change anything. */
+export const WINDOW_S = 2;
