@@ -204,4 +204,5 @@ export const PEAK = 0.7;
 /** One loop, as samples between -1 and 1. */
 export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
   const { seconds, layer } = RECIPES[id];
+  const n = Math.round(seconds * rate);
 }
