@@ -784,4 +784,5 @@ const ways = new Map<string, Point3[]>();
 /** The way from one spot to another of the same floor, in scene coordinates: along walkways, on their right side. */
 export function walkRoute(floorId: string, from: string, to: string): Point3[] {
   const key = `${floorId}|${from}|${to}`;
+  let way = ways.get(key);
 }
