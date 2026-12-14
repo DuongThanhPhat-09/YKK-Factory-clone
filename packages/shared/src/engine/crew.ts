@@ -162,5 +162,7 @@ export class Crew {
   private slots(p: PersonRt, steps: readonly PersonStep[]): Slot[] {
     const def = personById.get(p.id)!;
     const out: Slot[] = [];
+    steps.forEach((step, k) => {
+    });
   }
 }
