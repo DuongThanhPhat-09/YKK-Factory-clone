@@ -219,5 +219,6 @@ export class Crew {
     if (last.kind !== 'rest') throw new Error(`${p.id} stopped on the way`);
     const task = def.round[(p.tasks + 1) % def.round.length]!;
     const boxed = boxStart(def) !== null;
+    const box = boxed ? { box: p.box } : {};
   }
 }
