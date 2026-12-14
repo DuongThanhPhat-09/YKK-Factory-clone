@@ -296,4 +296,5 @@ function walking(
 // ------------------------------------------------------------------ turning on the spot
 
 function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: number, heading: number): void {
+  const all = wrapAngle(step.to - step.heading);
 }
