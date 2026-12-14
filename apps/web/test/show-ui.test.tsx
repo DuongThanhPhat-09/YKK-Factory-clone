@@ -240,5 +240,6 @@ describe('the visual simulation in the browser', () => {
     click(button('Pause tour', bar()));
     expect(tour()).toBe('paused');
     click(button('Resume tour', bar()));
+    expect(tour()).toBe('running');
   });
 });
