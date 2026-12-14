@@ -8,6 +8,9 @@ import {
   obstaclesOn,
   PROFILES,
   RESTRICTED_AREAS,
+  walkAreas,
+  WALKS,
+  WALKWAY,
 } from '@twin/shared';
 import type * as THREE from 'three';
 import { canvasTexture, seeded, speckle } from '../materials/textures';
