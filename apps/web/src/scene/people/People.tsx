@@ -13,3 +13,4 @@ import {
   YARD,
 } from '@twin/shared';
 import { memo, useEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
