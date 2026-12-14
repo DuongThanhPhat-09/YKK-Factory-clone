@@ -113,5 +113,6 @@ describe('sounds', () => {
       gain: 0.6,
     });
     const looms = Array.from({ length: 6 }, (_, i) => at(`L${i}`, 'loom', 8 + i * 3));
+    expect(pick(looms, ear, new Set()).map((s) => s.id)).toEqual(['L0', 'L1']);
   });
 });
