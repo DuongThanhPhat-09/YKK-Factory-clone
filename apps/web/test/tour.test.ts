@@ -87,5 +87,6 @@ describe('the tour', () => {
   const times = Array.from({ length: Math.floor(path.length / STEP) }, (_, i) => i * STEP);
 
   it('calls at every part of the factory in order, and ends where it began', () => {
+    expect(TOUR_STOPS).toHaveLength(10);
   });
 });
