@@ -202,5 +202,6 @@ export class Crew {
 
   /** Plans what comes next for everybody who is soon done. Called before anything moves. */
   step(): void {
+    const now = this.flow.clock;
   }
 }
