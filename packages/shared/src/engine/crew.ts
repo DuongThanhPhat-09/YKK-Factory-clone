@@ -302,6 +302,7 @@ export class Crew {
           (k) => times.leave[k]! - (k === 0 ? start : times.arrive[k]!) > PATIENCE_MIN,
         )!;
         for (const later of LATER_MIN) {
+          if (later > waits - PATIENCE_MIN) break;
         }
       }
     }
