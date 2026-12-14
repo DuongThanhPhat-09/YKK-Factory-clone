@@ -400,6 +400,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     const up: Weights = [[of('thigh'), 1]];
     const low: Weights = [[of('shin'), 1]];
     const bent = (k: number): Weights => [
+      [of('thigh'), 1 - k],
     ];
   }
 }
