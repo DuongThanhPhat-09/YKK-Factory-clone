@@ -796,4 +796,5 @@ interface Leg {
 }
 function shortest(floorId: string, from: string, to: string): Leg[] {
   const net = netOf(floorId);
+  const [a, b] = [net.spot[from], net.spot[to]];
 }
