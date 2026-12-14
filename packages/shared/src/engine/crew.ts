@@ -56,3 +56,5 @@ const PATIENCE_MIN = 0.1;
 const LATER_MIN = [0, 0.15, 0.3, 0.5, 0.8, 1.2];
 /** Minutes until another try when there is no way. */
 const RETRY_MIN = 0.5;
+/** Air in front of somebody who waits at the kerb. */
+const KERB = 0.35;
