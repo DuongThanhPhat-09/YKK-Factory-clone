@@ -144,4 +144,5 @@ const blobMaterial = new THREE.ShaderMaterial({
   depthWrite: false,
   polygonOffset: true,
   polygonOffsetFactor: -2,
+  vertexShader: `varying vec2 p; void main(){ p = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }`,
 });
