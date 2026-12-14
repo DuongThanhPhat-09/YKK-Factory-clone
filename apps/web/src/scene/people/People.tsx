@@ -105,5 +105,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     if (!g) return;
     g.visible = now !== null;
     if (!now) return;
+    const { step, t } = now;
   });
 });
