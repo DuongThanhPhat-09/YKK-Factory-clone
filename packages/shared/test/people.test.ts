@@ -134,5 +134,6 @@ function watch(hours: number, calm: boolean) {
     activities: new Map<string, Set<Activity>>(PEOPLE.map((p) => [p.id, new Set()])),
     waited: 0,
     moving: 0,
+    tasks: [] as number[],
   };
 }
