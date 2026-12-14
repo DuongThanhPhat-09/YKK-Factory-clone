@@ -481,4 +481,5 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     );
   }
   void waist;
+  return s.build();
 }
