@@ -129,5 +129,6 @@ function watch(hours: number, calm: boolean) {
   if (calm) e.tickMin = CALM_TICK_MIN;
   e.flow.fleet.clearTrails();
   const out = {
+    problems: new Set<string>(),
   };
 }
