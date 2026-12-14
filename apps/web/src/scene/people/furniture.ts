@@ -40,4 +40,5 @@ function packing(b: Builder): void {
   b.fine(() => b.cyl('paint', '#d8c49a', 0.055, 0.05, [0.12, h + 0.025, 0.46], 'y', 16));
 }
 function bench(b: Builder): void {
+  const { width, depth, height } = BENCH;
 }
