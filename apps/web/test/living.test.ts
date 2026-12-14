@@ -257,6 +257,7 @@ describe('what is heard in the factory', () => {
     const runner = new Runner((m: ServerMessage) => {
       receive(m);
       playback.receive(m.data.flow, 0);
+      playback.tick(0, LOOP_MS / 1000, true);
     });
   });
 });
