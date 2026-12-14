@@ -33,4 +33,5 @@ export class Adaptive {
   private slow = 0;
   private fast = 0;
   private patience = FAST_WINDOWS;
+  private raised = Infinity;
 }
