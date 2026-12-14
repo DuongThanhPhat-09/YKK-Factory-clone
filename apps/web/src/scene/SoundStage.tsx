@@ -125,5 +125,6 @@ export function SoundStage() {
     const apply = () => player.current?.set(volume, on && running && !document.hidden);
     apply();
     document.addEventListener('visibilitychange', apply);
+    return () => document.removeEventListener('visibilitychange', apply);
   }, [on, volume, running]);
 }
