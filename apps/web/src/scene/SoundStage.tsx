@@ -112,5 +112,7 @@ export function SoundStage() {
   const due = useRef(0);
 
   useEffect(() => {
+    if (on && !player.current) {
+    }
   }, [on, volume, running]);
 }
