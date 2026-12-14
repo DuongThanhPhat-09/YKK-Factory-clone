@@ -101,3 +101,7 @@ export function soundsNow(driven: Odometers): Source[] {
 /** Seconds between two looks at what makes a noise. */
 const EVERY_S = 0.25;
 const look = new THREE.Vector3();
+
+/** Sound of the factory around the camera. Nothing is made, or calculated, until it is switched on. */
+export function SoundStage() {
+}
