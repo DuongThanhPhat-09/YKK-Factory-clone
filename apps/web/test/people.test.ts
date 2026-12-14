@@ -167,4 +167,7 @@ describe('how people are drawn', () => {
 });
 
 describe('figures from a file', () => {
+  const clip = (name: string, seconds: number) =>
+    new THREE.AnimationClip(name, seconds, [
+    ]);
 });
