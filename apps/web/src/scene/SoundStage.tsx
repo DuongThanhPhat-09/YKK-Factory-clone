@@ -61,6 +61,7 @@ export function soundsNow(driven: Odometers): Source[] {
     for (const m of MACHINES) {
       if (m.floorId !== floorId || m.type === 'asrs') continue;
       if (!processing(m.id) || STOPPED.has(statusOf(m.id))) continue;
+      const p = placements[m.id] ?? m;
     }
   }
 }
