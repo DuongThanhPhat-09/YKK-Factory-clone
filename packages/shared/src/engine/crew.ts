@@ -317,6 +317,7 @@ export class Crew {
         this.s.stayed++;
         p.steps.push(stay(start, RETRY_MIN));
         this.hold(p);
+        return;
       }
     }
   }
