@@ -168,6 +168,7 @@ function watch(hours: number, calm: boolean) {
         return { id: p.id, floorId: p.floorId, step, x: at.x, y: at.y, z: at.z, h: at.heading };
       });
       for (const p of here) {
+        const was = last.get(p.id);
       }
     }
   }
