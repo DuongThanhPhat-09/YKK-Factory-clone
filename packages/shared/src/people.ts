@@ -734,3 +734,4 @@ interface Net {
   spot: Record<string, number>;
 }
 const nets = new Map<string, Net>();
+const far = (a: Point2, b: Point2) => Math.hypot(a[0] - b[0], a[1] - b[1]);
