@@ -163,6 +163,7 @@ export class Crew {
     const def = personById.get(p.id)!;
     const out: Slot[] = [];
     steps.forEach((step, k) => {
+      const until = steps[k + 1] ? step.t1 : EVER;
     });
   }
 }
