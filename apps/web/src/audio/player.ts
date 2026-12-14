@@ -20,4 +20,6 @@ export interface Scene {
   ear: Ear;
   /** Where the listener looks. */
   look: Ear;
+  /** 0 outdoors, 1 in a building. */
+  inside: number;
 }
