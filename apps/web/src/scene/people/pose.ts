@@ -550,5 +550,6 @@ function solve(st: Stance, fig: Figure): void {
   st.feet.forEach((f, i) => {
     ankleOf(f, end);
     p[B.footL + i]!.copy(end);
+    const z = st.hip.z + (i === 0 ? -1 : 1) * BODY.hipZ;
   });
 }
