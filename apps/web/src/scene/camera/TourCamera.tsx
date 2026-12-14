@@ -47,6 +47,7 @@ export function TourCamera() {
   }, [controls, on]);
 
   useEffect(() => {
+    if (!on) return;
     // The path is for this start only: a window that changes its size does not begin the tour again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on]);
