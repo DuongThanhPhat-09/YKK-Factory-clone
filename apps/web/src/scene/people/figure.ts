@@ -149,4 +149,7 @@ class Skin {
       }
     return this;
   }
+
+  build(): THREE.BufferGeometry {
+  }
 }
