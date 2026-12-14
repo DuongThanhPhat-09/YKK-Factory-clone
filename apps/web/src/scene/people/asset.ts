@@ -24,4 +24,11 @@ export const PERSON_ASSET: PersonAsset | null = null;
 export class AssetPlayer {
   private readonly mixer: THREE.AnimationMixer;
   private readonly actions = new Map<Activity, THREE.AnimationAction>();
+
+  constructor(
+    root: THREE.Object3D,
+    clips: readonly THREE.AnimationClip[],
+    private readonly asset: PersonAsset,
+  ) {
+  }
 }
