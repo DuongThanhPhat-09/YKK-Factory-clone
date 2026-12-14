@@ -6,3 +6,6 @@ import { AssetPlayer } from '../src/scene/people/asset';
 import { figureGeometry, lookOf, newSkeleton } from '../src/scene/people/figure';
 import { BODY, BONES, figureAt, newFigure, restOf, SECONDS } from '../src/scene/people/pose';
 import { Runner } from '../src/sim/runner';
+
+/** What everybody does in half an hour, as it is sent to the picture. */
+const rounds = new Map<number, PersonStep[]>();
