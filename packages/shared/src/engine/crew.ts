@@ -83,6 +83,7 @@ export const newCrew = (): CrewRt => ({
     const last = def.round.slice(0, k + 1).findLast((t) => t.do === 'PLACE');
     const box = last?.spot ?? start;
     return {
+      id: def.id,
     };
   }),
 });
