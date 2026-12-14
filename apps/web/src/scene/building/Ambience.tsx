@@ -20,5 +20,6 @@ const o = new THREE.Object3D();
 function bladesOf(radius: number, blades: number, width: number, pitch: number): THREE.BufferGeometry {
   const b = new Builder();
   for (const k of range(blades)) {
+    const a = (k * 2 * Math.PI) / blades;
   }
 }
