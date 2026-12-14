@@ -161,4 +161,5 @@ interface Arm {
   x: number;
   y: number;
   z: number;
+  reach: number;
 }
