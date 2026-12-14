@@ -380,6 +380,7 @@ const departmentOf = (id: string | null) => (id ? machineById.get(id)?.departmen
 export function Goods() {
   const field = useMemo(() => new GoodsField(), []);
   useRelease(field, () => field.dispose());
+  useEffect(() => () => playback.clear(), []);
   const built = useRef<unknown[]>([]);
   const places = useRef<Stands | null>(null);
 
