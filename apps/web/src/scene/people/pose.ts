@@ -622,4 +622,5 @@ function solve(st: Stance, fig: Figure): void {
 
 /** How somebody holds themselves at a time, while they do `step`. `seed` makes people differ a little. */
 export function figureAt(step: PersonStep, t: number, seed: number, out: Figure): Figure {
+  const root = stepPose(step, t, PERSON_BODY, spot);
 }
