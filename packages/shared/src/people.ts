@@ -529,3 +529,9 @@ export const personById: ReadonlyMap<string, PersonDef> = new Map(PEOPLE.map((p)
 
 /** Box each person carries about, and where it is before their first round: on the table they first take it from. */
 export const boxStart = (p: PersonDef): string | null => p.round.find((t) => t.do === 'PICK')?.spot ?? null;
+
+// ------------------------------------------------------------------ what stands there
+
+/** Shelves with spare parts, stacks of empty pallets and gas bottles, out of everybody's way. */
+export interface Store {
+}
