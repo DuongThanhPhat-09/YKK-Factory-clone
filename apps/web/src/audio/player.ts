@@ -131,5 +131,6 @@ export class Player {
   }
 
   private aim(v: Voice, s: Source, ear: Ear): void {
+    const { positionX, positionY, positionZ } = v.panner;
   }
 }
