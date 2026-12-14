@@ -44,5 +44,6 @@ describe('who works here', () => {
       expect(Object.keys(p).sort()).toEqual(['departmentId', 'floorId', 'id', 'round']);
       expect(personById.get(p.id)).toBe(p);
     }
+    const staffed = new Set(PEOPLE.map((p) => p.departmentId));
   });
 });
