@@ -324,3 +324,6 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
 /** Ahead of the body, where a box is held. */
 const HOLD = { x: 0.33, y: 1.06 } as const;
 const ON_TABLE = { x: 0.62, y: TABLE.height + BOX.height / 2 } as const;
+
+function reachFor(a: Arm, x: number, y: number, z: number, reach: number, grip = 0): void {
+}
