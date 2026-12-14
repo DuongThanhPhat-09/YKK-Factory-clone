@@ -63,6 +63,7 @@ export class Player {
       gain.gain.value = 0;
       gain.connect(this.master);
       this.loop(id, 1).connect(gain);
+      return gain;
     };
   }
 }
