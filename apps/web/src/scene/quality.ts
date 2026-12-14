@@ -14,3 +14,4 @@ export const FAST_FPS = 50;
 /** Time over which speed is averaged, in seconds, and how many of these in a row it takes to change anything. */
 export const WINDOW_S = 2;
 const SLOW_WINDOWS = 3;
+const FAST_WINDOWS = 6;
