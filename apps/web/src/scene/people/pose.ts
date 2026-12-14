@@ -107,4 +107,5 @@ export interface Figure {
   /** Place in the scene, on the floor, and direction. */
   x: number;
   y: number;
+  z: number;
 }
