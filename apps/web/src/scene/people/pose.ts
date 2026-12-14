@@ -625,4 +625,5 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   const root = stepPose(step, t, PERSON_BODY, spot);
   out.x = root.x;
   out.y = root.y;
+  out.z = root.z;
 }
