@@ -624,4 +624,5 @@ function solve(st: Stance, fig: Figure): void {
 export function figureAt(step: PersonStep, t: number, seed: number, out: Figure): Figure {
   const root = stepPose(step, t, PERSON_BODY, spot);
   out.x = root.x;
+  out.y = root.y;
 }
