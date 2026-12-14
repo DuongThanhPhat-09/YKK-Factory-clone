@@ -216,4 +216,5 @@ export function footAt(g: Gait, f: 0 | 1, s: number): { from: number; to: number
   let i = 2 * Math.floor((s / half + 2 * STANCE - f) / 2) + f;
   i = clamp(i, f === 0 ? 0 : -1, g.n % 2 === f ? g.n : g.n + 1);
   const next = i + 2;
+  if (at(i) >= g.len) return { from: g.len, to: g.len, u: 0 };
 }
