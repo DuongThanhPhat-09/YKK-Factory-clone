@@ -44,6 +44,10 @@ function wallBays(len: number, doorway: Doorway | null) {
 /** Middles of the fans on a wall, whose blades turn and so are drawn on their own. */
 function wallFans(len: number, seed: number, doorway: Doorway | null): [number, number, number][] {
   const { clear, bays, step } = wallBays(len, doorway);
+  return range(bays)
+    .filter((i) => (i + seed) % 5 === 4)
+    .map((i): [number, number, number] => [-len / 2 + 0.4 + (i + 0.5) * step, 2.1, 0.29])
+    .filter(([x]) => clear(x, 1.7));
 }
 /**
  * One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. Nothing is
