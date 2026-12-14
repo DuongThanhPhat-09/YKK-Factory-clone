@@ -9,3 +9,6 @@ export interface TourStore {
   resume: () => void;
   end: () => void;
 }
+
+export const useTour = create<TourStore>((set) => ({
+}));
