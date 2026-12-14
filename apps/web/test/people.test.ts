@@ -140,3 +140,6 @@ describe('how people move', () => {
     expect(picked).toBeGreaterThan(10);
   });
 });
+
+describe('how people are drawn', () => {
+});
