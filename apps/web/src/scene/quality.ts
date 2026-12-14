@@ -64,5 +64,6 @@ export class Adaptive {
   /** Back to the full picture of the chosen quality. */
   reset(): void {
     this.level = this.time = this.frames = this.slow = this.fast = 0;
+    this.settle = SETTLE_S;
   }
 }
