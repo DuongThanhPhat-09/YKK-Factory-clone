@@ -23,3 +23,10 @@ export interface Scene {
   /** 0 outdoors, 1 in a building. */
   inside: number;
 }
+
+/**
+ * Plays what is around the camera. It is made when somebody switches the sound on, never before: browsers only allow
+ * sound that was asked for. Silence costs nothing: the audio clock is stopped while paused.
+ */
+export class Player {
+}
