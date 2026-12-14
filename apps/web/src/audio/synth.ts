@@ -182,4 +182,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
       hits: beats(18, [0.03, 340, 0.22, 0.6]),
     },
   },
+  truck: {
+  },
 };
