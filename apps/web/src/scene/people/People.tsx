@@ -73,5 +73,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       return mesh;
     }) as [THREE.SkinnedMesh, THREE.SkinnedMesh];
     const body = new THREE.Group();
+    body.add(...bones, ...meshes);
   }, [i]);
 });
