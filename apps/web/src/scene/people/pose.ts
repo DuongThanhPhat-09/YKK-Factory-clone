@@ -128,4 +128,5 @@ export const newFigure = (): Figure => ({
   rotation: BONES.map(() => new THREE.Quaternion()),
   held: false,
   box: new THREE.Vector3(),
+  boxTilt: 0,
 });
