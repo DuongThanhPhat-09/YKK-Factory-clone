@@ -33,3 +33,6 @@ import {
 
 const gapTo = (r: { x0: number; x1: number; z0: number; z1: number }, x: number, z: number) =>
   Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1));
+
+describe('who works here', () => {
+});
