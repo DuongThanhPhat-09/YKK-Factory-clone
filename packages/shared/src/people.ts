@@ -960,4 +960,5 @@ export function activityAt(step: PersonStep, t: number): { activity: Activity; n
     t > step.t0 + d &&
     t < step.t1 - d &&
     distanceAt(step.knots, t + d) - distanceAt(step.knots, t - d) < 1e-3;
+  return { activity, note: still ? 'Waiting to cross' : null };
 }
