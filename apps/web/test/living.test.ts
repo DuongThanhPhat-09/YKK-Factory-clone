@@ -25,5 +25,6 @@ describe('graphics that adjust themselves', () => {
     draw(a, 10, 60);
     a.feed(0.2);
     a.feed(1.5);
+    draw(a, 3, 15);
   });
 });
