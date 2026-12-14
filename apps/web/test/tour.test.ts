@@ -84,4 +84,5 @@ const gap = (b: Box, x: number, y: number, z: number) =>
 describe('the tour', () => {
   const path = tourPath();
   const STEP = 1 / 30;
+  const times = Array.from({ length: Math.floor(path.length / STEP) }, (_, i) => i * STEP);
 });
