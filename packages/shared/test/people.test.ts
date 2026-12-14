@@ -228,5 +228,6 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
 
   it('people cross, wait their turn, and vehicles still get through', () => {
     expect(run.crew.crossed).toBeGreaterThan(200);
+    expect(run.waited).toBeGreaterThan(0);
   });
 });
