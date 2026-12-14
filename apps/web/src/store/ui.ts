@@ -193,6 +193,7 @@ export const useUi = create<UiStore>((set) => {
         building: id,
         entered: id,
         floorId,
+        departmentId: null,
       });
     },
     leave: () =>
