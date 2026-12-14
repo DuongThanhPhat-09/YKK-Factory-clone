@@ -141,3 +141,6 @@ const ease = (u: number) => {
   return k * k * (3 - 2 * k);
 };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+
+interface Foot {
+}
