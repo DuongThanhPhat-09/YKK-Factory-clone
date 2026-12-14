@@ -76,5 +76,6 @@ export class Player {
       buffer.copyToChannel(samples, 0);
       this.buffers.set(id, buffer);
     }
+    const node = this.ctx.createBufferSource();
   }
 }
