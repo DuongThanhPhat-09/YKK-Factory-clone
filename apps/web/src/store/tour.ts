@@ -16,4 +16,5 @@ export const useTour = create<TourStore>((set) => ({
   start: () => set((s) => (s.state === 'off' ? { state: 'running', stop: 0 } : s)),
   pause: () => set((s) => (s.state === 'running' ? { state: 'paused' } : s)),
   resume: () => set((s) => (s.state === 'paused' ? { state: 'running' } : s)),
+  end: () => set((s) => (s.state === 'off' ? s : { state: 'off' })),
 }));
