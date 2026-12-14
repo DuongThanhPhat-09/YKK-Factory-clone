@@ -3,3 +3,4 @@ import { crossingKerbs, floorOrigin, type Rect, VEHICLES, WALKS } from '@twin/sh
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { simRunning } from '../../store/live';
+import { useUi } from '../../store/ui';
