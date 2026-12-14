@@ -164,6 +164,7 @@ export function Contacts() {
     const put = (x: number, y: number, z: number, heading: number, l: number, w: number) => {
       // Out of doors, or on the open floor.
       if (n >= MOST || (y > 0.2 && (height === null || Math.abs(y - height) > 0.3))) return;
+      o.position.set(x, y + 0.016, z);
     };
   });
 }
