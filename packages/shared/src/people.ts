@@ -714,5 +714,6 @@ export function walkAreas(floorId: string): Obstacle[] {
             { ...p, [lo]: c[hi] },
           ].filter((q) => q[hi] - q[lo] > 0.2);
         });
+      out.push(...parts.map((rect) => ({ name: 'Walkway', rect })));
     }
 }
