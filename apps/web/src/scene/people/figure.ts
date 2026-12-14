@@ -390,5 +390,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     // Legs: the trousers fall over the shoes.
     const zl = side * hipZ;
     const knee = pelvis - thigh;
+    const ankle = knee - shin;
   }
 }
