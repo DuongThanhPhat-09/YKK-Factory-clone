@@ -165,3 +165,6 @@ describe('how people are drawn', () => {
     expect(restOf('head')[1]).toBeGreaterThan(restOf('chest')[1]);
   });
 });
+
+describe('figures from a file', () => {
+});
