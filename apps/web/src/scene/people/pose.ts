@@ -45,4 +45,5 @@ const B = Object.fromEntries(BONES.map((n, i) => [n, i])) as Record<BoneName, nu
 /** Where the joints are when standing upright with the arms down. */
 export const BODY = {
   pelvis: 0.925,
+  waist: 1.07,
 } as const;
