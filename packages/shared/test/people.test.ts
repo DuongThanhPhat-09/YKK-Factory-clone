@@ -187,6 +187,7 @@ function watch(hours: number, calm: boolean) {
         const [x, y, z, h] = vehicleAt(v, t);
         const [L, W] = VEHICLES[v.type].size;
         for (const p of here) {
+          const [dx, dz] = [p.x - x, p.z - z];
         }
       }
     }
