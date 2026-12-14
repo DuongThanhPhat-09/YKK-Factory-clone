@@ -200,5 +200,6 @@ describe('the player', () => {
     const { ctx, told, master } = fakeAudio();
     const p = new Player(() => ctx);
     expect(master()).toBe(0);
+    p.set(0.5, true);
   });
 });
