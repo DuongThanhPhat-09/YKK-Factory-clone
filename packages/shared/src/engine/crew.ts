@@ -138,3 +138,6 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
   known.set(path, out);
   return out;
 }
+
+export class Crew {
+}
