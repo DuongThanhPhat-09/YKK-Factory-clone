@@ -39,3 +39,4 @@ export const BONES = [
   'footL',
   'footR',
 ] as const;
+export type BoneName = (typeof BONES)[number];
