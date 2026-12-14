@@ -22,4 +22,12 @@ function packing(b: Builder): void {
   const { width, depth } = furnitureSize('packing');
   const h = TABLE.height;
   b.body('#9a7c55', [depth, 0.05, width], [0, h - 0.025, 0], 0.01, 'fabric');
+  for (const x of [-1, 1])
+    for (const z of [-1, 1])
+      b.box(
+        'paint',
+        '#566270',
+        [0.05, h - 0.05, 0.05],
+        [x * (depth / 2 - 0.04), (h - 0.05) / 2, z * (width / 2 - 0.05)],
+      );
 }
