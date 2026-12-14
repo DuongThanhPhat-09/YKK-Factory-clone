@@ -24,6 +24,7 @@ import { driveOf } from '../scene/machines/drive';
 import { machineCycles } from '../scene/machines/MachineBatch';
 import { phaseOf } from '../scene/machines/motion';
 import { PHASE_LABEL, phaseAt, phasesOf } from '../scene/machines/phases';
+import { personNow } from '../scene/people/now';
 import { processing, statusOf, useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { WHAT } from './words';
