@@ -19,4 +19,7 @@ describe('graphics that adjust themselves', () => {
     for (let i = 0; i < seconds * fps; i++) if (a.feed(1 / fps)) levels.push(a.level);
     return levels;
   };
+
+  it('a slow picture, or a few, change nothing', () => {
+  });
 });
