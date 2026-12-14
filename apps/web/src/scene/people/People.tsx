@@ -144,4 +144,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       b.rotation.y = -at.heading;
     }
   });
+
+  const pick = (e: ThreeEvent<MouseEvent>) => {
+  };
 });
