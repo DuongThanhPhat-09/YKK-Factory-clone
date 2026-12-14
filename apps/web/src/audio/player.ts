@@ -94,5 +94,6 @@ export class Player {
     if (volume === this.volume && playing === this.playing) return;
     this.volume = volume;
     this.playing = playing;
+    const heard = playing && volume > 0;
   }
 }
