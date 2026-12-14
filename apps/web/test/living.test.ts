@@ -117,5 +117,7 @@ describe('sounds', () => {
     const all = SOUNDS.flatMap((s, i) => [at(`${s}1`, s, 5 + i), at(`${s}2`, s, 6 + i)]);
     expect(pick(all, ear, new Set())).toHaveLength(VOICES);
     expect(pick([at('far', 'press', 200)], ear, new Set())).toEqual([]);
+    // L2 is a little further off than L1, but is heard already.
+    const close = [at('A', 'loom', 10), at('B', 'loom', 11), at('C', 'loom', 12)];
   });
 });
