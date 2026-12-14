@@ -478,6 +478,7 @@ export const PEOPLE: readonly PersonDef[] = (
       'WH3',
       YARD,
       [
+        inspect('dock', 1.1),
       ],
     ],
   ] as const
