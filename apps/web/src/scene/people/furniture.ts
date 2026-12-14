@@ -101,4 +101,7 @@ export function boxParts(color: string): Part[] {
     b.box('dark', '#1d2530', [0.1, 0.03, 0.003], [0, h * 0.22, s * (w / 2 + 0.001)]);
   }
   b.box('paint', color, [d + 0.02, 0.016, w + 0.02], [0, h / 2 - 0.02, 0]);
+  // Samples inside: rolls of tape.
+  for (const [k, c] of ['#d9d2c4', '#4d79a8', '#b9564c'].entries())
+    b.cyl('fabric', c, 0.05, 0.14, [0, -0.02, (k - 1) * 0.11], 'y', 12);
 }
