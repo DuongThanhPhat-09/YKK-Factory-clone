@@ -729,4 +729,5 @@ reserveFloor(walkAreas);
 // ------------------------------------------------------------------ ways
 
 interface Net {
+  nodes: Point2[];
 }
