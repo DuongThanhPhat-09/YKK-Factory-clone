@@ -54,3 +54,6 @@ function noise(seed: number): () => number {
 }
 
 const TAU = Math.PI * 2;
+
+interface Layer {
+}
