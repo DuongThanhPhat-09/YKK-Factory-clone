@@ -477,4 +477,5 @@ const euler = new THREE.Euler();
 /** Turns what hangs down so that it points along `along`, with its front towards `front`. */
 function pointing(along: THREE.Vector3, front: THREE.Vector3, out: THREE.Quaternion): void {
   ay.copy(along).normalize().negate();
+  ax.copy(front).addScaledVector(ay, -front.dot(ay));
 }
