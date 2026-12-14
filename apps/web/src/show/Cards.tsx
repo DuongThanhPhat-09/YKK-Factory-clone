@@ -171,6 +171,8 @@ function DoorCard({ id }: { id: string }) {
 function PersonCard({ id }: { id: string }) {
   const def = personById.get(id)!;
   const select = useUi((s) => s.selectPerson);
+  const read = () => {
+  };
 }
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
   const b = buildingById.get(building)!;
