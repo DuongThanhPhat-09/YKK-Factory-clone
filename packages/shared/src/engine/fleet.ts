@@ -1690,6 +1690,7 @@ export class Fleet {
     const met = new Set<number>();
     for (const slot of slots)
       this.floor.query(i, slot, slot.from, (from, to, o) => {
+        if (from < slot.to && to > slot.from) met.add(o);
       });
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
