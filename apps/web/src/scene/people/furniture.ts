@@ -37,4 +37,5 @@ function packing(b: Builder): void {
   for (const k of range(5))
     b.box('fabric', k % 2 ? '#a9825a' : '#b98f5f', [depth - 0.1, 0.018, 0.9], [0, 0.3 + k * 0.02, 0]);
   b.box('paint', '#566270', [depth - 0.06, 0.03, width - 0.1], [0, 0.27, 0]);
+  b.fine(() => b.cyl('paint', '#d8c49a', 0.055, 0.05, [0.12, h + 0.025, 0.46], 'y', 16));
 }
