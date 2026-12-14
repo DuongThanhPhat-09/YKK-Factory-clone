@@ -67,6 +67,7 @@ describe('how people move', () => {
       const [from, to] = [steps[0]!.t0, Math.min(steps.at(-1)!.t1, steps[0]!.t0 + 12)];
       let prev: PersonStep | null = null;
       for (let t = from; t < to; t += FRAME) {
+        const step = personStepAt(steps, t)!;
       }
     }
   });
