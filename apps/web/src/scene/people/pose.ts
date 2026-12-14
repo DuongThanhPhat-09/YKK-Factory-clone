@@ -415,4 +415,5 @@ const PACKING: readonly (readonly number[])[] = [
 export const CARTON = { width: 0.44, height: 0.27, depth: 0.32 } as const;
 function packing(st: Stance, x: number, all: number): void {
   const end = PACKING.at(-1)![0]!;
+  const c = x % end;
 }
