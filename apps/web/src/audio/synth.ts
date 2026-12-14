@@ -145,5 +145,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
     },
   },
   conveyor: {
+    seconds: 6,
   },
 };
