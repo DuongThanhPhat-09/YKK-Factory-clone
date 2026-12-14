@@ -117,5 +117,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     // Seen small, every other picture will do.
     if (far && degraded.level >= 3 && Math.floor(clock.elapsedTime * 60 + i) % 2 === 0) return;
     last.current = { t, step };
+    figureAt(step, t, i, f);
   });
 });
