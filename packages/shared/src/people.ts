@@ -127,6 +127,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       loom1: { at: [-7.85, -12.2], face: 'w' },
       loom2: { at: [0.62, -12.4], face: 'w' },
       loom3: { at: [6, -14.5], face: 's' },
+      loom5: { at: [-2.5, -4.6], face: 's' },
     },
   },
 };
