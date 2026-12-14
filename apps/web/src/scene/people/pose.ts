@@ -270,6 +270,7 @@ function walking(
       const d = Math.hypot(foot.x, foot.z - side * LATERAL);
       foot.x *= 1 - w;
       foot.z = mix(foot.z, side * LATERAL, w);
+      foot.yaw *= 1 - w;
     }
   });
 }
