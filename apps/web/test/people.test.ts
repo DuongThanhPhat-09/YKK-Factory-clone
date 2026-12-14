@@ -77,6 +77,9 @@ describe('how people move', () => {
         const now = f.position.map((p) =>
           point.set(f.x + p.x * c - p.z * s, f.y + p.y, f.z + p.x * s + p.z * c).clone(),
         );
+        if (was)
+          now.forEach((p, k) => {
+          });
       }
     }
   });
