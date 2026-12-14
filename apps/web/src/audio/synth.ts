@@ -89,6 +89,7 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
         [50, 0.1],
         [100, 0.05],
       ],
+      swell: [0.12, 2],
     },
   },
 };
