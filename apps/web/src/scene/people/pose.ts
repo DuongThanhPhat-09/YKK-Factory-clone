@@ -336,4 +336,5 @@ function hold(st: Stance, box: THREE.Vector3, reach: number): void {
 /** Takes the box from the table, or puts it there if `back`. */
 function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
   const k = back ? 1 - u : u;
+  const reach = ease(k / 0.38);
 }
