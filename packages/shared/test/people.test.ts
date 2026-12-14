@@ -276,6 +276,7 @@ describe('the steps of a person', () => {
       for (let i = 1; i < steps.length; i++) {
         const [p, q] = [steps[i - 1]!, steps[i]!];
         expect(q.t0).toBeCloseTo(p.t1, 6);
+        stepPose(p, p.t1, PERSON_BODY, a);
       }
     }
   });
