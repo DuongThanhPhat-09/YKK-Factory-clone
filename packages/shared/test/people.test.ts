@@ -248,5 +248,6 @@ describe('two shifts', () => {
   }, 120_000);
 
   it('nobody is ever stuck, and vehicles give way to people who wait', () => {
+    expect([...run.problems]).toEqual([]);
   });
 });
