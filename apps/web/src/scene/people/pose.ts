@@ -446,4 +446,5 @@ function resting(st: Stance, x: number, all: number): void {
   const k = ease(x / 1.5) * ease((all - x) / 1.5);
   const moving = 4 * k * (1 - k);
   st.hip.x = -SEAT.back * ease(k * 1.15);
+  st.hip.y = (SEAT.height - BODY.pelvis) * k;
 }
