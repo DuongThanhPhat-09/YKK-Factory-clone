@@ -38,6 +38,7 @@ export function TourBar() {
         icon={running ? Pause : Play}
         onClick={running ? pause : resume}
       />
+      <IconButton label="Stop tour" icon={Square} onClick={end} />
     </div>
   );
 }
