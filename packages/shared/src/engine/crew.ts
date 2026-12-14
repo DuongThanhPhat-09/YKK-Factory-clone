@@ -43,3 +43,5 @@ import {
 
 /** Minutes before somebody is done with one thing at which the next one is planned: vehicles take it into account. */
 const AHEAD_MIN = 0.4;
+/** Minutes on either side for which the floor under somebody is held. */
+const GAP = 0.05;
