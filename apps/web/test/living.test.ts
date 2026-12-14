@@ -182,5 +182,6 @@ function fakeAudio() {
         },
       });
     },
+    resume: async () => void told.resume++,
   };
 }
