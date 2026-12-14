@@ -210,6 +210,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       // packing cell, west of the packers
       [
         [7, -6.6],
+        [7, 6],
       ],
     ],
   },
