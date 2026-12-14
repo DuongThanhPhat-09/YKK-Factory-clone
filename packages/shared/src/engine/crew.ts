@@ -247,6 +247,7 @@ export class Crew {
       const into = facing(lengthOf(path));
       const turning = (u: number, v: number) => {
         const by = Math.abs(wrapAngle(v - u));
+        return by < 0.02 ? 0 : TURN_MIN + by / TURN;
       };
     }
   }
