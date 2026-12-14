@@ -26,3 +26,6 @@ beforeAll(() => {
     );
   });
 }, 60_000);
+
+/** A picture in minutes of the simulation, at 60 a second. */
+const FRAME = 1 / 60 / SECONDS;
