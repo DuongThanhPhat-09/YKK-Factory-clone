@@ -32,4 +32,5 @@ export class Adaptive {
   private settle = SETTLE_S;
   private slow = 0;
   private fast = 0;
+  private patience = FAST_WINDOWS;
 }
