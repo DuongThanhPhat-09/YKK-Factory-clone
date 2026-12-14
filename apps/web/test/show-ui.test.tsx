@@ -239,5 +239,6 @@ describe('the visual simulation in the browser', () => {
     expect(bar().textContent).toContain('1/10 Factory overview');
     click(button('Pause tour', bar()));
     expect(tour()).toBe('paused');
+    click(button('Resume tour', bar()));
   });
 });
