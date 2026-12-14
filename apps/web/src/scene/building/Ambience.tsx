@@ -34,3 +34,11 @@ function bladesOf(radius: number, blades: number, width: number, pitch: number):
 }
 let wallBlades: THREE.BufferGeometry | null = null;
 let ceilingBlades: THREE.BufferGeometry | null = null;
+
+/** Fans that turn while the simulation runs. Those that lie flat blow down from the roof. */
+export function Fans({
+  at,
+  flat = false,
+}: {
+}) {
+}
