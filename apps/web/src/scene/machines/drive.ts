@@ -34,6 +34,7 @@ export const tempo = (): number => {
   const min = useLive.getState().live?.flow.sampleMin;
   return min ? Math.max(1, Math.round(BRISK_SAMPLE_MIN / min)) : 1;
 };
+
 export interface Drive {
   /** Elapsed machine time. It eases toward the target pace, so stops and starts look mechanical. */
   time: number;
