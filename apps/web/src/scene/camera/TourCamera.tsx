@@ -45,4 +45,9 @@ export function TourCamera() {
       if (shade.el) shade.el.style.opacity = '0';
     };
   }, [controls, on]);
+
+  useEffect(() => {
+    // The path is for this start only: a window that changes its size does not begin the tour again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [on]);
 }
