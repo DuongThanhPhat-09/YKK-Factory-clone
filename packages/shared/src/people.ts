@@ -785,4 +785,5 @@ const ways = new Map<string, Point3[]>();
 export function walkRoute(floorId: string, from: string, to: string): Point3[] {
   const key = `${floorId}|${from}|${to}`;
   let way = ways.get(key);
+  if (!way) ways.set(key, (way = round(keepRight(shortest(floorId, from, to)), floorId)));
 }
