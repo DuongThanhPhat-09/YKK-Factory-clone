@@ -604,6 +604,7 @@ function solve(st: Stance, fig: Figure): void {
       end.lerp(tmp, a.reach);
       // Elbows point down and out.
       pole.set(-0.45, -0.8, s * 0.45);
+      bend(shoulder, end, BODY.upperArm, BODY.foreArm, pole, knee);
     }
   });
 }
