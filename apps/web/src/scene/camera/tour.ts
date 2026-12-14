@@ -23,4 +23,5 @@ interface Key {
   stop: number;
   /** Floor the coordinates are measured on; without it they are those of the site. */
   on?: string;
+  eye: readonly [number, number, number];
 }
