@@ -91,6 +91,7 @@ export const newCrew = (): CrewRt => ({
           kind: 'rest',
           at,
           heading,
+          t0: 0,
         },
       ],
     };
