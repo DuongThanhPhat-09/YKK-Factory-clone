@@ -50,6 +50,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
     [0.16, '#c9a634'],
     [0, '#4b665c'],
   ] as const) {
+    c.strokeStyle = color;
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
