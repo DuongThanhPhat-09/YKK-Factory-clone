@@ -1712,6 +1712,7 @@ export class Fleet {
     });
     if (!made)
       list.forEach((v, k) => {
+        if (v.steps === was[k]) return;
       });
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
