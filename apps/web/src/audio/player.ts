@@ -72,6 +72,7 @@ export class Player {
     let buffer = this.buffers.get(id);
     if (!buffer) {
       const samples = synth(id, RATE);
+      buffer = this.ctx.createBuffer(1, samples.length, RATE);
     }
   }
 }
