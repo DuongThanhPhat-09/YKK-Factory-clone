@@ -332,3 +332,7 @@ function hold(st: Stance, box: THREE.Vector3, reach: number): void {
   reachFor(st.arms[0], box.x, box.y, box.z - BOX.width / 2 - 0.02, reach, 1);
   reachFor(st.arms[1], box.x, box.y, box.z + BOX.width / 2 + 0.02, reach, 1);
 }
+
+/** Takes the box from the table, or puts it there if `back`. */
+function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
+}
