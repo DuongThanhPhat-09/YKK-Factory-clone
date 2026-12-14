@@ -93,5 +93,6 @@ export class Player {
   set(volume: number, playing: boolean): void {
     if (volume === this.volume && playing === this.playing) return;
     this.volume = volume;
+    this.playing = playing;
   }
 }
