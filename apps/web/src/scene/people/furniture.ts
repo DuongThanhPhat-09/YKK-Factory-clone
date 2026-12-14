@@ -92,4 +92,5 @@ export function furnitureParts(floorId: string): Part[] {
 /** The box somebody carries about, around its middle. Its long side is across. */
 export function boxParts(color: string): Part[] {
   const b = new Builder();
+  const { width: w, height: h, depth: d } = BOX;
 }
