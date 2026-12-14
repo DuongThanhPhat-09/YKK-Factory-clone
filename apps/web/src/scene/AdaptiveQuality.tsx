@@ -12,4 +12,5 @@ const apply = (level: number) => {
 export function AdaptiveQuality() {
   const on = useUi((s) => s.adaptive);
   const quality = useUi((s) => s.quality);
+  const [judge] = useState(() => new Adaptive());
 }
