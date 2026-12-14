@@ -204,3 +204,5 @@ interface Gait {
   n: number;
   stride: number;
 }
+export function gaitOf(len: number): Gait {
+}
