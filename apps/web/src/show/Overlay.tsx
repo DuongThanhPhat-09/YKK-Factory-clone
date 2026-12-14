@@ -109,6 +109,7 @@ function Toolbar() {
       <Popover label="Sound" icon={sound ? Volume2 : VolumeX} on={sound}>
         {() => (
           <div className="flex flex-col gap-2 p-1">
+            <SoundSwitch />
           </div>
         )}
       </Popover>
