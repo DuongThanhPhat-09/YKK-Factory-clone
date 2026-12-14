@@ -147,5 +147,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
 
   const pick = (e: ThreeEvent<MouseEvent>) => {
     if (e.delta > 6) return;
+    e.stopPropagation();
   };
 });
