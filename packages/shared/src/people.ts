@@ -6,3 +6,6 @@ import { buildingById } from './plant';
 import { distanceAt, lengthOf, type MotionBody, type MotionStep } from './motion';
 import { DOCK, type Obstacle, type Point2, type Point3, RECV, reserveFloor, toWorld, YARD } from './nav';
 import type { Rect } from './types';
+
+export type Activity =
+  'WALKING' | 'MACHINE_INSPECTION' | 'MATERIAL_HANDLING' | 'PACKING_ASSISTANCE' | 'IDLE' | 'REST';
