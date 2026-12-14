@@ -325,5 +325,6 @@ export class Crew {
       }
       p.steps.push(...steps);
     }
+    p.tasks++;
   }
 }
