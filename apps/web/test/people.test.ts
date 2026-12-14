@@ -40,6 +40,8 @@ describe('how people move', () => {
         let was: { x: number; z: number; down: boolean }[] | null = null;
         for (let t = s.t0; t < s.t1; t += FRAME) {
           figureAt(s, t, i, f);
+          // Nobody floats: the lower foot is on the floor, or just leaving it.
+          expect(Math.min(...f.feet.map((q) => q.y))).toBeLessThan(0.03);
         }
       }
   });
