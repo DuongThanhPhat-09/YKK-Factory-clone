@@ -171,6 +171,8 @@ function watch(hours: number, calm: boolean) {
         const was = last.get(p.id);
         if (was) {
           const far = Math.hypot(p.x - was.x, p.z - was.z);
+          if (far > (t - was.t) * WALK_SPEED * 1.05 + 0.02)
+            out.problems.add(`${p.id} jumped ${far.toFixed(2)} m`);
         }
       }
     }
