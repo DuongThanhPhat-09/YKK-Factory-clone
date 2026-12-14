@@ -175,5 +175,6 @@ export function Contacts() {
       const [l, w] = VEHICLES[v.type].size;
       if (m) put(m.x, m.y, m.z, m.heading, l + 0.5, w + 0.45);
     }
+    for (const p of people.values()) put(p.x, p.y, p.z, p.heading, 0.85, 0.75);
   });
 }
