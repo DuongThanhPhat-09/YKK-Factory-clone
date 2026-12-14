@@ -493,4 +493,5 @@ export function newSkeleton(): { bones: THREE.Bone[]; skeleton: THREE.Skeleton }
     b.updateMatrixWorld(true);
     return b;
   });
+  return { bones, skeleton: new THREE.Skeleton(bones) };
 }
