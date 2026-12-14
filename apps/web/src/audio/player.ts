@@ -59,6 +59,7 @@ export class Player {
       this.voices.push({ gain, panner, source: null, id: null });
     }
     const room = (id: 'air' | 'outdoors') => {
+      const gain = ctx.createGain();
     };
   }
 }
