@@ -552,5 +552,6 @@ function solve(st: Stance, fig: Figure): void {
     p[B.footL + i]!.copy(end);
     const z = st.hip.z + (i === 0 ? -1 : 1) * BODY.hipZ;
     const flat = Math.hypot(end.x - st.hip.x, end.z - z);
+    top = Math.min(top, end.y + Math.sqrt(Math.max(0.05, L * L - flat * flat)));
   });
 }
