@@ -153,5 +153,7 @@ class Skin {
   build(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     const d = this.data;
+    const set = (name: string, list: number[], size: number) =>
+      g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
   }
 }
