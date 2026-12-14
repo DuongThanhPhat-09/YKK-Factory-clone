@@ -130,5 +130,6 @@ function watch(hours: number, calm: boolean) {
   e.flow.fleet.clearTrails();
   const out = {
     problems: new Set<string>(),
+    nearest: Infinity,
   };
 }
