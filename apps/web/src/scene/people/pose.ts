@@ -666,5 +666,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
     o.x = root.x + f.x * c - f.z * s;
     o.z = root.z + f.x * s + f.z * c;
     o.y = f.y;
+    o.down = f.down;
   });
 }
