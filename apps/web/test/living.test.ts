@@ -276,5 +276,6 @@ describe('what is heard in the factory', () => {
     expect([...heard].some((id) => id.startsWith('CART-F2-2'))).toBe(true);
     useUi.getState().overview();
     for (const s of soundsNow(driven)) expect(MACHINES.some((m) => m.id === s.id)).toBe(false);
+    expect(soundsNow(driven).filter((s) => s.id.startsWith('roof'))).toHaveLength(3);
   });
 });
