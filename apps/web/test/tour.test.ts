@@ -23,4 +23,5 @@ interface Box {
   x1: number;
   y0: number;
   y1: number;
+  z0: number;
 }
