@@ -70,5 +70,6 @@ function pallets(b: Builder, x: number, z: number): void {
 function bottles(b: Builder, x: number, z: number): void {
   for (const k of range(4)) {
     const at = x - 0.48 + k * 0.32;
+    b.cyl('paint', ['#3b7a57', '#5b6672', '#9b3f37', '#5b6672'][k]!, 0.115, 1.25, [at, 0.64, z], 'y', 18);
   }
 }
