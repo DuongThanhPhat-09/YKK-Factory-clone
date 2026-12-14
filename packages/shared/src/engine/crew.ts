@@ -275,6 +275,7 @@ export class Crew {
           minutes > 0.001 ? [{ kind: 'turn', at, heading: from, to, t0: t, t1: t + minutes, ...box }] : [];
         return [
           ...(t0 > start + 1e-6 ? [stay(start, t0 - start)] : []),
+          ...turn(a, last.heading, out, t0, off),
         ];
       };
     }
