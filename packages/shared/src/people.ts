@@ -748,4 +748,6 @@ function netOf(floorId: string): Net {
   if (known) return known;
   const w = WALKS[floorId]!;
   const net: Net = { nodes: [], edges: [], spot: {} };
+  const node = (p: Point2) => {
+  };
 }
