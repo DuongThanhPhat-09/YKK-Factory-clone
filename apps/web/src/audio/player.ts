@@ -179,3 +179,5 @@ export class Player {
     void this.ctx.close();
   }
 }
+
+const hash = (s: string): number => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
