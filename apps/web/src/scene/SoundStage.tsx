@@ -20,3 +20,5 @@ import { useUi } from '../store/ui';
 import { floorY } from './camera/views';
 import { motions, playback } from './flow/FlowGoods';
 import { STOPPED } from './machines/drive';
+
+const GAIN: Partial<Record<SoundId, number>> = { press: 0.85, loom: 0.6, blower: 0.5, pump: 0.6 };
