@@ -106,5 +106,6 @@ describe('the tour', () => {
       },
       {},
     );
+    expect(tourView(path, 0)).toEqual(home);
   });
 });
