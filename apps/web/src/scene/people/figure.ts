@@ -38,4 +38,5 @@ interface Ring {
   at: [number, number, number];
   /** Half the size along x (or y, for what lies down) and along z. */
   r: [number, number];
+  color: string;
 }
