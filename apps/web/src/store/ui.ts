@@ -145,6 +145,8 @@ export const useUi = create<UiStore>((set) => {
     doorId: null,
     selectDoor: (doorId) => set({ doorId, personId: null, details: false, batchId: null, machineId: null }),
     personId: null,
+    selectPerson: (personId) =>
+      set({ personId, doorId: null, details: false, batchId: null, machineId: null }),
     preset: 'overview',
     cameraTick: 0,
     quality: savedQuality(),
