@@ -294,5 +294,6 @@ describe('speeds', () => {
       times.push(t - from);
     }
     expect(times[1]! / times[0]!).toBeCloseTo(2, 6);
+    expect(times[2]! / times[0]!).toBeCloseTo(5, 6);
   });
 });
