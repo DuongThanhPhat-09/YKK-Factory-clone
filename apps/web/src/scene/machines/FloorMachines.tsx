@@ -74,16 +74,8 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     return { root, pairs, markers };
   }, [machines, stores, lod]);
 
-  useEffect(
-    () => () => {
-      for (const p of scene.pairs) {
-        p.near.dispose();
-        p.far?.dispose();
-      }
-      scene.markers.dispose();
-    },
-    [scene],
-  );
+  useRelease(scene, ({ pairs, markers }) => {
+  });
   useLayoutEffect(() => {
     for (const p of scene.pairs) {
       p.near.place(placements);
