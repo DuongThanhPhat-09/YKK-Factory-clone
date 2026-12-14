@@ -64,3 +64,6 @@ const nobody = new Timetable();
 
 const levelOf = (y: number) => (y > 4 ? 2 : 1);
 const round = (n: number) => Math.round(n * 1000) / 1000;
+/** Evenly spread between 0 and 1, and always the same. */
+function chance(a: number, b: number): number {
+}
