@@ -1,6 +1,19 @@
 import { DISCLAIMER } from '@twin/shared';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Box, Gauge, Grid2x2, Layers, RotateCcw, SquareDashed, Sun, Tag, Workflow } from 'lucide-react';
+import {
+  Box,
+  Clapperboard,
+  Gauge,
+  Grid2x2,
+  Layers,
+  RotateCcw,
+  SquareDashed,
+  Sun,
+  Tag,
+  Volume2,
+  VolumeX,
+  Workflow,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Explorer } from '../components/Explorer';
 import { FLOORS, Location } from '../components/Location';
