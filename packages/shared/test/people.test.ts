@@ -260,4 +260,5 @@ describe('the steps of a person', () => {
   const e = SimulationEngine.create(undefined, true);
   e.runFor(30);
   e.tickMin = CALM_TICK_MIN;
+  const all = new Map<string, Map<number, PersonStep>>(PEOPLE.map((p) => [p.id, new Map()]));
 });
