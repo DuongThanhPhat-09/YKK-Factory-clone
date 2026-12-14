@@ -81,6 +81,7 @@ describe('where they walk', () => {
       const path = walkRoute(p.floorId, from, to);
       const [ox, oy, oz] = floorOrigin(p.floorId);
       const solid = [...(p.floorId === YARD ? [] : obstaclesOn(p.floorId)), ...storesOn(p.floorId)];
+      const b = p.floorId === YARD ? null : buildingById.get(p.floorId.slice(0, 2) as 'F1')!;
     }
   });
 });
