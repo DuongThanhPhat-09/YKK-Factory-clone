@@ -63,6 +63,8 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
     for (let i = 1; i < path.length; i++) {
       const [a, b] = [path[i - 1]!, path[i]!];
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let s = 2.2; s < len - 1.5; s += 8) {
+      }
     }
   }
 }
