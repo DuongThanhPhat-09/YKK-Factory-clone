@@ -251,6 +251,7 @@ export class Crew {
       };
       const off = turning(last.heading, out);
       const on = turning(into, end.heading);
+      const { ramp } = PERSON_BODY;
     }
   }
 }
