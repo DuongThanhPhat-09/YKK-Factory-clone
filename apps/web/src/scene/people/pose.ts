@@ -421,4 +421,5 @@ function packing(st: Stance, x: number, all: number): void {
   const u = ease((c - a[0]!) / (b[0]! - a[0]!));
   const k = during(x, all);
   const h = a.map((v, j) => mix(v, b[j]!, u));
+  reachFor(st.arms[0], h[1]!, h[2]!, h[3]!, k, 0.35);
 }
