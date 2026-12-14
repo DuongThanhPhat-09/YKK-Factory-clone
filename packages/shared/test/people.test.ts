@@ -138,4 +138,8 @@ function watch(hours: number, calm: boolean) {
     crew: e.state.show!.crew,
     stores: [] as { id: string; share: number }[],
   };
+  const solid = new Map(
+    PEOPLE.map((p) => [
+    ]),
+  );
 }
