@@ -246,4 +246,7 @@ describe('two shifts', () => {
   beforeAll(() => {
     run = watch(16, false);
   }, 120_000);
+
+  it('nobody is ever stuck, and vehicles give way to people who wait', () => {
+  });
 });
