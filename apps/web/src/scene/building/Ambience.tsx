@@ -33,3 +33,4 @@ function bladesOf(radius: number, blades: number, width: number, pitch: number):
   return inOneDraw(b.build())[0]!.geometry;
 }
 let wallBlades: THREE.BufferGeometry | null = null;
+let ceilingBlades: THREE.BufferGeometry | null = null;
