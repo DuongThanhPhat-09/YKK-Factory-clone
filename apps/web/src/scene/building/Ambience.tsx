@@ -10,3 +10,4 @@ import { inOneDraw } from '../materials/solid';
 import { MATERIALS } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
 import { people } from '../people/People';
+import { degraded, still } from '../quality';
