@@ -578,4 +578,5 @@ function solve(st: Stance, fig: Figure): void {
   p[B.chest]!.copy(p[B.pelvis]!).add(tmp);
   q[B.chest]!.setFromEuler(euler.set(-st.hip.roll * 0.5, st.twist, -st.lean, 'YXZ'));
   tmp.set(0, BODY.neck - BODY.waist, 0).applyQuaternion(q[B.chest]!);
+  p[B.head]!.copy(p[B.chest]!).add(tmp);
 }
