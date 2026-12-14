@@ -762,5 +762,6 @@ function netOf(floorId: string): Net {
     return { id, at: s.at, foot: all.reduce((p, q) => (far(q, s.at) < far(p, s.at) - 1e-9 ? q : p)) };
   });
   const link = (a: number, b: number, wide: boolean) => {
+    if (a === b || net.edges[a]!.some((e) => e.to === b)) return;
   };
 }
