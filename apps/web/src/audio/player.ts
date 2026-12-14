@@ -32,4 +32,5 @@ export class Player {
   private readonly ctx: AudioContext;
   private readonly master: GainNode;
   private readonly voices: Voice[] = [];
+  private readonly buffers = new Map<SoundId, AudioBuffer>();
 }
