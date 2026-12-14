@@ -115,5 +115,6 @@ describe('the tour', () => {
   it.each([1.6, 0.6])('keeps clear of walls, machines, racks and lifts (window %s)', (aspect) => {
     const p = tourPath(aspect);
     const byFloor = new Map<string | null, Box[]>();
+    const near: string[] = [];
   });
 });
