@@ -170,5 +170,7 @@ export function Contacts() {
       o.updateMatrix();
       mesh.setMatrixAt(n++, o.matrix);
     };
+    for (const v of playback.shown?.vehicles ?? []) {
+    }
   });
 }
