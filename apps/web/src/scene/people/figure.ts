@@ -169,3 +169,7 @@ class Skin {
   }
 }
 const clampSlope = (k: number) => Math.max(-3, Math.min(3, k));
+
+/** The whole figure, standing upright. `near` is the one seen from close by. */
+export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
+}
