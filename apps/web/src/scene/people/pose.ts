@@ -57,4 +57,6 @@ export const BODY = {
   thigh: 0.415,
   shin: 0.42,
   ankle: 0.09,
+  /** From the ankle to the ball of the foot, and to the heel. */
+  ball: 0.13,
 } as const;
