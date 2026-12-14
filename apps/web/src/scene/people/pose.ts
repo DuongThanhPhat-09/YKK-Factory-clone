@@ -394,5 +394,6 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
       st.hip.x = -0.1 * k;
       st.hip.y = -0.07 * k;
       st.headPitch = -0.12 * k;
+      st.headYaw = 0.25 * Math.sin(c * 1.4) * k;
   }
 }
