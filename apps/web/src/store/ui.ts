@@ -192,6 +192,7 @@ export const useUi = create<UiStore>((set) => {
         preset: 'free',
         building: id,
         entered: id,
+        floorId,
       });
     },
     leave: () =>
