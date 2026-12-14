@@ -49,7 +49,6 @@ import {
   type Modifier,
   newCounters,
   newEvents,
-  TICK_MIN,
   type WarehouseRt,
   WINDOW_BUCKETS,
 } from './state';
