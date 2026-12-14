@@ -320,6 +320,7 @@ export class Crew {
         return;
       }
       if (kerbs.length > 0) {
+        this.s.crossed += kerbs.length;
       }
     }
   }
