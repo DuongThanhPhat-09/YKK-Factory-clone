@@ -158,5 +158,7 @@ function watch(hours: number, calm: boolean) {
     e.flow.fleet.clearTrails();
     const { from, to } = f.window;
     out.moving += f.vehicles.filter((v) => v.status === 'MOVING').length / steps;
+    for (const t of [(from + to) / 2, to]) {
+    }
   }
 }
