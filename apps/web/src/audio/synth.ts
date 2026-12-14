@@ -162,6 +162,8 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   crane: {
     seconds: 5,
     layer: {
+      hum: [
+      ],
     },
   },
 };
