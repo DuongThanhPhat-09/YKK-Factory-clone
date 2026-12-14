@@ -11,3 +11,4 @@ const CUT = 0.45;
 /** A frame that took longer than this does not make the camera jump. */
 const LONGEST_FRAME = 1 / 20;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view: View = [0, 0, 0, 0, 0, 0];
