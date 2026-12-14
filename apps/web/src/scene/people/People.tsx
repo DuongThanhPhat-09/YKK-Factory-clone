@@ -61,5 +61,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
 
   const drawn = useMemo(() => {
     const look = lookOf(i);
+    const { bones, skeleton } = newSkeleton();
   }, [i]);
 });
