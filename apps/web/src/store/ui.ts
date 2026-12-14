@@ -190,6 +190,7 @@ export const useUi = create<UiStore>((set) => {
       set({
         module: 'twin',
         preset: 'free',
+        building: id,
       });
     },
     leave: () =>
