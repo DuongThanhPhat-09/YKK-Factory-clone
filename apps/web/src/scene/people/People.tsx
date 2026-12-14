@@ -93,6 +93,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       {});
     all[i] = root.current;
     return () => {
+      people.delete(def.id);
     };
   }, [i, def]);
 });
