@@ -40,5 +40,6 @@ export class Player {
 
   constructor(make: () => AudioContext = () => new AudioContext({ latencyHint: 'playback' })) {
     this.ctx = make();
+    const { ctx } = this;
   }
 }
