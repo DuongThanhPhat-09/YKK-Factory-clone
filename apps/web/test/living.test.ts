@@ -285,6 +285,8 @@ describe('speeds', () => {
     const times: number[] = [];
     for (const speed of SPEEDS) {
       let t = 0;
+      const runner = new Runner((m) => {
+      });
     }
   });
 });
