@@ -315,4 +315,5 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
     foot.y = up ? Math.sin(Math.PI * go) * 0.045 * Math.min(1, 0.3 + Math.abs(all)) : 0;
     foot.down = !up;
   });
+  const left = wrapAngle(step.to - heading);
 }
