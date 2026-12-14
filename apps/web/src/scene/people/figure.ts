@@ -325,5 +325,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       color,
       bones,
     });
+    const upper: Weights = [[of('upperArm'), 1]];
   }
 }
