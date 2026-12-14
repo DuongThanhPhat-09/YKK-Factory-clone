@@ -657,4 +657,5 @@ export function crossingKerbs(
 /** White stripes of the crossings of a floor: across the way people go, where they go. */
 export function crossingStripes(floorId: string): Rect[] {
   const w = WALKS[floorId];
+  if (!w) return [];
 }
