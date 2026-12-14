@@ -227,5 +227,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
   }
   if (layer.swell) {
     const [depth, times] = layer.swell;
+    for (let i = 0; i < n; i++) out[i]! *= 1 - depth * (0.5 + 0.5 * Math.cos((TAU * times * i) / n));
   }
 }
