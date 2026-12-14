@@ -136,5 +136,6 @@ function watch(hours: number, calm: boolean) {
     moving: 0,
     tasks: [] as number[],
     crew: e.state.show!.crew,
+    stores: [] as { id: string; share: number }[],
   };
 }
