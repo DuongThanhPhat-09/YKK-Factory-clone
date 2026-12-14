@@ -586,5 +586,6 @@ export const headingOf = (s: Spot2): number => HEADING[s.face];
 
 export const FURNITURE: readonly Furniture[] = Object.entries(WALKS).flatMap(([floorId, w]) =>
   Object.entries(w.spots).flatMap(([spot, s]): Furniture[] => {
+    if (!s.has) return [];
   }),
 );
