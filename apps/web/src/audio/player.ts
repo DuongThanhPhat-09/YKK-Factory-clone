@@ -129,4 +129,7 @@ export class Player {
       this.aim(v, s, ear);
     }
   }
+
+  private aim(v: Voice, s: Source, ear: Ear): void {
+  }
 }
