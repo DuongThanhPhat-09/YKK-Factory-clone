@@ -8,3 +8,5 @@ import type { View } from './views';
 
 /** Seconds over which the picture goes dark when the tour starts from somewhere else than the whole site. */
 const CUT = 0.45;
+/** A frame that took longer than this does not make the camera jump. */
+const LONGEST_FRAME = 1 / 20;
