@@ -27,4 +27,5 @@ export const BONES = [
   'chest',
   'head',
   'upperArmL',
+  'upperArmR',
 ] as const;
