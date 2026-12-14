@@ -79,5 +79,6 @@ export function soundsNow(driven: Odometers): Source[] {
     driven.set(v.id, m.odo);
     if (!moved) continue;
     const here = ground === null ? m.y < 0.2 : Math.abs(m.y - ground) < 1.5 && around(m.x, m.z);
+    if (here) put(v.id, 'vehicle', m.x, m.y + 0.4, m.z, v.type === 'CART' ? 0.3 : 0.42);
   }
 }
