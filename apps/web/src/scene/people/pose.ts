@@ -288,4 +288,5 @@ function walking(
   st.twist = 0.12 * left * k;
   st.arms[0].swing = 0.04 - 0.44 * left * k;
   st.arms[1].swing = 0.04 + 0.44 * left * k;
+  for (const a of st.arms) a.bend = 0.2 + (0.22 + Math.max(0, a.swing) * 0.6) * k;
 }
