@@ -123,6 +123,8 @@ export class Player {
       const s = chosen.values().next().value!;
       chosen.delete(s.id);
       v.id = s.id;
+      // A little higher or lower from one machine to the next.
+      v.source = this.loop(s.sound, 0.94 + (hash(s.id) % 13) / 100);
     }
   }
 }
