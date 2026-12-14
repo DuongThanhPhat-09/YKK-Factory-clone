@@ -63,6 +63,7 @@ export function Fans({
       o.position.set(x, y, z);
       o.rotation.set(flat ? Math.PI / 2 : 0, 0, angle.current * (i % 2 ? 1.06 : 1) + i);
       o.updateMatrix();
+      mesh.setMatrixAt(i, o.matrix);
     });
   });
 }
