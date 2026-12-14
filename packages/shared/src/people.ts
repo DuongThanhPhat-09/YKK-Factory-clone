@@ -299,6 +299,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
   [YARD]: {
     paths: [
       [
+        [dockX - 8, dockZ - 2.2],
       ],
     ],
   },
