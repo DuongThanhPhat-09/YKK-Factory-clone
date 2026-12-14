@@ -98,4 +98,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     };
   }, [i, def]);
   const last = useRef({ t: -1, step: null as PersonStep | null });
+
+  useFrame(({ camera, clock }) => {
+  });
 });
