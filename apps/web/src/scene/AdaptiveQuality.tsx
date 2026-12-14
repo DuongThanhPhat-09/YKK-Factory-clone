@@ -18,4 +18,6 @@ export function AdaptiveQuality() {
     apply(0);
     return () => apply(0);
   }, [judge, on, quality]);
+  useFrame((_, dt) => {
+  });
 }
