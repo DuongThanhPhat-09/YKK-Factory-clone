@@ -21,4 +21,5 @@ export type SoundId =
 /** What a machine of each kind sounds like. */
 export const SOUND_OF: Record<MachineType, SoundId> = {
   materialPrep: 'motor',
+  formingPress: 'press',
 };
