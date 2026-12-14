@@ -148,6 +148,7 @@ export class Player {
     if (!source) return;
     source.onended = () => {
       source.disconnect();
+      if (v.source === source) v.source = null;
     };
   }
 }
