@@ -607,6 +607,7 @@ function solve(st: Stance, fig: Figure): void {
       bend(shoulder, end, BODY.upperArm, BODY.foreArm, pole, knee);
       down.subVectors(end, knee);
       side.set(a.x, a.y, a.z).sub(end).normalize();
+      dir.copy(down).normalize().lerp(side, 0.75);
     }
   });
 }
