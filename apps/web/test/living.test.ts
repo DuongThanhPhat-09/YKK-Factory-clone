@@ -55,5 +55,6 @@ describe('graphics that adjust themselves', () => {
   it('a screen that draws 30 times a second is not slow, and reset starts afresh', () => {
     const a = new Adaptive();
     draw(a, 60, 30);
+    expect(a.level).toBe(0);
   });
 });
