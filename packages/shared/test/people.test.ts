@@ -142,6 +142,7 @@ function watch(hours: number, calm: boolean) {
     PEOPLE.map((p) => [
       p.floorId,
       [
+        ...(p.floorId === YARD ? [] : obstaclesOn(p.floorId)),
       ],
     ]),
   );
