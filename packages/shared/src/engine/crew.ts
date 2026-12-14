@@ -313,6 +313,8 @@ export class Crew {
           break;
         }
       }
+      if (!steps) {
+      }
     }
   }
 }
