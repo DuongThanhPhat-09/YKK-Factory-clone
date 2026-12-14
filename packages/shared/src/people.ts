@@ -875,4 +875,5 @@ function round(path: readonly Point2[], floorId: string): Point3[] {
       out.push([u * s[0] + v * p[0] + w * e[0], u * s[1] + v * p[1] + w * e[1]]);
     }
   }
+  if (path.length > 1) out.push(path.at(-1)!);
 }
