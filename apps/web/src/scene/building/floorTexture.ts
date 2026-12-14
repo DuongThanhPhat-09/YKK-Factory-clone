@@ -52,6 +52,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
   ] as const) {
     c.strokeStyle = color;
     for (const { path, width } of all) {
+      c.lineWidth = (width + extra) * S;
     }
   }
 }
