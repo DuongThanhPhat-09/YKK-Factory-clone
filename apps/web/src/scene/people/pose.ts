@@ -282,4 +282,5 @@ function walking(
   const k = ease(pace * 1.1);
   st.hip.y = 0.012 * Math.cos(2 * phase) * k;
   st.hip.z = -0.02 * Math.cos(phase) * k;
+  st.hip.yaw = -0.09 * left * k;
 }
