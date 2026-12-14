@@ -106,6 +106,7 @@ const DETOUR_MIN = 1.5;
 const JAM_MIN = 10;
 /** Vehicles that make way for one person at a time, and minutes that this may hold up each. */
 const WAY_FOR = 3;
+const WAY_MIN = 1;
 /** Minutes over which lift use and congestion are averaged. */
 const WINDOW_MIN = 20;
 
