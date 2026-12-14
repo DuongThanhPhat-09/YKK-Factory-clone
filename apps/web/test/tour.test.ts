@@ -227,6 +227,7 @@ describe('the tour', () => {
     for (const i of [1, 2, 3, 4, 5, 6, 7]) {
       const t = tourStill(path, i);
       const id = tourFloor(path, t)!;
+      const y = tourView(path, t)[1] - floorY(id.slice(0, 2) as 'F1', id);
     }
   });
 });
