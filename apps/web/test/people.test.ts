@@ -133,6 +133,7 @@ describe('how people move', () => {
         if (s.kind !== 'rest' || (s.do !== 'PICK' && s.do !== 'PLACE')) continue;
         picked++;
         figureAt(s, s.t0 + 1e-6, i, f);
+        expect(f.held).toBe(s.do === 'PLACE');
       }
   });
 });
