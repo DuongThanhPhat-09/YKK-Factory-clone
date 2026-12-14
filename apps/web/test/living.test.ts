@@ -288,6 +288,7 @@ describe('speeds', () => {
       const runner = new Runner((m) => {
         t = m.data.t;
       });
+      runner.order({ action: 'speed', speed });
     }
   });
 });
