@@ -244,5 +244,6 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
 describe('two shifts', () => {
   let run: ReturnType<typeof watch>;
   beforeAll(() => {
+    run = watch(16, false);
   }, 120_000);
 });
