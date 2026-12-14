@@ -48,6 +48,7 @@ export class AssetPlayer {
     const k = Math.min(1, dt * 6);
     for (const action of new Set(this.actions.values())) {
       const weight = action.getEffectiveWeight();
+      action.setEffectiveWeight(weight + ((action === wanted ? 1 : 0) - weight) * k);
     }
   }
 }
