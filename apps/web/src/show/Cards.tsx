@@ -183,6 +183,16 @@ function PersonCard({ id }: { id: string }) {
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read polls what is drawn
   }, [id]);
+  return (
+    <Frame
+      name={`Worker ${id}`}
+      onClose={() => select(null)}
+      facts={
+        <>
+        </>
+      }
+    />
+  );
 }
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
   const b = buildingById.get(building)!;
