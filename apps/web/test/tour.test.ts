@@ -121,6 +121,7 @@ describe('the tour', () => {
       if (!byFloor.has(open)) byFloor.set(open, solids(open));
       const [x, y, z] = tourView(p, t);
       for (const b of byFloor.get(open)!) {
+        const d = gap(b, x, y, z);
       }
     }
   });
