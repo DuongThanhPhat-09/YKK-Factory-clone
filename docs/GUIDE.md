@@ -322,7 +322,7 @@ The full list, including what is unverified, is in [FACTORY_ASSUMPTIONS.md](../F
 
 This is the same in both versions, apart from what is marked as *full version*.
 
-The toolbar at the bottom of the 3D view has, from the left: reset camera, top view, isometric view, floor, building cutaway, material flow, bottlenecks (*full version*), labels, lighting and graphics quality.
+The toolbar at the bottom of the 3D view has, from the left: reset camera, top view, isometric view, factory tour (*visual simulation*), floor, building cutaway, material flow, bottlenecks (*full version*), labels, lighting, graphics quality and sound (*visual simulation*).
 
 | To | Do this |
 |---|---|
