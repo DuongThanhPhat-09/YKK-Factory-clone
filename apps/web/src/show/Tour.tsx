@@ -27,6 +27,11 @@ export function TourBar() {
       data-occluder
       className="glass pointer-events-auto flex items-center gap-1 rounded-xl py-1 pr-1 pl-3"
     >
+      <span className="text-xs text-ink-2" aria-live="polite">
+        <span className="tnum">
+          {stop + 1}/{TOUR_STOPS.length}
+        </span>{' '}
+      </span>
     </div>
   );
 }
