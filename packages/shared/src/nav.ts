@@ -411,6 +411,7 @@ function layoutKey(floorId: string, places?: PlacementMap): string {
           : [`${m.id}:${p.x},${p.z},${p.rotation}`];
       })
       .join(';');
+    if (isWalked(places)) key += WALKED;
     byFloor.set(floorId, key);
   }
   return key;
