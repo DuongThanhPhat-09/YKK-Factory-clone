@@ -112,4 +112,6 @@ export interface Figure {
   /** Place and rotation of each bone, in the space of the figure. */
   position: THREE.Vector3[];
   rotation: THREE.Quaternion[];
+  /** The box this person carries about, if any: in the space of the figure while held, or else on a table. */
+  held: boolean;
 }
