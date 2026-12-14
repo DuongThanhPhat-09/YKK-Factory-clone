@@ -14,4 +14,5 @@ beforeAll(() => {
   const runner = new Runner((m) => {
     last = m.data;
   });
+  const found = PEOPLE.map(() => new Map<number, PersonStep>());
 }, 60_000);
