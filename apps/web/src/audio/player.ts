@@ -67,4 +67,7 @@ export class Player {
     };
     this.rooms = { air: room('air'), outdoors: room('outdoors') };
   }
+
+  private loop(id: SoundId, pace: number): AudioBufferSourceNode {
+  }
 }
