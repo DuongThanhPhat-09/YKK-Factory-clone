@@ -236,5 +236,6 @@ describe('the visual simulation in the browser', () => {
     click(button('Factory tour', region('3D view')));
     expect(tour()).toBe('running');
     const bar = () => host.querySelector<HTMLElement>('[aria-label="Factory tour"][role="group"]')!;
+    expect(bar().textContent).toContain('1/10 Factory overview');
   });
 });
