@@ -201,6 +201,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     narrow: [
       // metal line, along the west wall and over to the chain machine
       [
+        [-28.4, 7],
       ],
     ],
   },
