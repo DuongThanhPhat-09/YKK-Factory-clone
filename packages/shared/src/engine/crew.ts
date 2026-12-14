@@ -45,3 +45,5 @@ import {
 const AHEAD_MIN = 0.4;
 /** Minutes on either side for which the floor under somebody is held. */
 const GAP = 0.05;
+/** Distance between the points of a way that are looked at, in metres. */
+const MARK = 0.5;
