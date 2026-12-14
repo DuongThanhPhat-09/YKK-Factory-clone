@@ -12,4 +12,5 @@ interface Voice {
   gain: GainNode;
   panner: PannerNode;
   source: AudioBufferSourceNode | null;
+  id: string | null;
 }
