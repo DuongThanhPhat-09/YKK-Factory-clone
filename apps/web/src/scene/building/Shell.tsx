@@ -36,6 +36,7 @@ interface Doorway {
 function wallBays(len: number, doorway: Doorway | null) {
   const door = doorway?.at ?? null;
   const reach = doorway?.kind === 'SLIDING' ? SLIDE_TRAVEL + SLIDE_LEAF + 0.2 : DOOR_WIDTH / 2 + 0.3;
+  const clear = (x: number, half: number) => door === null || Math.abs(x - door) > reach + half;
 }
 /**
  * One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. Nothing is
