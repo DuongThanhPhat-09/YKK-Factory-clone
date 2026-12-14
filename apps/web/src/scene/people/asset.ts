@@ -16,3 +16,10 @@ export interface PersonAsset {
   scale?: number;
 }
 export const PERSON_ASSET: PersonAsset | null = null;
+
+/**
+ * Plays the animations of a file. As with the built-in figure, the moment shown follows from the simulation and from the
+ * distance walked, not from the time that has passed on screen. From one activity to the next it changes over softly.
+ */
+export class AssetPlayer {
+}
