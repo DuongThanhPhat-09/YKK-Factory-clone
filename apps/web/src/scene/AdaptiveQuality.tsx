@@ -15,5 +15,6 @@ export function AdaptiveQuality() {
   const [judge] = useState(() => new Adaptive());
   useEffect(() => {
     judge.reset();
+    apply(0);
   }, [judge, on, quality]);
 }
