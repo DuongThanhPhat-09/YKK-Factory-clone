@@ -61,6 +61,7 @@ function solids(open: string | null): Box[] {
       const r = footprintRect({ machineId: m.id, x: m.x, z: m.z, rotation: m.rotation });
       out.push({
         name: m.id,
+        x0: r.x0 + bx,
       });
     }
   }
