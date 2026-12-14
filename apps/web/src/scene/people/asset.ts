@@ -30,5 +30,6 @@ export class AssetPlayer {
     clips: readonly THREE.AnimationClip[],
     private readonly asset: PersonAsset,
   ) {
+    this.mixer = new THREE.AnimationMixer(root);
   }
 }
