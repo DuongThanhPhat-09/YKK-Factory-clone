@@ -148,4 +148,5 @@ export function tourPath(aspect = 1.6): TourPath {
 }
 
 const spanAt = (p: TourPath, t: number): number => {
+  let i = 0;
 };
