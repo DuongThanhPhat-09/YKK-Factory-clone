@@ -132,5 +132,7 @@ export class Player {
 
   private aim(v: Voice, s: Source, ear: Ear): void {
     const { positionX, positionY, positionZ } = v.panner;
+    if (v.source && v.gain.gain.value < 0.001)
+      [positionX.value, positionY.value, positionZ.value] = [s.x, s.y, s.z];
   }
 }
