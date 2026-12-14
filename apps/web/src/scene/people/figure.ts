@@ -410,6 +410,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         0.076,
         look.trousers,
         [
+          ['pelvis', 0.7],
         ],
         -0.006,
       ),
