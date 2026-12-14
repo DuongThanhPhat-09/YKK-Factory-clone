@@ -177,6 +177,7 @@ function PersonCard({ id }: { id: string }) {
     const { activity, note } = activityAt(now.step, now.t);
     return note ?? ACTIVITY_NAME[activity];
   };
+  const [doing, setDoing] = useState(read);
 }
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
   const b = buildingById.get(building)!;
