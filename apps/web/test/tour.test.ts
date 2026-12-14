@@ -239,5 +239,6 @@ describe('tour controls', () => {
 
   it('starts, pauses, resumes and stops, and ignores what makes no sense', () => {
     const s = () => useTour.getState();
+    s().pause();
   });
 });
