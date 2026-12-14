@@ -37,6 +37,7 @@ export class AssetPlayer {
       const action = this.mixer.clipAction(clip);
       action.play();
       action.setEffectiveWeight(0);
+      this.actions.set(activity, action);
     }
   }
 }
