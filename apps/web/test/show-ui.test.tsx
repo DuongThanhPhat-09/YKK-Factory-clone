@@ -259,5 +259,7 @@ describe('the visual simulation in the browser', () => {
     expect(volume().disabled).toBe(false);
     act(() => useAudio.getState().setOn(false));
     await open('Settings', 'About');
+    for (const text of ['Factory sounds', 'Adjust when slow', 'Start tour'])
+      expect(host.textContent).toContain(text);
   });
 });
