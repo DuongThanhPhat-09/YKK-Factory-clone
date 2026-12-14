@@ -154,5 +154,6 @@ function watch(hours: number, calm: boolean) {
   for (let k = 0; k < steps; k++) {
     e.step();
     e.drainEvents();
+    const f = e.live({ running: true, speed: 1 }, 0).flow;
   }
 }
