@@ -249,5 +249,7 @@ describe('two shifts', () => {
 
   it('nobody is ever stuck, and vehicles give way to people who wait', () => {
     expect([...run.problems]).toEqual([]);
+    // Every round takes minutes: all have gone on working to the end.
+    for (const [i, n] of run.tasks.entries()) expect(n, PEOPLE[i]!.id).toBeGreaterThan(200);
   });
 });
