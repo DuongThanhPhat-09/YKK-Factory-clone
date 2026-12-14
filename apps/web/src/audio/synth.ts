@@ -196,3 +196,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   },
 };
 export const SOUNDS = Object.keys(RECIPES) as SoundId[];
+
+/** Strength all loops have on average (root mean square), and the most any sample may reach. */
+export const LOUDNESS = 0.1;
