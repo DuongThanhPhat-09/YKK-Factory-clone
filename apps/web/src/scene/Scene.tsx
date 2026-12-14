@@ -11,6 +11,7 @@ import { Exterior } from './building/Exterior';
 import { Doors } from './building/Doors';
 import { Lifts } from './building/Logistics';
 import { CameraRig } from './camera/CameraRig';
+import { TourCamera } from './camera/TourCamera';
 import { DEBUG, useDebug } from './debug/store';
 import { Lighting } from './environment/Lighting';
 import { Site } from './environment/Site';
