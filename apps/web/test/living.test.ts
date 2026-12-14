@@ -3,3 +3,4 @@ import { MACHINES, type ServerMessage } from '@twin/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { carry, GONE_M, pick, type Source, VOICES } from '../src/audio/mix';
 import { Player } from '../src/audio/player';
+import { LOUDNESS, PEAK, SOUND_OF, SOUNDS, synth } from '../src/audio/synth';
