@@ -523,4 +523,5 @@ export const PEOPLE: readonly PersonDef[] = (
   id: `W-${String(i + 1).padStart(2, '0')}`,
   departmentId,
   floorId,
+  round: [...round],
 }));
