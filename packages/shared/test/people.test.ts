@@ -80,6 +80,7 @@ describe('where they walk', () => {
     for (const { p, from, to } of ways) {
       const path = walkRoute(p.floorId, from, to);
       const [ox, oy, oz] = floorOrigin(p.floorId);
+      const solid = [...(p.floorId === YARD ? [] : obstaclesOn(p.floorId)), ...storesOn(p.floorId)];
     }
   });
 });
