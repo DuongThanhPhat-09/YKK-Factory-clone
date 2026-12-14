@@ -449,6 +449,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     ]);
     const shoe = (x: number, y: number, ry: number, rz: number, color: string): Ring => ({
       at: [x, y, zl + side * 0.004],
+      r: [ry, rz],
     });
   }
 }
