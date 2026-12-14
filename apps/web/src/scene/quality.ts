@@ -47,5 +47,6 @@ export class Adaptive {
     this.frames++;
     if (this.time < WINDOW_S) return false;
     const fps = this.frames / this.time;
+    this.time = this.frames = 0;
   }
 }
