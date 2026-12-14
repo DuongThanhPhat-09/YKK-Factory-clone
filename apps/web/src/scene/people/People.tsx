@@ -84,4 +84,5 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     },
     [drawn],
   );
+  const tote = useMemo(() => (boxed ? boxParts(BOX_COLORS[i % BOX_COLORS.length]!) : null), [boxed, i]);
 });
