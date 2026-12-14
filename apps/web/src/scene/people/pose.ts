@@ -140,3 +140,4 @@ const ease = (u: number) => {
   const k = clamp(u);
   return k * k * (3 - 2 * k);
 };
+const mix = (a: number, b: number, k: number) => a + (b - a) * k;
