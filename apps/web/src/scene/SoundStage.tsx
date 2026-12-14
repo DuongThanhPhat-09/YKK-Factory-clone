@@ -147,4 +147,5 @@ export function SoundStage() {
       inside: useUi.getState().entered ? 1 : 0,
     });
   });
+  return null;
 }
