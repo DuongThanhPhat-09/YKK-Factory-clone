@@ -57,9 +57,7 @@ function wallFans(len: number, seed: number, doorway: Doorway | null): [number, 
 function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway | null): Part[] {
   const b = new Builder();
   const h = len / 2;
-  const door = doorway?.at ?? null;
-  const reach = doorway?.kind === 'SLIDING' ? SLIDE_TRAVEL + SLIDE_LEAF + 0.2 : DOOR_WIDTH / 2 + 0.3;
-  const clear = (x: number, half: number) => door === null || Math.abs(x - door) > reach + half;
+  const { door, reach, clear, bays, step } = wallBays(len, doorway);
   /** Runs along the wall, except across the doorway. */
   const run = (color: string, y: number, z: number, hh: number, t: number) => {
     const spans: [number, number][] =
