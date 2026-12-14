@@ -338,4 +338,9 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
   const k = back ? 1 - u : u;
   const reach = ease(k / 0.38);
   const lift = ease((k - 0.44) / 0.46);
+  fig.box.set(
+    mix(ON_TABLE.x, HOLD.x, lift),
+    mix(ON_TABLE.y, HOLD.y, lift) + Math.sin(Math.PI * lift) * 0.07,
+    0,
+  );
 }
