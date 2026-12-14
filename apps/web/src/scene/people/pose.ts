@@ -402,4 +402,5 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
 /** Places of both hands over a carton on the packing table: seconds, left x y z, right x y z. */
 const PACKING: readonly (readonly number[])[] = [
   [0, 0.6, 1.2, -0.3, 0.6, 1.2, 0.3],
+  [0.9, 0.62, 1.19, -0.05, 0.62, 1.19, 0.05],
 ];
