@@ -43,6 +43,7 @@ describe('how people move', () => {
           // Nobody floats: the lower foot is on the floor, or just leaving it.
           expect(Math.min(...f.feet.map((q) => q.y))).toBeLessThan(0.03);
           f.feet.forEach((q, k) => {
+            expect(q.y).toBeGreaterThan(-0.005);
           });
         }
       }
