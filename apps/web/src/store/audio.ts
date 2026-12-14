@@ -15,3 +15,6 @@ const savedVolume = (): number => {
   const v = Number.parseFloat(localStorage.getItem(VOLUME_KEY) ?? '');
   return v >= 0 && v <= 1 ? v : DEFAULT_VOLUME;
 };
+
+export const useAudio = create<AudioStore>((set) => ({
+}));
