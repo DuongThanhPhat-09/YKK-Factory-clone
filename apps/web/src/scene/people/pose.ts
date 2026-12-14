@@ -160,4 +160,5 @@ interface Arm {
   /** Where the palm goes instead, and how far it has got there. */
   x: number;
   y: number;
+  z: number;
 }
