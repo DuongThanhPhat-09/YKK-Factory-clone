@@ -251,5 +251,6 @@ function walking(
     const a = place(from, side);
     const b = u > 0 ? place(to, side) : a;
     const k = ease(u);
+    const far = Math.min(1, (to - from) / 0.6);
   });
 }
