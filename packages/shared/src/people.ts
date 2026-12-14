@@ -891,3 +891,6 @@ export const walkLength = (floorId: string, from: string, to: string): number =>
   from === to ? 0 : lengthOf(walkRoute(floorId, from, to));
 export const furnitureAt = (floorId: string, spot: string): Furniture | undefined =>
   FURNITURE.find((f) => f.floorId === floorId && f.spot === spot);
+/** Scene coordinates of the origin of a floor. */
+export const floorOrigin = (floorId: string): Point3 => {
+};
