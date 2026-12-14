@@ -216,5 +216,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     const raw = Float32Array.from({ length: n }, rnd);
     // Run twice round, so that the filters have settled where the loop begins again.
     const a = 1 - Math.exp((-TAU * high) / rate);
+    const b = 1 - Math.exp((-TAU * low) / rate);
   }
 }
