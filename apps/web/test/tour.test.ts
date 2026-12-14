@@ -48,6 +48,7 @@ function solids(open: string | null): Box[] {
     const [hw, hd] = [b.width / 2, b.depth / 2];
     const floor = b.floors.find((f) => f.id === open);
     if (!floor) {
+      out.push(box(b.id, bx, bz, hw + 0.5, hd + 0.5, 0, b.floors.length * b.floorHeight + ROOF));
     }
   }
 }
