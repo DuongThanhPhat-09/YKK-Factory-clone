@@ -115,5 +115,8 @@ export function CrossingLights({ floorId }: { floorId: string }) {
   useFrame(() => {
     const mesh = ref.current;
     if (!mesh) return;
+    const busy = crossings.map((r) =>
+      [...people.values()].some((p) => p.floorId === floorId && within(r, p.x - ox, p.z - oz, 0.75)),
+    );
   });
 }
