@@ -253,6 +253,7 @@ export class Crew {
       const on = turning(into, end.heading);
       const { ramp } = PERSON_BODY;
       const poses = marks.map((m, k): Pose => {
+        const next = marks[k + 1];
       });
     }
   }
