@@ -189,6 +189,7 @@ export const useUi = create<UiStore>((set) => {
       const id = floorId ? (floorId.slice(0, 2) as BuildingId) : null;
       set({
         module: 'twin',
+        preset: 'free',
       });
     },
     leave: () =>
