@@ -302,6 +302,7 @@ export const useUi = create<UiStore>((set) => {
       const s = useUi.getState();
       if (s.details) set({ details: false });
       else if (s.doorId) set({ doorId: null });
+      else if (s.personId) set({ personId: null });
       else if (s.batchId) s.selectBatch(null);
       else if (s.machineId) s.clearMachine();
       else return false;
