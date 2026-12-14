@@ -439,3 +439,6 @@ function idling(st: Stance, x: number, all: number, seed: number): void {
     // Hands on the hips.
     st.arms.forEach((a, f) => reachFor(a, 0.03, 1.0, (f === 0 ? -1 : 1) * 0.2, k, 1));
 }
+
+/** The seat is this far behind, and this high above the floor. */
+const SEAT = { back: 0.36, height: 0.46 + 0.1 } as const;
