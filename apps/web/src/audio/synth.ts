@@ -28,4 +28,5 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   sorter: 'conveyor',
   yarnCreel: 'motor',
   loom: 'loom',
+  tapeCollector: 'motor',
 };
