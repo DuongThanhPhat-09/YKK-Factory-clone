@@ -329,3 +329,5 @@ export interface Task {
   /** Minutes it takes, more or less. */
   min: number;
 }
+export interface PersonDef {
+}
