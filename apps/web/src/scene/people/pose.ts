@@ -660,4 +660,5 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   st.lean += 0.008 * Math.sin(seconds * 1.6 + seed);
   st.arms.forEach((a) => (a.out += 0.012 * Math.sin(seconds * 1.6 + seed)));
   solve(st, out);
+  const [c, s] = [Math.cos(root.heading), Math.sin(root.heading)];
 }
