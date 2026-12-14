@@ -1699,6 +1699,9 @@ export class Fleet {
     const made = list.every((v) => {
       const now = this.current(v);
       if (v.blocked || !now || (now.kind !== 'drive' && now.kind !== 'turn')) return false;
+      try {
+      } catch (error) {
+      }
     });
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
