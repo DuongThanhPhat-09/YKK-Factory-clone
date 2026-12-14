@@ -12,3 +12,6 @@ export type Activity =
 
 /** What somebody does where they stand. PICK and PLACE are the two halves of carrying something elsewhere. */
 export type Doing = 'INSPECT' | 'PICK' | 'PLACE' | 'PACK' | 'IDLE' | 'REST';
+
+/** Half the room a person takes up, with their arms, and half of that when they stand still. */
+export const PERSON_R = 0.3;
