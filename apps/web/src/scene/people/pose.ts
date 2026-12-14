@@ -369,6 +369,7 @@ function inspecting(st: Stance, x: number, all: number, seed: number): void {
   switch ((seed + i) % 3) {
     case 0: // looks it over
       st.headYaw = 0.55 * Math.sin((c / each) * 2 * Math.PI) * k;
+      st.headPitch = 0.12 * k;
     case 1: {
     }
     default: // bends down to look closer
