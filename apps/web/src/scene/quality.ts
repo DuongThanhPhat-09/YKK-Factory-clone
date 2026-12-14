@@ -51,6 +51,7 @@ export class Adaptive {
     this.slow = fps < SLOW_FPS ? this.slow + 1 : 0;
     this.fast = fps > FAST_FPS ? this.fast + 1 : 0;
     if (this.slow >= SLOW_WINDOWS && this.level < LEVELS) {
+      if (this.raised < 60) this.patience = Math.min(this.patience * 2, 96);
     }
   }
 }
