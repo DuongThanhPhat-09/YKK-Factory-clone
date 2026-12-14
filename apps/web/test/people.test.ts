@@ -110,6 +110,7 @@ describe('how people move', () => {
           }
           // Feet stay within what somebody takes up, hips between sitting and standing.
           const hip = f.position[index('pelvis')]!.y;
+          expect(hip).toBeGreaterThan(0.4);
         }
   });
 });
