@@ -81,3 +81,4 @@ export function Fans({
 // ------------------------------------------------------------------ crossings
 
 const QUIET = new THREE.Color('#3a4652');
+const CALM = new THREE.Color('#e8eef4');
