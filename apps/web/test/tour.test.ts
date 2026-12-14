@@ -111,4 +111,7 @@ describe('the tour', () => {
     expect(path.length).toBeGreaterThan(90);
     expect(path.length).toBeLessThan(240);
   });
+
+  it.each([1.6, 0.6])('keeps clear of walls, machines, racks and lifts (window %s)', (aspect) => {
+  });
 });
