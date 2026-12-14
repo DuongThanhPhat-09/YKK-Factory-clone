@@ -81,6 +81,9 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
     c.fillRect(px(r.x0), pz(r.z0), (r.x1 - r.x0) * S, (r.z1 - r.z0) * S);
   c.restore();
 }
+/** A walking figure, two units high. */
+function walker(c: Ground): void {
+}
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
   floor: FloorDef,
