@@ -166,6 +166,7 @@ function paintContact(
     const { x0, z0, x1, z1 } = o.rect;
     c.fillRect(px(x0 + 0.15), pz(z0 + 0.15), (x1 - x0 - 0.3) * S, (z1 - z0 - 0.3) * S);
   }
+  c.restore();
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
