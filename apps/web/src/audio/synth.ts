@@ -184,5 +184,7 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   },
   truck: {
     seconds: 5,
+    layer: {
+    },
   },
 };
