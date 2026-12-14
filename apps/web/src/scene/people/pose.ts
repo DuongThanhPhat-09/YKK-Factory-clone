@@ -637,5 +637,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   else if (step.kind === 'turn') turning(st, step, t, root.heading);
   else {
     const x = Math.max(0, (t - step.t0) * SECONDS);
+    const all = (step.t1 - step.t0) * SECONDS;
   }
 }
