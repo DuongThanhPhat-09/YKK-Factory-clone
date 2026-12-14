@@ -250,6 +250,7 @@ export class Crew {
         return by < 0.02 ? 0 : TURN_MIN + by / TURN;
       };
       const off = turning(last.heading, out);
+      const on = turning(into, end.heading);
     }
   }
 }
