@@ -91,4 +91,5 @@ export interface TourPath {
   /** Seconds at which the moments are reached, and the six numbers of the view at each. */
   at: number[];
   views: View[];
+  slopes: View[];
 }
