@@ -30,4 +30,5 @@ function bladesOf(radius: number, blades: number, width: number, pitch: number):
     );
   }
   b.cyl('dark', '#39424d', 0.09, 0.07, [0, 0, 0], 'z', 14);
+  return inOneDraw(b.build())[0]!.geometry;
 }
