@@ -296,6 +296,8 @@ export class Crew {
         t ? Math.max(0, ...kerbs.map((k) => t.leave[k]! - (k === 0 ? start : t.arrive[k]!))) : EVER;
       let steps = times && plan(times);
       let waits = wait(times);
+      if (times && waits > PATIENCE_MIN) {
+      }
     }
   }
 }
