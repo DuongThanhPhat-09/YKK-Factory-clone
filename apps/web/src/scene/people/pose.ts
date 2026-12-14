@@ -179,4 +179,5 @@ const foot = (side: number): Foot => ({
   x: 0,
   y: 0,
   z: side * LATERAL,
+  yaw: side * -0.12,
 });
