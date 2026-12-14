@@ -59,5 +59,7 @@ export function Fans({
     if (speed.current < 0.002 && drawn.current === angle.current) return;
     angle.current += speed.current * dt * (flat ? 2.6 : 9);
     drawn.current = angle.current;
+    at.forEach(([x, y, z], i) => {
+    });
   });
 }
