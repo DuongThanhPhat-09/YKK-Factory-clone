@@ -46,6 +46,8 @@ export function CameraRig() {
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
+    // The tour keeps to its own path.
+    if (touring) return c.setBoundary(undefined);
     if (entered && floorId) {
       const b = buildingById.get(entered)!;
       const y = floorY(entered, floorId);
