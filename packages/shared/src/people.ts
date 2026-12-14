@@ -698,6 +698,7 @@ export function walkAreas(floorId: string): Obstacle[] {
       const [a, b] = [path[i - 1]!, path[i]!];
       const r: Rect = {
         x0: Math.min(a[0], b[0]) - h,
+        x1: Math.max(a[0], b[0]) + h,
       };
     }
 }
