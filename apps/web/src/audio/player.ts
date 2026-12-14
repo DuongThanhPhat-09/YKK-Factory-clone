@@ -155,5 +155,8 @@ export class Player {
 
   private listen(ear: Ear, look: Ear): void {
     const l = this.ctx.listener;
+    if (l.positionX) {
+    } else {
+    }
   }
 }
