@@ -34,4 +34,6 @@ type Weights = [BoneName, number][];
 type Material = 'fabric' | 'paint' | 'dark';
 /** A cross-section, and what goes on from it to the next one. */
 interface Ring {
+  /** Middle. */
+  at: [number, number, number];
 }
