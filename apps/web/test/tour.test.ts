@@ -147,6 +147,7 @@ describe('the tour', () => {
       expect(eyes.length).toBeGreaterThan(20);
       for (const part of floorProps(floor, b.width, b.depth)) {
         const g = part.geometry.index ? part.geometry.toNonIndexed() : part.geometry;
+        const p = g.attributes['position'] as THREE.BufferAttribute;
       }
     }
   });
