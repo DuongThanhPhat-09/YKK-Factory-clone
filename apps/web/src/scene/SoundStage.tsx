@@ -73,5 +73,6 @@ export function soundsNow(driven: Odometers): Source[] {
   }
 
   for (const v of playback.shown?.vehicles ?? []) {
+    const m = motions.get(v.id);
   }
 }
