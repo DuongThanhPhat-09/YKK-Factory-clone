@@ -134,6 +134,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       b.rotation.y = -f.heading;
     } else {
       const on = step.kind === 'rest' && step.do === 'PLACE' ? step.spot : step.box!;
+      const at = furnitureAt(def.floorId, on)!;
     }
   });
 });
