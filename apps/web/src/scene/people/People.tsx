@@ -118,5 +118,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     if (far && degraded.level >= 3 && Math.floor(clock.elapsedTime * 60 + i) % 2 === 0) return;
     last.current = { t, step };
     figureAt(step, t, i, f);
+    g.position.set(f.x, f.y, f.z);
   });
 });
