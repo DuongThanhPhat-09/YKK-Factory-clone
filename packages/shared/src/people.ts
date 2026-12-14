@@ -897,3 +897,12 @@ export const floorOrigin = (floorId: string): Point3 => {
   const b = buildingById.get(floorId.slice(0, 2) as 'F1')!;
   return [b.position[0], toWorld({ floorId, x: 0, z: 0 })[1], b.position[1]];
 };
+
+// ------------------------------------------------------------------ what somebody is doing
+
+/**
+ * Where the box somebody carries about is when a step begins: on the table of a spot, or null when it is in their hands.
+ * Left out by those who have none.
+ */
+interface Boxed {
+}
