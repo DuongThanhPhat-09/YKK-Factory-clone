@@ -156,4 +156,5 @@ interface Arm {
   /** Swing of the upper arm ahead, out to the side, and bend of the elbow. */
   swing: number;
   out: number;
+  bend: number;
 }
