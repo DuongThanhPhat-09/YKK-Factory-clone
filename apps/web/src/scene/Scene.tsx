@@ -20,6 +20,7 @@ import { Goods, motions, playback } from './flow/FlowGoods';
 import { Interior } from './Interior';
 import { LabelLayer } from './Label';
 import { driveOf } from './machines/drive';
+import { People } from './people/People';
 
 const Effects = lazy(() => import('./effects/PostProcessing'));
 const DebugScene = import.meta.env.DEV ? lazy(() => import('./debug/DebugScene')) : null;
