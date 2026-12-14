@@ -161,5 +161,7 @@ export function Contacts() {
     const { entered, floorId } = useUi.getState();
     const height = entered && floorId ? floorOrigin(floorId)[1] : null;
     let n = 0;
+    const put = (x: number, y: number, z: number, heading: number, l: number, w: number) => {
+    };
   });
 }
