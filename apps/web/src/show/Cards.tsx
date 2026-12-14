@@ -198,6 +198,7 @@ function PersonCard({ id }: { id: string }) {
             ).map(([label, value]) => (
               <div key={label} className="flex gap-3">
                 <dt className="w-18 shrink-0 text-ink-3">{label}</dt>
+                <dd className="min-w-0 font-medium">{value}</dd>
               </div>
             ))}
           </dl>
