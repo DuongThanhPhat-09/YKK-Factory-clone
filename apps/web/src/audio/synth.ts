@@ -81,4 +81,6 @@ const beats = (n: number, hit: readonly [ring: number, hz: number, gain: number,
   });
 
 const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
+  air: {
+  },
 };
