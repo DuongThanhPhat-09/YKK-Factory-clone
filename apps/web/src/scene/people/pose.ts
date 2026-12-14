@@ -526,4 +526,5 @@ function bend(
   const d = clamp(dir.length(), Math.abs(l1 - l2) + 0.01, l1 + l2 - 1e-4);
   dir.normalize();
   to.copy(from).addScaledVector(dir, d);
+  const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
 }
