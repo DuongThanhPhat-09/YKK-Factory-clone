@@ -333,6 +333,7 @@ The toolbar at the bottom of the 3D view has, from the left: reset camera, top v
 | Move close to a machine | Double-click it |
 | See what a machine does | Select it, then **Input**, **Process** or **Output** in its card. **Overview** goes back to the whole machine |
 | Return to the standard view | **Reset camera** |
+| See what a worker does (*visual simulation*) | Click them. The card shows a number, the activity and the department; the workers are made up |
 | See what moves between departments | **Material flow**, for all products or one. In the *full version*, *Overview* shows the whole network, *Route* one product, *Live* every batch, with filters. From outside, the buildings open up |
 | Follow a batch (*full version*) | Click it, or find it under **Production > Batches** |
 | Find what holds up production (*full version*) | **Bottlenecks** |
