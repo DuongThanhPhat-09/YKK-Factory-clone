@@ -32,6 +32,9 @@ interface Doorway {
   kind: DoorDef['kind'];
 }
 
+/** Where the walls have services in front of them. */
+function wallBays(len: number, doorway: Doorway | null) {
+}
 /**
  * One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. Nothing is
  * fixed across a doorway, nor where the leaves of a sliding door run beside it.
