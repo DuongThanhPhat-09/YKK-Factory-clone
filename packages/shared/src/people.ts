@@ -952,4 +952,5 @@ export function personStepAt(steps: readonly PersonStep[], t: number): PersonSte
   return found;
 }
 export function activityAt(step: PersonStep, t: number): { activity: Activity; note: string | null } {
+  if (step.kind === 'rest') return { activity: ACTIVITY[step.do], note: null };
 }
