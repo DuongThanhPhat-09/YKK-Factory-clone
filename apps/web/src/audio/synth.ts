@@ -62,4 +62,6 @@ interface Layer {
   hiss?: readonly (readonly [low: number, high: number, gain: number])[];
   /** How far the strength swells and how often in the loop. */
   swell?: readonly [depth: number, times: number];
+  /** Blows: when (share of the loop), how long they ring, pitch, strength, and how much of it is noise. */
+  hits?: readonly (readonly [at: number, ring: number, hz: number, gain: number, rough: number])[];
 }
