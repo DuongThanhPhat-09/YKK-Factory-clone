@@ -451,4 +451,5 @@ function resting(st: Stance, x: number, all: number): void {
   st.headYaw = 0.4 * Math.sin(x * 0.45) * k;
   st.headPitch = 0.12 * k;
   st.arms.forEach((a, f) => reachFor(a, 0.0, 0.64, (f === 0 ? -1 : 1) * 0.13, k));
+  for (const foot of st.feet) foot.yaw *= 1 + k;
 }
