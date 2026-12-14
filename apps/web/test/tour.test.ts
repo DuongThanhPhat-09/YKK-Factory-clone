@@ -208,5 +208,6 @@ describe('the tour', () => {
       } else was = { p, d, v: [0, 0, 0] };
     }
     expect(worst.speed).toBeLessThan(32);
+    expect(worst.inside).toBeLessThan(4.5);
   });
 });
