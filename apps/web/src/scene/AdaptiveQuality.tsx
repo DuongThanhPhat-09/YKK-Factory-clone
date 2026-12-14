@@ -19,5 +19,6 @@ export function AdaptiveQuality() {
     return () => apply(0);
   }, [judge, on, quality]);
   useFrame((_, dt) => {
+    if (on && judge.feed(dt)) apply(judge.level);
   });
 }
