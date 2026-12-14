@@ -161,6 +161,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     crossings: [across(-4.7, 6.8, 8.4)],
     spots: {
       dye1: { at: [-18, -14.75], face: 's' },
+      dye1e: { at: [-14.65, -12.2], face: 'w' },
     },
   },
 };
