@@ -173,5 +173,6 @@ describe('figures from a file', () => {
     ]);
   const asset = {
     url: 'worker.glb',
+    stride: 1.4,
   };
 });
