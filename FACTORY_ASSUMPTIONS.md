@@ -66,7 +66,7 @@ The version that runs in the browser is made to be looked at. These are choices 
 - The pace. At 1x the simulation runs 3.75 times as fast as real time, so that vehicles and people move at a believable speed on screen. Jobs, trips and breaks are therefore much shorter than in any factory.
 - The sounds, which are calculated and were recorded nowhere.
 - That no machine breaks down, wears or is serviced, and that nobody places orders.
-- Road trucks: the way they drive, four pallets each, 9 minutes to arrive, 6 to load or unload, 8 to leave, the tail lift, and the roller beds the pallets stand on. Unloading is done without a person or a pallet jack in sight.
+- Road trucks: the way they drive, four pallets each, 6 minutes to arrive, 6 to load or unload, 5 to leave, the tail lift, and the roller beds the pallets stand on. Unloading is done without a person or a pallet jack in sight.
 
 ## 3. Fictional machine configurations
 
