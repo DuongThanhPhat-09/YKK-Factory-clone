@@ -1704,6 +1704,7 @@ export class Fleet {
         const steps = tasks && this.draft(v, this.startFor(v), tasks);
         if (!steps || this.doneBy(steps) > this.doneBy(v.steps) + WAY_MIN) return false;
         this.commit(v, steps);
+        return !this.clashes(v, i);
       } catch (error) {
       }
     });
