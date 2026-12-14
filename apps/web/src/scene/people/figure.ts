@@ -47,3 +47,4 @@ const INDEX = Object.fromEntries(BONES.map((n, i) => [n, i])) as Record<BoneName
 const REFLECTIVE = '#d9dde0';
 const GLOVE = '#3b4048';
 const SHOE = '#22262b';
+const SOLE = '#4a3a2a';
