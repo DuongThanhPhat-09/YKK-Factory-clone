@@ -225,4 +225,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
       if (i >= n) out[i - n]! += (y - z) * gain * 3;
     }
   }
+  if (layer.swell) {
+  }
 }
