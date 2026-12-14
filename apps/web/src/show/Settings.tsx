@@ -82,6 +82,12 @@ export default function Settings() {
         </Card>
         <Card title="Tour">
           <Row label="All departments, about three minutes">
+            <Button
+              onClick={() => {
+              }}
+            >
+              Start tour
+            </Button>
           </Row>
         </Card>
         <Card title="About" className="md:col-span-2">
