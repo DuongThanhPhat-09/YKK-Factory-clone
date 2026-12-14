@@ -37,4 +37,5 @@ export const BONES = [
   'shinL',
   'shinR',
   'footL',
+  'footR',
 ] as const;
