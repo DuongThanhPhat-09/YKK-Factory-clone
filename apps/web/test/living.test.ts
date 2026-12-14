@@ -174,6 +174,8 @@ function fakeAudio() {
         playbackRate: param(),
         onended: null as null | (() => void),
       });
+      return Object.assign(s, {
+      });
     },
   };
 }
