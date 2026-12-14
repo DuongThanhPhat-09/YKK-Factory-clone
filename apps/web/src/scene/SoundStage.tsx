@@ -71,4 +71,7 @@ export function soundsNow(driven: Odometers): Source[] {
         put(m.id, 'crane', bx + m.x, ground + 2.5, bz + m.z, 0.6);
     }
   }
+
+  for (const v of playback.shown?.vehicles ?? []) {
+  }
 }
