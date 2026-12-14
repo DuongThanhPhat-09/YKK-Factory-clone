@@ -305,6 +305,8 @@ const EPS = 1e-6;
 const holds = (r: Rect, x: number, z: number) =>
   x > r.x0 + EPS && x < r.x1 - EPS && z > r.z0 + EPS && z < r.z1 - EPS;
 
+/** Floor kept free for people, where there are any (see people.ts, which says where that is). */
+let reserved: (floorId: string) => Obstacle[] = () => [];
 /** Everything solid on a floor. */
 export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] {
   const b = buildingAt(floorId);
