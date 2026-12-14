@@ -205,6 +205,7 @@ export class Crew {
     const now = this.flow.clock;
     const from = this.fleet.window.from;
     for (const p of this.s.people) {
+      const gone = p.steps.findIndex((x) => x.t1 >= from - 0.05);
     }
   }
 }
