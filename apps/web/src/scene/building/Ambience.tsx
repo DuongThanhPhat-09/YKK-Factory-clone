@@ -99,4 +99,6 @@ export function CrossingLights({ floorId }: { floorId: string }) {
   const crossings = WALKS[floorId]?.crossings ?? [];
   const [ox, , oz] = floorOrigin(floorId);
   const shown = useRef<string>('');
+  useEffect(() => {
+  }, [kerbs]);
 }
