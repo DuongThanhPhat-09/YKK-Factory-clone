@@ -571,3 +571,6 @@ export const storesOn = (floorId: string): Obstacle[] =>
     const [hx, hz] = STORE_SIZE[kind];
     return { name: 'Storage', rect: { x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz } };
   });
+
+export interface Furniture {
+}
