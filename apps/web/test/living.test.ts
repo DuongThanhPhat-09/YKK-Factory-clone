@@ -178,6 +178,7 @@ function fakeAudio() {
         start: () => void told.started++,
         stop: () => {
           told.stopped++;
+          (s as unknown as { onended: () => void }).onended();
         },
       });
     },
