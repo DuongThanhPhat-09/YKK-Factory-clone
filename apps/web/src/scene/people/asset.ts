@@ -50,5 +50,7 @@ export class AssetPlayer {
       const weight = action.getEffectiveWeight();
       action.setEffectiveWeight(weight + ((action === wanted ? 1 : 0) - weight) * k);
     }
+    if (wanted) {
+    }
   }
 }
