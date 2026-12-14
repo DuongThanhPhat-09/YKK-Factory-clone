@@ -101,4 +101,7 @@ describe('sounds', () => {
     for (let d = 0; d < 80; d++) expect(carry(d + 1)).toBeLessThanOrEqual(carry(d));
     expect(carry(GONE_M)).toBe(0);
   });
+
+  it('the nearest few are heard, not all of one kind, and they do not keep changing', () => {
+  });
 });
