@@ -475,6 +475,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         shoe(0.206, 0.008, 0.008, 0.028, SOLE),
       ],
       {
+        lying: true,
       },
     );
   }
