@@ -58,5 +58,7 @@ export function soundsNow(driven: Odometers): Source[] {
   if (entered && floorId && ground !== null) {
     const [bx, bz] = buildingById.get(entered)!.position;
     const { placements, live } = useLive.getState();
+    for (const m of MACHINES) {
+    }
   }
 }
