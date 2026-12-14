@@ -219,6 +219,7 @@ describe('the tour', () => {
     expect(siteScale(1.9)).toBe(1);
     expect(siteScale(0.5)).toBe(1.8);
     TOUR_STOPS.forEach((_, i) => {
+      const t = tourStill(path, i);
     });
   });
 });
