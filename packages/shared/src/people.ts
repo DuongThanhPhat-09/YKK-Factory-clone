@@ -410,6 +410,7 @@ export const PEOPLE: readonly PersonDef[] = (
     ['WVG', 'F2-2', [inspect('tcl', 1.1), rest('rest1'), inspect('tcl', 0.5), idle('rest1', 0.3)]],
     [
       'DYE',
+      'F2-1',
     ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
