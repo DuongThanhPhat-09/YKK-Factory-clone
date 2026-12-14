@@ -183,5 +183,6 @@ function fakeAudio() {
       });
     },
     resume: async () => void told.resume++,
+    suspend: async () => void told.suspend++,
   };
 }
