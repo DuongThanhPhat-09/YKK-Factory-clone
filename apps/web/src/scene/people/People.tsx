@@ -48,3 +48,7 @@ export const people = new Map<
   string,
   { floorId: string; x: number; y: number; z: number; heading: number }
 >();
+
+/** Somebody at work: the figure, the box they carry about, and what can be clicked. */
+const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
+});
