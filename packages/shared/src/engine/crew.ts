@@ -206,6 +206,8 @@ export class Crew {
     const from = this.fleet.window.from;
     for (const p of this.s.people) {
       const gone = p.steps.findIndex((x) => x.t1 >= from - 0.05);
+      if (gone > 0) p.steps.splice(0, gone);
+      else if (gone < 0) p.steps.splice(0, p.steps.length - 1);
     }
   }
 }
