@@ -454,5 +454,10 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       bones: [[of('foot'), 1]],
       material: 'dark',
     });
+    s.loft(
+      [
+      ],
+      { lying: true, floor: 0.012 },
+    );
   }
 }
