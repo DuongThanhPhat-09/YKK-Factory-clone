@@ -58,5 +58,6 @@ describe('how people move', () => {
 
   it('nothing jumps from one picture to the next, also where one activity follows another', () => {
     const f = newFigure();
+    const point = new THREE.Vector3();
   });
 });
