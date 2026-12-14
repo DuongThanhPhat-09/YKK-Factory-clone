@@ -116,6 +116,7 @@ class Skin {
       const first = this.data.aKind.length;
       for (let k = 0; k <= n; k++) {
         const a = a0 + ((a1 - a0) * k) / n;
+        this.vertex(point(p, a), normal(i, a), like(p));
       }
     }
   }
