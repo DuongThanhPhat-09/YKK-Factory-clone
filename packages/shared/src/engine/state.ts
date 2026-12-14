@@ -27,6 +27,11 @@ import type {
 
 /** Minutes of simulated time per engine step. */
 export const TICK_MIN = 0.25;
+/**
+ * The step of the visual simulation while somebody watches. With as many steps a second as before it runs at 3.75 times
+ * real time: a cart drives at about 1.6 m/s on screen, a forklift at 1.4, and a door takes about a second.
+ */
+export const CALM_TICK_MIN = TICK_MIN / 8;
 /** Production records are closed and persisted once per bucket. */
 export const BUCKET_MIN = 5;
 /** Live KPIs use a rolling window of this many closed buckets (60 minutes) plus the open one. */
