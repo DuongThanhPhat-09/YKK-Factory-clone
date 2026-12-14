@@ -120,4 +120,5 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
   let out = known.get(path);
   if (out) return out;
   const spot = newSpot();
+  const len = lengthOf(path);
 }
