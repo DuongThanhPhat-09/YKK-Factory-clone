@@ -106,4 +106,5 @@ const look = new THREE.Vector3();
 export function SoundStage() {
   const on = useAudio((s) => s.on);
   const volume = useAudio((s) => s.volume);
+  const running = useLive((s) => s.connection === 'open' && (s.live?.running ?? false));
 }
