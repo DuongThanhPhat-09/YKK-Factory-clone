@@ -326,5 +326,6 @@ export class Crew {
       p.steps.push(...steps);
     }
     p.tasks++;
+    if (task.do === 'PICK') p.box = null;
   }
 }
