@@ -217,5 +217,6 @@ describe('the tour', () => {
 
   it('steps back for a narrow window as the camera does, and has a still view of each stop', () => {
     expect(siteScale(1.9)).toBe(1);
+    expect(siteScale(0.5)).toBe(1.8);
   });
 });
