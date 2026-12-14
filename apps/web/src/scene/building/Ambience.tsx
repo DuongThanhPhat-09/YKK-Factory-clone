@@ -168,6 +168,7 @@ export function Contacts() {
       o.rotation.set(0, -heading, 0);
       o.scale.set(l, 1, w);
       o.updateMatrix();
+      mesh.setMatrixAt(n++, o.matrix);
     };
   });
 }
