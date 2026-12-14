@@ -1672,6 +1672,7 @@ export class Fleet {
 
   /** What is left to do for a vehicle that is on its way with, or to, its load, or back to its bay. Null if unclear. */
   private left(v: VehicleRt): Task[] | null {
+    if (!v.trip) return v.next ? null : this.homeTasks(v);
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
