@@ -606,6 +606,7 @@ function solve(st: Stance, fig: Figure): void {
       pole.set(-0.45, -0.8, s * 0.45);
       bend(shoulder, end, BODY.upperArm, BODY.foreArm, pole, knee);
       down.subVectors(end, knee);
+      side.set(a.x, a.y, a.z).sub(end).normalize();
     }
   });
 }
