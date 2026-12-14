@@ -245,6 +245,8 @@ export class Crew {
       const facing = (s: number) => pose(path, s, PERSON_BODY.axle, newSpot()).heading;
       const out = facing(0);
       const into = facing(lengthOf(path));
+      const turning = (u: number, v: number) => {
+      };
     }
   }
 }
