@@ -887,3 +887,5 @@ export function spotAt(floorId: string, spot: string): { at: Point3; heading: nu
   if (!s) throw new Error(`No spot ${spot} on ${floorId}`);
   return { at: toWorld({ floorId, x: s.at[0], z: s.at[1] }), heading: headingOf(s) };
 }
+export const walkLength = (floorId: string, from: string, to: string): number =>
+  from === to ? 0 : lengthOf(walkRoute(floorId, from, to));
