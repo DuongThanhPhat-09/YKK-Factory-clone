@@ -221,7 +221,7 @@ export class SimulationEngine {
   }
 
   runFor(minutes: number): void {
-    const steps = Math.round(minutes / TICK_MIN);
+    const steps = Math.round(minutes / this.tickMin);
     for (let i = 0; i < steps; i++) this.step();
   }
 
