@@ -19,3 +19,11 @@ const FAST_WINDOWS = 6;
 const HITCH_S = 0.25;
 /** After a change the picture settles for this long before it is judged again. */
 const SETTLE_S = 2;
+
+/**
+ * Decides from the average time per picture how much to leave out. One slow picture changes nothing: it takes several
+ * seconds below the limit to leave something out, and longer above it to bring that back. If it turns out to be needed
+ * again soon after, the next attempt waits twice as long, so that the picture does not go back and forth.
+ */
+export class Adaptive {
+}
