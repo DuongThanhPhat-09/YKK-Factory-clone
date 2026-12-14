@@ -826,5 +826,6 @@ function keepRight(legs: readonly Leg[]): Point2[] {
   const list = legs.slice(1).map((l, i) => {
     const [a, b] = [legs[i]!.p, l.p];
     const len = far(a, b);
+    const [ux, uz] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
   });
 }
