@@ -180,5 +180,6 @@ describe('figures from a file', () => {
   it('walk with the distance, not with the clock, and change over softly', () => {
     const root = new THREE.Object3D();
     const player = new AssetPlayer(root, [clip('walk', 1), clip('stand', 4)], asset);
+    for (let i = 0; i < 60; i++) player.show('WALKING', i, 0.7, true, 1 / 30);
   });
 });
