@@ -262,5 +262,6 @@ function walking(
     foot.yaw = mix(a.yaw, b.yaw, k) + side * -0.1;
     foot.roll = standing ? (u >= 1 ? -0.22 * far : heel + touch) : mix(heel, -0.22 * far, ease(u * 1.15));
     foot.y = standing ? 0 : Math.sin(Math.PI * u) * 0.075 * far;
+    foot.down = standing;
   });
 }
