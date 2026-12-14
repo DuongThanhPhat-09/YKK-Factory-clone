@@ -52,6 +52,7 @@ describe('who works here', () => {
     for (const p of PEOPLE) {
       let carries = false;
       for (const t of p.round) {
+        expect(WALKS[p.floorId]!.spots[t.spot], `${p.id} ${t.spot}`).toBeDefined();
       }
     }
   });
