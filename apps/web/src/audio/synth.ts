@@ -31,4 +31,5 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   tapeCollector: 'motor',
   dyeing: 'pump',
   dryer: 'blower',
+  coilFormer: 'motor',
 };
