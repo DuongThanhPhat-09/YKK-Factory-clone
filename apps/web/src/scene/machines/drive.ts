@@ -23,6 +23,8 @@ export const STOPPED: ReadonlySet<MachineStatus> = new Set<MachineStatus>([
 /** Simulation speed is softened for motion so that 5x stays readable. */
 export const visualSpeed = () => (simRunning() ? Math.sqrt(simSpeed()) : 0);
 
+/** Simulated minutes between two samples when the simulation runs at 30 times real time. */
+const BRISK_SAMPLE_MIN = 0.25 / 8;
 export interface Drive {
   /** Elapsed machine time. It eases toward the target pace, so stops and starts look mechanical. */
   time: number;
