@@ -156,5 +156,6 @@ class Skin {
     const set = (name: string, list: number[], size: number) =>
       g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
     set('position', d.position, 3);
+    set('normal', d.normal, 3);
   }
 }
