@@ -291,6 +291,7 @@ export class Crew {
         ];
       };
       const times = schedule(table, i, poses, start, GAP);
+      const kerbs = marks.flatMap((m, k) => (!m.crossing && marks[k + 1]?.crossing ? [k] : []));
     }
   }
 }
