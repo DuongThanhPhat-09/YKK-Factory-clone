@@ -143,6 +143,7 @@ export function SoundStage() {
     player.current.update({
       sources: soundsNow(driven.current),
       ear: camera.position,
+      look,
     });
   });
 }
