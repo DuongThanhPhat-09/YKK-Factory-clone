@@ -138,6 +138,7 @@ class Skin {
           ring === rings[0]
             ? ring
             : { ...ring, color: rings.at(-2)!.color, material: rings.at(-2)!.material };
+        const mid = this.vertex([ring.at[0], Math.max(floor, ring.at[1]), ring.at[2]], facing, last);
       }
   }
 }
