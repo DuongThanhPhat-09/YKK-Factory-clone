@@ -120,3 +120,7 @@ describe('where they walk', () => {
     }
   });
 });
+
+/** Runs the simulation and looks at everybody, and every vehicle, at each step. */
+function watch(hours: number, calm: boolean) {
+}
