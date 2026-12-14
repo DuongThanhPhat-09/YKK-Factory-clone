@@ -33,3 +33,10 @@ interface Key {
 
 /** View of the whole site, the same as the camera's own. */
 const SITE: Pick<Key, 'eye' | 'look'> = { eye: [-46, 98, 158], look: [2, 0, 8] };
+
+/**
+ * Every floor is entered and left over the top of its walls, with the roof off. In between the camera stays at four to
+ * five metres: over the machines and the people, under the roof beams.
+ */
+const KEYS: readonly Key[] = [
+];
