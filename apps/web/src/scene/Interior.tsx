@@ -53,7 +53,7 @@ export function Interior({ floor }: { floor: FloorDef }) {
   const { width, depth } = b;
 
   const floorMaterial = useMemo(() => {
-    const map = floorTexture(floor, width, depth, placements, quality === 'LOW' ? 1536 : 3072);
+    const map = floorTexture(floor, width, depth, placements, quality === 'LOW' ? 1536 : 3072, walked);
     return new THREE.MeshStandardMaterial({ map, roughness: 0.5, metalness: 0.05, envMapIntensity: 0.7 });
   }, [floor, width, depth, placements, quality]);
   useEffect(
