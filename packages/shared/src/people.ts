@@ -895,4 +895,5 @@ export const furnitureAt = (floorId: string, spot: string): Furniture | undefine
 export const floorOrigin = (floorId: string): Point3 => {
   if (floorId === YARD) return [0, 0, 0];
   const b = buildingById.get(floorId.slice(0, 2) as 'F1')!;
+  return [b.position[0], toWorld({ floorId, x: 0, z: 0 })[1], b.position[1]];
 };
