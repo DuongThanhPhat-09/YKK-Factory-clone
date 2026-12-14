@@ -5,4 +5,5 @@ import { floorY, type View } from './views';
 
 export const TOUR_STOPS = [
   'Factory overview',
+  'Slider manufacturing',
 ] as const;
