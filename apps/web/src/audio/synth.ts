@@ -209,5 +209,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
   const rnd = noise(SOUNDS.indexOf(id) * 7919 + 17);
   for (const [hz, gain] of layer.hum ?? []) {
     const turns = Math.round(hz * seconds);
+    const phase = rnd() * Math.PI;
   }
 }
