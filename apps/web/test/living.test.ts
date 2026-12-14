@@ -92,5 +92,6 @@ describe('sounds', () => {
       for (let i = 1; i < s.length; i++) step = Math.max(step, Math.abs(s[i]! - s[i - 1]!));
       expect(Math.abs(s[0]! - s.at(-1)!), id).toBeLessThanOrEqual(step);
     }
+    expect(synth('loom', 8000)).toEqual(synth('loom', 8000));
   });
 });
