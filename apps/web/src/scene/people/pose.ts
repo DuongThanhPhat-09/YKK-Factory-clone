@@ -240,5 +240,6 @@ function walking(
   const waits = ease(Math.min(s, g.len - s) / 0.5);
   const place = (d: number, side: number) => {
     onPath(step.path, d, axle, at);
+    const x = at.x - Math.sin(at.heading) * side * LATERAL - root.x;
   };
 }
