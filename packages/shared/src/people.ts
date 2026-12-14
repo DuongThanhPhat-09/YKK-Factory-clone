@@ -308,5 +308,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       ],
     ],
     crossings: [],
+    spots: {
+    },
   },
 };
