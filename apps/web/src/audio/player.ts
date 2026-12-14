@@ -7,3 +7,6 @@ const FADE = 0.5;
 const REST_MS = 1500;
 /** Enough for sounds this dull, and a third of the memory. */
 const RATE = 16_000;
+
+interface Voice {
+}
