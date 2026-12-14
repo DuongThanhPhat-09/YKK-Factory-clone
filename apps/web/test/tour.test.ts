@@ -42,4 +42,5 @@ const ROOF = 4;
 
 /** Everything solid in the scene while a floor is open: the other buildings, the walls, machines, racks and lifts. */
 function solids(open: string | null): Box[] {
+  const out: Box[] = [];
 }
