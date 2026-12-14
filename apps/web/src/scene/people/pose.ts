@@ -292,3 +292,8 @@ function walking(
   // Looks left and right before crossing.
   if (pace < 0.05 && waits > 0.9) st.headYaw = 0.7 * Math.sin(t * SECONDS * 1.3);
 }
+
+// ------------------------------------------------------------------ turning on the spot
+
+function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: number, heading: number): void {
+}
