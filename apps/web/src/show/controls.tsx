@@ -32,4 +32,11 @@ export function VolumeSlider() {
 export function AdaptiveSwitch() {
   const on = useUi((s) => s.adaptive);
   const level = useDegraded((s) => s.level);
+  return (
+    <Switch
+      label={on && level > 0 ? `Reduced (${level} of 3)` : onOff(on)}
+      on={on}
+      onChange={useUi.getState().setAdaptive}
+    />
+  );
 }
