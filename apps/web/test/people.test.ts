@@ -104,6 +104,7 @@ describe('how people move', () => {
             f.position[index(a)]!.distanceTo(f.position[index(b)]!);
           for (const k of ['L', 'R'] as const) {
             expect(far(`thigh${k}`, `shin${k}`)).toBeCloseTo(BODY.thigh, 3);
+            expect(far(`shin${k}`, `foot${k}`)).toBeLessThan(BODY.shin + 0.002);
           }
         }
   });
