@@ -168,4 +168,8 @@ export class Player {
       l.setOrientation(look.x, look.y, look.z, 0, 1, 0);
     }
   }
+
+  /** Names of what is heard, for tests and measurements. */
+  get heard(): string[] {
+  }
 }
