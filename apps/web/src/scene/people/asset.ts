@@ -10,4 +10,6 @@ export interface PersonAsset {
   url: string;
   /** Animation for each activity. What is left out stands still. */
   clips: Partial<Record<Activity, string>>;
+  /** Metres walked in one round of the walking animation, so that its feet do not slide. */
+  stride: number;
 }
