@@ -1718,6 +1718,9 @@ export class Fleet {
       });
     return made;
   }
+  /** When a vehicle has handed over the last of what it carries, or else is done. */
+  private doneBy(steps: readonly StepRt[]): number {
+  }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
     let v: VehicleRt | null = null;
