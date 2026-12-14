@@ -308,5 +308,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
 
   for (const side of [-1, 1] as const) {
     const of = (n: string) => (n + (side < 0 ? 'L' : 'R')) as BoneName;
+    const z = side * shoulderZ;
   }
 }
