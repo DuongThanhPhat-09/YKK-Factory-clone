@@ -188,4 +188,5 @@ const upright = (): Stance => ({
   lean: 0,
   twist: 0,
   headYaw: 0,
+  headPitch: 0,
 });
