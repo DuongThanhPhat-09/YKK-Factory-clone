@@ -17,5 +17,6 @@ describe('graphics that adjust themselves', () => {
   const draw = (a: Adaptive, seconds: number, fps: number) => {
     const levels: number[] = [];
     for (let i = 0; i < seconds * fps; i++) if (a.feed(1 / fps)) levels.push(a.level);
+    return levels;
   };
 });
