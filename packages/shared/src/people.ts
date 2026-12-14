@@ -549,5 +549,6 @@ export const STORES: Readonly<Record<string, readonly Store[]>> = {
   ]),
   'F2-2': stores(-17.7, [
     ['shelf', -18],
+    ['shelf', -5.4],
   ]),
 };
