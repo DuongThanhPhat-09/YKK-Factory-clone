@@ -44,5 +44,6 @@ const ROOF = 4;
 function solids(open: string | null): Box[] {
   const out: Box[] = [];
   for (const b of BUILDINGS) {
+    const [bx, bz] = b.position;
   }
 }
