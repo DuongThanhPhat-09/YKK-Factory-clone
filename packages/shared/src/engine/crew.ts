@@ -290,6 +290,7 @@ export class Crew {
           },
         ];
       };
+      const times = schedule(table, i, poses, start, GAP);
     }
   }
 }
