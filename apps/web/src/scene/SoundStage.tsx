@@ -19,3 +19,4 @@ import { processing, simRunning, statusOf, useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { floorY } from './camera/views';
 import { motions, playback } from './flow/FlowGoods';
+import { STOPPED } from './machines/drive';
