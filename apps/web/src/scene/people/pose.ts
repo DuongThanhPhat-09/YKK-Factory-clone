@@ -556,4 +556,6 @@ function solve(st: Stance, fig: Figure): void {
   });
   p[B.pelvis]!.set(st.hip.x, top, st.hip.z);
   q[B.pelvis]!.setFromEuler(euler.set(st.hip.roll, st.hip.yaw, -st.lean * 0.35, 'YXZ'));
+  st.feet.forEach((f, i) => {
+  });
 }
