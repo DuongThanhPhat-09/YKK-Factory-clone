@@ -809,6 +809,7 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
     if (i === b || dist[i] === Infinity) break;
     for (const e of net.edges[i]!)
       if (dist[i]! + e.len < dist[e.to]!) {
+        dist[e.to] = dist[i]! + e.len;
       }
   }
 }
