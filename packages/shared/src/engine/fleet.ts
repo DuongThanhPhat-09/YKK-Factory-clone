@@ -1707,6 +1707,7 @@ export class Fleet {
         return !this.clashes(v, i);
       } catch (error) {
         if (!(error instanceof RouteError)) throw error;
+        return false;
       }
     });
   }
