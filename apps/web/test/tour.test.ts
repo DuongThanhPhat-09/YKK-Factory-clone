@@ -97,6 +97,7 @@ describe('the tour', () => {
     const home = viewFor(
       {
         machineId: null,
+        focusId: null,
       },
       {},
     );
