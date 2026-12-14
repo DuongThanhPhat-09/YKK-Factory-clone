@@ -117,6 +117,7 @@ function paintLight(
   const step = (w - 0.8) / bays;
   for (let i = 0; i < bays; i++)
     for (let k = 0; k < 4; k++) {
+      const [x, y] = [px(-w / 2 + 0.4 + (i + 0.5) * step), pz(-d / 2 + ((k + 0.5) * d) / 4)];
     }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
