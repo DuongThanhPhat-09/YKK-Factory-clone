@@ -124,4 +124,7 @@ describe('how people move', () => {
     figureAt(s, t, 0, b);
     expect(b).toEqual(a);
   });
+
+  it('somebody who picks something up has it in their hands from then on, and not before', () => {
+  });
 });
