@@ -39,4 +39,5 @@ const SITE: Pick<Key, 'eye' | 'look'> = { eye: [-46, 98, 158], look: [2, 0, 8] }
  * five metres: over the machines and the people, under the roof beams.
  */
 const KEYS: readonly Key[] = [
+  { s: 0, stop: 0, ...SITE, best: true },
 ];
