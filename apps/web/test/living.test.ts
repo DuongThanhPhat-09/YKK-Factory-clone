@@ -197,5 +197,6 @@ describe('the player', () => {
   const press: Source = { id: 'P', sound: 'press', x: 4, y: 1, z: 0, gain: 0.8 };
 
   it('follows the volume, and is silent and at rest while paused', () => {
+    const { ctx, told, master } = fakeAudio();
   });
 });
