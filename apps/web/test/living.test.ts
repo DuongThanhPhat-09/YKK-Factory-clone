@@ -127,5 +127,6 @@ describe('sounds', () => {
 function fakeAudio() {
   const told = { resume: 0, suspend: 0, close: 0, started: 0, stopped: 0 };
   const param = () => ({
+    value: 0,
   });
 }
