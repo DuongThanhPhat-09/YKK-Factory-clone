@@ -73,5 +73,6 @@ describe('graphics that adjust themselves', () => {
     expect(useUi.getState().adaptive).toBe(true);
     useUi.getState().setAdaptive(false);
     expect(localStorage.getItem('twin.adaptive')).toBe('off');
+    useUi.getState().setAdaptive(true);
   });
 });
