@@ -141,6 +141,7 @@ function paintLight(
       x0 === x1 ? 0 : along(x0, x1, W),
       y0 === y1 ? 0 : along(y0, y1, H),
     );
+    g.addColorStop(0, 'rgba(12,16,22,.4)');
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
