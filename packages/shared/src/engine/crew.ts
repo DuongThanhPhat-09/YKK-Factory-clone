@@ -303,6 +303,7 @@ export class Crew {
         )!;
         for (const later of LATER_MIN) {
           if (later > waits - PATIENCE_MIN) break;
+          const closed: [number, number][] = [[-EVER, (held === 0 ? start : times.arrive[held]!) + later]];
         }
       }
     }
