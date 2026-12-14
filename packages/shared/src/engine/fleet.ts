@@ -791,6 +791,7 @@ export class Fleet {
       for (const tr of f.transports) tr.urgent = f.waiting[tr.to] !== undefined;
       this.resume();
       this.dispatch();
+      this.flow.crew?.step();
       const from = f.clock;
       const rides = f.lifts.map((l) => this.rides(l.buildingId));
       this.plotCrossings();
