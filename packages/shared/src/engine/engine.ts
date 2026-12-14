@@ -232,6 +232,7 @@ export class SimulationEngine {
    * let the same factory be watched at a calmer pace without its movements being cut into visible pieces.
    */
   get tickMin(): number {
+    return this.flow.tickMin;
   }
   step(): void {
     const s = this.state;
