@@ -41,4 +41,5 @@ const SITE: Pick<Key, 'eye' | 'look'> = { eye: [-46, 98, 158], look: [2, 0, 8] }
 const KEYS: readonly Key[] = [
   { s: 0, stop: 0, ...SITE, best: true },
   { s: 5, stop: 0, eye: [-58, 84, 140], look: [-12, 0, 6] },
+  { s: 7, stop: 1, on: 'F1-1', eye: [-4, 30, 48], look: [-5, 0, 0], open: 'F1-1' },
 ];
