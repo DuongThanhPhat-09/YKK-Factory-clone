@@ -137,6 +137,7 @@ describe('the tour', () => {
     const near = new Set<string>();
     for (const id of new Set(path.opens.map((o) => o.floorId))) {
       if (!id) continue;
+      const b = buildingById.get(id.slice(0, 2) as 'F1')!;
     }
   });
 });
