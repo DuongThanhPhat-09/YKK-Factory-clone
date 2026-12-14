@@ -1,2 +1,14 @@
 import { useGLTF } from '@react-three/drei';
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
+import {
+  activityAt,
+  floorOrigin,
+  furnitureAt,
+  PEOPLE,
+  PERSON_BODY,
+  type PersonDef,
+  type PersonStep,
+  smoothDistance,
+  TABLE,
+  YARD,
+} from '@twin/shared';
