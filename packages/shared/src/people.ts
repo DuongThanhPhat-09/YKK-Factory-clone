@@ -309,6 +309,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     ],
     crossings: [],
     spots: {
+      dock: { at: [dockX - 3, dockZ - 1.6], face: 'e' },
     },
   },
 };
