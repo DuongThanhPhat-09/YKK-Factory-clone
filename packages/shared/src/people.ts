@@ -326,4 +326,6 @@ export const WALKS: Readonly<Record<string, Walks>> = {
 export interface Task {
   spot: string;
   do: Doing;
+  /** Minutes it takes, more or less. */
+  min: number;
 }
