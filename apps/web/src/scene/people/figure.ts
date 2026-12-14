@@ -250,5 +250,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     { caps: false },
   );
   s.loft([
+    head(1.752, 0.004, 0.03, 0.026, look.hair),
   ]);
 }
