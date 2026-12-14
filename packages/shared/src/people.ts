@@ -725,3 +725,8 @@ export function walkAreas(floorId: string): Obstacle[] {
 }
 
 reserveFloor(walkAreas);
+
+// ------------------------------------------------------------------ ways
+
+interface Net {
+}
