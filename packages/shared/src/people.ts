@@ -675,5 +675,6 @@ export function crossingStripes(floorId: string): Rect[] {
         const [hx, hz] = alongX ? [0.19, h + 0.1] : [h + 0.1, 0.19];
         run.push({ x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz });
       }
+      runs.push(run);
     }
 }
