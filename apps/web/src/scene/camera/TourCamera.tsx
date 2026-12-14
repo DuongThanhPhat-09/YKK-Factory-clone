@@ -39,6 +39,7 @@ export function TourCamera() {
       if (s.cameraTick !== was.cameraTick) end();
     });
     return () => {
+      controls.removeEventListener('controlstart', end);
     };
   }, [controls, on]);
 }
