@@ -295,4 +295,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       rest2: { at: [13.6, -17.2], face: 's', has: 'bench' },
     },
   },
+  // Beside the docks, away from where trucks and forklifts drive.
+  [YARD]: {
+  },
 };
