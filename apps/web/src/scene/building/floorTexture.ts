@@ -251,6 +251,7 @@ export function floorTexture(
     }
 
     paintContact(c, floor.id, placements, px, pz, S);
+    if (walked) paintWalks(c, floor.id, px, pz, S);
     // machine pads: worn darker apron, caution corners and the machine's identifier in front of it
     for (const m of MACHINES) {
       if (m.floorId !== floor.id || m.type === 'asrs') continue;
