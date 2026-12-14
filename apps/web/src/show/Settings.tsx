@@ -72,6 +72,8 @@ export default function Settings() {
             <Button onClick={() => order({ action: 'reset' })}>Start again</Button>
           </Row>
         </Card>
+        <Card title="Sound">
+        </Card>
         <Card title="About" className="md:col-span-2">
           <p className="text-xs leading-relaxed text-ink-2">
             {INDEPENDENCE_NOTICE} The buildings, process steps, speeds and stock levels are invented for
