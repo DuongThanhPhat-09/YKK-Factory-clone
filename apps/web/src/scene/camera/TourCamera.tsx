@@ -80,6 +80,7 @@ export function TourCamera() {
     const open = tourFloor(path, t);
     if (open !== floor.current) {
       floor.current = open;
+      useUi.getState().showFloor(open);
     }
     // Before the controls bring the camera to where it was told to be.
   }, -2);
