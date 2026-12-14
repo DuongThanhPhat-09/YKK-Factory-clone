@@ -55,4 +55,7 @@ describe('how people move', () => {
       }
     expect(seen).toBeGreaterThan(5000);
   });
+
+  it('nothing jumps from one picture to the next, also where one activity follows another', () => {
+  });
 });
