@@ -677,4 +677,6 @@ export function crossingStripes(floorId: string): Rect[] {
       }
       runs.push(run);
     }
+  // Where a path turns on a crossing, the way across it is marked first and the other goes round it.
+  const out: Rect[] = [];
 }
