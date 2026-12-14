@@ -31,6 +31,7 @@ import {
   type StageDef,
   type WarehouseDef,
   type WarehouseItemDef,
+  WALKED_LAYOUT,
   WAREHOUSES,
   doorById,
   type DoorFault,
