@@ -488,5 +488,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
 export function newSkeleton(): { bones: THREE.Bone[]; skeleton: THREE.Skeleton } {
   const bones = BONES.map((name) => {
     const b = new THREE.Bone();
+    b.name = name;
   });
 }
