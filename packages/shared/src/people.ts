@@ -240,4 +240,6 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       pack: { at: [7.5, -6.2], face: 'e', has: 'packing' },
     },
   },
+  'F3-2': {
+  },
 };
