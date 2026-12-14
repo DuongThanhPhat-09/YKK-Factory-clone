@@ -15,3 +15,4 @@ const view: View = [0, 0, 0, 0, 0, 0];
 
 /** Where the tour is. Kept apart from React, and from the store, because it changes every frame. */
 export const reel = { t: 0, lead: 0 };
+if (import.meta.env.DEV) Object.assign(window, { __reel: reel });
