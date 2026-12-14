@@ -31,6 +31,7 @@ export function TourBar() {
         <span className="tnum">
           {stop + 1}/{TOUR_STOPS.length}
         </span>{' '}
+        <span className="font-semibold text-ink">{TOUR_STOPS[stop]}</span>
       </span>
     </div>
   );
