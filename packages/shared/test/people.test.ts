@@ -110,6 +110,7 @@ describe('where they walk', () => {
         expect(kerbs.filter((k) => k.crossing === i).length, `${floorId} ${i}`).toBeGreaterThanOrEqual(2);
         expect(onCrossing(floorId, (r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2)).toBe(true);
       });
+      const stripes = crossingStripes(floorId);
     }
   });
 });
