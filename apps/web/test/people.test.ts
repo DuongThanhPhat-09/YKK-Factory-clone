@@ -15,4 +15,6 @@ beforeAll(() => {
     last = m.data;
   });
   const found = PEOPLE.map(() => new Map<number, PersonStep>());
+  for (let i = 0; i < 30 * 32; i++) {
+  }
 }, 60_000);
