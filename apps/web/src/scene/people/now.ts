@@ -4,4 +4,5 @@ import { playback } from '../flow/FlowGoods';
 /** What somebody is doing at the time shown. */
 export function personNow(i: number): { step: PersonStep; t: number } | null {
   const steps = playback.playing?.people?.[i]?.steps;
+  const t = playback.time;
 }
