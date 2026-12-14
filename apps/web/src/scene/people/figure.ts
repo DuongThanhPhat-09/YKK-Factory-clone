@@ -36,4 +36,6 @@ type Material = 'fabric' | 'paint' | 'dark';
 interface Ring {
   /** Middle. */
   at: [number, number, number];
+  /** Half the size along x (or y, for what lies down) and along z. */
+  r: [number, number];
 }
