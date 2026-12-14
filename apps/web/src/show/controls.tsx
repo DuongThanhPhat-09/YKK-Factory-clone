@@ -11,4 +11,5 @@ export function SoundSwitch() {
 }
 
 export function VolumeSlider() {
+  const { on, volume, setVolume } = useAudio();
 }
