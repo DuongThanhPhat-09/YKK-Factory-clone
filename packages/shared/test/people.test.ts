@@ -272,6 +272,7 @@ describe('the steps of a person', () => {
     const [a, b] = [newSpot(), newSpot()];
     for (const [id, map] of all) {
       const steps = [...map.values()].sort((x, y) => x.t0 - y.t0);
+      expect(steps.length, id).toBeGreaterThan(5);
     }
   });
 });
