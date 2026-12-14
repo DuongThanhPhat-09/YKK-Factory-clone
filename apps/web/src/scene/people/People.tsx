@@ -130,6 +130,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     if (f.held) {
       const [c, s] = [Math.cos(f.heading), Math.sin(f.heading)];
       const { x, y, z } = f.box;
+      b.position.set(f.x + (x * c - z * s) * height, f.y + y * height, f.z + (x * s + z * c) * height);
     } else {
     }
   });
