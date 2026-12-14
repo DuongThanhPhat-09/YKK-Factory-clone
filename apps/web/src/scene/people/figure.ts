@@ -320,6 +320,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       dx = 0,
       dz = 0,
     ): Ring => ({
+      at: [dx, y, z + side * dz],
     });
   }
 }
