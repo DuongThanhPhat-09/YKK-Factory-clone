@@ -572,4 +572,7 @@ function solve(st: Stance, fig: Figure): void {
     limb(hip, knee, end, -1, pole, q[B.thighL + i]!, q[B.shinL + i]!);
     q[B.footL + i]!.setFromEuler(euler.set(0, -f.yaw, -f.roll, 'YXZ'));
   });
+
+  // The back: leans and twists from the waist.
+  tmp.set(0, BODY.waist - BODY.pelvis, 0).applyQuaternion(q[B.pelvis]!);
 }
