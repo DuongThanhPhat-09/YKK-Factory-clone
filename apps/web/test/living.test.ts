@@ -80,6 +80,7 @@ describe('graphics that adjust themselves', () => {
 describe('sounds', () => {
   it('are all calculated, of equal strength, without clicks where they begin again', () => {
     for (const id of SOUNDS) {
+      const s = synth(id, 8000);
     }
   });
 });
