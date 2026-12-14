@@ -65,3 +65,7 @@ interface Layer {
   /** Blows: when (share of the loop), how long they ring, pitch, strength, and how much of it is noise. */
   hits?: readonly (readonly [at: number, ring: number, hz: number, gain: number, rough: number])[];
 }
+
+const beats = (n: number, hit: readonly [ring: number, hz: number, gain: number, rough: number]) =>
+  Array.from({ length: n }, (_, i) => {
+  });
