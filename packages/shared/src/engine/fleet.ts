@@ -1706,6 +1706,7 @@ export class Fleet {
         this.commit(v, steps);
         return !this.clashes(v, i);
       } catch (error) {
+        if (!(error instanceof RouteError)) throw error;
       }
     });
   }
