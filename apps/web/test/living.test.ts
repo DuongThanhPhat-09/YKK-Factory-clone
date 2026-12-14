@@ -186,4 +186,5 @@ function fakeAudio() {
     suspend: async () => void told.suspend++,
     close: async () => void told.close++,
   };
+  return { ctx: ctx as unknown as AudioContext, told, master: () => gains[0]!.gain.value };
 }
