@@ -489,5 +489,6 @@ export function newSkeleton(): { bones: THREE.Bone[]; skeleton: THREE.Skeleton }
   const bones = BONES.map((name) => {
     const b = new THREE.Bone();
     b.name = name;
+    b.position.set(...restOf(name));
   });
 }
