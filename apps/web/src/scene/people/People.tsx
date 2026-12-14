@@ -109,5 +109,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     const f = figure.current!;
     // Nothing has changed, as when the simulation is paused.
     const same = last.current.t === t && last.current.step === step;
+    const far =
+      camera.position.distanceTo(g.position) > FAR_M[useUi.getState().quality] / nearer(degraded.level);
   });
 });
