@@ -636,5 +636,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   if (step.kind === 'drive') walking(st, step, t, root);
   else if (step.kind === 'turn') turning(st, step, t, root.heading);
   else {
+    const x = Math.max(0, (t - step.t0) * SECONDS);
   }
 }
