@@ -86,4 +86,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   );
   const tote = useMemo(() => (boxed ? boxParts(BOX_COLORS[i % BOX_COLORS.length]!) : null), [boxed, i]);
   useEffect(() => () => tote?.forEach((p) => p.geometry.dispose()), [tote]);
+  // For looking at it from a test.
+  useEffect(() => {
+  }, [i, def]);
 });
