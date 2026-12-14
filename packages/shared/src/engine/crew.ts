@@ -76,5 +76,6 @@ export const newCrew = (): CrewRt => ({
     // Not all of them begin at the same point of their rounds, but none of them in the middle of carrying something.
     const n = def.round.length;
     let k = Math.floor(chance(i, 7) * n);
+    while (def.round.slice(0, k + 1).filter((t) => t.do === 'PICK').length !== puts(def, k)) k = (k + 1) % n;
   }),
 });
