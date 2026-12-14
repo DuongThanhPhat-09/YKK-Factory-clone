@@ -7,6 +7,7 @@ import { shade, useTour } from '../store/tour';
 export const TourShade = () => (
   <div
     ref={(el) => {
+      shade.el = el;
     }}
     aria-hidden
     className="pointer-events-none absolute inset-0 bg-[#05080e]"
