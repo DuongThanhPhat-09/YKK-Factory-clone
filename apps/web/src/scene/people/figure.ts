@@ -229,5 +229,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     color: string,
     material: Material = 'fabric',
   ): Ring => ({
+    at: [x, y, 0],
   });
 }
