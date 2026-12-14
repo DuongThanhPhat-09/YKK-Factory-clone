@@ -487,5 +487,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
 /** Bones for one figure, all of them directly in its space: the pose says where each of them is. */
 export function newSkeleton(): { bones: THREE.Bone[]; skeleton: THREE.Skeleton } {
   const bones = BONES.map((name) => {
+    const b = new THREE.Bone();
   });
 }
