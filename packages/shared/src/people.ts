@@ -525,3 +525,4 @@ export const PEOPLE: readonly PersonDef[] = (
   floorId,
   round: [...round],
 }));
+export const personById: ReadonlyMap<string, PersonDef> = new Map(PEOPLE.map((p) => [p.id, p]));
