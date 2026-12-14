@@ -139,6 +139,7 @@ function fakeAudio() {
       gain: param(),
       positionX: param(),
       positionY: param(),
+      positionZ: param(),
     };
   };
 }
