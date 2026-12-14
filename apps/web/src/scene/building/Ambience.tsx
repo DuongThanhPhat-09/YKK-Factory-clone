@@ -178,5 +178,6 @@ export function Contacts() {
     for (const p of people.values()) put(p.x, p.y, p.z, p.heading, 0.85, 0.75);
     o.scale.set(1, 1, 1);
     mesh.count = n;
+    mesh.instanceMatrix.needsUpdate = true;
   });
 }
