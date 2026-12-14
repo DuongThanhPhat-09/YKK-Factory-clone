@@ -1,1 +1,11 @@
 import { useFrame } from '@react-three/fiber';
+import {
+  BUILDINGS,
+  buildingById,
+  type BuildingId,
+  DOORS,
+  machineById,
+  MACHINES,
+  truckPose,
+  WAREHOUSES,
+} from '@twin/shared';
