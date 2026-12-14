@@ -154,6 +154,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     <>
       <group ref={root}>
         <group scale={height}>
+          {PERSON_ASSET ? <AssetFigure asset={PERSON_ASSET} i={i} /> : <primitive object={drawn.body} />}
         </group>
       </group>
     </>
