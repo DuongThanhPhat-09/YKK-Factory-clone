@@ -476,6 +476,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       ],
       {
         lying: true,
+        floor: 0,
       },
     );
   }
