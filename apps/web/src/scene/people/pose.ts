@@ -308,5 +308,6 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
     const done = clamp((j + ease(go)) / n);
     const yaw = wrapAngle(step.heading + all * done - heading);
     const side = f === 0 ? -1 : 1;
+    foot.x = -Math.sin(yaw) * side * LATERAL;
   });
 }
