@@ -754,4 +754,6 @@ function netOf(floorId: string): Net {
     net.edges.push([]);
     return net.nodes.push(p) - 1;
   };
+  const cut = (wide: boolean) => (p: Point2[]) =>
+    p.slice(1).map((b, i): [Point2, Point2, boolean] => [p[i]!, b, wide]);
 }
