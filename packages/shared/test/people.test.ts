@@ -189,6 +189,7 @@ function watch(hours: number, calm: boolean) {
         for (const p of here) {
           const [dx, dz] = [p.x - x, p.z - z];
           if (Math.abs(p.y - y) > 2 || dx * dx + dz * dz > 16) continue;
+          const along = Math.abs(dx * Math.cos(h) + dz * Math.sin(h)) - L / 2;
         }
       }
     }
