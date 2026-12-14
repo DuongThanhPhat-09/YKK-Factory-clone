@@ -1693,6 +1693,7 @@ export class Fleet {
         if (from < slot.to && to > slot.from) met.add(o);
       });
     const list = this.all.filter((v) => met.has(this.bodies.get(v.id)!.i));
+    if (list.length < met.size || list.length > WAY_FOR) return false;
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
