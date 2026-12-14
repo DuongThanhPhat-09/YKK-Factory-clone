@@ -566,5 +566,6 @@ function solve(st: Stance, fig: Figure): void {
     pole.set(Math.cos(f.yaw), 0, Math.sin(f.yaw));
     pole.z += s * 0.12;
     bend(hip, end, BODY.thigh, BODY.shin, pole, knee);
+    p[B.thighL + i]!.copy(hip);
   });
 }
