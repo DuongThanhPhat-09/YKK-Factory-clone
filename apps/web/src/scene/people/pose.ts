@@ -586,5 +586,9 @@ function solve(st: Stance, fig: Figure): void {
     const s = i === 0 ? -1 : 1;
     const chest = q[B.chest]!;
     const shoulder = p[B.upperArmL + i]!;
+    shoulder
+      .set(0, BODY.shoulder - BODY.waist, s * BODY.shoulderZ)
+      .applyQuaternion(chest)
+      .add(p[B.chest]!);
   });
 }
