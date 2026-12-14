@@ -427,3 +427,6 @@ function packing(st: Stance, x: number, all: number): void {
   st.headPitch = 0.34 * k;
   st.twist = (h[4]! - h[1]!) * -0.4 * k;
 }
+
+function idling(st: Stance, x: number, all: number, seed: number): void {
+}
