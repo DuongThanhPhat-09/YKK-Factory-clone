@@ -765,5 +765,6 @@ function netOf(floorId: string): Net {
     if (a === b || net.edges[a]!.some((e) => e.to === b)) return;
     const len = far(net.nodes[a]!, net.nodes[b]!);
     net.edges[a]!.push({ to: b, len, wide });
+    net.edges[b]!.push({ to: a, len, wide });
   };
 }
