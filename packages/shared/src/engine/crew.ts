@@ -165,6 +165,7 @@ export class Crew {
     steps.forEach((step, k) => {
       const until = steps[k + 1] ? step.t1 : EVER;
       if (step.kind !== 'drive') {
+        const [x, y, z] = step.at;
       }
     });
   }
