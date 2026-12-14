@@ -7,4 +7,5 @@ import * as THREE from 'three';
  * files in which it is not.
  */
 export interface PersonAsset {
+  url: string;
 }
