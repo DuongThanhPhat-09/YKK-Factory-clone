@@ -42,5 +42,6 @@ export class Player {
     this.ctx = make();
     const { ctx } = this;
     this.master = ctx.createGain();
+    this.master.gain.value = 0;
   }
 }
