@@ -216,5 +216,6 @@ export class Crew {
     const def = personById.get(p.id)!;
     const i = this.index(p);
     const last = p.steps.at(-1)!;
+    if (last.kind !== 'rest') throw new Error(`${p.id} stopped on the way`);
   }
 }
