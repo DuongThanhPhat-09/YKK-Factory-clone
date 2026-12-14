@@ -35,6 +35,7 @@ export default function Settings() {
             />
           </Row>
           <Row label="Adjust when slow">
+            <AdaptiveSwitch />
           </Row>
           <Row label="Lighting">
             <Segments
