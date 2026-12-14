@@ -136,5 +136,6 @@ export class Player {
       [positionX.value, positionY.value, positionZ.value] = [s.x, s.y, s.z];
     this.glide(positionX, s.x, 0.2);
     this.glide(positionY, s.y, 0.2);
+    this.glide(positionZ, s.z, 0.2);
   }
 }
