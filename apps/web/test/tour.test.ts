@@ -19,4 +19,5 @@ import { useUi } from '../src/store/ui';
 
 interface Box {
   name: string;
+  x0: number;
 }
