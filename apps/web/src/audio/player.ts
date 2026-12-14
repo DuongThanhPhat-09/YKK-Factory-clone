@@ -114,6 +114,7 @@ export class Player {
     for (const v of this.voices) {
       const s = v.id ? chosen.get(v.id) : undefined;
       if (s) {
+        this.aim(v, s, ear);
       } else if (v.id) this.release(v);
     }
   }
