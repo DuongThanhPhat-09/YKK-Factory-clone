@@ -662,5 +662,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   solve(st, out);
   const [c, s] = [Math.cos(root.heading), Math.sin(root.heading)];
   st.feet.forEach((f, i) => {
+    const o = out.feet[i]!;
   });
 }
