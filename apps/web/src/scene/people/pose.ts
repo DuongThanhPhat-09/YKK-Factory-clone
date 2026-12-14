@@ -600,6 +600,7 @@ function solve(st: Stance, fig: Figure): void {
     if (a.reach > 0) {
       // The palm is ahead of the wrist, and for something held from the side it is beside it.
       pole.set(a.x, a.y, a.z).sub(shoulder).normalize();
+      tmp.set(a.x - pole.x * BODY.palm, a.y - pole.y * BODY.palm * 0.5, a.z - pole.z * BODY.palm);
     }
   });
 }
