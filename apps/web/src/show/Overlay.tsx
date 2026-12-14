@@ -19,6 +19,7 @@ import { Explorer } from '../components/Explorer';
 import { FLOORS, Location } from '../components/Location';
 import { Choices, IconButton, Popover, Segments, title } from '../components/ui';
 import { useAudio } from '../store/audio';
+import { useTour } from '../store/tour';
 import { LIGHTING_PRESETS, type LightingPreset, QUALITIES, type Quality, useUi } from '../store/ui';
 import { Cards } from './Cards';
 import { PRODUCT_OPTIONS } from './products';
