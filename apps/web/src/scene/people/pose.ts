@@ -51,4 +51,6 @@ export const BODY = {
   shoulderZ: 0.185,
   upperArm: 0.285,
   foreArm: 0.25,
+  /** From the wrist to what a hand holds. */
+  palm: 0.085,
 } as const;
