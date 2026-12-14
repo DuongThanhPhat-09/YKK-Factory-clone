@@ -549,5 +549,6 @@ function solve(st: Stance, fig: Figure): void {
   let top = BODY.pelvis + st.hip.y;
   st.feet.forEach((f, i) => {
     ankleOf(f, end);
+    p[B.footL + i]!.copy(end);
   });
 }
