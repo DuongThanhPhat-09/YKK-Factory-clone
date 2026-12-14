@@ -183,5 +183,6 @@ describe('figures from a file', () => {
     for (let i = 0; i < 60; i++) player.show('WALKING', i, 0.7, true, 1 / 30);
     // Half a stride is half of the animation.
     expect(root.position.x).toBeCloseTo(0.5, 2);
+    for (let i = 0; i < 60; i++) player.show('WALKING', i * 10, 0.7, true, 1 / 30);
   });
 });
