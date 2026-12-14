@@ -85,6 +85,7 @@ describe('how people move', () => {
               where = `${PEOPLE[i]!.id} ${BONES[k]} ${step.kind === 'rest' ? step.do : step.kind} ${(t - step.t0).toFixed(3)}`;
             }
           });
+        was = now;
       }
     }
   });
