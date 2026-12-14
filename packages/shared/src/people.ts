@@ -281,6 +281,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       cfm3: { at: [-21.35, -10], face: 'w' },
       cch: { at: [-15, -8.55], face: 's' },
       cin: { at: [-7, -8.45], face: 's' },
+      tableA: { at: [-11, -14.4], face: 's', has: 'table' },
     },
   },
 };
