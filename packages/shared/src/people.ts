@@ -52,3 +52,4 @@ export interface Walks {
 }
 
 const cross = (x: number, z0: number, z1: number): Rect => ({ x0: x - 0.8, x1: x + 0.8, z0, z1 });
+const across = (z: number, x0: number, x1: number): Rect => ({ x0, x1, z0: z - 0.8, z1: z + 0.8 });
