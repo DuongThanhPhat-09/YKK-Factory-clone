@@ -186,5 +186,6 @@ describe('figures from a file', () => {
     for (let i = 0; i < 60; i++) player.show('WALKING', i * 10, 0.7, true, 1 / 30);
     expect(root.position.x).toBeCloseTo(0.5, 2);
     player.show('IDLE', 2, 0, false, 1 / 30);
+    const between = root.position.x;
   });
 });
