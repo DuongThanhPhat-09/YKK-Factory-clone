@@ -19,3 +19,5 @@ export const PERSON_R = 0.3;
 export const WALK_SPEED = 20;
 /** How far from the middle of a walkway people keep to the right, so that two can pass each other. */
 export const KEEP_RIGHT = 0.31;
+/** Width of a painted walkway. */
+export const WALKWAY = 1.3;
