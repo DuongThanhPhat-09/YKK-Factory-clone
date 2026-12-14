@@ -36,7 +36,7 @@ Good places to start:
 - **Any warehouse:** choose it in the list at the left of the location bar and watch the crane.
 - **A dyeing machine, a molding machine or the slider inspection:** select it, then **Process**.
 
-The clock in the top bar pauses, goes at 1x, 2x or 5x, and starts again. At 1x, one real second is 30 simulated seconds. [Using the 3D view](#using-the-3d-view) explains the toolbar.
+**Sound** is off until you switch it on, in the toolbar or in Settings. It is calculated in the browser: there are no sound files.
 
 ## How the visual simulation works
 
