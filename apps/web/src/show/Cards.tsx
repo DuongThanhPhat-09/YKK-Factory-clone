@@ -11,6 +11,8 @@ import {
   MACHINES,
   materialById,
   type MaterialType,
+  PEOPLE,
+  personById,
   warehouseById,
 } from '@twin/shared';
 import { DoorOpen, Grid3x3, ZoomIn } from 'lucide-react';
