@@ -49,6 +49,7 @@ function wallFans(len: number, seed: number, doorway: Doorway | null): [number, 
     .map((i): [number, number, number] => [-len / 2 + 0.4 + (i + 0.5) * step, 2.1, 0.29])
     .filter(([x]) => clear(x, 1.7));
 }
+
 /**
  * One inner wall face, `len` metres along x and facing +z, with its services. `seed` varies the arrangement. Nothing is
  * fixed across a doorway, nor where the leaves of a sliding door run beside it.
