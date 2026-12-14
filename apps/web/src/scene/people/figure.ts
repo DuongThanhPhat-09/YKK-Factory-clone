@@ -391,5 +391,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     const zl = side * hipZ;
     const knee = pelvis - thigh;
     const ankle = knee - shin;
+    const leg = (y: number, rx: number, rz: number, color: string, bones: Weights, dx = 0, dz = 0): Ring => ({
+    });
   }
 }
