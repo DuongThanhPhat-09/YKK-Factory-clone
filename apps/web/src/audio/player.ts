@@ -49,6 +49,7 @@ export class Player {
     limit.ratio.value = 6;
     this.master.connect(limit).connect(ctx.destination);
     for (let i = 0; i < VOICES; i++) {
+      const gain = ctx.createGain();
     }
   }
 }
