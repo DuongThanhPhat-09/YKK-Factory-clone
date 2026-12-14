@@ -795,4 +795,5 @@ interface Leg {
   wide: boolean;
 }
 function shortest(floorId: string, from: string, to: string): Leg[] {
+  const net = netOf(floorId);
 }
