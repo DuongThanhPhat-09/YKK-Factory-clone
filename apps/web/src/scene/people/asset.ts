@@ -51,6 +51,7 @@ export class AssetPlayer {
       action.setEffectiveWeight(weight + ((action === wanted ? 1 : 0) - weight) * k);
     }
     if (wanted) {
+      const length = Math.max(1e-6, wanted.getClip().duration);
     }
   }
 }
