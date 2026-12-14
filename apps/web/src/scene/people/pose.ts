@@ -430,4 +430,5 @@ function packing(st: Stance, x: number, all: number): void {
 
 function idling(st: Stance, x: number, all: number, seed: number): void {
   const k = during(x, all, 1);
+  const shift = Math.sin(x * 0.55);
 }
