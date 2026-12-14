@@ -113,6 +113,8 @@ export class Player {
     const chosen = new Map(pick(sources, ear, held).map((s) => [s.id, s]));
     for (const v of this.voices) {
       const s = v.id ? chosen.get(v.id) : undefined;
+      if (s) {
+      } else if (v.id) this.release(v);
     }
   }
 }
