@@ -3,3 +3,4 @@
  * fictional, and so are their rounds; they stand for no real person, uniform or way of working.
  */
 import { buildingById } from './plant';
+import { distanceAt, lengthOf, type MotionBody, type MotionStep } from './motion';
