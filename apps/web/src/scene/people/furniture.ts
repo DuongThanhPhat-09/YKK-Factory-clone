@@ -54,3 +54,5 @@ function bench(b: Builder): void {
       );
   }
 }
+function pallets(b: Builder, x: number, z: number): void {
+}
