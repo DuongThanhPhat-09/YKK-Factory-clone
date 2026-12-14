@@ -4,4 +4,5 @@ import type { SoundId } from './synth';
 export interface Source {
   id: string;
   sound: SoundId;
+  x: number;
 }
