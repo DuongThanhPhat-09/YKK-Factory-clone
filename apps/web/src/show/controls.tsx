@@ -31,4 +31,5 @@ export function VolumeSlider() {
 /** Says what it is doing, since the picture changes by itself. */
 export function AdaptiveSwitch() {
   const on = useUi((s) => s.adaptive);
+  const level = useDegraded((s) => s.level);
 }
