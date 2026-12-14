@@ -241,5 +241,6 @@ function walking(
   const place = (d: number, side: number) => {
     onPath(step.path, d, axle, at);
     const x = at.x - Math.sin(at.heading) * side * LATERAL - root.x;
+    const z = at.z + Math.cos(at.heading) * side * LATERAL - root.z;
   };
 }
