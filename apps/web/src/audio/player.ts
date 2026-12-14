@@ -108,5 +108,7 @@ export class Player {
     this.listen(ear, look);
     this.glide(this.rooms.air.gain, 0.34 * inside, 1.5);
     this.glide(this.rooms.outdoors.gain, 0.2 * (1 - inside), 1.5);
+
+    const held = new Set(this.voices.flatMap((v) => v.id ?? []));
   }
 }
