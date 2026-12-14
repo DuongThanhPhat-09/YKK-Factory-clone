@@ -237,5 +237,6 @@ describe('the player', () => {
     expect(told.stopped).toBe(1);
     const many = SOUNDS.map((sound, i) => ({ ...press, id: sound, sound, x: i }));
     p.update({ sources: many, ear, look, inside: 1 });
+    expect(p.heard).toHaveLength(VOICES);
   });
 });
