@@ -327,5 +327,6 @@ export class Crew {
     }
     p.tasks++;
     if (task.do === 'PICK') p.box = null;
+    if (task.do === 'PLACE') p.box = task.spot;
   }
 }
