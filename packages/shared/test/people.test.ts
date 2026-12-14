@@ -74,4 +74,7 @@ describe('where they walk', () => {
       return to.spot === t.spot ? [] : [{ p, from: t.spot, to: to.spot }];
     }),
   );
+
+  it('from place to place without touching a machine, a rack or a wall', () => {
+  });
 });
