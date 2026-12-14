@@ -191,5 +191,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
             ],
   });
   s.loft([
+    body(1.475, -0.005, 0.052, 0.062, look.shirt, 1),
   ]);
 }
