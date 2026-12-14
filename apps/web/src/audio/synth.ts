@@ -226,5 +226,6 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     }
   }
   if (layer.swell) {
+    const [depth, times] = layer.swell;
   }
 }
