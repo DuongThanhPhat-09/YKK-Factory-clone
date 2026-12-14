@@ -197,5 +197,6 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
     if (!now) return;
     const { step, t } = now;
     const { activity, note } = activityAt(step, t);
+    const drives = step.kind === 'drive';
   });
 }
