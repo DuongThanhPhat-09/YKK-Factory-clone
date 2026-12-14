@@ -158,5 +158,6 @@ class Skin {
     set('position', d.position, 3);
     set('normal', d.normal, 3);
     set('color', d.color, 3);
+    set('aKind', d.aKind, 1);
   }
 }
