@@ -148,6 +148,7 @@ describe('how people are drawn', () => {
         const g = figureGeometry(lookOf(i), near);
         g.computeBoundingBox();
         const size = g.boundingBox!.getSize(new THREE.Vector3());
+        expect(size.y).toBeGreaterThan(1.6);
       });
     }
   });
