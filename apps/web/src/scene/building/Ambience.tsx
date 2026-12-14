@@ -89,3 +89,5 @@ const studMaterial = new THREE.MeshBasicMaterial({
   polygonOffset: true,
   polygonOffsetFactor: -3,
 });
+const within = (r: Rect, x: number, z: number, m: number) =>
+  x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m;
