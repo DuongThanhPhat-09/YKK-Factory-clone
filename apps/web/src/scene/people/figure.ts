@@ -65,5 +65,6 @@ class Skin {
 
   private vertex(p: readonly number[], n: readonly number[], ring: Ring): number {
     const d = this.data;
+    const i = d.aKind.length;
   }
 }
