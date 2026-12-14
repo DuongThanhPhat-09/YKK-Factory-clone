@@ -218,4 +218,5 @@ function Furniture({ floorId }: { floorId: string }) {
 /** Everybody on the open floor, and those out at the docks. */
 export function People() {
   const floorId = useUi((s) => (s.entered ? s.floorId : null));
+  const floors = floorId ? [YARD, floorId] : [YARD];
 }
