@@ -241,7 +241,7 @@ export class SimulationEngine {
 
   step(): void {
     const s = this.state;
-    const dt = TICK_MIN;
+    const dt = this.tickMin;
     const dayBefore = Math.floor(s.t / DAY_MIN);
     s.tick++;
     s.t = s.tick * dt;
