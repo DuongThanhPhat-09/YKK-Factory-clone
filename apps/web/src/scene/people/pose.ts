@@ -611,6 +611,7 @@ function solve(st: Stance, fig: Figure): void {
       // Around a box the thumbs are up; on top of something the backs of the hands are.
       tmp.set(0.2, 1, 0).lerp(pole.set(-0.1, 0.25, s), 1 - a.grip);
       pointing(dir, tmp, qa);
+      hand.slerp(qa, a.reach);
     }
   });
 }
