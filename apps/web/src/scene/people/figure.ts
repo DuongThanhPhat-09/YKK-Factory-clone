@@ -394,6 +394,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     const leg = (y: number, rx: number, rz: number, color: string, bones: Weights, dx = 0, dz = 0): Ring => ({
       at: [dx, y, zl + side * dz],
       r: [rx, rz],
+      color,
     });
   }
 }
