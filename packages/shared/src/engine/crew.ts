@@ -79,5 +79,6 @@ export const newCrew = (): CrewRt => ({
     while (def.round.slice(0, k + 1).filter((t) => t.do === 'PICK').length !== puts(def, k)) k = (k + 1) % n;
     const task = def.round[k]!;
     const { at, heading } = spotAt(def.floorId, task.spot);
+    const start = boxStart(def);
   }),
 });
