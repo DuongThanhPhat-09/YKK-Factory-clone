@@ -105,6 +105,7 @@ class Skin {
       const [rx, rz] = rings[i]!.r;
       const [u, w] = [Math.cos(a) / Math.max(1e-3, rx), Math.sin(a) / Math.max(1e-3, rz)];
       const len = Math.hypot(u, w) || 1;
+      const k = slope(i);
     };
   }
 }
