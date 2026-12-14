@@ -172,5 +172,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
     },
   },
   door: {
+    seconds: 4,
   },
 };
