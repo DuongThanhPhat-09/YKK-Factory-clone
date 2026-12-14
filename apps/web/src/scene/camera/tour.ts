@@ -111,3 +111,10 @@ function place(k: Key, aspect: number): View {
   const far = k.look.map((v, i) => v + (k.eye[i]! - v) * f);
   return [far[0]!, far[1]!, far[2]!, ...k.look];
 }
+
+/**
+ * Slopes of a curve through the moments that never swings beyond them (Fritsch and Carlson): the camera can only be
+ * between two places that are known to be free.
+ */
+function slopesOf(at: number[], views: View[]): View[] {
+}
