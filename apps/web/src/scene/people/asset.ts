@@ -52,6 +52,7 @@ export class AssetPlayer {
     }
     if (wanted) {
       const length = Math.max(1e-6, wanted.getClip().duration);
+      wanted.time = walks ? ((walked / this.asset.stride) * length) % length : seconds % length;
     }
   }
 }
