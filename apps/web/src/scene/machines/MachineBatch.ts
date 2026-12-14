@@ -113,7 +113,7 @@ export function poseMotion(
 
 /** Machine cycles drawn so far: they count on across jobs, so nothing jumps when one job follows another. */
 export const machineCycles = (d: Pick<Drive, 'jobs' | 'work'>, model: Pick<MachineModel, 'cycles'>): number =>
-  (d.jobs + d.work) * (model.cycles ?? 1);
+  (d.jobs + d.work) * (model.cycles ? model.cycles * tempo() : 1);
 
 /** Share of the present step that stepped material has moved. It moves while the tools are clear. */
 export const stepOf = (cycle: number, feed: readonly [number, number] = [PRESS.feed, 1]): number =>
