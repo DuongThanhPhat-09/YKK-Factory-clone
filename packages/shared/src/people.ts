@@ -124,6 +124,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
     crossings: [cross(0.6, -9.3, -3.9)],
     spots: {
       creel: { at: [-19.5, -11.35], face: 's' },
+      loom1: { at: [-7.85, -12.2], face: 'w' },
     },
   },
 };
