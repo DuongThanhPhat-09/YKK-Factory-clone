@@ -48,4 +48,5 @@ export interface Walks {
   narrow?: Point2[][];
   /** Where walkways cross the lanes of vehicles. Nobody stops there. */
   crossings: Rect[];
+  spots: Record<string, Spot2>;
 }
