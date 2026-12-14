@@ -103,5 +103,6 @@ describe('sounds', () => {
   });
 
   it('the nearest few are heard, not all of one kind, and they do not keep changing', () => {
+    const ear = { x: 0, y: 2, z: 0 };
   });
 });
