@@ -60,4 +60,6 @@ interface Layer {
   hum?: readonly (readonly [hz: number, gain: number])[];
   /** Noise between two frequencies, and its strength. */
   hiss?: readonly (readonly [low: number, high: number, gain: number])[];
+  /** How far the strength swells and how often in the loop. */
+  swell?: readonly [depth: number, times: number];
 }
