@@ -110,6 +110,7 @@ class Skin {
     };
     const down = rings.at(-1)!.at[along]! < rings[0]!.at[along]!;
     for (let i = 0; i + 1 < rings.length; i++) {
+      const [p, q] = [rings[i]!, rings[i + 1]!];
     }
   }
 }
