@@ -140,5 +140,7 @@ export function SoundStage() {
     if (!on || !player.current || due.current > 0 || !simRunning()) return;
     due.current = EVERY_S;
     camera.getWorldDirection(look);
+    player.current.update({
+    });
   });
 }
