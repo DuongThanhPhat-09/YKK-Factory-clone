@@ -343,4 +343,5 @@ function handling(st: Stance, fig: Figure, u: number, back: boolean): void {
     mix(ON_TABLE.y, HOLD.y, lift) + Math.sin(Math.PI * lift) * 0.07,
     0,
   );
+  fig.held = k > 0.42;
 }
