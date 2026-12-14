@@ -99,6 +99,7 @@ function walker(c: Ground): void {
     c.beginPath();
     c.moveTo(line[0], line[1]);
     c.lineTo(line[2], line[3]);
+    c.stroke();
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
