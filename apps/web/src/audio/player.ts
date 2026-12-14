@@ -3,3 +3,5 @@ import { type SoundId, synth } from './synth';
 
 /** Seconds over which a sound comes and goes. */
 const FADE = 0.5;
+/** After this long in silence the sound card is let go. */
+const REST_MS = 1500;
