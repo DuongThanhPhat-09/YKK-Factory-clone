@@ -55,6 +55,7 @@ function solids(open: string | null): Box[] {
     out.push(box(`${floor.id} floor`, bx, bz, hw, hd, 0, y));
     for (const s of [-1, 1]) {
       out.push(box(`${floor.id} wall x`, bx + s * hw, bz, 0.8, hd, 0, y + WALL));
+      out.push(box(`${floor.id} wall z`, bx, bz + s * hd, hw, 0.8, 0, y + WALL));
     }
   }
 }
