@@ -94,6 +94,7 @@ export default function Scene({ active }: { active: boolean }) {
         <Lighting />
         <CameraRig />
         <TourCamera />
+        <AdaptiveQuality />
         <RendererProbe />
         <ContextGuard onRestored={restart} />
         <Suspense fallback={null}>
