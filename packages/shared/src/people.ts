@@ -387,6 +387,7 @@ export const PEOPLE: readonly PersonDef[] = (
         put('recvU'),
         idle('recv'),
         pick('recvU'),
+        put('recvT'),
       ],
     ],
   ] as const
