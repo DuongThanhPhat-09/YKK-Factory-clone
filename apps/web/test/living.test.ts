@@ -137,6 +137,7 @@ function fakeAudio() {
       connect: (to: unknown) => to,
       disconnect: () => undefined,
       gain: param(),
+      positionX: param(),
     };
   };
 }
