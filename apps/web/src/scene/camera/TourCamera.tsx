@@ -31,5 +31,6 @@ export function TourCamera() {
   const on = state !== 'off';
 
   useEffect(() => {
+    if (!controls || !on) return;
   }, [controls, on]);
 }
