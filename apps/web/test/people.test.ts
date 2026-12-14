@@ -137,5 +137,6 @@ describe('how people move', () => {
         figureAt(s, s.t1 - 1e-6, i, f);
         expect(f.held).toBe(s.do === 'PICK');
       }
+    expect(picked).toBeGreaterThan(10);
   });
 });
