@@ -636,6 +636,7 @@ export function crossingKerbs(
   ];
   return lines.flatMap(({ path, half }) =>
     path.slice(1).flatMap((b, i) => {
+      const a = path[i]!;
     }),
   );
 }
