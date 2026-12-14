@@ -77,3 +77,7 @@ export function Fans({
     />
   );
 }
+
+// ------------------------------------------------------------------ crossings
+
+const QUIET = new THREE.Color('#3a4652');
