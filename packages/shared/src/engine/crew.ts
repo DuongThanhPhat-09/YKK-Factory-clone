@@ -27,3 +27,16 @@ import {
 } from '../index';
 import type { Fleet } from './fleet';
 import type { CrewRt, FlowRt, PersonRt } from './state';
+import {
+  along,
+  EVER,
+  type Knot,
+  lengthOf,
+  newSpot,
+  type Pose,
+  schedule,
+  type Slot,
+  thin,
+  timesAt,
+  Timetable,
+} from './traffic';
