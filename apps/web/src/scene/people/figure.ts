@@ -91,6 +91,9 @@ class Skin {
     const point = (ring: Ring, a: number): number[] => {
       const [c, s] = [Math.cos(a), Math.sin(a)];
       const [x, y, z] = ring.at;
+      return lying
+        ? [x, Math.max(floor, y + c * ring.r[0]), z + s * ring.r[1]]
+        : [x + c * ring.r[0], y, z + s * ring.r[1]];
     };
   }
 }
