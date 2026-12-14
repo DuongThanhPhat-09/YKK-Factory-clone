@@ -15,3 +15,4 @@ export interface Look {
   vest: string;
   helmet: string;
 }
+const SKIN = ['#c98f67', '#b87c55', '#d8a57f', '#a96f4b'];
