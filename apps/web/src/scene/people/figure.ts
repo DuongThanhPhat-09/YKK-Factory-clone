@@ -235,4 +235,9 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     bones: [['head', 1]],
     material,
   });
+  s.loft(
+    [
+    ],
+    { caps: false },
+  );
 }
