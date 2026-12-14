@@ -777,4 +777,5 @@ function netOf(floorId: string): Net {
     link(net.spot[f.id]!, node(f.foot), false);
   }
   nets.set(floorId, net);
+  return net;
 }
