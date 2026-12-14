@@ -172,5 +172,6 @@ describe('figures from a file', () => {
       new THREE.VectorKeyframeTrack('.position', [0, seconds], [0, 0, 0, name === 'walk' ? 1 : 0, 1, 0]),
     ]);
   const asset = {
+    url: 'worker.glb',
   };
 });
