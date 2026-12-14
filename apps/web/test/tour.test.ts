@@ -145,6 +145,8 @@ describe('the tour', () => {
         .map(([x, y, z]) => [x - b.position[0], y - floorY(b.id, id), z - b.position[1]] as const)
         .filter(([, y]) => y < 8);
       expect(eyes.length).toBeGreaterThan(20);
+      for (const part of floorProps(floor, b.width, b.depth)) {
+      }
     }
   });
 });
