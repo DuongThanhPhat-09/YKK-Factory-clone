@@ -224,5 +224,7 @@ export class Crew {
     if (last.t1 < this.flow.clock) last.t1 = this.flow.clock;
     const start = last.t1;
     const min = task.min * (0.8 + 0.4 * chance(i, p.tasks));
+    const stay = (t0: number, minutes: number): PersonStep => ({
+    });
   }
 }
