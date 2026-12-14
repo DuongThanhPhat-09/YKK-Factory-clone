@@ -17,3 +17,7 @@ export type SoundId =
   | 'crane'
   | 'door'
   | 'truck';
+
+/** What a machine of each kind sounds like. */
+export const SOUND_OF: Record<MachineType, SoundId> = {
+};
