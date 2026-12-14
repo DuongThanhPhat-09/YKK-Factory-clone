@@ -278,4 +278,5 @@ function walking(
     }
   });
   const phase = (2 * Math.PI * s) / g.stride;
+  const left = -Math.sin(phase);
 }
