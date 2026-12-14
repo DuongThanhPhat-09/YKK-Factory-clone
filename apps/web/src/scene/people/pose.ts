@@ -425,4 +425,5 @@ function packing(st: Stance, x: number, all: number): void {
   reachFor(st.arms[1], h[4]!, h[5]!, h[6]!, k, 0.35);
   st.lean = 0.16 * k;
   st.headPitch = 0.34 * k;
+  st.twist = (h[4]! - h[1]!) * -0.4 * k;
 }
