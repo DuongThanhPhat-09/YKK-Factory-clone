@@ -22,4 +22,5 @@ export type SoundId =
 export const SOUND_OF: Record<MachineType, SoundId> = {
   materialPrep: 'motor',
   formingPress: 'press',
+  surfaceLine: 'pump',
 };
