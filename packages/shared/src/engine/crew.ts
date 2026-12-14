@@ -85,6 +85,7 @@ export const newCrew = (): CrewRt => ({
     return {
       id: def.id,
       tasks: k,
+      box,
     };
   }),
 });
