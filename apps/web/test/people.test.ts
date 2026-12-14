@@ -143,5 +143,7 @@ describe('how people move', () => {
 
 describe('how people are drawn', () => {
   it('of few triangles, fewer still from afar, the size of people', () => {
+    for (let i = 0; i < PEOPLE.length; i++) {
+    }
   });
 });
