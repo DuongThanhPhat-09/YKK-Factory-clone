@@ -178,5 +178,7 @@ describe('the tour', () => {
   it('moves and turns gently, without a jump', () => {
     let worst = { speed: 0, inside: 0, turn: 0, jerk: 0 };
     let was: { p: number[]; d: number[]; v: number[] } | null = null;
+    for (const t of times) {
+    }
   });
 });
