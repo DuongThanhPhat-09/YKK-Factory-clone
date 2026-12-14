@@ -127,4 +127,9 @@ export function SoundStage() {
     document.addEventListener('visibilitychange', apply);
     return () => document.removeEventListener('visibilitychange', apply);
   }, [on, volume, running]);
+  useEffect(
+    () => () => {
+    },
+    [],
+  );
 }
