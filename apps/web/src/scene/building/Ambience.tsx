@@ -82,3 +82,4 @@ export function Fans({
 
 const QUIET = new THREE.Color('#3a4652');
 const CALM = new THREE.Color('#e8eef4');
+const ALERT = new THREE.Color('#ffae1f');
