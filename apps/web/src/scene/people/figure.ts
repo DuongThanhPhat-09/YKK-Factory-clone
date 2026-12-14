@@ -404,6 +404,15 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       [of('shin'), k],
     ];
     s.loft([
+      leg(
+        pelvis + 0.02,
+        0.1,
+        0.076,
+        look.trousers,
+        [
+        ],
+        -0.006,
+      ),
     ]);
   }
 }
