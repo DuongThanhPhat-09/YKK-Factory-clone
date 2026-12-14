@@ -92,4 +92,5 @@ export interface TourPath {
   at: number[];
   views: View[];
   slopes: View[];
+  stops: number[];
 }
