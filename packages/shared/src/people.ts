@@ -229,6 +229,7 @@ export const WALKS: Readonly<Record<string, Walks>> = {
       tableF: { at: [18.15, 2.9], face: 'w', has: 'table' },
       wait: { at: [18.3, -9], face: 'w' },
       mel1: { at: [-27.55, -1.5], face: 'e' },
+      mel2: { at: [-27.55, 4.2], face: 'e' },
     },
   },
 };
