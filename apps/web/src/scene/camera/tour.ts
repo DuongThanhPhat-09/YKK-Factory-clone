@@ -171,4 +171,5 @@ export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0])
 export function tourStop(p: TourPath, t: number): number {
   const i = spanAt(p, t);
   const [from, to] = [p.at[i]!, p.at[i + 1]!];
+  const opens = p.opens.some((o) => o.t === to);
 }
