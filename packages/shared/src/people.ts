@@ -331,4 +331,5 @@ export interface Task {
 }
 export interface PersonDef {
   id: string;
+  departmentId: string;
 }
