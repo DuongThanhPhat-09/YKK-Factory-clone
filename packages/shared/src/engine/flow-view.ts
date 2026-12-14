@@ -475,7 +475,7 @@ export function flowLive(e: SimulationEngine): FlowLive {
     transports: transportsLive(e),
     vehicles: e.flow.fleet.live(),
     samples: e.flow.fleet.sampleCount,
-    sampleMin: TICK_MIN / SUBSTEPS,
+    sampleMin: e.tickMin / SUBSTEPS,
     window: e.flow.fleet.window,
     lifts: f.lifts.map((l) => ({
       buildingId: l.buildingId,
