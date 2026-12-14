@@ -61,6 +61,7 @@ The version that runs in the browser is made to be looked at. These are choices 
 
 - How full the stores are: 50 to 70 % in Factory 1, 55 to 75 % in Factory 2 and 60 to 80 % in Factory 3. They are not inventory levels of YKK or anybody else.
 - That every stage keeps step with the others at about 235 zippers a minute, and speeds up or slows down by itself when the stock it fills is low or high.
+- The fourteen workers: their number, their work, their rounds, how long they take and how they look. They are made up, known by a number only, and stand for nobody. Their clothes are plain work clothes, not the uniform of any company. Nobody is tracked: they are drawn figures that follow a timetable.
 - That no machine breaks down, wears or is serviced, and that nobody places orders.
 - Road trucks: the way they drive, four pallets each, 9 minutes to arrive, 6 to load or unload, 8 to leave, the tail lift, and the roller beds the pallets stand on. Unloading is done without a person or a pallet jack in sight.
 
