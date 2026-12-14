@@ -234,5 +234,8 @@ export class Crew {
       spot: last.spot,
       ...box,
     });
+    if (task.spot === last.spot) {
+    } else {
+    }
   }
 }
