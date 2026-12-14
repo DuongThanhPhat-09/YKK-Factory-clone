@@ -3,3 +3,4 @@ import { type Activity, type LiveState, PEOPLE, type PersonStep, personStepAt, P
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { AssetPlayer } from '../src/scene/people/asset';
+import { figureGeometry, lookOf, newSkeleton } from '../src/scene/people/figure';
