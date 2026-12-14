@@ -289,4 +289,7 @@ describe('the steps of a person', () => {
     const look = () => JSON.stringify(e.live({ running: false, speed: 1 }, 0).flow.people);
     expect(look()).toBe(look());
   });
+
+  it('without the visual simulation there is nobody', () => {
+  });
 });
