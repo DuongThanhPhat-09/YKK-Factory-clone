@@ -541,4 +541,6 @@ export interface Store {
 const stores = (z: number, list: readonly (readonly [Store['kind'], number])[]): Store[] =>
   list.map(([kind, x]) => ({ kind, x, z }));
 export const STORES: Readonly<Record<string, readonly Store[]>> = {
+  'F1-1': stores(-17.7, [
+  ]),
 };
