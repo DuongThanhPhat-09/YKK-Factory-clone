@@ -2,7 +2,10 @@ import type { LiveState, ServerMessage } from '@twin/shared';
 import { SimulationEngine } from '@twin/shared/engine/engine';
 import { CALM_TICK_MIN } from '@twin/shared/engine/state';
 
-/** Real time between two messages. At 1x, one step of a quarter of a simulated minute runs in that time. */
+/**
+ * Real time between two messages. At 1x, one step runs in that time: the whole factory, from the machines to the doors,
+ * follows this one clock at 3.75 times real time (see CALM_TICK_MIN). Nothing is slowed down on its own.
+ */
 export const LOOP_MS = 500;
 export const SPEEDS = [1, 2, 5] as const;
 /** Simulated minutes before anybody looks, so that vehicles are on their way and machines at work from the start. */
