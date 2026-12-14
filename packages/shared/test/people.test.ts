@@ -116,6 +116,7 @@ describe('where they walk', () => {
           expect(a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1).toBe(false);
         }),
       );
+      if (w.crossings.length > 0) expect(stripes.length).toBeGreaterThan(0);
     }
   });
 });
