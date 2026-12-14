@@ -299,4 +299,6 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
   const all = wrapAngle(step.to - step.heading);
   const u = clamp((t - step.t0) / Math.max(1e-6, step.t1 - step.t0));
   const n = Math.max(1, Math.ceil(Math.abs(all) / 0.9));
+  // The foot on the side it turns to goes first.
+  const first = all > 0 ? 1 : 0;
 }
