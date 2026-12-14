@@ -425,6 +425,8 @@ export const PEOPLE: readonly PersonDef[] = (
         inspect('dye2e'),
       ],
     ],
+    [
+    ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
 }));
