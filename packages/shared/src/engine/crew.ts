@@ -128,4 +128,5 @@ function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [nu
   };
   out = [at(0)];
   const fine = 0.05;
+  let last = out[0]!;
 }
