@@ -194,4 +194,5 @@ describe('the player', () => {
   afterEach(() => void vi.useRealTimers());
   const ear = { x: 0, y: 2, z: 0 };
   const look = { x: 0, y: 0, z: -1 };
+  const press: Source = { id: 'P', sound: 'press', x: 4, y: 1, z: 0, gain: 0.8 };
 });
