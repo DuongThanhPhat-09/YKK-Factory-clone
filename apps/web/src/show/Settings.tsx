@@ -85,6 +85,7 @@ export default function Settings() {
             <Button
               onClick={() => {
                 useUi.getState().setModule('twin');
+                useTour.getState().start();
               }}
             >
               Start tour
