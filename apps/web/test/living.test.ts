@@ -56,5 +56,6 @@ describe('graphics that adjust themselves', () => {
     const a = new Adaptive();
     draw(a, 60, 30);
     expect(a.level).toBe(0);
+    draw(a, 30, 12);
   });
 });
