@@ -198,5 +198,6 @@ describe('the player', () => {
 
   it('follows the volume, and is silent and at rest while paused', () => {
     const { ctx, told, master } = fakeAudio();
+    const p = new Player(() => ctx);
   });
 });
