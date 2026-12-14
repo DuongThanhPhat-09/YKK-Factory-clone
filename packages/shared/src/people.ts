@@ -690,4 +690,8 @@ export function walkAreas(floorId: string): Obstacle[] {
   const w = WALKS[floorId];
   if (!w) return [];
   const out: Obstacle[] = [];
+  for (const { path, h } of [
+  ])
+    for (let i = 1; i < path.length; i++) {
+    }
 }
