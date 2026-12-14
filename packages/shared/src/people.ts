@@ -348,6 +348,7 @@ const rest = (spot: string, min = 1.5): Task => ({ spot, do: 'REST', min });
 export const PEOPLE: readonly PersonDef[] = (
   [
     [
+      'SLD',
     ],
   ] as const
 ).map(([departmentId, floorId, round], i) => ({
