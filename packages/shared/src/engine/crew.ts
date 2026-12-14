@@ -260,6 +260,7 @@ export class Crew {
         // Nobody stops on a crossing.
         return { areas: [this.around(marks[k - 1], m, next)], next: minutes, pass: m.crossing };
       });
+      const table = this.fleet.timetable;
     }
   }
 }
