@@ -126,4 +126,5 @@ function watch(hours: number, calm: boolean) {
   const e = SimulationEngine.create(undefined, true);
   e.runFor(90);
   e.drainEvents();
+  if (calm) e.tickMin = CALM_TICK_MIN;
 }
