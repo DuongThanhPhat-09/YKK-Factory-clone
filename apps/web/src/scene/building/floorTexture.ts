@@ -96,6 +96,7 @@ function walker(c: Ground): void {
     [0, -0.48, 0.36, -0.08],
     [0, -0.48, -0.32, -0.1],
   ] as const) {
+    c.beginPath();
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
