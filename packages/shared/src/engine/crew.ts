@@ -319,6 +319,8 @@ export class Crew {
         this.hold(p);
         return;
       }
+      if (kerbs.length > 0) {
+      }
     }
   }
 }
