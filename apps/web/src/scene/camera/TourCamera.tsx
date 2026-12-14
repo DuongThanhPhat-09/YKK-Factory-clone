@@ -40,6 +40,7 @@ export function TourCamera() {
     });
     return () => {
       controls.removeEventListener('controlstart', end);
+      controls.removeEventListener('control', end);
     };
   }, [controls, on]);
 }
