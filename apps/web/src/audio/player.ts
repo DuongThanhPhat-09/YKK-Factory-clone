@@ -71,6 +71,7 @@ export class Player {
   private loop(id: SoundId, pace: number): AudioBufferSourceNode {
     let buffer = this.buffers.get(id);
     if (!buffer) {
+      const samples = synth(id, RATE);
     }
   }
 }
