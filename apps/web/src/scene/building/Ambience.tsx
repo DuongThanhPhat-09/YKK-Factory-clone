@@ -102,6 +102,7 @@ export function CrossingLights({ floorId }: { floorId: string }) {
   useEffect(() => {
     kerbs.forEach((k, i) => {
       o.position.set(k.x, 0.014, k.z);
+      o.rotation.set(0, 0, 0);
     });
   }, [kerbs]);
 }
