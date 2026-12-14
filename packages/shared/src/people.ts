@@ -710,6 +710,7 @@ export function walkAreas(floorId: string): Obstacle[] {
         parts = parts.flatMap((p) => {
           if (c.x0 >= p.x1 || c.x1 <= p.x0 || c.z0 >= p.z1 || c.z1 <= p.z0) return [p];
           return [
+            { ...p, [hi]: c[lo] },
           ].filter((q) => q[hi] - q[lo] > 0.2);
         });
     }
