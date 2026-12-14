@@ -146,4 +146,5 @@ interface Foot {
   /** Ball of the foot on the floor, or above it, in the space of the figure. */
   x: number;
   y: number;
+  z: number;
 }
