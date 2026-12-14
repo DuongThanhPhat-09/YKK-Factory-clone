@@ -11,6 +11,8 @@ const inUse = new Set<object>();
 export function useRelease<T extends object>(owner: T, free: (owner: T) => void): void {
   useEffect(() => {
     inUse.add(owner);
+    return () => {
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `free` only touches its argument
   }, [owner]);
 }
