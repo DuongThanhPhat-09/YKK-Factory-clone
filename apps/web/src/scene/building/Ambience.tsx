@@ -68,4 +68,12 @@ export function Fans({
     mesh.instanceMatrix.needsUpdate = true;
   });
   if (at.length === 0) return null;
+  return (
+    <instancedMesh
+      ref={ref}
+      args={[geometry, MATERIALS.solid, at.length]}
+      frustumCulled={false}
+      raycast={noRaycast}
+    />
+  );
 }
