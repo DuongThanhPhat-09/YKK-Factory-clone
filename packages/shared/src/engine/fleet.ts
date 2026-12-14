@@ -1696,6 +1696,8 @@ export class Fleet {
     if (list.length < met.size || list.length > WAY_FOR) return false;
     const was = list.map((v) => v.steps);
     this.floor.set(i, slots);
+    const made = list.every((v) => {
+    });
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
