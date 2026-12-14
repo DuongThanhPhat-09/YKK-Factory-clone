@@ -803,5 +803,6 @@ function shortest(floorId: string, from: string, to: string): Leg[] {
   const open = new Set(net.nodes.keys());
   dist[a] = 0;
   while (open.size > 0) {
+    let i = -1;
   }
 }
