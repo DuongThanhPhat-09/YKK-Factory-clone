@@ -119,4 +119,5 @@ const known = new WeakMap<readonly unknown[], Mark[]>();
 function marksOf(path: ReturnType<typeof walkRoute>, def: PersonDef, origin: [number, number]): Mark[] {
   let out = known.get(path);
   if (out) return out;
+  const spot = newSpot();
 }
