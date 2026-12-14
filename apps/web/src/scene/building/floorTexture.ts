@@ -128,6 +128,7 @@ function paintLight(
   for (const [x0, y0, x1, y1] of [
     [0, 0, 0, 1],
     [0, 1, 0, 0],
+    [0, 0, 1, 0],
   ] as const) {
   }
 }
