@@ -143,4 +143,5 @@ const blobMaterial = new THREE.ShaderMaterial({
   transparent: true,
   depthWrite: false,
   polygonOffset: true,
+  polygonOffsetFactor: -2,
 });
