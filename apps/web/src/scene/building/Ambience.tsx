@@ -44,4 +44,5 @@ export function Fans({
   flat?: boolean;
 }) {
   const ref = useRef<THREE.InstancedMesh>(null);
+  const angle = useRef(0);
 }
