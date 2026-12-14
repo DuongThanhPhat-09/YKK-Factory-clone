@@ -718,5 +718,6 @@ export function walkAreas(floorId: string): Obstacle[] {
     }
   for (const s of Object.values(w.spots))
     out.push({
+      name: 'Walkway',
     });
 }
