@@ -4,3 +4,4 @@ import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { AssetPlayer } from '../src/scene/people/asset';
 import { figureGeometry, lookOf, newSkeleton } from '../src/scene/people/figure';
+import { BODY, BONES, figureAt, newFigure, restOf, SECONDS } from '../src/scene/people/pose';
