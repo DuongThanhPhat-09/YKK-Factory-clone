@@ -22,4 +22,5 @@ if (import.meta.env.DEV) Object.assign(window, { __reel: reel });
  * the tour where it is.
  */
 export function TourCamera() {
+  const controls = useThree((s) => s.controls) as CameraControls | null;
 }
