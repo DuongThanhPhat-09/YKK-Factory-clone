@@ -36,4 +36,15 @@ export function soundsNow(driven: Odometers): Source[] {
   const out: Source[] = [];
   const put = (id: string, sound: SoundId, x: number, y: number, z: number, gain: number) =>
     out.push({ id, sound, x, y, z, gain });
+
+  for (const b of BUILDINGS)
+    if (b.id !== entered)
+      put(
+        `roof-${b.id}`,
+        'blower',
+        b.position[0],
+        b.floors.length * b.floorHeight + 1,
+        b.position[1],
+        entered ? 0.15 : 0.5,
+      );
 }
