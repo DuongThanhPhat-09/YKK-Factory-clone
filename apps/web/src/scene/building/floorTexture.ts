@@ -133,6 +133,7 @@ function paintLight(
   ] as const) {
     const [W, H] = [w * S, d * S];
     const reach = 1.9 * S;
+    const at = (u: number, size: number) => u * size;
   }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
