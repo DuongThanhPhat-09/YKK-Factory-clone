@@ -16,3 +16,4 @@ import { memo, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { clone as cloneRigged } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useUi } from '../../store/ui';
+import { withLod } from '../kit';
