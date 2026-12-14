@@ -26,4 +26,5 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   rotaryAssembly: 'motor',
   inspection: 'conveyor',
   sorter: 'conveyor',
+  yarnCreel: 'motor',
 };
