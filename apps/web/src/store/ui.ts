@@ -187,6 +187,8 @@ export const useUi = create<UiStore>((set) => {
       }),
     showFloor: (floorId) => {
       const id = floorId ? (floorId.slice(0, 2) as BuildingId) : null;
+      set({
+      });
     },
     leave: () =>
       set((s) => ({
