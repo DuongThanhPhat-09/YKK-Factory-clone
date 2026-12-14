@@ -62,5 +62,7 @@ describe('how people move', () => {
     let worst = 0;
     let where = '';
     const changes = new Set<string>();
+    for (const [i, steps] of rounds) {
+    }
   });
 });
