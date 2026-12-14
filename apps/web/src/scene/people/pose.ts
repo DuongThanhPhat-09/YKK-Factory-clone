@@ -130,5 +130,6 @@ export const newFigure = (): Figure => ({
   box: new THREE.Vector3(),
   boxTilt: 0,
   feet: [
+    { x: 0, y: 0, z: 0, down: true },
   ],
 });
