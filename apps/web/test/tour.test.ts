@@ -12,3 +12,4 @@ import {
   tourStop,
   tourView,
 } from '../src/scene/camera/tour';
+import { floorY, viewFor } from '../src/scene/camera/views';
