@@ -82,5 +82,6 @@ export class Player {
     node.playbackRate.value = pace;
     // Two machines alike do not run in step.
     node.start(0, (this.ctx.currentTime * 1.7) % buffer.duration);
+    return node;
   }
 }
