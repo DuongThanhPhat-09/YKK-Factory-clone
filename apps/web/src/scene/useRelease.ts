@@ -14,6 +14,7 @@ export function useRelease<T extends object>(owner: T, free: (owner: T) => void)
     return () => {
       inUse.delete(owner);
       queueMicrotask(() => {
+        if (!inUse.has(owner)) free(owner);
       });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `free` only touches its argument
