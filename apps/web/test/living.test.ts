@@ -201,5 +201,6 @@ describe('the player', () => {
     const p = new Player(() => ctx);
     expect(master()).toBe(0);
     p.set(0.5, true);
+    const half = master();
   });
 });
