@@ -219,4 +219,5 @@ export function footAt(g: Gait, f: 0 | 1, s: number): { from: number; to: number
   if (at(i) >= g.len) return { from: g.len, to: g.len, u: 0 };
   const lift = Math.max(0, i * half + STANCE * g.stride);
   const land = Math.min(g.len, next * half - STANCE * g.stride);
+  return { from: at(i), to: at(next), u: land > lift ? clamp((s - lift) / (land - lift)) : 0 };
 }
