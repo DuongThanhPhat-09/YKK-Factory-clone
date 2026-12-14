@@ -126,6 +126,7 @@ function paintLight(
       c.fillRect(x - R, y - R, 2 * R, 2 * R);
     }
   for (const [x0, y0, x1, y1] of [
+    [0, 0, 0, 1],
   ] as const) {
   }
 }
