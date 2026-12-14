@@ -522,4 +522,5 @@ export const PEOPLE: readonly PersonDef[] = (
 ).map(([departmentId, floorId, round], i) => ({
   id: `W-${String(i + 1).padStart(2, '0')}`,
   departmentId,
+  floorId,
 }));
