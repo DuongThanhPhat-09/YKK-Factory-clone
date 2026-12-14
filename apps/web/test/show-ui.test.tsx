@@ -257,5 +257,6 @@ describe('the visual simulation in the browser', () => {
     click(host.querySelector('[role="switch"]')!);
     expect(on()).toBe(true);
     expect(volume().disabled).toBe(false);
+    act(() => useAudio.getState().setOn(false));
   });
 });
