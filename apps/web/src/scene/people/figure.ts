@@ -60,4 +60,6 @@ class Skin {
   };
   private readonly index: number[] = [];
   private readonly tint = new THREE.Color();
+
+  constructor(private readonly segments: number) {}
 }
