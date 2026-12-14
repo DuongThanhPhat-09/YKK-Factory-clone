@@ -312,5 +312,6 @@ function turning(st: Stance, step: Extract<PersonStep, { kind: 'turn' }>, t: num
     foot.z = Math.cos(yaw) * side * LATERAL;
     foot.yaw += yaw;
     const up = j >= 0 && j < n && go > 0 && go < 1;
+    foot.y = up ? Math.sin(Math.PI * go) * 0.045 * Math.min(1, 0.3 + Math.abs(all)) : 0;
   });
 }
