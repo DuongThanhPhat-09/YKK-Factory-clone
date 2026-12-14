@@ -34,6 +34,8 @@ export default function Settings() {
               onPick={setQuality}
             />
           </Row>
+          <Row label="Adjust when slow">
+          </Row>
           <Row label="Lighting">
             <Segments
               label="Lighting"
