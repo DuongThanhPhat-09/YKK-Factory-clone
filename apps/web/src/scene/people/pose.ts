@@ -124,4 +124,5 @@ export const newFigure = (): Figure => ({
   y: 0,
   z: 0,
   heading: 0,
+  position: BONES.map(() => new THREE.Vector3()),
 });
