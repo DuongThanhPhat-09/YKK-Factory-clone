@@ -308,6 +308,7 @@ function GoodsCard({ id }: { id: string }) {
 export function Cards() {
   const { batchId, machineId, departmentId, building, doorId, personId, entered } = useUi();
   if (doorId) return <DoorCard id={doorId} />;
+  if (personId) return <PersonCard key={personId} id={personId} />;
   if (batchId) return <GoodsCard key={batchId} id={batchId} />;
   if (machineId) return <MachineCard id={machineId} />;
   if (building && (departmentId || !entered))
