@@ -250,5 +250,6 @@ describe('tour controls', () => {
     s().pause();
     expect(s().state).toBe('paused');
     s().resume();
+    expect(s().state).toBe('running');
   });
 });
