@@ -507,4 +507,7 @@ function limb(
   fu.normalize()
     .multiplyScalar(bent)
     .addScaledVector(front, 1 - bent);
+  fv.normalize()
+    .multiplyScalar(bent)
+    .addScaledVector(front, 1 - bent);
 }
