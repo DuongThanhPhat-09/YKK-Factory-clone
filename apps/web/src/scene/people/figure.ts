@@ -415,6 +415,15 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         ],
         -0.006,
       ),
+      leg(
+        pelvis - 0.06,
+        0.097,
+        0.082,
+        look.trousers,
+        [
+        ],
+        -0.003,
+      ),
     ]);
   }
 }
