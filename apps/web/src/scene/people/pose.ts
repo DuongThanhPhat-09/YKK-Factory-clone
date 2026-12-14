@@ -41,3 +41,7 @@ export const BONES = [
 ] as const;
 export type BoneName = (typeof BONES)[number];
 const B = Object.fromEntries(BONES.map((n, i) => [n, i])) as Record<BoneName, number>;
+
+/** Where the joints are when standing upright with the arms down. */
+export const BODY = {
+} as const;
