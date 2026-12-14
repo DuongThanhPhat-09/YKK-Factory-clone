@@ -115,6 +115,7 @@ class Skin {
       const like = (ring: Ring): Ring => ({ ...ring, color: p.color, material: p.material });
       const first = this.data.aKind.length;
       for (let k = 0; k <= n; k++) {
+        const a = a0 + ((a1 - a0) * k) / n;
       }
     }
   }
