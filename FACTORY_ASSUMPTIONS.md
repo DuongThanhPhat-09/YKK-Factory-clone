@@ -64,6 +64,7 @@ The version that runs in the browser is made to be looked at. These are choices 
 - The fourteen workers: their number, their work, their rounds, how long they take and how they look. They are made up, known by a number only, and stand for nobody. Their clothes are plain work clothes, not the uniform of any company. Nobody is tracked: they are drawn figures that follow a timetable.
 - The walkways, crossings, flashing floor lights, tables, benches, shelves and fans, and the rule that people wait at the kerb until vehicles make way. They are not a safety concept.
 - The pace. At 1x the simulation runs 3.75 times as fast as real time, so that vehicles and people move at a believable speed on screen. Jobs, trips and breaks are therefore much shorter than in any factory.
+- The sounds, which are calculated and were recorded nowhere.
 - That no machine breaks down, wears or is serviced, and that nobody places orders.
 - Road trucks: the way they drive, four pallets each, 9 minutes to arrive, 6 to load or unload, 8 to leave, the tail lift, and the roller beds the pallets stand on. Unloading is done without a person or a pallet jack in sight.
 
