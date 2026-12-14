@@ -682,4 +682,5 @@ export function crossingStripes(floorId: string): Rect[] {
   const touch = (p: Rect, q: Rect) => p.x0 < q.x1 && q.x0 < p.x1 && p.z0 < q.z1 && q.z0 < p.z1;
   for (const run of runs.sort((p, q) => q.length - p.length))
     out.push(...run.filter((r) => !out.some((o) => touch(r, o))));
+  return out;
 }
