@@ -74,3 +74,9 @@ function solids(open: string | null): Box[] {
   }
   return out;
 }
+const gap = (b: Box, x: number, y: number, z: number) =>
+  Math.hypot(
+    Math.max(b.x0 - x, 0, x - b.x1),
+    Math.max(b.y0 - y, 0, y - b.y1),
+    Math.max(b.z0 - z, 0, z - b.z1),
+  );
