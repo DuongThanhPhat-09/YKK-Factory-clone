@@ -142,4 +142,5 @@ const blobGeometry = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 const blobMaterial = new THREE.ShaderMaterial({
   transparent: true,
   depthWrite: false,
+  polygonOffset: true,
 });
