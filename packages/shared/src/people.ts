@@ -921,4 +921,5 @@ export interface PersonLive {
   /** What is done in the time of the message, and what comes right after it. */
   steps: PersonStep[];
   activity: Activity;
+  note: string | null;
 }
