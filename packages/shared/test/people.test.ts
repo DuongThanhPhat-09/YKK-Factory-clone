@@ -175,6 +175,7 @@ function watch(hours: number, calm: boolean) {
             out.problems.add(`${p.id} jumped ${far.toFixed(2)} m`);
         }
         last.set(p.id, { x: p.x, z: p.z, h: p.h, t, step: p.step });
+        const [ox, oy, oz] = floorOrigin(p.floorId);
       }
     }
   }
