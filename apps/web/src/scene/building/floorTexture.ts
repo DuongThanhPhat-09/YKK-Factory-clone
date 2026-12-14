@@ -157,6 +157,7 @@ function paintContact(
   pz: ToPixels,
   S: number,
 ): void {
+  c.save();
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
