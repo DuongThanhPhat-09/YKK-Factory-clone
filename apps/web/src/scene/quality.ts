@@ -30,4 +30,5 @@ export class Adaptive {
   private time = 0;
   private frames = 0;
   private settle = SETTLE_S;
+  private slow = 0;
 }
