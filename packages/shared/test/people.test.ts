@@ -198,4 +198,5 @@ function watch(hours: number, calm: boolean) {
       }
     }
   }
+  out.tasks = e.state.show!.crew.people.map((p) => p.tasks);
 }
