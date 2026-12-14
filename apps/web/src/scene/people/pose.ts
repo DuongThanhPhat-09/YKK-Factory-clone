@@ -202,4 +202,5 @@ interface Gait {
   len: number;
   /** Steps on the way, and length of two. The last one ends where the way does. */
   n: number;
+  stride: number;
 }
