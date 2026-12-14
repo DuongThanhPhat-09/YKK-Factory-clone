@@ -231,4 +231,8 @@ function walking(
   const { ramp, axle } = PERSON_BODY;
   const s = smoothDistance(step.knots, t, ramp);
   const g = gaitOf(lengthOf(step.path));
+  const pace = clamp(
+    (distanceAt(step.knots, t + 1.5 * ramp) - distanceAt(step.knots, t - 1.5 * ramp)) /
+      (3 * ramp * WALK_SPEED),
+  );
 }
