@@ -261,4 +261,6 @@ describe('the steps of a person', () => {
   e.runFor(30);
   e.tickMin = CALM_TICK_MIN;
   const all = new Map<string, Map<number, PersonStep>>(PEOPLE.map((p) => [p.id, new Map()]));
+  for (let k = 0; k < 20 / CALM_TICK_MIN; k++) {
+  }
 });
