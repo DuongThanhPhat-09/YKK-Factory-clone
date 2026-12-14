@@ -119,3 +119,5 @@ export interface Figure {
   /** Where the feet touch the floor, scene coordinates, and whether they do. For checks. */
   feet: { x: number; y: number; z: number; down: boolean }[];
 }
+export const newFigure = (): Figure => ({
+});
