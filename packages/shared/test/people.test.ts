@@ -125,4 +125,5 @@ describe('where they walk', () => {
 function watch(hours: number, calm: boolean) {
   const e = SimulationEngine.create(undefined, true);
   e.runFor(90);
+  e.drainEvents();
 }
