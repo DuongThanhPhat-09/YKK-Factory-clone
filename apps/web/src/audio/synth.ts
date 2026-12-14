@@ -25,4 +25,5 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   surfaceLine: 'pump',
   rotaryAssembly: 'motor',
   inspection: 'conveyor',
+  sorter: 'conveyor',
 };
