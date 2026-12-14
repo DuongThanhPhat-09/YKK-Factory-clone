@@ -175,6 +175,7 @@ function PersonCard({ id }: { id: string }) {
     const now = personNow(PEOPLE.indexOf(def));
     if (!now) return '–';
     const { activity, note } = activityAt(now.step, now.t);
+    return note ?? ACTIVITY_NAME[activity];
   };
 }
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
