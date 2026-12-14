@@ -15,3 +15,4 @@ export interface PersonAsset {
   turn?: number;
   scale?: number;
 }
+export const PERSON_ASSET: PersonAsset | null = null;
