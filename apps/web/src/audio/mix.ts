@@ -42,4 +42,12 @@ export function pick(
   most = VOICES,
 ): Source[] {
   const same = new Map<SoundId, number>();
+  return sources
+    .map((s) => ({ s, v: loudness(s, ear) * (held.has(s.id) ? HOLD : 1) }))
+    .filter((x) => x.v > 0.01)
+    .sort((a, b) => b.v - a.v || (a.s.id < b.s.id ? -1 : 1))
+    .filter(({ s }) => {
+    })
+    .slice(0, most)
+    .map((x) => x.s);
 }
