@@ -166,3 +166,7 @@ export function tourView(p: TourPath, t: number, out: View = [0, 0, 0, 0, 0, 0])
       (u3 - u2) * h * p.slopes[i + 1]![a]!;
   return out;
 }
+
+/** The stop that is seen: it changes when the next floor opens, or half way to the next stop on the same floor. */
+export function tourStop(p: TourPath, t: number): number {
+}
