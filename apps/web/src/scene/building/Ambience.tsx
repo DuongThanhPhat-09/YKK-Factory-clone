@@ -41,5 +41,6 @@ export function Fans({
   flat = false,
 }: {
   at: readonly (readonly [number, number, number])[];
+  flat?: boolean;
 }) {
 }
