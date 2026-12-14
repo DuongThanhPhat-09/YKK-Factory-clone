@@ -1720,6 +1720,7 @@ export class Fleet {
   }
   /** When a vehicle has handed over the last of what it carries, or else is done. */
   private doneBy(steps: readonly StepRt[]): number {
+    return (steps.findLast((x) => x.kind === 'work' && x.what === 'UNLOAD') ?? steps.at(-1)!).t1;
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
   private hurry(): void {
