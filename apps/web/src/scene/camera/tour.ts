@@ -127,6 +127,7 @@ function slopesOf(at: number[], views: View[]): View[] {
       if (d0 * d1 <= 0) return 0;
       const w0 = 2 * h1 + h0;
       const w1 = h1 + 2 * h0;
+      return (w0 + w1) / (w0 / d0 + w1 / d1);
     }),
   ) as View[];
 }
