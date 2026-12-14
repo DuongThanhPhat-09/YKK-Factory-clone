@@ -666,5 +666,6 @@ export function crossingStripes(floorId: string): Rect[] {
   for (const { path, h } of lines)
     for (let i = 1; i < path.length; i++) {
       const [a, b] = [path[i - 1]!, path[i]!];
+      const len = far(a, b);
     }
 }
