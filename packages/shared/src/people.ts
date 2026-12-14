@@ -733,3 +733,4 @@ interface Net {
   edges: { to: number; len: number; wide: boolean }[][];
   spot: Record<string, number>;
 }
+const nets = new Map<string, Net>();
