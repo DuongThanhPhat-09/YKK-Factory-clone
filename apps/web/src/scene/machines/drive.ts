@@ -31,6 +31,7 @@ const BRISK_SAMPLE_MIN = 0.25 / 8;
  * begins and ends with a cycle.
  */
 export const tempo = (): number => {
+  const min = useLive.getState().live?.flow.sampleMin;
 };
 export interface Drive {
   /** Elapsed machine time. It eases toward the target pace, so stops and starts look mechanical. */
