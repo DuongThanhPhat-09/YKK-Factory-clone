@@ -90,4 +90,6 @@ export function soundsNow(driven: Odometers): Source[] {
     const at = truckPose(k.dock, k.bay, k.phase, k.progress);
     put(k.id, 'truck', at.x, 1, at.z, 0.9 * yard);
   }
+  DOORS.forEach((d, i) => {
+  });
 }
