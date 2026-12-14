@@ -196,6 +196,8 @@ function overheadParts(
     TRUSS_Y + 0.35,
     0,
   ]);
+  for (const [x, y, z] of fans) {
+  }
 }
 
 /** Truss spanning z at `x`, between two heights. */
