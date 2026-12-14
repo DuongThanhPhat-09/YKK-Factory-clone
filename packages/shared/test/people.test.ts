@@ -45,5 +45,6 @@ describe('who works here', () => {
       expect(personById.get(p.id)).toBe(p);
     }
     const staffed = new Set(PEOPLE.map((p) => p.departmentId));
+    expect(DEPARTMENTS.filter((d) => !staffed.has(d.id)).map((d) => d.id)).toEqual([]);
   });
 });
