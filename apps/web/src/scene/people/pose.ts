@@ -328,3 +328,5 @@ const ON_TABLE = { x: 0.62, y: TABLE.height + BOX.height / 2 } as const;
 function reachFor(a: Arm, x: number, y: number, z: number, reach: number, grip = 0): void {
   Object.assign(a, { x, y, z, reach, grip });
 }
+function hold(st: Stance, box: THREE.Vector3, reach: number): void {
+}
