@@ -58,7 +58,7 @@ export function CameraRig() {
       box.max.set(134, 30, 90);
     }
     c.setBoundary(box);
-  }, [entered, floorId]);
+  }, [entered, floorId, touring]);
 
   useEffect(() => {
     const s = useUi.getState();
