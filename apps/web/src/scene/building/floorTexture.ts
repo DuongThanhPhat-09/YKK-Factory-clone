@@ -47,6 +47,7 @@ function paintWalks(c: Ground, floorId: string, px: ToPixels, pz: ToPixels, S: n
   ];
   // First the lines on either side, then the walkway over them: so they stay open where walkways meet.
   for (const [extra, color] of [
+    [0.16, '#c9a634'],
   ] as const) {
   }
 }
