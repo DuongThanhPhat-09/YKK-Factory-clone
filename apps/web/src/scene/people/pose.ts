@@ -654,5 +654,6 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
     out.box.z += st.hip.z;
     st.twist *= 0.3;
     st.lean -= 0.05;
+    hold(st, out.box, 1);
   }
 }
