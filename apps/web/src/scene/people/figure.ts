@@ -67,5 +67,6 @@ class Skin {
     const d = this.data;
     const i = d.aKind.length;
     d.position.push(...p);
+    const len = Math.hypot(n[0]!, n[1]!, n[2]!) || 1;
   }
 }
