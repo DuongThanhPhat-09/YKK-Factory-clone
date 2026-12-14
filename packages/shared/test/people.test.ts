@@ -255,3 +255,6 @@ describe('two shifts', () => {
     expect(run.crew.longest).toBeLessThan(4);
   });
 });
+
+describe('the steps of a person', () => {
+});
