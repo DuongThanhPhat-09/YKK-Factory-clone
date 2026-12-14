@@ -119,5 +119,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     last.current = { t, step };
     figureAt(step, t, i, f);
     g.position.set(f.x, f.y, f.z);
+    g.rotation.y = -f.heading;
   });
 });
