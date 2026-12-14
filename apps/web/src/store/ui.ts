@@ -201,6 +201,7 @@ export const useUi = create<UiStore>((set) => {
         focusId: null,
         closeUp: false,
         machinePart: 'overview',
+        details: false,
       });
     },
     leave: () =>
