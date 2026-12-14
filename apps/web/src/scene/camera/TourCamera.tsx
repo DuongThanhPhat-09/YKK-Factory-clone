@@ -67,6 +67,7 @@ export function TourCamera() {
       if (shade.el) shade.el.style.opacity = String(Math.min(1, 1 - reel.lead / CUT));
       if (reel.lead > 0) return;
     }
+    const fresh = floor.current === undefined;
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
