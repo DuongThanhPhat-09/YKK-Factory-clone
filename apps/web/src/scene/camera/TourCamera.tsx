@@ -62,6 +62,8 @@ export function TourCamera() {
     if (tour.state !== 'running' || !controls) return;
     const dt = Math.min(frame, LONGEST_FRAME);
     if (reel.lead > 0) {
+      // Dark first, then the first picture.
+      reel.lead -= dt;
     }
     // Before the controls bring the camera to where it was told to be.
   }, -2);
