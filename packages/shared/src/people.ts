@@ -589,5 +589,7 @@ export const FURNITURE: readonly Furniture[] = Object.entries(WALKS).flatMap(([f
     if (!s.has) return [];
     const h = headingOf(s);
     const d = AHEAD[s.has];
+    return [
+    ];
   }),
 );
