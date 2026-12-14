@@ -450,6 +450,7 @@ export const PEOPLE: readonly PersonDef[] = (
       'MET',
       'F3-1',
       [
+        inspect('mel2'),
       ],
     ],
   ] as const
