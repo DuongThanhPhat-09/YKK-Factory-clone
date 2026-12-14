@@ -113,6 +113,9 @@ export function SoundStage() {
 
   useEffect(() => {
     if (on && !player.current) {
+      try {
+      } catch {
+      }
     }
   }, [on, volume, running]);
 }
