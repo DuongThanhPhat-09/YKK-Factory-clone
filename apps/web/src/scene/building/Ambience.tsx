@@ -156,5 +156,6 @@ const MOST = 80;
 export function Contacts() {
   const ref = useRef<THREE.InstancedMesh>(null);
   useFrame(() => {
+    const mesh = ref.current;
   });
 }
