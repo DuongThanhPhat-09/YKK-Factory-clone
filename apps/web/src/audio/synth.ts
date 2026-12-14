@@ -74,5 +74,6 @@ const beats = (n: number, hit: readonly [ring: number, hz: number, gain: number,
     return [
       (i + 0.5 + off * 0.12) / n,
       ring,
+      hz * (1 + off * 0.06),
     ] as const;
   });
