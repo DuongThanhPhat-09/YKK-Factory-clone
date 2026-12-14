@@ -166,6 +166,7 @@ export class Crew {
       const until = steps[k + 1] ? step.t1 : EVER;
       if (step.kind !== 'drive') {
         const [x, y, z] = step.at;
+        const from = k === 0 ? -EVER : step.t0 - GAP;
       }
     });
   }
