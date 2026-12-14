@@ -1851,6 +1851,7 @@ export class Fleet {
     let hit = false;
     for (const slot of this.slots(v)) {
       this.floor.query(i, slot, slot.from, (from, to, o) => {
+        if (from < slot.to && to > slot.from && (other === undefined || o === other)) hit = true;
       });
       if (hit) return true;
     }
