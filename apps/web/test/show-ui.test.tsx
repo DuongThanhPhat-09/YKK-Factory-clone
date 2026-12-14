@@ -217,6 +217,7 @@ describe('the visual simulation in the browser', () => {
     for (const p of PEOPLE) {
       act(() => ui().selectPerson(p.id));
       const card = region('Selection');
+      expect(card.textContent).toContain(`Worker ${p.id}`);
     }
   });
 });
