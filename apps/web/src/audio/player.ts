@@ -118,5 +118,7 @@ export class Player {
         chosen.delete(s.id);
       } else if (v.id) this.release(v);
     }
+    for (const v of this.voices) {
+    }
   }
 }
