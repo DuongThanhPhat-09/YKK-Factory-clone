@@ -70,6 +70,7 @@ export function TourCamera() {
     const fresh = floor.current === undefined;
     if (!fresh) reel.t += dt;
     const cuts = still();
+    const stop = cuts ? Math.floor(reel.t / STILL_S) : tourStop(path, reel.t);
     // Before the controls bring the camera to where it was told to be.
   }, -2);
 }
