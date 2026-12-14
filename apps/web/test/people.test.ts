@@ -119,5 +119,6 @@ describe('how people move', () => {
     const [a, b] = [newFigure(), newFigure()];
     const s = rounds.get(0)!.find((x) => x.kind === 'drive')!;
     const t = (s.t0 + s.t1) / 2;
+    figureAt(s, t, 0, a);
   });
 });
