@@ -63,6 +63,7 @@ describe('how people move', () => {
     let where = '';
     const changes = new Set<string>();
     for (const [i, steps] of rounds) {
+      let was: THREE.Vector3[] | null = null;
     }
   });
 });
