@@ -11,3 +11,5 @@ import { MATERIALS } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
 import { people } from '../people/People';
 import { degraded, still } from '../quality';
+
+const o = new THREE.Object3D();
