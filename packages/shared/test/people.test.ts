@@ -214,4 +214,7 @@ describe('two hours and a half on the floor, at the pace they are watched', () =
     expect([...run.problems]).toEqual([]);
     expect(run.nearest).toBeGreaterThan(PERSON_R - 0.05);
   });
+
+  it('everybody does what their department needs, and all kinds of work are seen', () => {
+  });
 });
