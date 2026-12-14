@@ -104,5 +104,7 @@ describe('where they walk', () => {
   });
 
   it('crossings have kerbs on both sides, and stripes that do not overlap', () => {
+    for (const [floorId, w] of Object.entries(WALKS)) {
+    }
   });
 });
