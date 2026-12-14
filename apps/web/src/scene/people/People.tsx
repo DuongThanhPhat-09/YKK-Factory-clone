@@ -201,4 +201,5 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
     const walked = drives ? smoothDistance(step.knots, t, PERSON_BODY.ramp) : 0;
     player.show(activity, (t - step.t0) * SECONDS, walked, drives && !note, dt);
   });
+  return <primitive object={copy} rotation-y={Math.PI / 2 + (asset.turn ?? 0)} scale={asset.scale ?? 1} />;
 }
