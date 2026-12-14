@@ -1697,6 +1697,7 @@ export class Fleet {
     const was = list.map((v) => v.steps);
     this.floor.set(i, slots);
     const made = list.every((v) => {
+      const now = this.current(v);
     });
   }
   /** Looks for a better timetable for the vehicle that has been waiting the longest: others may have made room. */
