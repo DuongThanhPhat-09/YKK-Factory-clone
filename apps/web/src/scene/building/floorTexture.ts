@@ -89,6 +89,9 @@ function walker(c: Ground): void {
   c.lineWidth = 0.2;
   c.strokeStyle = c.fillStyle;
   c.lineCap = 'round';
+  for (const line of [
+  ] as const) {
+  }
 }
 /** Painted epoxy floor: zones, walkways, hatching, machine pads and stencilled names in a single texture. */
 export function floorTexture(
