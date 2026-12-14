@@ -20,4 +20,13 @@ export function TourBar() {
   const { state, stop, pause, resume, end } = useTour();
   if (state === 'off') return null;
   const running = state === 'running';
+  return (
+    <div
+      role="group"
+      aria-label="Factory tour"
+      data-occluder
+      className="glass pointer-events-auto flex items-center gap-1 rounded-xl py-1 pr-1 pl-3"
+    >
+    </div>
+  );
 }
