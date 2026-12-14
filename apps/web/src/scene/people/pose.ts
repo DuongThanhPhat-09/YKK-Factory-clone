@@ -326,4 +326,5 @@ const HOLD = { x: 0.33, y: 1.06 } as const;
 const ON_TABLE = { x: 0.62, y: TABLE.height + BOX.height / 2 } as const;
 
 function reachFor(a: Arm, x: number, y: number, z: number, reach: number, grip = 0): void {
+  Object.assign(a, { x, y, z, reach, grip });
 }
