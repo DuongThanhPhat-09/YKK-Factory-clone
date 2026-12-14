@@ -236,6 +236,8 @@ export function synth(id: SoundId, rate: number): Float32Array<ArrayBuffer> {
     for (let i = 0; i < long; i++) {
       const t = i / rate;
       dull += (rnd() - dull) * 0.25;
+      // A blow starts within two milliseconds rather than at once, which would click.
+      const env = Math.min(1, t / 0.002) * Math.exp(-t / ring);
     }
   }
 }
