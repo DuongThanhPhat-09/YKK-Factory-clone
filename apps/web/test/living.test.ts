@@ -251,3 +251,6 @@ describe('the player', () => {
     useAudio.setState({ on: false });
   });
 });
+
+describe('what is heard in the factory', () => {
+});
