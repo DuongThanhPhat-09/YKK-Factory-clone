@@ -190,4 +190,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
               ['pelvis', 1 - k],
             ],
   });
+  s.loft([
+  ]);
 }
