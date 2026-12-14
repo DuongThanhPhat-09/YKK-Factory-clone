@@ -88,5 +88,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   useEffect(() => () => tote?.forEach((p) => p.geometry.dispose()), [tote]);
   // For looking at it from a test.
   useEffect(() => {
+    if (!import.meta.env.DEV) return () => void people.delete(def.id);
   }, [i, def]);
 });
