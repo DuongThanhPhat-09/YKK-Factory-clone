@@ -310,6 +310,8 @@ let reserved: (floorId: string) => Obstacle[] = () => [];
 export const reserveFloor = (areas: typeof reserved): void => {
   reserved = areas;
 };
+/** With this among the placements, vehicles keep off the floor that is kept free for people. */
+const WALKED = '#people';
 /** Everything solid on a floor. */
 export function obstaclesOn(floorId: string, places?: PlacementMap): Obstacle[] {
   const b = buildingAt(floorId);
