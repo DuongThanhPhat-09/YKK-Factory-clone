@@ -333,5 +333,7 @@ export class Crew {
 
   live(): PersonLive[] {
     const { from, to } = this.fleet.window;
+    return this.s.people.map((p) => {
+    });
   }
 }
