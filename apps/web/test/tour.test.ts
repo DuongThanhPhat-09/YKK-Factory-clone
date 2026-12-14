@@ -180,6 +180,7 @@ describe('the tour', () => {
     let was: { p: number[]; d: number[]; v: number[] } | null = null;
     for (const t of times) {
       const v = tourView(path, t);
+      const p = v.slice(0, 3);
     }
   });
 });
