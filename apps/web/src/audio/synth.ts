@@ -123,6 +123,8 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   blower: {
     seconds: 5,
     layer: {
+      hum: [
+      ],
     },
   },
 };
