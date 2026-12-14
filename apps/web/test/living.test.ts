@@ -157,6 +157,7 @@ function fakeAudio() {
       forwardZ: param(),
     },
     createGain: () => {
+      const g = node();
     },
   };
 }
