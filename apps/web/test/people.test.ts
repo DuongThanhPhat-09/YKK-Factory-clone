@@ -178,5 +178,6 @@ describe('figures from a file', () => {
   };
 
   it('walk with the distance, not with the clock, and change over softly', () => {
+    const root = new THREE.Object3D();
   });
 });
