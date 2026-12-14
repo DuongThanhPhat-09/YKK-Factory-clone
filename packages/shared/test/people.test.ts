@@ -251,5 +251,6 @@ describe('two shifts', () => {
     expect([...run.problems]).toEqual([]);
     // Every round takes minutes: all have gone on working to the end.
     for (const [i, n] of run.tasks.entries()) expect(n, PEOPLE[i]!.id).toBeGreaterThan(200);
+    expect(run.crew.yielded).toBeGreaterThan(0);
   });
 });
