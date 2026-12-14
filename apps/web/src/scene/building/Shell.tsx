@@ -19,6 +19,7 @@ import { withLod } from '../kit';
 import { noRaycast, Parts } from '../Parts';
 import { canvasTexture } from '../materials/textures';
 import { wallGeometry } from './walls';
+import { Fans } from './Ambience';
 
 export const WALL_H = 6.6;
 const TRUSS_Y = 5.6;
