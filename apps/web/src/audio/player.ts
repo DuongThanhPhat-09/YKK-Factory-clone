@@ -143,5 +143,6 @@ export class Player {
   /** Lets a sound fade, and the voice go to another afterwards. */
   private release(v: Voice): void {
     const { source } = v;
+    v.id = null;
   }
 }
