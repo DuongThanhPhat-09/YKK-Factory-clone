@@ -110,5 +110,7 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
   },
   pump: {
     seconds: 6,
+    layer: {
+    },
   },
 };
