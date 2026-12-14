@@ -55,4 +55,5 @@ export const BODY = {
   palm: 0.085,
   hipZ: 0.09,
   thigh: 0.415,
+  shin: 0.42,
 } as const;
