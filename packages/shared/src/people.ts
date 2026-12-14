@@ -632,5 +632,6 @@ export function crossingKerbs(
   if (!w) return [];
   const lines = [
     ...w.paths.map((path) => ({ path, half: WALKWAY / 2 })),
+    ...(w.narrow ?? []).map((path) => ({ path, half: NARROW / 2 })),
   ];
 }
