@@ -117,4 +117,8 @@ function place(k: Key, aspect: number): View {
  * between two places that are known to be free.
  */
 function slopesOf(at: number[], views: View[]): View[] {
+  return views.map((_, i) =>
+    [0, 1, 2, 3, 4, 5].map((a) => {
+    }),
+  ) as View[];
 }
