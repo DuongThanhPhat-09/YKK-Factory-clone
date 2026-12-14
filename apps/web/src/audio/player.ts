@@ -156,6 +156,7 @@ export class Player {
   private listen(ear: Ear, look: Ear): void {
     const l = this.ctx.listener;
     if (l.positionX) {
+      this.glide(l.positionX, ear.x, 0.1);
     } else {
     }
   }
