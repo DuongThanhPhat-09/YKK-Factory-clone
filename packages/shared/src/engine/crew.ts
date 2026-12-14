@@ -226,6 +226,7 @@ export class Crew {
     const min = task.min * (0.8 + 0.4 * chance(i, p.tasks));
     const stay = (t0: number, minutes: number): PersonStep => ({
       kind: 'rest',
+      at: last.at,
     });
   }
 }
