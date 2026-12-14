@@ -193,3 +193,6 @@ export function tourShade(p: TourPath, t: number): number {
   }
   return Math.min(1, Math.max(0, shade));
 }
+
+/** Without movement, for people who asked for that: the best view of each stop, for a few seconds each. */
+export const STILL_S = 7;
