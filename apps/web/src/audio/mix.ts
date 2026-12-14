@@ -20,3 +20,4 @@ export interface Ear {
 export const VOICES = 8;
 /** Full strength up to this distance, then less with every metre, and nothing beyond the last. */
 export const NEAR_M = 7;
+export const GONE_M = 70;
