@@ -96,4 +96,5 @@ const within = (r: Rect, x: number, z: number, m: number) =>
 export function CrossingLights({ floorId }: { floorId: string }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const kerbs = useMemo(() => crossingKerbs(floorId), [floorId]);
+  const crossings = WALKS[floorId]?.crossings ?? [];
 }
