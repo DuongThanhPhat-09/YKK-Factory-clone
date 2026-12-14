@@ -538,3 +538,5 @@ export interface Store {
   x: number;
   z: number;
 }
+const stores = (z: number, list: readonly (readonly [Store['kind'], number])[]): Store[] =>
+  list.map(([kind, x]) => ({ kind, x, z }));
