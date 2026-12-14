@@ -283,5 +283,7 @@ describe('what is heard in the factory', () => {
 describe('speeds', () => {
   it('two and five times as fast are two and five times as many steps of the same length', () => {
     const times: number[] = [];
+    for (const speed of SPEEDS) {
+    }
   });
 });
