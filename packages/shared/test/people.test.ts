@@ -50,6 +50,7 @@ describe('who works here', () => {
 
   it('every round of tasks uses places that exist, and puts down the box it has picked up', () => {
     for (const p of PEOPLE) {
+      let carries = false;
     }
   });
 });
