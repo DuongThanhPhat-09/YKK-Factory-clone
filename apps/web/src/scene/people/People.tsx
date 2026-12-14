@@ -133,6 +133,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       b.position.set(f.x + (x * c - z * s) * height, f.y + y * height, f.z + (x * s + z * c) * height);
       b.rotation.y = -f.heading;
     } else {
+      const on = step.kind === 'rest' && step.do === 'PLACE' ? step.spot : step.box!;
     }
   });
 });
