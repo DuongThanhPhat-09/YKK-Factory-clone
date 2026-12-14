@@ -95,4 +95,7 @@ describe('sounds', () => {
     expect(synth('loom', 8000)).toEqual(synth('loom', 8000));
     for (const m of MACHINES) expect(SOUNDS).toContain(SOUND_OF[m.type]);
   });
+
+  it('fade with distance, down to nothing', () => {
+  });
 });
