@@ -46,4 +46,6 @@ export interface Walks {
   paths: Point2[][];
   /** The same where there is room for only one person. */
   narrow?: Point2[][];
+  /** Where walkways cross the lanes of vehicles. Nobody stops there. */
+  crossings: Rect[];
 }
