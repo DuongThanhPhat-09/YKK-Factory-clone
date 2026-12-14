@@ -94,4 +94,5 @@ export function boxParts(color: string): Part[] {
   const b = new Builder();
   const { width: w, height: h, depth: d } = BOX;
   const wall = 0.012;
+  b.body(color, [d, wall, w], [0, -h / 2 + wall / 2, 0], 0.005);
 }
