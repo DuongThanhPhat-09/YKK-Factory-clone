@@ -153,6 +153,7 @@ describe('how people are drawn', () => {
         expect(g.boundingBox!.min.y).toBeGreaterThan(-0.01);
         expect(g.boundingBox!.min.y).toBeLessThan(0.02);
         expect(size.z / 2).toBeLessThan(PERSON_R + 0.06);
+        const n = (g.index?.count ?? g.attributes['position']!.count) / 3;
       });
     }
   });
