@@ -252,5 +252,6 @@ describe('two shifts', () => {
     // Every round takes minutes: all have gone on working to the end.
     for (const [i, n] of run.tasks.entries()) expect(n, PEOPLE[i]!.id).toBeGreaterThan(200);
     expect(run.crew.yielded).toBeGreaterThan(0);
+    expect(run.crew.longest).toBeLessThan(4);
   });
 });
