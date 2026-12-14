@@ -120,4 +120,5 @@ export interface Figure {
   feet: { x: number; y: number; z: number; down: boolean }[];
 }
 export const newFigure = (): Figure => ({
+  x: 0,
 });
