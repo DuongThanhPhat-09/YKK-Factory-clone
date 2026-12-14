@@ -21,5 +21,6 @@ export const useAudio = create<AudioStore>((set) => ({
   volume: savedVolume(),
   setOn: (on) => set({ on }),
   setVolume: (v) => {
+    const volume = Math.min(1, Math.max(0, v));
   },
 }));
