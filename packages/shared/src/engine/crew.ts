@@ -72,4 +72,6 @@ function chance(a: number, b: number): number {
 }
 
 export const newCrew = (): CrewRt => ({
+  people: PEOPLE.map((def, i): PersonRt => {
+  }),
 });
