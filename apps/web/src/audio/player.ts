@@ -152,4 +152,7 @@ export class Player {
     };
     source.stop(this.ctx.currentTime + FADE);
   }
+
+  private listen(ear: Ear, look: Ear): void {
+  }
 }
