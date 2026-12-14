@@ -205,4 +205,5 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
 }
 
 function Furniture({ floorId }: { floorId: string }) {
+  const quality = useUi((s) => s.quality);
 }
