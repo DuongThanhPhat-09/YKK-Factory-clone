@@ -50,4 +50,9 @@ export function soundsNow(driven: Odometers): Source[] {
 
   const ground = entered && floorId ? floorY(entered, floorId) : null;
   const hall = entered ? buildingById.get(entered)! : null;
+  /** In the open building, or right outside it. */
+  const around = (x: number, z: number) =>
+    !hall ||
+    (Math.abs(x - hall.position[0]) < hall.width / 2 + 8 &&
+      Math.abs(z - hall.position[1]) < hall.depth / 2 + 8);
 }
