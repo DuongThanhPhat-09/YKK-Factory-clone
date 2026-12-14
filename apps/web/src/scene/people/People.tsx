@@ -221,6 +221,9 @@ export function People() {
   const floors = floorId ? [YARD, floorId] : [YARD];
   return (
     <>
+      {floors.map((f) => (
+        <Furniture key={f} floorId={f} />
+      ))}
     </>
   );
 }
