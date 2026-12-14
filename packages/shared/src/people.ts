@@ -15,3 +15,5 @@ export type Doing = 'INSPECT' | 'PICK' | 'PLACE' | 'PACK' | 'IDLE' | 'REST';
 
 /** Half the room a person takes up, with their arms, and half of that when they stand still. */
 export const PERSON_R = 0.3;
+/** Walking speed, metres a minute: 1.25 m/s on the screen at normal speed. */
+export const WALK_SPEED = 20;
