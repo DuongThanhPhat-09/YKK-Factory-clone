@@ -292,6 +292,8 @@ export class Crew {
       };
       const times = schedule(table, i, poses, start, GAP);
       const kerbs = marks.flatMap((m, k) => (!m.crossing && marks[k + 1]?.crossing ? [k] : []));
+      const wait = (t: typeof times) =>
+        t ? Math.max(0, ...kerbs.map((k) => t.leave[k]! - (k === 0 ? start : t.arrive[k]!))) : EVER;
     }
   }
 }
