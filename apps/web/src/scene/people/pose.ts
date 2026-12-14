@@ -257,5 +257,6 @@ function walking(
     const standing = u <= 0 || u >= 1;
     const heel = 0.85 * ease((past - 0.08) / (STANCE - 0.08)) * far;
     const touch = from > 0.01 ? -0.22 * ease((-past - STANCE + 0.1) / 0.1) : 0;
+    foot.x = mix(a.x, b.x, k);
   });
 }
