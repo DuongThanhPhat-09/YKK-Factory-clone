@@ -147,3 +147,4 @@ const blobMaterial = new THREE.ShaderMaterial({
   vertexShader: `varying vec2 p; void main(){ p = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }`,
   fragmentShader: `varying vec2 p; void main(){ vec2 q = max(abs(p) - .45, 0.) / .55; float d = min(1., length(q)); gl_FragColor = vec4(0., 0., 0., .46 * (1. - d) * (1. - d)); }`,
 });
+const MOST = 80;
