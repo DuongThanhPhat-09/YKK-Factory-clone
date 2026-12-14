@@ -86,3 +86,6 @@ const KEYS: readonly Key[] = [
   { s: 9, stop: 9, ...SITE },
   { s: 2, stop: 9, ...SITE, best: true },
 ];
+
+export interface TourPath {
+}
