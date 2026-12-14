@@ -103,6 +103,7 @@ class Skin {
     };
     const normal = (i: number, a: number): number[] => {
       const [rx, rz] = rings[i]!.r;
+      const [u, w] = [Math.cos(a) / Math.max(1e-3, rx), Math.sin(a) / Math.max(1e-3, rz)];
     };
   }
 }
