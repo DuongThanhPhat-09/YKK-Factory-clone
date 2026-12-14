@@ -18,4 +18,5 @@ const o = new THREE.Object3D();
 
 /** Blades around the origin, turning about z. */
 function bladesOf(radius: number, blades: number, width: number, pitch: number): THREE.BufferGeometry {
+  const b = new Builder();
 }
