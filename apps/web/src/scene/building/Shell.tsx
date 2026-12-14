@@ -271,6 +271,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
               4,
             ),
           ),
+          fans: doors.map((door, i) => wallFans(lengths[i]!, floor.level + [1, 3, 2, 0][i]!, door)),
           over: overheadParts(w, d),
         };
       }),
