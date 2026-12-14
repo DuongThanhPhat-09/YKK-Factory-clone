@@ -190,7 +190,9 @@ function overheadParts(
       l.cone('dark', '#59636f', 0.12, 0.38, 0.26, [x, TRUSS_Y + 0.15, z], 18);
       l.cyl('glow', '#fff4dd', 0.33, 0.03, [x, TRUSS_Y + 0.02, z], 'y', 18);
     }
-  return { steel: s.build(), lamps: l.build() };
+  // Large slow fans between the trusses.
+  const fans = [0.25, 0.75].map((k): [number, number, number] => [
+  ]);
 }
 
 /** Truss spanning z at `x`, between two heights. */
