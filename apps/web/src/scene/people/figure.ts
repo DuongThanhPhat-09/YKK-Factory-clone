@@ -106,6 +106,7 @@ class Skin {
       const [u, w] = [Math.cos(a) / Math.max(1e-3, rx), Math.sin(a) / Math.max(1e-3, rz)];
       const len = Math.hypot(u, w) || 1;
       const k = slope(i);
+      return lying ? [k, u / len, w / len] : [u / len, k, w / len];
     };
   }
 }
