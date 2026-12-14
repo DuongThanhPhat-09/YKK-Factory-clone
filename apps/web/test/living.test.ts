@@ -135,6 +135,7 @@ function fakeAudio() {
   const node = (more: object = {}) => {
     const n = {
       connect: (to: unknown) => to,
+      disconnect: () => undefined,
     };
   };
 }
