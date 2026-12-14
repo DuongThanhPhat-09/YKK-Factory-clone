@@ -33,4 +33,5 @@ export const SOUND_OF: Record<MachineType, SoundId> = {
   dryer: 'blower',
   coilFormer: 'motor',
   chainAssembly: 'motor',
+  pelletFeeder: 'blower',
 };
