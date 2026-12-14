@@ -851,6 +851,7 @@ function keepRight(legs: readonly Leg[]): Point2[] {
     const det = s.ux * t.uz - s.uz * t.ux;
     if (Math.abs(det) < 0.2) out.push(p, q);
     else {
+      const k = ((q[0] - p[0]) * t.uz - (q[1] - p[1]) * t.ux) / det;
     }
   }
 }
