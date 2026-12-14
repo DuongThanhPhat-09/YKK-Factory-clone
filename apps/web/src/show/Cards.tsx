@@ -202,6 +202,7 @@ function PersonCard({ id }: { id: string }) {
               </div>
             ))}
           </dl>
+          <p className="px-3 pb-2.5 text-[11px] text-ink-3">Fictional, for the simulation only.</p>
         </>
       }
     />
