@@ -41,4 +41,5 @@ export function pick(
   held: ReadonlySet<string>,
   most = VOICES,
 ): Source[] {
+  const same = new Map<SoundId, number>();
 }
