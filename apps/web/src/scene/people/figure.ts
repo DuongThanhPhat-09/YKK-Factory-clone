@@ -109,5 +109,7 @@ class Skin {
       return lying ? [k, u / len, w / len] : [u / len, k, w / len];
     };
     const down = rings.at(-1)!.at[along]! < rings[0]!.at[along]!;
+    for (let i = 0; i + 1 < rings.length; i++) {
+    }
   }
 }
