@@ -120,4 +120,6 @@ const RECIPES: Record<SoundId, { seconds: number; layer: Layer }> = {
       swell: [0.25, 5],
     },
   },
+  blower: {
+  },
 };
