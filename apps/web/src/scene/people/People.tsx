@@ -32,3 +32,5 @@ const FAR_M = { LOW: 12, MEDIUM: 30, HIGH: 55 } as const;
 /** People differ in height, but only so much that their hands still reach what they work at. */
 const heightOf = (i: number) => 0.96 + ((i * 5) % 7) * 0.012;
 const BOX_COLORS = ['#2f6db0', '#3c7457', '#b8632a'];
+
+const hidden = new THREE.MeshBasicMaterial({ visible: false });
