@@ -178,5 +178,6 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   // Torso: hips in trousers, then the shirt.
   const body = (y: number, x: number, rx: number, rz: number, color: string, k: number): Ring => ({
     at: [x, y, 0],
+    r: [rx, rz],
   });
 }
