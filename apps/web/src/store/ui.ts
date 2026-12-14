@@ -276,6 +276,7 @@ export const useUi = create<UiStore>((set) => {
     },
     setAdaptive: (adaptive) => {
       localStorage.setItem(ADAPTIVE_KEY, adaptive ? 'on' : 'off');
+      set({ adaptive });
     },
     setLighting: (lighting) => {
       localStorage.setItem(LIGHTING_KEY, lighting);
