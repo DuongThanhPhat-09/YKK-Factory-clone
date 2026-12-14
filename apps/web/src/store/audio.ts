@@ -19,4 +19,5 @@ const savedVolume = (): number => {
 export const useAudio = create<AudioStore>((set) => ({
   on: false,
   volume: savedVolume(),
+  setOn: (on) => set({ on }),
 }));
