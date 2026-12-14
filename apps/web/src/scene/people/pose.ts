@@ -61,3 +61,7 @@ export const BODY = {
   ball: 0.13,
   heel: 0.06,
 } as const;
+
+/** Place of a bone's joint in that upright position. */
+export function restOf(bone: BoneName): [number, number, number] {
+}
