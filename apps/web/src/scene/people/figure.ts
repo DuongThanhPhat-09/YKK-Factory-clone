@@ -359,6 +359,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       ),
       ring(shoulder - 0.02, 0.06, 0.055, look.shirt, [
         ['chest', 0.15],
+        [of('upperArm'), 0.85],
       ]),
     ]);
   }
