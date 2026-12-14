@@ -627,4 +627,5 @@ export function figureAt(step: PersonStep, t: number, seed: number, out: Figure)
   out.y = root.y;
   out.z = root.z;
   out.heading = root.heading;
+  const st = upright();
 }
