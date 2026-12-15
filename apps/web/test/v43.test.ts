@@ -68,5 +68,6 @@ describe('compact vertex data', () => {
     const g = b.build()[0]!.geometry;
     expect(g.index).not.toBeNull();
     expect(g.attributes['normal']!.array).toBeInstanceOf(Int8Array);
+    expect(compact(g)).toBe(g);
   });
 });
