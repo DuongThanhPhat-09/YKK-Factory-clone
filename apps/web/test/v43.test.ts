@@ -337,5 +337,7 @@ describe('leaving the HIGH preset', () => {
     expect(released).toBe(0);
     cleanUp();
     expect(released).toBe(1);
+    // Nothing to let go of: nothing happens.
+    expect(() => keepsNoAtlas(null)()).not.toThrow();
   });
 });
