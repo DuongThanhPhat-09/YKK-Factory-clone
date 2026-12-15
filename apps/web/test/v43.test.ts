@@ -247,5 +247,6 @@ describe('changing the quality', () => {
     expect(gl.shadowMap.enabled).toBe(true);
     expect(gl.toneMapping).toBe(THREE.NoToneMapping);
     expect(target).toEqual({ left: 'by effects' });
+    expect(sun.castShadow).toBe(true);
   });
 });
