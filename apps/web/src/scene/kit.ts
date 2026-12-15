@@ -74,6 +74,7 @@ export class Builder {
     return this;
   }
 
+  /** Adds a shape made for the purpose: one with an index is used as it is, and changed. */
   add(
     surface: Surface,
     color: string,
