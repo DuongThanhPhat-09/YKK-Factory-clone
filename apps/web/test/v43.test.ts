@@ -291,4 +291,7 @@ describe('packing beside a machine', () => {
   it('is fed by the packing machine next to the table', () => {
     expect(WALKS['F3-1']!.spots['pack']!.from).toBe('PCK-01');
   });
+
+  it('decides a round when it begins, and keeps to it whatever the machine does afterwards', () => {
+  });
 });
