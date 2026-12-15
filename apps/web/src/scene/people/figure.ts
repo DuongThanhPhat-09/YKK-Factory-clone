@@ -215,6 +215,7 @@ function attach(g: THREE.BufferGeometry, shape: Shape) {
 /** A figure's geometry is drawn from now on. Again after `releaseFigure` too, as React may do. */
 export function takeFigure(g: THREE.BufferGeometry): void {
   const shape = shapeOf.get(g);
+  if (!shape) return;
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
