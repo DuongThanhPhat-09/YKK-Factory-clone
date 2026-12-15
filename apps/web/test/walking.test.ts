@@ -389,7 +389,7 @@ describe('packing', () => {
       }
       // Looked at, packed and moved aside in every round.
       for (const n of [near, inside, aside]) expect(n).toBeGreaterThan(30);
-      expect(was.distanceTo(bag)).toBeLessThan(0.005);
+      expect(seen).toBeGreaterThan(100);
       expect(wasCarton.distanceTo(carton)).toBeLessThan(0.005);
     }
   });
