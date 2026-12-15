@@ -56,5 +56,6 @@ describe('compact vertex data', () => {
     );
     corners(g, 'uv').forEach((v, i) => expect(v).toEqual(corners(src, 'uv')[i]));
     expect(g.attributes['normal']!.array).toBeInstanceOf(Int8Array);
+    expect(g.attributes['color']!.array).toBeInstanceOf(Uint16Array);
   });
 });
