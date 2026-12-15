@@ -82,5 +82,6 @@ describe('compact vertex data', () => {
       new THREE.Vector2(0.5, 1),
     ]);
     const ext = new THREE.ExtrudeGeometry(shape, { depth: 0.2, bevelEnabled: false });
+    expect(ext.index).toBeNull();
   });
 });
