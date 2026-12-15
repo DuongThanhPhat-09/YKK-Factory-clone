@@ -406,6 +406,7 @@ describe('packing', () => {
       figureAt(step, t, 9, f, { supplied });
       expect(f.bagShown).toBe(false);
       expect(Math.abs(f.carton.z)).toBeLessThan(1e-9);
+      hands.push(bone(f, 'handR').clone());
     }
   });
 });
