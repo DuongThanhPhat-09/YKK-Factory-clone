@@ -85,5 +85,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   let kept = 0;
   for (let i = 0; i < count; i++) {
     const at = i * stride;
+    let h = 0x811c9dc5;
   }
 }
