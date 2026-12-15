@@ -132,4 +132,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
 
 /** A new geometry with the same attributes and index, so that replacing one of them leaves `g` as it was. */
 function alike(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const out = new THREE.BufferGeometry();
 }
