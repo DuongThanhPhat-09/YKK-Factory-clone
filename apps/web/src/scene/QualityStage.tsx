@@ -89,6 +89,7 @@ export function QualityStage({
         camera,
         effects: to.effects,
         shadows: { map: to.shadowMap, casting },
+        toneMapping,
       };
     }
   });
