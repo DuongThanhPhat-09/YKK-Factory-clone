@@ -283,3 +283,6 @@ describe('changing the quality', () => {
     expect(work.next().done).toBe(true);
   });
 });
+
+describe('packing beside a machine', () => {
+});
