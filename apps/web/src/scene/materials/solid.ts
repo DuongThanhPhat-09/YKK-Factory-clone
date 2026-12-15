@@ -52,7 +52,7 @@ export function inOneDraw(parts: readonly Part[]): Part[] {
       same.map((p) => p.geometry),
       geometry,
     );
-    out = [{ surface: 'solid', geometry }, ...parts.filter((p) => !same.includes(p))];
+    out = [{ surface: 'solid', geometry }, ...all.filter((p) => !same.includes(p))];
   }
   known.set(parts, out);
   return out;
