@@ -151,4 +151,5 @@ export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const { normal, color, aKind } = out.attributes as Record<string, THREE.BufferAttribute | undefined>;
   if (normal && !(normal.array instanceof Int8Array)) out.setAttribute('normal', directions(normal));
   if (color && color.array instanceof Float32Array) out.setAttribute('color', shares(color));
+  if (aKind && aKind.array instanceof Float32Array) out.setAttribute('aKind', kinds(aKind.array));
 }
