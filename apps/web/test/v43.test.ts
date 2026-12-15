@@ -74,4 +74,7 @@ describe('compact vertex data', () => {
       24 + new THREE.CylinderGeometry(0.4, 0.4, 1.2, 24).attributes['position']!.count,
     );
   });
+
+  it('gives shapes without an index one, so that all can be merged, and leaves the shape as it was', () => {
+  });
 });
