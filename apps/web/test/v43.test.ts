@@ -86,5 +86,6 @@ describe('compact vertex data', () => {
     const before = ext.attributes['position']!.count;
     const b = new Builder(true);
     b.add('metal', '#8a9099', ext);
+    b.box('metal', '#8a9099', [1, 1, 1], [0, 0, 0]);
   });
 });
