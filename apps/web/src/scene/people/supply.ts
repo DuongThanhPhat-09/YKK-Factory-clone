@@ -18,5 +18,6 @@ export class Supply {
 
   readonly has = (step: PersonStep, round: number): boolean => {
     let rounds = this.decided.get(step);
+    if (!rounds) this.decided.set(step, (rounds = []));
   };
 }
