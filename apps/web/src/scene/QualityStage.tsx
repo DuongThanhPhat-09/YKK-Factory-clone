@@ -45,4 +45,5 @@ export function* prepare(s: Stagehand, root: THREE.Object3D, first: Promise<unkn
     () => (ready = true),
   );
   while (!ready) yield 'wait';
+  yield* compile(s, meshesIn(root));
 }
