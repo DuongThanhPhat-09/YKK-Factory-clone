@@ -65,5 +65,6 @@ describe('compact vertex data', () => {
     const b = new Builder(true);
     b.box('metal', '#8a9099', [1, 2, 3], [0, 1, 0]);
     b.cyl('metal', '#c4512a', 0.4, 1.2, [2, 0.6, 0]);
+    const g = b.build()[0]!.geometry;
   });
 });
