@@ -24,4 +24,5 @@ export interface Look {
 export const settingsOf = (l: Look) => ({
   effects: l.quality === 'HIGH',
   shadowMap: l.quality !== 'LOW',
+  sunCasts: l.quality !== 'LOW' && !l.bare,
 });
