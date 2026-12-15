@@ -90,5 +90,6 @@ describe('compact vertex data', () => {
     const g = b.build()[0]!.geometry;
     expect(g.index).not.toBeNull();
     expect(ext.attributes['position']!.count).toBe(before);
+    expect(g.index!.count).toBe(before + 36);
   });
 });
