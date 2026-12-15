@@ -234,6 +234,7 @@ export function releaseFigure(g: THREE.BufferGeometry): void {
 /** How many figures draw the shared shapes, near and far: for tests. */
 export const figureUsers = (): [number, number] => [
   shapes.get(true)?.users ?? 0,
+  shapes.get(false)?.users ?? 0,
 ];
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
