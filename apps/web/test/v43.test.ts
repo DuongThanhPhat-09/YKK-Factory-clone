@@ -165,4 +165,6 @@ describe('compact vertex data', () => {
 });
 
 describe('worker figures', () => {
+  it('share one shape between all workers, near and far, and keep their own colours', () => {
+  });
 });
