@@ -93,5 +93,6 @@ export function QualityStage({
       };
       job.current = { key: keyOf(wanted), work: prepare(s, scene, to.effects ? loadEffects() : null) };
     }
+    const until = performance.now() + BUDGET_MS;
   });
 }
