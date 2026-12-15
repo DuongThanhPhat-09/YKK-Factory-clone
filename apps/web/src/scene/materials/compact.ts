@@ -118,5 +118,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
       const r = keep[d]! * stride + col;
       for (let k = 0; k < s; k++) data[d * s + k] = asFloat[r + k]!;
     }
+    col += s;
   });
 }
