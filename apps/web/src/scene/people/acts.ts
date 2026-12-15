@@ -170,13 +170,7 @@ const PRODUCT: Track = [
   [3.5, CHEST.x, CHEST.y, CHEST.z],
   [4.1, PACKED.x, RIM + 0.14, PACKED.z],
   [4.6, PACKED.x, PACKED.y, PACKED.z],
-  [9.6, PACKED.x, PACKED.y, PACKED.z],
-  [10.1, PACKED.x, RIM + 0.14, PACKED.z],
-  [10.7, CHEST.x, CHEST.y, CHEST.z],
-  [12.0, CHEST.x, CHEST.y, CHEST.z],
-  [12.6, TRAY.x - 0.06, TRAY.y + 0.2, TRAY.z - 0.08],
-  [13.1, TRAY.x, TRAY.y, TRAY.z],
-  [PACK_S, TRAY.x, TRAY.y, TRAY.z],
+  [PACK_S, PACKED.x, PACKED.y, PACKED.z],
 ];
 const asideAt = (c: number) => ease((c - 5.9) / 0.9) * (1 - ease((c - 7.7) / 0.9));
 
