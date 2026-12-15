@@ -53,6 +53,7 @@ function aside(s: Stagehand, f: () => void): void {
   if (s.shadows) {
     gl.shadowMap.enabled = s.shadows.map;
     for (const [light, on] of s.shadows.casting) {
+      cast.set(light, light.castShadow);
     }
   }
   try {
