@@ -302,5 +302,6 @@ describe('packing beside a machine', () => {
     expect(supply.has(a, 0)).toBe(true);
     expect(supply.has(a, 1)).toBe(false);
     making = true;
+    expect(supply.has(a, 1)).toBe(false);
   });
 });
