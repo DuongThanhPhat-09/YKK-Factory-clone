@@ -88,5 +88,6 @@ describe('compact vertex data', () => {
     b.add('metal', '#8a9099', ext);
     b.box('metal', '#8a9099', [1, 1, 1], [0, 0, 0]);
     const g = b.build()[0]!.geometry;
+    expect(g.index).not.toBeNull();
   });
 });
