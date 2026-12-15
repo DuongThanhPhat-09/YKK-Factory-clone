@@ -228,6 +228,7 @@ export function releaseFigure(g: THREE.BufferGeometry): void {
     for (const n of SHARED) g.deleteAttribute(n);
     g.setIndex(null);
   }
+  g.dispose();
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
