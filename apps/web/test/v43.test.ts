@@ -265,5 +265,6 @@ describe('changing the quality', () => {
       info: { programs: [] },
     };
     let done!: () => void;
+    const first = new Promise<void>((r) => (done = r));
   });
 });
