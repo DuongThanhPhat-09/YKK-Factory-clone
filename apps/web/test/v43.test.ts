@@ -261,6 +261,7 @@ describe('changing the quality', () => {
       shadowMap: { enabled: true },
       getRenderTarget: () => null,
       setRenderTarget: () => {},
+      compile: () => {},
     };
   });
 });
