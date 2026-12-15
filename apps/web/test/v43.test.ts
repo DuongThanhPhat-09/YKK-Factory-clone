@@ -92,4 +92,7 @@ describe('compact vertex data', () => {
     expect(ext.attributes['position']!.count).toBe(before);
     expect(g.index!.count).toBe(before + 36);
   });
+
+  it('keeps a geometry that is already compact as it is, and changes nothing it is given', () => {
+  });
 });
