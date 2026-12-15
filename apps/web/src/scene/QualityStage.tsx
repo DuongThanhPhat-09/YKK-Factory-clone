@@ -79,6 +79,7 @@ export function QualityStage({
     if (!needsShaders(drawn, wanted)) return show();
     if (job.current?.key !== keyOf(wanted)) {
       const to = settingsOf(wanted);
+      const casting = new Map<THREE.Light, boolean>();
     }
   });
 }
