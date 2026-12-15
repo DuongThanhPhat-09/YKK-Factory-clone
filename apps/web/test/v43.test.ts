@@ -228,6 +228,7 @@ describe('changing the quality', () => {
       shadowMap: { enabled: true },
       toneMapping: THREE.NoToneMapping as THREE.ToneMapping,
       getRenderTarget: () => target,
+      setRenderTarget: (t: unknown) => void (target = t),
     };
   });
 });
