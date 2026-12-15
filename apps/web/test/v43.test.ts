@@ -269,6 +269,7 @@ describe('changing the quality', () => {
     const work = prepare(
       {
         gl: gl as unknown as THREE.WebGLRenderer,
+        scene: new THREE.Scene(),
       },
       new THREE.Group(),
       first,
