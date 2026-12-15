@@ -36,3 +36,7 @@ export function needsShaders(from: Look, to: Look): boolean {
 
 /** Milliseconds a picture may give to it. */
 const BUDGET_MS = 5;
+
+/** Has everything under `root` compiled for `to`, after loading what has to be there first. */
+export function* prepare(s: Stagehand, root: THREE.Object3D, first: Promise<unknown> | null): Work {
+}
