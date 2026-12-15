@@ -220,6 +220,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           o.position.set(spot[0] + p.x * c - p.z * s, spot[1] + p.y, spot[2] + p.x * s + p.z * c);
           o.rotation.set(0, -heading, working && o === bag.current ? f.bagTilt : 0);
         }
+        bag.current.visible = working && f.bagShown;
       }
     }
     const b = box.current;
