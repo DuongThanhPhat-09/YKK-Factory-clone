@@ -24,6 +24,6 @@ export function useFloorFrame(f: RenderCallback): void {
 /** Quality this floor is drawn at. It follows the chosen one as soon as the floor has been put together anew. */
 export function useFloorQuality(): Quality {
   const floor = useContext(FloorContext);
-  const chosen = useUi((s) => s.quality);
+  const chosen = useUi((s) => s.drawnQuality);
   return floor?.quality ?? chosen;
 }
