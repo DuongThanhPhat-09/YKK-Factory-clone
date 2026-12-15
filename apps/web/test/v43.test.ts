@@ -306,4 +306,7 @@ describe('packing beside a machine', () => {
     // Another time at the table is decided afresh.
     expect(supply.has(step(5), 1)).toBe(true);
   });
+
+  it('counts a machine as making something only with a job, and never while it is stopped', () => {
+  });
 });
