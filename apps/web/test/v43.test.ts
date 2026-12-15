@@ -55,5 +55,6 @@ describe('compact vertex data', () => {
       v.forEach((x, k) => expect(Math.abs(x - c0[i]![k]!)).toBeLessThanOrEqual(1 / 65535)),
     );
     corners(g, 'uv').forEach((v, i) => expect(v).toEqual(corners(src, 'uv')[i]));
+    expect(g.attributes['normal']!.array).toBeInstanceOf(Int8Array);
   });
 });
