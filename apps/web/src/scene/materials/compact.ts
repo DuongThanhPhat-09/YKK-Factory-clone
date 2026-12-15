@@ -96,6 +96,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
         remap[i] = kept++;
         break;
       }
+      const other = keep[e - 1]! * stride;
     }
   }
 }
