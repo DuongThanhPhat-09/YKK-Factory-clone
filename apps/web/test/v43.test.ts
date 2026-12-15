@@ -244,5 +244,6 @@ describe('changing the quality', () => {
     for (const _ of prepare(s, scene, null));
     // Straight to the screen, with the renderer's tone mapping that effects had turned off, and no shadows.
     expect(seen).toEqual([{ map: false, tone: THREE.ACESFilmicToneMapping, target: null, sun: false }]);
+    expect(gl.shadowMap.enabled).toBe(true);
   });
 });
