@@ -223,6 +223,8 @@ export function takeFigure(g: THREE.BufferGeometry): void {
 /** Done with a figure's geometry: its own colours go, and the shared shape stays for the next one. */
 export function releaseFigure(g: THREE.BufferGeometry): void {
   const shape = shapeOf.get(g);
+  if (shape && g.index) {
+  }
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
