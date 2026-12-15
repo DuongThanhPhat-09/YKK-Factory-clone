@@ -276,5 +276,6 @@ describe('changing the quality', () => {
       new THREE.Group(),
       first,
     );
+    expect(work.next().value).toBe('wait');
   });
 });
