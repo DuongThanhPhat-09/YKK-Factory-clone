@@ -148,4 +148,5 @@ export function indexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
 export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
   if (isCompact(g)) return g;
   const out = g.index ? alike(g) : shared(g);
+  const { normal, color, aKind } = out.attributes as Record<string, THREE.BufferAttribute | undefined>;
 }
