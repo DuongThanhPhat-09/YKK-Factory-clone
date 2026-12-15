@@ -197,6 +197,8 @@ export function packing(
   const p = clamp(x / all) * n * PACK_S;
   const round = Math.min(n - 1, Math.floor(p / PACK_S));
   const has = supplied(round);
+  // Without a product, as at the end of a round: ready for the next one.
+  const c = has ? p - round * PACK_S : PACK_S;
   const k = during(x, all);
   const off = ASIDE * asideAt(c);
   const { bag } = fig;
