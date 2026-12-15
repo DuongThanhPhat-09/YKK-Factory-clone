@@ -125,4 +125,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const n = old ? old.count : count;
   const index = kept > 65535 ? new Uint32Array(n) : new Uint16Array(n);
   for (let i = 0; i < n; i++) index[i] = remap[old ? old.getX(i) : i]!;
+  out.setIndex(new THREE.BufferAttribute(index, 1));
 }
