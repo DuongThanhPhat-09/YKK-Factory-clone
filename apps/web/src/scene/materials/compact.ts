@@ -122,4 +122,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
     out.setAttribute(names[j]!, new THREE.BufferAttribute(data, s, false));
   });
   const old = g.index;
+  const n = old ? old.count : count;
 }
