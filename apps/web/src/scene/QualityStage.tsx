@@ -72,5 +72,7 @@ export function QualityStage({
       if (drawn.quality !== wanted.quality) useUi.setState({ drawnQuality: wanted.quality });
       if (drawn.bare !== wanted.bare) useDegraded.setState({ bare: wanted.bare });
     };
+    if (keyOf(wanted) === keyOf(drawn)) {
+    }
   });
 }
