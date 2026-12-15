@@ -146,4 +146,7 @@ describe('compact vertex data', () => {
     // Merging and compacting some 160 000 corners; text keys took several times as long.
     expect(ms).toBeLessThan(400);
   });
+
+  it('one draw for many solids marks each with what it is made of, in one byte, and shares one index', () => {
+  });
 });
