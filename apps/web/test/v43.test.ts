@@ -27,4 +27,5 @@ function corners(g: THREE.BufferGeometry, name: string): number[][] {
 }
 
 function sample(): THREE.BufferGeometry {
+  const b = new Builder(true);
 }
