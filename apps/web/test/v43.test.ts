@@ -85,5 +85,6 @@ describe('compact vertex data', () => {
     expect(ext.index).toBeNull();
     const before = ext.attributes['position']!.count;
     const b = new Builder(true);
+    b.add('metal', '#8a9099', ext);
   });
 });
