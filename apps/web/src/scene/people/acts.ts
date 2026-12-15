@@ -178,7 +178,6 @@ const AWAY_S = 7.2;
 /** Every round has a product. */
 const always = () => true;
 
-/** Puts carton and product where they are when nobody is at work on them. */
 export function packingAtRest(fig: Figure): void {
   fig.carton.set(PACKED.x, TABLE.height + CARTON.height / 2, 0);
   fig.bag.set(TRAY.x, TRAY.y, TRAY.z);
