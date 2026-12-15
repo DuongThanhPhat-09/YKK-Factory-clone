@@ -98,6 +98,9 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
       }
       const other = keep[e - 1]! * stride;
       let same = true;
+      for (let k = 0; k < stride; k++)
+        if (rows[at + k] !== rows[other + k]) {
+        }
     }
   }
 }
