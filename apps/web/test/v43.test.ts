@@ -107,5 +107,8 @@ describe('compact vertex data', () => {
     const g = compact(box);
     expect(g.attributes['position']!.count).toBe(24);
     expect(g.index!.count).toBe(36);
+    const flat = compact(
+      new THREE.BoxGeometry(1, 1, 1).toNonIndexed().deleteAttribute('normal').deleteAttribute('uv'),
+    );
   });
 });
