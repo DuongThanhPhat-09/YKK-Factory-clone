@@ -154,9 +154,12 @@ function follow(track: Track, c: number, out: { x: number; y: number; z: number 
   out.z = mix(a[3], b[3], u);
 }
 /**
- * One round: a product is taken from the tray, looked at and put into the carton, which is moved aside. Then it comes
- * back, and the product is taken out, checked once more and put back on the tray. So it can begin again, and nothing
- * comes from nowhere or goes there. It is a picture of packing: no stock is counted by it.
+ * One round, when the machine beside the table has made something: the product comes onto the tray from the machine's
+ * side, is taken up and looked at, and put into the carton. The flaps are pressed down and the full carton is pushed
+ * aside onto the line, and the next, empty one is pulled in. Then the packer stands ready for the next product. While
+ * the machine makes nothing, there is nothing to pack: the packer stands ready, and now and then looks over at it.
+ * Whether a round has a product is decided as it begins (see Supply), so a round is never broken off half way. It is
+ * a picture of packing: no stock is counted by it.
  */
 const PRODUCT: Track = [
   [0, TRAY.x, TRAY.y, TRAY.z],
