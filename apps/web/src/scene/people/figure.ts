@@ -197,6 +197,7 @@ function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometr
   let shape = shapes.get(near);
   if (!shape) {
     const attributes = Object.fromEntries(SHARED.map((n) => [n, g.attributes[n]])) as Shape['attributes'];
+    shapes.set(near, (shape = { attributes, index: g.index!, users: 0 }));
   } else if (
     !sameArray(shape.index.array, g.index!.array) ||
     !SHARED.every((n) => sameArray(shape!.attributes[n].array, g.attributes[n]!.array))
