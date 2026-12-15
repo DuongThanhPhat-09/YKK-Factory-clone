@@ -1,6 +1,13 @@
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 
+/**
+ * The ambient occlusion pass keeps an atlas of depth images in a helper of its own, which its library does not give
+ * back when the pass is taken away: each time the HIGH preset was left, one more stayed on the graphics card. It is
+ * let go of when the pass goes. The pass builds it again on its next picture, should it still be there.
+ */
+export const keepsNoAtlas = (pass: unknown) => () =>
+  (pass as { depthMipAtlas?: { releaseTarget?: () => void } } | null)?.depthMipAtlas?.releaseTarget?.();
 /** HIGH preset only: ambient occlusion, restrained bloom, anti-aliasing. */
 export default function Effects() {
   return (
