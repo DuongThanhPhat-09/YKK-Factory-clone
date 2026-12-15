@@ -64,6 +64,7 @@ function ContextGuard({ onRestored }: { onRestored: () => void }) {
   return null;
 }
 
+const TONE_MAPPING = THREE.ACESFilmicToneMapping;
 const DPR: Record<string, [number, number]> = { LOW: [0.75, 1], MEDIUM: [1, 1.25], HIGH: [1, 1.75] };
 
 export default function Scene({ active }: { active: boolean }) {
