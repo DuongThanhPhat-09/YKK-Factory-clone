@@ -239,6 +239,7 @@ describe('changing the quality', () => {
       camera: new THREE.PerspectiveCamera(),
       effects: false,
       shadows: { map: false, casting: new Map([[sun, false]]) },
+      toneMapping: THREE.ACESFilmicToneMapping,
     };
   });
 });
