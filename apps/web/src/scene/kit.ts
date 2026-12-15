@@ -82,7 +82,9 @@ export class Builder {
     pos: V3 = [0, 0, 0],
     rot: V3 = [0, 0, 0],
   ): this {
-    const g = geometry.index ? geometry.toNonIndexed() : geometry;
+    // Corners stay shared as the shape made them, and a shape without an index gets one. A shape with an index is
+    // taken over and changed: every caller hands in one made for the purpose.
+    const g = indexed(geometry);
     g.applyMatrix4(
       new THREE.Matrix4().compose(
         new THREE.Vector3(...pos),
