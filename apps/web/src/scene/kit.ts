@@ -822,6 +822,7 @@ export class Builder {
   build(): Part[] {
     return [...this.parts].map(([surface, list]) => {
       const merged = mergeGeometries(list, false);
+      if (!merged) throw new Error('geometry merge failed');
       list.forEach((g) => g.dispose());
       geometry.computeBoundingBox();
       geometry.computeBoundingSphere();
