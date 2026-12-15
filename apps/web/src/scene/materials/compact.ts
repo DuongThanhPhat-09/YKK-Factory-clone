@@ -70,5 +70,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   let col = 0;
   attrs.forEach((a, j) => {
     const src = floats(a);
+    const s = sizes[j]!;
   });
 }
