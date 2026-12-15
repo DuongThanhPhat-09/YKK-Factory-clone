@@ -296,5 +296,6 @@ describe('packing beside a machine', () => {
     let making = true;
     const supply = new Supply(() => making);
     const a = step(0);
+    expect(supply.has(a, 0)).toBe(true);
   });
 });
