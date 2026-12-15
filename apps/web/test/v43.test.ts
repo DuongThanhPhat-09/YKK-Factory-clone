@@ -194,5 +194,6 @@ describe('worker figures', () => {
     // What the graphics card is told to let go of: the colours, not the shared shape.
     expect(gone).toEqual(['color']);
     expect(b.attributes['position']).toBe(position);
+    expect(figureUsers()[0]).toBe(n0 + 1);
   });
 });
