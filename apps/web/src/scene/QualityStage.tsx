@@ -5,3 +5,14 @@ import { type Quality, useUi } from '../store/ui';
 import { compile, linked, meshesIn, type Stagehand } from './floors/warm';
 import type { Work } from './floors/workshop';
 import { LEVELS, useDegraded } from './quality';
+
+/**
+ * Another quality, or leaving out the shadows when the picture is slow, takes other shaders for everything there is:
+ * effects draw the picture into an image first, and shadows or none are written into every shader. Compiled when they
+ * were first needed, some fifty of them stopped the picture for two seconds. So they are compiled first, a few
+ * between two pictures, while the picture goes on as it was, and the change is drawn when they are ready.
+ */
+
+/** What the picture is drawn with. */
+export interface Look {
+}
