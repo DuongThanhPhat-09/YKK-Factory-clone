@@ -207,4 +207,6 @@ describe('worker figures', () => {
 });
 
 describe('changing the quality', () => {
+  it('waits for shaders only where the shaders differ', () => {
+  });
 });
