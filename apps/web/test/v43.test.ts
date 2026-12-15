@@ -205,3 +205,6 @@ describe('worker figures', () => {
     expect(figureUsers()[0]).toBe(n0);
   });
 });
+
+describe('changing the quality', () => {
+});
