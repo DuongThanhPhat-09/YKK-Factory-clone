@@ -39,5 +39,6 @@ describe('compact vertex data', () => {
     const src = new THREE.CylinderGeometry(0.4, 0.5, 1.2, 24).toNonIndexed();
     const pos = src.attributes['position']!;
     const colors = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) colors.set([0.03 + 0.4 * Math.abs(pos.getY(i)), 0.21, 0.77], i * 3);
   });
 });
