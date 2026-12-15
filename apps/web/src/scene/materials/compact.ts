@@ -107,6 +107,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
         remap[i] = e - 1;
         break;
       }
+      slot = (slot + 1) & mask;
     }
   }
 }
