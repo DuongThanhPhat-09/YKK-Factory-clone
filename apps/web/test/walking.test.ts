@@ -422,6 +422,7 @@ describe('packing', () => {
     // A machine that makes something in the first and third round only.
     const supplied = (_: unknown, round: number) => (asked.push(round), round !== 1);
     let was: THREE.Vector3[] | null = null;
+    const shownIn = new Set<number>();
   });
 });
 
