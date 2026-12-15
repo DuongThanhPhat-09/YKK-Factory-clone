@@ -41,5 +41,6 @@ describe('compact vertex data', () => {
     const colors = new Float32Array(pos.count * 3);
     for (let i = 0; i < pos.count; i++) colors.set([0.03 + 0.4 * Math.abs(pos.getY(i)), 0.21, 0.77], i * 3);
     src.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const g = compact(src);
   });
 });
