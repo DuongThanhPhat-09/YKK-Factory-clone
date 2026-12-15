@@ -227,6 +227,7 @@ describe('changing the quality', () => {
     const gl = {
       shadowMap: { enabled: true },
       toneMapping: THREE.NoToneMapping as THREE.ToneMapping,
+      getRenderTarget: () => target,
     };
   });
 });
