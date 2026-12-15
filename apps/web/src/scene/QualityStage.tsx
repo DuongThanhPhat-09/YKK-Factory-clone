@@ -91,6 +91,7 @@ export function QualityStage({
         shadows: { map: to.shadowMap, casting },
         toneMapping,
       };
+      job.current = { key: keyOf(wanted), work: prepare(s, scene, to.effects ? loadEffects() : null) };
     }
   });
 }
