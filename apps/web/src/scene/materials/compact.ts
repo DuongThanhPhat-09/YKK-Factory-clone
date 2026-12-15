@@ -90,6 +90,8 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
     let slot = (h ^ (h >>> 15)) & mask;
     for (;;) {
       const e = table[slot]!;
+      if (e === 0) {
+      }
     }
   }
 }
