@@ -170,6 +170,8 @@ describe('worker figures', () => {
       const all = Array.from({ length: 14 }, (_, i) => figureGeometry(lookOf(i), near));
       const first = all[0]!;
       for (const g of all) {
+        for (const n of ['position', 'normal', 'aKind', 'skinIndex', 'skinWeight'])
+          expect(g.attributes[n]).toBe(first.attributes[n]);
       }
     }
   });
