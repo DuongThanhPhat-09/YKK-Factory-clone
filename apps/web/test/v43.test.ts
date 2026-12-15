@@ -214,5 +214,6 @@ describe('changing the quality', () => {
     expect(needsShaders(at('MEDIUM'), at('LOW'))).toBe(true); // no shadows
     expect(needsShaders(at('MEDIUM'), at('MEDIUM', true))).toBe(true); // the sun casts none
     expect(needsShaders(at('LOW'), at('LOW', true))).toBe(false); // there were none to leave out
+    expect(settingsOf(at('HIGH', true))).toEqual({ effects: true, shadowMap: true, sunCasts: false });
   });
 });
