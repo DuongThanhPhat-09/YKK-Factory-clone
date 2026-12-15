@@ -825,6 +825,7 @@ export class Builder {
       if (!merged) throw new Error('geometry merge failed');
       list.forEach((g) => g.dispose());
       const geometry = compact(merged);
+      merged.dispose();
       return { surface, geometry };
     });
   }
