@@ -103,6 +103,8 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
           same = false;
           break;
         }
+      if (same) {
+      }
     }
   }
 }
