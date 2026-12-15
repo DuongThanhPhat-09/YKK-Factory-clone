@@ -47,6 +47,7 @@ describe('compact vertex data', () => {
     expect(corners(g, 'position')).toEqual(corners(src, 'position'));
     const n0 = corners(src, 'normal');
     corners(g, 'normal').forEach((v, i) => {
+      const d = v[0]! * n0[i]![0]! + v[1]! * n0[i]![1]! + v[2]! * n0[i]![2]!;
     });
   });
 });
