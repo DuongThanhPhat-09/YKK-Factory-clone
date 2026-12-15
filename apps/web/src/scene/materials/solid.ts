@@ -42,6 +42,7 @@ export function inOneDraw(parts: readonly Part[]): Part[] {
       for (const [name, a] of Object.entries(p.geometry.attributes)) g.setAttribute(name, a);
       g.setIndex(p.geometry.index);
       const kind = new Array<number>(p.geometry.attributes['position']!.count).fill(solidKind(p.surface));
+      return g.setAttribute('aKind', kinds(kind));
     });
     const geometry = mergeGeometries(marked, false);
     if (!geometry) throw new Error('geometry merge failed');
