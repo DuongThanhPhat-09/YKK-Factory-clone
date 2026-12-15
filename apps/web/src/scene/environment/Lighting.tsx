@@ -33,8 +33,7 @@ const colorTarget = new THREE.Color();
  * switching a preset does not recompile any shader.
  */
 export function Lighting() {
-  const quality = useUi((s) => s.quality);
-  const bare = useDegraded((s) => s.level >= LEVELS);
+  const quality = useUi((s) => s.drawnQuality);
   const preset = useUi((s) => s.lighting);
   const floorId = useStage((s) => s.open);
   const scene = useThree((s) => s.scene);
