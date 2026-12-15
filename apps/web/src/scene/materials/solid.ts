@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Part } from '../kit';
+import { compact, kinds } from './compact';
 import { solidKind } from './surfaces';
 
 const known = new WeakMap<readonly Part[], Part[]>();
