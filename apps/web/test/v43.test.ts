@@ -235,6 +235,7 @@ describe('changing the quality', () => {
     };
     const s: Stagehand = {
       gl: gl as unknown as THREE.WebGLRenderer,
+      scene,
     };
   });
 });
