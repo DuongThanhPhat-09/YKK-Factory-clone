@@ -199,5 +199,6 @@ describe('worker figures', () => {
     takeFigure(a);
     expect(a.attributes['position']).toBe(position);
     expect(a.index).toBe(b.index);
+    releaseFigure(a);
   });
 });
