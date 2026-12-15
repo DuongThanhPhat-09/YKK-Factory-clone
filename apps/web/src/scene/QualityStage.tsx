@@ -67,5 +67,7 @@ export function QualityStage({
   useFrame(({ camera }) => {
     const wanted: Look = { quality: useUi.getState().quality, bare: useDegraded.getState().level >= LEVELS };
     const drawn: Look = { quality: useUi.getState().drawnQuality, bare: useDegraded.getState().bare };
+    const show = () => {
+    };
   });
 }
