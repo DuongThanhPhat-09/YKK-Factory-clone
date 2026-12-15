@@ -122,7 +122,7 @@ function FadeParts({ parts, set }: { parts: Part[]; set: FadeSet }) {
 }
 
 /** Another quality means putting the walls together anew, which can wait until what is urgent has been done. */
-const useLod = () => LOD[useDeferredValue(useUi((s) => s.quality))];
+const useLod = () => LOD[useDeferredValue(useUi((s) => s.drawnQuality))];
 
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
