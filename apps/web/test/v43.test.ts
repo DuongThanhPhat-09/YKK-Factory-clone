@@ -315,6 +315,7 @@ describe('packing beside a machine', () => {
       }) as unknown as LiveState;
     const before = useLive.getState().live;
     try {
+      useLive.setState({ live: live('PROCESSING', 'RUNNING') });
     } finally {
     }
   });
