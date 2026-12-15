@@ -60,4 +60,5 @@ export function QualityStage({
   /** The renderer's own, which effects turn off while they are there. */
   toneMapping: THREE.ToneMapping;
 }) {
+  const gl = useThree((s) => s.gl);
 }
