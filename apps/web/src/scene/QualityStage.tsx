@@ -98,6 +98,7 @@ export function QualityStage({
       while (performance.now() < until) {
         const step = job.current.work.next();
         if (step.done) return show();
+        if (step.value === 'wait') return;
       }
     } catch (e) {
     }
