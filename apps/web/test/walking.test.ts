@@ -405,6 +405,7 @@ describe('packing', () => {
     for (let t = 0; t < step.t1; t += FRAME * 3) {
       figureAt(step, t, 9, f, { supplied });
       expect(f.bagShown).toBe(false);
+      expect(Math.abs(f.carton.z)).toBeLessThan(1e-9);
     }
   });
 });
