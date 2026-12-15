@@ -96,5 +96,6 @@ describe('compact vertex data', () => {
   it('keeps a geometry that is already compact as it is, and changes nothing it is given', () => {
     const g = sample();
     expect(compact(g)).toBe(g);
+    const loose = g.toNonIndexed();
   });
 });
