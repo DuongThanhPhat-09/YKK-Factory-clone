@@ -83,4 +83,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const remap = new Uint32Array(count);
   const keep = new Uint32Array(count);
   let kept = 0;
+  for (let i = 0; i < count; i++) {
+  }
 }
