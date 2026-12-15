@@ -129,3 +129,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   for (const group of g.groups) out.addGroup(group.start, group.count, group.materialIndex);
   return out;
 }
+
+/** A new geometry with the same attributes and index, so that replacing one of them leaves `g` as it was. */
+function alike(g: THREE.BufferGeometry): THREE.BufferGeometry {
+}
