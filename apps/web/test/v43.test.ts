@@ -336,5 +336,6 @@ describe('leaving the HIGH preset', () => {
     const cleanUp = keepsNoAtlas(pass);
     expect(released).toBe(0);
     cleanUp();
+    expect(released).toBe(1);
   });
 });
