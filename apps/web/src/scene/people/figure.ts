@@ -171,6 +171,14 @@ class Skin {
 }
 const clampSlope = (k: number) => Math.max(-3, Math.min(3, k));
 
+/*
+ * Every worker has the same shape, and only colours differ: the places, directions, bone weights and triangles of a
+ * figure are kept once, near and far, for as long as the page is open (half a megabyte), and each worker's geometry
+ * has only its colours of its own. A geometry handed out here is taken into use with `takeFigure` and let go of with
+ * `releaseFigure`, never straight with `dispose`, which would take the shared data off the graphics card under the
+ * other workers.
+ */
+const SHARED = ['position', 'normal', 'aKind', 'skinIndex', 'skinWeight'] as const;
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
