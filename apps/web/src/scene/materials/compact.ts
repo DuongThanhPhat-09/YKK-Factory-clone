@@ -123,4 +123,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   });
   const old = g.index;
   const n = old ? old.count : count;
+  const index = kept > 65535 ? new Uint32Array(n) : new Uint16Array(n);
 }
