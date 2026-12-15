@@ -81,6 +81,7 @@ export function QualityStage({
       const to = settingsOf(wanted);
       const casting = new Map<THREE.Light, boolean>();
       scene.traverse((o) => {
+        if (o instanceof THREE.Light && o.userData['sun']) casting.set(o, to.sunCasts);
       });
     }
   });
