@@ -20,5 +20,6 @@ function corners(g: THREE.BufferGeometry, name: string): number[][] {
   for (let i = 0; i < n; i++) {
     const v = g.index ? g.index.getX(i) : i;
     const row: number[] = [];
+    for (let k = 0; k < a.itemSize; k++) row.push(a.getComponent(v, k));
   }
 }
