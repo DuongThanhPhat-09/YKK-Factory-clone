@@ -103,5 +103,6 @@ describe('compact vertex data', () => {
   });
 
   it('shares corners only where everything is the same: a box keeps hard edges with 24 corners, not 8', () => {
+    const box = new THREE.BoxGeometry(1, 1, 1).toNonIndexed();
   });
 });
