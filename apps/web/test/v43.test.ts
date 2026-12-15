@@ -266,5 +266,11 @@ describe('changing the quality', () => {
     };
     let done!: () => void;
     const first = new Promise<void>((r) => (done = r));
+    const work = prepare(
+      {
+      },
+      new THREE.Group(),
+      first,
+    );
   });
 });
