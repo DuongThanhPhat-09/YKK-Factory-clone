@@ -28,4 +28,5 @@ function corners(g: THREE.BufferGeometry, name: string): number[][] {
 
 function sample(): THREE.BufferGeometry {
   const b = new Builder(true);
+  b.box('metal', '#8a9099', [1, 2, 3], [0, 1, 0]);
 }
