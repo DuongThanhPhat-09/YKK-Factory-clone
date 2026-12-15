@@ -20,3 +20,7 @@ const isCompact = (g: THREE.BufferGeometry) => {
   const n = g.attributes['normal'];
   return g.index !== null && (!n || n.array instanceof Int8Array);
 };
+
+/** Every value of an attribute as 32-bit floats, one row after another. */
+function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): Float32Array {
+}
