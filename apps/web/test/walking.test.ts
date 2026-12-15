@@ -361,7 +361,7 @@ describe('carrying', () => {
 });
 
 describe('packing', () => {
-  it('moves one product and one carton about, never at a jump, and leaves them as they were', () => {
+  it('moves one product and one carton about, never at a jump, and leaves the carton as it was', () => {
     const f = newFigure();
     for (const seconds of [17, 22, 27]) {
       const step = rest('PACK', seconds);
