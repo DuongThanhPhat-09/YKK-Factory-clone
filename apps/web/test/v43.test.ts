@@ -43,5 +43,6 @@ describe('compact vertex data', () => {
     src.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const g = compact(src);
     expect(g.index).not.toBeNull();
+    expect(g.attributes['position']!.count).toBeLessThan(pos.count / 2);
   });
 });
