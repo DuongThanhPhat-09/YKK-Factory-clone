@@ -197,5 +197,6 @@ describe('worker figures', () => {
     expect(figureUsers()[0]).toBe(n0 + 1);
     // React may take a component back into use after its clean-up: the figure is whole again.
     takeFigure(a);
+    expect(a.attributes['position']).toBe(position);
   });
 });
