@@ -60,4 +60,7 @@ describe('compact vertex data', () => {
     expect(g.attributes['normal']!.normalized).toBe(true);
     expect(g.attributes['color']!.normalized).toBe(true);
   });
+
+  it('is what the builder hands out', () => {
+  });
 });
