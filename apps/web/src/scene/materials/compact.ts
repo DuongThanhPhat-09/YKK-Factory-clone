@@ -38,3 +38,6 @@ function directions(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute)
   for (let i = 0; i < src.length; i++) out[i] = Math.round(Math.max(-1, Math.min(1, src[i]!)) * 127);
   return new THREE.BufferAttribute(out, a.itemSize, true);
 }
+/** Values from 0 to 1 in 16 bits. */
+function shares(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): THREE.BufferAttribute {
+}
