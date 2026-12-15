@@ -1,1 +1,17 @@
 import * as THREE from 'three';
+
+/*
+ * Vertex data in fewer bytes. Built geometry used to keep every corner of every triangle apart, each with twelve
+ * 32-bit numbers: on five floors that came to some 130 MB in the page and as much on the graphics card. Here corners
+ * that are the same in every respect are shared, through an index, and directions, colours and what a surface is made
+ * of are stored as small integers that the graphics card turns back into the numbers they were.
+ *
+ *   position   3 x float32    unchanged
+ *   normal     3 x int8       normalized: within half a degree
+ *   uv         2 x float32    unchanged
+ *   color      3 x uint16     normalized: dark colours keep their tone, as they would not in 8 bits
+ *   aKind      1 x uint8      normalized: the shader multiplies it by 255 (see surfaces.ts)
+ */
+
+/** What `aKind` is multiplied by in the shader. */
+export const KIND_SCALE = 255;
