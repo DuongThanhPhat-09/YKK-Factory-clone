@@ -37,5 +37,6 @@ function sample(): THREE.BufferGeometry {
 describe('compact vertex data', () => {
   it('draws the same triangles: places exact, directions within half a degree, colours within 1/65535', () => {
     const src = new THREE.CylinderGeometry(0.4, 0.5, 1.2, 24).toNonIndexed();
+    const pos = src.attributes['position']!;
   });
 });
