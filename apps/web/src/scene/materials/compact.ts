@@ -47,4 +47,5 @@ function shares(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): TH
 }
 /** Small whole numbers, one byte each. */
 export function kinds(values: ArrayLike<number>): THREE.BufferAttribute {
+  const out = new Uint8Array(values.length);
 }
