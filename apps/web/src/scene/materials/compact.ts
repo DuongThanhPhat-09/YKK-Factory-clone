@@ -87,5 +87,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
     const at = i * stride;
     let h = 0x811c9dc5;
     for (let k = 0; k < stride; k++) h = Math.imul(h ^ rows[at + k]!, 0x01000193);
+    let slot = (h ^ (h >>> 15)) & mask;
   }
 }
