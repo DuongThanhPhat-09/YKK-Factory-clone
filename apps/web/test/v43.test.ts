@@ -211,5 +211,6 @@ describe('changing the quality', () => {
     const at = (quality: 'LOW' | 'MEDIUM' | 'HIGH', bare = false) => ({ quality, bare });
     expect(needsShaders(at('MEDIUM'), at('HIGH'))).toBe(true); // effects draw into an image first
     expect(needsShaders(at('HIGH'), at('MEDIUM'))).toBe(true);
+    expect(needsShaders(at('MEDIUM'), at('LOW'))).toBe(true); // no shadows
   });
 });
