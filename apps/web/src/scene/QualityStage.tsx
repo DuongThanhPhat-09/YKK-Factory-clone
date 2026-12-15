@@ -48,3 +48,5 @@ export function* prepare(s: Stagehand, root: THREE.Object3D, first: Promise<unkn
   yield* compile(s, meshesIn(root));
   yield* linked(s.gl);
 }
+
+const keyOf = (l: Look) => `${l.quality}${l.bare ? ' bare' : ''}`;
