@@ -122,10 +122,11 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   }, [i]);
   useEffect(() => {
     drawn.meshes.forEach((m) => takeFigure(m.geometry));
+    return () => {
+      drawn.meshes.forEach((m) => releaseFigure(m.geometry));
       drawn.skeleton.dispose();
-    },
-    [drawn],
-  );
+    };
+  }, [drawn]);
   const tote = useMemo(() => (boxed ? boxParts(BOX_COLORS[i % BOX_COLORS.length]!) : null), [boxed, i]);
   useEffect(() => () => tote?.forEach((p) => p.geometry.dispose()), [tote]);
   const packed = useMemo(() => (packs ? { carton: cartonParts(), bag: bagParts() } : null), [packs]);
