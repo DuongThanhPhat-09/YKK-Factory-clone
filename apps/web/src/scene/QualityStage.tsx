@@ -83,6 +83,8 @@ export function QualityStage({
       scene.traverse((o) => {
         if (o instanceof THREE.Light && o.userData['sun']) casting.set(o, to.sunCasts);
       });
+      const s: Stagehand = {
+      };
     }
   });
 }
