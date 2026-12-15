@@ -366,9 +366,7 @@ describe('packing', () => {
     for (const seconds of [17, 22, 27]) {
       const step = rest('PACK', seconds);
       figureAt(step, 0, 9, f);
-      const [bag, carton] = [f.bag.clone(), f.carton.clone()];
-      let [was, wasCarton] = [bag.clone(), carton.clone()];
-      let [near, inside, aside] = [0, 0, 0];
+      const carton = f.carton.clone();
       for (let t = 0; t < step.t1; t += FRAME) {
         figureAt(step, t, 9, f);
         expect(f.bag.distanceTo(was)).toBeLessThan(0.04);
