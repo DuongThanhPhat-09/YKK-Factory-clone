@@ -168,6 +168,7 @@ describe('worker figures', () => {
   it('share one shape between all workers, near and far, and keep their own colours', () => {
     for (const near of [true, false]) {
       const all = Array.from({ length: 14 }, (_, i) => figureGeometry(lookOf(i), near));
+      const first = all[0]!;
     }
   });
 });
