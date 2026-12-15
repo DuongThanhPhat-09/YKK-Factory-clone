@@ -84,5 +84,6 @@ describe('compact vertex data', () => {
     const ext = new THREE.ExtrudeGeometry(shape, { depth: 0.2, bevelEnabled: false });
     expect(ext.index).toBeNull();
     const before = ext.attributes['position']!.count;
+    const b = new Builder(true);
   });
 });
