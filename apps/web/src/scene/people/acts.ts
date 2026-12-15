@@ -205,6 +205,7 @@ export function packing(
   follow(PRODUCT, c, bag);
   // Inside the carton, it goes along with it.
   if (c > 4.6) bag.z += off;
+  fig.bagShown = has && c < AWAY_S;
   fig.carton.set(PACKED.x, TABLE.height + CARTON.height / 2, off);
 
   const [l, r] = st.arms;
