@@ -16,4 +16,5 @@ import { figureGeometry, figureUsers, lookOf, releaseFigure, takeFigure } from '
 function corners(g: THREE.BufferGeometry, name: string): number[][] {
   const a = g.attributes[name]!;
   const n = g.index ? g.index.count : a.count;
+  const out: number[][] = [];
 }
