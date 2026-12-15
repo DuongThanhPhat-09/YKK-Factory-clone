@@ -67,5 +67,6 @@ describe('compact vertex data', () => {
     b.cyl('metal', '#c4512a', 0.4, 1.2, [2, 0.6, 0]);
     const g = b.build()[0]!.geometry;
     expect(g.index).not.toBeNull();
+    expect(g.attributes['normal']!.array).toBeInstanceOf(Int8Array);
   });
 });
