@@ -335,5 +335,6 @@ describe('leaving the HIGH preset', () => {
     const pass = { depthMipAtlas: { releaseTarget: () => void released++ } };
     const cleanUp = keepsNoAtlas(pass);
     expect(released).toBe(0);
+    cleanUp();
   });
 });
