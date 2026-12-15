@@ -57,5 +57,7 @@ export function QualityStage({
   toneMapping,
 }: {
   loadEffects: () => Promise<unknown>;
+  /** The renderer's own, which effects turn off while they are there. */
+  toneMapping: THREE.ToneMapping;
 }) {
 }
