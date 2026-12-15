@@ -318,6 +318,7 @@ describe('packing beside a machine', () => {
       useLive.setState({ live: live('PROCESSING', 'RUNNING') });
       expect(produces('PCK-01')).toBe(true);
       useLive.setState({ live: live('STARVED', 'IDLE') });
+      expect(produces('PCK-01')).toBe(false);
     } finally {
     }
   });
