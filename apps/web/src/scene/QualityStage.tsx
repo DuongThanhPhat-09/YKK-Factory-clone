@@ -65,5 +65,6 @@ export function QualityStage({
   const job = useRef<{ key: string; work: Work } | null>(null);
 
   useFrame(({ camera }) => {
+    const wanted: Look = { quality: useUi.getState().quality, bare: useDegraded.getState().level >= LEVELS };
   });
 }
