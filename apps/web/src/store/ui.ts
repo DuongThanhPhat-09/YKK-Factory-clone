@@ -156,6 +156,7 @@ export const useUi = create<UiStore>((set) => {
     preset: 'overview',
     cameraTick: 0,
     quality: savedQuality(),
+    drawnQuality: savedQuality(),
     adaptive: localStorage.getItem(ADAPTIVE_KEY) !== 'off',
     showLabels: true,
     showFlow: false,
