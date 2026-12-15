@@ -64,4 +64,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const count = g.attributes['position']!.count;
   const sizes = attrs.map((a) => a.itemSize);
   const stride = sizes.reduce((n, s) => n + s, 0);
+  // Every corner as one row of 32-bit words.
+  const rows = new Uint32Array(count * stride);
 }
