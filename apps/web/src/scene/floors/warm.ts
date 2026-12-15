@@ -47,6 +47,7 @@ function aside(s: Stagehand, f: () => void): void {
   const { gl } = s;
   const before = gl.getRenderTarget();
   const map = gl.shadowMap.enabled;
+  const tone = gl.toneMapping;
   try {
     f();
   } finally {
