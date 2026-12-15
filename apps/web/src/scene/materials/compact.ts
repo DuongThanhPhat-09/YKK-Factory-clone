@@ -40,4 +40,5 @@ function directions(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute)
 }
 /** Values from 0 to 1 in 16 bits. */
 function shares(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): THREE.BufferAttribute {
+  const src = floats(a);
 }
