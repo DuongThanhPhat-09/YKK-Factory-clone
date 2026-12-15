@@ -202,5 +202,6 @@ describe('worker figures', () => {
     releaseFigure(a);
     releaseFigure(b);
     releaseFigure(b);
+    expect(figureUsers()[0]).toBe(n0);
   });
 });
