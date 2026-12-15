@@ -143,3 +143,7 @@ function alike(g: THREE.BufferGeometry): THREE.BufferGeometry {
 export function indexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
   return g.index ? g : shared(g);
 }
+
+/** The same geometry in the compact form. One that is compact already is returned as it is. */
+export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
+}
