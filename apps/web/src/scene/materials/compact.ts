@@ -59,4 +59,5 @@ export function kinds(values: ArrayLike<number>): THREE.BufferAttribute {
  * the picture is moving.
  */
 function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const names = Object.keys(g.attributes);
 }
