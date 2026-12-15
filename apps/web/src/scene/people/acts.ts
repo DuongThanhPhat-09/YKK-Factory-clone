@@ -173,6 +173,8 @@ const PRODUCT: Track = [
   [PACK_S, PACKED.x, PACKED.y, PACKED.z],
 ];
 const asideAt = (c: number) => ease((c - 5.9) / 0.9) * (1 - ease((c - 7.7) / 0.9));
+/** When the full carton is out of the way, the product in it is gone with it. */
+const AWAY_S = 7.2;
 
 /** Puts carton and product where they are when nobody is at work on them. */
 export function packingAtRest(fig: Figure): void {
