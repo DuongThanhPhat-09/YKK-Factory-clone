@@ -169,6 +169,8 @@ describe('worker figures', () => {
     for (const near of [true, false]) {
       const all = Array.from({ length: 14 }, (_, i) => figureGeometry(lookOf(i), near));
       const first = all[0]!;
+      for (const g of all) {
+      }
     }
   });
 });
