@@ -42,4 +42,5 @@ function directions(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute)
 function shares(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): THREE.BufferAttribute {
   const src = floats(a);
   const out = new Uint16Array(src.length);
+  for (let i = 0; i < src.length; i++) out[i] = Math.round(Math.max(0, Math.min(1, src[i]!)) * 65535);
 }
