@@ -48,6 +48,7 @@ interface UiStore {
   preset: CameraPreset;
   /** Changes whenever the camera should move. */
   cameraTick: number;
+  /** The quality chosen. */
   quality: Quality;
   /** Leaves out detail when the picture is slow for long. */
   adaptive: boolean;
