@@ -134,4 +134,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
 function alike(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const out = new THREE.BufferGeometry();
   for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a);
+  out.setIndex(g.index);
 }
