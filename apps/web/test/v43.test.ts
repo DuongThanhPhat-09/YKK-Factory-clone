@@ -78,6 +78,7 @@ describe('compact vertex data', () => {
   it('gives shapes without an index one, so that all can be merged, and leaves the shape as it was', () => {
     const shape = new THREE.Shape([
       new THREE.Vector2(0, 0),
+      new THREE.Vector2(1, 0),
     ]);
   });
 });
