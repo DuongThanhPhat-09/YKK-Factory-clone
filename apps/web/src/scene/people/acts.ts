@@ -230,9 +230,9 @@ export function packing(
   );
   reachFor(
     r,
-    mix(PACKED.x - 0.05, bag.x - 0.02, has),
-    mix(y, bag.y + 0.02, has),
-    mix(off + half, bag.z + (edge - 0.03) * helps, has),
+    mix(PACKED.x - 0.05, bag.x - 0.02, holds),
+    mix(y, bag.y + 0.02, holds),
+    mix(off + half, bag.z + (edge - 0.03) * helps, holds),
     k,
     mix(grip, 0.25 + 0.6 * helps, has),
   );
