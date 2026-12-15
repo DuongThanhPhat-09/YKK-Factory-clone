@@ -184,5 +184,6 @@ describe('worker figures', () => {
     const [n0] = figureUsers();
     const a = figureGeometry(lookOf(1), true);
     const b = figureGeometry(lookOf(2), true);
+    takeFigure(a);
   });
 });
