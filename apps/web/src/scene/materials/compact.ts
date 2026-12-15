@@ -92,6 +92,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
       const e = table[slot]!;
       if (e === 0) {
         table[slot] = kept + 1;
+        keep[kept] = i;
       }
     }
   }
