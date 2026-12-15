@@ -212,6 +212,7 @@ export function packing(
   const [l, r] = st.arms;
   // The right hand has the product; the left one helps to hold it up, and otherwise keeps the carton in place.
   const holds = between(c, 0.85, 4.65, 0.35);
+  const helps = between(c, 2.15, 3.45, 0.5);
   const moves = between(c, 5.7, 8.7, 0.5);
   // Flaps down, when it is full.
   const shut = 0.16 * between(c, 4.95, 5.45, 0.4);
