@@ -84,6 +84,7 @@ export function QualityStage({
         if (o instanceof THREE.Light && o.userData['sun']) casting.set(o, to.sunCasts);
       });
       const s: Stagehand = {
+        gl,
       };
     }
   });
