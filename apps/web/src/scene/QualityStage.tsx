@@ -77,5 +77,7 @@ export function QualityStage({
       return;
     }
     if (!needsShaders(drawn, wanted)) return show();
+    if (job.current?.key !== keyOf(wanted)) {
+    }
   });
 }
