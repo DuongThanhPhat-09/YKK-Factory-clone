@@ -233,5 +233,7 @@ describe('changing the quality', () => {
         void seen.push({ map: gl.shadowMap.enabled, tone: gl.toneMapping, target, sun: sun.castShadow }),
       info: { programs: [] },
     };
+    const s: Stagehand = {
+    };
   });
 });
