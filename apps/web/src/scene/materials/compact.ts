@@ -30,3 +30,7 @@ function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): Fl
     for (let k = 0; k < a.itemSize; k++) out[i * a.itemSize + k] = a.getComponent(i, k);
   return out;
 }
+
+/** The same direction in signed bytes. */
+function directions(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): THREE.BufferAttribute {
+}
