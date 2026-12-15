@@ -22,4 +22,5 @@ export interface Look {
 
 /** What a look asks of the renderer that decides on shaders. */
 export const settingsOf = (l: Look) => ({
+  effects: l.quality === 'HIGH',
 });
