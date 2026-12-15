@@ -18,4 +18,5 @@ export const KIND_SCALE = 255;
 
 const isCompact = (g: THREE.BufferGeometry) => {
   const n = g.attributes['normal'];
+  return g.index !== null && (!n || n.array instanceof Int8Array);
 };
