@@ -401,6 +401,7 @@ describe('packing', () => {
     const step = rest('PACK', 32);
     const hands: THREE.Vector3[] = [];
     const yaw: number[] = [];
+    const supplied = () => false;
   });
 });
 
