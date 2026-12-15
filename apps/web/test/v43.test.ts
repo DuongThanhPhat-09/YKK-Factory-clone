@@ -225,6 +225,7 @@ describe('changing the quality', () => {
     const seen: object[] = [];
     let target: unknown = { left: 'by effects' };
     const gl = {
+      shadowMap: { enabled: true },
     };
   });
 });
