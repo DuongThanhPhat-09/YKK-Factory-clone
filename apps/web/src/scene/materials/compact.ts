@@ -113,5 +113,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const out = new THREE.BufferGeometry();
   col = 0;
   sizes.forEach((s, j) => {
+    const data = new Float32Array(kept * s);
   });
 }
