@@ -61,4 +61,5 @@ export function QualityStage({
   toneMapping: THREE.ToneMapping;
 }) {
   const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
 }
