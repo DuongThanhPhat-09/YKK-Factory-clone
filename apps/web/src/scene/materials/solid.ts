@@ -13,7 +13,10 @@ function shareArrays(from: THREE.BufferGeometry[], merged: THREE.BufferGeometry)
     let at = 0;
     for (const g of from) {
       const a = g.attributes[name]!;
-      g.setAttribute(name, new THREE.BufferAttribute(all.subarray(at, at + a.array.length), a.itemSize));
+      g.setAttribute(
+        name,
+        new THREE.BufferAttribute(all.subarray(at, at + a.array.length), a.itemSize, a.normalized),
+      );
       at += a.array.length;
     }
   }
