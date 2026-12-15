@@ -69,6 +69,7 @@ export function QualityStage({
     const drawn: Look = { quality: useUi.getState().drawnQuality, bare: useDegraded.getState().bare };
     const show = () => {
       job.current = null;
+      if (drawn.quality !== wanted.quality) useUi.setState({ drawnQuality: wanted.quality });
     };
   });
 }
