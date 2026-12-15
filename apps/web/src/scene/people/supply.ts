@@ -13,4 +13,6 @@ export const produces = (id: string): boolean => processing(id) && !STOPPED.has(
  */
 export class Supply {
   private readonly decided = new WeakMap<PersonStep, boolean[]>();
+
+  constructor(private readonly makes: () => boolean) {}
 }
