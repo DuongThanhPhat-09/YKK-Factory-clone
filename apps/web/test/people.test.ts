@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { type Activity, type LiveState, PEOPLE, type PersonStep, personStepAt, PERSON_R } from '@twin/shared';
+import { type Activity, type LiveState, PEOPLE, type PersonStep, PERSON_R } from '@twin/shared';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { AssetPlayer } from '../src/scene/people/asset';
@@ -61,18 +61,22 @@ describe('how people move', () => {
     const point = new THREE.Vector3();
     let worst = 0;
     let where = '';
+    let spin = 0;
+    let spun = '';
     const changes = new Set<string>();
     for (const [i, steps] of rounds) {
       let was: THREE.Vector3[] | null = null;
+      let faced: THREE.Quaternion[] | null = null;
       const [from, to] = [steps[0]!.t0, Math.min(steps.at(-1)!.t1, steps[0]!.t0 + 12)];
       let prev: PersonStep | null = null;
       for (let t = from; t < to; t += FRAME) {
-        const step = personStepAt(steps, t)!;
+        const n = steps.findLastIndex((x) => x.t0 <= t + 1e-9);
+        const step = steps[n]!;
         if (prev && prev !== step)
           changes.add(
             `${prev.kind === 'rest' ? prev.do : prev.kind}>${step.kind === 'rest' ? step.do : step.kind}`,
           );
-        figureAt(step, t, i, f);
+        figureAt(step, t, i, f, { prev: steps[n - 1], next: steps[n + 1] });
         const [c, s] = [Math.cos(f.heading), Math.sin(f.heading)];
         const now = f.position.map((p) =>
           point.set(f.x + p.x * c - p.z * s, f.y + p.y, f.z + p.x * s + p.z * c).clone(),
@@ -86,11 +90,23 @@ describe('how people move', () => {
             }
           });
         was = now;
+        // Nor does a limb spin round its own length, which its ends do not show.
+        const faces = f.rotation.map((q) => q.clone());
+        if (faced)
+          faces.forEach((q, k) => {
+            const a = q.angleTo(faced![k]!);
+            if (a > spin) {
+              spin = a;
+              spun = `${PEOPLE[i]!.id} ${BONES[k]} ${step.kind === 'rest' ? step.do : step.kind} ${(t - step.t0).toFixed(3)}`;
+            }
+          });
+        faced = faces;
         prev = step;
       }
     }
     // Eight metres a second would be a thrown arm: 13 cm in one picture.
     expect(worst, where).toBeLessThan(0.09);
+    expect(spin, spun).toBeLessThan(0.3);
     expect(changes.size).toBeGreaterThan(8);
   });
 

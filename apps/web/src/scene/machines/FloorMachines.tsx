@@ -1,4 +1,3 @@
-import { useFrame } from '@react-three/fiber';
 import {
   type FloorDef,
   machineById,
@@ -7,26 +6,24 @@ import {
   type WarehouseDef,
   WAREHOUSES,
 } from '@twin/shared';
-import { useLayoutEffect, useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
-import { type Quality, useUi } from '../../store/ui';
+import { isDrawn, useStage } from '../../store/stage';
+import { useUi } from '../../store/ui';
+import { useFloorFrame, useFloorQuality } from '../floors/context';
+import { LOD } from '../floors/keeper';
 import type { Lod } from '../kit';
 import { degraded, nearer } from '../quality';
 import { useRelease } from '../useRelease';
 import { asrsBeacon, Warehouse3D } from '../warehouse/Warehouse3D';
 import { machineModel, MODEL_OVERRIDES, type ModelType, variantOf } from './index';
 import { MachineBatch } from './MachineBatch';
-import { drawnFar } from './lod';
+import { drawnFar, firstFar } from './lod';
 import { MachineFrame } from './MachineFrame';
 import { type Marked, StatusMarkers } from './StatusMarkers';
 
-export const LOD: Record<Quality, Lod> = { LOW: 0, MEDIUM: 1, HIGH: 2 };
-
-/**
- * The detailed and the simplified drawing of one group of machines. Only the one in use is updated. The simplified one
- * is made the first time the camera is far enough away, and then kept.
- */
+/** The detailed and the simplified drawing of one group of machines. Only the one in use is updated. */
 interface Pair {
   near: MachineBatch;
   far: MachineBatch | null;
@@ -45,7 +42,7 @@ const modelOf = (d: MachineDef, lod: Lod) =>
 export function FloorMachines({ floor }: { floor: FloorDef }) {
   const placements = useLive((s) => s.placements);
   const departmentId = useUi((s) => s.departmentId);
-  const lod = LOD[useUi((s) => s.quality)];
+  const lod = LOD[useFloorQuality()];
   const machines = useMemo(() => MACHINES.filter((m) => m.floorId === floor.id), [floor.id]);
   const stores = useMemo(
     () => WAREHOUSES.filter((w: WarehouseDef) => machineById.get(w.machineId)?.floorId === floor.id),
@@ -62,7 +59,10 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     const pairs: Pair[] = [...groups.values()].map((defs) => {
       const type = defs[0]!.type as ModelType;
       const near = new MachineBatch(defs, machineModel(type, variantOf(defs[0]!), lod));
-      return { near, far: null, useFar: false };
+      // At the lowest quality the detailed one is the simplified one.
+      const far = lod > 0 ? new MachineBatch(defs, modelOf(defs[0]!, 0)!) : null;
+      far?.hide();
+      return { near, far, useFar: false };
     });
     const marked: Marked[] = machines.map((def) => ({
       def,
@@ -70,7 +70,7 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
     }));
     const markers = new StatusMarkers(marked);
     const root = new THREE.Group();
-    root.add(markers.group, ...pairs.map((p) => p.near.group));
+    root.add(markers.group, ...pairs.flatMap((p) => [p.near.group, ...(p.far ? [p.far.group] : [])]));
     return { root, pairs, markers };
   }, [machines, stores, lod]);
 
@@ -92,25 +92,27 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
   }, [scene, placements]);
   useLayoutEffect(() => scene.markers.setHighlight(departmentId), [scene, departmentId]);
 
-  useFrame(({ camera, clock }, rawDt) => {
+  const seen = useRef(false);
+  useFloorFrame(({ camera, clock }, rawDt) => {
     const dt = Math.min(rawDt, 0.1);
     frustum.setFromProjectionMatrix(
       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
     );
     camera.getWorldPosition(eye);
     const parent = scene.root.matrixWorld;
+    // A floor that comes into view has not been drawn either way lately, and while the camera is on its way there,
+    // where it comes from says nothing about where it stops.
+    const stage = useStage.getState();
+    const drawn = isDrawn(stage, floor.id);
+    const fresh = (drawn && !seen.current) || stage.phase === 'TRANSITIONING';
+    seen.current = drawn;
     for (const p of scene.pairs) {
-      const far = lod > 0 && drawnFar(p.near.distanceTo(eye, parent) * nearer(degraded.level), p.useFar);
+      const d = p.near.distanceTo(eye, parent) * nearer(degraded.level);
+      const far = p.far !== null && (fresh ? firstFar(d) : drawnFar(d, p.useFar));
       if (far !== p.useFar) {
-        if (!p.far) {
-          const { defs } = p.near;
-          p.far = new MachineBatch(defs, modelOf(defs[0]!, 0)!);
-          p.far.place(useLive.getState().placements);
-          scene.root.add(p.far.group);
-        }
         // The one going out stops drawing; the one coming in is posed afresh by its update.
         p.near.hide();
-        p.far.hide();
+        p.far?.hide();
         p.useFar = far;
       }
       (p.useFar ? p.far! : p.near).update(dt, frustum, parent);

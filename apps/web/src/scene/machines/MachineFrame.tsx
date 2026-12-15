@@ -5,9 +5,11 @@ import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { STATUS, StatusIcon } from '../../components/ui';
 import { useLive } from '../../store/live';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import type { Part } from '../kit';
 import { Label } from '../Label';
+import { noRaycast } from '../Parts';
 import { MODEL_OVERRIDES } from './index';
 import { BoxOutline, Outline } from './Outline';
 
@@ -34,11 +36,14 @@ export const MachineFrame = memo(function MachineFrame({
 }) {
   const status = useLive((s) => s.live?.machines[def.id]?.status ?? 'OFFLINE');
   const place = useLive((s) => s.placements[def.id]);
-  const selected = useUi((s) => s.machineId === def.id);
+  // The machines of other floors are in the scene too, but out of sight and out of reach.
+  const here = useStage((s) => s.shown === def.floorId);
+  const selected = useUi((s) => s.machineId === def.id) && here;
   const showLabels = useUi((s) => s.showLabels);
   const select = useUi((s) => s.selectMachine);
   const focus = useUi((s) => s.focusMachine);
-  const [hover, setHover] = useState(false);
+  const [over, setHover] = useState(false);
+  const hover = over && here;
   const p = PROFILES[def.type];
   const [w, d] = p.footprint;
 
@@ -64,6 +69,7 @@ export const MachineFrame = memo(function MachineFrame({
         material={hitMaterial}
         position={[0, p.height / 2, 0]}
         scale={[w, p.height, d]}
+        raycast={here ? THREE.Mesh.prototype.raycast : noRaycast}
         onClick={(e: ThreeEvent<MouseEvent>) => {
           e.stopPropagation();
           if (e.delta < 6) select(def.id);
@@ -83,7 +89,7 @@ export const MachineFrame = memo(function MachineFrame({
       {(selected || hover) &&
         (outline ? <Outline parts={outline} kind={kind} /> : <BoxOutline size={box} kind={kind} />)}
       {/* A fault stays marked even with labels switched off. */}
-      {(hover || selected || (trouble && showLabels) || status === 'FAULT') && (
+      {here && (hover || selected || (trouble && showLabels) || status === 'FAULT') && (
         <Label position={[0, p.height + 0.9, 0]} z={selected || hover ? 25 : 20} interactive={false}>
           <div
             className={`whitespace-nowrap rounded-md border px-2 py-1 text-[11px] font-medium shadow-lg ${status === 'FAULT' ? 'pulse-crit' : ''}`}

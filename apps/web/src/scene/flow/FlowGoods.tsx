@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { simRunning, useLive } from '../../store/live';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
 import type { Part, Surface } from '../kit';
@@ -386,14 +387,15 @@ export function Goods() {
 
   useFrame(({ clock }, rawDt) => {
     const { live, placements } = useLive.getState();
-    const { entered, floorId, showFlow, flowMode, flowFilter, route } = useUi.getState();
+    const { showFlow, flowMode, flowFilter, route } = useUi.getState();
+    const { shown: floorId } = useStage.getState();
     if (!live) return;
     const now = clock.elapsedTime;
     playback.receive(live.flow, now);
     playback.tick(now, Math.min(rawDt, 0.1), simRunning());
     const flow = playback.shown!;
     const live3d = showFlow && flowMode === 'live';
-    const inside = entered !== null && floorId !== null;
+    const inside = floorId !== null;
     // The product route highlights; the live view filters.
     const filter = !showFlow
       ? NO_FILTER

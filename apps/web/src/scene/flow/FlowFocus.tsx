@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { useShallow } from 'zustand/react/shallow';
 import { useLive } from '../../store/live';
 import { useTrace } from '../../store/trace';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
 import { Label } from '../Label';
@@ -32,7 +33,7 @@ interface Stroke {
 
 /** Lines along transport paths. On an open floor, only the stretches on that floor. */
 function Strokes({ strokes, width, opacity }: { strokes: Stroke[]; width: number; opacity: number }) {
-  const floorId = useUi((s) => (s.entered ? s.floorId : null));
+  const floorId = useStage((s) => s.shown);
   const { points, colors } = useMemo(() => {
     const points: Point3[] = [];
     const colors: [number, number, number][] = [];
@@ -152,7 +153,7 @@ function BatchFocus({ id }: { id: string }) {
     const g = group.current;
     if (!g) return;
     const at = drawnAt.get(id);
-    const { entered, floorId } = useUi.getState();
+    const { shown } = useStage.getState();
     if (at) g.position.copy(at);
     else {
       const spot = batch ? spotOf(batch, placements) : null;
@@ -160,8 +161,8 @@ function BatchFocus({ id }: { id: string }) {
       g.visible = spot !== null;
       if (!spot) return;
     }
-    g.visible = !entered || !floorId || onFloor(g.position, floorId);
-    g.scale.setScalar(entered ? 1 : 2.4);
+    g.visible = !shown || onFloor(g.position, shown);
+    g.scale.setScalar(shown ? 1 : 2.4);
   });
 
   return (
@@ -194,7 +195,7 @@ function BatchFocus({ id }: { id: string }) {
 
 /** Stages that hold up production, marked where they are. */
 function Bottlenecks() {
-  const floorId = useUi((s) => (s.entered ? s.floorId : null));
+  const floorId = useStage((s) => s.shown);
   const select = useUi((s) => s.selectMachine);
   const list = useLive((s) => s.live?.flow.bottlenecks);
   const placements = useLive((s) => s.placements);

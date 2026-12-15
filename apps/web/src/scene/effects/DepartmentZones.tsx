@@ -1,9 +1,9 @@
-import { useFrame } from '@react-three/fiber';
 import { departmentsOnFloor, type FloorDef } from '@twin/shared';
-import { useEffect, useMemo, useRef } from 'react';
+import { useContext, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
+import { FloorContext, useFloorFrame } from '../floors/context';
 import { noRaycast } from '../Parts';
 import { onRoute, routeDepartments } from './routes';
 
@@ -25,8 +25,14 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
     [depts],
   );
   useEffect(() => () => materials.forEach((m) => m.dispose()), [materials]);
+  const place = useContext(FloorContext);
   const age = useRef(0);
-  useFrame((_, dt) => {
+  const times = useRef(0);
+  useFloorFrame((_, dt) => {
+    if (place && place.times !== times.current) {
+      times.current = place.times;
+      age.current = 0;
+    }
     age.current += dt;
     for (let i = 0; i < depts.length; i++) {
       const d = depts[i]!;

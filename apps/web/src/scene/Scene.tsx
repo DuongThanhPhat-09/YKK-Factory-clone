@@ -1,6 +1,6 @@
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
 import { Canvas, useThree } from '@react-three/fiber';
-import { buildingById, BUILDINGS } from '@twin/shared';
+import { BUILDINGS, YARD } from '@twin/shared';
 import { useCallback, useState, lazy, Suspense, useEffect } from 'react';
 import * as THREE from 'three';
 import { useLive } from '../store/live';
@@ -15,9 +15,10 @@ import { TourCamera } from './camera/TourCamera';
 import { DEBUG, useDebug } from './debug/store';
 import { Lighting } from './environment/Lighting';
 import { Site } from './environment/Site';
+import { dissolve } from './floors/dissolve';
+import { Floors } from './floors/Floors';
 import { FlowFocus } from './flow/FlowFocus';
 import { Goods, motions, playback } from './flow/FlowGoods';
-import { Interior } from './Interior';
 import { LabelLayer } from './Label';
 import { driveOf } from './machines/drive';
 import { People } from './people/People';
@@ -65,9 +66,6 @@ const DPR: Record<string, [number, number]> = { LOW: [0.75, 1], MEDIUM: [1, 1.25
 
 export default function Scene({ active }: { active: boolean }) {
   const quality = useUi((s) => s.quality);
-  const entered = useUi((s) => s.entered);
-  const floorId = useUi((s) => s.floorId);
-  const floor = entered ? buildingById.get(entered)!.floors.find((f) => f.id === floorId) : undefined;
   const walked = useLive((s) => s.live?.flow.people !== undefined);
   const post = quality === 'HIGH';
   const [generation, setGeneration] = useState(0);
@@ -86,6 +84,10 @@ export default function Scene({ active }: { active: boolean }) {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.05,
         }}
+        // Asking for compiler messages makes the browser wait for the graphics driver.
+        onCreated={({ gl }) => {
+          gl.debug.checkShaderErrors = import.meta.env.DEV;
+        }}
         camera={{ fov: 38, near: 0.5, far: 900, position: [-94, 144, 258] }}
       >
         <PerformanceMonitor>
@@ -102,10 +104,10 @@ export default function Scene({ active }: { active: boolean }) {
           {BUILDINGS.map((b) => (
             <Exterior key={b.id} b={b} />
           ))}
-          {floor && <Interior key={floor.id} floor={floor} />}
+          <Floors />
           <Goods />
           <Contacts />
-          {walked && <People />}
+          {walked && <People floorId={YARD} />}
           <Lifts />
           <Doors />
           <FlowFocus />
@@ -114,6 +116,14 @@ export default function Scene({ active }: { active: boolean }) {
           {post && <Effects />}
         </Suspense>
       </Canvas>
+      <canvas
+        ref={(el) => {
+          dissolve.el = el;
+        }}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        style={{ opacity: 0 }}
+      />
       <LabelLayer />
     </>
   );

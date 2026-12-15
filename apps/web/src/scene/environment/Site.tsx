@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { uniforms } from '../materials/surfaces';
 import { useLive } from '../../store/live';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { dockParts, truckParts, Trucks } from './Trucks';
 import { yardParts } from '../building/Logistics';
@@ -240,7 +241,7 @@ const lawnColor = new THREE.Color(LAWN);
 function GroundTone() {
   const k = useRef(1);
   useFrame((_, dt) => {
-    const dark = useUi.getState().entered !== null ? uniforms.uNight.value : 0;
+    const dark = useStage.getState().open !== null ? uniforms.uNight.value : 0;
     k.current += (1 - dark * 0.8 - k.current) * Math.min(1, dt * 4);
     groundMaterial.color.setScalar(k.current);
     crownMaterial.color.setScalar(k.current);
@@ -444,7 +445,7 @@ function DeliveryTruck() {
 
 export function Site() {
   const showFlow = useUi((s) => s.showFlow);
-  const inside = useUi((s) => s.entered !== null);
+  const inside = useStage((s) => s.open !== null);
   useMemo(() => {
     if (groundMaterial.map) return;
     groundMaterial.map = groundTexture();

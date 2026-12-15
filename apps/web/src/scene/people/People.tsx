@@ -9,26 +9,36 @@ import {
   type PersonDef,
   type PersonStep,
   smoothDistance,
+  spotAt,
   TABLE,
   YARD,
 } from '@twin/shared';
-import { memo, useEffect, useMemo, useRef } from 'react';
+import { memo, useContext, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { clone as cloneRigged } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { useLive } from '../../store/live';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { withLod } from '../kit';
-import { LOD } from '../machines/FloorMachines';
+import { FloorContext, useFloorQuality } from '../floors/context';
+import { LOD } from '../floors/keeper';
 import { MATERIALS } from '../materials/surfaces';
 import { Parts } from '../Parts';
 import { degraded, nearer } from '../quality';
+import { packingAtRest } from './acts';
+import { anchorAt } from './anchors';
 import { AssetPlayer, PERSON_ASSET, type PersonAsset } from './asset';
 import { figureGeometry, lookOf, newSkeleton } from './figure';
-import { boxParts, furnitureParts } from './furniture';
-import { personNow } from './now';
-import { BOX, type Figure, figureAt, newFigure, SECONDS } from './pose';
+import { bagParts, boxParts, cartonParts, furnitureParts } from './furniture';
+import { type Now, personNow } from './now';
+import { type Around, BOX, type Figure, figureAt, newFigure, SECONDS } from './pose';
 
 /** Distance from the camera beyond which the simple figure is drawn. */
 const FAR_M = { LOW: 12, MEDIUM: 30, HIGH: 55 } as const;
+/** Beyond this, as a multiple of it, figures are moved in every other picture only. They are some twenty pixels high. */
+const TINY = 2.6;
+/** Share of a distance by which somebody has to come closer again, so that nobody flickers between the two. */
+const BAND = 0.1;
 /** People differ in height, but only so much that their hands still reach what they work at. */
 const heightOf = (i: number) => 0.96 + ((i * 5) % 7) * 0.012;
 const BOX_COLORS = ['#2f6db0', '#3c7457', '#b8632a'];
@@ -43,6 +53,33 @@ const ringMaterial = new THREE.MeshBasicMaterial({
   depthWrite: false,
 });
 
+const AT_REST = newFigure();
+packingAtRest(AT_REST);
+
+/** What is hidden cannot be pointed at. */
+function catchesPointer(this: THREE.Mesh, ray: THREE.Raycaster, hits: THREE.Intersection[]): void {
+  if (this.parent?.visible) THREE.Mesh.prototype.raycast.call(this, ray, hits);
+}
+
+const frustum = new THREE.Frustum();
+const seen = new THREE.Matrix4();
+const around = new THREE.Sphere(new THREE.Vector3(), 1.6);
+/** Pictures drawn so far, and when the last one was. */
+let pictures = 0;
+let looked = -1;
+/** Whether somebody is in the picture, or only just outside it. */
+function inView(camera: THREE.Camera, x: number, y: number, z: number): boolean {
+  // Once a picture, for everybody.
+  if (looked !== pictures) {
+    looked = pictures;
+    frustum.setFromProjectionMatrix(
+      seen.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+    );
+  }
+  around.center.set(x, y + 1, z);
+  return frustum.intersectsSphere(around);
+}
+
 /** Where everybody is who is drawn. */
 export const people = new Map<
   string,
@@ -51,6 +88,7 @@ export const people = new Map<
 
 /** Somebody at work: the figure, the box they carry about, and what can be clicked. */
 const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
+  const floor = useContext(FloorContext);
   const selected = useUi((s) => s.personId === def.id);
   const root = useRef<THREE.Group>(null);
   const box = useRef<THREE.Group>(null);
@@ -58,6 +96,9 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   figure.current ??= newFigure();
   const height = heightOf(i);
   const boxed = def.round.some((t) => t.do === 'PICK');
+  const packs = def.round.find((t) => t.do === 'PACK')?.spot;
+  const carton = useRef<THREE.Group>(null);
+  const bag = useRef<THREE.Group>(null);
 
   const drawn = useMemo(() => {
     const look = lookOf(i);
@@ -86,6 +127,13 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   );
   const tote = useMemo(() => (boxed ? boxParts(BOX_COLORS[i % BOX_COLORS.length]!) : null), [boxed, i]);
   useEffect(() => () => tote?.forEach((p) => p.geometry.dispose()), [tote]);
+  const packed = useMemo(() => (packs ? { carton: cartonParts(), bag: bagParts() } : null), [packs]);
+  useEffect(
+    () => () => {
+      for (const p of packed ? [...packed.carton, ...packed.bag] : []) p.geometry.dispose();
+    },
+    [packed],
+  );
   // For looking at it from a test.
   useEffect(() => {
     if (!import.meta.env.DEV) return () => void people.delete(def.id);
@@ -97,34 +145,75 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       delete all[i];
     };
   }, [i, def]);
-  const last = useRef({ t: -1, step: null as PersonStep | null });
+  const last = useRef({ t: -1, step: null as PersonStep | null, far: true, asleep: false });
+  const now = useRef({} as Now);
+  const beside = useRef<Around>({});
 
-  useFrame(({ camera, clock }) => {
+  useFrame(({ camera }) => {
     const g = root.current;
-    const now = personNow(i);
     if (!g) return;
-    g.visible = now !== null;
-    if (!now) return;
-    const { step, t } = now;
+    // Those on floors that are not open carry on unseen.
+    const here = floor === null || (floor.on && useStage.getState().shown === floor.floorId);
+    const at = here ? personNow(i, now.current) : null;
+    g.visible = at !== null;
+    const was = last.current;
+    if (!at) {
+      if (people.delete(def.id)) was.t = -1;
+      return;
+    }
+    const { step, t } = at;
     const f = figure.current!;
     // Nothing has changed, as when the simulation is paused.
-    const same = last.current.t === t && last.current.step === step;
-    const far =
-      camera.position.distanceTo(g.position) > FAR_M[useUi.getState().quality] / nearer(degraded.level);
-    drawn.meshes[0].visible = !far;
-    drawn.meshes[1].visible = far;
-    if (same && !PERSON_ASSET) return;
-    // Seen small, every other picture will do.
-    if (far && degraded.level >= 3 && Math.floor(clock.elapsedTime * 60 + i) % 2 === 0) return;
-    last.current = { t, step };
-    figureAt(step, t, i, f);
+    const same = was.t === t && was.step === step;
+    const limit = FAR_M[useUi.getState().quality] / nearer(degraded.level);
+    const away = camera.position.distanceTo(g.position);
+    if (was.far ? away < limit * (1 - BAND) : away > limit) was.far = !was.far;
+    drawn.meshes[0].visible = !was.far;
+    drawn.meshes[1].visible = was.far;
+    if (same && !was.asleep && !PERSON_ASSET) return;
+    const fresh = was.t < 0 || was.step !== step;
+    // Nobody sees those outside the picture move, nor every step of those who are tiny in it. They are never far from
+    // where they were, so this cannot be noticed when they come into view.
+    was.asleep = !fresh && !PERSON_ASSET && !inView(camera, g.position.x, g.position.y, g.position.z);
+    if (was.asleep && Math.floor(t * 64 + i) === Math.floor(was.t * 64 + i)) return;
+    if (!fresh && (away > limit * TINY || (was.far && degraded.level >= 3)) && (pictures + i) % 2 === 0)
+      return;
+    was.t = t;
+    was.step = step;
+    const { current: near } = beside;
+    near.prev = at.prev;
+    near.next = at.next;
+    near.anchor =
+      step.kind === 'rest' ? anchorAt(def.floorId, step.spot, useLive.getState().placements) : null;
+    figureAt(step, t, i, f, near);
     g.position.set(f.x, f.y, f.z);
     g.rotation.y = -f.heading;
-    people.set(def.id, { floorId: def.floorId, x: f.x, y: f.y, z: f.z, heading: f.heading });
-    drawn.bones.forEach((b, k) => {
+    let place = people.get(def.id);
+    if (!place) people.set(def.id, (place = { floorId: def.floorId, x: 0, y: 0, z: 0, heading: 0 }));
+    place.x = f.x;
+    place.y = f.y;
+    place.z = f.z;
+    place.heading = f.heading;
+    for (let k = 0; k < drawn.bones.length; k++) {
+      const b = drawn.bones[k]!;
       b.position.copy(f.position[k]!);
       b.quaternion.copy(f.rotation[k]!);
-    });
+    }
+    if (packs && carton.current && bag.current) {
+      // The table stays where it is when somebody is elsewhere.
+      const working = step.kind === 'rest' && step.spot === packs;
+      if (working || fresh) {
+        const { at: spot, heading } = spotAt(def.floorId, packs);
+        const [c, s] = [Math.cos(heading), Math.sin(heading)];
+        for (const [o, p] of [
+          [carton.current, working ? f.carton : AT_REST.carton],
+          [bag.current, working ? f.bag : AT_REST.bag],
+        ] as const) {
+          o.position.set(spot[0] + p.x * c - p.z * s, spot[1] + p.y, spot[2] + p.x * s + p.z * c);
+          o.rotation.set(0, -heading, working && o === bag.current ? f.bagTilt : 0);
+        }
+      }
+    }
     const b = box.current;
     if (!b) return;
     if (f.held) {
@@ -169,6 +258,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           geometry={reach}
           material={hidden}
           position={[0, 0.95, 0]}
+          raycast={catchesPointer}
           onClick={pick}
           onPointerOver={(e) => {
             e.stopPropagation();
@@ -177,6 +267,16 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           onPointerOut={() => (document.body.style.cursor = '')}
         />
       </group>
+      {packed && (
+        <>
+          <group ref={carton}>
+            <Parts parts={packed.carton} />
+          </group>
+          <group ref={bag}>
+            <Parts parts={packed.bag} />
+          </group>
+        </>
+      )}
       {tote && (
         <group ref={box}>
           <Parts parts={tote} />
@@ -205,7 +305,7 @@ function AssetFigure({ asset, i }: { asset: PersonAsset; i: number }) {
 }
 
 function Furniture({ floorId }: { floorId: string }) {
-  const quality = useUi((s) => s.quality);
+  const quality = useFloorQuality();
   const parts = useMemo(() => withLod(LOD[quality], () => furnitureParts(floorId)), [floorId, quality]);
   useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts]);
   return (
@@ -215,16 +315,16 @@ function Furniture({ floorId }: { floorId: string }) {
   );
 }
 
-/** Everybody on the open floor, and those out at the docks. */
-export function People() {
-  const floorId = useUi((s) => (s.entered ? s.floorId : null));
-  const floors = floorId ? [YARD, floorId] : [YARD];
+/** Everybody who works on one floor, or out at the docks. */
+export function People({ floorId }: { floorId: string }) {
+  // Out at the docks is always there, so one of them counts for all.
+  useFrame(() => {
+    if (floorId === YARD) pictures++;
+  }, -1);
   return (
     <>
-      {floors.map((f) => (
-        <Furniture key={f} floorId={f} />
-      ))}
-      {PEOPLE.map((def, i) => floors.includes(def.floorId) && <Person key={def.id} def={def} i={i} />)}
+      <Furniture floorId={floorId} />
+      {PEOPLE.map((def, i) => def.floorId === floorId && <Person key={def.id} def={def} i={i} />)}
     </>
   );
 }

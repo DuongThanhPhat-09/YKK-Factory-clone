@@ -1,4 +1,3 @@
-import { useFrame } from '@react-three/fiber';
 import { type FloorDef, PRODUCTS } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -6,6 +5,7 @@ import { useLive } from '../../store/live';
 import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
 import { visualSpeed } from '../machines/drive';
+import { useFloorFrame } from '../floors/context';
 import { noRaycast } from '../Parts';
 import { buildLinks, type Link, onRoute, routeDepartments } from './routes';
 
@@ -81,7 +81,7 @@ function Ribbons({ links, color }: { links: Link[]; color: string | null }) {
   useEffect(() => {
     timer.current = 0;
   }, [geometry]);
-  useFrame((_, dt) => {
+  useFloorFrame((_, dt) => {
     flowMaterial.uniforms['uTime']!.value += Math.min(dt, 0.1) * visualSpeed() * 0.7;
     timer.current -= dt;
     if (timer.current > 0) return;

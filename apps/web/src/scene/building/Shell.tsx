@@ -1,4 +1,3 @@
-import { useFrame } from '@react-three/fiber';
 import {
   type BuildingDef,
   DOOR_HOLE_HALF,
@@ -12,9 +11,9 @@ import {
 } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useUi } from '../../store/ui';
 import { Builder, type Part, range } from '../kit';
-import { LOD } from '../machines/FloorMachines';
+import { useFloorFrame, useFloorQuality } from '../floors/context';
+import { LOD } from '../floors/keeper';
 import { withLod } from '../kit';
 import { noRaycast, Parts } from '../Parts';
 import { canvasTexture } from '../materials/textures';
@@ -250,7 +249,7 @@ const eye = new THREE.Vector3();
 /** Inner shell of an open floor. Anything between the camera and the machines is hidden. */
 export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
   const { width: w, depth: d } = b;
-  const lod = LOD[useUi((s) => s.quality)];
+  const lod = LOD[useFloorQuality()];
   const root = useRef<THREE.Group>(null);
   const sides = useRef<(THREE.Group | null)[]>([]);
   const overhead = useRef<THREE.Group>(null);
@@ -304,7 +303,7 @@ export function Shell({ b, floor }: { b: BuildingDef; floor: FloorDef }) {
     [mats],
   );
 
-  useFrame(({ camera }) => {
+  useFloorFrame(({ camera }) => {
     if (!root.current) return;
     root.current.worldToLocal(eye.copy(camera.position));
     const inside = [eye.z > -d / 2, eye.x > -w / 2, eye.x < w / 2, eye.z < d / 2];

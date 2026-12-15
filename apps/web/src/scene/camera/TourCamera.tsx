@@ -3,7 +3,19 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { shade, useTour } from '../../store/tour';
 import { useUi } from '../../store/ui';
-import { STILL_S, TOUR_STOPS, tourFloor, tourPath, tourShade, tourStill, tourStop, tourView } from './tour';
+import { useStage } from '../../store/stage';
+import { ahead } from '../floors/keeper';
+import {
+  STILL_S,
+  TOUR_STOPS,
+  tourAhead,
+  tourFloor,
+  tourPath,
+  tourShade,
+  tourStill,
+  tourStop,
+  tourView,
+} from './tour';
 import type { View } from './views';
 
 /** Seconds over which the picture goes dark when the tour starts from somewhere else than the whole site. */
@@ -42,6 +54,7 @@ export function TourCamera() {
       controls.removeEventListener('controlstart', end);
       controls.removeEventListener('control', end);
       off();
+      ahead.floorId = null;
       if (shade.el) shade.el.style.opacity = '0';
     };
   }, [controls, on]);
@@ -60,6 +73,8 @@ export function TourCamera() {
   useFrame((_, frame) => {
     const tour = useTour.getState();
     if (tour.state !== 'running' || !controls) return;
+    // A floor that is not ready yet opens a little later. It is dark meanwhile.
+    if (useStage.getState().phase === 'PREPARING') return;
     const dt = Math.min(frame, LONGEST_FRAME);
     if (reel.lead > 0) {
       // Dark first, then the first picture.
@@ -82,6 +97,7 @@ export function TourCamera() {
       floor.current = open;
       useUi.getState().showFloor(open);
     }
+    ahead.floorId = tourAhead(path, t);
     if (stop !== tour.stop) useTour.setState({ stop });
     tourView(path, t, view);
     void controls.setLookAt(...view, false);

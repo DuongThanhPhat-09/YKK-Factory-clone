@@ -16,7 +16,7 @@ import { Player } from '../audio/player';
 import { SOUND_OF, type SoundId } from '../audio/synth';
 import { useAudio } from '../store/audio';
 import { processing, simRunning, statusOf, useLive } from '../store/live';
-import { useUi } from '../store/ui';
+import { useStage } from '../store/stage';
 import { floorY } from './camera/views';
 import { motions, playback } from './flow/FlowGoods';
 import { STOPPED } from './machines/drive';
@@ -32,7 +32,8 @@ export type Odometers = Map<string, number>;
  * building only the ventilation on its roof is heard, and indoors little of what goes on in the yard.
  */
 export function soundsNow(driven: Odometers): Source[] {
-  const { entered, floorId } = useUi.getState();
+  const { shown: floorId } = useStage.getState();
+  const entered = (floorId?.slice(0, 2) ?? null) as BuildingId | null;
   const out: Source[] = [];
   const put = (id: string, sound: SoundId, x: number, y: number, z: number, gain: number) =>
     out.push({ id, sound, x, y, z, gain });
@@ -93,7 +94,7 @@ export function soundsNow(driven: Odometers): Source[] {
   DOORS.forEach((d, i) => {
     const state = playback.doorState(i);
     if (state !== 'OPENING' && state !== 'CLOSING') return;
-    put(d.id, 'door', d.x, 2.5, d.z, 0.55 * (d.buildingId === (entered as BuildingId | null) ? 1 : yard));
+    put(d.id, 'door', d.x, 2.5, d.z, 0.55 * (d.buildingId === entered ? 1 : yard));
   });
   return out;
 }
@@ -144,7 +145,7 @@ export function SoundStage() {
       sources: soundsNow(driven.current),
       ear: camera.position,
       look,
-      inside: useUi.getState().entered ? 1 : 0,
+      inside: useStage.getState().shown ? 1 : 0,
     });
   });
   return null;

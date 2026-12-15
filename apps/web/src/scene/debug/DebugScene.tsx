@@ -27,7 +27,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { api } from '../../api';
 import { useLive } from '../../store/live';
-import { useUi } from '../../store/ui';
+import { useStage } from '../../store/stage';
 import { openOf } from '../building/Doors';
 import { motions, playback } from '../flow/FlowGoods';
 import type { V3 } from '../kit';
@@ -95,7 +95,7 @@ function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
 /** Everything that stands still between two changes of the layout. */
 function Still() {
   const on = useDebug((s) => s.on);
-  const floorId = useUi((s) => (s.entered ? s.floorId : null));
+  const floorId = useStage((s) => s.shown);
   const placements = useLive((s) => s.placements);
   const routes = useRoutes(on.paths || on.waypoints);
 

@@ -1,8 +1,8 @@
-import { useFrame } from '@react-three/fiber';
 import { machineById, type WarehouseDef } from '@twin/shared';
-import { useEffect, useMemo, useRef } from 'react';
+import { useContext, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { simRunning, statusOf, useLive } from '../../store/live';
+import { FloorContext, useFloorFrame } from '../floors/context';
 import { Builder, type Lod, range, type V3, withLod } from '../kit';
 import { STOPPED } from '../machines/drive';
 import { MachineFrame } from '../machines/MachineFrame';
@@ -181,23 +181,31 @@ function Storage({ w, lod }: { w: WarehouseDef; lod: Lod }) {
   const carriage = useRef<THREE.Group>(null);
   const stage = useRef<THREE.Group>(null);
   const blades = useRef<THREE.Group>(null);
-  const clock = useMemo(() => new CraneClock(), []);
+  const place = useContext(FloorContext);
+  const clock = useRef(new CraneClock());
+  const times = useRef(0);
   const pose = useMemo(newPose, []);
 
-  useFrame(({ camera }, rawDt) => {
+  useFloorFrame(({ camera }, rawDt) => {
     const live = useLive.getState().live?.warehouses.find((x) => x.id === w.id);
     if (!live || !mast.current || !carriage.current || !stage.current || !blades.current) return;
     const status = statusOf(w.machineId);
-    clock.advance(live, Math.min(rawDt, 0.1), simRunning() && !STOPPED.has(status));
-    const move = clock.move;
-    if (move) craneAt(w, move, clock.p, pose);
+    // Back in view: the crane is where it has got to, rather than making up for what nobody saw.
+    if (place && place.times !== times.current) {
+      times.current = place.times;
+      clock.current = new CraneClock();
+    }
+    const { current: at } = clock;
+    at.advance(live, Math.min(rawDt, 0.1), simRunning() && !STOPPED.has(status));
+    const { move } = at;
+    if (move) craneAt(w, move, at.p, pose);
 
     mast.current.position.z = pose.z;
     carriage.current.position.y = pose.y;
     stage.current.position.x = pose.x / 2;
     blades.current.position.x = pose.x;
 
-    const moving = move !== null && clock.p < 1;
+    const moving = move !== null && at.p < 1;
     stock.group.worldToLocal(camera.getWorldPosition(eye));
     stock.show(live.slots, moving ? move : null, pose.load, eye);
   });

@@ -1,13 +1,14 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import { type BuildingDef, MACHINES } from '@twin/shared';
 import { Bell, DoorOpen } from 'lucide-react';
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { simRunning, useLive } from '../../store/live';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
+import { fading, LOD } from '../floors/keeper';
 import { type Part, withLod } from '../kit';
 import { Label } from '../Label';
-import { LOD } from '../machines/FloorMachines';
 import { castsShadow, cloneSurface } from '../materials/surfaces';
 import { canvasTexture, claddingTexture, signTexture } from '../materials/textures';
 import { noRaycast } from '../Parts';
@@ -72,6 +73,11 @@ function Fade({
   const k = useRef(show ? 1 : 0);
   const shown = useRef(show ? 1 : ghost);
   const casting = useRef<boolean | null>(null);
+  useEffect(() => {
+    const me = { group: ref.current!, setOpacity: set.setOpacity, opacity: () => shown.current };
+    fading.add(me);
+    return () => void fading.delete(me);
+  }, [set]);
   useFrame((_, dt) => {
     const g = ref.current;
     if (!g) return;
@@ -115,7 +121,8 @@ function FadeParts({ parts, set }: { parts: Part[]; set: FadeSet }) {
   );
 }
 
-const useLod = () => LOD[useUi((s) => s.quality)];
+/** Another quality means putting the walls together anew, which can wait until what is urgent has been done. */
+const useLod = () => LOD[useDeferredValue(useUi((s) => s.quality))];
 
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
@@ -150,7 +157,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
   const h = b.floorHeight;
   return (
     <group position={[0, STOREY_BASE + (level - 1) * h, 0]}>
-      <Fade key={lod} show={show} ghost={ghost} set={res.set} seconds={1.1}>
+      <Fade key={lod} show={show} ghost={ghost} set={res.set} seconds={0.95}>
         <mesh
           geometry={res.shell}
           material={res.wall}
@@ -182,7 +189,7 @@ function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
   useEffect(() => () => res.set.dispose(), [res]);
   return (
     <group position={[0, 0.2 + b.floors.length * b.floorHeight, 0]}>
-      <Fade key={lod} show={show} set={res.set} lift={16} seconds={1.5}>
+      <Fade key={lod} show={show} set={res.set} lift={16} seconds={1.2}>
         <FadeParts parts={res.parts} set={res.set} />
       </Fade>
     </group>
@@ -247,17 +254,17 @@ const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
 
 export function Exterior({ b }: { b: BuildingDef }) {
   const selected = useUi((s) => s.building === b.id);
-  const entered = useUi((s) => s.entered === b.id);
-  const insideAny = useUi((s) => s.entered !== null);
+  const entered = useStage((s) => s.open?.startsWith(b.id) ?? false);
+  const insideAny = useStage((s) => s.open !== null);
   const showShell = useUi((s) => s.showShell);
-  const level = useUi((s) =>
-    s.entered === b.id ? (b.floors.find((f) => f.id === s.floorId)?.level ?? 1) : 0,
+  const level = useStage((s) =>
+    s.open?.startsWith(b.id) ? (b.floors.find((f) => f.id === s.open)?.level ?? 1) : 0,
   );
   const select = useUi((s) => s.selectBuilding);
   const enter = useUi((s) => s.enter);
   const showLabels = useUi((s) => s.showLabels);
   // Seen from outside, material flow needs the buildings opened up.
-  const xray = useUi((s) => s.showFlow && s.entered === null);
+  const xray = useUi((s) => s.showFlow) && !insideAny;
   const server = useLive((s) => s.source === 'server');
   const oee = useLive((s) => Math.round((s.live?.kpis.buildings[b.id]?.oee ?? 0) * 100));
   const alarms = useLive((s) => s.live?.kpis.buildings[b.id]?.activeAlarms ?? 0);

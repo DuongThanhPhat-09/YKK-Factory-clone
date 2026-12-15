@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { solidKind } from '../materials/surfaces';
-import { BODY, type BoneName, BONES, restOf } from './pose';
+import { BODY, type BoneName, BONES, restOf } from './rig';
 
 /**
  * The figure of a worker, built here: no files are loaded. One skinned geometry of about two thousand triangles, or a
@@ -172,8 +172,8 @@ const clampSlope = (k: number) => Math.max(-3, Math.min(3, k));
 
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
-  const s = new Skin(near ? 14 : 7);
-  const { waist, shoulder, upperArm, foreArm, pelvis, thigh, shin, hipZ, shoulderZ } = BODY;
+  const s = new Skin(near ? 17 : 7);
+  const { shoulder, upperArm, foreArm, pelvis, thigh, shin, hipZ, shoulderZ } = BODY;
 
   // Torso: hips in trousers, then the shirt.
   const body = (y: number, x: number, rx: number, rz: number, color: string, k: number): Ring => ({
@@ -191,34 +191,68 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
             ],
   });
   s.loft([
-    body(1.475, -0.005, 0.052, 0.062, look.shirt, 1),
-    body(1.452, -0.008, 0.074, 0.115, look.shirt, 1),
-    body(1.42, -0.008, 0.094, 0.162, look.shirt, 1),
-    body(1.36, -0.002, 0.112, 0.178, look.shirt, 1),
-    body(1.24, 0.004, 0.118, 0.166, look.shirt, 1),
-    body(1.12, 0.004, 0.11, 0.15, look.shirt, 0.75),
-    body(1.03, 0.004, 0.107, 0.148, SHOE, 0.3),
-    body(1.0, 0.004, 0.11, 0.151, look.trousers, 0.12),
-    body(0.93, -0.004, 0.116, 0.162, look.trousers, 0),
-    body(0.86, -0.004, 0.1, 0.15, look.trousers, 0),
-    body(0.83, -0.002, 0.06, 0.1, look.trousers, 0),
+    body(1.486, -0.012, 0.05, 0.058, look.shirt, 1),
+    body(1.468, -0.014, 0.062, 0.086, look.shirt, 1),
+    body(1.443, -0.014, 0.076, 0.12, look.shirt, 1),
+    body(1.405, -0.01, 0.094, 0.13, look.shirt, 1),
+    body(1.34, 0.0, 0.108, 0.144, look.shirt, 1),
+    body(1.25, 0.005, 0.113, 0.163, look.shirt, 1),
+    body(1.16, 0.004, 0.105, 0.148, look.shirt, 0.85),
+    body(1.08, 0.004, 0.1, 0.14, look.shirt, 0.5),
+    body(1.03, 0.003, 0.103, 0.143, SHOE, 0.3),
+    body(1.0, 0.002, 0.107, 0.148, look.trousers, 0.12),
+    body(0.95, -0.008, 0.117, 0.16, look.trousers, 0),
+    body(0.89, -0.014, 0.117, 0.164, look.trousers, 0),
+    body(0.85, -0.008, 0.095, 0.145, look.trousers, 0),
+    body(0.82, -0.004, 0.055, 0.09, look.trousers, 0),
   ]);
   // Vest, a little looser than the shirt, with two reflective bands.
-  const vest = (y: number, rx: number, rz: number, color: string, k = 1) => body(y, 0.002, rx, rz, color, k);
+  const vest = (y: number, x: number, rx: number, rz: number, color: string, k = 1) =>
+    body(y, x, rx, rz, color, k);
   s.loft(
     [
-      vest(1.446, 0.088, 0.128, look.vest),
-      vest(1.415, 0.107, 0.16, look.vest),
-      vest(1.35, 0.126, 0.172, look.vest),
-      vest(1.275, 0.132, 0.176, REFLECTIVE),
-      vest(1.23, 0.133, 0.177, look.vest),
-      vest(1.14, 0.13, 0.172, REFLECTIVE, 0.8),
-      vest(1.095, 0.129, 0.171, look.vest, 0.65),
-      vest(1.0, 0.132, 0.176, look.vest, 0.15),
-      vest(0.965, 0.133, 0.178, look.vest, 0),
+      vest(1.468, -0.014, 0.074, 0.1, look.vest),
+      vest(1.442, -0.012, 0.09, 0.122, look.vest),
+      vest(1.4, -0.006, 0.108, 0.137, look.vest),
+      vest(1.335, 0.002, 0.123, 0.15, look.vest),
+      vest(1.275, 0.004, 0.127, 0.165, REFLECTIVE),
+      vest(1.232, 0.004, 0.126, 0.167, look.vest),
+      vest(1.145, 0.004, 0.121, 0.161, REFLECTIVE, 0.78),
+      vest(1.1, 0.004, 0.12, 0.16, look.vest, 0.6),
+      vest(1.03, 0.002, 0.123, 0.166, look.vest, 0.25),
+      vest(0.96, -0.004, 0.13, 0.176, look.vest, 0),
     ],
     { caps: false },
   );
+  if (near) {
+    // Where it closes in front, and reflective braces over the shoulders.
+    const strip = (z: number, half: number, color: string) => {
+      // On the surface of the vest, wherever it is that far from the middle.
+      const on = ([y, x, rx, rz, k]: readonly [number, number, number, number, number]): Ring => ({
+        ...body(y, 0, 0, 0, color, k),
+        at: [x + rx * Math.sqrt(1 - (z / rz) ** 2) - 0.0035, y, z],
+        r: [0.0075, half],
+      });
+      s.loft(
+        (
+          [
+            [1.43, -0.01, 0.095, 0.126, 1],
+            [1.4, -0.006, 0.108, 0.137, 1],
+            [1.335, 0.002, 0.123, 0.15, 1],
+            [1.275, 0.004, 0.127, 0.165, 1],
+            [1.232, 0.004, 0.126, 0.167, 1],
+            [1.145, 0.004, 0.121, 0.161, 0.78],
+            [1.1, 0.004, 0.12, 0.16, 0.6],
+            [1.03, 0.002, 0.123, 0.166, 0.25],
+            [0.962, -0.004, 0.13, 0.176, 0],
+          ] as const
+        ).map(on),
+        { a0: -1.5, a1: 1.5, caps: false },
+      );
+    };
+    strip(0, 0.006, '#3a3f45');
+    for (const z of [-0.085, 0.085]) strip(z, 0.018, REFLECTIVE);
+  }
 
   // Neck, head, and what is on it.
   const head = (
@@ -334,50 +368,61 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     ];
     s.loft([
       ring(
-        shoulder + 0.044,
-        0.026,
-        0.028,
+        shoulder + 0.036,
+        0.03,
+        0.03,
         look.shirt,
         [
-          ['chest', 0.6],
-          [of('upperArm'), 0.4],
+          ['chest', 0.7],
+          [of('upperArm'), 0.3],
         ],
-        0,
-        -0.02,
+        -0.004,
+        -0.048,
       ),
       ring(
-        shoulder + 0.026,
-        0.052,
+        shoulder + 0.018,
         0.05,
+        0.047,
         look.shirt,
         [
-          ['chest', 0.4],
-          [of('upperArm'), 0.6],
+          ['chest', 0.5],
+          [of('upperArm'), 0.5],
+        ],
+        -0.002,
+        -0.022,
+      ),
+      ring(
+        shoulder - 0.025,
+        0.058,
+        0.052,
+        look.shirt,
+        [
+          ['chest', 0.2],
+          [of('upperArm'), 0.8],
         ],
         0,
-        -0.008,
+        -0.006,
       ),
-      ring(shoulder - 0.02, 0.06, 0.055, look.shirt, [
-        ['chest', 0.15],
-        [of('upperArm'), 0.85],
-      ]),
-      ring(shoulder - 0.09, 0.055, 0.052, look.shirt, upper),
-      ring(shoulder - 0.2, 0.048, 0.046, look.shirt, upper),
-      ring(elbow + 0.03, 0.045, 0.043, look.shirt, both(0.25)),
-      ring(elbow, 0.045, 0.043, look.shirt, both(0.5)),
-      ring(elbow - 0.03, 0.044, 0.042, look.shirt, both(0.75)),
-      ring(elbow - 0.11, 0.042, 0.04, look.shirt, fore),
-      ring(wrist + 0.035, 0.035, 0.033, look.shirt, fore),
-      ring(wrist + 0.03, 0.039, 0.034, GLOVE, fore),
-      ring(wrist + 0.005, 0.036, 0.03, GLOVE, [
+      ring(shoulder - 0.075, 0.058, 0.051, look.shirt, upper),
+      ring(shoulder - 0.15, 0.052, 0.048, look.shirt, upper),
+      ring(shoulder - 0.22, 0.047, 0.045, look.shirt, upper),
+      ring(elbow + 0.03, 0.044, 0.043, look.shirt, both(0.25)),
+      ring(elbow, 0.044, 0.043, look.shirt, both(0.5)),
+      ring(elbow - 0.03, 0.046, 0.044, look.shirt, both(0.75)),
+      ring(elbow - 0.085, 0.046, 0.043, look.shirt, fore, 0.003),
+      ring(elbow - 0.16, 0.039, 0.037, look.shirt, fore, 0.002),
+      ring(wrist + 0.035, 0.032, 0.03, look.shirt, fore),
+      ring(wrist + 0.03, 0.037, 0.034, GLOVE, fore),
+      ring(wrist + 0.005, 0.033, 0.027, GLOVE, [
         [of('foreArm'), 0.4],
         [of('hand'), 0.6],
       ]),
-      ring(wrist - 0.04, 0.044, 0.021, GLOVE, hand, 0.003),
-      ring(wrist - 0.085, 0.045, 0.019, GLOVE, hand, 0.004),
-      ring(wrist - 0.13, 0.039, 0.016, GLOVE, hand, 0.004, -0.006),
-      ring(wrist - 0.162, 0.03, 0.012, GLOVE, hand, 0.004, -0.014),
-      ring(wrist - 0.175, 0.012, 0.006, GLOVE, hand, 0.003, -0.018),
+      ring(wrist - 0.04, 0.042, 0.021, GLOVE, hand, 0.004),
+      ring(wrist - 0.08, 0.044, 0.02, GLOVE, hand, 0.006, -0.002),
+      ring(wrist - 0.115, 0.04, 0.017, GLOVE, hand, 0.007, -0.01),
+      ring(wrist - 0.145, 0.034, 0.014, GLOVE, hand, 0.006, -0.024),
+      ring(wrist - 0.165, 0.026, 0.011, GLOVE, hand, 0.004, -0.036),
+      ring(wrist - 0.174, 0.011, 0.006, GLOVE, hand, 0.003, -0.042),
     ]);
     if (near)
       s.loft([
@@ -426,19 +471,20 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         ],
         -0.003,
       ),
-      leg(pelvis - 0.16, 0.087, 0.077, look.trousers, up),
-      leg(knee + 0.1, 0.071, 0.065, look.trousers, up, 0.004),
-      leg(knee + 0.035, 0.065, 0.06, look.trousers, bent(0.25), 0.007),
-      leg(knee, 0.064, 0.059, look.trousers, bent(0.5), 0.008),
-      leg(knee - 0.035, 0.062, 0.058, look.trousers, bent(0.75), 0.005),
-      leg(knee - 0.13, 0.063, 0.057, look.trousers, low, -0.008),
-      leg(knee - 0.17, 0.062, 0.056, REFLECTIVE, low, -0.008),
-      leg(knee - 0.21, 0.061, 0.055, look.trousers, low, -0.007),
-      leg(ankle + 0.06, 0.056, 0.052, look.trousers, low, -0.002),
+      leg(pelvis - 0.16, 0.09, 0.078, look.trousers, up, 0.002),
+      leg(pelvis - 0.25, 0.08, 0.07, look.trousers, up, 0.005),
+      leg(knee + 0.1, 0.067, 0.062, look.trousers, up, 0.006),
+      leg(knee + 0.035, 0.061, 0.057, look.trousers, bent(0.25), 0.009),
+      leg(knee, 0.06, 0.056, look.trousers, bent(0.5), 0.009),
+      leg(knee - 0.035, 0.059, 0.055, look.trousers, bent(0.75), 0.004),
+      leg(knee - 0.11, 0.062, 0.056, look.trousers, low, -0.011),
+      leg(knee - 0.17, 0.06, 0.054, REFLECTIVE, low, -0.013),
+      leg(knee - 0.21, 0.057, 0.052, look.trousers, low, -0.011),
+      leg(ankle + 0.06, 0.05, 0.047, look.trousers, low, -0.004),
       leg(
-        ankle - 0.02,
-        0.06,
-        0.054,
+        ankle - 0.025,
+        0.057,
+        0.052,
         look.trousers,
         [
           [of('shin'), 0.8],
@@ -447,40 +493,49 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
         0.003,
       ),
     ]);
-    const shoe = (x: number, y: number, ry: number, rz: number, color: string): Ring => ({
+    // Shoes bend at the ball of the foot.
+    const shoe = (x: number, y: number, ry: number, rz: number, color: string, toes = 0): Ring => ({
       at: [x, y, zl + side * 0.004],
       r: [ry, rz],
       color,
-      bones: [[of('foot'), 1]],
+      bones:
+        toes <= 0
+          ? [[of('foot'), 1]]
+          : toes >= 1
+            ? [[of('toes'), 1]]
+            : [
+                [of('foot'), 1 - toes],
+                [of('toes'), toes],
+              ],
       material: 'dark',
     });
     s.loft(
       [
-        shoe(-0.082, 0.04, 0.016, 0.02, SHOE),
-        shoe(-0.072, 0.046, 0.04, 0.037, SHOE),
-        shoe(-0.035, 0.056, 0.062, 0.044, SHOE),
-        shoe(0.03, 0.056, 0.062, 0.044, SHOE),
-        shoe(0.08, 0.042, 0.05, 0.047, SHOE),
-        shoe(0.135, 0.032, 0.042, 0.05, SHOE),
-        shoe(0.18, 0.028, 0.036, 0.044, SHOE),
-        shoe(0.204, 0.024, 0.02, 0.024, SHOE),
+        shoe(-0.08, 0.04, 0.016, 0.02, SHOE),
+        shoe(-0.07, 0.048, 0.042, 0.035, SHOE),
+        shoe(-0.035, 0.06, 0.065, 0.041, SHOE),
+        shoe(0.02, 0.06, 0.066, 0.041, SHOE),
+        shoe(0.07, 0.045, 0.053, 0.044, SHOE),
+        shoe(0.11, 0.035, 0.044, 0.048, SHOE, 0.25),
+        shoe(0.145, 0.031, 0.04, 0.049, SHOE, 0.8),
+        shoe(0.18, 0.027, 0.034, 0.043, SHOE, 1),
+        shoe(0.2, 0.023, 0.024, 0.031, SHOE, 1),
+        shoe(0.209, 0.02, 0.012, 0.016, SHOE, 1),
       ],
       { lying: true, floor: 0.012 },
     );
     s.loft(
       [
         shoe(-0.084, 0.008, 0.008, 0.034, SOLE),
-        shoe(0.02, 0.008, 0.008, 0.043, SOLE),
-        shoe(0.14, 0.008, 0.008, 0.052, SOLE),
-        shoe(0.206, 0.008, 0.008, 0.028, SOLE),
+        shoe(0.02, 0.008, 0.008, 0.042, SOLE),
+        shoe(0.1, 0.008, 0.008, 0.05, SOLE, 0.15),
+        shoe(0.14, 0.008, 0.008, 0.052, SOLE, 0.85),
+        shoe(0.18, 0.008, 0.008, 0.046, SOLE, 1),
+        shoe(0.21, 0.008, 0.008, 0.024, SOLE, 1),
       ],
-      {
-        lying: true,
-        floor: 0,
-      },
+      { lying: true, floor: 0 },
     );
   }
-  void waist;
   return s.build();
 }
 

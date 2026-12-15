@@ -1,8 +1,9 @@
 import { Environment, Lightformer } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
-import { buildingById } from '@twin/shared';
+import { buildingById, type BuildingId } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { degraded, LEVELS, shadowEvery, useDegraded } from '../quality';
 import { uniforms } from '../materials/surfaces';
@@ -35,15 +36,14 @@ export function Lighting() {
   const quality = useUi((s) => s.quality);
   const bare = useDegraded((s) => s.level >= LEVELS);
   const preset = useUi((s) => s.lighting);
-  const entered = useUi((s) => s.entered);
-  const floorId = useUi((s) => s.floorId);
+  const floorId = useStage((s) => s.open);
   const scene = useThree((s) => s.scene);
   const gl = useThree((s) => s.gl);
   const hemi = useRef<THREE.HemisphereLight>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
   const fill = useRef<THREE.DirectionalLight>(null);
   const target = useMemo(() => new THREE.Object3D(), []);
-  const inside = entered !== null;
+  const inside = floorId !== null;
   const setup = setupFor(preset, inside);
   const wanted = useRef<LightSetup>(setup);
   wanted.current = setup;
@@ -83,7 +83,7 @@ export function Lighting() {
   useEffect(() => {
     const l = sun.current;
     if (!l) return;
-    const b = entered ? buildingById.get(entered)! : null;
+    const b = floorId ? buildingById.get(floorId.slice(0, 2) as BuildingId)! : null;
     const y = b && floorId ? (Number(floorId.slice(-1)) - 1) * b.floorHeight : 0;
     const c = b ? b.position : ([2, 8] as const);
     target.position.set(c[0], y, c[1]);
@@ -96,7 +96,7 @@ export function Lighting() {
     cam.far = b ? 140 : 360;
     cam.updateProjectionMatrix();
     target.updateMatrixWorld();
-  }, [entered, floorId, target, size]);
+  }, [floorId, target, size]);
 
   // Moving parts are small: refreshing shadows every second frame saves time and cannot be seen.
   useEffect(() => {

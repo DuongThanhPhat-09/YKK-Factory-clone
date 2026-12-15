@@ -6,7 +6,7 @@ import { partView } from '../src/scene/camera/views';
 import { DYE } from '../src/scene/machines/dyeing';
 import { type Drive, followJob, newDrive } from '../src/scene/machines/drive';
 import { METAL_FEED, MOLD_STEP } from '../src/scene/machines/fasteners';
-import { drawnFar, FAR } from '../src/scene/machines/lod';
+import { drawnFar, FAR, firstFar } from '../src/scene/machines/lod';
 import { machineModel, type ModelType, portsOf, variantOf } from '../src/scene/machines/index';
 import { machineCycles, poseMotion, webScroll } from '../src/scene/machines/MachineBatch';
 import { feedStep, type KeyPose, keyPose, phaseOf, PRESS, turnAngle } from '../src/scene/machines/motion';
@@ -333,6 +333,12 @@ describe('level of detail', () => {
     expect(drawnFar(FAR + 1, false)).toBe(true);
     expect(drawnFar(FAR - 1, true)).toBe(true);
     expect(drawnFar(FAR - 10, true)).toBe(false);
+  });
+
+  it('decides by the middle of that band for a floor that comes into view, whichever way the camera came', () => {
+    expect(firstFar(FAR - 1)).toBe(true);
+    expect(firstFar(FAR - 5)).toBe(false);
+    expect(firstFar(FAR + 1)).toBe(drawnFar(FAR + 1, false));
   });
 
   it('keeps every mechanism in the simplified drawing, with fewer triangles', () => {

@@ -47,8 +47,8 @@ const AHEAD_MIN = 0.4;
 const GAP = 0.05;
 /** Distance between the points of a way that are looked at, in metres. */
 const MARK = 0.5;
-/** Radians a minute when turning on the spot, and the time it takes to move the feet at all. */
-const TURN = 50;
+/** Radians a minute when turning on the spot, about two and a half a second, and the time it takes to move the feet. */
+const TURN = 40;
 const TURN_MIN = 0.012;
 /** Minutes of waiting at the kerb from which vehicles are asked to make way. */
 const PATIENCE_MIN = 0.1;
@@ -58,6 +58,9 @@ const LATER_MIN = [0, 0.15, 0.3, 0.5, 0.8, 1.2];
 const RETRY_MIN = 0.5;
 /** Air in front of somebody who waits at the kerb. */
 const KERB = 0.35;
+
+/** Minutes before and after the time of a message for which steps are sent along with it. */
+const NEARBY = 0.04;
 
 /** A floor with nobody else on it. */
 const nobody = new Timetable();
@@ -341,7 +344,10 @@ export class Crew {
         id: p.id,
         departmentId: def.departmentId,
         floorId: def.floorId,
-        steps: p.steps.filter((x, k) => (x.t1 >= from || k === p.steps.length - 1) && x.t0 <= to + 0.02),
+        // With what came just before and comes right after: people go over from one thing into the next.
+        steps: p.steps.filter(
+          (x, k) => (x.t1 >= from - NEARBY || k === p.steps.length - 1) && x.t0 <= to + NEARBY,
+        ),
         ...activityAt(step, to),
         position: [round(at.x), round(at.y), round(at.z)],
         heading: round(at.heading),

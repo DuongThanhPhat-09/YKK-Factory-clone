@@ -10,6 +10,7 @@ import { soundsNow } from '../src/scene/SoundStage';
 import { LOOP_MS, Runner, SPEEDS } from '../src/sim/runner';
 import { DEFAULT_VOLUME, useAudio } from '../src/store/audio';
 import { receive, useLive } from '../src/store/live';
+import { advance, arrive, begin, request } from '../src/store/stage';
 import { useUi } from '../src/store/ui';
 
 describe('graphics that adjust themselves', () => {
@@ -253,6 +254,13 @@ describe('the player', () => {
 });
 
 describe('what is heard in the factory', () => {
+  /** As the camera does once it has got there: what is heard is what is seen. */
+  const arriveAt = (floorId: string | null) => {
+    const { ticket } = advance((s) => request(s, floorId));
+    advance((s) => begin(s, ticket));
+    advance((s) => arrive(s, ticket));
+  };
+
   it('only what is at work on the open floor, and from outside only the roofs, the yard and its traffic', () => {
     const runner = new Runner((m: ServerMessage) => {
       receive(m);
@@ -261,6 +269,7 @@ describe('what is heard in the factory', () => {
     });
     const driven = new Map<string, number>();
     useUi.getState().enter('F2', 'F2-2');
+    arriveAt('F2-2');
     const heard = new Set<string>();
     for (let i = 0; i < 60; i++) {
       runner.tick();
@@ -275,6 +284,7 @@ describe('what is heard in the factory', () => {
     expect([...heard].some((id) => id.startsWith('WVG'))).toBe(true);
     expect([...heard].some((id) => id.startsWith('CART-F2-2'))).toBe(true);
     useUi.getState().overview();
+    arriveAt(null);
     for (const s of soundsNow(driven)) expect(MACHINES.some((m) => m.id === s.id)).toBe(false);
     expect(soundsNow(driven).filter((s) => s.id.startsWith('roof'))).toHaveLength(3);
   });

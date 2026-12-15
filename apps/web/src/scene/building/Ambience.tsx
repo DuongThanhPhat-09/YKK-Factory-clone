@@ -3,7 +3,8 @@ import { crossingKerbs, floorOrigin, type Rect, VEHICLES, WALKS } from '@twin/sh
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { simRunning } from '../../store/live';
-import { useUi } from '../../store/ui';
+import { useStage } from '../../store/stage';
+import { useFloorFrame } from '../floors/context';
 import { motions, playback } from '../flow/FlowGoods';
 import { Builder, range } from '../kit';
 import { inOneDraw } from '../materials/solid';
@@ -50,7 +51,7 @@ export function Fans({
   const geometry = flat
     ? (ceilingBlades ??= bladesOf(1.9, 5, 0.2, 0.2))
     : (wallBlades ??= bladesOf(0.46, 5, 0.15, 0.5));
-  useFrame((_, raw) => {
+  useFloorFrame((_, raw) => {
     const mesh = ref.current;
     if (!mesh || still(degraded.level)) return;
     const dt = Math.min(raw, 0.1);
@@ -112,7 +113,7 @@ export function CrossingLights({ floorId }: { floorId: string }) {
     if (ref.current) ref.current.instanceMatrix.needsUpdate = true;
     shown.current = '';
   }, [kerbs]);
-  useFrame(() => {
+  useFloorFrame(() => {
     const mesh = ref.current;
     if (!mesh) return;
     const busy = crossings.map((r) =>
@@ -158,8 +159,8 @@ export function Contacts() {
   useFrame(() => {
     const mesh = ref.current;
     if (!mesh) return;
-    const { entered, floorId } = useUi.getState();
-    const height = entered && floorId ? floorOrigin(floorId)[1] : null;
+    const { shown } = useStage.getState();
+    const height = shown ? floorOrigin(shown)[1] : null;
     let n = 0;
     const put = (x: number, y: number, z: number, heading: number, l: number, w: number) => {
       // Out of doors, or on the open floor.

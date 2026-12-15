@@ -15,6 +15,7 @@ import {
 } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { LANES } from '../effects/network';
 import { motions, playback } from '../flow/FlowGoods';
@@ -219,8 +220,10 @@ function Lift({ def }: { def: LiftDef }) {
   );
   useEffect(() => () => Object.values(res).forEach((l) => l.forEach((p) => p.geometry.dispose())), [res]);
   const b = buildingById.get(def.buildingId)!;
-  const floorId = useUi((s) => (s.entered === def.buildingId ? s.floorId : null));
-  const xray = useUi((s) => s.entered === null && s.showFlow);
+  const floorId = useStage((s) => (s.shown?.startsWith(def.buildingId) ? s.shown : null));
+  const outside = useStage((s) => s.shown === null);
+  const xray = useUi((s) => s.showFlow) && outside;
+  const shown = floorId !== null || xray;
   const platform = useRef<THREE.Group>(null);
   const gates = useRef<(THREE.Group | null)[]>([]);
   const y = useRef(top(def)[0]!);
@@ -229,7 +232,7 @@ function Lift({ def }: { def: LiftDef }) {
   useFrame((_, dt) => {
     const lift = (f: FlowLive | null) => f?.lifts.find((l) => l.buildingId === def.buildingId);
     const [was, is] = [lift(playback.shown), lift(playback.playing)];
-    if (!was || !is || !platform.current) return;
+    if (!was || !is || !platform.current || !shown) return;
     let rider = null;
     for (const m of motions.values())
       if (Math.abs(m.x - wx) < LIFT_HALF - 0.2 && Math.abs(m.z - wz) < LIFT_HALF - 0.2) rider = m;
@@ -249,24 +252,21 @@ function Lift({ def }: { def: LiftDef }) {
       g.position.y += Math.sign(gap) * Math.min(Math.abs(gap), dt * 6);
     });
   });
-  if (!floorId && !xray) return null;
   return (
-    <group position={[wx, 0, wz]}>
-      {b.floors.map((f, i) =>
-        floorId && f.id !== floorId ? null : (
-          <group key={f.id} position={[0, top(def)[i]!, 0]}>
-            <Parts parts={i < b.floors.length - 1 ? res.lower : res.shaft} />
-            <group
-              ref={(g) => {
-                gates.current[i] = g;
-              }}
-              position={[front[0] * (LIFT_HALF + 0.1), 0, front[1] * (LIFT_HALF + 0.1)]}
-            >
-              <Parts parts={res.gate} />
-            </group>
+    <group position={[wx, 0, wz]} visible={shown}>
+      {b.floors.map((f, i) => (
+        <group key={f.id} position={[0, top(def)[i]!, 0]} visible={!floorId || f.id === floorId}>
+          <Parts parts={i < b.floors.length - 1 ? res.lower : res.shaft} />
+          <group
+            ref={(g) => {
+              gates.current[i] = g;
+            }}
+            position={[front[0] * (LIFT_HALF + 0.1), 0, front[1] * (LIFT_HALF + 0.1)]}
+          >
+            <Parts parts={res.gate} />
           </group>
-        ),
-      )}
+        </group>
+      ))}
       <group ref={platform}>
         <Parts parts={res.platform} />
       </group>

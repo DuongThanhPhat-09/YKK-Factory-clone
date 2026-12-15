@@ -1,5 +1,6 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import {
+  BUILDINGS,
   DOOR_JAMB,
   DOOR_ROTATION,
   DOOR_SENSE_M,
@@ -16,6 +17,7 @@ import {
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { useDebug } from '../debug/store';
 import { playback } from '../flow/FlowGoods';
@@ -353,7 +355,7 @@ function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
 }
 
 /** One door, placed and turned once: only its panels move. */
-function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
+function DoorRoot({ d, index, shown }: { d: DoorDef; index: number; shown: boolean }) {
   const selected = useUi((s) => s.doorId === d.id);
   const selectDoor = useUi((s) => s.selectDoor);
   const H = d.height;
@@ -362,11 +364,20 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
     if (e.delta < 6) selectDoor(d.id);
   };
   return (
-    <group position={[d.x, FLOOR_Y, d.z]} rotation={[0, DOOR_ROTATION[d.side], 0]} name={`door-${d.id}`}>
+    <group
+      position={[d.x, FLOOR_Y, d.z]}
+      rotation={[0, DOOR_ROTATION[d.side], 0]}
+      name={`door-${d.id}`}
+      visible={shown}
+    >
       <MovingPanels d={d} index={index} />
       <StatusIndicators d={d} index={index} />
       {/* what can be clicked: the opening */}
-      <mesh position={[-0.05, H / 2, 0]} onClick={pick}>
+      <mesh
+        position={[-0.05, H / 2, 0]}
+        raycast={shown ? THREE.Mesh.prototype.raycast : noRaycast}
+        onClick={pick}
+      >
         <boxGeometry args={[1.2, H, W + 0.6]} />
         <meshBasicMaterial visible={false} />
       </mesh>
@@ -384,11 +395,11 @@ function DoorRoot({ d, index }: { d: DoorDef; index: number }) {
 const placeOf = (d: DoorDef) =>
   new THREE.Matrix4().makeRotationY(DOOR_ROTATION[d.side]).setPosition(d.x, FLOOR_Y, d.z);
 
-/** What does not move of all the doors shown: one mesh per surface for all of them. */
-function Frames({ shown }: { shown: DoorDef[] }) {
+/** What does not move of these doors: one mesh per surface for all of them. */
+function Frames({ doors }: { doors: readonly DoorDef[] }) {
   const parts = useMemo(() => {
     const bySurface = new Map<Part['surface'], THREE.BufferGeometry[]>();
-    for (const d of shown)
+    for (const d of doors)
       for (const p of staticParts(d)) {
         const list = bySurface.get(p.surface) ?? [];
         list.push(p.geometry.applyMatrix4(placeOf(d)));
@@ -399,23 +410,26 @@ function Frames({ shown }: { shown: DoorDef[] }) {
       list.forEach((g) => g.dispose());
       return { surface, geometry };
     });
-  }, [shown]);
+  }, [doors]);
   useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts]);
   return <Parts parts={parts} />;
 }
 
+const GROUPS = BUILDINGS.map((b) => ({ id: b.id, doors: DOORS.filter((d) => d.buildingId === b.id) }));
+
 export function Doors() {
-  const entered = useUi((s) => s.entered);
-  const floorId = useUi((s) => s.floorId);
   // Not under the floor that is open upstairs.
-  const hidden = (d: DoorDef) => entered === d.buildingId && floorId !== `${d.buildingId}-1`;
-  const key = DOORS.map((d) => (hidden(d) ? 0 : 1)).join('');
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` names the doors shown
-  const shown = useMemo(() => DOORS.filter((d) => !hidden(d)), [key]);
+  const upstairs = useStage((s) => (s.shown && !s.shown.endsWith('-1') ? s.shown.slice(0, 2) : null));
   return (
     <>
-      <Frames shown={shown} />
-      {DOORS.map((d, i) => (hidden(d) ? null : <DoorRoot key={d.id} d={d} index={i} />))}
+      {GROUPS.map(({ id, doors }) => (
+        <group key={id} visible={id !== upstairs}>
+          <Frames doors={doors} />
+        </group>
+      ))}
+      {DOORS.map((d, i) => (
+        <DoorRoot key={d.id} d={d} index={i} shown={d.buildingId !== upstairs} />
+      ))}
     </>
   );
 }

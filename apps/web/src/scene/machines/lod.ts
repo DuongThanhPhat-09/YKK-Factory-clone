@@ -7,3 +7,5 @@ const NEAR = 32;
 
 /** Whether a group at `distance` is drawn simplified, given how it is drawn now. */
 export const drawnFar = (distance: number, now: boolean): boolean => (now ? distance > NEAR : distance > FAR);
+/** The same for a group that comes into view, and so has been drawn neither way lately. */
+export const firstFar = (distance: number): boolean => distance > (NEAR + FAR) / 2;

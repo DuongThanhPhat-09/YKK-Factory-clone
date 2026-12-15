@@ -581,7 +581,9 @@ export interface Furniture {
   z: number;
   heading: number;
 }
-const AHEAD = { table: REACH, packing: REACH + 0.03, bench: -BENCH.behind } as const;
+/** Distance between somebody who packs and the middle of their table. */
+export const PACKING_AHEAD = REACH + 0.03;
+const AHEAD = { table: REACH, packing: PACKING_AHEAD, bench: -BENCH.behind } as const;
 export const headingOf = (s: Spot2): number => HEADING[s.face];
 
 export const FURNITURE: readonly Furniture[] = Object.entries(WALKS).flatMap(([floorId, w]) =>

@@ -19,6 +19,7 @@ import { Explorer } from '../components/Explorer';
 import { FLOORS, Location } from '../components/Location';
 import { Choices, IconButton, Popover, Segments, title } from '../components/ui';
 import { useAudio } from '../store/audio';
+import { useStage } from '../store/stage';
 import { useTour } from '../store/tour';
 import { LIGHTING_PRESETS, type LightingPreset, QUALITIES, type Quality, useUi } from '../store/ui';
 import { Cards } from './Cards';
@@ -134,6 +135,27 @@ function Route() {
   );
 }
 
+/** Says so when a floor is not ready at once. Usually it is, and nothing is seen of this. */
+function Preparing() {
+  const target = useStage((s) => (s.phase === 'PREPARING' ? s.target : null));
+  const floor = FLOORS.find((f) => f.id === target);
+  return (
+    <AnimatePresence>
+      {floor && (
+        <motion.div
+          role="status"
+          className="glass rounded-lg px-3 py-1.5 text-xs text-ink-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { delay: 0.25, duration: 0.15 } }}
+          exit={{ opacity: 0, transition: { duration: 0.1 } }}
+        >
+          Preparing {floor.label}…
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 /** What floats over the 3D view. The view comes first: nothing stays open here unless it is wanted. */
 export function Overlay() {
   const [explorer, setExplorer] = useState(false);
@@ -182,6 +204,7 @@ export function Overlay() {
         <div className="grid grid-cols-1 items-end gap-2 lg:grid-cols-[1fr_auto_1fr]">
           <span className="hidden lg:block" />
           <div className="flex flex-col items-center gap-2">
+            <Preparing />
             {showFlow && <Route />}
             <Toolbar />
           </div>
