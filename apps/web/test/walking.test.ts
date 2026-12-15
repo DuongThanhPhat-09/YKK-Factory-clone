@@ -397,6 +397,7 @@ describe('packing', () => {
   });
 
   it('packs nothing while the machine makes nothing: no product, the carton stays, the hands are still', () => {
+    const f = newFigure();
   });
 });
 
