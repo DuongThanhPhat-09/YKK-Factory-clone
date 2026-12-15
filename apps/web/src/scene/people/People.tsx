@@ -10,6 +10,7 @@ import {
   type PersonStep,
   smoothDistance,
   spotAt,
+  WALKS,
   TABLE,
   YARD,
 } from '@twin/shared';
