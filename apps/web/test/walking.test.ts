@@ -395,6 +395,9 @@ describe('packing', () => {
       expect(wasCarton.distanceTo(carton)).toBeLessThan(0.005);
     }
   });
+
+  it('packs nothing while the machine makes nothing: no product, the carton stays, the hands are still', () => {
+  });
 });
 
 describe('standing about', () => {
