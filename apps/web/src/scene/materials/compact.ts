@@ -110,4 +110,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
       slot = (slot + 1) & mask;
     }
   }
+  const out = new THREE.BufferGeometry();
 }
