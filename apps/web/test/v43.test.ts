@@ -10,3 +10,4 @@ import { inOneDraw } from '../src/scene/materials/solid';
 import { produces, Supply } from '../src/scene/people/supply';
 import { useLive } from '../src/store/live';
 import { needsShaders, prepare, settingsOf } from '../src/scene/QualityStage';
+import { figureGeometry, figureUsers, lookOf, releaseFigure, takeFigure } from '../src/scene/people/figure';
