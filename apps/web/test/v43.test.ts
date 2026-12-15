@@ -15,4 +15,5 @@ import { figureGeometry, figureUsers, lookOf, releaseFigure, takeFigure } from '
 /** The triangles of a geometry as plain corners, whatever its form, for comparing two forms of the same thing. */
 function corners(g: THREE.BufferGeometry, name: string): number[][] {
   const a = g.attributes[name]!;
+  const n = g.index ? g.index.count : a.count;
 }
