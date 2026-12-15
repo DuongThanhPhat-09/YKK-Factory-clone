@@ -140,5 +140,6 @@ describe('compact vertex data', () => {
       b.box('metal', '#5a6069', [0.4, 0.1, 0.4], [i % 20, 1, Math.floor(i / 20)]);
     }
     const t = performance.now();
+    const g = b.build()[0]!.geometry;
   });
 });
