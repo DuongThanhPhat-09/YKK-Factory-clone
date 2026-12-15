@@ -63,4 +63,7 @@ export function QualityStage({
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const job = useRef<{ key: string; work: Work } | null>(null);
+
+  useFrame(({ camera }) => {
+  });
 }
