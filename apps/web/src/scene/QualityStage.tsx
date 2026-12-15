@@ -86,6 +86,7 @@ export function QualityStage({
       const s: Stagehand = {
         gl,
         scene,
+        camera,
       };
     }
   });
