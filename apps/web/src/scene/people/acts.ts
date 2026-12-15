@@ -182,6 +182,7 @@ export function packingAtRest(fig: Figure): void {
   fig.carton.set(PACKED.x, TABLE.height + CARTON.height / 2, 0);
   fig.bag.set(TRAY.x, TRAY.y, TRAY.z);
   fig.bagTilt = 0;
+  fig.bagShown = false;
 }
 export function packing(st: Stance, fig: Figure, x: number, all: number): void {
   // Whole rounds only, so that everything is back in its place at the end.
