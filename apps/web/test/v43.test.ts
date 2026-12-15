@@ -23,4 +23,5 @@ function corners(g: THREE.BufferGeometry, name: string): number[][] {
     for (let k = 0; k < a.itemSize; k++) row.push(a.getComponent(v, k));
     out.push(row);
   }
+  return out;
 }
