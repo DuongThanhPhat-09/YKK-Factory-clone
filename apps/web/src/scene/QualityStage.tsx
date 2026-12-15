@@ -31,4 +31,5 @@ export const settingsOf = (l: Look) => ({
 export function needsShaders(from: Look, to: Look): boolean {
   const a = settingsOf(from);
   const b = settingsOf(to);
+  return a.effects !== b.effects || a.shadowMap !== b.shadowMap || a.sunCasts !== b.sunCasts;
 }
