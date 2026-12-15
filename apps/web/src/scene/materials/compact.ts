@@ -26,4 +26,6 @@ function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): Fl
   if (a.array instanceof Float32Array && !('isInterleavedBufferAttribute' in a) && !a.normalized)
     return a.array.length === a.count * a.itemSize ? a.array : a.array.subarray(0, a.count * a.itemSize);
   const out = new Float32Array(a.count * a.itemSize);
+  for (let i = 0; i < a.count; i++)
+    for (let k = 0; k < a.itemSize; k++) out[i * a.itemSize + k] = a.getComponent(i, k);
 }
