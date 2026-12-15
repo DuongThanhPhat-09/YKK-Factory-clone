@@ -125,5 +125,6 @@ describe('compact vertex data', () => {
     const src = new THREE.BoxGeometry(2, 4, 6).toNonIndexed();
     src.clearGroups();
     src.addGroup(0, 18, 0);
+    src.addGroup(18, 18, 1);
   });
 });
