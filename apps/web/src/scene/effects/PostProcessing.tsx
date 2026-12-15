@@ -8,6 +8,7 @@ import { ToneMappingMode } from 'postprocessing';
  */
 export const keepsNoAtlas = (pass: unknown) => () =>
   (pass as { depthMipAtlas?: { releaseTarget?: () => void } } | null)?.depthMipAtlas?.releaseTarget?.();
+
 /** HIGH preset only: ambient occlusion, restrained bloom, anti-aliasing. */
 export default function Effects() {
   return (
