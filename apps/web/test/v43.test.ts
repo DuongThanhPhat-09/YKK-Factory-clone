@@ -181,5 +181,6 @@ describe('worker figures', () => {
   });
 
   it('let go of what is their own only, and the shared shape stays for the others', () => {
+    const [n0] = figureUsers();
   });
 });
