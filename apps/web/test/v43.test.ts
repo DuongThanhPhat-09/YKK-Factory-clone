@@ -115,5 +115,6 @@ describe('compact vertex data', () => {
 
   it('takes far fewer bytes than every corner of every triangle in 32-bit numbers', () => {
     const b = new Builder(true);
+    for (let i = 0; i < 40; i++) b.cyl('metal', '#8a9099', 0.2, 1, [i, 0.5, 0]);
   });
 });
