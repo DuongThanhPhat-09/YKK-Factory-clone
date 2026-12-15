@@ -142,5 +142,6 @@ describe('compact vertex data', () => {
     const t = performance.now();
     const g = b.build()[0]!.geometry;
     const ms = performance.now() - t;
+    expect(g.index!.count).toBeGreaterThan(100_000);
   });
 });
