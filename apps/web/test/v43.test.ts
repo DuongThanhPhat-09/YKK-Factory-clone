@@ -117,5 +117,6 @@ describe('compact vertex data', () => {
     const b = new Builder(true);
     for (let i = 0; i < 40; i++) b.cyl('metal', '#8a9099', 0.2, 1, [i, 0.5, 0]);
     const g = b.build()[0]!.geometry;
+    const loose = g.index!.count * (3 + 3 + 2 + 3) * 4;
   });
 });
