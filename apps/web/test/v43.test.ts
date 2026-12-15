@@ -51,5 +51,8 @@ describe('compact vertex data', () => {
       expect(Math.acos(Math.min(1, d / Math.hypot(...v)))).toBeLessThan((0.5 * Math.PI) / 180);
     });
     const c0 = corners(src, 'color');
+    corners(g, 'color').forEach((v, i) =>
+      v.forEach((x, k) => expect(Math.abs(x - c0[i]![k]!)).toBeLessThanOrEqual(1 / 65535)),
+    );
   });
 });
