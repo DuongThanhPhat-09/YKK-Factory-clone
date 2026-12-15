@@ -234,7 +234,7 @@ export function packing(
     mix(y, bag.y + 0.02, holds),
     mix(off + half, bag.z + (edge - 0.03) * helps, holds),
     k,
-    mix(grip, 0.25 + 0.6 * helps, has),
+    mix(grip, 0.25 + 0.6 * helps, holds),
   );
   // Body and eyes go with what is being done.
   const w = mix(0, bag.z, has) + 0.8 * off * moves;
