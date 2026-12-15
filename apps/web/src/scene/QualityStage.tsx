@@ -106,4 +106,5 @@ export function QualityStage({
       show();
     }
   });
+  return null;
 }
