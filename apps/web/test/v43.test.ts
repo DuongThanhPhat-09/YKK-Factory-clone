@@ -190,5 +190,6 @@ describe('worker figures', () => {
     const position = b.attributes['position'];
     const gone: string[] = [];
     a.addEventListener('dispose', () => gone.push(...Object.keys(a.attributes)));
+    releaseFigure(a);
   });
 });
