@@ -425,6 +425,7 @@ describe('packing', () => {
     const shownIn = new Set<number>();
     for (let t = 0; t < step.t1; t += FRAME) {
       figureAt(step, t, 9, f, { supplied });
+      const now = f.position.map((p) => p.clone());
     }
   });
 });
