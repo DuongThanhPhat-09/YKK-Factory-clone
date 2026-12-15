@@ -2,3 +2,4 @@
 import { type LiveState, type PersonStep, WALKS } from '@twin/shared';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
+import { keepsNoAtlas } from '../src/scene/effects/PostProcessing';
