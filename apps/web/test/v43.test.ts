@@ -253,5 +253,6 @@ describe('changing the quality', () => {
       { ...s, effects: true, shadows: undefined },
       scene.children.slice(1) as THREE.Mesh[],
     ));
+    expect((seen[0] as { target: unknown }).target).toBeInstanceOf(THREE.WebGLRenderTarget);
   });
 });
