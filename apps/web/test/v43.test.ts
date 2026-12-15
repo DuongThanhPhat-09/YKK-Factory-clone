@@ -201,5 +201,6 @@ describe('worker figures', () => {
     expect(a.index).toBe(b.index);
     releaseFigure(a);
     releaseFigure(b);
+    releaseFigure(b);
   });
 });
