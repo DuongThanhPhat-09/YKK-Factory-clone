@@ -124,7 +124,8 @@ const perKind = (f: (k: (typeof SOLID)[Solid]) => number[]) =>
 const wornAny: Patch = {
   key: 'solid',
   vertexHead: 'attribute float aKind; varying float vKind;',
-  vertexBody: 'vKind = aKind;',
+  // Stored as a byte that the graphics card reads as a share of 255 (see compact.ts).
+  vertexBody: 'vKind = aKind * 255.;',
   fragmentHead: `varying float vKind;
     const vec3 WEAR[4] = vec3[4](${perKind((k) => [k.scale, k.tint, k.wear])});
     const vec3 BASE[4] = vec3[4](${perKind((k) => [k.roughness, k.metalness, k.brushed ? 1 : 0])});`,
