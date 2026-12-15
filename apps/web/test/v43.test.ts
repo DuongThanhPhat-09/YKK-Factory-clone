@@ -313,5 +313,6 @@ describe('packing beside a machine', () => {
         machines: { 'PCK-01': { status } },
         flow: { machines: { 'PCK-01': { state } } },
       }) as unknown as LiveState;
+    const before = useLive.getState().live;
   });
 });
