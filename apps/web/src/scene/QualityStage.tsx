@@ -19,3 +19,7 @@ export interface Look {
   /** Without shadows, as the last level of simplifying a slow picture. */
   bare: boolean;
 }
+
+/** What a look asks of the renderer that decides on shaders. */
+export const settingsOf = (l: Look) => ({
+});
