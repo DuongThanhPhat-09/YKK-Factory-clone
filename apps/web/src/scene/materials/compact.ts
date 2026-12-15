@@ -68,4 +68,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const rows = new Uint32Array(count * stride);
   const asFloat = new Float32Array(rows.buffer);
   let col = 0;
+  attrs.forEach((a, j) => {
+  });
 }
