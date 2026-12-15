@@ -94,6 +94,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
         table[slot] = kept + 1;
         keep[kept] = i;
         remap[i] = kept++;
+        break;
       }
     }
   }
