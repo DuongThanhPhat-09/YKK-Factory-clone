@@ -149,4 +149,5 @@ export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
   if (isCompact(g)) return g;
   const out = g.index ? alike(g) : shared(g);
   const { normal, color, aKind } = out.attributes as Record<string, THREE.BufferAttribute | undefined>;
+  if (normal && !(normal.array instanceof Int8Array)) out.setAttribute('normal', directions(normal));
 }
