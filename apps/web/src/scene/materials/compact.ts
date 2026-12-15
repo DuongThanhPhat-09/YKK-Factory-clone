@@ -104,6 +104,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
           break;
         }
       if (same) {
+        remap[i] = e - 1;
       }
     }
   }
