@@ -154,5 +154,6 @@ describe('compact vertex data', () => {
     const parts = inOneDraw(b.build());
     const solid = parts.find((p) => p.surface === 'solid');
     expect(solid).toBeDefined();
+    if (!solid) return;
   });
 });
