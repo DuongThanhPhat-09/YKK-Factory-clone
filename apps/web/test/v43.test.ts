@@ -264,5 +264,6 @@ describe('changing the quality', () => {
       compile: () => {},
       info: { programs: [] },
     };
+    let done!: () => void;
   });
 });
