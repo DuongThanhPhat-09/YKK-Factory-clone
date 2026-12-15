@@ -277,5 +277,6 @@ describe('changing the quality', () => {
       first,
     );
     expect(work.next().value).toBe('wait');
+    expect(work.next().value).toBe('wait');
   });
 });
