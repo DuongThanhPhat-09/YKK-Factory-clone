@@ -229,6 +229,8 @@ describe('changing the quality', () => {
       toneMapping: THREE.NoToneMapping as THREE.ToneMapping,
       getRenderTarget: () => target,
       setRenderTarget: (t: unknown) => void (target = t),
+      compile: () =>
+        void seen.push({ map: gl.shadowMap.enabled, tone: gl.toneMapping, target, sun: sun.castShadow }),
     };
   });
 });
