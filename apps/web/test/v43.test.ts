@@ -231,6 +231,7 @@ describe('changing the quality', () => {
       setRenderTarget: (t: unknown) => void (target = t),
       compile: () =>
         void seen.push({ map: gl.shadowMap.enabled, tone: gl.toneMapping, target, sun: sun.castShadow }),
+      info: { programs: [] },
     };
   });
 });
