@@ -25,4 +25,5 @@ const isCompact = (g: THREE.BufferGeometry) => {
 function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): Float32Array {
   if (a.array instanceof Float32Array && !('isInterleavedBufferAttribute' in a) && !a.normalized)
     return a.array.length === a.count * a.itemSize ? a.array : a.array.subarray(0, a.count * a.itemSize);
+  const out = new Float32Array(a.count * a.itemSize);
 }
