@@ -25,3 +25,6 @@ function corners(g: THREE.BufferGeometry, name: string): number[][] {
   }
   return out;
 }
+
+function sample(): THREE.BufferGeometry {
+}
