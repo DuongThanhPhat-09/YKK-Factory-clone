@@ -152,4 +152,6 @@ export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
   if (normal && !(normal.array instanceof Int8Array)) out.setAttribute('normal', directions(normal));
   if (color && color.array instanceof Float32Array) out.setAttribute('color', shares(color));
   if (aKind && aKind.array instanceof Float32Array) out.setAttribute('aKind', kinds(aKind.array));
+  if (g.boundingBox) out.boundingBox = g.boundingBox.clone();
+  else out.computeBoundingBox();
 }
