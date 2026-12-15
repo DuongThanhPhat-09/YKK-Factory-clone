@@ -163,3 +163,6 @@ describe('compact vertex data', () => {
     expect(kinds([3, 7]).getX(1) * 255).toBeCloseTo(7, 5);
   });
 });
+
+describe('worker figures', () => {
+});
