@@ -84,7 +84,7 @@ export default function Scene({ active }: { active: boolean }) {
           antialias: true,
           stencil: true,
           powerPreference: 'high-performance',
-          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMapping: TONE_MAPPING,
           toneMappingExposure: 1.05,
         }}
         // Asking for compiler messages makes the browser wait for the graphics driver.
