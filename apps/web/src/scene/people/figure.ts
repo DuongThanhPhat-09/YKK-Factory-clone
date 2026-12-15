@@ -207,6 +207,8 @@ function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometr
   shapeOf.set(g, shape);
   return g;
 }
+function attach(g: THREE.BufferGeometry, shape: Shape) {
+}
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
