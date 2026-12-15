@@ -241,5 +241,6 @@ describe('changing the quality', () => {
       shadows: { map: false, casting: new Map([[sun, false]]) },
       toneMapping: THREE.ACESFilmicToneMapping,
     };
+    for (const _ of prepare(s, scene, null));
   });
 });
