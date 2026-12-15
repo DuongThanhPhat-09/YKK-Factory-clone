@@ -319,6 +319,8 @@ describe('packing beside a machine', () => {
       expect(produces('PCK-01')).toBe(true);
       useLive.setState({ live: live('STARVED', 'IDLE') });
       expect(produces('PCK-01')).toBe(false);
+      for (const status of ['FAULT', 'MAINTENANCE', 'OFFLINE']) {
+      }
     } finally {
     }
   });
