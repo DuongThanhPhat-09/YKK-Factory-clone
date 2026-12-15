@@ -67,4 +67,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   // Every corner as one row of 32-bit words.
   const rows = new Uint32Array(count * stride);
   const asFloat = new Float32Array(rows.buffer);
+  let col = 0;
 }
