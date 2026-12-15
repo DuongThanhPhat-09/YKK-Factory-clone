@@ -33,6 +33,8 @@ export interface Around {
   prev?: PersonStep | null;
   next?: PersonStep | null;
   anchor?: Anchor | null;
+  /** Whether a round of packing has a product (see Supply). Without it, every round has one. */
+  supplied?: (step: PersonStep, round: number) => boolean;
 }
 const alone: Around = {};
 const AHEAD: Anchor = { edge: 0.65, x: 1.6, y: 1.2, z: 0 };
