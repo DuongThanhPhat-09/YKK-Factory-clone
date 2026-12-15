@@ -106,5 +106,6 @@ describe('compact vertex data', () => {
     const box = new THREE.BoxGeometry(1, 1, 1).toNonIndexed();
     const g = compact(box);
     expect(g.attributes['position']!.count).toBe(24);
+    expect(g.index!.count).toBe(36);
   });
 });
