@@ -198,5 +198,6 @@ describe('worker figures', () => {
     // React may take a component back into use after its clean-up: the figure is whole again.
     takeFigure(a);
     expect(a.attributes['position']).toBe(position);
+    expect(a.index).toBe(b.index);
   });
 });
