@@ -95,6 +95,8 @@ export function QualityStage({
     }
     const until = performance.now() + BUDGET_MS;
     try {
+      while (performance.now() < until) {
+      }
     } catch (e) {
     }
   });
