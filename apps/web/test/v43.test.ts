@@ -33,3 +33,6 @@ function sample(): THREE.BufferGeometry {
   b.box('paint', '#1b1e22', [0.5, 0.5, 0.5], [-2, 0.25, 1]);
   return new THREE.BufferGeometry().copy(b.build().find((p) => p.surface === 'paint')!.geometry);
 }
+
+describe('compact vertex data', () => {
+});
