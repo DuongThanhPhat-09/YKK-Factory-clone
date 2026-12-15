@@ -332,5 +332,6 @@ describe('packing beside a machine', () => {
 describe('leaving the HIGH preset', () => {
   it('lets go of the depth atlas of the ambient occlusion pass, which its library keeps', () => {
     let released = 0;
+    const pass = { depthMipAtlas: { releaseTarget: () => void released++ } };
   });
 });
