@@ -246,5 +246,6 @@ describe('changing the quality', () => {
     expect(seen).toEqual([{ map: false, tone: THREE.ACESFilmicToneMapping, target: null, sun: false }]);
     expect(gl.shadowMap.enabled).toBe(true);
     expect(gl.toneMapping).toBe(THREE.NoToneMapping);
+    expect(target).toEqual({ left: 'by effects' });
   });
 });
