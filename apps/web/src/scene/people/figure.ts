@@ -194,6 +194,7 @@ const sameArray = (a: ArrayLike<number>, b: ArrayLike<number>) => {
 };
 
 function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometry {
+  let shape = shapes.get(near);
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
