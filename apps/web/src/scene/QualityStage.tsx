@@ -40,4 +40,8 @@ const BUDGET_MS = 5;
 /** Has everything under `root` compiled for `to`, after loading what has to be there first. */
 export function* prepare(s: Stagehand, root: THREE.Object3D, first: Promise<unknown> | null): Work {
   let ready = first === null;
+  first?.then(
+    () => (ready = true),
+    () => (ready = true),
+  );
 }
