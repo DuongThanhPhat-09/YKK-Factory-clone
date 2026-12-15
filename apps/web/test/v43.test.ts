@@ -298,5 +298,7 @@ describe('packing beside a machine', () => {
     const a = step(0);
     expect(supply.has(a, 0)).toBe(true);
     making = false;
+    // The round that has begun goes on; the next one has nothing.
+    expect(supply.has(a, 0)).toBe(true);
   });
 });
