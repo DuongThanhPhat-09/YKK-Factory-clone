@@ -219,5 +219,6 @@ describe('changing the quality', () => {
 
   it('compiles as the picture will be, and leaves the renderer as it was', () => {
     const sun = new THREE.DirectionalLight();
+    sun.castShadow = true;
   });
 });
