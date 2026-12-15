@@ -62,5 +62,6 @@ describe('compact vertex data', () => {
   });
 
   it('is what the builder hands out', () => {
+    const b = new Builder(true);
   });
 });
