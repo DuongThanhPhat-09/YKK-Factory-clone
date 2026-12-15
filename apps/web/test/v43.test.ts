@@ -129,5 +129,6 @@ describe('compact vertex data', () => {
     src.computeBoundingBox();
     const g = compact(src);
     expect(g.groups).toEqual(src.groups);
+    expect(g.boundingBox!.equals(src.boundingBox!)).toBe(true);
   });
 });
