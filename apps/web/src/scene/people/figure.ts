@@ -211,6 +211,10 @@ function attach(g: THREE.BufferGeometry, shape: Shape) {
   for (const n of SHARED) g.setAttribute(n, shape.attributes[n]);
   g.setIndex(shape.index);
 }
+
+/** A figure's geometry is drawn from now on. Again after `releaseFigure` too, as React may do. */
+export function takeFigure(g: THREE.BufferGeometry): void {
+}
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
