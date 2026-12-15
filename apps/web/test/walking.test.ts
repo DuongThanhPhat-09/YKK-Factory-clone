@@ -419,6 +419,8 @@ describe('packing', () => {
     const f = newFigure();
     const step = rest('PACK', 47);
     const asked: number[] = [];
+    // A machine that makes something in the first and third round only.
+    const supplied = (_: unknown, round: number) => (asked.push(round), round !== 1);
   });
 });
 
