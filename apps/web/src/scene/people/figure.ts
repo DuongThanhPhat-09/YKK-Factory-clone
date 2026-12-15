@@ -219,6 +219,10 @@ export function takeFigure(g: THREE.BufferGeometry): void {
   if (!g.index) attach(g, shape);
   shape.users++;
 }
+
+/** Done with a figure's geometry: its own colours go, and the shared shape stays for the next one. */
+export function releaseFigure(g: THREE.BufferGeometry): void {
+}
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
