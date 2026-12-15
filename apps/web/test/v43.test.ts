@@ -160,5 +160,6 @@ describe('compact vertex data', () => {
     expect(kind.normalized).toBe(true);
     expect(solid.geometry.index).not.toBeNull();
     expect(new Set(Array.from(kind.array as Uint8Array)).size).toBeGreaterThan(1);
+    expect(kinds([3, 7]).getX(1) * 255).toBeCloseTo(7, 5);
   });
 });
