@@ -289,5 +289,6 @@ describe('packing beside a machine', () => {
     ({ kind: 'rest', t0, t1: t0 + 1, do: 'PACK', spot: 'pack' }) as unknown as PersonStep;
 
   it('is fed by the packing machine next to the table', () => {
+    expect(WALKS['F3-1']!.spots['pack']!.from).toBe('PCK-01');
   });
 });
