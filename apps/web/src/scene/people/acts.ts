@@ -238,6 +238,7 @@ export function packing(
   );
   // Body and eyes go with what is being done. Waiting, they look up now and then towards where the products come from.
   const w = mix(0, bag.z, holds) + 0.8 * off * moves;
+  const waits = has ? 0 : between(p - round * PACK_S, 3, 11, 2);
   st.twist = -0.55 * w * k;
   st.hip.z = 0.09 * w * k;
   st.hip.roll = -0.05 * w * k;
