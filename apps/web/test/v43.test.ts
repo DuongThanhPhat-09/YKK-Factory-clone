@@ -128,5 +128,6 @@ describe('compact vertex data', () => {
     src.addGroup(18, 18, 1);
     src.computeBoundingBox();
     const g = compact(src);
+    expect(g.groups).toEqual(src.groups);
   });
 });
