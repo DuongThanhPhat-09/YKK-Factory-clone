@@ -378,6 +378,7 @@ describe('packing', () => {
         wasCarton = f.carton.clone();
         shown = f.bagShown;
         if (!f.bagShown) continue;
+        seen++;
         if (f.bag.x < 0.45) near++;
         if (Math.abs(f.bag.z - f.carton.z) < CARTON.width / 2 && f.bag.y < f.carton.y) inside++;
         if (f.carton.z < -0.3) aside++;
