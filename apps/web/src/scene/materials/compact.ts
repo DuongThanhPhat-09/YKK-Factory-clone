@@ -60,4 +60,5 @@ export function kinds(values: ArrayLike<number>): THREE.BufferAttribute {
  */
 function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const names = Object.keys(g.attributes);
+  const attrs = names.map((n) => g.attributes[n]!);
 }
