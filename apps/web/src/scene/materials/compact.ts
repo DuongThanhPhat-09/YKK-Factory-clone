@@ -75,4 +75,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
       for (let k = 0; k < s; k++) asFloat[i * stride + col + k] = src[i * s + k]!;
     col += s;
   });
+  // Open addressing on the row's hash: each slot holds a kept corner's number plus one.
+  let size = 1;
 }
