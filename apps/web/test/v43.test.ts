@@ -268,6 +268,7 @@ describe('changing the quality', () => {
     const first = new Promise<void>((r) => (done = r));
     const work = prepare(
       {
+        gl: gl as unknown as THREE.WebGLRenderer,
       },
       new THREE.Group(),
       first,
