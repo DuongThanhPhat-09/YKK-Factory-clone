@@ -31,4 +31,5 @@ function sample(): THREE.BufferGeometry {
   b.box('metal', '#8a9099', [1, 2, 3], [0, 1, 0]);
   b.cyl('paint', '#c4512a', 0.4, 1.2, [2, 0.6, 0]);
   b.box('paint', '#1b1e22', [0.5, 0.5, 0.5], [-2, 0.25, 1]);
+  return new THREE.BufferGeometry().copy(b.build().find((p) => p.surface === 'paint')!.geometry);
 }
