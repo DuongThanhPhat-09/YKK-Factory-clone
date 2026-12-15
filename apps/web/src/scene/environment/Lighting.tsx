@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
-import { degraded, LEVELS, shadowEvery, useDegraded } from '../quality';
+import { degraded, shadowEvery, useDegraded } from '../quality';
 import { uniforms } from '../materials/surfaces';
 import { type LightSetup, setupFor } from './presets';
 
