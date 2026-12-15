@@ -130,6 +130,9 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   const tote = useMemo(() => (boxed ? boxParts(BOX_COLORS[i % BOX_COLORS.length]!) : null), [boxed, i]);
   useEffect(() => () => tote?.forEach((p) => p.geometry.dispose()), [tote]);
   const packed = useMemo(() => (packs ? { carton: cartonParts(), bag: bagParts() } : null), [packs]);
+  // A packing table fed by a machine has products only while that machine makes them.
+  const supply = useMemo(() => {
+  }, [def.floorId, packs]);
   useEffect(
     () => () => {
       for (const p of packed ? [...packed.carton, ...packed.bag] : []) p.geometry.dispose();
