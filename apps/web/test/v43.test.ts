@@ -9,3 +9,4 @@ import { bytesOf, compact, kinds } from '../src/scene/materials/compact';
 import { inOneDraw } from '../src/scene/materials/solid';
 import { produces, Supply } from '../src/scene/people/supply';
 import { useLive } from '../src/store/live';
+import { needsShaders, prepare, settingsOf } from '../src/scene/QualityStage';
