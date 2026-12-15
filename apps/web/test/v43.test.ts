@@ -50,5 +50,6 @@ describe('compact vertex data', () => {
       const d = v[0]! * n0[i]![0]! + v[1]! * n0[i]![1]! + v[2]! * n0[i]![2]!;
       expect(Math.acos(Math.min(1, d / Math.hypot(...v)))).toBeLessThan((0.5 * Math.PI) / 180);
     });
+    const c0 = corners(src, 'color');
   });
 });
