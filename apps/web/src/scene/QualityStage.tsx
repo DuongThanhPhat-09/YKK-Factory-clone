@@ -33,3 +33,6 @@ export function needsShaders(from: Look, to: Look): boolean {
   const b = settingsOf(to);
   return a.effects !== b.effects || a.shadowMap !== b.shadowMap || a.sunCasts !== b.sunCasts;
 }
+
+/** Milliseconds a picture may give to it. */
+const BUDGET_MS = 5;
