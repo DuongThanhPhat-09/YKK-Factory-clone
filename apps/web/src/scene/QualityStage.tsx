@@ -101,6 +101,8 @@ export function QualityStage({
         if (step.value === 'wait') return;
       }
     } catch (e) {
+      // What could not be prepared is compiled when it is drawn.
+      console.error('Preparing the quality failed', e);
     }
   });
 }
