@@ -28,6 +28,7 @@ import { Parts } from '../Parts';
 import { degraded, nearer } from '../quality';
 import { packingAtRest } from './acts';
 import { anchorAt } from './anchors';
+import { produces, Supply } from './supply';
 import { AssetPlayer, PERSON_ASSET, type PersonAsset } from './asset';
 import { figureGeometry, lookOf, newSkeleton } from './figure';
 import { bagParts, boxParts, cartonParts, furnitureParts } from './furniture';
