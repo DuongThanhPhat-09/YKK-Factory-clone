@@ -121,6 +121,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     return { body, bones, meshes, skeleton };
   }, [i]);
   useEffect(() => {
+    drawn.meshes.forEach((m) => takeFigure(m.geometry));
       drawn.skeleton.dispose();
     },
     [drawn],
