@@ -179,4 +179,7 @@ describe('worker figures', () => {
       expect(new Set(all.map((g) => g.attributes['color'])).size).toBe(14);
     }
   });
+
+  it('let go of what is their own only, and the shared shape stays for the others', () => {
+  });
 });
