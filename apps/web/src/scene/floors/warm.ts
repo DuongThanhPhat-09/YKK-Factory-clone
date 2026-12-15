@@ -16,6 +16,11 @@ export interface Stagehand {
    * lights cast shadows. Both decide on the shaders.
    */
   shadows?: { map: boolean; casting: ReadonlyMap<THREE.Light, boolean> };
+  /**
+   * Tone mapping of the picture drawn straight to the screen. Effects turn the renderer's off while they are there
+   * and do it themselves, so a picture without them has to be told.
+   */
+  toneMapping?: THREE.ToneMapping;
 }
 
 /** Layer that only this module draws. */
