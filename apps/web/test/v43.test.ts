@@ -11,3 +11,7 @@ import { produces, Supply } from '../src/scene/people/supply';
 import { useLive } from '../src/store/live';
 import { needsShaders, prepare, settingsOf } from '../src/scene/QualityStage';
 import { figureGeometry, figureUsers, lookOf, releaseFigure, takeFigure } from '../src/scene/people/figure';
+
+/** The triangles of a geometry as plain corners, whatever its form, for comparing two forms of the same thing. */
+function corners(g: THREE.BufferGeometry, name: string): number[][] {
+}
