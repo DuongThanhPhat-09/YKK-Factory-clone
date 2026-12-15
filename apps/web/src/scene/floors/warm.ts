@@ -51,6 +51,7 @@ function aside(s: Stagehand, f: () => void): void {
   if (!s.effects && s.toneMapping !== undefined) gl.toneMapping = s.toneMapping;
   const cast = new Map<THREE.Light, boolean>();
   if (s.shadows) {
+    gl.shadowMap.enabled = s.shadows.map;
   }
   try {
     f();
