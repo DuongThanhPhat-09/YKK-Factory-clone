@@ -134,5 +134,6 @@ describe('compact vertex data', () => {
   });
 
   it('is quick enough to run between pictures on a floor-sized piece', () => {
+    const b = new Builder(true);
   });
 });
