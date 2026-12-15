@@ -210,5 +210,6 @@ describe('changing the quality', () => {
   it('waits for shaders only where the shaders differ', () => {
     const at = (quality: 'LOW' | 'MEDIUM' | 'HIGH', bare = false) => ({ quality, bare });
     expect(needsShaders(at('MEDIUM'), at('HIGH'))).toBe(true); // effects draw into an image first
+    expect(needsShaders(at('HIGH'), at('MEDIUM'))).toBe(true);
   });
 });
