@@ -189,6 +189,7 @@ const shapeOf = new WeakMap<THREE.BufferGeometry, Shape>();
 
 const sameArray = (a: ArrayLike<number>, b: ArrayLike<number>) => {
   if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
 };
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
