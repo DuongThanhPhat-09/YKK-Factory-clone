@@ -143,5 +143,7 @@ describe('compact vertex data', () => {
     const g = b.build()[0]!.geometry;
     const ms = performance.now() - t;
     expect(g.index!.count).toBeGreaterThan(100_000);
+    // Merging and compacting some 160 000 corners; text keys took several times as long.
+    expect(ms).toBeLessThan(400);
   });
 });
