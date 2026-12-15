@@ -73,6 +73,7 @@ export function QualityStage({
       if (drawn.bare !== wanted.bare) useDegraded.setState({ bare: wanted.bare });
     };
     if (keyOf(wanted) === keyOf(drawn)) {
+      job.current = null;
     }
   });
 }
