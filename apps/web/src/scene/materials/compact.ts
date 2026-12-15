@@ -101,6 +101,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
       for (let k = 0; k < stride; k++)
         if (rows[at + k] !== rows[other + k]) {
           same = false;
+          break;
         }
     }
   }
