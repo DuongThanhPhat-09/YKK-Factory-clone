@@ -418,6 +418,7 @@ describe('packing', () => {
   it('decides each round as it begins, and goes from one to the next without a jump', () => {
     const f = newFigure();
     const step = rest('PACK', 47);
+    const asked: number[] = [];
   });
 });
 
