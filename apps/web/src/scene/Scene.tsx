@@ -100,6 +100,7 @@ export default function Scene({ active }: { active: boolean }) {
         <CameraRig />
         <TourCamera />
         <AdaptiveQuality />
+        <QualityStage loadEffects={loadEffects} toneMapping={TONE_MAPPING} />
         <RendererProbe />
         <ContextGuard onRestored={restart} />
         <Suspense fallback={null}>
