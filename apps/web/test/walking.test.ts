@@ -432,6 +432,7 @@ describe('packing', () => {
     }
     expect(new Set(asked)).toEqual(new Set([0, 1, 2]));
     expect(shownIn.has(1)).toBe(false);
+    expect(shownIn.has(0) && shownIn.has(2)).toBe(true);
   });
 });
 
