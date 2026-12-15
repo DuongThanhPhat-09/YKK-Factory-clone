@@ -15,4 +15,7 @@ export class Supply {
   private readonly decided = new WeakMap<PersonStep, boolean[]>();
 
   constructor(private readonly makes: () => boolean) {}
+
+  readonly has = (step: PersonStep, round: number): boolean => {
+  };
 }
