@@ -29,8 +29,9 @@ function shareArrays(from: THREE.BufferGeometry[], merged: THREE.BufferGeometry)
 export function inOneDraw(parts: readonly Part[]): Part[] {
   const before = known.get(parts);
   if (before) return before;
-  const same = parts.filter((p) => solidKind(p.surface) >= 0);
-  let out = [...parts];
+  // All in the same compact form, which is what built geometry has already.
+  const all = parts.map((p) => {
+  });
   if (same.length > 1) {
     const marked = same.map((p) => {
       const g = new THREE.BufferGeometry();
