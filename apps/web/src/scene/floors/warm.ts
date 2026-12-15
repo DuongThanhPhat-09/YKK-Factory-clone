@@ -46,7 +46,7 @@ export function meshesIn(root: THREE.Object3D): Drawn[] {
 function aside(s: Stagehand, f: () => void): void {
   const { gl } = s;
   const before = gl.getRenderTarget();
-  if (s.effects) gl.setRenderTarget((offscreen ??= new THREE.WebGLRenderTarget(1, 1)));
+  const map = gl.shadowMap.enabled;
   try {
     f();
   } finally {
