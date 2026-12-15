@@ -179,6 +179,8 @@ const clampSlope = (k: number) => Math.max(-3, Math.min(3, k));
  * other workers.
  */
 const SHARED = ['position', 'normal', 'aKind', 'skinIndex', 'skinWeight'] as const;
+interface Shape {
+}
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
