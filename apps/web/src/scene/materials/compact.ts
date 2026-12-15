@@ -89,6 +89,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
     for (let k = 0; k < stride; k++) h = Math.imul(h ^ rows[at + k]!, 0x01000193);
     let slot = (h ^ (h >>> 15)) & mask;
     for (;;) {
+      const e = table[slot]!;
     }
   }
 }
