@@ -63,5 +63,6 @@ describe('compact vertex data', () => {
 
   it('is what the builder hands out', () => {
     const b = new Builder(true);
+    b.box('metal', '#8a9099', [1, 2, 3], [0, 1, 0]);
   });
 });
