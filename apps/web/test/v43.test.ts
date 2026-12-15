@@ -155,5 +155,6 @@ describe('compact vertex data', () => {
     const solid = parts.find((p) => p.surface === 'solid');
     expect(solid).toBeDefined();
     if (!solid) return;
+    const kind = solid.geometry.attributes['aKind']!;
   });
 });
