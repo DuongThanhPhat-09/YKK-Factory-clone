@@ -259,6 +259,7 @@ describe('changing the quality', () => {
   it('loads what has to be there first, and waits for it', async () => {
     const gl = {
       shadowMap: { enabled: true },
+      getRenderTarget: () => null,
     };
   });
 });
