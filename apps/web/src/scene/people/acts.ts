@@ -194,7 +194,7 @@ export function packing(
 ): void {
   // Whole rounds only, so that everything is back in its place at the end.
   const n = Math.max(1, Math.round(all / PACK_S));
-  const c = ((x * n * PACK_S) / all) % PACK_S;
+  const p = clamp(x / all) * n * PACK_S;
   const k = during(x, all);
   const off = ASIDE * asideAt(c);
   const { bag } = fig;
