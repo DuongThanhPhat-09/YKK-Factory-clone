@@ -49,4 +49,5 @@ function shares(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): TH
 export function kinds(values: ArrayLike<number>): THREE.BufferAttribute {
   const out = new Uint8Array(values.length);
   for (let i = 0; i < values.length; i++) out[i] = values[i]!;
+  return new THREE.BufferAttribute(out, 1, true);
 }
