@@ -157,5 +157,6 @@ describe('compact vertex data', () => {
     if (!solid) return;
     const kind = solid.geometry.attributes['aKind']!;
     expect(kind.array).toBeInstanceOf(Uint8Array);
+    expect(kind.normalized).toBe(true);
   });
 });
