@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { kinds } from '../materials/compact';
 import { solidKind } from '../materials/surfaces';
 import { BODY, type BoneName, BONES, restOf } from './rig';
 
