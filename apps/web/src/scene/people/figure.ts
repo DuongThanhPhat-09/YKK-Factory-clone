@@ -209,6 +209,7 @@ function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometr
 }
 function attach(g: THREE.BufferGeometry, shape: Shape) {
   for (const n of SHARED) g.setAttribute(n, shape.attributes[n]);
+  g.setIndex(shape.index);
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
