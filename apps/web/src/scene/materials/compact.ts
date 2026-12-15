@@ -28,4 +28,5 @@ function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): Fl
   const out = new Float32Array(a.count * a.itemSize);
   for (let i = 0; i < a.count; i++)
     for (let k = 0; k < a.itemSize; k++) out[i * a.itemSize + k] = a.getComponent(i, k);
+  return out;
 }
