@@ -56,5 +56,6 @@ export function QualityStage({
   loadEffects,
   toneMapping,
 }: {
+  loadEffects: () => Promise<unknown>;
 }) {
 }
