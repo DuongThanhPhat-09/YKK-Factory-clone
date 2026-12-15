@@ -262,6 +262,7 @@ describe('changing the quality', () => {
       getRenderTarget: () => null,
       setRenderTarget: () => {},
       compile: () => {},
+      info: { programs: [] },
     };
   });
 });
