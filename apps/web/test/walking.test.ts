@@ -403,6 +403,7 @@ describe('packing', () => {
     const yaw: number[] = [];
     const supplied = () => false;
     for (let t = 0; t < step.t1; t += FRAME * 3) {
+      figureAt(step, t, 9, f, { supplied });
     }
   });
 });
