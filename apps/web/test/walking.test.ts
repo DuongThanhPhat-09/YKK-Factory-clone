@@ -399,6 +399,7 @@ describe('packing', () => {
   it('packs nothing while the machine makes nothing: no product, the carton stays, the hands are still', () => {
     const f = newFigure();
     const step = rest('PACK', 32);
+    const hands: THREE.Vector3[] = [];
   });
 });
 
