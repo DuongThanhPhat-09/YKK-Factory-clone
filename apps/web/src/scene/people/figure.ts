@@ -186,6 +186,9 @@ interface Shape {
 }
 const shapes = new Map<boolean, Shape>();
 const shapeOf = new WeakMap<THREE.BufferGeometry, Shape>();
+
+const sameArray = (a: ArrayLike<number>, b: ArrayLike<number>) => {
+};
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
