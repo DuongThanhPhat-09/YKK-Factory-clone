@@ -80,6 +80,8 @@ export function QualityStage({
     if (job.current?.key !== keyOf(wanted)) {
       const to = settingsOf(wanted);
       const casting = new Map<THREE.Light, boolean>();
+      scene.traverse((o) => {
+      });
     }
   });
 }
