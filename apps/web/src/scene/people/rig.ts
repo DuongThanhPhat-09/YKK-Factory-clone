@@ -105,6 +105,8 @@ export interface Figure {
   carton: THREE.Vector3;
   bag: THREE.Vector3;
   bagTilt: number;
+  /** Whether there is a product: only one that the machine has made, and until it is packed away. */
+  bagShown: boolean;
   /** Where the feet touch the floor, scene coordinates, and whether they do. For checks. */
   feet: { x: number; y: number; z: number; down: boolean }[];
 }
