@@ -35,6 +35,7 @@ export function inOneDraw(parts: readonly Part[]): Part[] {
     return geometry === p.geometry ? p : { ...p, geometry };
   });
   const same = all.filter((p) => solidKind(p.surface) >= 0);
+  let out = [...all];
   if (same.length > 1) {
     const marked = same.map((p) => {
       const g = new THREE.BufferGeometry();
