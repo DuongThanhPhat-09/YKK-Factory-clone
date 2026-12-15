@@ -176,6 +176,7 @@ describe('worker figures', () => {
       }
       const colours = new Set(all.map((g) => Array.from(g.attributes['color']!.array).join()));
       expect(colours.size).toBeGreaterThan(4);
+      expect(new Set(all.map((g) => g.attributes['color'])).size).toBe(14);
     }
   });
 });
