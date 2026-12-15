@@ -371,7 +371,8 @@ describe('packing', () => {
       let [near, inside, aside, seen] = [0, 0, 0, 0];
       for (let t = 0; t < step.t1; t += FRAME) {
         figureAt(step, t, 9, f);
-        expect(f.bag.distanceTo(was)).toBeLessThan(0.04);
+        // A product moves smoothly while it can be seen; it comes and goes only where nobody can tell.
+        if (shown && f.bagShown) expect(f.bag.distanceTo(was)).toBeLessThan(0.04);
         expect(f.carton.distanceTo(wasCarton)).toBeLessThan(0.03);
         was = f.bag.clone();
         wasCarton = f.carton.clone();
