@@ -208,5 +208,6 @@ describe('worker figures', () => {
 
 describe('changing the quality', () => {
   it('waits for shaders only where the shaders differ', () => {
+    const at = (quality: 'LOW' | 'MEDIUM' | 'HIGH', bare = false) => ({ quality, bare });
   });
 });
