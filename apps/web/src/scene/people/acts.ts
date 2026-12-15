@@ -236,9 +236,8 @@ export function packing(
     k,
     mix(grip, 0.25 + 0.6 * helps, holds),
   );
-  // Body and eyes go with what is being done.
-  const w = mix(0, bag.z, has) + 0.8 * off * moves;
-  st.lean = mix(0.15, 0.03, helps) * k;
+  // Body and eyes go with what is being done. Waiting, they look up now and then towards where the products come from.
+  const w = mix(0, bag.z, holds) + 0.8 * off * moves;
   st.twist = -0.55 * w * k;
   st.hip.z = 0.09 * w * k;
   st.hip.roll = -0.05 * w * k;
