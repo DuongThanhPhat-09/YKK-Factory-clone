@@ -26,6 +26,7 @@ import { People } from './people/People';
 import { SoundStage } from './SoundStage';
 
 const loadEffects = () => import('./effects/PostProcessing');
+const Effects = lazy(loadEffects);
 const DebugScene = import.meta.env.DEV ? lazy(() => import('./debug/DebugScene')) : null;
 
 /** Exposes renderer counters, for measuring rather than guessing. */
