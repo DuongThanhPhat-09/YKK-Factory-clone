@@ -182,6 +182,7 @@ const SHARED = ['position', 'normal', 'aKind', 'skinIndex', 'skinWeight'] as con
 interface Shape {
   attributes: Record<(typeof SHARED)[number], THREE.BufferAttribute>;
   index: THREE.BufferAttribute;
+  users: number;
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
