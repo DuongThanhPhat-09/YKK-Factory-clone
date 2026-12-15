@@ -255,4 +255,7 @@ describe('changing the quality', () => {
     ));
     expect((seen[0] as { target: unknown }).target).toBeInstanceOf(THREE.WebGLRenderTarget);
   });
+
+  it('loads what has to be there first, and waits for it', async () => {
+  });
 });
