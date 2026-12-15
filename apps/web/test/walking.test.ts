@@ -430,6 +430,7 @@ describe('packing', () => {
       was = now;
       if (f.bagShown) shownIn.add(Math.floor(((t - step.t0) * SECONDS) / 15.67));
     }
+    expect(new Set(asked)).toEqual(new Set([0, 1, 2]));
   });
 });
 
