@@ -17,5 +17,6 @@ export class Supply {
   constructor(private readonly makes: () => boolean) {}
 
   readonly has = (step: PersonStep, round: number): boolean => {
+    let rounds = this.decided.get(step);
   };
 }
