@@ -162,7 +162,7 @@ function follow(track: Track, c: number, out: { x: number; y: number; z: number 
  * a picture of packing: no stock is counted by it.
  */
 const PRODUCT: Track = [
-  [0, TRAY.x, TRAY.y, TRAY.z],
+  [0, TRAY.x, TRAY.y, TRAY.z + 0.15],
   [1.0, TRAY.x, TRAY.y, TRAY.z],
   [1.5, TRAY.x - 0.06, TRAY.y + 0.2, TRAY.z - 0.08],
   [2.1, CHEST.x, CHEST.y, CHEST.z],
