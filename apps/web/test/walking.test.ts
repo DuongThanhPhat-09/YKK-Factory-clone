@@ -407,6 +407,7 @@ describe('packing', () => {
       expect(f.bagShown).toBe(false);
       expect(Math.abs(f.carton.z)).toBeLessThan(1e-9);
       hands.push(bone(f, 'handR').clone());
+      yaw.push(turned(f, 'head').y);
     }
   });
 });
