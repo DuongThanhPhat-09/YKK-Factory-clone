@@ -412,6 +412,7 @@ describe('packing', () => {
     // Once there, the hands rest on the carton; the packer looks up now and then.
     const settled = hands.slice(hands.length / 4, (hands.length * 3) / 4);
     for (const h of settled) expect(h.distanceTo(settled[0]!)).toBeLessThan(0.03);
+    expect(Math.max(...yaw) - Math.min(...yaw)).toBeGreaterThan(0.15);
   });
 });
 
