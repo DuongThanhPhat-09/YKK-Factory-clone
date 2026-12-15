@@ -40,8 +40,7 @@ export function inOneDraw(parts: readonly Part[]): Part[] {
     const marked = same.map((p) => {
       const g = new THREE.BufferGeometry();
       for (const [name, a] of Object.entries(p.geometry.attributes)) g.setAttribute(name, a);
-      const kind = new Float32Array(p.geometry.attributes['position']!.count).fill(solidKind(p.surface));
-      return g.setAttribute('aKind', new THREE.BufferAttribute(kind, 1));
+      g.setIndex(p.geometry.index);
     });
     const geometry = mergeGeometries(marked, false);
     if (!geometry) throw new Error('geometry merge failed');
