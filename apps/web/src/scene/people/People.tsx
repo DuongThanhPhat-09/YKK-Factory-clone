@@ -172,7 +172,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     const f = figure.current!;
     // Nothing has changed, as when the simulation is paused.
     const same = was.t === t && was.step === step;
-    const limit = FAR_M[useUi.getState().quality] / nearer(degraded.level);
+    const limit = FAR_M[useUi.getState().drawnQuality] / nearer(degraded.level);
     const away = camera.position.distanceTo(g.position);
     if (was.far ? away < limit * (1 - BAND) : away > limit) was.far = !was.far;
     drawn.meshes[0].visible = !was.far;
