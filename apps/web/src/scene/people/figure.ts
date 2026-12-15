@@ -230,6 +230,10 @@ export function releaseFigure(g: THREE.BufferGeometry): void {
   }
   g.dispose();
 }
+
+/** How many figures draw the shared shapes, near and far: for tests. */
+export const figureUsers = (): [number, number] => [
+];
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
