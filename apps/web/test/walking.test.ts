@@ -409,6 +409,8 @@ describe('packing', () => {
       hands.push(bone(f, 'handR').clone());
       yaw.push(turned(f, 'head').y);
     }
+    // Once there, the hands rest on the carton; the packer looks up now and then.
+    const settled = hands.slice(hands.length / 4, (hands.length * 3) / 4);
   });
 });
 
