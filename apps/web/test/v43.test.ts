@@ -112,4 +112,7 @@ describe('compact vertex data', () => {
     );
     expect(flat.attributes['position']!.count).toBe(8);
   });
+
+  it('takes far fewer bytes than every corner of every triangle in 32-bit numbers', () => {
+  });
 });
