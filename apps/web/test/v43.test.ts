@@ -79,6 +79,7 @@ describe('compact vertex data', () => {
     const shape = new THREE.Shape([
       new THREE.Vector2(0, 0),
       new THREE.Vector2(1, 0),
+      new THREE.Vector2(0.5, 1),
     ]);
   });
 });
