@@ -154,4 +154,6 @@ export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
   if (aKind && aKind.array instanceof Float32Array) out.setAttribute('aKind', kinds(aKind.array));
   if (g.boundingBox) out.boundingBox = g.boundingBox.clone();
   else out.computeBoundingBox();
+  if (g.boundingSphere) out.boundingSphere = g.boundingSphere.clone();
+  else out.computeBoundingSphere();
 }
