@@ -146,4 +146,5 @@ export function indexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
 
 /** The same geometry in the compact form. One that is compact already is returned as it is. */
 export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  if (isCompact(g)) return g;
 }
