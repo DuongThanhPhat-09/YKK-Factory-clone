@@ -260,6 +260,7 @@ describe('changing the quality', () => {
     const gl = {
       shadowMap: { enabled: true },
       getRenderTarget: () => null,
+      setRenderTarget: () => {},
     };
   });
 });
