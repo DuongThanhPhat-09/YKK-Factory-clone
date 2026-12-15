@@ -2,7 +2,11 @@ import { create } from 'zustand';
 
 /** How far the picture has been simplified to keep it smooth: 0 not at all, up to 3. Read in the render loop. */
 export const degraded = { level: 0 };
-export const useDegraded = create<{ level: number }>(() => ({ level: 0 }));
+/**
+ * `bare` is the last level as it is drawn: without shadows, which takes other shaders. It follows `level` once those
+ * are ready (see QualityStage).
+ */
+export const useDegraded = create<{ level: number; bare: boolean }>(() => ({ level: 0, bare: false }));
 
 export const LEVELS = 3;
 /**
