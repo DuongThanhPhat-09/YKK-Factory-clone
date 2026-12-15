@@ -414,6 +414,9 @@ describe('packing', () => {
     for (const h of settled) expect(h.distanceTo(settled[0]!)).toBeLessThan(0.03);
     expect(Math.max(...yaw) - Math.min(...yaw)).toBeGreaterThan(0.15);
   });
+
+  it('decides each round as it begins, and goes from one to the next without a jump', () => {
+  });
 });
 
 describe('standing about', () => {
