@@ -271,6 +271,7 @@ describe('changing the quality', () => {
         gl: gl as unknown as THREE.WebGLRenderer,
         scene: new THREE.Scene(),
         camera: new THREE.Camera(),
+        effects: true,
       },
       new THREE.Group(),
       first,
