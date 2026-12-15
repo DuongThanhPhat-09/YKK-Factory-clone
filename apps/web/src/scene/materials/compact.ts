@@ -45,3 +45,6 @@ function shares(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): TH
   for (let i = 0; i < src.length; i++) out[i] = Math.round(Math.max(0, Math.min(1, src[i]!)) * 65535);
   return new THREE.BufferAttribute(out, a.itemSize, true);
 }
+/** Small whole numbers, one byte each. */
+export function kinds(values: ArrayLike<number>): THREE.BufferAttribute {
+}
