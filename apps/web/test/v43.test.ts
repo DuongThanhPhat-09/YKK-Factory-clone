@@ -328,3 +328,6 @@ describe('packing beside a machine', () => {
     }
   });
 });
+
+describe('leaving the HIGH preset', () => {
+});
