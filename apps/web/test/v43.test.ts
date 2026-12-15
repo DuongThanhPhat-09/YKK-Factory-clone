@@ -189,5 +189,6 @@ describe('worker figures', () => {
     expect(figureUsers()[0]).toBe(n0 + 2);
     const position = b.attributes['position'];
     const gone: string[] = [];
+    a.addEventListener('dispose', () => gone.push(...Object.keys(a.attributes)));
   });
 });
