@@ -15,3 +15,6 @@ import * as THREE from 'three';
 
 /** What `aKind` is multiplied by in the shader. */
 export const KIND_SCALE = 255;
+
+const isCompact = (g: THREE.BufferGeometry) => {
+};
