@@ -87,6 +87,7 @@ export function QualityStage({
         gl,
         scene,
         camera,
+        effects: to.effects,
       };
     }
   });
