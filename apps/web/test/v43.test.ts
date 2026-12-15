@@ -99,5 +99,6 @@ describe('compact vertex data', () => {
     const loose = g.toNonIndexed();
     const before = Float32Array.from(loose.attributes['position']!.array as Float32Array);
     compact(loose);
+    expect(Array.from(loose.attributes['position']!.array)).toEqual(Array.from(before));
   });
 });
