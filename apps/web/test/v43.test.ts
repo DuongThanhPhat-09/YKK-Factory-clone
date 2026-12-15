@@ -294,5 +294,6 @@ describe('packing beside a machine', () => {
 
   it('decides a round when it begins, and keeps to it whatever the machine does afterwards', () => {
     let making = true;
+    const supply = new Supply(() => making);
   });
 });
