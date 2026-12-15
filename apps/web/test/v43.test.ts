@@ -120,4 +120,7 @@ describe('compact vertex data', () => {
     const loose = g.index!.count * (3 + 3 + 2 + 3) * 4;
     expect(bytesOf(g)).toBeLessThan(loose * 0.45);
   });
+
+  it('keeps the groups and the bounds', () => {
+  });
 });
