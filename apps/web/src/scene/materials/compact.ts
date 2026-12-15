@@ -79,4 +79,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   let size = 1;
   while (size < count * 2) size <<= 1;
   const mask = size - 1;
+  const table = new Int32Array(size);
 }
