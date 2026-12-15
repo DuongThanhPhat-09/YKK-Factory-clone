@@ -203,6 +203,7 @@ function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometr
     !SHARED.every((n) => sameArray(shape!.attributes[n].array, g.attributes[n]!.array))
   )
     return g; // a shape of its own: nothing shared, and disposed as usual
+  attach(g, shape);
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
