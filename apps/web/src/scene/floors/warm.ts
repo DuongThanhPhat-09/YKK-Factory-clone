@@ -57,6 +57,8 @@ function aside(s: Stagehand, f: () => void): void {
       light.castShadow = on;
     }
   }
+  // Effects leave their last image as the target between two pictures: without them, the screen is meant.
+  gl.setRenderTarget(s.effects ? (offscreen ??= new THREE.WebGLRenderTarget(1, 1)) : null);
   try {
     f();
   } finally {
