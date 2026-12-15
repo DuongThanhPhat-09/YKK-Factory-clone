@@ -423,6 +423,8 @@ describe('packing', () => {
     const supplied = (_: unknown, round: number) => (asked.push(round), round !== 1);
     let was: THREE.Vector3[] | null = null;
     const shownIn = new Set<number>();
+    for (let t = 0; t < step.t1; t += FRAME) {
+    }
   });
 });
 
