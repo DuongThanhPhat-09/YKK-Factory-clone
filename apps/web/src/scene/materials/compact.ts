@@ -121,4 +121,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
     col += s;
     out.setAttribute(names[j]!, new THREE.BufferAttribute(data, s, false));
   });
+  const old = g.index;
 }
