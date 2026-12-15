@@ -44,4 +44,5 @@ export function* prepare(s: Stagehand, root: THREE.Object3D, first: Promise<unkn
     () => (ready = true),
     () => (ready = true),
   );
+  while (!ready) yield 'wait';
 }
