@@ -44,5 +44,6 @@ describe('compact vertex data', () => {
     const g = compact(src);
     expect(g.index).not.toBeNull();
     expect(g.attributes['position']!.count).toBeLessThan(pos.count / 2);
+    expect(corners(g, 'position')).toEqual(corners(src, 'position'));
   });
 });
