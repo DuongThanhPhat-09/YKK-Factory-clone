@@ -77,4 +77,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   });
   // Open addressing on the row's hash: each slot holds a kept corner's number plus one.
   let size = 1;
+  while (size < count * 2) size <<= 1;
 }
