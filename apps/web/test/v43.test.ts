@@ -114,5 +114,6 @@ describe('compact vertex data', () => {
   });
 
   it('takes far fewer bytes than every corner of every triangle in 32-bit numbers', () => {
+    const b = new Builder(true);
   });
 });
