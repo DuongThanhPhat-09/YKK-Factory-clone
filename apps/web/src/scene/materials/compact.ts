@@ -158,3 +158,7 @@ export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
   else out.computeBoundingSphere();
   return out;
 }
+
+/** Bytes of vertex data, for measurements. */
+export const bytesOf = (g: THREE.BufferGeometry): number =>
+  Object.values(g.attributes).reduce((n, a) => n + a.array.byteLength, g.index?.array.byteLength ?? 0);
