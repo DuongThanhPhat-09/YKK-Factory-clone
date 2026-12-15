@@ -15,4 +15,5 @@ import { LEVELS, useDegraded } from './quality';
 
 /** What the picture is drawn with. */
 export interface Look {
+  quality: Quality;
 }
