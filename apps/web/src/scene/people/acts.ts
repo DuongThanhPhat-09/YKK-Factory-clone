@@ -184,7 +184,14 @@ export function packingAtRest(fig: Figure): void {
   fig.bagTilt = 0;
   fig.bagShown = false;
 }
-export function packing(st: Stance, fig: Figure, x: number, all: number): void {
+/** `supplied` says whether round `n` of this time at the table has a product to pack. */
+export function packing(
+  st: Stance,
+  fig: Figure,
+  x: number,
+  all: number,
+  supplied: (round: number) => boolean = always,
+): void {
   // Whole rounds only, so that everything is back in its place at the end.
   const n = Math.max(1, Math.round(all / PACK_S));
   const c = ((x * n * PACK_S) / all) % PACK_S;
