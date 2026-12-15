@@ -249,5 +249,9 @@ describe('changing the quality', () => {
     expect(target).toEqual({ left: 'by effects' });
     expect(sun.castShadow).toBe(true);
     seen.length = 0;
+    for (const _ of compile(
+      { ...s, effects: true, shadows: undefined },
+      scene.children.slice(1) as THREE.Mesh[],
+    ));
   });
 });
