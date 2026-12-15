@@ -65,6 +65,7 @@ function aside(s: Stagehand, f: () => void): void {
     gl.setRenderTarget(before);
     gl.shadowMap.enabled = map;
     gl.toneMapping = tone;
+    for (const [light, on] of cast) light.castShadow = on;
   }
 }
 
