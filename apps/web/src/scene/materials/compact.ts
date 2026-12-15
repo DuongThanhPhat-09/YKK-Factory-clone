@@ -63,4 +63,5 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const attrs = names.map((n) => g.attributes[n]!);
   const count = g.attributes['position']!.count;
   const sizes = attrs.map((a) => a.itemSize);
+  const stride = sizes.reduce((n, s) => n + s, 0);
 }
