@@ -70,6 +70,7 @@ export function QualityStage({
     const show = () => {
       job.current = null;
       if (drawn.quality !== wanted.quality) useUi.setState({ drawnQuality: wanted.quality });
+      if (drawn.bare !== wanted.bare) useDegraded.setState({ bare: wanted.bare });
     };
   });
 }
