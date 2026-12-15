@@ -30,7 +30,7 @@ import { packingAtRest } from './acts';
 import { anchorAt } from './anchors';
 import { produces, Supply } from './supply';
 import { AssetPlayer, PERSON_ASSET, type PersonAsset } from './asset';
-import { figureGeometry, lookOf, newSkeleton } from './figure';
+import { figureGeometry, lookOf, newSkeleton, releaseFigure, takeFigure } from './figure';
 import { bagParts, boxParts, cartonParts, furnitureParts } from './furniture';
 import { type Now, personNow } from './now';
 import { type Around, BOX, type Figure, figureAt, newFigure, SECONDS } from './pose';
