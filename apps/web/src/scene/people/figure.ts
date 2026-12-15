@@ -195,6 +195,12 @@ const sameArray = (a: ArrayLike<number>, b: ArrayLike<number>) => {
 
 function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometry {
   let shape = shapes.get(near);
+  if (!shape) {
+  } else if (
+    !sameArray(shape.index.array, g.index!.array) ||
+    !SHARED.every((n) => sameArray(shape!.attributes[n].array, g.attributes[n]!.array))
+  )
+    return g; // a shape of its own: nothing shared, and disposed as usual
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
