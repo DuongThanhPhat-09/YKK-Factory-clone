@@ -33,7 +33,7 @@ export function Floors() {
 
   useFrame(({ camera }) => {
     const { phase, target, shown, leaving } = useStage.getState();
-    const { quality } = useUi.getState();
+    const { drawnQuality: quality } = useUi.getState();
     const { live, placements } = useLive.getState();
     // Nothing is prepared while the camera moves: the picture comes first.
     const budget = phase === 'PREPARING' ? URGENT_MS : phase === 'IDLE' ? SPARE_MS : 0;
