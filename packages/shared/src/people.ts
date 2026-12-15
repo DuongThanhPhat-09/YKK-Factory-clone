@@ -39,6 +39,8 @@ export interface Spot2 {
   face: Facing;
   /** What is there: a small table, a packing table or a bench. They are drawn, and solid. */
   has?: 'table' | 'packing' | 'bench';
+  /** The machine whose products come to this table: something is packed there only while it produces. */
+  from?: string;
 }
 
 export interface Walks {
