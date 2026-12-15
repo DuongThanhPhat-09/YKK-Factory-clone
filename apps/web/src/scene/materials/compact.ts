@@ -97,6 +97,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
         break;
       }
       const other = keep[e - 1]! * stride;
+      let same = true;
     }
   }
 }
