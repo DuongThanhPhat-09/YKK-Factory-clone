@@ -196,6 +196,7 @@ export function packing(
   const n = Math.max(1, Math.round(all / PACK_S));
   const p = clamp(x / all) * n * PACK_S;
   const round = Math.min(n - 1, Math.floor(p / PACK_S));
+  const has = supplied(round);
   const k = during(x, all);
   const off = ASIDE * asideAt(c);
   const { bag } = fig;
