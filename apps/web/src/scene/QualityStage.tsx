@@ -26,3 +26,7 @@ export const settingsOf = (l: Look) => ({
   shadowMap: l.quality !== 'LOW',
   sunCasts: l.quality !== 'LOW' && !l.bare,
 });
+
+/** Whether a picture drawn with `to` needs shaders that one drawn with `from` does not. */
+export function needsShaders(from: Look, to: Look): boolean {
+}
