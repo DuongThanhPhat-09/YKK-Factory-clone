@@ -50,3 +50,11 @@ export function* prepare(s: Stagehand, root: THREE.Object3D, first: Promise<unkn
 }
 
 const keyOf = (l: Look) => `${l.quality}${l.bare ? ' bare' : ''}`;
+
+/** Follows the chosen quality, and the shadows of a slow picture, once the shaders for them are ready. */
+export function QualityStage({
+  loadEffects,
+  toneMapping,
+}: {
+}) {
+}
