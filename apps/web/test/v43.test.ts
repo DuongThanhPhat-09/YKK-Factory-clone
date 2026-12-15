@@ -212,5 +212,6 @@ describe('changing the quality', () => {
     expect(needsShaders(at('MEDIUM'), at('HIGH'))).toBe(true); // effects draw into an image first
     expect(needsShaders(at('HIGH'), at('MEDIUM'))).toBe(true);
     expect(needsShaders(at('MEDIUM'), at('LOW'))).toBe(true); // no shadows
+    expect(needsShaders(at('MEDIUM'), at('MEDIUM', true))).toBe(true); // the sun casts none
   });
 });
