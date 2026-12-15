@@ -74,6 +74,7 @@ export function QualityStage({
     };
     if (keyOf(wanted) === keyOf(drawn)) {
       job.current = null;
+      return;
     }
   });
 }
