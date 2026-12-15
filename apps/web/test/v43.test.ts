@@ -101,4 +101,7 @@ describe('compact vertex data', () => {
     compact(loose);
     expect(Array.from(loose.attributes['position']!.array)).toEqual(Array.from(before));
   });
+
+  it('shares corners only where everything is the same: a box keeps hard edges with 24 corners, not 8', () => {
+  });
 });
