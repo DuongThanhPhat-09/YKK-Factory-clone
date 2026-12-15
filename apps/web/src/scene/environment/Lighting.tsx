@@ -34,6 +34,7 @@ const colorTarget = new THREE.Color();
  */
 export function Lighting() {
   const quality = useUi((s) => s.drawnQuality);
+  const bare = useDegraded((s) => s.bare);
   const preset = useUi((s) => s.lighting);
   const floorId = useStage((s) => s.open);
   const scene = useThree((s) => s.scene);
