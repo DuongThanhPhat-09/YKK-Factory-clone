@@ -308,5 +308,8 @@ describe('packing beside a machine', () => {
   });
 
   it('counts a machine as making something only with a job, and never while it is stopped', () => {
+    const live = (state: string, status: string) =>
+      ({
+      }) as unknown as LiveState;
   });
 });
