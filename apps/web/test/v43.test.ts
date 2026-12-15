@@ -311,6 +311,7 @@ describe('packing beside a machine', () => {
     const live = (state: string, status: string) =>
       ({
         machines: { 'PCK-01': { status } },
+        flow: { machines: { 'PCK-01': { state } } },
       }) as unknown as LiveState;
   });
 });
