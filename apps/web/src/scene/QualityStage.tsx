@@ -30,4 +30,5 @@ export const settingsOf = (l: Look) => ({
 /** Whether a picture drawn with `to` needs shaders that one drawn with `from` does not. */
 export function needsShaders(from: Look, to: Look): boolean {
   const a = settingsOf(from);
+  const b = settingsOf(to);
 }
