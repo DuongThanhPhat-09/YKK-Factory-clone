@@ -287,4 +287,7 @@ describe('changing the quality', () => {
 describe('packing beside a machine', () => {
   const step = (t0: number) =>
     ({ kind: 'rest', t0, t1: t0 + 1, do: 'PACK', spot: 'pack' }) as unknown as PersonStep;
+
+  it('is fed by the packing machine next to the table', () => {
+  });
 });
