@@ -183,5 +183,6 @@ describe('worker figures', () => {
   it('let go of what is their own only, and the shared shape stays for the others', () => {
     const [n0] = figureUsers();
     const a = figureGeometry(lookOf(1), true);
+    const b = figureGeometry(lookOf(2), true);
   });
 });
