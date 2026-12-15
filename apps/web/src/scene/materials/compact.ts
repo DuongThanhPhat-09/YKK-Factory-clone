@@ -141,4 +141,5 @@ function alike(g: THREE.BufferGeometry): THREE.BufferGeometry {
 
 /** The same geometry with an index: corners that are the same in every respect become one. Values are not changed. */
 export function indexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  return g.index ? g : shared(g);
 }
