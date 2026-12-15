@@ -120,9 +120,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     for (const m of meshes) m.bind(skeleton, new THREE.Matrix4());
     return { body, bones, meshes, skeleton };
   }, [i]);
-  useEffect(
-    () => () => {
-      drawn.meshes.forEach((m) => m.geometry.dispose());
+  useEffect(() => {
       drawn.skeleton.dispose();
     },
     [drawn],
