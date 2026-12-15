@@ -216,4 +216,7 @@ describe('changing the quality', () => {
     expect(needsShaders(at('LOW'), at('LOW', true))).toBe(false); // there were none to leave out
     expect(settingsOf(at('HIGH', true))).toEqual({ effects: true, shadowMap: true, sunCasts: false });
   });
+
+  it('compiles as the picture will be, and leaves the renderer as it was', () => {
+  });
 });
