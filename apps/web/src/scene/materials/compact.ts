@@ -156,4 +156,5 @@ export function compact(g: THREE.BufferGeometry): THREE.BufferGeometry {
   else out.computeBoundingBox();
   if (g.boundingSphere) out.boundingSphere = g.boundingSphere.clone();
   else out.computeBoundingSphere();
+  return out;
 }
