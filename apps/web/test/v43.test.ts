@@ -191,5 +191,7 @@ describe('worker figures', () => {
     const gone: string[] = [];
     a.addEventListener('dispose', () => gone.push(...Object.keys(a.attributes)));
     releaseFigure(a);
+    // What the graphics card is told to let go of: the colours, not the shared shape.
+    expect(gone).toEqual(['color']);
   });
 });
