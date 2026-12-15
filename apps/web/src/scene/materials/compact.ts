@@ -34,4 +34,5 @@ function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): Fl
 /** The same direction in signed bytes. */
 function directions(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): THREE.BufferAttribute {
   const src = floats(a);
+  const out = new Int8Array(src.length);
 }
