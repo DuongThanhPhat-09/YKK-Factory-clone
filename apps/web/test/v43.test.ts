@@ -316,6 +316,7 @@ describe('packing beside a machine', () => {
     const before = useLive.getState().live;
     try {
       useLive.setState({ live: live('PROCESSING', 'RUNNING') });
+      expect(produces('PCK-01')).toBe(true);
     } finally {
     }
   });
