@@ -11,6 +11,11 @@ export interface Stagehand {
   camera: THREE.Camera;
   /** The picture goes through effects, which takes other shaders than drawing to the screen. */
   effects: boolean;
+  /**
+   * Shadows as they are to be, when that is not how the picture is drawn now: whether there are shadow maps, and which
+   * lights cast shadows. Both decide on the shaders.
+   */
+  shadows?: { map: boolean; casting: ReadonlyMap<THREE.Light, boolean> };
 }
 
 /** Layer that only this module draws. */
