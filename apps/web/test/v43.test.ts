@@ -148,5 +148,6 @@ describe('compact vertex data', () => {
   });
 
   it('one draw for many solids marks each with what it is made of, in one byte, and shares one index', () => {
+    const b = new Builder(true);
   });
 });
