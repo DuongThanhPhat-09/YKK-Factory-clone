@@ -324,6 +324,7 @@ describe('packing beside a machine', () => {
         expect(produces('PCK-01')).toBe(false);
       }
     } finally {
+      useLive.setState({ live: before });
     }
   });
 });
