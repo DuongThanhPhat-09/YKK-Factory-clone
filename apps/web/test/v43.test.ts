@@ -222,5 +222,6 @@ describe('changing the quality', () => {
     sun.castShadow = true;
     const scene = new THREE.Scene();
     scene.add(sun, new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()));
+    const seen: object[] = [];
   });
 });
