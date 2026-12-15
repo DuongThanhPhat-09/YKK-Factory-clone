@@ -12,4 +12,5 @@ export const produces = (id: string): boolean => processing(id) && !STOPPED.has(
  * product that is packed in the picture was being made by the machine when it came.
  */
 export class Supply {
+  private readonly decided = new WeakMap<PersonStep, boolean[]>();
 }
