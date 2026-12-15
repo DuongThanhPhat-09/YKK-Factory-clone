@@ -172,6 +172,7 @@ describe('worker figures', () => {
       for (const g of all) {
         for (const n of ['position', 'normal', 'aKind', 'skinIndex', 'skinWeight'])
           expect(g.attributes[n]).toBe(first.attributes[n]);
+        expect(g.index).toBe(first.index);
       }
     }
   });
