@@ -237,6 +237,7 @@ describe('changing the quality', () => {
       gl: gl as unknown as THREE.WebGLRenderer,
       scene,
       camera: new THREE.PerspectiveCamera(),
+      effects: false,
     };
   });
 });
