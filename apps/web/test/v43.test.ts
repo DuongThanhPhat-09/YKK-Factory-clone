@@ -5,3 +5,4 @@ import { describe, expect, it } from 'vitest';
 import { keepsNoAtlas } from '../src/scene/effects/PostProcessing';
 import { compile, type Stagehand } from '../src/scene/floors/warm';
 import { Builder } from '../src/scene/kit';
+import { bytesOf, compact, kinds } from '../src/scene/materials/compact';
