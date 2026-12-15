@@ -119,5 +119,6 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
       for (let k = 0; k < s; k++) data[d * s + k] = asFloat[r + k]!;
     }
     col += s;
+    out.setAttribute(names[j]!, new THREE.BufferAttribute(data, s, false));
   });
 }
