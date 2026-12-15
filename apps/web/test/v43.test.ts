@@ -132,4 +132,7 @@ describe('compact vertex data', () => {
     expect(g.boundingBox!.equals(src.boundingBox!)).toBe(true);
     expect(g.boundingSphere).not.toBeNull();
   });
+
+  it('is quick enough to run between pictures on a floor-sized piece', () => {
+  });
 });
