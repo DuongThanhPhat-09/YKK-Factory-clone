@@ -138,3 +138,7 @@ function alike(g: THREE.BufferGeometry): THREE.BufferGeometry {
   for (const group of g.groups) out.addGroup(group.start, group.count, group.materialIndex);
   return out;
 }
+
+/** The same geometry with an index: corners that are the same in every respect become one. Values are not changed. */
+export function indexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+}
