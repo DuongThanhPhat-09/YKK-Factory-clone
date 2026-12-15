@@ -376,6 +376,7 @@ describe('packing', () => {
         expect(f.carton.distanceTo(wasCarton)).toBeLessThan(0.03);
         was = f.bag.clone();
         wasCarton = f.carton.clone();
+        shown = f.bagShown;
         if (f.bag.x < 0.45) near++;
         if (Math.abs(f.bag.z - f.carton.z) < CARTON.width / 2 && f.bag.y < f.carton.y) inside++;
         if (f.carton.z < -0.3) aside++;
