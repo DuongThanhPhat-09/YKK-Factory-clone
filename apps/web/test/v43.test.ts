@@ -159,5 +159,6 @@ describe('compact vertex data', () => {
     expect(kind.array).toBeInstanceOf(Uint8Array);
     expect(kind.normalized).toBe(true);
     expect(solid.geometry.index).not.toBeNull();
+    expect(new Set(Array.from(kind.array as Uint8Array)).size).toBeGreaterThan(1);
   });
 });
