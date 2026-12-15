@@ -427,6 +427,7 @@ describe('packing', () => {
       figureAt(step, t, 9, f, { supplied });
       const now = f.position.map((p) => p.clone());
       if (was) for (let k = 0; k < now.length; k++) expect(now[k]!.distanceTo(was[k]!)).toBeLessThan(0.05);
+      was = now;
     }
   });
 });
