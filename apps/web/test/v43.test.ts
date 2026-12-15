@@ -139,5 +139,6 @@ describe('compact vertex data', () => {
       b.cyl('metal', '#8a9099', 0.2, 1, [i % 20, 0.5, Math.floor(i / 20)], 'y', 32);
       b.box('metal', '#5a6069', [0.4, 0.1, 0.4], [i % 20, 1, Math.floor(i / 20)]);
     }
+    const t = performance.now();
   });
 });
