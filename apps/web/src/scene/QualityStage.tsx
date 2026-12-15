@@ -76,5 +76,6 @@ export function QualityStage({
       job.current = null;
       return;
     }
+    if (!needsShaders(drawn, wanted)) return show();
   });
 }
