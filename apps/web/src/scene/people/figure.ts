@@ -192,6 +192,9 @@ const sameArray = (a: ArrayLike<number>, b: ArrayLike<number>) => {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
   return true;
 };
+
+function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometry {
+}
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
   const s = new Skin(near ? 17 : 7);
