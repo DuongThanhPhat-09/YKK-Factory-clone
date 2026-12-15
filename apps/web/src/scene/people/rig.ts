@@ -122,6 +122,7 @@ export const newFigure = (): Figure => ({
   carton: new THREE.Vector3(),
   bag: new THREE.Vector3(),
   bagTilt: 0,
+  bagShown: false,
   feet: [
     { x: 0, y: 0, z: 0, down: true },
     { x: 0, y: 0, z: 0, down: true },
