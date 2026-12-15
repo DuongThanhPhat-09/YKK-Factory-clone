@@ -187,5 +187,6 @@ describe('worker figures', () => {
     takeFigure(a);
     takeFigure(b);
     expect(figureUsers()[0]).toBe(n0 + 2);
+    const position = b.attributes['position'];
   });
 });
