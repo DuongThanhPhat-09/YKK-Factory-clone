@@ -69,5 +69,9 @@ describe('compact vertex data', () => {
     expect(g.index).not.toBeNull();
     expect(g.attributes['normal']!.array).toBeInstanceOf(Int8Array);
     expect(compact(g)).toBe(g);
+    // The shapes' own shared corners are kept rather than taken apart and found again: a box has 24, a cylinder 26 per ring.
+    expect(g.attributes['position']!.count).toBe(
+      24 + new THREE.CylinderGeometry(0.4, 0.4, 1.2, 24).attributes['position']!.count,
+    );
   });
 });
