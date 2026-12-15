@@ -50,6 +50,11 @@ interface UiStore {
   cameraTick: number;
   /** The quality chosen. */
   quality: Quality;
+  /**
+   * The quality the picture is drawn at. It follows the chosen one once the graphics card has the shaders for it, so
+   * that changing it does not stop the picture while they are compiled (see scene/QualityStage).
+   */
+  drawnQuality: Quality;
   /** Leaves out detail when the picture is slow for long. */
   adaptive: boolean;
   showLabels: boolean;
