@@ -217,6 +217,7 @@ export function takeFigure(g: THREE.BufferGeometry): void {
   const shape = shapeOf.get(g);
   if (!shape) return;
   if (!g.index) attach(g, shape);
+  shape.users++;
 }
 /** The whole figure, standing upright. `near` is the one seen from close by. */
 export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
