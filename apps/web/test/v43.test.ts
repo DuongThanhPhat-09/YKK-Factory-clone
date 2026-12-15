@@ -58,5 +58,6 @@ describe('compact vertex data', () => {
     expect(g.attributes['normal']!.array).toBeInstanceOf(Int8Array);
     expect(g.attributes['color']!.array).toBeInstanceOf(Uint16Array);
     expect(g.attributes['normal']!.normalized).toBe(true);
+    expect(g.attributes['color']!.normalized).toBe(true);
   });
 });
