@@ -74,6 +74,7 @@ function stanceOf(step: PersonStep, t: number, seed: number, around: Around, out
       if (step.do === 'INSPECT') inspecting(st, x, all, seed, around.anchor ?? AHEAD);
       else if (step.do === 'PACK') {
         const { supplied } = around;
+        packing(st, out, x, all, supplied && ((r) => supplied(step, r)));
       } else if (step.do === 'REST') resting(st, x, all, seed);
       else if (!carries) idling(st, x, all, seed);
     }
