@@ -132,6 +132,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   const packed = useMemo(() => (packs ? { carton: cartonParts(), bag: bagParts() } : null), [packs]);
   // A packing table fed by a machine has products only while that machine makes them.
   const supply = useMemo(() => {
+    const from = packs ? WALKS[def.floorId]?.spots[packs]?.from : undefined;
   }, [def.floorId, packs]);
   useEffect(
     () => () => {
