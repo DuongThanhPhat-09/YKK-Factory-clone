@@ -243,8 +243,7 @@ export function packing(
   st.twist = -0.55 * w * k;
   st.hip.z = 0.09 * w * k;
   st.hip.roll = -0.05 * w * k;
-  st.headYaw = 0.75 * w * k;
-  st.headPitch = 0.4 * k;
+  st.headYaw = (0.75 * w + 0.35 * waits) * k;
 }
 
 // ------------------------------------------------------------------ nothing much
