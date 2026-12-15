@@ -31,6 +31,7 @@ export function inOneDraw(parts: readonly Part[]): Part[] {
   if (before) return before;
   // All in the same compact form, which is what built geometry has already.
   const all = parts.map((p) => {
+    const geometry = compact(p.geometry);
   });
   if (same.length > 1) {
     const marked = same.map((p) => {
