@@ -35,4 +35,5 @@ function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): Fl
 function directions(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): THREE.BufferAttribute {
   const src = floats(a);
   const out = new Int8Array(src.length);
+  for (let i = 0; i < src.length; i++) out[i] = Math.round(Math.max(-1, Math.min(1, src[i]!)) * 127);
 }
