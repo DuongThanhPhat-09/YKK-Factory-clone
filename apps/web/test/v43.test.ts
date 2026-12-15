@@ -224,5 +224,7 @@ describe('changing the quality', () => {
     scene.add(sun, new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()));
     const seen: object[] = [];
     let target: unknown = { left: 'by effects' };
+    const gl = {
+    };
   });
 });
