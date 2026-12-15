@@ -115,6 +115,7 @@ function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   sizes.forEach((s, j) => {
     const data = new Float32Array(kept * s);
     for (let d = 0; d < kept; d++) {
+      const r = keep[d]! * stride + col;
     }
   });
 }
