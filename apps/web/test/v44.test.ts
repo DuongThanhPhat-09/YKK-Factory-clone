@@ -19,3 +19,5 @@ import {
   type Surface,
 } from '../src/scene/materials/surfaces';
 import { figureGeometry, lookOf } from '../src/scene/people/figure';
+
+const NEW: Surface[] = ['cardboard', 'plastic', 'rubber', 'galvanized', 'wood', 'skin'];
