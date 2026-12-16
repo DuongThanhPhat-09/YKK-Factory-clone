@@ -95,7 +95,7 @@ export function shelf(b: Builder, x: number, z: number): void {
   for (const dx of [-1.1, 1.1])
     for (const dz of [-0.28, 0.28]) b.box('paint', '#59636f', [0.06, 2.1, 0.06], [x + dx, 1.05, z + dz]);
   for (const i of range(4)) {
-    b.box('metal', '#aeb9c4', [2.3, 0.04, 0.66], [x, 0.15 + i * 0.6, z]);
+    b.box('galvanized', '#aeb9c4', [2.3, 0.04, 0.66], [x, 0.15 + i * 0.6, z]);
     if (i < 3)
       for (const k of range(4))
         b.body(
