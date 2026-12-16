@@ -67,4 +67,7 @@ export function apartFromCloth(parts: readonly Part[]): Part[] {
   const before = cloth.get(parts);
   if (before) return before;
   const textile = parts.filter((p) => p.surface === 'fabric');
+  const out = textile.length
+    ? [...inOneDraw(parts.filter((p) => !textile.includes(p))), ...textile]
+    : inOneDraw(parts);
 }
