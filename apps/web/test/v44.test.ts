@@ -217,6 +217,9 @@ describe('floor props', () => {
         const pos = p.geometry.attributes['position']!;
         for (let i = 0; i < pos.count; i++) {
           const [x, z] = [pos.getX(i), pos.getZ(i)];
+          const inside = rects.some(
+            (r) => x >= r.x0 - 0.01 && x <= r.x1 + 0.01 && z >= r.z0 - 0.01 && z <= r.z1 + 0.01,
+          );
         }
       }
     }
