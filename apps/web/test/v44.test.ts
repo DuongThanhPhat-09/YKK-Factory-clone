@@ -46,5 +46,7 @@ describe('industrial material library', () => {
     }
     // Each is made once: asking again gives the very same object.
     expect(new Set(Object.values(MATERIALS)).size).toBe(Object.keys(MATERIALS).length);
+    for (const m of Object.values(MATERIALS))
+      expect((m as THREE.MeshStandardMaterial).map ?? null).toBeNull();
   });
 });
