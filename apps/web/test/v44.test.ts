@@ -207,3 +207,6 @@ describe('camera', () => {
     }
   });
 });
+
+describe('floor props', () => {
+});
