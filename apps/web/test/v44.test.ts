@@ -118,5 +118,6 @@ describe('industrial material library', () => {
     for (const s of NEW)
       expect(cloneSurface(s).customProgramCacheKey()).toBe(MATERIALS[s].customProgramCacheKey());
     const a = patch(new THREE.MeshStandardMaterial(), FLOOR_PATCH);
+    const b = patch(new THREE.MeshStandardMaterial(), FLOOR_PATCH);
   });
 });
