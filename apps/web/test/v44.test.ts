@@ -64,5 +64,6 @@ describe('industrial material library', () => {
   });
 
   it('draws parts of every solid surface, new or old, in one call', () => {
+    const b = new Builder(true);
   });
 });
