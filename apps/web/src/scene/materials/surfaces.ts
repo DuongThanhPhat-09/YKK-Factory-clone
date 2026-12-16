@@ -113,9 +113,10 @@ export interface Patch {
 export function patch<T extends THREE.Material>(m: T, p: Patch): T {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
-    s.vertexShader = `varying vec3 vObj;\n${p.vertexHead ?? ''}\n${s.vertexShader}`.replace(
-      '#include <begin_vertex>',
-      `#include <begin_vertex>
+    s.vertexShader = `varying vec3 vObj; varying vec3 vWorld;\n${p.vertexHead ?? ''}\n${s.vertexShader}`
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
        vObj = position;
        #ifdef USE_INSTANCING
          vObj += instanceMatrix[3].xyz * .37;
