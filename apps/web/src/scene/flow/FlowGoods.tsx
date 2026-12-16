@@ -18,6 +18,7 @@ import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
 import type { Part } from '../kit';
+import { apartFromCloth, inOneDraw } from '../materials/solid';
 import { castsShadow, MATERIALS } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
 import { useRelease } from '../useRelease';
