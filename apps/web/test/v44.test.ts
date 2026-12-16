@@ -138,3 +138,6 @@ describe('workers', () => {
     }
   });
 });
+
+describe('lighting', () => {
+});
