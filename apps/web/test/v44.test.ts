@@ -32,5 +32,6 @@ function compiled(m: THREE.Material): {
   const s = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: {} } as never as {
     vertexShader: string;
     fragmentShader: string;
+    uniforms: Record<string, unknown>;
   };
 }
