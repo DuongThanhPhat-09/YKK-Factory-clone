@@ -87,5 +87,6 @@ describe('industrial material library', () => {
   it('keeps cloth apart on goods, for the colour of its batch, and draws the rest together', () => {
     const b = new Builder(true);
     b.box('cardboard', '#b78f5d', [0.5, 0.3, 0.4], [0, 0.15, 0]);
+    b.box('fabric', '#ffffff', [0.5, 0.31, 0.09], [0, 0.15, 0]);
   });
 });
