@@ -161,6 +161,7 @@ export function Lighting() {
     fog.color.lerp(colorTarget.set(w.sky[1]), k);
     uniforms.uNight.value = near(uniforms.uNight.value, w.night);
     const lamps = uniforms.uLampsOn.value;
+    const within = interiorLight(w, insideNow.current);
   });
 
   return (
