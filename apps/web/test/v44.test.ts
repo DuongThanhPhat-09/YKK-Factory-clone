@@ -107,6 +107,8 @@ describe('industrial material library', () => {
       expect(fragment.includes('diffuseColor.rgb *= lampPool(vWorld);'), s).toBe(
         !['window', 'daylight'].includes(s),
       );
+      if (SOLIDS.includes(s as never) || s === 'solid') {
+      }
     }
   });
 });
