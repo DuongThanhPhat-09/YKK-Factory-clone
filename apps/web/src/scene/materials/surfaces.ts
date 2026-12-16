@@ -291,6 +291,7 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
   glow: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
   window: patch(std({ roughness: 0.1, metalness: 0.55 }), {
     key: 'window',
+    unlit: true,
     // The vertex colour is the lit colour of the pane; by day all panes are dark glass.
     color:
       'vec3 pane = diffuseColor.rgb; diffuseColor.rgb = mix(vec3(.07,.11,.15), vec3(.05,.06,.07), uNight);',
