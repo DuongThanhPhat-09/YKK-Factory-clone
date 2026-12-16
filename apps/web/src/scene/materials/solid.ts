@@ -59,3 +59,9 @@ export function inOneDraw(parts: readonly Part[]): Part[] {
 }
 
 const cloth = new WeakMap<readonly Part[], Part[]>();
+/**
+ * As `inOneDraw`, except that textile parts stay apart: on goods and in machines they take the colour of the batch
+ * they belong to, while the board, wood, plastic and metal around them do not.
+ */
+export function apartFromCloth(parts: readonly Part[]): Part[] {
+}
