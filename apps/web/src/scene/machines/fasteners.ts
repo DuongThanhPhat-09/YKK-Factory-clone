@@ -235,7 +235,7 @@ function metalCalibrator(): MachineModel {
       ),
       moving([0.72, DECK + 0.29, z], { kind: 'spin', axis: 'z', speed: 14 }, (b) => {
         b.cyl('metal', IRON, 0.04, 0.8, [0, 0, 0], 'z', 10);
-        b.cyl('fabric', '#b59256', 0.28, 0.6, [0, 0, 0], 'z', 20);
+        b.cyl('wood', '#b59256', 0.28, 0.6, [0, 0, 0], 'z', 20);
         for (const k of range(4))
           b.box('fabric', '#8e6f3c', [0.58, 0.04, 0.6], [0, 0, 0], [0, 0, (k * PI) / 4]);
       }),
