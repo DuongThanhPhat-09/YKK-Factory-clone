@@ -168,8 +168,7 @@ const SOLID = {
   wood: { roughness: 0.82, metalness: 0, scale: 3, tint: 0.18, wear: 0.1, pattern: 'grain' },
   skin: { roughness: 0.6, metalness: 0, scale: 9, tint: 0.06, wear: 0.08, pattern: 'none' },
 } as const;
-type Solid = keyof typeof SOLID;
-const SOLIDS = Object.keys(SOLID) as Solid[];
+export type Solid = keyof typeof SOLID;
 /** Value of `aKind` for a surface that can be drawn as part of a solid one, or -1. */
 export const solidKind = (s: Surface): number => SOLIDS.indexOf(s as Solid);
 
