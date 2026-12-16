@@ -178,6 +178,7 @@ describe('lighting', () => {
       expect(x0).toBeCloseTo(10 - w / 2 + 0.4);
       expect(z0).toBeCloseTo(-5 - d / 2);
       expect(dx * bays).toBeCloseTo(w - 0.8);
+      expect(dz * 4).toBeCloseTo(d);
     }
   });
 });
