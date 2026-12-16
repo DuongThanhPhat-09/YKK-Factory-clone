@@ -192,3 +192,6 @@ describe('lighting', () => {
     expect(new THREE.Vector3(toLight.x, 0, toLight.z).normalize().dot(toCamera)).toBeGreaterThan(0.8);
   });
 });
+
+describe('camera', () => {
+});
