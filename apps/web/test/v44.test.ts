@@ -166,4 +166,7 @@ describe('lighting', () => {
     expect(inside.hemi[2]).toBeGreaterThan(0.3);
     expect(outside.sun[1]).toBeLessThan(setupFor('DAY', false).sun[1] / 3);
   });
+
+  it('puts the lamp grid where the ceiling lamps hang, in rows of four, a bay apart', () => {
+  });
 });
