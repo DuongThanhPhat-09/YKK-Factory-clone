@@ -141,5 +141,6 @@ describe('workers', () => {
 
 describe('lighting', () => {
   it('casts sun shadows by quality, at a map size the area needs, and none when the graphics are at their barest', () => {
+    expect(shadowSetup('LOW', false)).toEqual({ cast: false, size: 2048 });
   });
 });
