@@ -223,8 +223,8 @@ const GRAIN = /* glsl */ `
 const perKind = (f: (k: (typeof SOLID)[Solid], name: Solid) => number[]) =>
   SOLIDS.map(
     (k) =>
-      `vec3(${f(SOLID[k])
-        .map((v) => v.toFixed(2))
+      `vec4(${f(SOLID[k], k)
+        .map((v) => v.toFixed(3))
         .join()})`,
   ).join();
 /** The same as `worn`, for whichever of them the vertex says. */
