@@ -201,6 +201,8 @@ describe('camera', () => {
     for (let d = 1; d < 500; d *= 1.3) {
       const n = nearFor(d);
       expect(n).toBeGreaterThanOrEqual(last);
+      // Never so far out that a part a tenth of the way to the target is cut away.
+      expect(n).toBeLessThanOrEqual(Math.max(0.08, d / 10));
     }
   });
 });
