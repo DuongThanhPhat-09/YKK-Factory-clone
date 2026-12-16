@@ -7,6 +7,7 @@ import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { degraded, shadowEvery, useDegraded } from '../quality';
 import { lampGrid, uniforms } from '../materials/surfaces';
+import { inspectionFill, interiorLight, type LightSetup, setupFor, shadowSetup } from './presets';
 
 const SKY_VERTEX = `varying vec3 vDir;
 void main(){
