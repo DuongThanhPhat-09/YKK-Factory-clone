@@ -25,5 +25,6 @@ const NEW: Surface[] = ['cardboard', 'plastic', 'rubber', 'galvanized', 'wood', 
 /** What three.js would hand to a material's hook, before its own chunks are filled in. */
 function compiled(m: THREE.Material): {
   vertex: string;
+  fragment: string;
 } {
 }
