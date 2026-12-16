@@ -35,4 +35,5 @@ function compiled(m: THREE.Material): {
     uniforms: Record<string, unknown>;
   };
   m.onBeforeCompile(s as never, undefined as never);
+  return { vertex: s.vertexShader, fragment: s.fragmentShader, uniforms: s.uniforms };
 }
