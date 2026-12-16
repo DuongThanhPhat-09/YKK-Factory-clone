@@ -113,4 +113,7 @@ describe('industrial material library', () => {
       }
     }
   });
+
+  it('shares one program between copies that fade on their own, and between floors', () => {
+  });
 });
