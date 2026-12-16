@@ -343,7 +343,8 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     r: [rx, rz],
     color,
     bones: [['head', 1]],
-    material,
+    // Faces and necks are skin, not cloth.
+    material: color === look.skin && material === 'fabric' ? 'skin' : material,
   });
   s.loft(
     [
