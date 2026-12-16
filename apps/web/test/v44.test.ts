@@ -2,3 +2,4 @@
 import { BUILDINGS, FIXTURES } from '@twin/shared';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
+import { nearFor } from '../src/scene/camera/views';
