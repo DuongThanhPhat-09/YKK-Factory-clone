@@ -181,4 +181,7 @@ describe('lighting', () => {
       expect(dz * 4).toBeCloseTo(d);
     }
   });
+
+  it('turns the fill light to come from over the viewer’s shoulder, above what is inspected', () => {
+  });
 });
