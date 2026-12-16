@@ -162,6 +162,7 @@ export function Lighting() {
     uniforms.uNight.value = near(uniforms.uNight.value, w.night);
     const lamps = uniforms.uLampsOn.value;
     const within = interiorLight(w, insideNow.current);
+    lamps.y = near(lamps.y, within.pools);
   });
 
   return (
