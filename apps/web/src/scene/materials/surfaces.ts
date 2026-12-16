@@ -367,6 +367,13 @@ const WINDOW_LIGHT = /* glsl */ `
     float storey = 1. - smoothstep(.3, 1., abs(w.y - uLampsOn.x));
     return side * depth * storey * uLampsOn.z;
   }`;
+
+/**
+ * Painted epoxy floor (its markings come from its picture): the sheen changes over broad patches and is duller where
+ * feet and wheels go, and lamps leave pools of light on it at night.
+ */
+export const FLOOR_PATCH: Patch = {
+};
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
 export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
 
