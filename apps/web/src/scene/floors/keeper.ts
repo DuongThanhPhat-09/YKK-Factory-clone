@@ -122,6 +122,7 @@ export class Keeper {
         new THREE.MeshStandardMaterial({
           map: empty,
           roughness: 0.48,
+          metalness: 0.04,
         }),
         FLOOR_PATCH,
       );
