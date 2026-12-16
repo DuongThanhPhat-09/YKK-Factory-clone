@@ -130,6 +130,7 @@ describe('workers', () => {
       const g = figureGeometry(lookOf(3), near);
       const kind = g.attributes['aKind']!;
       const seen = new Set<number>();
+      for (let i = 0; i < kind.count; i++) seen.add(Math.round(kind.getX(i) * 255));
     }
   });
 });
