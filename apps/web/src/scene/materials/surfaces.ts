@@ -95,7 +95,7 @@ const NOISE = /* glsl */ `
                mix(mix(tHash(i+vec3(0,0,1)),tHash(i+vec3(1,0,1)),f.x),mix(tHash(i+vec3(0,1,1)),tHash(i+vec3(1,1,1)),f.x),f.y),f.z);
   }`;
 
-interface Patch {
+export interface Patch {
   key: string;
   vertexHead?: string;
   vertexBody?: string;
