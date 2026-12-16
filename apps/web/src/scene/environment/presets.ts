@@ -90,3 +90,10 @@ export const shadowSetup = (quality: Quality, bare: boolean) => ({
   cast: quality !== 'LOW' && !bare,
   size: quality === 'HIGH' ? 4096 : 2048,
 });
+
+/**
+ * Light inside a floor that comes from no lamp of its own: the pools that the ceiling lamps leave at night, and the
+ * daylight that falls in through the windows by day. Both are worked out in the shaders (see materials/surfaces).
+ */
+export const interiorLight = (setup: LightSetup, inside: boolean) => ({
+});
