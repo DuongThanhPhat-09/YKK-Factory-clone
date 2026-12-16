@@ -26,7 +26,7 @@ import {
 /* Conceptual equipment for inspection, sorting and packing. See the note in weaving.ts. */
 
 export const carton = (b: Builder, label = true) => {
-  b.box('fabric', '#b88a56', [0.5, 0.36, 0.42], [0, 0.18, 0]);
+  b.box('cardboard', '#b88a56', [0.5, 0.36, 0.42], [0, 0.18, 0]);
   b.box('paint', '#e0cda4', [0.505, 0.006, 0.07], [0, 0.362, 0]);
   if (label) b.box('paint', '#f3f5f7', [0.18, 0.12, 0.006], [0.08, 0.2, 0.212]);
 };
