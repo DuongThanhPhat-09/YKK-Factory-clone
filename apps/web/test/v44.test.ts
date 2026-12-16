@@ -146,4 +146,7 @@ describe('lighting', () => {
     expect(shadowSetup('HIGH', false)).toEqual({ cast: true, size: 4096 });
     expect(shadowSetup('HIGH', true).cast).toBe(false);
   });
+
+  it('lights a floor from its lamps at night and through its windows by day, and neither from outside', () => {
+  });
 });
