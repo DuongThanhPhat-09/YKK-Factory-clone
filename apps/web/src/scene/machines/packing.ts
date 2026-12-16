@@ -73,7 +73,7 @@ const cartonEnd = (b: Builder, x = 0) => b.box('cardboard', BOARD, [0.015, 0.36,
 /** Flap on the long side `s`, about its crease. */
 const cartonTop = (b: Builder, s: number, y = 0, z = 0) =>
   b.box(
-    'fabric',
+    'cardboard',
     '#a67a48',
     [0.5, 0.012, 0.16],
     [0, y - Math.sin(TOP_TILT) * 0.08, z + s * Math.cos(TOP_TILT) * 0.08],
