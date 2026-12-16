@@ -121,6 +121,7 @@ export class Keeper {
       const material = patch(
         new THREE.MeshStandardMaterial({
           map: empty,
+          roughness: 0.48,
         }),
         FLOOR_PATCH,
       );
