@@ -69,6 +69,7 @@ const BOARD = '#b88a56';
 const TOP_TILT = 0.5;
 const cartonBase = (b: Builder) => b.box('cardboard', BOARD, [0.5, 0.02, 0.42], [0, 0.01, 0]);
 const cartonSide = (b: Builder, z = 0) => b.box('cardboard', BOARD, [0.5, 0.36, 0.015], [0, 0.18, z]);
+const cartonEnd = (b: Builder, x = 0) => b.box('cardboard', BOARD, [0.015, 0.36, 0.42], [x, 0.18, 0]);
 /** Flap on the long side `s`, about its crease. */
 const cartonTop = (b: Builder, s: number, y = 0, z = 0) =>
   b.box(
