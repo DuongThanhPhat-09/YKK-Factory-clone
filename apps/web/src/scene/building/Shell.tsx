@@ -148,7 +148,7 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
     }
   }
   // services: ladder-type cable tray, air, water and sprinkler mains
-  for (const z of [0.75, 1.25]) b.box('metal', '#9aa5b1', [len - 1, 0.1, 0.03], [0, TRUSS_Y - 0.2, z]);
+  for (const z of [0.75, 1.25]) b.box('galvanized', '#9aa5b1', [len - 1, 0.1, 0.03], [0, TRUSS_Y - 0.2, z]);
   b.fine(() => {
     for (const i of range(Math.round(len / 0.8)))
       b.box('metal', '#9aa5b1', [0.04, 0.03, 0.5], [-h + 0.8 + i * 0.8, TRUSS_Y - 0.23, 1.0]);
