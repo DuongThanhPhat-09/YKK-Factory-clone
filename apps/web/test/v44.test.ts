@@ -34,4 +34,5 @@ function compiled(m: THREE.Material): {
     fragmentShader: string;
     uniforms: Record<string, unknown>;
   };
+  m.onBeforeCompile(s as never, undefined as never);
 }
