@@ -188,5 +188,6 @@ describe('lighting', () => {
     const at = inspectionFill(camera, target, new THREE.Vector3());
     const toLight = at.clone().sub(target).normalize();
     const toCamera = camera.clone().sub(target).setY(0).normalize();
+    expect(toLight.y).toBeGreaterThan(0.5);
   });
 });
