@@ -28,4 +28,5 @@ function compiled(m: THREE.Material): {
   fragment: string;
   uniforms: Record<string, unknown>;
 } {
+  const lib = m instanceof THREE.MeshBasicMaterial ? THREE.ShaderLib.basic : THREE.ShaderLib.standard;
 }
