@@ -115,4 +115,5 @@ export function inspectionFill(
   const flat = Math.hypot(out.x, out.z) || 1;
   // Turned a little to one side and raised, then far enough that it shines like the sun does.
   out.set(out.x / flat + (out.z / flat) * 0.35, 0.9, out.z / flat - (out.x / flat) * 0.35).normalize();
+  return out.multiplyScalar(60).add(target);
 }
