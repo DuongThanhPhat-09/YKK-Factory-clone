@@ -350,6 +350,23 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
   ),
 };
 
+/**
+ * Sunlight that falls in through the windows of the sunny long wall onto the floor below them, as soft patches slanting
+ * away from the wall. The windows are in the middle of each bay, as are the lamps (see Shell), so the lamp grid says
+ * where they are. 0 to 1.
+ */
+const WINDOW_LIGHT = /* glsl */ `
+  float windowLight(vec3 w){
+    if (uLampsOn.z < .01) return 0.;
+    float wall = uLamps.y + 4. * uLamps.w;
+    float from = wall - w.z;
+    // in the bay, under its window: the window is two thirds of the bay wide
+    float across = abs(fract((w.x - uLamps.x) / uLamps.z) - .5) * uLamps.z;
+    float side = 1. - smoothstep(uLamps.z * .28, uLamps.z * .36, across);
+    float depth = smoothstep(.8, 2.2, from) * (1. - smoothstep(4.5, 7.5, from));
+    float storey = 1. - smoothstep(.3, 1., abs(w.y - uLampsOn.x));
+    return side * depth * storey * uLampsOn.z;
+  }`;
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
 export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
 
