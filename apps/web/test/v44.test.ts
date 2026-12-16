@@ -198,5 +198,7 @@ describe('camera', () => {
     expect(nearFor(2.6)).toBeLessThan(0.1);
     expect(nearFor(400)).toBe(0.5);
     let last = 0;
+    for (let d = 1; d < 500; d *= 1.3) {
+    }
   });
 });
