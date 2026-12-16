@@ -59,5 +59,6 @@ describe('industrial material library', () => {
     for (const k of ['plastic', 'rubber', 'cardboard', 'fabric', 'wood', 'skin'] as const)
       expect(look[k]!.metalness).toBe(0);
     expect(look['plastic']!.roughness).toBeLessThan(look['rubber']!.roughness);
+    expect(look['rubber']!.roughness).toBeLessThan(look['fabric']!.roughness);
   });
 });
