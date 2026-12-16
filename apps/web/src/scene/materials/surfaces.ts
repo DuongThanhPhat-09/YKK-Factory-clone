@@ -282,6 +282,7 @@ const solid = (k: Solid) =>
   );
 
 const solids = {} as Record<Solid, THREE.Material>;
+for (const k of SOLIDS) solids[k] = solid(k);
 
 export const MATERIALS: Record<Surface, THREE.Material> = {
   paint: solid('paint'),
