@@ -109,6 +109,7 @@ describe('industrial material library', () => {
       );
       if (SOLIDS.includes(s as never) || s === 'solid') {
         expect(fragment, s).toContain(`const vec4 WEAR[${SOLIDS.length}]`);
+        expect(fragment.match(/vec4\(/g)!.length, s).toBeGreaterThanOrEqual(2 * SOLIDS.length);
       }
     }
   });
