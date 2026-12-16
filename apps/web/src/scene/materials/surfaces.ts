@@ -299,6 +299,7 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
   }),
   daylight: patch(new THREE.MeshBasicMaterial({ vertexColors: true }), {
     key: 'daylight',
+    unlit: true,
     color: 'diffuseColor.rgb *= mix(1., .05, uNight);',
   }),
   mesh: patch(
