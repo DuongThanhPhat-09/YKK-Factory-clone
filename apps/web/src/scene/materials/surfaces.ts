@@ -374,6 +374,7 @@ const WINDOW_LIGHT = /* glsl */ `
  */
 export const FLOOR_PATCH: Patch = {
   key: 'floor',
+  fragmentHead: WINDOW_LIGHT,
 };
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
 export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
