@@ -71,5 +71,6 @@ describe('industrial material library', () => {
     b.cyl('rubber', '#15191f', 0.1, 0.05, [2, 0.1, 0], 'z');
     b.box('galvanized', '#9aa5b1', [2, 0.1, 0.03], [0, 2, 0]);
     b.box('metal', '#c3ccd5', [0.2, 0.2, 0.2], [3, 0.1, 0]);
+    const drawn = inOneDraw(b.build());
   });
 });
