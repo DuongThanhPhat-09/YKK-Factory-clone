@@ -155,5 +155,7 @@ describe('lighting', () => {
     expect(day.pools).toBe(0);
     expect(day.windows).toBe(1);
     expect(inspection).toEqual({ pools: 0, windows: 0 });
+    for (const p of ['DAY', 'NIGHT', 'INSPECTION'] as const)
+      expect(interiorLight(setupFor(p, false), false)).toEqual({ pools: 0, windows: 0 });
   });
 });
