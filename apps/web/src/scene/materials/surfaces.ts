@@ -105,6 +105,8 @@ export interface Patch {
   /** Runs once roughnessFactor and metalnessFactor are known. */
   rough?: string;
   emissive?: string;
+  /** Not lit by the lamps (glow, glazing seen from inside). */
+  unlit?: boolean;
 }
 
 /** Extends a standard material while keeping three.js lighting, shadows and instancing. */
