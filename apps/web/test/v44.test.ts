@@ -108,6 +108,7 @@ describe('industrial material library', () => {
         !['window', 'daylight'].includes(s),
       );
       if (SOLIDS.includes(s as never) || s === 'solid') {
+        expect(fragment, s).toContain(`const vec4 WEAR[${SOLIDS.length}]`);
       }
     }
   });
