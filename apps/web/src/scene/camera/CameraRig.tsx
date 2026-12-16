@@ -47,6 +47,7 @@ export function CameraRig() {
     camera.near = near;
     camera.updateProjectionMatrix();
   });
+
   // The point being orbited stays within the open floor, or within the site.
   useEffect(() => {
     const c = ref.current;
