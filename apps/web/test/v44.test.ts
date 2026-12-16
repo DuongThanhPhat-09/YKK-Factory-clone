@@ -60,5 +60,6 @@ describe('industrial material library', () => {
       expect(look[k]!.metalness).toBe(0);
     expect(look['plastic']!.roughness).toBeLessThan(look['rubber']!.roughness);
     expect(look['rubber']!.roughness).toBeLessThan(look['fabric']!.roughness);
+    expect(look['cardboard']!.roughness).toBeGreaterThan(0.85);
   });
 });
