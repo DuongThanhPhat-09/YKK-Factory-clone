@@ -161,6 +161,7 @@ const SOLID = {
   metal: { roughness: 0.4, metalness: 0.8, scale: 2.2, tint: 0.07, wear: 0.22, pattern: 'brushed' },
   dark: { roughness: 0.72, metalness: 0.18, scale: 3, tint: 0.14, wear: 0.16, pattern: 'peel' },
   fabric: { roughness: 0.95, metalness: 0, scale: 6, tint: 0.1, wear: 0, pattern: 'weave' },
+  cardboard: { roughness: 0.92, metalness: 0, scale: 4, tint: 0.12, wear: 0.06, pattern: 'fibre' },
 } as const;
 type Solid = keyof typeof SOLID;
 const SOLIDS = Object.keys(SOLID) as Solid[];
