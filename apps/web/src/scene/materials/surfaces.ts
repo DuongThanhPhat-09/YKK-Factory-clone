@@ -219,6 +219,8 @@ const GRAIN = /* glsl */ `
     }
     return vec2(g, r);
   }`;
+
+const perKind = (f: (k: (typeof SOLID)[Solid], name: Solid) => number[]) =>
   SOLIDS.map(
     (k) =>
       `vec3(${f(SOLID[k])
