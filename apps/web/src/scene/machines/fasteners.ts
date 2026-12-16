@@ -237,7 +237,7 @@ function metalCalibrator(): MachineModel {
         b.cyl('metal', IRON, 0.04, 0.8, [0, 0, 0], 'z', 10);
         b.cyl('wood', '#b59256', 0.28, 0.6, [0, 0, 0], 'z', 20);
         for (const k of range(4))
-          b.box('fabric', '#8e6f3c', [0.58, 0.04, 0.6], [0, 0, 0], [0, 0, (k * PI) / 4]);
+          b.box('wood', '#8e6f3c', [0.58, 0.04, 0.6], [0, 0, 0], [0, 0, (k * PI) / 4]);
       }),
     ],
     flows: [],
