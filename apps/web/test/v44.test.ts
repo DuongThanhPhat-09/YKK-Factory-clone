@@ -85,5 +85,6 @@ describe('industrial material library', () => {
   });
 
   it('keeps cloth apart on goods, for the colour of its batch, and draws the rest together', () => {
+    const b = new Builder(true);
   });
 });
