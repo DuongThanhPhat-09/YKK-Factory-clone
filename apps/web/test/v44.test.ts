@@ -174,6 +174,7 @@ describe('lighting', () => {
       [76, 44],
     ] as const) {
       const [x0, z0, dx, dz] = lampGrid([10, -5], w, d);
+      const bays = Math.max(3, Math.round(w / 8));
     }
   });
 });
