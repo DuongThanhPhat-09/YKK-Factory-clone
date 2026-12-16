@@ -60,28 +60,6 @@ export const drawnAt = new Map<string, THREE.Vector3>();
 export const playback = new Playback();
 export const motions = playback.vehicles;
 
-/**
- * Goods and vehicles are small, so on these the dark and painted surfaces look alike: one mesh draws both. Bare metal
- * stays apart on goods, where it is what they are made of.
- */
-const simple = new WeakMap<readonly Part[], Part[]>();
-function simplified(parts: readonly Part[], surfaces: readonly Surface[]): Part[] {
-  const known = simple.get(parts);
-  if (known) return known;
-  const same = parts.filter((p) => surfaces.includes(p.surface));
-  let out = [...parts];
-  if (same.length > 1) {
-    const geometry = mergeGeometries(
-      same.map((p) => p.geometry),
-      false,
-    );
-    out = [...parts.filter((p) => !same.includes(p)), { surface: 'paint', geometry }];
-  }
-  simple.set(parts, out);
-  return out;
-}
-const SMALL: readonly Surface[] = ['paint', 'dark'];
-
 /** Instances of one model. Instances are placed, never scaled. */
 class Pool {
   readonly meshes: THREE.InstancedMesh[];
