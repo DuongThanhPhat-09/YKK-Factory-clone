@@ -6,8 +6,7 @@ import * as THREE from 'three';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { degraded, shadowEvery, useDegraded } from '../quality';
-import { uniforms } from '../materials/surfaces';
-import { type LightSetup, setupFor } from './presets';
+import { lampGrid, uniforms } from '../materials/surfaces';
 
 const SKY_VERTEX = `varying vec3 vDir;
 void main(){
