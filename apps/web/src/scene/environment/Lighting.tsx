@@ -44,6 +44,7 @@ export function Lighting() {
   const scene = useThree((s) => s.scene);
   const gl = useThree((s) => s.gl);
   const camera = useThree((s) => s.camera);
+  const controls = useThree((s) => s.controls) as { getTarget?: (v: THREE.Vector3) => THREE.Vector3 } | null;
   const hemi = useRef<THREE.HemisphereLight>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
   const fill = useRef<THREE.DirectionalLight>(null);
