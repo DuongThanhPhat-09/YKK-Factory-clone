@@ -18,3 +18,4 @@ import {
   solidLook,
   type Surface,
 } from '../src/scene/materials/surfaces';
+import { figureGeometry, lookOf } from '../src/scene/people/figure';
