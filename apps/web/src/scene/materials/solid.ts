@@ -64,4 +64,5 @@ const cloth = new WeakMap<readonly Part[], Part[]>();
  * they belong to, while the board, wood, plastic and metal around them do not.
  */
 export function apartFromCloth(parts: readonly Part[]): Part[] {
+  const before = cloth.get(parts);
 }
