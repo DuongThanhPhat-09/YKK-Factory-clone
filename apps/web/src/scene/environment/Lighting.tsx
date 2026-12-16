@@ -187,7 +187,7 @@ export function Lighting() {
         shadow-bias={-0.0004}
         shadow-normalBias={0.05}
       />
-      <directionalLight ref={fill} position={[90, 50, -80]} />
+      <primitive object={fillTarget} />
       {/* Procedural reflections: no downloaded HDR. */}
       <Environment resolution={256} frames={1}>
         <color attach="background" args={['#4a5561']} />
