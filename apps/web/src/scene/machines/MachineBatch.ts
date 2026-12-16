@@ -185,7 +185,7 @@ export class MachineBatch {
     this.moving = model.moving.map((part) => ({
       part,
       // what takes the colour of its batch stays apart from what does not
-      meshes: (part.tint ? part.parts : inOneDraw(part.parts)).map((p) => {
+      meshes: (part.tint ? apartFromCloth(part.parts) : inOneDraw(part.parts)).map((p) => {
         const mesh = this.mesh(p, n * part.at.length, true);
         if (part.tint && p.surface === 'fabric') mesh.setColorAt(0, color.set('#ffffff'));
         mesh.name = part.motion.kind;
