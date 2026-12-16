@@ -71,4 +71,5 @@ export function apartFromCloth(parts: readonly Part[]): Part[] {
     ? [...inOneDraw(parts.filter((p) => !textile.includes(p))), ...textile]
     : inOneDraw(parts);
   cloth.set(parts, out);
+  return out;
 }
