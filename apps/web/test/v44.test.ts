@@ -169,6 +169,7 @@ describe('lighting', () => {
 
   it('puts the lamp grid where the ceiling lamps hang, in rows of four, a bay apart', () => {
     for (const [w, d] of [
+      [60, 34],
     ] as const) {
     }
   });
