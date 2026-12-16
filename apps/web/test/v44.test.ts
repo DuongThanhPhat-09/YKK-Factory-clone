@@ -176,6 +176,7 @@ describe('lighting', () => {
       const [x0, z0, dx, dz] = lampGrid([10, -5], w, d);
       const bays = Math.max(3, Math.round(w / 8));
       expect(x0).toBeCloseTo(10 - w / 2 + 0.4);
+      expect(z0).toBeCloseTo(-5 - d / 2);
     }
   });
 });
