@@ -215,6 +215,8 @@ describe('floor props', () => {
       const rects = (FIXTURES[floor.id] ?? []).map((o) => o.rect);
       for (const p of parts) {
         const pos = p.geometry.attributes['position']!;
+        for (let i = 0; i < pos.count; i++) {
+        }
       }
     }
   });
