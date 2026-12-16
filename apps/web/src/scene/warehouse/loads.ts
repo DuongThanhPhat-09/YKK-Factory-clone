@@ -26,6 +26,7 @@ export const onPallet = (i: number): V3 => {
 export function pallet(b: Builder): void {
   for (const x of [-0.54, -0.27, 0, 0.27, 0.54])
     b.box('wood', '#9a7850', [0.17, 0.03, PALLET.z], [x, 0.105, 0]);
+  for (const z of [-0.6, 0, 0.6]) b.box('wood', '#80623f', [PALLET.x, 0.09, 0.1], [0, 0.045, z]);
 }
 
 const crate = (b: Builder, color: string, h: number = H) => {
