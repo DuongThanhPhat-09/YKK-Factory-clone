@@ -31,5 +31,6 @@ function compiled(m: THREE.Material): {
   const lib = m instanceof THREE.MeshBasicMaterial ? THREE.ShaderLib.basic : THREE.ShaderLib.standard;
   const s = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: {} } as never as {
     vertexShader: string;
+    fragmentShader: string;
   };
 }
