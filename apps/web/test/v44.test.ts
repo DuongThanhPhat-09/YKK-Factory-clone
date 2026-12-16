@@ -21,3 +21,8 @@ import {
 import { figureGeometry, lookOf } from '../src/scene/people/figure';
 
 const NEW: Surface[] = ['cardboard', 'plastic', 'rubber', 'galvanized', 'wood', 'skin'];
+
+/** What three.js would hand to a material's hook, before its own chunks are filled in. */
+function compiled(m: THREE.Material): {
+} {
+}
