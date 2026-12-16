@@ -250,6 +250,7 @@ const surfaceOf = (key: string, kind: string): Patch => ({
     diffuseColor.rgb *= 1. + (tn - .5) * wear.y + grain.x;`,
   rough: `roughnessFactor = clamp(BASE[kind].x + (tn - .5) * wear.z + grain.y, .12, 1.); metalnessFactor = BASE[kind].y;`,
 });
+const wornAny = surfaceOf('solid', 'vKind');
 
 const std = (o: THREE.MeshStandardMaterialParameters) =>
   new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
