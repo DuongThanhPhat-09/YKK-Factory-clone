@@ -129,6 +129,7 @@ describe('workers', () => {
     for (const near of [true, false]) {
       const g = figureGeometry(lookOf(3), near);
       const kind = g.attributes['aKind']!;
+      const seen = new Set<number>();
     }
   });
 });
