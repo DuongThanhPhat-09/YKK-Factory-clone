@@ -72,6 +72,20 @@ export function lampGrid(
   const bays = Math.max(3, Math.round(width / 8));
   return [center[0] - width / 2 + 0.4, center[1] - depth / 2, (width - 0.8) / bays, depth / 4];
 }
+
+/**
+ * Light under the nearest ceiling lamp, as a share: about .55 between lamps and 1.45 right below one. Only on the floor
+ * being looked at and within a storey of it; everywhere else, and by day, it is 1.
+ */
+const POOL = /* glsl */ `
+  float lampPool(vec3 w){
+    if (uLampsOn.y < .01) return 1.;
+    vec2 cell = fract((w.xz - uLamps.xy) / uLamps.zw) - .5;
+    vec2 d = cell * uLamps.zw;
+    float under = exp(-dot(d, d) / 9.5);
+    float storey = 1. - smoothstep(4.5, 6.5, abs(w.y - uLampsOn.x - 2.5));
+    return mix(1., .55 + under * .9, uLampsOn.y * storey);
+  }`;
 const NOISE = /* glsl */ `
   float tHash(vec3 p){ p = fract(p*.3183099+.1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
   float tNoise(vec3 x){
