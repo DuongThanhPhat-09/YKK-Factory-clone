@@ -131,6 +131,8 @@ describe('workers', () => {
       const kind = g.attributes['aKind']!;
       const seen = new Set<number>();
       for (let i = 0; i < kind.count; i++) seen.add(Math.round(kind.getX(i) * 255));
+      for (const s of ['fabric', 'plastic', 'rubber', 'skin', 'dark'] as Surface[])
+        expect(seen, s).toContain(solidKind(s));
     }
   });
 });
