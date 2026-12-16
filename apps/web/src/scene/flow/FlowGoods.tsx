@@ -13,7 +13,6 @@ import {
 } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { simRunning, useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
