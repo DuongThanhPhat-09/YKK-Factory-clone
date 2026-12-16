@@ -175,22 +175,50 @@ export const solidKind = (s: Surface): number => SOLIDS.indexOf(s as Solid);
 /** Roughness and metalness of a solid surface before its grain, for tests and tools. */
 export const solidLook = (s: Solid) => ({ roughness: SOLID[s].roughness, metalness: SOLID[s].metalness });
 
-/** Uneven wear: broad changes in tone and sheen, without textures. */
-const worn = (kind: Solid): Patch => {
-  const { scale, tint, wear, brushed } = SOLID[kind];
-  return {
-    key: kind,
-    color: `
-    float tn = .5;
-    if (uDetail > .5) {
-      tn = tNoise(vObj * ${scale.toFixed(2)});
-      ${brushed ? 'tn = tn * .55 + tNoise(vObj * vec3(3., 55., 55.)) * .45;' : ''}
+const PATTERNS = ['none', 'peel', 'brushed', 'weave', 'fibre', 'grain', 'spangle'] as const;
+const patternOf = (k: Solid) => PATTERNS.indexOf(SOLID[k].pattern);
+
+/**
+ * The fine grain of each pattern, from the point on the part and the size of a pixel there. It gives a change in
+ * tone (around 0) and in roughness.
+ */
+const GRAIN = /* glsl */ `
+  // How far each pattern can be seen: beyond this size of a pixel (in metres) it is gone, and is not worked out.
+  const float SEEN[7] = float[7](0., .012, .006, .0033, .011, .02, .045);
+  vec2 grainOf(int pattern, vec3 q, float px){
+    float k = 1. - px / max(SEEN[pattern], 1e-6);
+    if (pattern == 0 || k <= 0.) return vec2(0.);
+    float g = 0., r = 0.;
+    if (pattern == 1) {
+      // orange peel of sprayed paint and moulded plastic: only the sheen changes
+      r = (tNoise(q * 70.) - .5) * .16 * k;
+    } else if (pattern == 2) {
+      // brushing: fine lines along the part, a little rougher across them
+      float lines = tNoise(q * vec3(1.5, 160., 160.)) + tNoise(q * vec3(160., 1.5, 160.)) * .5;
+      g = (lines - .75) * .05 * k;
+      r = (lines - .75) * .16 * k;
+    } else if (pattern == 3) {
+      // plain weave: threads over and under, then the yarn's own unevenness
+      vec3 t = sin(q * 1100.);
+      float weave = (t.x * t.y + t.y * t.z + t.z * t.x) / 3.;
+      g = weave * .12 * k + (tNoise(q * vec3(9., 140., 9.)) - .5) * .08 * k;
+      r = -weave * .05 * k;
+    } else if (pattern == 4) {
+      // board: specks of fibre and faint flutes
+      g = ((tNoise(q * 260.) - .5) * .16 + (tNoise(q * vec3(30., 4., 30.)) - .5) * .1) * k;
+      r = g * .5;
+    } else if (pattern == 5) {
+      // wood and rubber: streaks
+      g = (tNoise(q * vec3(2., 40., 40.)) - .5) * .24 * k;
+      r = g * .4;
+    } else if (pattern == 6) {
+      // galvanising: crystals of zinc, each with its own sheen
+      float c = tHash(floor(q * 22.)) - .5;
+      g = c * .14 * k;
+      r = c * .22 * k;
     }
-    diffuseColor.rgb *= 1. + (tn - .5) * ${tint.toFixed(2)};`,
-    rough: `roughnessFactor = clamp(roughnessFactor + (tn - .5) * ${wear.toFixed(2)}, .06, 1.);`,
-  };
-};
-const perKind = (f: (k: (typeof SOLID)[Solid]) => number[]) =>
+    return vec2(g, r);
+  }`;
   SOLIDS.map(
     (k) =>
       `vec3(${f(SOLID[k])
