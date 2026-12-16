@@ -281,6 +281,8 @@ const solid = (k: Solid) =>
     surfaceOf(k, `${solidKind(k)}.`),
   );
 
+const solids = {} as Record<Solid, THREE.Material>;
+
 export const MATERIALS: Record<Surface, THREE.Material> = {
   paint: solid('paint'),
   metal: solid('metal'),
