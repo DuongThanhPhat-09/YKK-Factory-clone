@@ -99,6 +99,7 @@ describe('industrial material library', () => {
     for (const s of [...SOLIDS, 'solid', 'tape', 'window', 'daylight'] as Surface[]) {
       const { vertex, fragment, uniforms } = compiled(MATERIALS[s]);
       expect(fragment, s).not.toMatch(/undefined|NaN/);
+      expect(vertex, s).toContain('vWorld = (modelMatrix * wp).xyz;');
     }
   });
 });
