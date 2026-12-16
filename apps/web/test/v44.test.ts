@@ -65,5 +65,6 @@ describe('industrial material library', () => {
 
   it('draws parts of every solid surface, new or old, in one call', () => {
     const b = new Builder(true);
+    b.box('cardboard', '#b88a56', [0.5, 0.36, 0.42], [0, 0.18, 0]);
   });
 });
