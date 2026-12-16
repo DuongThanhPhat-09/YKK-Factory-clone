@@ -46,6 +46,7 @@ export function Lighting() {
   const camera = useThree((s) => s.camera);
   const controls = useThree((s) => s.controls) as { getTarget?: (v: THREE.Vector3) => THREE.Vector3 } | null;
   const inspecting = useUi((s) => s.machineId !== null && s.closeUp);
+  const inspect = useRef(0);
   const hemi = useRef<THREE.HemisphereLight>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
   const fill = useRef<THREE.DirectionalLight>(null);
