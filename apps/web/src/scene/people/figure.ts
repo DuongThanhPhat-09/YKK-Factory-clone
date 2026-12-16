@@ -381,7 +381,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     { a0: 1.75, a1: 2 * Math.PI - 1.75, caps: false },
   );
   // Helmet: shell, rim and peak.
-  const shell = (y: number, rx: number, rz: number, x = -0.002) => head(y, x, rx, rz, look.helmet, 'paint');
+  const shell = (y: number, rx: number, rz: number, x = -0.002) => head(y, x, rx, rz, look.helmet, 'plastic');
   s.loft([
     shell(1.828, 0.022, 0.018),
     shell(1.82, 0.066, 0.056),
