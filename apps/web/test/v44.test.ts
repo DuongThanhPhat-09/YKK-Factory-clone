@@ -154,5 +154,6 @@ describe('lighting', () => {
     expect(night).toEqual({ pools: 1, windows: 0 });
     expect(day.pools).toBe(0);
     expect(day.windows).toBe(1);
+    expect(inspection).toEqual({ pools: 0, windows: 0 });
   });
 });
