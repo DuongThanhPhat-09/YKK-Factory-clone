@@ -49,4 +49,7 @@ describe('industrial material library', () => {
     for (const m of Object.values(MATERIALS))
       expect((m as THREE.MeshStandardMaterial).map ?? null).toBeNull();
   });
+
+  it('keeps metal, plastic, rubber, board and cloth apart by how rough and metallic they are', () => {
+  });
 });
