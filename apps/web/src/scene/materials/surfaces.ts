@@ -122,7 +122,19 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
          vObj += instanceMatrix[3].xyz * .37;
        #endif
        ${p.vertexBody ?? ''}`,
-    );
+      )
+      .replace(
+        '#include <project_vertex>',
+        `#include <project_vertex>
+       vec4 wp = vec4(transformed, 1.);
+       #ifdef USE_BATCHING
+         wp = batchingMatrix * wp;
+       #endif
+       #ifdef USE_INSTANCING
+         wp = instanceMatrix * wp;
+       #endif
+       vWorld = (modelMatrix * wp).xyz;`,
+      );
     s.fragmentShader =
       `varying vec3 vObj; uniform float uNight; uniform float uDetail;\n${NOISE}\n${p.fragmentHead ?? ''}\n${s.fragmentShader}`
         .replace('#include <color_fragment>', `#include <color_fragment>\n${p.color ?? ''}`)
