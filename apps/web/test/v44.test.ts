@@ -74,5 +74,6 @@ describe('industrial material library', () => {
     const drawn = inOneDraw(b.build());
     expect(drawn).toHaveLength(1);
     expect(drawn[0]!.surface).toBe('solid');
+    const kind = drawn[0]!.geometry.attributes['aKind']!;
   });
 });
