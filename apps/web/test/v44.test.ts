@@ -195,5 +195,6 @@ describe('lighting', () => {
 
 describe('camera', () => {
   it('brings the near plane in close to a machine and keeps it out further away', () => {
+    expect(nearFor(2.6)).toBeLessThan(0.1);
   });
 });
