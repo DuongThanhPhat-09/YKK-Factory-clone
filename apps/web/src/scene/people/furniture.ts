@@ -57,7 +57,7 @@ function packing(b: Builder): void {
 function bench(b: Builder): void {
   const { width, depth, height } = BENCH;
   for (const k of range(3))
-    b.body('#a98a5f', [0.12, 0.035, width], [(k - 1) * 0.14, height - 0.018, 0], 0.01, 'fabric');
+    b.body('#a98a5f', [0.12, 0.035, width], [(k - 1) * 0.14, height - 0.018, 0], 0.01, 'wood');
   for (const z of [-1, 1]) {
     b.box('paint', '#3f4a56', [depth - 0.04, 0.035, 0.05], [0, height - 0.052, z * (width / 2 - 0.25)]);
     for (const x of [-1, 1])
