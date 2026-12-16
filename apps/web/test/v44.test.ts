@@ -120,5 +120,6 @@ describe('industrial material library', () => {
     const a = patch(new THREE.MeshStandardMaterial(), FLOOR_PATCH);
     const b = patch(new THREE.MeshStandardMaterial(), FLOOR_PATCH);
     expect(a.customProgramCacheKey()).toBe(b.customProgramCacheKey());
+    expect(compiled(a).fragment).toContain('windowLight(vWorld)');
   });
 });
