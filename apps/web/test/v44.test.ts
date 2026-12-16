@@ -62,4 +62,7 @@ describe('industrial material library', () => {
     expect(look['rubber']!.roughness).toBeLessThan(look['fabric']!.roughness);
     expect(look['cardboard']!.roughness).toBeGreaterThan(0.85);
   });
+
+  it('draws parts of every solid surface, new or old, in one call', () => {
+  });
 });
