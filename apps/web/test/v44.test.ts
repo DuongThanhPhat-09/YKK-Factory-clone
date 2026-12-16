@@ -214,6 +214,7 @@ describe('floor props', () => {
       const parts = floorProps(floor, 76, 44).filter((p) => p.surface === 'rubber');
       const rects = (FIXTURES[floor.id] ?? []).map((o) => o.rect);
       for (const p of parts) {
+        const pos = p.geometry.attributes['position']!;
       }
     }
   });
