@@ -149,6 +149,7 @@ export function Lighting() {
       fill.current.position.lerpVectors(FILL_FROM, from, inspect.current);
       fillTarget.position.copy(aim).multiplyScalar(inspect.current);
     } else {
+      fill.current.position.copy(FILL_FROM);
     }
     fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
     scene.environmentIntensity = near(scene.environmentIntensity, w.env);
