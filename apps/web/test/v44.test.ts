@@ -73,5 +73,6 @@ describe('industrial material library', () => {
     b.box('metal', '#c3ccd5', [0.2, 0.2, 0.2], [3, 0.1, 0]);
     const drawn = inOneDraw(b.build());
     expect(drawn).toHaveLength(1);
+    expect(drawn[0]!.surface).toBe('solid');
   });
 });
