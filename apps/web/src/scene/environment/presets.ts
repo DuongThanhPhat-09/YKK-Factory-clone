@@ -1,4 +1,4 @@
-import type { LightingPreset } from '../../store/ui';
+import type * as THREE from 'three';
 
 export interface LightSetup {
   /** Zenith, horizon, below the horizon. */
