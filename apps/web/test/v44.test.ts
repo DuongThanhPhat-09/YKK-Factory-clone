@@ -44,5 +44,7 @@ describe('industrial material library', () => {
       expect(MATERIALS[s]).toBeInstanceOf(THREE.MeshStandardMaterial);
       expect(solidKind(s)).toBeGreaterThanOrEqual(0);
     }
+    // Each is made once: asking again gives the very same object.
+    expect(new Set(Object.values(MATERIALS)).size).toBe(Object.keys(MATERIALS).length);
   });
 });
