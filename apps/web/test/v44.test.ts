@@ -151,5 +151,6 @@ describe('lighting', () => {
     const day = interiorLight(setupFor('DAY', true), true);
     const night = interiorLight(setupFor('NIGHT', true), true);
     const inspection = interiorLight(setupFor('INSPECTION', true), true);
+    expect(night).toEqual({ pools: 1, windows: 0 });
   });
 });
