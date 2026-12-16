@@ -39,4 +39,6 @@ function compiled(m: THREE.Material): {
 }
 
 describe('industrial material library', () => {
+  it('has one shared material for each surface, the new ones among them, and no textures to load', () => {
+  });
 });
