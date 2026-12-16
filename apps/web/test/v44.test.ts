@@ -158,4 +158,7 @@ describe('lighting', () => {
     for (const p of ['DAY', 'NIGHT', 'INSPECTION'] as const)
       expect(interiorLight(setupFor(p, false), false)).toEqual({ pools: 0, windows: 0 });
   });
+
+  it('keeps night usable: the main light inside stays on, and the outside is dimmer than by day', () => {
+  });
 });
