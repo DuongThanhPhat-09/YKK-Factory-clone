@@ -56,6 +56,11 @@ export const uniforms = {
    * row's corner, then the distance between lamps along x and z (see Shell, overheadParts).
    */
   uLamps: { value: new THREE.Vector4(0, 0, 1, 1) },
+  /**
+   * Height of that floor, how much the pools show (0 by day and outside, 1 at night inside), and how much daylight
+   * falls in through its windows (1 by day inside).
+   */
+  uLampsOn: { value: new THREE.Vector3(0, 0, 0) },
 };
 
 const NOISE = /* glsl */ `
