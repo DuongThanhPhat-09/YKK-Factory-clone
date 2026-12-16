@@ -147,7 +147,7 @@ function plainContainer(b: Builder, material: MaterialType, color: string): void
  */
 export function unitLoad(item: WarehouseItemDef, plain = false): Part[] {
   const b = new Builder();
-  if (plain) b.box('fabric', '#8d6d47', [PALLET.x, PALLET_H, PALLET.z], [0, PALLET_H / 2, 0]);
+  if (plain) b.box('wood', '#8d6d47', [PALLET.x, PALLET_H, PALLET.z], [0, PALLET_H / 2, 0]);
   else pallet(b);
   const material = itemMaterial(item);
   for (const i of range(containersOnPallet(item)))
