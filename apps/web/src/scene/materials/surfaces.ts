@@ -70,6 +70,7 @@ export function lampGrid(
   depth: number,
 ): THREE.Vector4Tuple {
   const bays = Math.max(3, Math.round(width / 8));
+  return [center[0] - width / 2 + 0.4, center[1] - depth / 2, (width - 0.8) / bays, depth / 4];
 }
 const NOISE = /* glsl */ `
   float tHash(vec3 p){ p = fract(p*.3183099+.1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
