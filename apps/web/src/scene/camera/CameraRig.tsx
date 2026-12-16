@@ -44,6 +44,7 @@ export function CameraRig() {
     const near = nearFor(camera.position.distanceTo(c.getTarget(aim)));
     // Only a real change is worth working out the projection again.
     if (Math.abs(near - camera.near) < camera.near * 0.05) return;
+    camera.near = near;
   });
   // The point being orbited stays within the open floor, or within the site.
   useEffect(() => {
