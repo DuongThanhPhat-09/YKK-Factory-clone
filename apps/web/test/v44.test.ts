@@ -91,5 +91,6 @@ describe('industrial material library', () => {
     b.box('wood', '#9a7850', [1.2, 0.1, 1], [0, 0.05, 0]);
     const parts = b.build();
     const drawn = apartFromCloth(parts);
+    expect(drawn.map((p) => p.surface).sort()).toEqual(['fabric', 'solid']);
   });
 });
