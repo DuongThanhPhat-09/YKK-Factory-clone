@@ -108,6 +108,9 @@ export function Lighting() {
     cam.far = b ? 140 : 360;
     cam.updateProjectionMatrix();
     target.updateMatrixWorld();
+    // Where the ceiling lamps of this floor are, for their pools of light at night.
+    if (b) {
+    }
   }, [floorId, target, size]);
 
   // Moving parts are small: refreshing shadows every second frame saves time and cannot be seen.
