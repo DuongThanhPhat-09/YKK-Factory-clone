@@ -80,6 +80,7 @@ function bench(b: Builder, x: number, z: number): void {
   // Anti-fatigue mat where whoever works here stands, with bevelled yellow edges; within the bench's own floor space
   // (see FIXTURES in nav.ts), so it is in nobody's way.
   b.box('rubber', '#23272c', [2.0, 0.014, 0.6], [x, 0.007, z + 0.78]);
+  for (const s of [-1, 1]) b.box('rubber', '#c9a634', [0.05, 0.012, 0.6], [x + s * 1.02, 0.006, z + 0.78]);
 }
 
 /** Cones and chain around equipment under service. */
