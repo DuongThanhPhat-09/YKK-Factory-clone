@@ -112,4 +112,5 @@ export function inspectionFill(
   out: THREE.Vector3,
 ): THREE.Vector3 {
   out.copy(camera).sub(target);
+  const flat = Math.hypot(out.x, out.z) || 1;
 }
