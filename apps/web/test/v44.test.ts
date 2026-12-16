@@ -216,6 +216,7 @@ describe('floor props', () => {
       for (const p of parts) {
         const pos = p.geometry.attributes['position']!;
         for (let i = 0; i < pos.count; i++) {
+          const [x, z] = [pos.getX(i), pos.getZ(i)];
         }
       }
     }
