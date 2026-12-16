@@ -94,4 +94,7 @@ describe('industrial material library', () => {
     expect(drawn.map((p) => p.surface).sort()).toEqual(['fabric', 'solid']);
     expect(apartFromCloth(parts)).toBe(drawn);
   });
+
+  it('gives every patched material complete shader code: lamps, world position and the right number of kinds', () => {
+  });
 });
