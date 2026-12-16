@@ -123,3 +123,6 @@ describe('industrial material library', () => {
     expect(compiled(a).fragment).toContain('windowLight(vWorld)');
   });
 });
+
+describe('workers', () => {
+});
