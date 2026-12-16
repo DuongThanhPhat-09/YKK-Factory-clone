@@ -96,4 +96,5 @@ export const shadowSetup = (quality: Quality, bare: boolean) => ({
  * daylight that falls in through the windows by day. Both are worked out in the shaders (see materials/surfaces).
  */
 export const interiorLight = (setup: LightSetup, inside: boolean) => ({
+  pools: inside ? setup.night : 0,
 });
