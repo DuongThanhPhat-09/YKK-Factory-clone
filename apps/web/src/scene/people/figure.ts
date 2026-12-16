@@ -586,7 +586,8 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
                 [of('foot'), 1 - toes],
                 [of('toes'), toes],
               ],
-      material: 'dark',
+      // Leather uppers, rubber soles.
+      material: color === SOLE ? 'rubber' : 'dark',
     });
     s.loft(
       [
