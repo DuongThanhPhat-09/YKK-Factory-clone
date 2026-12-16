@@ -100,3 +100,15 @@ export const interiorLight = (setup: LightSetup, inside: boolean) => ({
   // The inspection light is even and soft: it casts no patches of sun.
   windows: inside ? (1 - setup.night) * Math.min(1, Math.max(0, (setup.shadow - 0.5) * 3)) : 0,
 });
+
+/**
+ * Close to a machine, the fill light comes from over the viewer's shoulder and a little higher, so that what faces the
+ * camera is lit evenly and edges keep a soft shade. The same light, so no shader changes: only where it is and how
+ * bright.
+ */
+export function inspectionFill(
+  camera: THREE.Vector3,
+  target: THREE.Vector3,
+  out: THREE.Vector3,
+): THREE.Vector3 {
+}
