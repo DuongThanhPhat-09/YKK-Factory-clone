@@ -285,10 +285,7 @@ const solids = {} as Record<Solid, THREE.Material>;
 for (const k of SOLIDS) solids[k] = solid(k);
 
 export const MATERIALS: Record<Surface, THREE.Material> = {
-  paint: solid('paint'),
-  metal: solid('metal'),
-  dark: solid('dark'),
-  fabric: solid('fabric'),
+  ...solids,
   solid: patch(std({}), wornAny),
   glass: std({ roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false }),
   glow: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
