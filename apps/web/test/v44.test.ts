@@ -68,5 +68,6 @@ describe('industrial material library', () => {
     b.box('cardboard', '#b88a56', [0.5, 0.36, 0.42], [0, 0.18, 0]);
     b.box('wood', '#8d6f48', [1.2, 0.14, 1], [0, 0.07, 0]);
     b.box('plastic', '#2f6db0', [0.6, 0.3, 0.4], [1, 0.15, 0]);
+    b.cyl('rubber', '#15191f', 0.1, 0.05, [2, 0.1, 0], 'z');
   });
 });
