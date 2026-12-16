@@ -130,6 +130,7 @@ export function cartonParts(): Part[] {
   b.box('cardboard', '#a98053', [d, wall, w], [0, -h / 2 + wall / 2, 0]);
   for (const s of [-1, 1]) {
     b.box('cardboard', '#b98f5f', [wall, h, w], [s * (d / 2 - wall / 2), 0, 0]);
+    b.box('cardboard', '#b98f5f', [d - 2 * wall, h, wall], [0, 0, s * (w / 2 - wall / 2)]);
     // Flaps, folded out.
     b.placed([0, h / 2, s * (w / 2)], 0, (x) =>
       x.box('fabric', '#c39a6a', [d - 0.01, 0.005, 0.1], [0, -0.022, s * 0.045], [s * 0.45, 0, 0]),
