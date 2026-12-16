@@ -385,6 +385,7 @@ export const FLOOR_PATCH: Patch = {
     }
     diffuseColor.rgb *= 1. + (sheen - .5) * .08 + scuff * .05;
     diffuseColor.rgb *= 1. + windowLight(vWorld) * vec3(.42, .38, .3);`,
+  rough: 'roughnessFactor = clamp(roughnessFactor + (sheen - .5) * .3 + scuff * .1, .22, .9);',
 };
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
 export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
