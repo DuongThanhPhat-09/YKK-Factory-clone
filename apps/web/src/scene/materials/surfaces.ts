@@ -51,6 +51,11 @@ export const uniforms = {
   uNight: { value: 0 },
   /** 0 turns off surface variation (LOW preset). */
   uDetail: { value: 1 },
+  /**
+   * The ceiling lamps of the floor being looked at, for the pools of light they leave at night: x and z of the first
+   * row's corner, then the distance between lamps along x and z (see Shell, overheadParts).
+   */
+  uLamps: { value: new THREE.Vector4(0, 0, 1, 1) },
 };
 
 const NOISE = /* glsl */ `
