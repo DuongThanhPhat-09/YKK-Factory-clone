@@ -111,4 +111,5 @@ export function inspectionFill(
   target: THREE.Vector3,
   out: THREE.Vector3,
 ): THREE.Vector3 {
+  out.copy(camera).sub(target);
 }
