@@ -291,6 +291,12 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     ],
     { caps: false },
   );
+  // Collar of the work shirt, standing a little off the neck.
+  s.loft(
+    [
+    ],
+    { a0: 0.55, a1: 2 * Math.PI - 0.55, caps: false },
+  );
   if (near) {
     // Where it closes in front, and reflective braces over the shoulders.
     const strip = (z: number, half: number, color: string) => {
