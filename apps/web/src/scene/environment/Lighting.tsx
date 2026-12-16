@@ -150,6 +150,7 @@ export function Lighting() {
       fillTarget.position.copy(aim).multiplyScalar(inspect.current);
     } else {
       fill.current.position.copy(FILL_FROM);
+      fillTarget.position.set(0, 0, 0);
     }
     fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
     scene.environmentIntensity = near(scene.environmentIntensity, w.env);
