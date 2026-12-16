@@ -90,5 +90,6 @@ describe('industrial material library', () => {
     b.box('fabric', '#ffffff', [0.5, 0.31, 0.09], [0, 0.15, 0]);
     b.box('wood', '#9a7850', [1.2, 0.1, 1], [0, 0.05, 0]);
     const parts = b.build();
+    const drawn = apartFromCloth(parts);
   });
 });
