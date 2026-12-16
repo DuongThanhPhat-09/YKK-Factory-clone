@@ -146,6 +146,7 @@ export function Lighting() {
     if (inspect.current > 0.001 && controls?.getTarget) {
       controls.getTarget(aim);
       inspectionFill(camera.position, aim, from);
+      fill.current.position.lerpVectors(FILL_FROM, from, inspect.current);
     } else {
     }
     fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
