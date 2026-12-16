@@ -110,6 +110,7 @@ export function Lighting() {
     target.updateMatrixWorld();
     // Where the ceiling lamps of this floor are, for their pools of light at night.
     if (b) {
+      uniforms.uLamps.value.set(...lampGrid(b.position, b.width, b.depth));
     }
   }, [floorId, target, size]);
 
