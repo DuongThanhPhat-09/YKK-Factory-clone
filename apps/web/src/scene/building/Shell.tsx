@@ -182,6 +182,8 @@ function overheadParts(
   for (const i of range(bays))
     s.box('galvanized', '#8e99a6', [0.9, 0.14, 0.5], [-w / 2 + (i + 0.5) * step, TRUSS_Y + 0.42, -d / 2 + 6]);
   const l = new Builder();
+  // Where the shaders put their pools of light at night (see materials/surfaces).
+  const [x0, z0, dx, dz] = lampGrid([0, 0], w, d);
   for (const i of range(bays))
     for (const k of range(4)) {
       const x = -w / 2 + 0.4 + (i + 0.5) * step;
