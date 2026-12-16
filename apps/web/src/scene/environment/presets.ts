@@ -87,4 +87,5 @@ export const setupFor = (preset: LightingPreset, inside: boolean): LightSetup =>
  * larger than the area it covers needs: a floor is 76 m across, so 2048 texels give about 4 cm each.
  */
 export const shadowSetup = (quality: Quality, bare: boolean) => ({
+  cast: quality !== 'LOW' && !bare,
 });
