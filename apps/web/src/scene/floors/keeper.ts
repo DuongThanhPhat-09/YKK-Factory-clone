@@ -6,6 +6,7 @@ import type { Placements } from '../camera/views';
 import type { Lod } from '../kit';
 import { machineModel, MODEL_OVERRIDES, type ModelType, variantOf } from '../machines';
 import { inOneDraw } from '../materials/solid';
+import { FLOOR_PATCH, patch } from '../materials/surfaces';
 import { canPack, painting, rest } from './painting';
 import { compile, linked, meshesIn, type Stagehand, upload } from './warm';
 import { type Work, Workshop } from './workshop';
