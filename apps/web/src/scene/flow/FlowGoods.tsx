@@ -169,7 +169,7 @@ class GoodsField {
   container(kind: GoodsKind, batchId: string, product: ProductId | null, matrix = obj.matrix): void {
     let p = this.goods.get(kind);
     if (!p) {
-      p = new Pool(simplified(goodsModel(kind), SMALL), 512, true);
+      p = new Pool(apartFromCloth(goodsModel(kind)), 512, true);
       this.goods.set(kind, p);
       this.group.add(...p.meshes);
     }
