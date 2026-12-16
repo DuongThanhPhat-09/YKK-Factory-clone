@@ -193,3 +193,9 @@ export function viewFor(
       return [-46, 98, 158, 2, 0, 8];
   }
 }
+
+/**
+ * Near clipping plane for a camera this far from what it looks at. Close to a machine or a worker it comes in, so that
+ * nothing in front of the camera is cut away; further out it goes back, which keeps far surfaces from flickering.
+ */
+export const nearFor = (distance: number) => Math.min(0.5, Math.max(0.08, distance * 0.035));
