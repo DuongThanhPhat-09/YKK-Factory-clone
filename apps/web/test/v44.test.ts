@@ -144,5 +144,6 @@ describe('lighting', () => {
     expect(shadowSetup('LOW', false)).toEqual({ cast: false, size: 2048 });
     expect(shadowSetup('MEDIUM', false)).toEqual({ cast: true, size: 2048 });
     expect(shadowSetup('HIGH', false)).toEqual({ cast: true, size: 4096 });
+    expect(shadowSetup('HIGH', true).cast).toBe(false);
   });
 });
