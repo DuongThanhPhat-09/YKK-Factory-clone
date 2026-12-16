@@ -7,7 +7,7 @@ import { useStage } from '../../store/stage';
 import { useTour } from '../../store/tour';
 import { useUi } from '../../store/ui';
 import { Director } from './Director';
-import { floorY } from './views';
+import { floorY, nearFor } from './views';
 
 /** Width covered by the details of what is selected, in CSS pixels. */
 const DETAILS = 370;
