@@ -2,7 +2,7 @@ import type { MachineDef, MachinePlacement } from '@twin/shared';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
 import type { Part, V3 } from '../kit';
-import { inOneDraw } from '../materials/solid';
+import { apartFromCloth, inOneDraw } from '../materials/solid';
 import { castsShadow, isWeb, MATERIALS, WEB_SPEED } from '../materials/surfaces';
 import { tintOf } from '../flow/goods';
 import { advanceDrive, type Drive, driveOf, tempo } from './drive';
