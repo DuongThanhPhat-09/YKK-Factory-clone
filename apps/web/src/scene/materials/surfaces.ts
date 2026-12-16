@@ -159,6 +159,7 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
 const SOLID = {
   paint: { roughness: 0.5, metalness: 0.06, scale: 1.7, tint: 0.08, wear: 0.2, pattern: 'peel' },
   metal: { roughness: 0.4, metalness: 0.8, scale: 2.2, tint: 0.07, wear: 0.22, pattern: 'brushed' },
+  dark: { roughness: 0.72, metalness: 0.18, scale: 3, tint: 0.14, wear: 0.16, pattern: 'peel' },
 } as const;
 type Solid = keyof typeof SOLID;
 const SOLIDS = Object.keys(SOLID) as Solid[];
