@@ -149,5 +149,6 @@ describe('lighting', () => {
 
   it('lights a floor from its lamps at night and through its windows by day, and neither from outside', () => {
     const day = interiorLight(setupFor('DAY', true), true);
+    const night = interiorLight(setupFor('NIGHT', true), true);
   });
 });
