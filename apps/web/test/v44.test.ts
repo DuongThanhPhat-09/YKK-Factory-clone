@@ -103,6 +103,10 @@ describe('industrial material library', () => {
       expect(fragment, s).toContain('float lampPool(vec3 w)');
       expect(uniforms, s).toHaveProperty('uLamps');
       expect(uniforms, s).toHaveProperty('uLampsOn');
+      // Glazing is never darkened by the lamps: it shows its own light.
+      expect(fragment.includes('diffuseColor.rgb *= lampPool(vWorld);'), s).toBe(
+        !['window', 'daylight'].includes(s),
+      );
     }
   });
 });
