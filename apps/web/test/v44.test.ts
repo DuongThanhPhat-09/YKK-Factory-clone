@@ -54,5 +54,6 @@ describe('industrial material library', () => {
     const look = Object.fromEntries(SOLIDS.map((k) => [k, solidLook(k)]));
     // No mirrors among working surfaces.
     for (const k of SOLIDS) expect(look[k]!.roughness).toBeGreaterThanOrEqual(0.4);
+    expect(look['metal']!.metalness).toBeGreaterThan(0.7);
   });
 });
