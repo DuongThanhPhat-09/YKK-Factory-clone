@@ -6,3 +6,4 @@ import { nearFor } from '../src/scene/camera/views';
 import { floorProps } from '../src/scene/environment/props';
 import { inspectionFill, interiorLight, setupFor, shadowSetup } from '../src/scene/environment/presets';
 import { Builder } from '../src/scene/kit';
+import { apartFromCloth, inOneDraw } from '../src/scene/materials/solid';
