@@ -294,6 +294,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
   // Collar of the work shirt, standing a little off the neck.
   s.loft(
     [
+      body(1.505, -0.008, 0.06, 0.066, look.shirt, 1),
     ],
     { a0: 0.55, a1: 2 * Math.PI - 0.55, caps: false },
   );
