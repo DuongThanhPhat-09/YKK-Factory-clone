@@ -9,7 +9,19 @@ export type Surface =
   | 'metal'
   | 'dark'
   | 'fabric'
-  /** Any of the four above, told apart by the `aKind` vertex attribute, so that they are drawn in one call. */
+  /** Corrugated board of cartons and dividers. */
+  | 'cardboard'
+  /** Moulded covers, bins, housings and helmets. */
+  | 'plastic'
+  /** Tyres, rollers, gloves, soles and seals. */
+  | 'rubber'
+  /** Hot-dip galvanised racking, trays and guards. */
+  | 'galvanized'
+  /** Pallets and benches. */
+  | 'wood'
+  /** People's faces and necks. */
+  | 'skin'
+  /** Any of the ten above, told apart by the `aKind` vertex attribute, so that they are drawn in one call. */
   | 'solid'
   | 'glass'
   | 'glow'
