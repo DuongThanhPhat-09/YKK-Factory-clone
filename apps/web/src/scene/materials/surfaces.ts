@@ -276,7 +276,10 @@ const TEETH = `
   diffuseColor.rgb *= 1. - .22 * ${band(0.4, 0, 0.06)} * (1. - lane);`;
 
 const solid = (k: Solid) =>
-  patch(std({ roughness: SOLID[k].roughness, metalness: SOLID[k].metalness }), worn(k));
+  patch(
+    std({ roughness: SOLID[k].roughness, metalness: SOLID[k].metalness }),
+    surfaceOf(k, `${solidKind(k)}.`),
+  );
 
 export const MATERIALS: Record<Surface, THREE.Material> = {
   paint: solid('paint'),
