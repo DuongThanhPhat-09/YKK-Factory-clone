@@ -375,6 +375,16 @@ const WINDOW_LIGHT = /* glsl */ `
 export const FLOOR_PATCH: Patch = {
   key: 'floor',
   fragmentHead: WINDOW_LIGHT,
+  color: `
+    float sheen = .5, scuff = 0.;
+    if (uDetail > .5) {
+      sheen = tNoise(vObj * .45);
+      // Scuffs only show up close; further out they are not worked out.
+      float near = 1. - length(fwidth(vObj)) * 60.;
+      if (near > 0.) scuff = (tNoise(vObj * 40.) - .5) * near;
+    }
+    diffuseColor.rgb *= 1. + (sheen - .5) * .08 + scuff * .05;
+    diffuseColor.rgb *= 1. + windowLight(vWorld) * vec3(.42, .38, .3);`,
 };
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
 export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
