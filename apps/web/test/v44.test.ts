@@ -115,5 +115,7 @@ describe('industrial material library', () => {
   });
 
   it('shares one program between copies that fade on their own, and between floors', () => {
+    for (const s of NEW)
+      expect(cloneSurface(s).customProgramCacheKey()).toBe(MATERIALS[s].customProgramCacheKey());
   });
 });
