@@ -152,6 +152,7 @@ export function Lighting() {
       fill.current.position.copy(FILL_FROM);
       fillTarget.position.set(0, 0, 0);
     }
+    fillTarget.updateMatrixWorld();
     fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
     scene.environmentIntensity = near(scene.environmentIntensity, w.env);
     (sky.uniforms['uTop']!.value as THREE.Color).lerp(colorTarget.set(w.sky[0]), k);
