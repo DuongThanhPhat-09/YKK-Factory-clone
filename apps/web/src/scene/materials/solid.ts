@@ -57,3 +57,5 @@ export function inOneDraw(parts: readonly Part[]): Part[] {
   known.set(parts, out);
   return out;
 }
+
+const cloth = new WeakMap<readonly Part[], Part[]>();
