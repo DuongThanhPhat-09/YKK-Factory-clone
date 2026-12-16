@@ -26,5 +26,6 @@ const NEW: Surface[] = ['cardboard', 'plastic', 'rubber', 'galvanized', 'wood', 
 function compiled(m: THREE.Material): {
   vertex: string;
   fragment: string;
+  uniforms: Record<string, unknown>;
 } {
 }
