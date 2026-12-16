@@ -88,4 +88,5 @@ export const setupFor = (preset: LightingPreset, inside: boolean): LightSetup =>
  */
 export const shadowSetup = (quality: Quality, bare: boolean) => ({
   cast: quality !== 'LOW' && !bare,
+  size: quality === 'HIGH' ? 4096 : 2048,
 });
