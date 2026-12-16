@@ -118,12 +118,11 @@ export class Keeper {
     let e = this.entries.get(kept.key);
     if (!e) {
       const empty = blank();
-      const material = new THREE.MeshStandardMaterial({
-        map: empty,
-        roughness: 0.5,
-        metalness: 0.05,
-        envMapIntensity: 0.7,
-      });
+      const material = patch(
+        new THREE.MeshStandardMaterial({
+        }),
+        FLOOR_PATCH,
+      );
       e = { ...kept, roots: [], material, blank: empty, built: false, map: null };
       this.entries.set(kept.key, e);
     }
