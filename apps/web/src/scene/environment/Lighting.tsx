@@ -91,6 +91,7 @@ export function Lighting() {
 
   // The shadow frustum follows the area being looked at, so resolution goes where it is needed.
   const shadows = shadowSetup(quality, bare);
+  const size = shadows.size;
   useEffect(() => {
     const l = sun.current;
     if (!l) return;
