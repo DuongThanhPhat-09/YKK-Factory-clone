@@ -70,4 +70,5 @@ export function apartFromCloth(parts: readonly Part[]): Part[] {
   const out = textile.length
     ? [...inOneDraw(parts.filter((p) => !textile.includes(p))), ...textile]
     : inOneDraw(parts);
+  cloth.set(parts, out);
 }
