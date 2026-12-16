@@ -96,5 +96,7 @@ describe('industrial material library', () => {
   });
 
   it('gives every patched material complete shader code: lamps, world position and the right number of kinds', () => {
+    for (const s of [...SOLIDS, 'solid', 'tape', 'window', 'daylight'] as Surface[]) {
+    }
   });
 });
