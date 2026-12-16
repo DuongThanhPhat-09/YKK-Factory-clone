@@ -150,7 +150,12 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
   return m;
 }
 
-/** Painted, metallic, rubber and textile surfaces. They differ only in these numbers. */
+/**
+ * Surfaces that differ only in these numbers and in the fine pattern of their face. `scale` is the size of broad
+ * unevenness in tone (per metre), `tint` how much it changes the colour and `wear` the roughness; `pattern` is the
+ * fine grain drawn on top, faded out wherever it would be smaller than a pixel. Roughness stays well above that of a
+ * mirror: these are working surfaces, seen under a roof full of lamps.
+ */
 const SOLID = {
   paint: { roughness: 0.46, metalness: 0.08, scale: 1.7, tint: 0.1, wear: 0.26, brushed: false },
   metal: { roughness: 0.34, metalness: 0.82, scale: 2.6, tint: 0.16, wear: 0.3, brushed: true },
