@@ -120,6 +120,7 @@ export class Keeper {
       const empty = blank();
       const material = patch(
         new THREE.MeshStandardMaterial({
+          map: empty,
         }),
         FLOOR_PATCH,
       );
