@@ -373,6 +373,7 @@ const WINDOW_LIGHT = /* glsl */ `
  * feet and wheels go, and lamps leave pools of light on it at night.
  */
 export const FLOOR_PATCH: Patch = {
+  key: 'floor',
 };
 const NO_SHADOW: Surface[] = ['glass', 'glow', 'mesh', 'window', 'daylight'];
 export const castsShadow = (s: Surface) => !NO_SHADOW.includes(s);
