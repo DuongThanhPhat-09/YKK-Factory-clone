@@ -37,3 +37,6 @@ function compiled(m: THREE.Material): {
   m.onBeforeCompile(s as never, undefined as never);
   return { vertex: s.vertexShader, fragment: s.fragmentShader, uniforms: s.uniforms };
 }
+
+describe('industrial material library', () => {
+});
