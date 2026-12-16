@@ -172,6 +172,8 @@ export type Solid = keyof typeof SOLID;
 export const SOLIDS = Object.keys(SOLID) as Solid[];
 /** Value of `aKind` for a surface that can be drawn as part of a solid one, or -1. */
 export const solidKind = (s: Surface): number => SOLIDS.indexOf(s as Solid);
+/** Roughness and metalness of a solid surface before its grain, for tests and tools. */
+export const solidLook = (s: Solid) => ({ roughness: SOLID[s].roughness, metalness: SOLID[s].metalness });
 
 /** Uneven wear: broad changes in tone and sheen, without textures. */
 const worn = (kind: Solid): Patch => {
