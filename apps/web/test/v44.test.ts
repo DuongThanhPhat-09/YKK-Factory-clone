@@ -101,6 +101,7 @@ describe('industrial material library', () => {
       expect(fragment, s).not.toMatch(/undefined|NaN/);
       expect(vertex, s).toContain('vWorld = (modelMatrix * wp).xyz;');
       expect(fragment, s).toContain('float lampPool(vec3 w)');
+      expect(uniforms, s).toHaveProperty('uLamps');
     }
   });
 });
