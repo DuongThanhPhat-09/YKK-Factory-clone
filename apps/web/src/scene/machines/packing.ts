@@ -155,7 +155,7 @@ function cartonFlap(at: V3, s: -1 | 1, pitch: number) {
       { t: SEAL.out[1], at: [pitch, 0, 0], angle: 0 },
     ],
     (b) => {
-      b.box('fabric', '#a67a48', [0.5, 0.012, 0.2], [0, 0.006, -s * 0.1]);
+      b.box('cardboard', '#a67a48', [0.5, 0.012, 0.2], [0, 0.006, -s * 0.1]);
       // tape across the seam, laid by the head as the carton leaves
       if (s > 0) b.box('paint', '#e0cda4', [0.505, 0.004, 0.035], [0, 0.014, -0.195]);
     },
