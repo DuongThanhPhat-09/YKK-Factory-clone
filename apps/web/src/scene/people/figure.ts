@@ -435,6 +435,8 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
       r: [rx, rz],
       color,
       bones,
+      // Coated work gloves.
+      material: color === GLOVE ? 'rubber' : 'fabric',
     });
     const upper: Weights = [[of('upperArm'), 1]];
     const fore: Weights = [[of('foreArm'), 1]];
