@@ -92,5 +92,6 @@ describe('industrial material library', () => {
     const parts = b.build();
     const drawn = apartFromCloth(parts);
     expect(drawn.map((p) => p.surface).sort()).toEqual(['fabric', 'solid']);
+    expect(apartFromCloth(parts)).toBe(drawn);
   });
 });
