@@ -141,7 +141,7 @@ export function Lighting() {
     sun.current.intensity = near(sun.current.intensity, w.sun[1]);
     sun.current.color.lerp(colorTarget.set(w.sun[0]), k);
     sun.current.shadow.intensity = near(sun.current.shadow.intensity, w.shadow);
-    fill.current.intensity = near(fill.current.intensity, w.fill[1]);
+    inspect.current = near(inspect.current, inspecting && inside ? 1 : 0);
     fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
     scene.environmentIntensity = near(scene.environmentIntensity, w.env);
     (sky.uniforms['uTop']!.value as THREE.Color).lerp(colorTarget.set(w.sky[0]), k);
