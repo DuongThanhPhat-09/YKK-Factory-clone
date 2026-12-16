@@ -157,10 +157,7 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
  * mirror: these are working surfaces, seen under a roof full of lamps.
  */
 const SOLID = {
-  paint: { roughness: 0.46, metalness: 0.08, scale: 1.7, tint: 0.1, wear: 0.26, brushed: false },
-  metal: { roughness: 0.34, metalness: 0.82, scale: 2.6, tint: 0.16, wear: 0.3, brushed: true },
-  dark: { roughness: 0.78, metalness: 0.15, scale: 3, tint: 0.22, wear: 0.2, brushed: false },
-  fabric: { roughness: 0.94, metalness: 0, scale: 9, tint: 0.14, wear: 0, brushed: false },
+  paint: { roughness: 0.5, metalness: 0.06, scale: 1.7, tint: 0.08, wear: 0.2, pattern: 'peel' },
 } as const;
 type Solid = keyof typeof SOLID;
 const SOLIDS = Object.keys(SOLID) as Solid[];
