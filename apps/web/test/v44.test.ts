@@ -184,5 +184,6 @@ describe('lighting', () => {
 
   it('turns the fill light to come from over the viewer’s shoulder, above what is inspected', () => {
     const target = new THREE.Vector3(5, 1, 5);
+    const camera = new THREE.Vector3(5, 3, 12);
   });
 });
