@@ -220,6 +220,7 @@ describe('floor props', () => {
           const inside = rects.some(
             (r) => x >= r.x0 - 0.01 && x <= r.x1 + 0.01 && z >= r.z0 - 0.01 && z <= r.z1 + 0.01,
           );
+          expect(inside, `${floor.id} ${x.toFixed(2)},${z.toFixed(2)}`).toBe(true);
         }
       }
     }
