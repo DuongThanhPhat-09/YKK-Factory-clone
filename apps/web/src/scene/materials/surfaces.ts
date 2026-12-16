@@ -248,6 +248,7 @@ const surfaceOf = (key: string, kind: string): Patch => ({
       grain = grainOf(int(wear.w + .5), vObj, length(fwidth(vObj)));
     }
     diffuseColor.rgb *= 1. + (tn - .5) * wear.y + grain.x;`,
+  rough: `roughnessFactor = clamp(BASE[kind].x + (tn - .5) * wear.z + grain.y, .12, 1.); metalnessFactor = BASE[kind].y;`,
 });
 
 const std = (o: THREE.MeshStandardMaterialParameters) =>
