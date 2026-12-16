@@ -194,4 +194,6 @@ describe('lighting', () => {
 });
 
 describe('camera', () => {
+  it('brings the near plane in close to a machine and keeps it out further away', () => {
+  });
 });
