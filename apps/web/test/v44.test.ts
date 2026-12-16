@@ -160,5 +160,6 @@ describe('lighting', () => {
   });
 
   it('keeps night usable: the main light inside stays on, and the outside is dimmer than by day', () => {
+    const inside = setupFor('NIGHT', true);
   });
 });
