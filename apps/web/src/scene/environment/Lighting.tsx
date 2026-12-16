@@ -56,6 +56,7 @@ export function Lighting() {
   const setup = setupFor(preset, inside);
   const wanted = useRef<LightSetup>(setup);
   wanted.current = setup;
+  const insideNow = useRef(inside);
   const started = useRef(false);
 
   const sky = useMemo(
