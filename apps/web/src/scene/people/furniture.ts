@@ -127,7 +127,7 @@ export function cartonParts(): Part[] {
   const b = new Builder();
   const { width: w, height: h, depth: d } = CARTON;
   const wall = 0.008;
-  b.box('fabric', '#a98053', [d, wall, w], [0, -h / 2 + wall / 2, 0]);
+  b.box('cardboard', '#a98053', [d, wall, w], [0, -h / 2 + wall / 2, 0]);
   for (const s of [-1, 1]) {
     b.box('fabric', '#b98f5f', [wall, h, w], [s * (d / 2 - wall / 2), 0, 0]);
     b.box('fabric', '#b98f5f', [d - 2 * wall, h, wall], [0, 0, s * (w / 2 - wall / 2)]);
