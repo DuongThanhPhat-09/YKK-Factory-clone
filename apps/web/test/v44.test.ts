@@ -212,6 +212,7 @@ describe('floor props', () => {
   it('lays mats and bin wheels only within the floor space that people and vehicles already keep clear of', () => {
     for (const floor of BUILDINGS.flatMap((b) => b.floors)) {
       const parts = floorProps(floor, 76, 44).filter((p) => p.surface === 'rubber');
+      const rects = (FIXTURES[floor.id] ?? []).map((o) => o.rect);
     }
   });
 });
