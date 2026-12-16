@@ -144,6 +144,7 @@ export function Lighting() {
     inspect.current = near(inspect.current, inspecting && inside ? 1 : 0);
     fill.current.intensity = near(fill.current.intensity, w.fill[1] + 0.45 * inspect.current);
     if (inspect.current > 0.001 && controls?.getTarget) {
+      controls.getTarget(aim);
     } else {
     }
     fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
