@@ -296,6 +296,7 @@ export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry 
     [
       body(1.505, -0.008, 0.06, 0.066, look.shirt, 1),
       body(1.485, -0.01, 0.068, 0.078, look.shirt, 1),
+      body(1.468, -0.012, 0.07, 0.09, look.shirt, 1),
     ],
     { a0: 0.55, a1: 2 * Math.PI - 0.55, caps: false },
   );
