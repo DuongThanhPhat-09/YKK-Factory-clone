@@ -147,6 +147,7 @@ export function Lighting() {
       controls.getTarget(aim);
       inspectionFill(camera.position, aim, from);
       fill.current.position.lerpVectors(FILL_FROM, from, inspect.current);
+      fillTarget.position.copy(aim).multiplyScalar(inspect.current);
     } else {
     }
     fill.current.color.lerp(colorTarget.set(w.fill[0]), k);
