@@ -51,5 +51,6 @@ describe('industrial material library', () => {
   });
 
   it('keeps metal, plastic, rubber, board and cloth apart by how rough and metallic they are', () => {
+    const look = Object.fromEntries(SOLIDS.map((k) => [k, solidLook(k)]));
   });
 });
