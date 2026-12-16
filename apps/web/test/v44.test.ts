@@ -203,6 +203,7 @@ describe('camera', () => {
       expect(n).toBeGreaterThanOrEqual(last);
       // Never so far out that a part a tenth of the way to the target is cut away.
       expect(n).toBeLessThanOrEqual(Math.max(0.08, d / 10));
+      last = n;
     }
   });
 });
