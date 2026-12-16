@@ -17,6 +17,7 @@ import { LOD } from '../floors/keeper';
 import { withLod } from '../kit';
 import { noRaycast, Parts } from '../Parts';
 import { canvasTexture } from '../materials/textures';
+import { lampGrid } from '../materials/surfaces';
 import { wallGeometry } from './walls';
 import { Fans } from './Ambience';
 
