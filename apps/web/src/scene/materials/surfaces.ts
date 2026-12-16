@@ -227,26 +227,28 @@ const perKind = (f: (k: (typeof SOLID)[Solid], name: Solid) => number[]) =>
         .map((v) => v.toFixed(3))
         .join()})`,
   ).join();
-/** The same as `worn`, for whichever of them the vertex says. */
-const wornAny: Patch = {
-  key: 'solid',
-  vertexHead: 'attribute float aKind; varying float vKind;',
+
+/** Uneven wear and the grain of the surface, without textures; for one kind of surface or, from `aKind`, any of them. */
+const surfaceOf = (key: string, kind: string): Patch => ({
+  key,
+  vertexHead: kind === 'vKind' ? 'attribute float aKind; varying float vKind;' : undefined,
   // Stored as a byte that the graphics card reads as a share of 255 (see compact.ts).
-  vertexBody: 'vKind = aKind * 255.;',
-  fragmentHead: `varying float vKind;
-    const vec3 WEAR[4] = vec3[4](${perKind((k) => [k.scale, k.tint, k.wear])});
-    const vec3 BASE[4] = vec3[4](${perKind((k) => [k.roughness, k.metalness, k.brushed ? 1 : 0])});`,
+  vertexBody: kind === 'vKind' ? 'vKind = aKind * 255.;' : undefined,
+  fragmentHead: `${kind === 'vKind' ? 'varying float vKind;' : ''}
+    const vec4 WEAR[${SOLIDS.length}] = vec4[${SOLIDS.length}](${perKind((k, n) => [k.scale, k.tint, k.wear, patternOf(n)])});
+    const vec4 BASE[${SOLIDS.length}] = vec4[${SOLIDS.length}](${perKind((k) => [k.roughness, k.metalness, 0, 0])});
+    ${GRAIN}`,
   color: `
-    int kind = int(vKind + .5);
-    vec3 wear = WEAR[kind];
+    int kind = clamp(int(${kind} + .5), 0, ${SOLIDS.length - 1});
+    vec4 wear = WEAR[kind];
     float tn = .5;
+    vec2 grain = vec2(0.);
     if (uDetail > .5) {
       tn = tNoise(vObj * wear.x);
-      if (BASE[kind].z > .5) tn = tn * .55 + tNoise(vObj * vec3(3., 55., 55.)) * .45;
+      grain = grainOf(int(wear.w + .5), vObj, length(fwidth(vObj)));
     }
-    diffuseColor.rgb *= 1. + (tn - .5) * wear.y;`,
-  rough: `roughnessFactor = clamp(BASE[kind].x + (tn - .5) * wear.z, .06, 1.); metalnessFactor = BASE[kind].y;`,
-};
+    diffuseColor.rgb *= 1. + (tn - .5) * wear.y + grain.x;`,
+});
 
 const std = (o: THREE.MeshStandardMaterialParameters) =>
   new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
