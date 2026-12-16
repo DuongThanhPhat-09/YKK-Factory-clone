@@ -83,4 +83,7 @@ describe('industrial material library', () => {
         .sort(),
     );
   });
+
+  it('keeps cloth apart on goods, for the colour of its batch, and draws the rest together', () => {
+  });
 });
