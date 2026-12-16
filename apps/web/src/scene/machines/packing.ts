@@ -796,8 +796,7 @@ export function packer(): MachineModel {
       const [sx, sy, sz] = blanks;
       for (const k of range(14)) {
         const y = sy - 0.02 * k;
-        b.box('fabric', k % 2 ? '#ad8150' : BOARD, [0.5, 0.018, 1.44], [sx, y - 0.009, sz]);
-        b.box('fabric', k % 2 ? '#ad8150' : BOARD, [1.18, 0.018, 0.42], [sx, y - 0.009, sz]);
+        b.box('cardboard', k % 2 ? '#ad8150' : BOARD, [0.5, 0.018, 1.44], [sx, y - 0.009, sz]);
       }
       b.box('metal', STEEL, [0.6, 0.03, 0.9], [sx, sy - 0.3, sz]);
       for (const x of [-0.26, 0.26])
