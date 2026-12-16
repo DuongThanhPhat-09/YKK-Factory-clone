@@ -97,4 +97,6 @@ export const shadowSetup = (quality: Quality, bare: boolean) => ({
  */
 export const interiorLight = (setup: LightSetup, inside: boolean) => ({
   pools: inside ? setup.night : 0,
+  // The inspection light is even and soft: it casts no patches of sun.
+  windows: inside ? (1 - setup.night) * Math.min(1, Math.max(0, (setup.shadow - 0.5) * 3)) : 0,
 });
