@@ -75,5 +75,6 @@ describe('industrial material library', () => {
     expect(drawn).toHaveLength(1);
     expect(drawn[0]!.surface).toBe('solid');
     const kind = drawn[0]!.geometry.attributes['aKind']!;
+    const seen = new Set<number>();
   });
 });
