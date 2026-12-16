@@ -320,10 +320,16 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
     std({ roughness: 0.92, side: THREE.DoubleSide }),
     web(
       'tape',
-      `float rib = .5 + .5 * sin(vWeb.x * 420.);
-       diffuseColor.rgb *= 1. - .10 * rib * clamp(1. - fw * 140., 0., 1.);
-       diffuseColor.rgb *= 1. - .10 * step(abs(vWeb.y - .5), .44) ;
-       diffuseColor.rgb *= 1. - .34 * ${band(0.45, 0, 0.05)};`,
+      // Woven narrow fabric: weft picks across, warp ends along, a firmer selvedge at both edges, and a faint mark
+      // now and then so that its movement can be seen.
+      `float fy = max(fwidth(vWeb.y), 1e-4);
+       float picks = sin(vWeb.x * 1400.), ends = sin(vWeb.y * 150.);
+       float weave = picks * ends * clamp(1. - fw * 420., 0., 1.) * clamp(1. - fy * 40., 0., 1.);
+       float rib = .5 + .5 * sin(vWeb.x * 420.);
+       diffuseColor.rgb *= 1. + .09 * weave - .06 * rib * clamp(1. - fw * 140., 0., 1.);
+       diffuseColor.rgb *= 1. - .08 * (1. - smoothstep(.04, .07, min(vWeb.y, 1. - vWeb.y)));
+       diffuseColor.rgb *= 1. - .14 * ${band(0.45, 0, 0.05)};`,
+      'roughnessFactor = clamp(roughnessFactor - .05 * weave, .6, 1.);',
     ),
   ),
   chain: patch(
