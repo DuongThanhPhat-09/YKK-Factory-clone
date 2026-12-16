@@ -164,5 +164,6 @@ describe('lighting', () => {
     const outside = setupFor('NIGHT', false);
     expect(inside.sun[1]).toBeGreaterThanOrEqual(1);
     expect(inside.hemi[2]).toBeGreaterThan(0.3);
+    expect(outside.sun[1]).toBeLessThan(setupFor('DAY', false).sun[1] / 3);
   });
 });
