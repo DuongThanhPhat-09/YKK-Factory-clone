@@ -181,7 +181,7 @@ export function Lighting() {
         key={size}
         ref={sun}
         target={target}
-        castShadow={quality !== 'LOW' && !bare}
+        castShadow={shadows.cast}
         userData={{ sun: true }}
         shadow-mapSize={[size, size]}
         shadow-bias={-0.0004}
