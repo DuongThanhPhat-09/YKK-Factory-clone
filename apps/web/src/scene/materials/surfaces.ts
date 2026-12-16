@@ -63,6 +63,13 @@ export const uniforms = {
   uLampsOn: { value: new THREE.Vector3(0, 0, 0) },
 };
 
+/** Lamps in rows of four across a building, one row per bay (as in Shell, overheadParts). */
+export function lampGrid(
+  center: readonly [number, number],
+  width: number,
+  depth: number,
+): THREE.Vector4Tuple {
+}
 const NOISE = /* glsl */ `
   float tHash(vec3 p){ p = fract(p*.3183099+.1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
   float tNoise(vec3 x){
