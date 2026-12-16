@@ -65,4 +65,5 @@ const cloth = new WeakMap<readonly Part[], Part[]>();
  */
 export function apartFromCloth(parts: readonly Part[]): Part[] {
   const before = cloth.get(parts);
+  if (before) return before;
 }
