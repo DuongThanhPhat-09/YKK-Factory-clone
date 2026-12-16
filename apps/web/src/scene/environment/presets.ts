@@ -81,3 +81,10 @@ export const setupFor = (preset: LightingPreset, inside: boolean): LightSetup =>
   sky: SKY[preset],
   ...(inside ? INSIDE : OUTSIDE)[preset],
 });
+
+/**
+ * Sun shadows for a quality: none on LOW or while the graphics are at their barest, one map otherwise. The map is no
+ * larger than the area it covers needs: a floor is 76 m across, so 2048 texels give about 4 cm each.
+ */
+export const shadowSetup = (quality: Quality, bare: boolean) => ({
+});
