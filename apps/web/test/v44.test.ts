@@ -58,5 +58,6 @@ describe('industrial material library', () => {
     expect(look['galvanized']!.metalness).toBeGreaterThan(0.6);
     for (const k of ['plastic', 'rubber', 'cardboard', 'fabric', 'wood', 'skin'] as const)
       expect(look[k]!.metalness).toBe(0);
+    expect(look['plastic']!.roughness).toBeLessThan(look['rubber']!.roughness);
   });
 });
