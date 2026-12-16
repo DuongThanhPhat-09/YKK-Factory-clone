@@ -169,6 +169,7 @@ const SOLID = {
   skin: { roughness: 0.6, metalness: 0, scale: 9, tint: 0.06, wear: 0.08, pattern: 'none' },
 } as const;
 export type Solid = keyof typeof SOLID;
+export const SOLIDS = Object.keys(SOLID) as Solid[];
 /** Value of `aKind` for a surface that can be drawn as part of a solid one, or -1. */
 export const solidKind = (s: Surface): number => SOLIDS.indexOf(s as Solid);
 
