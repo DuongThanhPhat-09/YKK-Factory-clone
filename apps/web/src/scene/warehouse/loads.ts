@@ -63,7 +63,7 @@ const rolls = (b: Builder, color: string, flange?: string) => {
 function container(b: Builder, material: MaterialType, color: string): void {
   switch (material) {
     case 'PACKAGED_ZIPPER':
-      b.box('paint', '#b78f5d', [L - 0.01, H - 0.004, W - 0.01], [0, H / 2, 0]);
+      b.box('cardboard', '#b78f5d', [L - 0.01, H - 0.004, W - 0.01], [0, H / 2, 0]);
       b.box('fabric', color, [L - 0.006, H, 0.09], [0, H / 2, 0]);
       b.fine(() => {
         for (const s of [-1, 1])
