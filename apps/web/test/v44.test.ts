@@ -7,3 +7,14 @@ import { floorProps } from '../src/scene/environment/props';
 import { inspectionFill, interiorLight, setupFor, shadowSetup } from '../src/scene/environment/presets';
 import { Builder } from '../src/scene/kit';
 import { apartFromCloth, inOneDraw } from '../src/scene/materials/solid';
+import {
+  cloneSurface,
+  FLOOR_PATCH,
+  lampGrid,
+  MATERIALS,
+  patch,
+  SOLIDS,
+  solidKind,
+  solidLook,
+  type Surface,
+} from '../src/scene/materials/surfaces';
