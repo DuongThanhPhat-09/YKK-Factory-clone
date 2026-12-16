@@ -55,5 +55,6 @@ describe('industrial material library', () => {
     // No mirrors among working surfaces.
     for (const k of SOLIDS) expect(look[k]!.roughness).toBeGreaterThanOrEqual(0.4);
     expect(look['metal']!.metalness).toBeGreaterThan(0.7);
+    expect(look['galvanized']!.metalness).toBeGreaterThan(0.6);
   });
 });
