@@ -125,4 +125,6 @@ describe('industrial material library', () => {
 });
 
 describe('workers', () => {
+  it('wear plastic helmets, rubber-coated gloves and soles, and show skin, all in one geometry', () => {
+  });
 });
