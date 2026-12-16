@@ -27,6 +27,8 @@ void main(){
 
 const skyGeometry = new THREE.SphereGeometry(1, 32, 24);
 const colorTarget = new THREE.Color();
+/** Where the fill light comes from, unless a machine is looked at closely. */
+const FILL_FROM = new THREE.Vector3(90, 50, -80);
 
 /**
  * One fixed set of lights whose values move smoothly between presets. The number of lights never changes, so
