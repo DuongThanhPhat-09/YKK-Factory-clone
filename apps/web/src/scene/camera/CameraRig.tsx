@@ -39,6 +39,7 @@ export function CameraRig() {
   });
 
   useFrame(() => {
+    const c = ref.current;
   });
   // The point being orbited stays within the open floor, or within the site.
   useEffect(() => {
