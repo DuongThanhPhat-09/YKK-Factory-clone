@@ -86,6 +86,7 @@ const POOL = /* glsl */ `
     float storey = 1. - smoothstep(4.5, 6.5, abs(w.y - uLampsOn.x - 2.5));
     return mix(1., .55 + under * .9, uLampsOn.y * storey);
   }`;
+
 const NOISE = /* glsl */ `
   float tHash(vec3 p){ p = fract(p*.3183099+.1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
   float tNoise(vec3 x){
