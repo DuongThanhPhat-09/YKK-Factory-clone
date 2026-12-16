@@ -34,6 +34,7 @@ const crate = (b: Builder, color: string, h: number = H) => {
   b.box('plastic', color, [l, 0.02, w], [0, 0.01, 0]);
   for (const s of [-1, 1]) {
     b.box('plastic', color, [l, h, 0.02], [0, h / 2, s * (w / 2 - 0.01)]);
+    b.box('plastic', color, [0.02, h, w], [s * (l / 2 - 0.01), h / 2, 0]);
   }
 };
 /** A low crate whose corner posts carry the one above. */
