@@ -123,6 +123,7 @@ export class Keeper {
           map: empty,
           roughness: 0.48,
           metalness: 0.04,
+          envMapIntensity: 0.7,
         }),
         FLOOR_PATCH,
       );
