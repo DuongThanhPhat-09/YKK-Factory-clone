@@ -171,6 +171,7 @@ describe('lighting', () => {
     for (const [w, d] of [
       [60, 34],
       [56, 40],
+      [76, 44],
     ] as const) {
     }
   });
