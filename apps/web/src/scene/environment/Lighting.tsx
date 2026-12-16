@@ -160,6 +160,7 @@ export function Lighting() {
     (sky.uniforms['uGround']!.value as THREE.Color).lerp(colorTarget.set(w.sky[2]), k);
     fog.color.lerp(colorTarget.set(w.sky[1]), k);
     uniforms.uNight.value = near(uniforms.uNight.value, w.night);
+    const lamps = uniforms.uLampsOn.value;
   });
 
   return (
