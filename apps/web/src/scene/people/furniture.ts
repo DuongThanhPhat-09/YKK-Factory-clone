@@ -31,7 +31,7 @@ function table(b: Builder): void {
 function packing(b: Builder): void {
   const { width, depth } = furnitureSize('packing');
   const h = TABLE.height;
-  b.body('#9a7c55', [depth, 0.05, width], [0, h - 0.025, 0], 0.01, 'fabric');
+  b.body('#9a7c55', [depth, 0.05, width], [0, h - 0.025, 0], 0.01, 'wood');
   for (const x of [-1, 1])
     for (const z of [-1, 1])
       b.box(
