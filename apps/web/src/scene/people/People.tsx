@@ -343,7 +343,6 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
             setHovered(false);
             document.body.style.cursor = '';
           }}
-          onPointerOut={() => (document.body.style.cursor = '')}
         />
       </group>
       {packed && (
