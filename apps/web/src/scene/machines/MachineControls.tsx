@@ -89,6 +89,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, count));
       mesh.count = count;
       mesh.frustumCulled = false;
+      mesh.raycast = noRaycast;
     };
   }, [items, n, boxes]);
 }
