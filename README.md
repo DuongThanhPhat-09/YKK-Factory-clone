@@ -82,5 +82,6 @@ Sau đó mở **http://127.0.0.1:5173**.
 | `npm run dev`        | Chạy bản mô phỏng 3D (chỉ cần trình duyệt)                               |
 | `npm run build`      | Đóng gói thành web tĩnh trong `apps/web/dist`                            |
 | `npm run dev:server` | Chạy bản đầy đủ có server: số liệu sản xuất, cảnh báo, bảo trì, truy vết |
+| `npm test`           | Chạy bộ kiểm thử tự động                                                 |
 
 See the [full guide](docs/GUIDE.md) for the tour, architecture, API and deployment.
