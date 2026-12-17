@@ -52,6 +52,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | Tăng tốc thời gian                  | Đồng hồ trên thanh trên cùng: tạm dừng, 1×, 2×, 5×             |
 | Về góc nhìn ban đầu                 | **Reset camera**                                               |
 
+> 💡 Nếu hình bị giật, hãy chọn **MEDIUM** hoặc **LOW** trong **Graphics quality**, hoặc bật **Adjust when slow** để ứng dụng tự giảm chất lượng khi cần.
 
 ```bash
 npm install
