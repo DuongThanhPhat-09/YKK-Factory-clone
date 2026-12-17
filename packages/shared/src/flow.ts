@@ -337,7 +337,8 @@ export function flowStateOf(
   idleKind: 'starved' | 'blocked' | null,
   hasJob: boolean,
 ): FlowState {
-  if (status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE') return status;
+  if (status === 'PAUSED' || status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE')
+    return status;
   if (hasJob) return 'PROCESSING';
   if (idleKind === 'starved') return 'WAITING_FOR_MATERIAL';
   return idleKind === 'blocked' ? 'BLOCKED' : 'IDLE';
