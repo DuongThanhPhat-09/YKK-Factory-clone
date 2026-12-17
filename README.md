@@ -48,6 +48,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | Dừng hoặc chạy tiếp một máy         | Bấm nút đỏ trên máy, hoặc **Pause** / **Resume** trong thẻ máy |
 | Tìm công nhân bị máy che            | Mở thẻ bộ phận, chọn người đó trong mục **Workers**            |
 | Xem hàng di chuyển giữa các bộ phận | **Material flow**                                              |
+| Đổi ánh sáng                        | **Lighting**: Day, Night hoặc Inspection                       |
 
 ```bash
 npm install
