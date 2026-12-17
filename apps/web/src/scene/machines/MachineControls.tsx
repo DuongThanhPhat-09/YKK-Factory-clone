@@ -126,6 +126,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
         i,
         m.copy(face).multiply(local.makeTranslation(LAMP_AT.x, LAMP_AT.y, LAMP_AT.z)),
       );
+      if (item.place.box) meshes.box.setMatrixAt(k++, face);
     });
   }, [items, meshes, placements]);
 }
