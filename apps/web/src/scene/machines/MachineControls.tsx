@@ -187,4 +187,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       document.body.style.cursor = '';
     };
   }, [hover, here]);
+  useEffect(() => {
+  }, [here]);
 }
