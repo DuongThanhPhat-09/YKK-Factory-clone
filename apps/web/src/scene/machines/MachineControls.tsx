@@ -59,4 +59,5 @@ const c = new THREE.Color();
 
 interface Item {
   def: MachineDef;
+  place: ControlPlace;
 }
