@@ -119,3 +119,6 @@ export interface Arm {
   target?: [number, number, number];
   dir?: [number, number, number];
 }
+
+/** A target that moves this far, or a direction that turns this much (cosine), from one frame to the next has been set. */
+export const JUMP = 0.6;
