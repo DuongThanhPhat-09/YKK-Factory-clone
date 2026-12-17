@@ -967,6 +967,7 @@ export class SimulationEngine {
     // Whether it is starved or blocked is worked out afresh, after the usual change-over time.
     delete this.flow.f.waiting[def.id];
     if (held) {
+      m.until = held.left === null ? null : this.state.t + held.left;
     } else this.setStatus(def, 'RUNNING', null);
   }
   setOffline(id: string): void {
