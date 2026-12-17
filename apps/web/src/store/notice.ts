@@ -5,3 +5,6 @@ export const useNotice = create<{ text: string | null; seq: number }>(() => ({ t
 
 export const NOTICE_MS = 2200;
 let timer: ReturnType<typeof setTimeout> | undefined;
+
+export function say(text: string): void {
+}
