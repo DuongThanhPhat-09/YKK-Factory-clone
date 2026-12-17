@@ -194,5 +194,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   const tip = hover !== null && here && items[hover] ? items[hover] : null;
   const tipAt = useMemo((): [number, number, number] | null => {
     if (!tip) return null;
+    const face = state.current.faces[hover!];
   }, [tip, hover]);
 }
