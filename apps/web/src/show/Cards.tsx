@@ -286,6 +286,8 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
                   <h3 className="px-1.5 pt-2 pb-0.5 text-[10px] font-semibold tracking-wide text-ink-3 uppercase">
                     Workers
                   </h3>
+                  <ul aria-label="Workers" className="flex flex-wrap gap-1 px-1">
+                  </ul>
                 </>
               )}
             </div>
