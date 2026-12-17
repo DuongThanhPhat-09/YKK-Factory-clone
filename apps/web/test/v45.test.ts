@@ -54,5 +54,7 @@ describe('the stop button', () => {
     expect(toggleMachine(ID)).toBe(true);
     expect(sent).toEqual([{ action: 'machine', machineId: ID, pause: true }]);
     expect(useNotice.getState().text).toBe(`Machine paused · ${ID}`);
+    // The button shows the pause at once, before the simulation answers.
+    expect(pausedNow(ID)).toBe(true);
   });
 });
