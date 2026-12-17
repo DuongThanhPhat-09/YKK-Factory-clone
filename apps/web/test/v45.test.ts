@@ -137,6 +137,7 @@ describe('where the stop button is', () => {
       const c = controlOf(model);
       expect(c.box, key).toBe(false);
       expect(c.at[1], key).toBeGreaterThan(0.5);
+      expect(c.at[1], key).toBeLessThan(2.2);
     }
   });
 });
