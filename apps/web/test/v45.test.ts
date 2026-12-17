@@ -300,5 +300,7 @@ describe('daylight through the windows', () => {
     expect(f).toMatch(/float sun = /);
     expect(f).toMatch(/float sky = /);
     expect(f).toContain('diffuseColor.rgb *= 1. + windowLight(vWorld);');
+    // Off where there is no daylight inside: at night, outside, and in the inspection light.
+    expect(f).toContain('if (uLampsOn.z < .01) return vec3(0.);');
   });
 });
