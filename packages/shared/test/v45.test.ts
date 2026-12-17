@@ -161,6 +161,8 @@ describe('doors and the vehicles that pass them', () => {
       const w = ways.get(d.id)!;
       const open = doors[i]!.open;
       if (open > 0.5 && w.firstOpen < 0) w.firstOpen = e.state.t - t0;
+      if (w.was && open <= 0 && w.lastIn > 0) {
+      }
     });
   }
 });
