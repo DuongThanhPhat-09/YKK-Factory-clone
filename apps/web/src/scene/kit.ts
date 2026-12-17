@@ -33,6 +33,7 @@ export const lod = (): Lod => currentLod;
 
 /** An operator's stop button: the middle of its mounting face, and the way that face looks (turn about y, 0 = +z). */
 export interface Control {
+  at: V3;
 }
 /** Points on an arc in the plane perpendicular to x, as [x, y, z]. Angles in radians from +z toward +y. */
 export const arcX = (x: number, cy: number, cz: number, r: number, a0: number, a1: number, n = 6): V3[] =>
