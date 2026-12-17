@@ -12,3 +12,9 @@ export const controllable = (id: string): boolean => {
   const def = machineById.get(id);
   return def !== undefined && def.stageId !== 'wh';
 };
+
+/**
+ * What was asked of a machine and is not yet seen in the simulation, with when it was asked. The button moves at once;
+ * the simulation follows within a message.
+ */
+const asked = new Map<string, { pause: boolean; at: number }>();
