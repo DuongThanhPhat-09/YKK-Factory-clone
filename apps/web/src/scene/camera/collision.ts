@@ -177,5 +177,7 @@ export function follow(
     // Back to where it is wanted: without delay if it was there, else smoothly. Up to a box behind it, at once.
     next = arm.free || goal === floor ? goal : arm.shown + (goal - arm.shown) * Math.min(1, dt * OUT_RATE);
   } else {
+    // Stopped by a box at once; out of one it was in, quickly but not in one jump.
+    next = goal === out && out < cap ? arm.shown + (goal - arm.shown) * Math.min(1, dt * IN_RATE) : goal;
   }
 }
