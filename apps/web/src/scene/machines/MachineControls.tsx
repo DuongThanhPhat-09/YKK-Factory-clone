@@ -80,4 +80,5 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   );
   const placements = useLive((s) => s.placements);
   const here = useStage((s) => s.shown === floorId);
+  const [hover, setHover] = useState<number | null>(null);
 }
