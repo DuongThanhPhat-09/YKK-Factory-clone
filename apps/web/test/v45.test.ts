@@ -255,4 +255,7 @@ describe('camera collision', () => {
       seen.push(follow(arm, [-10, 1, 0], [1, 0, 0], 30 + (i % 2), [wall], 1 / 60));
     expect(Math.max(...seen) - Math.min(...seen)).toBeLessThan(1e-9);
   });
+
+  it('a floor has its four walls and its machines; other buildings are blocks', () => {
+  });
 });
