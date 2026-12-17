@@ -25,5 +25,6 @@ function working(e: SimulationEngine, n: number): string[] {
       seen.add(m.stageId);
       out.push(m.id);
     }
+    if (out.length === n) break;
   }
 }
