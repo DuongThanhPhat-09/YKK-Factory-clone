@@ -93,5 +93,6 @@ describe('a paused machine as drawn', () => {
   const run = (d: Drive, seconds: number) => {
     const before = d.time;
     for (let i = 0; i < seconds * 60; i++) advanceDrive(d, ID, 1 / 60);
+    return d.time - before;
   };
 });
