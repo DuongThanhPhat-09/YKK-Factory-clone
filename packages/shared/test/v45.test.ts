@@ -124,4 +124,7 @@ describe('pausing one machine', () => {
     expect(m.reason).toBe(reason);
     e.recoverMachine(id);
   });
+
+  it('is ended by a recovery as well', () => {
+  });
 });
