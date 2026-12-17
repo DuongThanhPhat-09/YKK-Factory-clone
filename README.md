@@ -61,6 +61,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 1. **Factory tour** (biểu tượng clapperboard trên thanh công cụ): 3 phút đi qua mọi bộ phận.
 2. **Bên ngoài Nhà xưởng 3**: xe nâng đưa pallet qua cửa lớn, xe tải nâng hàng lên rồi chạy đi.
 3. **Một kho bất kỳ**: xem cần trục xếp và lấy hàng.
+4. **Máy nhuộm, máy đúc hoặc khu kiểm tra slider**: chọn máy, rồi bấm **Process**.
 
 ```bash
 npm install
