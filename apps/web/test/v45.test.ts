@@ -107,5 +107,6 @@ describe('a paused machine as drawn', () => {
     const held = { time: d.time, work: d.work };
     expect(run(d, 10)).toBe(0);
     expect(d.time).toBe(held.time);
+    expect(d.work).toBeCloseTo(held.work, 6);
   });
 });
