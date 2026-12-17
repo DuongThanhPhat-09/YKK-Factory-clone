@@ -30,5 +30,6 @@ const live = (statuses: Record<string, MachineStatus>, running = true) =>
     connection: 'open',
     source: 'browser',
     live: {
+      running,
     } as never,
   } as never);
