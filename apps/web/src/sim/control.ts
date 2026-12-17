@@ -46,6 +46,7 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
   else
     api(`/machines/${id}/actions`, { method: 'POST', body: { action: pause ? 'pause' : 'resume' } }).catch(
       () => {
+        asked.delete(id);
       },
     );
 }
