@@ -15,6 +15,7 @@ export type MachineStatus = (typeof MACHINE_STATUSES)[number];
 export const HALTED_STATUSES: ReadonlySet<MachineStatus> = new Set<MachineStatus>([
   'PAUSED',
   'FAULT',
+  'MAINTENANCE',
 ]);
 export const STATUS_COLORS: Record<MachineStatus, string> = {
   RUNNING: '#10B981',
