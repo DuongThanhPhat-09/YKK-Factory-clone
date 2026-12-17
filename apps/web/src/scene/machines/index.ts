@@ -59,6 +59,7 @@ export function machineModel(type: ModelType, variant = '', lod: Lod = 1): Machi
   let m = cache.get(key);
   if (!m) {
     const [model, panels] = withControls(() => withLod(lod, () => FACTORIES[type](variant)));
+    m = model;
     cache.set(key, m);
   }
   return m;
