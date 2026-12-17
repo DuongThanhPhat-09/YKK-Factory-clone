@@ -9,6 +9,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 ## Features
 
 - Three buildings and five floors, viewable from the site overview down to individual machines.
+- Animated machines for weaving, dyeing, molding, stamping, assembly, inspection and packing.
 
 ## ✨ Có gì bên trong
 
