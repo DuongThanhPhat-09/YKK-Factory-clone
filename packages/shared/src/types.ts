@@ -18,6 +18,7 @@ export const HALTED_STATUSES: ReadonlySet<MachineStatus> = new Set<MachineStatus
   'MAINTENANCE',
   'OFFLINE',
 ]);
+export const isHalted = (status: string): boolean => HALTED_STATUSES.has(status as MachineStatus);
 export const STATUS_COLORS: Record<MachineStatus, string> = {
   RUNNING: '#10B981',
   IDLE: '#FACC15',
