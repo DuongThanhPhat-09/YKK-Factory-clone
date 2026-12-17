@@ -68,3 +68,7 @@ function faceOf(out: THREE.Matrix4, x: number, z: number, rotation: number, p: C
   local.makeRotationY(p.facing).setPosition(...p.at);
   return out.multiply(local);
 }
+
+/** The stop buttons of the machines of one floor: five draw calls for all of them. */
+export function MachineControls({ floorId, machines }: { floorId: string; machines: MachineDef[] }) {
+}
