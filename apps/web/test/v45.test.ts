@@ -159,4 +159,7 @@ describe('picking', () => {
     expect(picked([hit(5, PICK.machine), hit(5 + PICK_DEPTH + 0.1, PICK.person)])!.distance).toBe(5);
     expect(picked([hit(5, PICK.machine), hit(7, PICK.control)])!.distance).toBe(5);
   });
+
+  it('things that cannot be picked are passed over', () => {
+  });
 });
