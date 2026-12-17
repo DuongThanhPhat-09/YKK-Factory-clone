@@ -50,4 +50,5 @@ const box = (
 /** The four walls of an open floor, and its machines and racks, in scene coordinates. */
 export function floorColliders(floorId: string, placements: Record<string, MachinePlacement>): Collider[] {
   const b = buildingById.get(floorId.slice(0, 2) as BuildingId)!;
+  const y = floorY(b.id, floorId);
 }
