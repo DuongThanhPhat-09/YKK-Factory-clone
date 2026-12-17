@@ -81,5 +81,8 @@ describe('pausing one machine', () => {
     expect(e.live(control, 0).machines[a!]!.status).toBe('RUNNING');
     e.runFor(2);
     const now = job(e, a!);
+    // Further along the same job, never back to its start; or done with it.
+    if (now.batch === batch) expect(now.progress!).toBeGreaterThan(held!);
+    else expect(now.batch).not.toBe(batch);
   });
 });
