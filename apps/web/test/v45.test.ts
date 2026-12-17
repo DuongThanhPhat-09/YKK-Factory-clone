@@ -223,5 +223,6 @@ describe('camera collision', () => {
       const d = follow(arm, [-5, 1, 0], dir as never, r, [wall], 1 / 60);
       worst = Math.max(worst, -5 + dir[0]! * d);
     }
+    expect(worst).toBeLessThanOrEqual(-1 - MARGIN + 1e-6);
   });
 });
