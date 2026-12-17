@@ -18,6 +18,7 @@ const box = new THREE.Box3();
 const aim = new THREE.Vector3();
 const dir = new THREE.Vector3();
 const sphere = new THREE.Spherical();
+const at: [number, number, number] = [0, 0, 0];
 
 export function CameraRig() {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
