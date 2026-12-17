@@ -289,6 +289,12 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
                   <ul aria-label="Workers" className="flex flex-wrap gap-1 px-1">
                     {workers.map((p) => (
                       <li key={p.id}>
+                        <button
+                          onClick={() => selectPerson(p.id)}
+                          title={`Find worker ${p.id}`}
+                          className="rounded-md border border-line px-1.5 py-0.5 text-[11px] text-ink-2 hover:bg-white/8 hover:text-ink"
+                        >
+                        </button>
                       </li>
                     ))}
                   </ul>
