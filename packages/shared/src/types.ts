@@ -24,6 +24,8 @@ export const STATUS_COLORS: Record<MachineStatus, string> = {
   RUNNING: '#10B981',
   IDLE: '#FACC15',
   WARNING: '#F97316',
+  /** Amber: stopped on purpose, by an operator. Not red, which is kept for faults. */
+  PAUSED: '#F5A524',
   FAULT: '#EF4444',
   MAINTENANCE: '#3B82F6',
   OFFLINE: '#6B7280',
