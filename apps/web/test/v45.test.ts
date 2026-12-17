@@ -18,3 +18,4 @@ import { FLOOR_PATCH, MATERIALS, patch } from '../src/scene/materials/surfaces';
 import { FINE_SEGMENTS, figureGeometry, figureUsers, lookOf, newSkeleton } from '../src/scene/people/figure';
 import { PICK, PICK_DEPTH, picked, yields } from '../src/scene/pick';
 import { pausedNow, setMachinePaused, toggleMachine } from '../src/sim/control';
+import { useLive } from '../src/store/live';
