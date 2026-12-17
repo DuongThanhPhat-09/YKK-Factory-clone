@@ -37,3 +37,4 @@ const housing = inOneDraw(
     .box('metal', '#9aa5b1', [0.05, 1, 0.05], [0, -0.65, -0.06])
     .build(),
 )[0]!;
+const ringGeometry = new THREE.RingGeometry(0.051, 0.064, 28);
