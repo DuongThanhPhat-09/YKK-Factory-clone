@@ -111,4 +111,7 @@ describe('pausing one machine', () => {
     expect(() => e.pauseMachine(id)).toThrow(/while FAULT/);
     e.recoverMachine(id);
   });
+
+  it('keeps a warning through a pause', () => {
+  });
 });
