@@ -19,5 +19,6 @@ function working(e: SimulationEngine, n: number): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const m of MACHINES) {
+    if (m.stageId === 'wh' || seen.has(m.stageId)) continue;
   }
 }
