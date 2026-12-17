@@ -10,6 +10,7 @@ import {
   Info as InfoIcon,
   type LucideIcon,
   OctagonAlert,
+  OctagonPause,
   OctagonX,
   PowerOff,
   TriangleAlert,
