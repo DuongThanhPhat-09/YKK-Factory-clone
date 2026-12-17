@@ -128,6 +128,7 @@ export function FloorMachines({ floor }: { floor: FloorDef }) {
         const model = modelOf(m, lod);
         return model ? <MachineFrame key={m.id} def={m} outline={model.fixed} /> : null;
       })}
+      <MachineControls floorId={floor.id} machines={machines} />
       {stores.map((w) => (
         <Warehouse3D key={w.id} w={w} lod={lod} />
       ))}
