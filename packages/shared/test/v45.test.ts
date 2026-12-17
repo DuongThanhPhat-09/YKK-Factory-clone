@@ -44,5 +44,6 @@ describe('the PAUSED status', () => {
     expect(STATUS_COLORS.PAUSED).not.toBe(STATUS_COLORS.FAULT);
     expect(STATUS_COLORS.PAUSED).not.toBe(STATUS_COLORS.WARNING);
     expect(flowStateOf('PAUSED', null, true)).toBe('PAUSED');
+    expect(flowStateOf('PAUSED', 'starved', false)).toBe('PAUSED');
   });
 });
