@@ -86,6 +86,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
 
   const meshes = useMemo(() => {
     const make = (geometry: THREE.BufferGeometry, material: THREE.Material, count: number) => {
+      const mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, count));
     };
   }, [items, n, boxes]);
 }
