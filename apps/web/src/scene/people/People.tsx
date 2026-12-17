@@ -316,6 +316,12 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
         {selected && <Marker />}
         {hovered && !selected && (
           <Label position={[0, 2.05, 0]} z={40} interactive={false}>
+            <div
+              role="tooltip"
+              className="rounded-md border border-line bg-[rgba(9,15,26,.94)] px-2 py-1 text-[11px] font-medium whitespace-nowrap text-ink shadow-lg"
+            >
+              Worker <span className="text-ink-3">{def.id}</span>
+            </div>
           </Label>
         )}
         <mesh
