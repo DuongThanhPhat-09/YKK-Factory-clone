@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { buildingById, type BuildingId } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { useTour } from '../../store/tour';
 import { useUi } from '../../store/ui';
