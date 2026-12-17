@@ -6,6 +6,7 @@ export const MACHINE_STATUSES = [
   'WARNING',
   'PAUSED',
   'FAULT',
+  'MAINTENANCE',
 ] as const;
 export type MachineStatus = (typeof MACHINE_STATUSES)[number];
 
