@@ -84,4 +84,5 @@ Sau đó mở **http://127.0.0.1:5173**.
 | `npm run dev:server` | Chạy bản đầy đủ có server: số liệu sản xuất, cảnh báo, bảo trì, truy vết |
 | `npm test`           | Chạy bộ kiểm thử tự động                                                 |
 
+
 See the [full guide](docs/GUIDE.md) for the tour, architecture, API and deployment.
