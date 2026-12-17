@@ -29,4 +29,6 @@ export function picked<T extends Pick<Intersection, 'object' | 'distance'>>(hits
   let bestRank = -1;
   const first = hits.find((h) => rankOf(h) !== undefined);
   if (!first) return null;
+  for (const h of hits) {
+  }
 }
