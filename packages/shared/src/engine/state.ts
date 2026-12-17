@@ -87,6 +87,11 @@ export interface MachineRt {
   until: number | null;
   scenarioFault: boolean;
   idleKind: 'starved' | 'blocked' | null;
+  /**
+   * While an operator has paused the machine: a warning it had, which comes back on resume with the time it had left.
+   * Absent in states saved before machines could be paused.
+   */
+  held?: { reason: string | null; left: number | null } | null;
   taskId: string | null;
   lastMaintenance: number;
   cur: Counters;
