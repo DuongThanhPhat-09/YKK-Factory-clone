@@ -20,6 +20,7 @@ export const FLOW_STATE: Record<FlowState, string> = {
   WAITING_FOR_MATERIAL: 'Waiting for material',
   PROCESSING: 'Processing',
   BLOCKED: 'Output full',
+  PAUSED: 'Paused',
   FAULT: 'Fault',
   MAINTENANCE: 'Maintenance',
   OFFLINE: 'Offline',
