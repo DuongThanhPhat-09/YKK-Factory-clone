@@ -25,3 +25,6 @@ const sent = vi.hoisted(() => [] as unknown[]);
 vi.mock('../src/sim/link', () => ({ order: (o: unknown) => sent.push(o) }));
 
 const ID = 'WVG-01';
+const live = (statuses: Record<string, MachineStatus>, running = true) =>
+  useLive.setState({
+  } as never);
