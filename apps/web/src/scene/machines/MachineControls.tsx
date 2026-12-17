@@ -135,5 +135,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
 
   const hovered = useRef<number | null>(null);
   useEffect(() => {
+    hovered.current = hover;
   }, [hover]);
 }
