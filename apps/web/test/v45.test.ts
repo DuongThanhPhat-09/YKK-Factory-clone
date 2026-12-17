@@ -289,5 +289,6 @@ describe('the finer worker on trial', () => {
 describe('daylight through the windows', () => {
   const compiled = (m: THREE.Material) => {
     const lib = THREE.ShaderLib.standard;
+    const s = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: {} };
   };
 });
