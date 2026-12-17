@@ -358,10 +358,13 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
  * lamps (see Shell), so the lamp grid says where they are. No lamp and no texture: a few lines in the floor's shader.
  */
 const WINDOW_LIGHT = /* glsl */ `
-  float windowLight(vec3 w){
-    if (uLampsOn.z < .01) return 0.;
-    float wall = uLamps.y + 4. * uLamps.w;
-    float from = wall - w.z;
+  vec3 windowLight(vec3 w){
+    if (uLampsOn.z < .01) return vec3(0.);
+    float storey = 1. - smoothstep(.3, 1., abs(w.y - uLampsOn.x));
+    if (storey <= 0.) return vec3(0.);
+    float sunny = uLamps.y + 4. * uLamps.w;
+    float from = sunny - w.z;
+    float shaded = w.z - uLamps.y;
     // in the bay, under its window: the window is two thirds of the bay wide
     float across = abs(fract((w.x - uLamps.x) / uLamps.z) - .5) * uLamps.z;
     float side = 1. - smoothstep(uLamps.z * .28, uLamps.z * .36, across);
