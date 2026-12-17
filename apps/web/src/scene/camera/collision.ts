@@ -154,4 +154,5 @@ export function follow(
   // does not carry it through a box the ray now meets: it was in front of that box, and stays in front.
   const from: V = fresh ? target : was!;
   const along: V = fresh ? dir : arm.dir!;
+  arm.target = [target[0], target[1], target[2]];
 }
