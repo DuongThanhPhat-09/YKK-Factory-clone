@@ -57,6 +57,11 @@ const ringMaterial = new THREE.MeshBasicMaterial({
   opacity: 0.9,
   depthWrite: false,
 });
+/**
+ * Over the head of the one selected: drawn over everything, so that somebody chosen from a list is found even behind a
+ * machine. A point down, as a pin on a map.
+ */
+const MARKER_Y = 2.25;
 
 const AT_REST = newFigure();
 packingAtRest(AT_REST);
