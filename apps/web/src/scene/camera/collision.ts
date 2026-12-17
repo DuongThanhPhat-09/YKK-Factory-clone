@@ -150,4 +150,7 @@ export function follow(
     arm.shown = want;
     arm.free = true;
   }
+  // Which side of each box the camera was on is read from the last frame's ray, so that turning around the target
+  // does not carry it through a box the ray now meets: it was in front of that box, and stays in front.
+  const from: V = fresh ? target : was!;
 }
