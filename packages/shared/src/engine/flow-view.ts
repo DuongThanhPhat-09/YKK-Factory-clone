@@ -40,8 +40,8 @@ const nameOf = (id: string | null) =>
       : id
         ? (machineById.get(id)?.name ?? id)
         : 'Unknown';
-export const isDown = (status: string) =>
-  status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE';
+/** Not making anything: stopped by a fault, for maintenance, taken offline or paused by an operator. */
+export const isDown = (status: string) => isHalted(status);
 const sumBy = <T>(list: readonly T[], f: (x: T) => number) => list.reduce((n, x) => n + f(x), 0);
 
 type BatchFields = Omit<BatchRt, 'born'>;
