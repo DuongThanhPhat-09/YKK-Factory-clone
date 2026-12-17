@@ -32,3 +32,5 @@ export interface Collider {
 export const MARGIN = 0.35;
 /** Thickness of a wall as a collider, inward from its outer face: it takes in the columns that stand along it. */
 export const WALL_DEPTH = 1.1;
+/** Height of the inner walls of a floor (see building/Shell). */
+export const WALL_HEIGHT = 6.6;
