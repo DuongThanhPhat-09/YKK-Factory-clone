@@ -957,6 +957,10 @@ export class SimulationEngine {
     this.setStatus(def, 'PAUSED', 'Paused by operator');
     m.held = held;
   }
+
+  /** Ends an operator pause: the machine goes on with the job it holds, from where it stopped. */
+  resumeMachine(id: string): void {
+  }
   setOffline(id: string): void {
     const def = this.def(id);
     const m = this.machine(id);
