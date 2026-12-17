@@ -144,4 +144,6 @@ export function follow(
   // A view that was set rather than reached is taken as it is: the last frame says nothing about its way there.
   const was = arm.target;
   const turned = arm.dir ? dir[0] * arm.dir[0] + dir[1] * arm.dir[1] + dir[2] * arm.dir[2] < TURN : true;
+  const fresh =
+    !was || Math.hypot(target[0] - was[0], target[1] - was[1], target[2] - was[2]) > JUMP || turned;
 }
