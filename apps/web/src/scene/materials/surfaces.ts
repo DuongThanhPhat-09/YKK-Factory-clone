@@ -391,7 +391,7 @@ export const FLOOR_PATCH: Patch = {
       if (near > 0.) scuff = (tNoise(vObj * 40.) - .5) * near;
     }
     diffuseColor.rgb *= 1. + (sheen - .5) * .08 + scuff * .05;
-    diffuseColor.rgb *= 1. + windowLight(vWorld) * vec3(.42, .38, .3);`,
+    diffuseColor.rgb *= 1. + windowLight(vWorld);`,
   rough: 'roughnessFactor = clamp(roughnessFactor + (sheen - .5) * .3 + scuff * .1, .22, .9);',
 };
 
