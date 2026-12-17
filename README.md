@@ -27,18 +27,7 @@ npm run dev
 
 Then open http://127.0.0.1:5173.
 
-| Muốn                                | Làm thế này                                                    |
-| ----------------------------------- | -------------------------------------------------------------- |
-| Vào trong nhà xưởng                 | Chọn tòa nhà, rồi bấm **Enter**                                |
-| Đổi tầng                            | Nút tầng trên thanh vị trí, hoặc **Floor** trên thanh công cụ  |
-| Tìm một bộ phận hoặc máy            | Nút danh sách ở bên trái thanh vị trí                          |
-| Xem máy đang làm gì                 | Chọn máy, rồi bấm **Input**, **Process** hoặc **Output**       |
-| Dừng hoặc chạy tiếp một máy         | Bấm nút đỏ trên máy, hoặc **Pause** / **Resume** trong thẻ máy |
-| Tìm công nhân bị máy che            | Mở thẻ bộ phận, chọn người đó trong mục **Workers**            |
-| Xem hàng di chuyển giữa các bộ phận | **Material flow**                                              |
-| Đổi ánh sáng                        | **Lighting**: Day, Night hoặc Inspection                       |
-| Tăng tốc thời gian                  | Đồng hồ trên thanh trên cùng: tạm dừng, 1×, 2×, 5×             |
-| Về góc nhìn ban đầu                 | **Reset camera**                                               |
+## Usage
 
 > 💡 Nếu hình bị giật, hãy chọn **MEDIUM** hoặc **LOW** trong **Graphics quality**, hoặc bật **Adjust when slow** để ứng dụng tự giảm chất lượng khi cần.
 
