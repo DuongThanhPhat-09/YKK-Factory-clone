@@ -44,4 +44,6 @@ const live = (statuses: Record<string, MachineStatus>, running = true) =>
 describe('the stop button', () => {
   // Each test long after the one before, so that nothing asked in one is still awaited in the next.
   let clock = 0;
+  beforeEach(() => {
+  });
 });
