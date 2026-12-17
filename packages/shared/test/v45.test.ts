@@ -141,3 +141,6 @@ describe('pausing one machine', () => {
     e.resumeMachine(id);
   });
 });
+
+describe('doors and the vehicles that pass them', () => {
+});
