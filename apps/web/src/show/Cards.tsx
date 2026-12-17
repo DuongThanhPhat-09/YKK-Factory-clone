@@ -160,6 +160,7 @@ function MachineCard({ id }: { id: string }) {
       }
       actions={
         <>
+          <PauseButton id={id} />
         </>
       }
     />
