@@ -23,6 +23,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | 📦 **Kho tự động**                | Cần trục cất và lấy pallet suốt ngày đêm                                                     |
 | 🎬 **Tham quan tự động**          | Chuyến bay 3 phút qua mọi bộ phận, kèm âm thanh nhà máy                                      |
 | 🌗 **Ánh sáng**                   | Ban ngày có nắng qua cửa sổ, ban đêm có đèn trần, và chế độ kiểm tra sáng đều                |
+| 🧵 **Quy trình từng bước**        | Cách làm ra dây kéo coil, Vislon và kim loại                                                 |
 
 ## Tech stack
 
