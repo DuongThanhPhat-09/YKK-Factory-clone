@@ -47,5 +47,6 @@ describe('the stop button', () => {
   beforeEach(() => {
     vi.spyOn(performance, 'now').mockReturnValue((clock += 10_000));
     sent.length = 0;
+    live({ [ID]: 'RUNNING', 'WVG-02': 'RUNNING', 'DYE-01': 'FAULT' });
   });
 });
