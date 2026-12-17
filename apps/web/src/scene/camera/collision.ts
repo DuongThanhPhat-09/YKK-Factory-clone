@@ -111,4 +111,6 @@ export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null
 
 /** The distance the camera is drawn at, kept from one frame to the next. */
 export interface Arm {
+  /** Distance from the target in the last frame. */
+  shown: number;
 }
