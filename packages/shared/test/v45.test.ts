@@ -105,5 +105,6 @@ describe('pausing one machine', () => {
     e.pauseMachine(id);
     expect(() => e.pauseMachine(id)).toThrow(/already paused/);
     e.resumeMachine(id);
+    const crane = MACHINES.find((m) => m.stageId === 'wh')!;
   });
 });
