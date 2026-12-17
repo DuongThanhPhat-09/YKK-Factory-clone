@@ -1,5 +1,6 @@
 /** Read models of the material flow: what the web app sees, and what gets sampled for the charts. */
 import {
+  isHalted,
   BATCH_QTY,
   type BatchDto,
   type BottleneckCause,
