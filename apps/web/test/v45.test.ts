@@ -208,5 +208,7 @@ describe('camera collision', () => {
     at(arm, [-10, 1, 0], [1, 0, 0], 5);
     const d = at(arm, [-10, 1, 0], [1, 0, 0], 30);
     expect(d).toBeCloseTo(9 - MARGIN, 5);
+    // Coming back in, it follows at once.
+    expect(at(arm, [-10, 1, 0], [1, 0, 0], 4, [wall], 0.1)).toBeCloseTo(4, 5);
   });
 });
