@@ -127,6 +127,7 @@ function PauseButton({ id }: { id: string }) {
       title={paused ? 'Resume Machine' : 'Pause Machine'}
       onClick={() => setMachinePaused(id, !paused)}
     >
+      {paused ? <Play size={14} aria-hidden /> : <OctagonPause size={14} aria-hidden />}
     </Button>
   );
 }
