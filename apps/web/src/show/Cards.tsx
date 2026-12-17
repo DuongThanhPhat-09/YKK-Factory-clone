@@ -287,6 +287,10 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
                     Workers
                   </h3>
                   <ul aria-label="Workers" className="flex flex-wrap gap-1 px-1">
+                    {workers.map((p) => (
+                      <li key={p.id}>
+                      </li>
+                    ))}
                   </ul>
                 </>
               )}
