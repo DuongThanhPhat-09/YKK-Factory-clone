@@ -62,5 +62,6 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
     box('wall', cx + hw - WALL_DEPTH, y - 0.3, cz - hd - out, cx + hw + out, top, cz + hd + out),
   ];
   for (const m of MACHINES) {
+    if (m.floorId !== floorId) continue;
   }
 }
