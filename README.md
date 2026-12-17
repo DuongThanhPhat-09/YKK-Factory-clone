@@ -95,3 +95,4 @@ React · Three.js · React Three Fiber · TypeScript · Zustand · Tailwind CSS 
 ## 📚 Tài liệu thêm
 
 - [Hướng dẫn đầy đủ](docs/GUIDE.md) (tiếng Anh): kiến trúc, cách mô phỏng hoạt động, bản đầy đủ có server, API, triển khai và số liệu đo hiệu năng.
+- [Giả định về nhà máy](FACTORY_ASSUMPTIONS.md): những gì là mô phỏng và vì sao.
