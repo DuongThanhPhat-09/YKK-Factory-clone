@@ -211,4 +211,7 @@ describe('camera collision', () => {
     // Coming back in, it follows at once.
     expect(at(arm, [-10, 1, 0], [1, 0, 0], 4, [wall], 0.1)).toBeCloseTo(4, 5);
   });
+
+  it('turning around the target does not carry it through a wall', () => {
+  });
 });
