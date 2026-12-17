@@ -62,5 +62,6 @@ describe('pausing one machine', () => {
     const others = working(e, 6).filter((id) => id !== a);
     const othersBefore = others.map((id) => job(e, id).progress);
     e.pauseMachine(a!);
+    expect(e.live(control, 0).machines[a!]!.status).toBe('PAUSED');
   });
 });
