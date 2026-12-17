@@ -121,6 +121,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     items.forEach((item, i) => {
       const face = s.faces[i]!;
       meshes.hits.setMatrixAt(i, face);
+      meshes.rings.setMatrixAt(i, m.copy(face).multiply(local.makeTranslation(0, 0, 0.002)));
     });
   }, [items, meshes, placements]);
 }
