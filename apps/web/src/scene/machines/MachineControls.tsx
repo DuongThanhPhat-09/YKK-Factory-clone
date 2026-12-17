@@ -91,6 +91,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       mesh.frustumCulled = false;
       mesh.raycast = noRaycast;
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      return mesh;
     };
   }, [items, n, boxes]);
 }
