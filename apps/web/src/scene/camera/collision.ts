@@ -117,4 +117,5 @@ export interface Arm {
   free: boolean;
   /** Target and direction in the last frame. */
   target?: [number, number, number];
+  dir?: [number, number, number];
 }
