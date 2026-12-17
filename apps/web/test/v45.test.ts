@@ -216,5 +216,8 @@ describe('camera collision', () => {
     const arm = fresh();
     const r = 6;
     let worst = -Infinity;
+    // Target 4 m from the wall; the camera swings from away from it to toward it, a little each frame.
+    for (let k = 0; k <= 180; k++) {
+    }
   });
 });
