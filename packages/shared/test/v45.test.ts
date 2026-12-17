@@ -35,3 +35,6 @@ const job = (e: SimulationEngine, id: string) => {
 };
 const batchOf = (e: SimulationEngine, id: string | null) =>
   id ? (e.live(control, 0).flow.batches.find((b) => b.id === id) ?? null) : null;
+
+describe('the PAUSED status', () => {
+});
