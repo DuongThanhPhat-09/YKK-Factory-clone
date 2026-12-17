@@ -75,5 +75,4 @@ No paid services or downloaded 3D assets are used; all models and textures are g
 
 ## Documentation
 
-- [Hướng dẫn đầy đủ](docs/GUIDE.md) (tiếng Anh): kiến trúc, cách mô phỏng hoạt động, bản đầy đủ có server, API, triển khai và số liệu đo hiệu năng.
-- [Giả định về nhà máy](FACTORY_ASSUMPTIONS.md): những gì là mô phỏng và vì sao.
+- [docs/GUIDE.md](docs/GUIDE.md): architecture, simulation details, the full version, API, deployment and performance measurements.
