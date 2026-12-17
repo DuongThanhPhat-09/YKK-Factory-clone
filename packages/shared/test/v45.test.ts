@@ -114,5 +114,6 @@ describe('pausing one machine', () => {
 
   it('keeps a warning through a pause', () => {
     const id = working(e, 1)[0]!;
+    e.warnMachine(id);
   });
 });
