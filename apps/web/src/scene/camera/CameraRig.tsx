@@ -58,6 +58,7 @@ export function CameraRig() {
       a.shown = want;
       a.free = true;
       a.target = undefined;
+      lastEnd.current = end;
     }
   }, -0.5);
 
