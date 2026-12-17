@@ -89,5 +89,6 @@ describe('pausing one machine', () => {
 
   it('keeps several apart: resuming one leaves the others paused', () => {
     e.pauseMachine(b!);
+    e.pauseMachine(c!);
   });
 });
