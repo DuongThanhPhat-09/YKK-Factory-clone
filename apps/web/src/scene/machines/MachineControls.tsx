@@ -204,6 +204,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     e.instanceId === undefined ? null : e.instanceId;
   return (
     <>
+      <primitive object={meshes.heads} />
     </>
   );
 }
