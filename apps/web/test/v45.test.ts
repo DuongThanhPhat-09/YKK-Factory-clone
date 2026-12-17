@@ -185,5 +185,6 @@ describe('camera collision', () => {
     cs = [wall],
     s = 1,
   ) => {
+    let d = 0;
   };
 });
