@@ -32,5 +32,6 @@ const live = (statuses: Record<string, MachineStatus>, running = true) =>
     live: {
       running,
       speed: 1,
+      machines: Object.fromEntries(Object.entries(statuses).map(([id, status]) => [id, { status }])),
     } as never,
   } as never);
