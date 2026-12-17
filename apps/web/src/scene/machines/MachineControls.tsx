@@ -150,6 +150,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const want = paused ? 1 : 0;
       let p = s.press[i]!;
       if (p !== want || !s.shown[i]) {
+        p = Math.abs(want - p) < 0.01 ? want : p + (want - p) * Math.min(1, dt * PRESS_RATE);
       }
     }
   });
