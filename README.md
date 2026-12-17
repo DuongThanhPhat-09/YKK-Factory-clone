@@ -54,6 +54,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 
 > 💡 Nếu hình bị giật, hãy chọn **MEDIUM** hoặc **LOW** trong **Graphics quality**, hoặc bật **Adjust when slow** để ứng dụng tự giảm chất lượng khi cần.
 
+---
 
 ```bash
 npm install
