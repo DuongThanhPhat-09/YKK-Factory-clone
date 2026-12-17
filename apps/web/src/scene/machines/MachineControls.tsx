@@ -13,3 +13,12 @@ import { MATERIALS } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
 import { PICK } from '../pick';
 import { controlOf, type ControlPlace, machineModel, type ModelType, variantOf } from './index';
+
+/*
+ * The red stop buttons on the machines' control panels. Each one pauses its own machine, and nothing else; pressed in, it
+ * resumes it. The button is latched while the machine is paused, and the ring around it lights amber, the colour of a
+ * pause. The status of the machine is shown by the pilot lamp beside it and by its stack light.
+ */
+
+/** How far the head goes in when it is latched, and how fast it moves, per second. */
+export const PRESS_DEPTH = 0.022;
