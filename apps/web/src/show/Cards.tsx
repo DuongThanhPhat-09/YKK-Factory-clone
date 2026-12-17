@@ -19,7 +19,7 @@ import {
 import { DoorOpen, Grid3x3, OctagonPause, Play, ZoomIn } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Fact, Facts, Frame, KIND, PARTS, useDrawnDoor } from '../components/Frame';
-import { Button, DoorBadge, Meter, Segments } from '../components/ui';
+import { Button, DoorBadge, Meter, Segments, StatusBadge } from '../components/ui';
 import { machineModel, variantOf } from '../scene/machines';
 import { driveOf } from '../scene/machines/drive';
 import { machineCycles } from '../scene/machines/MachineBatch';
