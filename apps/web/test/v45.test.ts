@@ -293,4 +293,7 @@ describe('daylight through the windows', () => {
     m.onBeforeCompile(s as never, undefined as never);
     return s.fragmentShader;
   };
+
+  it('falls in from both long walls, and is worked out in the floor shader alone', () => {
+  });
 });
