@@ -72,6 +72,8 @@ export const MachineFrame = memo(function MachineFrame({
         position={[0, p.height / 2, 0]}
         scale={[w, p.height, d]}
         raycast={here ? THREE.Mesh.prototype.raycast : noRaycast}
+        // The box takes in the stop button, and the people and goods at the machine: those go first (see pick.ts).
+        userData={MACHINE_PICK}
         onClick={(e: ThreeEvent<MouseEvent>) => {
           e.stopPropagation();
           if (e.delta < 6) select(def.id);
