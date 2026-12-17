@@ -141,6 +141,11 @@ export function followJob(d: Drive, id: string, dt: number, now = performance.no
 /** How fast the pace follows its target, per second: machines start softly; a pause brakes them hard. */
 export const EASE = 2.2;
 export const BRAKE = 10;
+
+/**
+ * Advances the drive from the live state. Returns false when nothing moved. A paused machine keeps its time and its
+ * work where they are: it goes on from there, so nothing jumps back or forward.
+ */
 export function advanceDrive(d: Drive, id: string, dt: number): boolean {
   const worked = followJob(d, id, dt);
   // Without a job there is nothing to work on, so nothing moves.
