@@ -19,4 +19,5 @@ export const PICK_DEPTH = 0.8;
 export const pickRank = (rank: PickRank) => ({ pick: rank });
 
 const rankOf = (h: Pick<Intersection, 'object'>): number | undefined => {
+  const r = h.object.userData['pick'] as unknown;
 };
