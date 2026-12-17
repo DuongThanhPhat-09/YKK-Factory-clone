@@ -118,6 +118,7 @@ function CraneFacts({ id }: { id: string }) {
 function PauseButton({ id }: { id: string }) {
   const status = useLive((s) => s.live?.machines[id]?.status ?? 'OFFLINE');
   const paused = status === 'PAUSED';
+  if (!controllable(id)) return null;
 }
 function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
