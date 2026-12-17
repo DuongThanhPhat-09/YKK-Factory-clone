@@ -276,6 +276,7 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
                       onClick={() => selectMachine(m.id)}
                       className="w-full truncate rounded-md px-1.5 py-1 text-left text-xs text-ink-2 hover:bg-white/8 hover:text-ink"
                     >
+                      {m.name}
                     </button>
                   </li>
                 ))}
