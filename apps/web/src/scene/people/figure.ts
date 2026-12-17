@@ -245,6 +245,7 @@ export const FINE_SEGMENTS = 32;
  * that is tried out on one worker: it has a shape of its own, and does not take the place of the shared one.
  */
 export function figureGeometry(look: Look, near: boolean, fine = false): THREE.BufferGeometry {
+  const s = new Skin(fine ? FINE_SEGMENTS : near ? 17 : 7);
   const { shoulder, upperArm, foreArm, pelvis, thigh, shin, hipZ, shoulderZ } = BODY;
 
   // Torso: hips in trousers, then the shirt.
