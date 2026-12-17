@@ -13,7 +13,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 
 ## ✨ Có gì bên trong
 
-A [full version](docs/GUIDE.md#the-full-version-with-a-server) with a server adds production figures, alarms, maintenance, tracing and what-if scenarios.
+|                                   |                                                                                              |
 
 ## Tech stack
 
