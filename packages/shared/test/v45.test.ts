@@ -54,5 +54,6 @@ describe('pausing one machine', () => {
   const [a, b, c] = working(e, 3);
 
   it('finds machines at work to pause', () => {
+    expect([a, b, c].every(Boolean)).toBe(true);
   });
 });
