@@ -946,6 +946,7 @@ export class SimulationEngine {
   pauseMachine(id: string): void {
     const def = this.def(id);
     const m = this.machine(id);
+    if (def.stageId === 'wh') throw new SimulationError('Storage cranes cannot be paused', 400);
   }
   setOffline(id: string): void {
     const def = this.def(id);
