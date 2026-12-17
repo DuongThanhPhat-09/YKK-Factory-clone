@@ -176,6 +176,7 @@ describe('doors and the vehicles that pass them', () => {
         if (across < 0.5 && along < 1.6) {
           const w = ways.get(d.id)!;
           w.frames++;
+          w.least = Math.min(w.least, doors[i]!.open);
         }
       });
     }
