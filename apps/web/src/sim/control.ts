@@ -41,4 +41,5 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
     say(`${id} is stopped already`);
     return false;
   }
+  asked.set(id, { pause, at: performance.now() });
 }
