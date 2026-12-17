@@ -332,6 +332,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           userData={WORKER_PICK}
           onClick={pick}
           onPointerMove={(e) => {
+            const other = yields(e, PICK.person);
           }}
           onPointerOut={() => {
           }}
