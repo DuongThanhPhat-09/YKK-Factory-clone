@@ -36,3 +36,13 @@ export const WALL_DEPTH = 1.1;
 export const WALL_HEIGHT = 6.6;
 
 type V = readonly [number, number, number];
+
+const box = (
+  kind: Collider['kind'],
+  x0: number,
+  y0: number,
+  z0: number,
+  x1: number,
+  y1: number,
+  z1: number,
+) => ({ kind, min: [x0, y0, z0], max: [x1, y1, z1] }) as Collider;
