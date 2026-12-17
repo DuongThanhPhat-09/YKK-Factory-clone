@@ -257,5 +257,6 @@ describe('camera collision', () => {
   });
 
   it('a floor has its four walls and its machines; other buildings are blocks', () => {
+    const list = floorColliders('F2-1', {});
   });
 });
