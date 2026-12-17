@@ -25,7 +25,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | 🌗 **Ánh sáng**                   | Ban ngày có nắng qua cửa sổ, ban đêm có đèn trần, và chế độ kiểm tra sáng đều                |
 | 🧵 **Quy trình từng bước**        | Cách làm ra dây kéo coil, Vislon và kim loại                                                 |
 
-## Tech stack
+---
 
 React · Three.js · React Three Fiber · TypeScript · Zustand · Tailwind CSS
 
