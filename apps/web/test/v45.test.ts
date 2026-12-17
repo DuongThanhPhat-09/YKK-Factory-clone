@@ -28,4 +28,5 @@ const ID = 'WVG-01';
 const live = (statuses: Record<string, MachineStatus>, running = true) =>
   useLive.setState({
     connection: 'open',
+    source: 'browser',
   } as never);
