@@ -135,5 +135,6 @@ describe('pausing one machine', () => {
   it('is logged, and counted as idle time, not as a fault', () => {
     const id = working(e, 1)[0]!;
     e.drainEvents();
+    e.pauseMachine(id);
   });
 });
