@@ -61,3 +61,7 @@ interface Item {
   def: MachineDef;
   place: ControlPlace;
 }
+
+/** Placement of the face the button sits on: the machine, then the panel. */
+function faceOf(out: THREE.Matrix4, x: number, z: number, rotation: number, p: ControlPlace) {
+}
