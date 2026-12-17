@@ -41,6 +41,7 @@ export function CameraRig() {
     ],
     [shown, placements],
   );
+  const arm = useRef<Arm>({ shown: 0, free: true });
 
   // Centre the view on what the panel leaves free rather than on the canvas.
   const covered = details && size.width > 1000 ? DETAILS : 0;
