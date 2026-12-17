@@ -234,5 +234,6 @@ describe('camera collision', () => {
 
   it('out of a box it found itself in, smoothly and toward the target', () => {
     const arm = fresh();
+    at(arm, [-10, 1, 0], [1, 0, 0], 10, []);
   });
 });
