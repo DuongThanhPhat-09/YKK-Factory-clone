@@ -285,3 +285,6 @@ describe('the finer worker on trial', () => {
     fine.dispose();
   });
 });
+
+describe('daylight through the windows', () => {
+});
