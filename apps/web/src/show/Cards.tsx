@@ -114,6 +114,9 @@ function CraneFacts({ id }: { id: string }) {
   );
 }
 
+/** Pause or resume, the same as the red button on the machine's panel. */
+function PauseButton({ id }: { id: string }) {
+}
 function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
   const part = useUi((s) => s.machinePart);
