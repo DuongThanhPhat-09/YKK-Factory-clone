@@ -169,5 +169,8 @@ describe('picking', () => {
     const hits = [hit(5, PICK.machine), hit(5.4, PICK.control)];
     expect(yields({ intersections: hits, distance: 5 }, PICK.machine)).toBe(true);
     expect(yields({ intersections: hits, distance: 5.4 }, PICK.control)).toBe(false);
+    expect(
+      yields({ intersections: [hit(5, PICK.machine), hit(9, PICK.person)], distance: 5 }, PICK.machine),
+    ).toBe(false);
   });
 });
