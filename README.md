@@ -34,6 +34,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 - **Kéo chuột trái**: xoay góc nhìn
 - **Kéo chuột phải**: di chuyển ngang
 - **Cuộn chuột**: phóng to hoặc thu nhỏ
+- **Nhấp đúp vào máy**: bay lại gần máy đó
 
 ```bash
 npm install
