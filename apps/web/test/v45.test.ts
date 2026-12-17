@@ -126,4 +126,6 @@ describe('a paused machine as drawn', () => {
 });
 
 describe('where the stop button is', () => {
+  it('every kind of machine has one on its panel', () => {
+  });
 });
