@@ -13,6 +13,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 - Per-machine pause and resume. A paused machine holds its job and material while the rest of the factory keeps running.
 - Fourteen fictional workers who inspect machines, carry goods, pack, take breaks and wait for traffic at crossings.
 - Vehicles, doors, lifts, trucks and warehouse cranes that share one clock and never collide.
+- A three-minute guided tour, optional factory sound generated in the browser, and day, night and inspection lighting.
 
 ## ✨ Có gì bên trong
 
