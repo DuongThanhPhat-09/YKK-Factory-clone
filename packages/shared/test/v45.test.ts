@@ -104,5 +104,6 @@ describe('pausing one machine', () => {
     expect(() => e.resumeMachine(id)).toThrow(/not paused/);
     e.pauseMachine(id);
     expect(() => e.pauseMachine(id)).toThrow(/already paused/);
+    e.resumeMachine(id);
   });
 });
