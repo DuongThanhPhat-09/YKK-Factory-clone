@@ -181,5 +181,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   });
 
   useEffect(() => {
+    if (hover === null || !here) return;
   }, [hover, here]);
 }
