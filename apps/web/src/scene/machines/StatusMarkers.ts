@@ -49,6 +49,7 @@ const LENS: Record<MachineStatus, number> = {
   IDLE: 0,
   MAINTENANCE: 1,
   WARNING: 1,
+  PAUSED: 1,
   FAULT: 2,
   OFFLINE: 1,
 };
