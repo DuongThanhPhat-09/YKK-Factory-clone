@@ -38,6 +38,7 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 | Find a department or machine            | List button on the left of the location bar                            |
 | Inspect a machine                       | Select it, then **Input**, **Process** or **Output** in its card       |
 | Pause or resume a machine               | Red button on its control panel, or **Pause** / **Resume** in its card |
+| Select a worker hidden behind a machine | Choose them under **Workers** in the department card                   |
 
 ## 🌟 Những chỗ nên xem
 
