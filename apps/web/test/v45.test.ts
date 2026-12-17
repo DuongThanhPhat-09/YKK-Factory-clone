@@ -29,4 +29,6 @@ const live = (statuses: Record<string, MachineStatus>, running = true) =>
   useLive.setState({
     connection: 'open',
     source: 'browser',
+    live: {
+    } as never,
   } as never);
