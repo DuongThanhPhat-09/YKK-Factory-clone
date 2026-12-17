@@ -23,4 +23,5 @@ import { floorY } from './views';
 
 export interface Collider {
   min: [number, number, number];
+  max: [number, number, number];
 }
