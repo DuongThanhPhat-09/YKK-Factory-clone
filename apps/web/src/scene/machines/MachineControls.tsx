@@ -38,3 +38,6 @@ const housing = inOneDraw(
     .build(),
 )[0]!;
 const ringGeometry = new THREE.RingGeometry(0.051, 0.064, 28);
+const lampGeometry = new THREE.CylinderGeometry(0.014, 0.016, 0.012, 14)
+  .rotateX(Math.PI / 2)
+  .translate(0, 0, 0.006);
