@@ -90,4 +90,6 @@ describe('the stop button', () => {
 
 describe('a paused machine as drawn', () => {
   const set = (status: MachineStatus) => live({ [ID]: status });
+  const run = (d: Drive, seconds: number) => {
+  };
 });
