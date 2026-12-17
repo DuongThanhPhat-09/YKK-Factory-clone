@@ -204,5 +204,6 @@ describe('camera collision', () => {
   });
 
   it('backing away toward a wall stops in front of it, and the wanted distance is kept', () => {
+    const arm = fresh();
   });
 });
