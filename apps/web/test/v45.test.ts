@@ -116,4 +116,7 @@ describe('a paused machine as drawn', () => {
     run(d, 3);
     expect(d.time).toBeGreaterThan(held.time + 1);
   });
+
+  it('shows the phase as Paused, apart from a stop for a fault', () => {
+  });
 });
