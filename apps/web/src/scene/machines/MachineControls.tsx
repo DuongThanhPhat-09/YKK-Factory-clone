@@ -5,3 +5,4 @@ import * as THREE from 'three';
 import { controllable, pausedNow, toggleMachine } from '../../sim/control';
 import { statusOf, useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
+import { useFloorFrame } from '../floors/context';
