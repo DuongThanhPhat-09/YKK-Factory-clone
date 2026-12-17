@@ -15,6 +15,7 @@ import { PICK, pickRank, yields } from '../pick';
 import { BoxOutline, Outline } from './Outline';
 
 const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
+const MACHINE_PICK = pickRank(PICK.machine);
 const unitBox = new THREE.BoxGeometry(1, 1, 1);
 
 /** Asset supplied as a file. Used only for types listed in MODEL_OVERRIDES. */
