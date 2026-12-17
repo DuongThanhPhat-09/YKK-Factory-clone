@@ -367,10 +367,12 @@ const WINDOW_LIGHT = /* glsl */ `
     float shaded = w.z - uLamps.y;
     // in the bay, under its window: the window is two thirds of the bay wide
     float across = abs(fract((w.x - uLamps.x) / uLamps.z) - .5) * uLamps.z;
-    float side = 1. - smoothstep(uLamps.z * .28, uLamps.z * .36, across);
-    float depth = smoothstep(.8, 2.2, from) * (1. - smoothstep(4.5, 7.5, from));
-    float storey = 1. - smoothstep(.3, 1., abs(w.y - uLampsOn.x));
-    return side * depth * storey * uLampsOn.z;
+    float sun = (1. - smoothstep(uLamps.z * .28, uLamps.z * .36, across))
+      * smoothstep(.8, 2.2, from) * (1. - smoothstep(4.5, 7.5, from));
+    float sky = (1. - smoothstep(uLamps.z * .24, uLamps.z * .42, across))
+      * smoothstep(.4, 1.4, shaded) * (1. - smoothstep(2., 5.5, shaded));
+    float spill = exp(-min(from, shaded) * .16);
+    return (sun * vec3(.62, .55, .4) + sky * vec3(.32, .37, .45) + spill * vec3(.12, .125, .13)) * storey * uLampsOn.z;
   }`;
 
 /**
