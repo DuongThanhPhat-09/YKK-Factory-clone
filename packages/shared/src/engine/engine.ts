@@ -650,7 +650,7 @@ export class SimulationEngine {
       if (planned) c.planned += dt;
       if (active) c.operating += dt;
       if (m.status === 'FAULT') c.downtime += dt;
-      if (m.status === 'IDLE') c.idle += dt;
+      if (m.status === 'IDLE' || m.status === 'PAUSED') c.idle += dt;
       c.energy += (m.power * dt) / 60;
     }
   }
