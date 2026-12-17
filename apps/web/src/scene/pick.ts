@@ -11,3 +11,6 @@ import type { Intersection } from '@react-three/fiber';
  */
 export const PICK = { machine: 0, door: 1, goods: 2, person: 3, control: 4 } as const;
 export type PickRank = (typeof PICK)[keyof typeof PICK];
+
+/** How far behind the first hit a more specific target still counts as being at the same place, in metres. */
+export const PICK_DEPTH = 0.8;
