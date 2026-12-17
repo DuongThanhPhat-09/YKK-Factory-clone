@@ -34,3 +34,5 @@ export const MARGIN = 0.35;
 export const WALL_DEPTH = 1.1;
 /** Height of the inner walls of a floor (see building/Shell). */
 export const WALL_HEIGHT = 6.6;
+
+type V = readonly [number, number, number];
