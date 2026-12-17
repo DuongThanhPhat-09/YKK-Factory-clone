@@ -194,5 +194,6 @@ describe('camera collision', () => {
   it('finds where a ray runs through a box', () => {
     expect(span([-10, 1, 0], [1, 0, 0], wall)).toEqual([9, 11]);
     expect(span([-10, 1, 0], [1, 0, 0], wall, 0.5)).toEqual([8.5, 11.5]);
+    expect(span([-10, 1, 0], [-1, 0, 0], wall)).toBeNull();
   });
 });
