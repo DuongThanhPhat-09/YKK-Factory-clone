@@ -29,7 +29,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 
 ## 🖱️ Cách sử dụng
 
-## Run locally
+**Di chuyển camera**
 
 Needs Node.js 20.19 or newer.
 
