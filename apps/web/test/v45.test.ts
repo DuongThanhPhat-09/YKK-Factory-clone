@@ -98,5 +98,6 @@ describe('a paused machine as drawn', () => {
 
   it('stops quickly, keeps its phase, and starts again from it without a jump', () => {
     set('RUNNING');
+    const d = { ...driveOf(ID) };
   });
 });
