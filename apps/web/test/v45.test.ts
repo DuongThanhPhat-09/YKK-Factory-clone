@@ -84,5 +84,6 @@ describe('the stop button', () => {
     expect(useNotice.getState().text).toBe('DYE-01 is stopped already');
     const crane = MACHINES.find((m) => m.stageId === 'wh')!;
     expect(setMachinePaused(crane.id, true)).toBe(false);
+    expect(sent).toHaveLength(0);
   });
 });
