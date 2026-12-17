@@ -13,3 +13,4 @@ import {
 } from '../src/scene/camera/collision';
 import { advanceDrive, BRAKE, type Drive, driveOf, EASE, PACE } from '../src/scene/machines/drive';
 import { controlOf, machineModel, type ModelType, variantOf } from '../src/scene/machines/index';
+import { PHASE_LABEL, phaseAt } from '../src/scene/machines/phases';
