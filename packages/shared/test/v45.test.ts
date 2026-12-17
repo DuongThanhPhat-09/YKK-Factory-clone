@@ -9,3 +9,4 @@ import {
   STATUS_COLORS,
 } from '../src';
 import { SimulationEngine } from '../src/engine/engine';
+import { CALM_TICK_MIN } from '../src/engine/state';
