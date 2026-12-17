@@ -12,3 +12,7 @@ import { SimulationEngine } from '../src/engine/engine';
 import { CALM_TICK_MIN } from '../src/engine/state';
 
 const control = { running: true, speed: 1 };
+
+/** Machines making something right now, apart from storage cranes, one per stage. */
+function working(e: SimulationEngine, n: number): string[] {
+}
