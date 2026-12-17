@@ -121,5 +121,6 @@ describe('a paused machine as drawn', () => {
     expect(phaseAt([], 0.4, 'PAUSED', true)).toBe('PAUSED');
     expect(phaseAt([], 0.4, 'PAUSED', false)).toBe('PAUSED');
     expect(phaseAt([], 0.4, 'FAULT', true)).toBe('STOPPED');
+    expect(PHASE_LABEL.PAUSED).toBe('Paused');
   });
 });
