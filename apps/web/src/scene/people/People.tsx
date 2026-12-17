@@ -21,6 +21,7 @@ import { useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { withLod } from '../kit';
+import { Label } from '../Label';
 import { FloorContext, useFloorQuality } from '../floors/context';
 import { LOD } from '../floors/keeper';
 import { MATERIALS } from '../materials/surfaces';
