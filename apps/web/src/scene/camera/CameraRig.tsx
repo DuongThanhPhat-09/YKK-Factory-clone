@@ -67,6 +67,7 @@ export function CameraRig() {
     lastEnd.current = c.getSpherical(sphere, true).radius;
     dir.copy(camera.position).sub(aim).divideScalar(want);
     const d = follow(a, aim.toArray(at), dir.toArray(along), want, colliders, Math.min(rawDt, 0.1));
+    if (Math.abs(d - want) > 1e-4) camera.position.copy(aim).addScaledVector(dir, d);
   }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
