@@ -131,6 +131,7 @@ describe('where the stop button is', () => {
     for (const m of MACHINES) {
       if (m.stageId === 'wh') continue;
       const key = `${m.type}:${variantOf(m)}`;
+      if (seen.has(key)) continue;
     }
   });
 });
