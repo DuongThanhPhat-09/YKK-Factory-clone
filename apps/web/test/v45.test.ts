@@ -87,3 +87,6 @@ describe('the stop button', () => {
     expect(sent).toHaveLength(0);
   });
 });
+
+describe('a paused machine as drawn', () => {
+});
