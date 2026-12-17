@@ -184,6 +184,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     if (hover === null || !here) return;
     document.body.style.cursor = 'pointer';
     return () => {
+      document.body.style.cursor = '';
     };
   }, [hover, here]);
 }
