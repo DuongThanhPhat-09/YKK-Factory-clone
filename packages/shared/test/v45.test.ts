@@ -52,4 +52,7 @@ describe('pausing one machine', () => {
   const e = SimulationEngine.create(undefined, true);
   e.runFor(40);
   const [a, b, c] = working(e, 3);
+
+  it('finds machines at work to pause', () => {
+  });
 });
