@@ -39,3 +39,13 @@ export function picked<T extends Pick<Intersection, 'object' | 'distance'>>(hits
   }
   return best;
 }
+
+/**
+ * Whether the handler of an object of this rank, hit at `distance`, should leave the event to a more specific target
+ * just behind it. It then returns without stopping the event, which goes on to that target.
+ */
+export function yields(
+  e: { intersections: readonly Pick<Intersection, 'object' | 'distance'>[]; distance: number },
+  rank: PickRank,
+): boolean {
+}
