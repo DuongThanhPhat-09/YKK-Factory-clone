@@ -62,6 +62,7 @@ const ringMaterial = new THREE.MeshBasicMaterial({
  * machine. A point down, as a pin on a map.
  */
 const MARKER_Y = 2.25;
+const markerGeometry = new THREE.ConeGeometry(0.16, 0.34, 4).rotateX(Math.PI);
 
 const AT_REST = newFigure();
 packingAtRest(AT_REST);
