@@ -33,6 +33,7 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 
 | Task                                    | How                                                                    |
 | --------------------------------------- | ---------------------------------------------------------------------- |
+| Enter a building                        | Select it, then click **Enter**                                        |
 
 ## 🌟 Những chỗ nên xem
 
