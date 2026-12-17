@@ -25,3 +25,7 @@ export const PRESS_DEPTH = 0.022;
 const PRESS_RATE = 14;
 /** Radius of the area that takes a click, much larger than the button itself. */
 export const HIT_RADIUS = 0.16;
+
+const head = inOneDraw(
+  new Builder().cyl('plastic', '#cf2a20', 0.05, 0.032, [0, 0, 0.016], 'z', 22).build(),
+)[0]!;
