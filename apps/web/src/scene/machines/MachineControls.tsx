@@ -132,4 +132,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       x.instanceMatrix.needsUpdate = true;
     meshes.hits.computeBoundingSphere();
   }, [items, meshes, placements]);
+
+  const hovered = useRef<number | null>(null);
 }
