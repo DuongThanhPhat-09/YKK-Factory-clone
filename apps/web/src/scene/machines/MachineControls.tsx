@@ -58,4 +58,5 @@ const local = new THREE.Matrix4();
 const c = new THREE.Color();
 
 interface Item {
+  def: MachineDef;
 }
