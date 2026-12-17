@@ -63,5 +63,6 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
   ];
   for (const m of MACHINES) {
     if (m.floorId !== floorId) continue;
+    const r = footprintRect(placements[m.id] ?? { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation });
   }
 }
