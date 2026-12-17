@@ -14,6 +14,7 @@ export type CyclePhase =
   | 'QUALITY_CHECK'
   | 'MATERIAL_UNLOADING'
   | 'CYCLE_COMPLETE'
+  | 'PAUSED'
   | 'STOPPED';
 
 /** The phase that begins at share `from` of the cycle and lasts until the next one. */
