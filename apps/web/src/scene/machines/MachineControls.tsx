@@ -65,4 +65,5 @@ interface Item {
 /** Placement of the face the button sits on: the machine, then the panel. */
 function faceOf(out: THREE.Matrix4, x: number, z: number, rotation: number, p: ControlPlace) {
   out.makeRotationY((-rotation * Math.PI) / 180).setPosition(x, 0, z);
+  local.makeRotationY(p.facing).setPosition(...p.at);
 }
