@@ -95,4 +95,7 @@ describe('a paused machine as drawn', () => {
     for (let i = 0; i < seconds * 60; i++) advanceDrive(d, ID, 1 / 60);
     return d.time - before;
   };
+
+  it('stops quickly, keeps its phase, and starts again from it without a jump', () => {
+  });
 });
