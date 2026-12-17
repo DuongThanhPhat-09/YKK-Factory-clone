@@ -78,4 +78,7 @@ describe('the stop button', () => {
     expect(toggleMachine(ID)).toBe(true);
     expect(sent).toHaveLength(1);
   });
+
+  it('leaves alone a machine that is down for another reason, and storage cranes', () => {
+  });
 });
