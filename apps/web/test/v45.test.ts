@@ -134,6 +134,7 @@ describe('where the stop button is', () => {
       if (seen.has(key)) continue;
       seen.add(key);
       const model = machineModel(m.type as ModelType, variantOf(m));
+      const c = controlOf(model);
     }
   });
 });
