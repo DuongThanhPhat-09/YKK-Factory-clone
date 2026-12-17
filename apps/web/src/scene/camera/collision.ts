@@ -115,4 +115,6 @@ export interface Arm {
   shown: number;
   /** Whether it was where the controls wanted it, so that it follows them without delay. */
   free: boolean;
+  /** Target and direction in the last frame. */
+  target?: [number, number, number];
 }
