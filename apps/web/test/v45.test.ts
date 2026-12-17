@@ -23,3 +23,5 @@ import { useNotice } from '../src/store/notice';
 
 const sent = vi.hoisted(() => [] as unknown[]);
 vi.mock('../src/sim/link', () => ({ order: (o: unknown) => sent.push(o) }));
+
+const ID = 'WVG-01';
