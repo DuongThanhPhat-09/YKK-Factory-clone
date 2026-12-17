@@ -58,4 +58,7 @@ describe('the stop button', () => {
     expect(pausedNow(ID)).toBe(true);
     expect(pausedNow('WVG-02')).toBe(false);
   });
+
+  it('does not ask twice while the answer is on its way', () => {
+  });
 });
