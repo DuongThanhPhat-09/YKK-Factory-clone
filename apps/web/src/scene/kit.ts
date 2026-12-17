@@ -37,6 +37,9 @@ export interface Control {
   facing: number;
 }
 let controls: Control[] | null = null;
+/** Builds with `f`, and returns with it the stop buttons of the control panels it built, in the order they were built. */
+export function withControls<T>(f: () => T): [T, Control[]] {
+}
 /** Points on an arc in the plane perpendicular to x, as [x, y, z]. Angles in radians from +z toward +y. */
 export const arcX = (x: number, cy: number, cz: number, r: number, a0: number, a1: number, n = 6): V3[] =>
   range(n + 1).map((i) => {
