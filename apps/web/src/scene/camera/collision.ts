@@ -113,4 +113,6 @@ export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null
 export interface Arm {
   /** Distance from the target in the last frame. */
   shown: number;
+  /** Whether it was where the controls wanted it, so that it follows them without delay. */
+  free: boolean;
 }
