@@ -74,6 +74,7 @@ export class Runner {
       case 'sleep':
       case 'wake':
         this.asleep = o.action === 'sleep';
+      case 'machine':
     }
   }
 }
