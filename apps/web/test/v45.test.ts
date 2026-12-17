@@ -266,3 +266,6 @@ describe('camera collision', () => {
     expect(buildingColliders('F2').length).toBe(buildingColliders(null).length - 1);
   });
 });
+
+describe('the finer worker on trial', () => {
+});
