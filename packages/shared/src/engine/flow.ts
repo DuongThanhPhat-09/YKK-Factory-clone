@@ -1,6 +1,7 @@
 import {
   BATCH_QTY,
   type BatchStatus,
+  isHalted,
   bufferById,
   bufferMaterial,
   bufferProduct,
