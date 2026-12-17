@@ -71,6 +71,13 @@ export interface ControlPlace extends Control {
   /** Drawn as a box on a post, standing on the floor, rather than on a panel of the machine. */
   box: boolean;
 }
+
+/**
+ * Where the stop button of a model is. Without a panel of its own, a box on a post stands at the front right corner of
+ * the machine, on the operator's side (+z), within its footprint so that it is in nobody's way.
+ */
+export function controlOf(model: MachineModel): ControlPlace {
+}
 /**
  * Optional GLB/GLTF replacements, e.g. { loom: '/models/loom.glb' }. Put the file in apps/web/public/models.
  * A listed type is loaded instead of its procedural model; node animations inside the file are not driven.
