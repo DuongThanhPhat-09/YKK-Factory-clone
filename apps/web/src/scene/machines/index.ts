@@ -77,6 +77,7 @@ export interface ControlPlace extends Control {
  * the machine, on the operator's side (+z), within its footprint so that it is in nobody's way.
  */
 export function controlOf(model: MachineModel): ControlPlace {
+  if (model.control) return { ...model.control, box: false };
 }
 /**
  * Optional GLB/GLTF replacements, e.g. { loom: '/models/loom.glb' }. Put the file in apps/web/public/models.
