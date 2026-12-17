@@ -61,5 +61,6 @@ describe('the stop button', () => {
 
   it('does not ask twice while the answer is on its way', () => {
     setMachinePaused(ID, true);
+    expect(setMachinePaused(ID, true)).toBe(false);
   });
 });
