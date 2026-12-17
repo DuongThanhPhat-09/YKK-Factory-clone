@@ -241,7 +241,7 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
   const b = buildingById.get(building)!;
   const d = departmentId ? departmentById.get(departmentId)! : null;
   const entered = useUi((s) => s.entered);
-  const { enter, overview, setFloor, selectMachine, setModule } = useUi.getState();
+  const { enter, overview, setFloor, selectMachine, selectPerson, setModule } = useUi.getState();
   const store = useLive((s) => (d ? s.live?.warehouses.find((w) => w.id === d.id) : undefined));
   const machines = MACHINES.filter((m) => (d ? m.departmentId === d.id : m.buildingId === b.id));
   return (
