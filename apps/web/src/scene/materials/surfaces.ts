@@ -351,9 +351,11 @@ export const MATERIALS: Record<Surface, THREE.Material> = {
 };
 
 /**
- * Sunlight that falls in through the windows of the sunny long wall onto the floor below them, as soft patches slanting
- * away from the wall. The windows are in the middle of each bay, as are the lamps (see Shell), so the lamp grid says
- * where they are. 0 to 1.
+ * Daylight that falls in through the windows onto the floor, as a share of light added. Through the sunny long wall it
+ * comes as warm patches slanting away from the wall; through the shaded one opposite, the one in sight from the usual
+ * views, as cooler, softer glows of sky light that fade sooner; and both walls lift the floor a little near them, so the
+ * middle of a deep floor is the dimmest part, as it is by day. The windows are in the middle of each bay, as are the
+ * lamps (see Shell), so the lamp grid says where they are. No lamp and no texture: a few lines in the floor's shader.
  */
 const WINDOW_LIGHT = /* glsl */ `
   float windowLight(vec3 w){
