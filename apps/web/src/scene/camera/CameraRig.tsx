@@ -8,6 +8,7 @@ import { useStage } from '../../store/stage';
 import { useTour } from '../../store/tour';
 import { useUi } from '../../store/ui';
 import { type Arm, buildingColliders, follow, floorColliders } from './collision';
+import { Director, move } from './Director';
 import { floorY, nearFor } from './views';
 
 /** Width covered by the details of what is selected, in CSS pixels. */
