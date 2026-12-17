@@ -340,6 +340,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
             }
           }}
           onPointerOut={() => {
+            setHovered(false);
           }}
           onPointerOut={() => (document.body.style.cursor = '')}
         />
