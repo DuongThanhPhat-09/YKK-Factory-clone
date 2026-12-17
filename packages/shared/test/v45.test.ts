@@ -92,5 +92,6 @@ describe('pausing one machine', () => {
     e.pauseMachine(c!);
     e.runFor(5);
     e.resumeMachine(b!);
+    e.runFor(5);
   });
 });
