@@ -219,6 +219,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
         onClick={(e: ThreeEvent<MouseEvent>) => {
           e.stopPropagation();
           const i = which(e);
+          if (i !== null && e.delta < 6) toggleMachine(items[i]!.def.id);
         }}
         onDoubleClick={(e: ThreeEvent<MouseEvent>) => e.stopPropagation()}
       />
