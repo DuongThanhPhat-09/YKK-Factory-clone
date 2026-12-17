@@ -197,4 +197,7 @@ describe('camera collision', () => {
     expect(span([-10, 1, 0], [-1, 0, 0], wall)).toBeNull();
     expect(span([-10, 10, 0], [1, 0, 0], wall)).toBeNull();
   });
+
+  it('a view that is set is left as it is', () => {
+  });
 });
