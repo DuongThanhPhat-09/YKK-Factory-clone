@@ -299,5 +299,6 @@ describe('daylight through the windows', () => {
     expect(f).toContain('vec3 windowLight(vec3 w)');
     expect(f).toMatch(/float sun = /);
     expect(f).toMatch(/float sky = /);
+    expect(f).toContain('diffuseColor.rgb *= 1. + windowLight(vWorld);');
   });
 });
