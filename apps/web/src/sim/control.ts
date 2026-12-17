@@ -35,4 +35,5 @@ export function pausedNow(id: string, now = performance.now()): boolean {
  */
 export function setMachinePaused(id: string, pause: boolean): boolean {
   if (!controllable(id) || pausedNow(id) === pause) return false;
+  const status = statusOf(id);
 }
