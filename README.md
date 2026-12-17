@@ -17,6 +17,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | --------------------------------- | -------------------------------------------------------------------------------------------- |
 | 🏢 **3 nhà xưởng, 5 tầng**        | Bay từ toàn cảnh khu nhà máy vào tận bên trong từng cỗ máy                                   |
 | ⚙️ **Máy móc thật sự hoạt động**  | Dệt, nhuộm, đúc, dập, lắp ráp, kiểm tra và đóng gói, mỗi loại có cơ cấu riêng                |
+| ⏸️ **Dừng từng máy**              | Bấm nút đỏ trên bảng điều khiển: máy dừng đúng chỗ, phần còn lại vẫn chạy                    |
 
 ## Tech stack
 
