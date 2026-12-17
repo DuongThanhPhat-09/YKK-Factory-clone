@@ -56,5 +56,6 @@ describe('the stop button', () => {
     expect(useNotice.getState().text).toBe(`Machine paused · ${ID}`);
     // The button shows the pause at once, before the simulation answers.
     expect(pausedNow(ID)).toBe(true);
+    expect(pausedNow('WVG-02')).toBe(false);
   });
 });
