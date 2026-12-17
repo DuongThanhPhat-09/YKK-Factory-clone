@@ -100,5 +100,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     const hits = new THREE.InstancedMesh(hitGeometry, hitMaterial, Math.max(1, n));
     hits.count = n;
     hits.userData['controls'] = items.map((i) => i.def.id);
+    hits.userData['pick'] = PICK.control;
   }, [items, n, boxes]);
 }
