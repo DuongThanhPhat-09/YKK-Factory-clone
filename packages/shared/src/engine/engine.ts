@@ -471,7 +471,7 @@ export class SimulationEngine {
     const candidates = this.warehouseCandidates(w, rt);
     rt.queue = candidates.length;
     m.load = 0;
-    if (m.status === 'FAULT' || m.status === 'MAINTENANCE' || m.status === 'OFFLINE') return;
+    if (isHalted(m.status)) return;
 
     let slow = m.status === 'WARNING' ? 1.4 : 1;
     for (const mod of s.mods) if (mod.kind === 'crane' && mod.warehouseId === w.id) slow *= mod.factor;
