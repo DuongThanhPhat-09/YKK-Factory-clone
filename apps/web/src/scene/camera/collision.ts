@@ -92,4 +92,6 @@ export const inside = (p: V, c: Collider, grow = 0) =>
 export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null {
   let t0 = -Infinity;
   let t1 = Infinity;
+  for (let i = 0; i < 3; i++) {
+  }
 }
