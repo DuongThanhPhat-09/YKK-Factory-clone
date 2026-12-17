@@ -83,6 +83,16 @@ function Marker() {
     m.scale.setScalar(Math.max(1, camera.position.distanceTo(markerAt) / 10));
     m.position.y = MARKER_Y + (m.scale.y - 1) * 0.17;
   });
+  return (
+    <mesh
+      ref={ref}
+      geometry={markerGeometry}
+      material={markerMaterial}
+      position={[0, MARKER_Y, 0]}
+      renderOrder={20}
+      raycast={() => null}
+    />
+  );
 }
 
 const AT_REST = newFigure();
