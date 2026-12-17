@@ -77,5 +77,6 @@ describe('pausing one machine', () => {
 
   it('goes on from where it stopped once resumed', () => {
     const { progress: held, batch } = job(e, a!);
+    e.resumeMachine(a!);
   });
 });
