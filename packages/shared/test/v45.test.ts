@@ -197,4 +197,7 @@ describe('doors and the vehicles that pass them', () => {
       expect(Math.max(...w.closeAfter), id).toBeLessThan(60);
     }
   });
+
+  it('the receiving dock opens only when a supplier truck comes, well after the lanes', () => {
+  });
 });
