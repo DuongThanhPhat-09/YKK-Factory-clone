@@ -14,3 +14,6 @@ export type PickRank = (typeof PICK)[keyof typeof PICK];
 
 /** How far behind the first hit a more specific target still counts as being at the same place, in metres. */
 export const PICK_DEPTH = 0.8;
+
+/** Marks an object as a target of the given rank. */
+export const pickRank = (rank: PickRank) => ({ pick: rank });
