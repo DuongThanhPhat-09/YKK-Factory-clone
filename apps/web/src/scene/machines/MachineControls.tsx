@@ -52,3 +52,5 @@ const RING = {
   pausedHover: new THREE.Color(STATUS_COLORS.PAUSED).multiplyScalar(2.2),
 };
 const LAMP_AT = new THREE.Vector3(-0.085, 0, 0);
+
+const m = new THREE.Matrix4();
