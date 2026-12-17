@@ -174,6 +174,8 @@ export function follow(
   const goal = Math.max(Math.min(want, cap, out), Math.min(floor, cap));
   let next: number;
   if (goal >= arm.shown) {
+    // Back to where it is wanted: without delay if it was there, else smoothly. Up to a box behind it, at once.
+    next = arm.free || goal === floor ? goal : arm.shown + (goal - arm.shown) * Math.min(1, dt * OUT_RATE);
   } else {
   }
 }
