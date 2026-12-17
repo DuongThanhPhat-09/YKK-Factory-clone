@@ -51,4 +51,5 @@ export function yields(
   const best = picked(e.intersections);
   if (!best) return false;
   const r = rankOf(best)!;
+  return r > rank && best.distance > e.distance - 1e-6;
 }
