@@ -162,6 +162,10 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       if (look !== s.shown[i]) {
         s.shown[i] = look;
         const over = hovered.current === i;
+        meshes.rings.setColorAt(
+          i,
+          paused ? (over ? RING.pausedHover : RING.paused) : over ? RING.hover : RING.off,
+        );
       }
     }
   });
