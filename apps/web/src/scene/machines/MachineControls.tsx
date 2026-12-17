@@ -95,5 +95,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     };
     const heads = make(head.geometry, MATERIALS[head.surface], n);
     const rings = make(ringGeometry, lightMaterial, n);
+    const lamps = make(lampGeometry, lightMaterial, n);
   }, [items, n, boxes]);
 }
