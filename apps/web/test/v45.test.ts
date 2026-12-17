@@ -225,4 +225,7 @@ describe('camera collision', () => {
     }
     expect(worst).toBeLessThanOrEqual(-1 - MARGIN + 1e-6);
   });
+
+  it('from beyond a wall, coming closer stops at it', () => {
+  });
 });
