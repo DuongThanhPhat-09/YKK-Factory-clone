@@ -71,4 +71,11 @@ function faceOf(out: THREE.Matrix4, x: number, z: number, rotation: number, p: C
 
 /** The stop buttons of the machines of one floor: five draw calls for all of them. */
 export function MachineControls({ floorId, machines }: { floorId: string; machines: MachineDef[] }) {
+  const items = useMemo(
+    (): Item[] =>
+      machines
+        .filter((d) => d.type !== 'asrs' && controllable(d.id))
+        .map((def) => ({ def, place: controlOf(machineModel(def.type as ModelType, variantOf(def))) })),
+    [machines],
+  );
 }
