@@ -43,6 +43,7 @@ export function withControls<T>(f: () => T): [T, Control[]] {
   const found: Control[] = [];
   controls = found;
   try {
+    return [f(), found];
   } finally {
   }
 }
