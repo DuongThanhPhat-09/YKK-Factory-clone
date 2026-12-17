@@ -158,4 +158,5 @@ export function follow(
   arm.dir = [dir[0], dir[1], dir[2]];
   const tol = 0.05;
   let cap = Infinity;
+  let floor = 0;
 }
