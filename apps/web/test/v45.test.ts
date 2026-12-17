@@ -176,4 +176,5 @@ describe('picking', () => {
 });
 
 describe('camera collision', () => {
+  const wall: Collider = { kind: 'wall', min: [-1, 0, -20], max: [1, 6, 20] };
 });
