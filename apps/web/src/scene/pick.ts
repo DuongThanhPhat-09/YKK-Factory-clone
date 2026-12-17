@@ -48,4 +48,5 @@ export function yields(
   e: { intersections: readonly Pick<Intersection, 'object' | 'distance'>[]; distance: number },
   rank: PickRank,
 ): boolean {
+  const best = picked(e.intersections);
 }
