@@ -27,3 +27,6 @@ export interface Collider {
   /** The walls of the open floor with the columns along them, a machine or rack on it, or a closed building. */
   kind: 'wall' | 'machine' | 'building';
 }
+
+/** Room kept between the camera and a surface, in metres. More than the nearest the near plane comes. */
+export const MARGIN = 0.35;
