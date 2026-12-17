@@ -152,6 +152,10 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       if (p !== want || !s.shown[i]) {
         p = Math.abs(want - p) < 0.01 ? want : p + (want - p) * Math.min(1, dt * PRESS_RATE);
         s.press[i] = p;
+        meshes.heads.setMatrixAt(
+          i,
+          m.copy(s.faces[i]!).multiply(local.makeTranslation(0, 0, 0.04 - p * PRESS_DEPTH)),
+        );
       }
     }
   });
