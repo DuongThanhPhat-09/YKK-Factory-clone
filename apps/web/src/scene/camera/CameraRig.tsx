@@ -36,6 +36,7 @@ export function CameraRig() {
   // What the camera keeps out of: the walls, machines and racks of the open floor, and the other buildings.
   const colliders = useMemo(
     () => [
+      ...(shown ? floorColliders(shown, placements) : []),
     ],
     [shown, placements],
   );
