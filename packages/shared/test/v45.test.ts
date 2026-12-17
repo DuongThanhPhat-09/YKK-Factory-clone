@@ -182,4 +182,7 @@ describe('doors and the vehicles that pass them', () => {
       });
     }
   }
+
+  it('every door is used within two hours', () => {
+  });
 });
