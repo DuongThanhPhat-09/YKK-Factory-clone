@@ -78,3 +78,12 @@ export function buildingColliders(open: BuildingId | null): Collider[] {
     return box('building', cx - b.width / 2, 0, cz - b.depth / 2, cx + b.width / 2, h, cz + b.depth / 2);
   });
 }
+
+/** Whether `p` lies inside `c`, grown by `grow` on every side. */
+export const inside = (p: V, c: Collider, grow = 0) =>
+  p[0] > c.min[0] - grow &&
+  p[0] < c.max[0] + grow &&
+  p[1] > c.min[1] - grow &&
+  p[1] < c.max[1] + grow &&
+  p[2] > c.min[2] - grow &&
+  p[2] < c.max[2] + grow;
