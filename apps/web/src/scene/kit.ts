@@ -48,6 +48,7 @@ export function withControls<T>(f: () => T): [T, Control[]] {
     controls = before;
   }
 }
+
 /** Points on an arc in the plane perpendicular to x, as [x, y, z]. Angles in radians from +z toward +y. */
 export const arcX = (x: number, cy: number, cz: number, r: number, a0: number, a1: number, n = 6): V3[] =>
   range(n + 1).map((i) => {
