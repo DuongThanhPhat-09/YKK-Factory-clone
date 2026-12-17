@@ -48,6 +48,7 @@ export function CameraRig() {
   const lastEnd = useRef(0);
   useFrame((_, rawDt) => {
     const c = ref.current;
+    if (!c) return;
   }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
