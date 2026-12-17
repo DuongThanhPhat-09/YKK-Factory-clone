@@ -32,6 +32,7 @@ Then open http://127.0.0.1:5173.
 The camera uses standard orbit controls: drag with the left mouse button to rotate, drag with the right button to pan, and scroll to zoom. Double-click a machine to move in close, and press Esc to close whatever is open.
 
 | Task                                    | How                                                                    |
+| --------------------------------------- | ---------------------------------------------------------------------- |
 
 ## 🌟 Những chỗ nên xem
 
