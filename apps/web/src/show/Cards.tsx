@@ -161,6 +161,11 @@ function MachineCard({ id }: { id: string }) {
       actions={
         <>
           <PauseButton id={id} />
+          {!close && (
+            <Button className="flex-1" onClick={() => focusMachine(id)}>
+              <ZoomIn size={14} aria-hidden /> Close-up
+            </Button>
+          )}
         </>
       }
     />
