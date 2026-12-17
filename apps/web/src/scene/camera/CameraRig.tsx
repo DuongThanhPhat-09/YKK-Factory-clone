@@ -1,7 +1,7 @@
 import { CameraControls } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { buildingById, type BuildingId } from '@twin/shared';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useStage } from '../../store/stage';
 import { useTour } from '../../store/tour';
