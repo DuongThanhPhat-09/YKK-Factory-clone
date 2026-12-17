@@ -31,5 +31,6 @@ export function picked<T extends Pick<Intersection, 'object' | 'distance'>>(hits
   if (!first) return null;
   for (const h of hits) {
     if (h.distance > first.distance + PICK_DEPTH) break;
+    const r = rankOf(h);
   }
 }
