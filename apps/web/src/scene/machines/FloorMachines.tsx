@@ -19,6 +19,7 @@ import { useRelease } from '../useRelease';
 import { asrsBeacon, Warehouse3D } from '../warehouse/Warehouse3D';
 import { machineModel, MODEL_OVERRIDES, type ModelType, variantOf } from './index';
 import { MachineBatch } from './MachineBatch';
+import { MachineControls } from './MachineControls';
 import { drawnFar, firstFar } from './lod';
 import { MachineFrame } from './MachineFrame';
 import { type Marked, StatusMarkers } from './StatusMarkers';
