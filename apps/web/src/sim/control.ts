@@ -6,3 +6,7 @@ import { order } from './link';
 
 /** Statuses from which an operator can pause a machine. Faults, maintenance and offline machines are already stopped. */
 export const PAUSABLE: ReadonlySet<MachineStatus> = new Set<MachineStatus>(['RUNNING', 'IDLE', 'WARNING']);
+
+/** Machines with a stop button: all but the storage cranes. */
+export const controllable = (id: string): boolean => {
+};
