@@ -336,6 +336,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
             if (!other) e.stopPropagation();
             if (other === hovered) {
               setHovered(!other);
+              document.body.style.cursor = other ? '' : 'pointer';
             }
           }}
           onPointerOut={() => {
