@@ -129,5 +129,6 @@ describe('pausing one machine', () => {
     const id = working(e, 1)[0]!;
     e.pauseMachine(id);
     e.recoverMachine(id);
+    expect(e.live(control, 0).machines[id]!.status).toBe('RUNNING');
   });
 });
