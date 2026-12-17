@@ -163,7 +163,8 @@ export async function buildApp(
         body: {
           type: 'object',
           required: ['action'],
-          properties: { action: { type: 'string', enum: ['fail', 'warn', 'recover', 'offline'] } },
+          properties: {
+          },
         },
       },
     },
