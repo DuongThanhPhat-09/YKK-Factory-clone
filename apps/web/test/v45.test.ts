@@ -168,5 +168,6 @@ describe('picking', () => {
   it('a handler leaves the event to a more specific target close behind', () => {
     const hits = [hit(5, PICK.machine), hit(5.4, PICK.control)];
     expect(yields({ intersections: hits, distance: 5 }, PICK.machine)).toBe(true);
+    expect(yields({ intersections: hits, distance: 5.4 }, PICK.control)).toBe(false);
   });
 });
