@@ -52,6 +52,7 @@ export function CameraRig() {
     c.getTarget(aim);
     const want = camera.position.distanceTo(aim);
     const end = c.getSpherical(sphere, true).radius;
+    const a = arm.current;
   }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
