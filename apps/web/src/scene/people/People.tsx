@@ -140,6 +140,7 @@ export const people = new Map<
 const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   const floor = useContext(FloorContext);
   const selected = useUi((s) => s.personId === def.id);
+  const [hovered, setHovered] = useState(false);
   const root = useRef<THREE.Group>(null);
   const box = useRef<THREE.Group>(null);
   const figure = useRef<Figure>(null);
