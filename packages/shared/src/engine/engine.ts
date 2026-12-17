@@ -36,6 +36,7 @@ import {
   doorById,
   type DoorFault,
   type DoorLive,
+  isHalted,
 } from '../index';
 import { hashString, nextRandom } from './rng';
 import {
