@@ -20,4 +20,5 @@ export const pickRank = (rank: PickRank) => ({ pick: rank });
 
 const rankOf = (h: Pick<Intersection, 'object'>): number | undefined => {
   const r = h.object.userData['pick'] as unknown;
+  return typeof r === 'number' ? r : undefined;
 };
