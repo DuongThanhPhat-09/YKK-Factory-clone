@@ -29,3 +29,11 @@ export const HIT_RADIUS = 0.16;
 const head = inOneDraw(
   new Builder().cyl('plastic', '#cf2a20', 0.05, 0.032, [0, 0, 0.016], 'z', 22).build(),
 )[0]!;
+/** A box and post for a model without a panel of its own. */
+const housing = inOneDraw(
+  new Builder()
+    .box('dark', '#2d343d', [0.24, 0.3, 0.1], [0, 0, -0.05])
+    .box('paint', '#e3b21f', [0.12, 0.12, 0.01], [0, 0, 0.003])
+    .box('metal', '#9aa5b1', [0.05, 1, 0.05], [0, -0.65, -0.06])
+    .build(),
+)[0]!;
