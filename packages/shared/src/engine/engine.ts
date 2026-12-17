@@ -932,6 +932,7 @@ export class SimulationEngine {
   recoverMachine(id: string): void {
     const def = this.def(id);
     const st = this.machine(id).status;
+    if (st === 'PAUSED') return this.resumeMachine(id);
     if (st === 'RUNNING' || st === 'IDLE') throw new SimulationError('Machine does not need recovery', 409);
     this.restore(def);
   }
