@@ -233,6 +233,7 @@ describe('changing the quality', () => {
       compile: () =>
         void seen.push({ map: gl.shadowMap.enabled, tone: gl.toneMapping, target, sun: sun.castShadow }),
       info: { programs: [] },
+      properties: { get: (m: object) => props.get(m) ?? props.set(m, { __version: 0 }).get(m)! },
     };
     const s: Stagehand = {
       gl: gl as unknown as THREE.WebGLRenderer,
