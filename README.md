@@ -20,17 +20,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 
 Requires Node.js 20.19 or newer.
 
----
-
-## 🖱️ Cách sử dụng
-
-**Di chuyển camera**
-
-- **Kéo chuột trái**: xoay góc nhìn
-- **Kéo chuột phải**: di chuyển ngang
-- **Cuộn chuột**: phóng to hoặc thu nhỏ
-- **Nhấp đúp vào máy**: bay lại gần máy đó
-- **Esc**: đóng những gì đang mở
+```bash
 
 **Thao tác thường dùng**
 
