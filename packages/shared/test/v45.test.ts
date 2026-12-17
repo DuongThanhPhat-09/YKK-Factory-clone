@@ -202,5 +202,6 @@ describe('doors and the vehicles that pass them', () => {
     // Why a short look (two minutes in a browser) sees five of the six doors open: the sixth has no traffic yet.
     const lanes = ['F1-E', 'F2-W', 'F2-E', 'F3-W'].map((id) => ways.get(id)!.firstOpen);
     for (const t of lanes) expect(t).toBeLessThan(5);
+    expect(ways.get('F1-S')!.firstOpen).toBeGreaterThan(10);
   });
 });
