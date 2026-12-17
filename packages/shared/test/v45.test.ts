@@ -60,5 +60,6 @@ describe('pausing one machine', () => {
   it('holds its job where it is, while the rest of the factory goes on', () => {
     const before = job(e, a!);
     const others = working(e, 6).filter((id) => id !== a);
+    const othersBefore = others.map((id) => job(e, id).progress);
   });
 });
