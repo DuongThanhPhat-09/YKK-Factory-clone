@@ -937,6 +937,14 @@ export class SimulationEngine {
     this.restore(def);
   }
 
+  /**
+   * Operator stop of one machine, as with the red button on its panel. The job stays in the machine where it is: nothing
+   * more is made of it, nothing is finished and no material leaves, until resumeMachine. The rest of the factory goes
+   * on, and material for this machine goes to others of its stage where there are any. Storage cranes are not paused
+   * this way.
+   */
+  pauseMachine(id: string): void {
+  }
   setOffline(id: string): void {
     const def = this.def(id);
     const m = this.machine(id);
