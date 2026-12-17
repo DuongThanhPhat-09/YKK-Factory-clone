@@ -344,7 +344,7 @@ export class FlowLedger {
       const b = this.f.batches[t.batch]!;
       if (b.buf === buffer) add(t.to, b.qty);
     }
-    const down = (id: string) => ['FAULT', 'MAINTENANCE', 'OFFLINE'].includes(this.s.machines[id]!.status);
+    const down = (id: string) => isHalted(this.s.machines[id]!.status);
     const able = users.filter((id) => !down(id));
     const floor = machineById.get(from)!.floorId;
     const cost = (id: string) => queued.get(id)! + (machineById.get(id)!.floorId === floor ? 0 : qty * 1.5);
