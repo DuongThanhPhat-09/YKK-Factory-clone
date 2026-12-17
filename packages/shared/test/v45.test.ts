@@ -154,5 +154,6 @@ describe('doors and the vehicles that pass them', () => {
     ]),
   );
   while (e.state.t - t0 < 120) {
+    e.step();
   }
 });
