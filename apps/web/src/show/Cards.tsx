@@ -268,18 +268,8 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
             </Facts>
           )}
           {d && (
-            <ul aria-label="Machines" className="min-h-0 overflow-y-auto px-2 pb-2">
-              {machines.map((m) => (
-                <li key={m.id}>
-                  <button
-                    onClick={() => selectMachine(m.id)}
-                    className="w-full truncate rounded-md px-1.5 py-1 text-left text-xs text-ink-2 hover:bg-white/8 hover:text-ink"
-                  >
-                    {m.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <div className="min-h-0 overflow-y-auto px-2 pb-2">
+            </div>
           )}
         </>
       }
