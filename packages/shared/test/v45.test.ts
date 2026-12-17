@@ -47,3 +47,6 @@ describe('the PAUSED status', () => {
     expect(flowStateOf('PAUSED', 'starved', false)).toBe('PAUSED');
   });
 });
+
+describe('pausing one machine', () => {
+});
