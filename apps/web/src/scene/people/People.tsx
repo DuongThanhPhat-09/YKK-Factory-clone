@@ -66,6 +66,7 @@ const markerGeometry = new THREE.ConeGeometry(0.16, 0.34, 4).rotateX(Math.PI);
 const markerMaterial = new THREE.MeshBasicMaterial({
   color: '#00d4ff',
   transparent: true,
+  opacity: 0.95,
 });
 
 const AT_REST = newFigure();
