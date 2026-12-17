@@ -69,6 +69,7 @@ const markerMaterial = new THREE.MeshBasicMaterial({
   opacity: 0.95,
   depthTest: false,
   depthWrite: false,
+  toneMapped: false,
 });
 
 const AT_REST = newFigure();
