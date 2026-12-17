@@ -180,4 +180,5 @@ export function follow(
     // Stopped by a box at once; out of one it was in, quickly but not in one jump.
     next = goal === out && out < cap ? arm.shown + (goal - arm.shown) * Math.min(1, dt * IN_RATE) : goal;
   }
+  arm.free = Math.abs(next - want) < 1e-3;
 }
