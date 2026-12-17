@@ -1,4 +1,4 @@
-import type { MachineStatus } from '@twin/shared';
+import { isHalted, type MachineStatus } from '@twin/shared';
 import { PRESS } from './motion';
 import type { MachineModel } from './types';
 
