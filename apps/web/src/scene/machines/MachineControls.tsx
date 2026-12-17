@@ -117,5 +117,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     });
     s.press = items.map((i) => (pausedNow(i.def.id) ? 1 : 0));
     s.shown = items.map(() => '');
+    let k = 0;
   }, [items, meshes, placements]);
 }
