@@ -59,6 +59,7 @@ const WIDTH: Record<MachineStatus, number> = {
   OFFLINE: 0.05,
   MAINTENANCE: 0.14,
   WARNING: 0.15,
+  PAUSED: 0.12,
   FAULT: 0.2,
 };
 const COLORS = Object.fromEntries(
