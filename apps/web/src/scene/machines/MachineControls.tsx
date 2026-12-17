@@ -146,6 +146,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const id = items[i]!.def.id;
       const paused = pausedNow(id);
       const status = statusOf(id);
+      // The head is latched in while paused. It moves the way a button does: quickly, but not in one jump.
+      const want = paused ? 1 : 0;
     }
   });
 }
