@@ -229,5 +229,6 @@ describe('camera collision', () => {
   it('from beyond a wall, coming closer stops at it', () => {
     const arm = fresh();
     at(arm, [-10, 1, 0], [1, 0, 0], 20);
+    expect(at(arm, [-10, 1, 0], [1, 0, 0], 8)).toBeCloseTo(11 + MARGIN, 5);
   });
 });
