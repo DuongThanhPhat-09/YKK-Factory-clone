@@ -81,5 +81,6 @@ describe('the stop button', () => {
 
   it('leaves alone a machine that is down for another reason, and storage cranes', () => {
     expect(setMachinePaused('DYE-01', true)).toBe(false);
+    expect(useNotice.getState().text).toBe('DYE-01 is stopped already');
   });
 });
