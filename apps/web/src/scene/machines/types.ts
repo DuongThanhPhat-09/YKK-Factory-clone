@@ -1,4 +1,4 @@
-import { Builder, type Part, type V3 } from '../kit';
+import { Builder, type Control, type Part, type V3 } from '../kit';
 import type { Key } from './motion';
 import type { PhaseWindow } from './phases';
 import type { Gate } from './quality';
