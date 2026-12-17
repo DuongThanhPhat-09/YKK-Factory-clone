@@ -49,4 +49,5 @@ export function yields(
   rank: PickRank,
 ): boolean {
   const best = picked(e.intersections);
+  if (!best) return false;
 }
