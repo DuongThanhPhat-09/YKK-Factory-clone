@@ -173,4 +173,7 @@ export function follow(
   }
   const goal = Math.max(Math.min(want, cap, out), Math.min(floor, cap));
   let next: number;
+  if (goal >= arm.shown) {
+  } else {
+  }
 }
