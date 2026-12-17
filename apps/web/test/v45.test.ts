@@ -278,5 +278,7 @@ describe('the finer worker on trial', () => {
     expect(newSkeleton().bones).toHaveLength(17);
     const bones = fine.getAttribute('skinIndex').array;
     expect(Math.max(...bones)).toBeLessThan(17);
+    // Its own shape: the shared one is not replaced, and nobody's count changes.
+    expect(fine.getAttribute('position')).not.toBe(plain.getAttribute('position'));
   });
 });
