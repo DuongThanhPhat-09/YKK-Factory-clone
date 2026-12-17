@@ -31,5 +31,6 @@ const live = (statuses: Record<string, MachineStatus>, running = true) =>
     source: 'browser',
     live: {
       running,
+      speed: 1,
     } as never,
   } as never);
