@@ -152,6 +152,7 @@ class GoodsField {
       MARKS,
     );
     this.picks.frustumCulled = false;
+    this.picks.userData['pick'] = PICK.goods;
     this.picks.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 400);
     this.group.add(this.marks, this.picks);
     for (const type of VEHICLE_TYPE_IDS) {
