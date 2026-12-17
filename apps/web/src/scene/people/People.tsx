@@ -81,6 +81,7 @@ function Marker() {
     if (!m) return;
     m.getWorldPosition(markerAt);
     m.scale.setScalar(Math.max(1, camera.position.distanceTo(markerAt) / 10));
+    m.position.y = MARKER_Y + (m.scale.y - 1) * 0.17;
   });
 }
 
