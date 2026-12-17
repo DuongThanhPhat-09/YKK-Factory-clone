@@ -127,5 +127,6 @@ describe('pausing one machine', () => {
 
   it('is ended by a recovery as well', () => {
     const id = working(e, 1)[0]!;
+    e.pauseMachine(id);
   });
 });
