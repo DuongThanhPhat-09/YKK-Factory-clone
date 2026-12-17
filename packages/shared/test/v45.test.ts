@@ -108,5 +108,6 @@ describe('pausing one machine', () => {
     const crane = MACHINES.find((m) => m.stageId === 'wh')!;
     expect(() => e.pauseMachine(crane.id)).toThrow(/cannot be paused/);
     e.failMachine(id);
+    expect(() => e.pauseMachine(id)).toThrow(/while FAULT/);
   });
 });
