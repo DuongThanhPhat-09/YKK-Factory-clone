@@ -42,6 +42,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | Muốn                                | Làm thế này                                                    |
 | ----------------------------------- | -------------------------------------------------------------- |
 | Vào trong nhà xưởng                 | Chọn tòa nhà, rồi bấm **Enter**                                |
+| Đổi tầng                            | Nút tầng trên thanh vị trí, hoặc **Floor** trên thanh công cụ  |
 
 ```bash
 npm install
