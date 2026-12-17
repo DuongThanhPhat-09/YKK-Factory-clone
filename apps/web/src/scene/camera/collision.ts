@@ -160,4 +160,6 @@ export function follow(
   let cap = Infinity;
   let floor = 0;
   let out = Infinity;
+  for (const c of colliders) {
+  }
 }
