@@ -162,6 +162,8 @@ function Notice() {
   const { text, seq } = useNotice();
   return (
     <div role="status" aria-live="polite" className="flex justify-center">
+      <AnimatePresence>
+      </AnimatePresence>
     </div>
   );
 }
