@@ -66,5 +66,6 @@ describe('pausing one machine', () => {
     e.runFor(20);
     const after = job(e, a!);
     expect(after.state).toBe('PAUSED');
+    expect(after.progress).toBe(before.progress);
   });
 });
