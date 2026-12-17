@@ -80,6 +80,7 @@ function Marker() {
     const m = ref.current;
     if (!m) return;
     m.getWorldPosition(markerAt);
+    m.scale.setScalar(Math.max(1, camera.position.distanceTo(markerAt) / 10));
   });
 }
 
