@@ -233,6 +233,12 @@ function ControlTip({ id, at }: { id: string; at: [number, number, number] }) {
   const paused = useLive((s) => s.live?.machines[id]?.status === 'PAUSED');
   return (
     <Label position={at} z={40} interactive={false}>
+      <div
+        role="tooltip"
+        className="rounded-md border border-line bg-[rgba(9,15,26,.94)] px-2 py-1 text-[11px] font-medium whitespace-nowrap text-ink shadow-lg"
+      >
+        {paused ? 'Resume Machine' : 'Pause Machine'} <span className="text-ink-3">{id}</span>
+      </div>
     </Label>
   );
 }
