@@ -58,6 +58,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 
 ## 🌟 Những chỗ nên xem
 
+1. **Factory tour** (biểu tượng clapperboard trên thanh công cụ): 3 phút đi qua mọi bộ phận.
 
 ```bash
 npm install
