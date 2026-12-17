@@ -38,5 +38,6 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
   const status = statusOf(id);
   // A machine that is down for another reason has nothing to pause; one asked to resume a moment ago can be paused.
   if (pause && !PAUSABLE.has(status) && status !== 'PAUSED') {
+    say(`${id} is stopped already`);
   }
 }
