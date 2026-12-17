@@ -17,3 +17,6 @@ export const PICK_DEPTH = 0.8;
 
 /** Marks an object as a target of the given rank. */
 export const pickRank = (rank: PickRank) => ({ pick: rank });
+
+const rankOf = (h: Pick<Intersection, 'object'>): number | undefined => {
+};
