@@ -25,6 +25,7 @@ import { useRelease } from '../useRelease';
 import { type GoodsKind, goodsModel, tintOf } from './goods';
 import { type Load, Playback, type Shown } from './playback';
 import { onBoard, vehicleModel } from './vehicles';
+import { PICK, yields } from '../pick';
 import {
   categoryColor,
   handlingSpot,
