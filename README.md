@@ -27,7 +27,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 
 ---
 
-React · Three.js · React Three Fiber · TypeScript · Zustand · Tailwind CSS
+## 🖱️ Cách sử dụng
 
 ## Run locally
 
