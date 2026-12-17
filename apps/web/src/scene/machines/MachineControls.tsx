@@ -42,3 +42,4 @@ const lampGeometry = new THREE.CylinderGeometry(0.014, 0.016, 0.012, 14)
   .rotateX(Math.PI / 2)
   .translate(0, 0, 0.006);
 const hitGeometry = new THREE.SphereGeometry(HIT_RADIUS, 10, 8).translate(0, 0, 0.04);
+const lightMaterial = new THREE.MeshBasicMaterial({ toneMapped: false });
