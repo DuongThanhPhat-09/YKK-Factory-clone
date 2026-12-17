@@ -238,5 +238,6 @@ describe('camera collision', () => {
     const first = follow(arm, [-10, 1, 0], [1, 0, 0], 10, [wall], 1 / 60);
     expect(first).toBeLessThan(10);
     expect(first).toBeGreaterThan(9 - MARGIN);
+    expect(at(arm, [-10, 1, 0], [1, 0, 0], 10)).toBeCloseTo(9 - MARGIN, 3);
   });
 });
