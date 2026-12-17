@@ -76,3 +76,4 @@ No paid services or downloaded 3D assets are used; all models and textures are g
 ## Documentation
 
 - [docs/GUIDE.md](docs/GUIDE.md): architecture, simulation details, the full version, API, deployment and performance measurements.
+- [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md): assumptions behind the simulated factory.
