@@ -127,3 +127,18 @@ export const TURN = Math.cos(0.25);
 /** Rates, per second, at which the camera is brought out of something, and goes back to where it is wanted. */
 export const IN_RATE = 10;
 export const OUT_RATE = 2.5;
+
+/**
+ * The distance from `target` along `dir` (of length 1, toward the camera) to draw the camera at, for a camera the
+ * controls want `want` away. Boxes that hold the target are left out: it is looked at from inside them, as a machine is
+ * close up. Changes `arm` and returns the distance.
+ */
+export function follow(
+  arm: Arm,
+  target: V,
+  dir: V,
+  want: number,
+  colliders: readonly Collider[],
+  dt: number,
+): number {
+}
