@@ -105,4 +105,5 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     heads.castShadow = box.castShadow = true;
     return { heads, rings, lamps, box, hits };
   }, [items, n, boxes]);
+  useEffect(() => () => Object.values(meshes).forEach((x) => x.dispose()), [meshes]);
 }
