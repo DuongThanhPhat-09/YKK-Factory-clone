@@ -334,6 +334,8 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           onPointerMove={(e) => {
             const other = yields(e, PICK.person);
             if (!other) e.stopPropagation();
+            if (other === hovered) {
+            }
           }}
           onPointerOut={() => {
           }}
