@@ -97,5 +97,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     const rings = make(ringGeometry, lightMaterial, n);
     const lamps = make(lampGeometry, lightMaterial, n);
     const box = make(housing.geometry, MATERIALS[housing.surface], boxes);
+    const hits = new THREE.InstancedMesh(hitGeometry, hitMaterial, Math.max(1, n));
   }, [items, n, boxes]);
 }
