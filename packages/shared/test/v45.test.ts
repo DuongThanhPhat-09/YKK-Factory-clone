@@ -23,6 +23,7 @@ function working(e: SimulationEngine, n: number): string[] {
     const f = live.flow.machines[m.id];
     if (live.machines[m.id]!.status === 'RUNNING' && f?.state === 'PROCESSING' && f.job) {
       seen.add(m.stageId);
+      out.push(m.id);
     }
   }
 }
