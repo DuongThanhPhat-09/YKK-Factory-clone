@@ -171,4 +171,5 @@ export function follow(
       if (want < t1) floor = Math.max(floor, t1);
     } else out = Math.min(out, Math.max(t0, 0));
   }
+  const goal = Math.max(Math.min(want, cap, out), Math.min(floor, cap));
 }
