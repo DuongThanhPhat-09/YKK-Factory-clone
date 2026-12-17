@@ -138,5 +138,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     hovered.current = hover;
   }, [hover]);
   useFloorFrame((_, rawDt) => {
+    const dt = Math.min(rawDt, 0.1);
   });
 }
