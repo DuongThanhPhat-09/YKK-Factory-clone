@@ -212,6 +212,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
         object={meshes.hits}
         raycast={here ? THREE.InstancedMesh.prototype.raycast : noRaycast}
         onPointerMove={(e: ThreeEvent<PointerEvent>) => {
+          e.stopPropagation();
         }}
         onPointerOut={() => setHover(null)}
         onClick={(e: ThreeEvent<MouseEvent>) => {
