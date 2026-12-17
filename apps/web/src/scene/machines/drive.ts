@@ -152,6 +152,7 @@ export function advanceDrive(d: Drive, id: string, dt: number): boolean {
   const status = statusOf(id);
   const busy = machineById.get(id)?.stageId === 'wh' || processing(id);
   const target = busy ? PACE[status] * visualSpeed() : 0;
+  d.pace += (target - d.pace) * Math.min(1, dt * (status === 'PAUSED' ? BRAKE : EASE));
   if (d.pace < 0.004 && target === 0) {
     d.pace = 0;
     return worked;
