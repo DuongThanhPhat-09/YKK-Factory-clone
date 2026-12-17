@@ -968,6 +968,7 @@ export class SimulationEngine {
     delete this.flow.f.waiting[def.id];
     if (held) {
       m.until = held.left === null ? null : this.state.t + held.left;
+      this.setStatus(def, 'WARNING', held.reason);
     } else this.setStatus(def, 'RUNNING', null);
   }
   setOffline(id: string): void {
