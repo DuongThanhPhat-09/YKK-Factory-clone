@@ -153,4 +153,6 @@ describe('doors and the vehicles that pass them', () => {
       { frames: 0, least: 1, firstOpen: -1, lastIn: -1, closeAfter: [] as number[], was: false },
     ]),
   );
+  while (e.state.t - t0 < 120) {
+  }
 });
