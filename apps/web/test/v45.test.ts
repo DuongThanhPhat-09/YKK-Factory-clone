@@ -70,5 +70,6 @@ describe('the stop button', () => {
     expect(pausedNow(ID)).toBe(true);
     expect(toggleMachine(ID)).toBe(true);
     expect(sent.at(-1)).toEqual({ action: 'machine', machineId: ID, pause: false });
+    expect(useNotice.getState().text).toBe(`Machine resumed · ${ID}`);
   });
 });
