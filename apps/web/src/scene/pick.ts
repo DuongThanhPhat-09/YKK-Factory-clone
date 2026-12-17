@@ -37,4 +37,5 @@ export function picked<T extends Pick<Intersection, 'object' | 'distance'>>(hits
       bestRank = r;
     }
   }
+  return best;
 }
