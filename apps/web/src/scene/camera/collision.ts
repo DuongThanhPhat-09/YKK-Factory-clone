@@ -73,5 +73,6 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
 /** Each building as one block, for the camera outside. The one whose floor is open is left out: it is cut open. */
 export function buildingColliders(open: BuildingId | null): Collider[] {
   return BUILDINGS.filter((b: BuildingDef) => b.id !== open).map((b) => {
+    const [cx, cz] = b.position;
   });
 }
