@@ -64,6 +64,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 4. **Máy nhuộm, máy đúc hoặc khu kiểm tra slider**: chọn máy, rồi bấm **Process**.
 5. **Bật âm thanh** trên thanh công cụ: tiếng nhà máy được tạo ngay trong trình duyệt.
 
+
 ```bash
 npm install
 npm run dev
