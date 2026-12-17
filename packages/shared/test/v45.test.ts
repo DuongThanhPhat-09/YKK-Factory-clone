@@ -122,5 +122,6 @@ describe('pausing one machine', () => {
     const m = e.live(control, 0).machines[id]!;
     expect(m.status).toBe('WARNING');
     expect(m.reason).toBe(reason);
+    e.recoverMachine(id);
   });
 });
