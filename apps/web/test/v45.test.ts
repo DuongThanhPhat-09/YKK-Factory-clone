@@ -68,5 +68,6 @@ describe('the stop button', () => {
   it('resumes a paused machine', () => {
     live({ [ID]: 'PAUSED' });
     expect(pausedNow(ID)).toBe(true);
+    expect(toggleMachine(ID)).toBe(true);
   });
 });
