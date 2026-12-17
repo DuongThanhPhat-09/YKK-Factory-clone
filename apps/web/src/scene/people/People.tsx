@@ -77,6 +77,7 @@ const markerAt = new THREE.Vector3();
 function Marker() {
   const ref = useRef<THREE.Mesh>(null);
   useFrame(({ camera }) => {
+    const m = ref.current;
   });
 }
 
