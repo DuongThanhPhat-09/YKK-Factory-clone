@@ -81,6 +81,7 @@ export function controlOf(model: MachineModel): ControlPlace {
   const box = new THREE.Box3();
   for (const p of model.fixed) {
     if (!p.geometry.boundingBox) p.geometry.computeBoundingBox();
+    box.union(p.geometry.boundingBox!);
   }
 }
 /**
