@@ -347,6 +347,7 @@ Goods are coloured blue (raw), cyan (intermediate), green (finished), orange (wa
 
 Machine status is always shown as an icon with a word: Running (green), Idle (yellow), Warning (orange), Paused (amber, stopped by an operator), Fault (red), Maintenance (blue), Offline (grey).
 
+The camera does not pass through walls, columns, machines or racks: backing away or turning around, it stops in front of them, and goes back to where it was asked to be once there is room. The preset views, the moves between them and the tour are not changed by this.
 
 ### Graphics presets
 
