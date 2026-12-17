@@ -169,6 +169,7 @@ describe('doors and the vehicles that pass them', () => {
     });
     for (const v of e.state.flow.vehicles) {
       const [x, y, z] = v.pos;
+      if (y > 1) continue;
     }
   }
 });
