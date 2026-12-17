@@ -95,5 +95,7 @@ export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null
   for (let i = 0; i < 3; i++) {
     const lo = c.min[i]! - grow;
     const hi = c.max[i]! + grow;
+    if (Math.abs(d[i]!) < 1e-9) {
+    }
   }
 }
