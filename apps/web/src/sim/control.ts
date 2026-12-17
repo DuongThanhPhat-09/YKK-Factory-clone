@@ -18,3 +18,4 @@ export const controllable = (id: string): boolean => {
  * the simulation follows within a message.
  */
 const asked = new Map<string, { pause: boolean; at: number }>();
+const PATIENCE_MS = 3000;
