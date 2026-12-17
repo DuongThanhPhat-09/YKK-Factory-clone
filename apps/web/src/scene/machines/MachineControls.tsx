@@ -112,6 +112,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   useLayoutEffect(() => {
     const s = state.current;
     s.faces = items.map(({ def, place }) => {
+      const p = placements[def.id] ?? def;
     });
   }, [items, meshes, placements]);
 }
