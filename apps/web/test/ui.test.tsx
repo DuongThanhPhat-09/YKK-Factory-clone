@@ -300,6 +300,7 @@ describe('status', () => {
       'Running',
       'Idle',
       'Warning',
+      'Paused',
       'Fault',
       'Maintenance',
       'Offline',
