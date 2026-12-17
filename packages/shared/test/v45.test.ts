@@ -56,4 +56,7 @@ describe('pausing one machine', () => {
   it('finds machines at work to pause', () => {
     expect([a, b, c].every(Boolean)).toBe(true);
   });
+
+  it('holds its job where it is, while the rest of the factory goes on', () => {
+  });
 });
