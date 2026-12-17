@@ -72,6 +72,8 @@ const markerMaterial = new THREE.MeshBasicMaterial({
   toneMapped: false,
 });
 
+const markerAt = new THREE.Vector3();
+
 const AT_REST = newFigure();
 packingAtRest(AT_REST);
 
