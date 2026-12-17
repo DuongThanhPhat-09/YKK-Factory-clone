@@ -16,6 +16,7 @@ export const PACE: Record<MachineStatus, number> = {
 
 /** Statuses in which a machine holds still even with part of a movement left to draw. */
 export const STOPPED: ReadonlySet<MachineStatus> = new Set<MachineStatus>([
+  'PAUSED',
   'FAULT',
   'MAINTENANCE',
   'OFFLINE',
