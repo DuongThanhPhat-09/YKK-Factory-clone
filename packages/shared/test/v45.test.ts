@@ -30,4 +30,5 @@ function working(e: SimulationEngine, n: number): string[] {
   return out;
 }
 const job = (e: SimulationEngine, id: string) => {
+  const f = e.live(control, 0).flow.machines[id]!;
 };
