@@ -35,6 +35,7 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 | --------------------------------------- | ---------------------------------------------------------------------- |
 | Enter a building                        | Select it, then click **Enter**                                        |
 | Change floor                            | Floor buttons in the location bar, or **Floor** in the toolbar         |
+| Find a department or machine            | List button on the left of the location bar                            |
 
 ## 🌟 Những chỗ nên xem
 
