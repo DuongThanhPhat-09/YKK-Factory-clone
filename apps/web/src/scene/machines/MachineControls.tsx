@@ -231,4 +231,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
 /** "Pause Machine" or "Resume Machine", over the button the pointer is on. */
 function ControlTip({ id, at }: { id: string; at: [number, number, number] }) {
   const paused = useLive((s) => s.live?.machines[id]?.status === 'PAUSED');
+  return (
+    <Label position={at} z={40} interactive={false}>
+    </Label>
+  );
 }
