@@ -8,7 +8,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 
 ## Features
 
----
+- Three buildings and five floors, viewable from the site overview down to individual machines.
 
 ## ✨ Có gì bên trong
 
