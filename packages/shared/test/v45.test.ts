@@ -194,6 +194,7 @@ describe('doors and the vehicles that pass them', () => {
   it('closes again within a minute of the last vehicle', () => {
     for (const [id, w] of ways) {
       expect(w.closeAfter.length, id).toBeGreaterThan(0);
+      expect(Math.max(...w.closeAfter), id).toBeLessThan(60);
     }
   });
 });
