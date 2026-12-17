@@ -1,6 +1,7 @@
 import type { FlowLive } from './flow';
 
-export const MACHINE_STATUSES = ['RUNNING', 'IDLE', 'WARNING', 'FAULT', 'MAINTENANCE', 'OFFLINE'] as const;
+export const MACHINE_STATUSES = [
+] as const;
 export type MachineStatus = (typeof MACHINE_STATUSES)[number];
 
 export const STATUS_COLORS: Record<MachineStatus, string> = {
