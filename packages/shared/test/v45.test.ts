@@ -29,3 +29,5 @@ function working(e: SimulationEngine, n: number): string[] {
   }
   return out;
 }
+const job = (e: SimulationEngine, id: string) => {
+};
