@@ -20,3 +20,5 @@ import { PICK, PICK_DEPTH, picked, yields } from '../src/scene/pick';
 import { pausedNow, setMachinePaused, toggleMachine } from '../src/sim/control';
 import { useLive } from '../src/store/live';
 import { useNotice } from '../src/store/notice';
+
+const sent = vi.hoisted(() => [] as unknown[]);
