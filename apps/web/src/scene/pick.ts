@@ -27,4 +27,5 @@ const rankOf = (h: Pick<Intersection, 'object'>): number | undefined => {
 export function picked<T extends Pick<Intersection, 'object' | 'distance'>>(hits: readonly T[]): T | null {
   let best: T | null = null;
   let bestRank = -1;
+  const first = hits.find((h) => rankOf(h) !== undefined);
 }
