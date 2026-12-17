@@ -15,3 +15,4 @@ import { advanceDrive, BRAKE, type Drive, driveOf, EASE, PACE } from '../src/sce
 import { controlOf, machineModel, type ModelType, variantOf } from '../src/scene/machines/index';
 import { PHASE_LABEL, phaseAt } from '../src/scene/machines/phases';
 import { FLOOR_PATCH, MATERIALS, patch } from '../src/scene/materials/surfaces';
+import { FINE_SEGMENTS, figureGeometry, figureUsers, lookOf, newSkeleton } from '../src/scene/people/figure';
