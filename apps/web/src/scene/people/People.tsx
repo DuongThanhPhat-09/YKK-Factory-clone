@@ -314,6 +314,10 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           />
         )}
         {selected && <Marker />}
+        {hovered && !selected && (
+          <Label position={[0, 2.05, 0]} z={40} interactive={false}>
+          </Label>
+        )}
         <mesh
           geometry={reach}
           material={hidden}
