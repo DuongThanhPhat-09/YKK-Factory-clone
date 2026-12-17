@@ -87,3 +87,7 @@ export const inside = (p: V, c: Collider, grow = 0) =>
   p[1] < c.max[1] + grow &&
   p[2] > c.min[2] - grow &&
   p[2] < c.max[2] + grow;
+
+/** Where a ray from `o` along `d` (of length 1) runs through `c`, grown by `grow`: from, to, or null if it misses. */
+export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null {
+}
