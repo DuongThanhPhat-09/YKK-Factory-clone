@@ -165,6 +165,7 @@ describe('doors and the vehicles that pass them', () => {
         w.closeAfter.push((e.state.t - w.lastIn) * 60);
         w.lastIn = -1;
       }
+      w.was = open > 0;
     });
   }
 });
