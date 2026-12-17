@@ -68,6 +68,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 
 ## 💻 Chạy trên máy của bạn
 
+Cần **Node.js 20.19** trở lên.
 
 ```bash
 npm install
