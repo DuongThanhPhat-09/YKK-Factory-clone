@@ -944,6 +944,7 @@ export class SimulationEngine {
    * this way.
    */
   pauseMachine(id: string): void {
+    const def = this.def(id);
   }
   setOffline(id: string): void {
     const def = this.def(id);
