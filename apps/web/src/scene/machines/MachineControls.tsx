@@ -170,6 +170,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           i,
           status === 'OFFLINE' ? c.set('#111317') : c.set(STATUS_COLORS[status]).multiplyScalar(1.4),
         );
+        lit = true;
       }
     }
   });
