@@ -148,6 +148,7 @@ function MachineCard({ id }: { id: string }) {
       onClose={clearMachine}
       facts={
         <>
+          <p className="px-3 pb-1.5 text-[11px] text-ink-3">{PROFILES[def.type].label}</p>
           <Text>{WHAT[def.stageId]}</Text>
           {crane ? <CraneFacts id={id} /> : <Doing key={id} id={id} />}
           {!crane && (
