@@ -126,3 +126,4 @@ export const TURN = Math.cos(0.25);
 
 /** Rates, per second, at which the camera is brought out of something, and goes back to where it is wanted. */
 export const IN_RATE = 10;
+export const OUT_RATE = 2.5;
