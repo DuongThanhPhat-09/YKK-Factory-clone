@@ -14,7 +14,7 @@ import {
   TABLE,
   YARD,
 } from '@twin/shared';
-import { memo, useContext, useEffect, useMemo, useRef } from 'react';
+import { memo, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { clone as cloneRigged } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useLive } from '../../store/live';
