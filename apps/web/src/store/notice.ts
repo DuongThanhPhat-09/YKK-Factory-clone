@@ -7,4 +7,5 @@ export const NOTICE_MS = 2200;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 export function say(text: string): void {
+  clearTimeout(timer);
 }
