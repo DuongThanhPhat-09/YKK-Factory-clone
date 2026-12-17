@@ -40,5 +40,6 @@ describe('the PAUSED status', () => {
   it('is a status of its own, halted like a fault but shown amber, not red', () => {
     expect(MACHINE_STATUSES).toContain('PAUSED');
     expect([...HALTED_STATUSES]).toEqual(['PAUSED', 'FAULT', 'MAINTENANCE', 'OFFLINE']);
+    for (const s of MACHINE_STATUSES) expect(isHalted(s), s).toBe(HALTED_STATUSES.has(s));
   });
 });
