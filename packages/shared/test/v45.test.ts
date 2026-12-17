@@ -33,3 +33,5 @@ const job = (e: SimulationEngine, id: string) => {
   const f = e.live(control, 0).flow.machines[id]!;
   return { progress: f.job?.progress ?? null, batch: f.job?.batchId ?? null, state: f.state };
 };
+const batchOf = (e: SimulationEngine, id: string | null) =>
+  id ? (e.live(control, 0).flow.batches.find((b) => b.id === id) ?? null) : null;
