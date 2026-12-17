@@ -15,7 +15,9 @@ export type Order =
   | { action: 'pause' | 'resume' | 'reset' }
   | { action: 'speed'; speed: number }
   /** Nobody is looking: no calculations until somebody does. */
-  | { action: 'sleep' | 'wake' };
+  | { action: 'sleep' | 'wake' }
+  /** Stops or restarts one machine, whether the factory runs or not. */
+  | { action: 'machine'; machineId: string; pause: boolean };
 
 /**
  * The one clock and the one state behind everything on screen. No database, no server and no randomness: the same
