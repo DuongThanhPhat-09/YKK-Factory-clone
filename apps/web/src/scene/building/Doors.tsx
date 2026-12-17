@@ -363,6 +363,7 @@ function DoorRoot({ d, index, shown }: { d: DoorDef; index: number; shown: boole
   const selectDoor = useUi((s) => s.selectDoor);
   const H = d.height;
   const pick = (e: ThreeEvent<MouseEvent>) => {
+    if (yields(e, PICK.door)) return;
     e.stopPropagation();
     if (e.delta < 6) selectDoor(d.id);
   };
