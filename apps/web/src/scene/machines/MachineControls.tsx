@@ -8,3 +8,4 @@ import { useStage } from '../../store/stage';
 import { useFloorFrame } from '../floors/context';
 import { Builder } from '../kit';
 import { Label } from '../Label';
+import { inOneDraw } from '../materials/solid';
