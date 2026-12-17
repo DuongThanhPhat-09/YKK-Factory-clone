@@ -151,8 +151,7 @@ export function advanceDrive(d: Drive, id: string, dt: number): boolean {
   // Without a job there is nothing to work on, so nothing moves.
   const status = statusOf(id);
   const busy = machineById.get(id)?.stageId === 'wh' || processing(id);
-  const target = busy ? PACE[statusOf(id)] * visualSpeed() : 0;
-  d.pace += (target - d.pace) * Math.min(1, dt * 2.2);
+  const target = busy ? PACE[status] * visualSpeed() : 0;
   if (d.pace < 0.004 && target === 0) {
     d.pace = 0;
     return worked;
