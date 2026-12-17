@@ -56,6 +56,7 @@ export function CameraRig() {
     // The tour and the moves between views have paths of their own, planned around what is solid.
     if (touring || move.current || useStage.getState().phase === 'TRANSITIONING' || want < 1e-3) {
       a.shown = want;
+      a.free = true;
     }
   }, -0.5);
 
