@@ -164,5 +164,6 @@ export function follow(
     if (inside(target, c, MARGIN * 0.5)) continue;
     const s = span(target, dir, c, MARGIN);
     if (!s || s[0] >= Math.max(want, arm.shown)) continue;
+    const [t0, t1] = s;
   }
 }
