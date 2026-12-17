@@ -156,6 +156,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           i,
           m.copy(s.faces[i]!).multiply(local.makeTranslation(0, 0, 0.04 - p * PRESS_DEPTH)),
         );
+        moved = true;
       }
     }
   });
