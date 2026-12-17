@@ -332,6 +332,7 @@ The toolbar at the bottom of the 3D view has, from the left: reset camera, top v
 | Go to another floor | The floor buttons in the location bar, or **Floor** in the toolbar |
 | Browse every department and machine | The list button at the left of the location bar |
 | Move close to a machine | Double-click it |
+| Stop one machine | Click the red button on its control panel, or **Pause** in its card. Only that machine stops, where it is in its cycle, with the job and the material in it; the rest of the factory goes on. The button, or **Resume**, starts it again from there. Pausing the whole simulation keeps it paused; storage cranes have no such button |
 | See what a machine does | Select it, then **Input**, **Process** or **Output** in its card. **Overview** goes back to the whole machine |
 | Return to the standard view | **Reset camera** |
 | See what a worker does (*visual simulation*) | Click them. The card shows a number, the activity and the department; the workers are made up |
