@@ -333,6 +333,7 @@ export class Builder {
     // The stop button stands out of a yellow plate. The one of the first panel of a machine works: see MachineControls.
     this.cyl('paint', '#c9302c', 0.035, 0.05, p(0.2, -0.17, 0.09), 'z', 12);
     this.box('paint', '#e3b21f', [0.1, 0.1, 0.01], p(0.2, -0.17, 0.07), r);
+    if (!this.frame) controls?.push({ at: p(0.2, -0.17, 0.075), facing });
     for (const i of [0, 1, 2])
       this.box(
         'paint',
