@@ -277,5 +277,6 @@ describe('the finer worker on trial', () => {
     expect(fine.index!.count).toBeLessThan(plain.index!.count * 2.5);
     expect(newSkeleton().bones).toHaveLength(17);
     const bones = fine.getAttribute('skinIndex').array;
+    expect(Math.max(...bones)).toBeLessThan(17);
   });
 });
