@@ -218,6 +218,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
         onPointerOut={() => setHover(null)}
         onClick={(e: ThreeEvent<MouseEvent>) => {
           e.stopPropagation();
+          const i = which(e);
         }}
         onDoubleClick={(e: ThreeEvent<MouseEvent>) => e.stopPropagation()}
       />
