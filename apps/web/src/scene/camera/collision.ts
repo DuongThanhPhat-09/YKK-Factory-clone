@@ -148,5 +148,6 @@ export function follow(
     !was || Math.hypot(target[0] - was[0], target[1] - was[1], target[2] - was[2]) > JUMP || turned;
   if (fresh) {
     arm.shown = want;
+    arm.free = true;
   }
 }
