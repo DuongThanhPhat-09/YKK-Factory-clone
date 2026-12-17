@@ -189,4 +189,5 @@ describe('camera collision', () => {
     for (let i = 0; i < s * 60; i++) d = follow(arm, target as never, dir as never, want, cs, 1 / 60);
     return d;
   };
+  const fresh = (): Arm => ({ shown: 0, free: true });
 });
