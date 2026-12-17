@@ -78,6 +78,7 @@ function Marker() {
   const ref = useRef<THREE.Mesh>(null);
   useFrame(({ camera }) => {
     const m = ref.current;
+    if (!m) return;
   });
 }
 
