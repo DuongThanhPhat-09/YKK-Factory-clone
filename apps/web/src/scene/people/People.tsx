@@ -333,6 +333,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           onClick={pick}
           onPointerMove={(e) => {
             const other = yields(e, PICK.person);
+            if (!other) e.stopPropagation();
           }}
           onPointerOut={() => {
           }}
