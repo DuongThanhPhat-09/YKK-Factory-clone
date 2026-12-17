@@ -118,6 +118,11 @@ export interface MachineModel {
   flows: Flow[];
   /** Where the status light stands. */
   beacon: V3;
+  /**
+   * The operator's stop button that pauses the machine. Found on the first control panel the model builds; a model
+   * without one gets a small control box on its operator side (see controlOf).
+   */
+  control?: Control;
   /** Machine cycles in one job, for models with presses and other parts that follow the job. */
   cycles?: number;
   /** Metres the webs move in each cycle, only while the tools are clear. Without it they run continuously. */
