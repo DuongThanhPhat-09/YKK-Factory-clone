@@ -24,4 +24,6 @@ import { floorY } from './views';
 export interface Collider {
   min: [number, number, number];
   max: [number, number, number];
+  /** The walls of the open floor with the columns along them, a machine or rack on it, or a closed building. */
+  kind: 'wall' | 'machine' | 'building';
 }
