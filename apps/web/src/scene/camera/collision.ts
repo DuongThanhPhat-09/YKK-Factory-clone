@@ -104,5 +104,6 @@ export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null
     if (a > b) [a, b] = [b, a];
     t0 = Math.max(t0, a);
     t1 = Math.min(t1, b);
+    if (t0 > t1) return null;
   }
 }
