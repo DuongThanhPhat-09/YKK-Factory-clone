@@ -294,6 +294,7 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
                           title={`Find worker ${p.id}`}
                           className="rounded-md border border-line px-1.5 py-0.5 text-[11px] text-ink-2 hover:bg-white/8 hover:text-ink"
                         >
+                          {p.id}
                         </button>
                       </li>
                     ))}
