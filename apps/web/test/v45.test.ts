@@ -220,6 +220,7 @@ describe('camera collision', () => {
     for (let k = 0; k <= 180; k++) {
       const a = Math.PI - (k / 180) * Math.PI;
       const dir = [Math.cos(a), 0, Math.sin(a)];
+      const d = follow(arm, [-5, 1, 0], dir as never, r, [wall], 1 / 60);
     }
   });
 });
