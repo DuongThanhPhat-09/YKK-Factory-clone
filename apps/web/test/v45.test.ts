@@ -22,3 +22,4 @@ import { useLive } from '../src/store/live';
 import { useNotice } from '../src/store/notice';
 
 const sent = vi.hoisted(() => [] as unknown[]);
+vi.mock('../src/sim/link', () => ({ order: (o: unknown) => sent.push(o) }));
