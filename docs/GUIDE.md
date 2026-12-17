@@ -347,6 +347,7 @@ Goods are coloured blue (raw), cyan (intermediate), green (finished), orange (wa
 
 Machine status is always shown as an icon with a word: Running (green), Idle (yellow), Warning (orange), Paused (amber, stopped by an operator), Fault (red), Maintenance (blue), Offline (grey).
 
+
 ### Graphics presets
 
 | Preset | What changes |
