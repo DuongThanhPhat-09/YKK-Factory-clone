@@ -174,3 +174,6 @@ describe('picking', () => {
     ).toBe(false);
   });
 });
+
+describe('camera collision', () => {
+});
