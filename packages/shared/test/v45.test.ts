@@ -16,4 +16,5 @@ const control = { running: true, speed: 1 };
 /** Machines making something right now, apart from storage cranes, one per stage. */
 function working(e: SimulationEngine, n: number): string[] {
   const live = e.live(control, 0);
+  const seen = new Set<string>();
 }
