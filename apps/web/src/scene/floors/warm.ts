@@ -110,6 +110,7 @@ function forget(gl: THREE.WebGLRenderer, m: Drawn): void {
   for (const mat of [m.material].flat())
     (gl.properties.get(mat) as { __version?: number }).__version = undefined;
 }
+
 interface Program {
   isReady?: () => boolean;
   getUniforms: () => unknown;
