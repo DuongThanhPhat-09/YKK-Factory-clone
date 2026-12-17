@@ -3,3 +3,6 @@ import { api } from '../api';
 import { statusOf, useLive } from '../store/live';
 import { say } from '../store/notice';
 import { order } from './link';
+
+/** Statuses from which an operator can pause a machine. Faults, maintenance and offline machines are already stopped. */
+export const PAUSABLE: ReadonlySet<MachineStatus> = new Set<MachineStatus>(['RUNNING', 'IDLE', 'WARNING']);
