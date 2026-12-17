@@ -68,6 +68,8 @@ export function machineModel(type: ModelType, variant = '', lod: Lod = 1): Machi
 
 /** A control box of its own, for a model that has no control panel: what it stands on, and where. */
 export interface ControlPlace extends Control {
+  /** Drawn as a box on a post, standing on the floor, rather than on a panel of the machine. */
+  box: boolean;
 }
 /**
  * Optional GLB/GLTF replacements, e.g. { loom: '/models/loom.glb' }. Put the file in apps/web/public/models.
