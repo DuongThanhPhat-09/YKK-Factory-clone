@@ -34,6 +34,7 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 | Task                                    | How                                                                    |
 | --------------------------------------- | ---------------------------------------------------------------------- |
 | Enter a building                        | Select it, then click **Enter**                                        |
+| Change floor                            | Floor buttons in the location bar, or **Floor** in the toolbar         |
 
 ## 🌟 Những chỗ nên xem
 
