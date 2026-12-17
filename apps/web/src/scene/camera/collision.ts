@@ -182,4 +182,5 @@ export function follow(
   }
   arm.free = Math.abs(next - want) < 1e-3;
   arm.shown = next;
+  return next;
 }
