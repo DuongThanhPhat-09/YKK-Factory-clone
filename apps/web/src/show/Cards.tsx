@@ -132,6 +132,7 @@ function PauseButton({ id }: { id: string }) {
     </Button>
   );
 }
+
 function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
   const part = useUi((s) => s.machinePart);
