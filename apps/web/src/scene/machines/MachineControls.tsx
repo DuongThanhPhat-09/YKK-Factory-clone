@@ -116,5 +116,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       return faceOf(new THREE.Matrix4(), p.x, p.z, p.rotation, place);
     });
     s.press = items.map((i) => (pausedNow(i.def.id) ? 1 : 0));
+    s.shown = items.map(() => '');
   }, [items, meshes, placements]);
 }
