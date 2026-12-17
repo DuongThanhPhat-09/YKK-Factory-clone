@@ -142,5 +142,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     const s = state.current;
     let moved = false;
     let lit = false;
+    for (let i = 0; i < n; i++) {
+    }
   });
 }
