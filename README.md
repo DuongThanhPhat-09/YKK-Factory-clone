@@ -40,6 +40,7 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 | Pause or resume a machine               | Red button on its control panel, or **Pause** / **Resume** in its card |
 | Select a worker hidden behind a machine | Choose them under **Workers** in the department card                   |
 | Show material movement                  | **Material flow** in the toolbar                                       |
+| Change lighting                         | **Lighting**: Day, Night or Inspection                                 |
 
 ## 🌟 Những chỗ nên xem
 
