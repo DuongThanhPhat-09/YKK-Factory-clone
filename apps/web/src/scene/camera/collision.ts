@@ -99,5 +99,6 @@ export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null
       if (o[i]! <= lo || o[i]! >= hi) return null;
       continue;
     }
+    let a = (lo - o[i]!) / d[i]!;
   }
 }
