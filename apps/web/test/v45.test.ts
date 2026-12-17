@@ -186,5 +186,6 @@ describe('camera collision', () => {
     s = 1,
   ) => {
     let d = 0;
+    for (let i = 0; i < s * 60; i++) d = follow(arm, target as never, dir as never, want, cs, 1 / 60);
   };
 });
