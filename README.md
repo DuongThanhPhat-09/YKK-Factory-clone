@@ -4,7 +4,7 @@ Một nhà máy sản xuất dây kéo thu nhỏ trong không gian 3D: máy móc
 
 ### 👉 [Xem bản demo trực tuyến](https://ykk-factory.onrender.com/)
 
-_Hosted on a free plan: the first visit can take about a minute to wake the server._
+_Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất khoảng một phút để khởi động._
 
 > **Independent demonstration.** Not an official YKK system. All layouts, machines and data are simulated; see [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md).
 
