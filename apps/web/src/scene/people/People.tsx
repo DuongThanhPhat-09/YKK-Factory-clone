@@ -313,6 +313,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
             raycast={() => null}
           />
         )}
+        {selected && <Marker />}
         <mesh
           geometry={reach}
           material={hidden}
