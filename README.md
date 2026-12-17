@@ -55,6 +55,7 @@ If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **
 | `npm run dev:server` | Start the full version: API server on port 4000 and web app on port 5173 |
 | `npm test`           | Run the test suite once                                                  |
 | `npm run typecheck`  | Run strict TypeScript checks across all packages                         |
+| `npm run lint`       | Run ESLint                                                               |
 
 ## 💻 Chạy trên máy của bạn
 
