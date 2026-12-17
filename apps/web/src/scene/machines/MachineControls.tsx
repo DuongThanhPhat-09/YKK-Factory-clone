@@ -22,3 +22,4 @@ import { controlOf, type ControlPlace, machineModel, type ModelType, variantOf }
 
 /** How far the head goes in when it is latched, and how fast it moves, per second. */
 export const PRESS_DEPTH = 0.022;
+const PRESS_RATE = 14;
