@@ -84,6 +84,7 @@ export class Runner {
         }
         // Seen at once, also while the factory as a whole is paused.
         this.engine.drainEvents();
+        return this.publish('tick');
     }
   }
 }
