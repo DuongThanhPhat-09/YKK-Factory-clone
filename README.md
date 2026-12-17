@@ -7,6 +7,7 @@ Một nhà máy sản xuất dây kéo thu nhỏ trong không gian 3D: máy móc
 _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất khoảng một phút để khởi động._
 
 > ⚠️ **Đây là dự án demo độc lập, không phải hệ thống chính thức của YKK.**
+> Bố trí nhà xưởng, máy móc, con người và số liệu đều là mô phỏng. Xem thêm [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md).
 
 ## Features
 
