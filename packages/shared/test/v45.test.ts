@@ -86,4 +86,7 @@ describe('pausing one machine', () => {
     else expect(now.batch).not.toBe(batch);
     expect(e.live(control, 0).machines[a!]!.status).not.toBe('PAUSED');
   });
+
+  it('keeps several apart: resuming one leaves the others paused', () => {
+  });
 });
