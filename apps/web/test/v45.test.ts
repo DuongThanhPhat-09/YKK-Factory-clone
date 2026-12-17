@@ -104,5 +104,6 @@ describe('a paused machine as drawn', () => {
     expect(BRAKE).toBeGreaterThan(EASE * 3);
     set('PAUSED');
     run(d, 1);
+    const held = { time: d.time, work: d.work };
   });
 });
