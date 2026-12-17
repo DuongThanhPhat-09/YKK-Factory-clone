@@ -237,9 +237,14 @@ export const figureUsers = (): [number, number] => [
   shapes.get(false)?.users ?? 0,
 ];
 
-/** The whole figure, standing upright. `near` is the one seen from close by. */
-export function figureGeometry(look: Look, near: boolean): THREE.BufferGeometry {
-  const s = new Skin(near ? 17 : 7);
+/** Sides of every round part of the finer figure tried out on one worker (see People, FINE_WORKER). */
+export const FINE_SEGMENTS = 32;
+
+/**
+ * The whole figure, standing upright. `near` is the one seen from close by. `fine` is a finer one, on the same bones,
+ * that is tried out on one worker: it has a shape of its own, and does not take the place of the shared one.
+ */
+export function figureGeometry(look: Look, near: boolean, fine = false): THREE.BufferGeometry {
   const { shoulder, upperArm, foreArm, pelvis, thigh, shin, hipZ, shoulderZ } = BODY;
 
   // Torso: hips in trousers, then the shirt.
