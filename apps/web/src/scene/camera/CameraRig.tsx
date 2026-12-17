@@ -65,6 +65,7 @@ export function CameraRig() {
     if (!a.free && end < lastEnd.current - 1e-3 && a.shown < want - 0.3)
       void c.dollyTo(Math.max(c.minDistance, a.shown - (lastEnd.current - end)), true);
     lastEnd.current = c.getSpherical(sphere, true).radius;
+    dir.copy(camera.position).sub(aim).divideScalar(want);
   }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
