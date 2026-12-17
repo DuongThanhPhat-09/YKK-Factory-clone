@@ -178,6 +178,7 @@ function Notice() {
     </div>
   );
 }
+
 /** What floats over the 3D view. The view comes first: nothing stays open here unless it is wanted. */
 export function Overlay() {
   const [explorer, setExplorer] = useState(false);
