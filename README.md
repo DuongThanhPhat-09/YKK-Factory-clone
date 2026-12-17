@@ -22,6 +22,7 @@ Requires Node.js 20.19 or newer.
 
 ```bash
 npm install
+npm run dev
 
 **Thao tác thường dùng**
 
