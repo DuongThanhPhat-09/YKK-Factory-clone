@@ -196,5 +196,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     if (!tip) return null;
     const face = state.current.faces[hover!];
     if (!face) return null;
+    const v = new THREE.Vector3(0, 0.16, 0.05).applyMatrix4(face);
   }, [tip, hover]);
 }
