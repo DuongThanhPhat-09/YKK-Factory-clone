@@ -181,4 +181,5 @@ export function follow(
     next = goal === out && out < cap ? arm.shown + (goal - arm.shown) * Math.min(1, dt * IN_RATE) : goal;
   }
   arm.free = Math.abs(next - want) < 1e-3;
+  arm.shown = next;
 }
