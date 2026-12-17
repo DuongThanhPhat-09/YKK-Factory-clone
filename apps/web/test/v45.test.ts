@@ -92,5 +92,6 @@ describe('a paused machine as drawn', () => {
   const set = (status: MachineStatus) => live({ [ID]: status });
   const run = (d: Drive, seconds: number) => {
     const before = d.time;
+    for (let i = 0; i < seconds * 60; i++) advanceDrive(d, ID, 1 / 60);
   };
 });
