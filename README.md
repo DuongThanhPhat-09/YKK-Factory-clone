@@ -64,6 +64,7 @@ The full version adds production figures, alarms, maintenance planning, batch tr
 ```
 packages/shared   Factory layout, process definitions and the simulation engine
 apps/web          React interface and 3D scene
+apps/server       API server and database for the full version
 ```
 
 Sau đó mở **http://127.0.0.1:5173**.
