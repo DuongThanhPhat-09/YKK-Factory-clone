@@ -46,3 +46,7 @@ const box = (
   y1: number,
   z1: number,
 ) => ({ kind, min: [x0, y0, z0], max: [x1, y1, z1] }) as Collider;
+
+/** The four walls of an open floor, and its machines and racks, in scene coordinates. */
+export function floorColliders(floorId: string, placements: Record<string, MachinePlacement>): Collider[] {
+}
