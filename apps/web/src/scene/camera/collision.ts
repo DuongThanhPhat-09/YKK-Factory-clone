@@ -159,4 +159,5 @@ export function follow(
   const tol = 0.05;
   let cap = Infinity;
   let floor = 0;
+  let out = Infinity;
 }
