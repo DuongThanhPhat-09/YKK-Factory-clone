@@ -85,6 +85,7 @@ export const MachineFrame = memo(function MachineFrame({
           focus(def.id);
         }}
         onPointerMove={(e: ThreeEvent<PointerEvent>) => {
+          const other = yields(e, PICK.machine);
         }}
         onPointerOut={() => setHover(false)}
       />
