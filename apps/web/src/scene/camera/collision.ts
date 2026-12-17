@@ -65,5 +65,6 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
     if (m.floorId !== floorId) continue;
     const r = footprintRect(placements[m.id] ?? { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation });
     const h = Math.min(PROFILES[m.type].height, b.floorHeight - 0.4);
+    list.push(box('machine', cx + r.x0, y, cz + r.z0, cx + r.x1, y + h, cz + r.z1));
   }
 }
