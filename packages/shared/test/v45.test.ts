@@ -72,5 +72,6 @@ describe('pausing one machine', () => {
     expect(batchOf(e, after.batch)?.machineId ?? a).toBe(a);
     // The others did go on.
     const moved = others.filter((id, i) => job(e, id).progress !== othersBefore[i]);
+    expect(moved.length).toBeGreaterThan(0);
   });
 });
