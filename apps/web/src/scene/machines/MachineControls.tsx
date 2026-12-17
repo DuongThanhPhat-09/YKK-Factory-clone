@@ -106,4 +106,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     return { heads, rings, lamps, box, hits };
   }, [items, n, boxes]);
   useEffect(() => () => Object.values(meshes).forEach((x) => x.dispose()), [meshes]);
+
+  /** Where each face is, and how far each head is pressed in. */
+  const state = useRef({ faces: [] as THREE.Matrix4[], press: [] as number[], shown: [] as string[] });
 }
