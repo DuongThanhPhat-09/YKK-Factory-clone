@@ -63,6 +63,8 @@ const ringMaterial = new THREE.MeshBasicMaterial({
  */
 const MARKER_Y = 2.25;
 const markerGeometry = new THREE.ConeGeometry(0.16, 0.34, 4).rotateX(Math.PI);
+const markerMaterial = new THREE.MeshBasicMaterial({
+});
 
 const AT_REST = newFigure();
 packingAtRest(AT_REST);
