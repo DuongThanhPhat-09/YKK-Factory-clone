@@ -964,6 +964,8 @@ export class SimulationEngine {
     const m = this.machine(id);
     if (m.status !== 'PAUSED') throw new SimulationError('Machine is not paused', 409);
     const held = m.held ?? null;
+    // Whether it is starved or blocked is worked out afresh, after the usual change-over time.
+    delete this.flow.f.waiting[def.id];
   }
   setOffline(id: string): void {
     const def = this.def(id);
