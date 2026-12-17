@@ -1,6 +1,6 @@
 # 🏭 YKK Nhơn Trạch – Nhà máy dây kéo 3D
 
-A zipper factory in miniature, in 3D: machines at work, people on their rounds, vehicles on the move, cranes in the warehouses. It runs entirely in the browser.
+Một nhà máy sản xuất dây kéo thu nhỏ trong không gian 3D: máy móc vận hành, công nhân đi làm việc, xe nâng chở hàng, cần trục xếp kho và xe tải ra vào. Tất cả chạy ngay trên trình duyệt, không cần cài đặt gì thêm.
 
 ### 🚀 [Live demo: ykk-factory.onrender.com](https://ykk-factory.onrender.com/)
 
