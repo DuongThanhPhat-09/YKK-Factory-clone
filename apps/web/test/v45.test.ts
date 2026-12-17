@@ -136,6 +136,7 @@ describe('where the stop button is', () => {
       const model = machineModel(m.type as ModelType, variantOf(m));
       const c = controlOf(model);
       expect(c.box, key).toBe(false);
+      expect(c.at[1], key).toBeGreaterThan(0.5);
     }
   });
 });
