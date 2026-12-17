@@ -75,5 +75,6 @@ describe('the stop button', () => {
 
   it('works while the whole simulation is paused', () => {
     live({ [ID]: 'RUNNING' }, false);
+    expect(toggleMachine(ID)).toBe(true);
   });
 });
