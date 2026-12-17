@@ -94,6 +94,7 @@ export function* compile(s: Stagehand, meshes: readonly Drawn[]): Work {
     m.children = [];
     aside(s, () => s.gl.compile(m, s.camera, s.scene));
     m.children = children;
+    if (s.shadows) forget(s.gl, m);
     yield;
   }
 }
