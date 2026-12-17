@@ -83,6 +83,7 @@ export function controlOf(model: MachineModel): ControlPlace {
     if (!p.geometry.boundingBox) p.geometry.computeBoundingBox();
     box.union(p.geometry.boundingBox!);
   }
+  return { at: [box.max.x - 0.3, 1.15, box.max.z - 0.12], facing: 0, box: true };
 }
 /**
  * Optional GLB/GLTF replacements, e.g. { loom: '/models/loom.glb' }. Put the file in apps/web/public/models.
