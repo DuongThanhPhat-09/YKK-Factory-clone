@@ -142,6 +142,7 @@ function MachineCard({ id }: { id: string }) {
   const crane = def.type === 'asrs';
   return (
     <Frame
+      id={def.id}
       name={def.name}
       onClose={clearMachine}
       facts={
