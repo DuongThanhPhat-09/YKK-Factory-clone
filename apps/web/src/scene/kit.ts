@@ -45,6 +45,7 @@ export function withControls<T>(f: () => T): [T, Control[]] {
   try {
     return [f(), found];
   } finally {
+    controls = before;
   }
 }
 /** Points on an arc in the plane perpendicular to x, as [x, y, z]. Angles in radians from +z toward +y. */
