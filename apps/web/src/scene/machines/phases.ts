@@ -31,6 +31,7 @@ export const PHASE_LABEL: Record<CyclePhase, string> = {
   QUALITY_CHECK: 'Inspecting',
   MATERIAL_UNLOADING: 'Unloading',
   CYCLE_COMPLETE: 'Cycle complete',
+  PAUSED: 'Paused',
   STOPPED: 'Stopped',
 };
 
