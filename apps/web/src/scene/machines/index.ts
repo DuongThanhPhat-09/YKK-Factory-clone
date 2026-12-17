@@ -85,6 +85,7 @@ export function controlOf(model: MachineModel): ControlPlace {
   }
   return { at: [box.max.x - 0.3, 1.15, box.max.z - 0.12], facing: 0, box: true };
 }
+
 /**
  * Optional GLB/GLTF replacements, e.g. { loom: '/models/loom.glb' }. Put the file in apps/web/public/models.
  * A listed type is loaded instead of its procedural model; node animations inside the file are not driven.
