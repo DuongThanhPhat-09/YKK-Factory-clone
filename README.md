@@ -12,6 +12,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 - Animated machines for weaving, dyeing, molding, stamping, assembly, inspection and packing.
 - Per-machine pause and resume. A paused machine holds its job and material while the rest of the factory keeps running.
 - Fourteen fictional workers who inspect machines, carry goods, pack, take breaks and wait for traffic at crossings.
+- Vehicles, doors, lifts, trucks and warehouse cranes that share one clock and never collide.
 
 ## ✨ Có gì bên trong
 
