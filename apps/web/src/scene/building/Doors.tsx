@@ -41,6 +41,7 @@ import {
 } from './doorMotion';
 
 const DOOR_PICK = pickRank(PICK.door);
+
 /**
  * Automatic doors. How far each is open comes from the server, for the moment the vehicles are shown at, so a door is
  * always open before a vehicle drives through it. Conceptual designs: a bi-parting sliding door, a rolling shutter
