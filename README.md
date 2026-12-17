@@ -31,7 +31,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 
 **Di chuyển camera**
 
-Needs Node.js 20.19 or newer.
+- **Kéo chuột trái**: xoay góc nhìn
 
 ```bash
 npm install
