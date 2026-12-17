@@ -10,3 +10,5 @@ import {
 } from '../src';
 import { SimulationEngine } from '../src/engine/engine';
 import { CALM_TICK_MIN } from '../src/engine/state';
+
+const control = { running: true, speed: 1 };
