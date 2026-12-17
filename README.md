@@ -49,6 +49,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | Tìm công nhân bị máy che            | Mở thẻ bộ phận, chọn người đó trong mục **Workers**            |
 | Xem hàng di chuyển giữa các bộ phận | **Material flow**                                              |
 | Đổi ánh sáng                        | **Lighting**: Day, Night hoặc Inspection                       |
+| Tăng tốc thời gian                  | Đồng hồ trên thanh trên cùng: tạm dừng, 1×, 2×, 5×             |
 
 ```bash
 npm install
