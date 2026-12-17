@@ -368,6 +368,7 @@ Measured on one computer (Intel integrated graphics, 1600 x 900 window, headless
 **Machine control, camera and selection.** Measured the same way against the previous version (production builds, MEDIUM, 1600 Ã— 900, the same seed and views): the stop buttons add three draw calls on the floor being looked at, 1,400 to 2,800 triangles, three or four shapes and one shader; frame rates while looking at the overview, a floor, a department and a machine were the same within the spread of two runs (68 to 100 frames per second before, 74 to 100 now), and so was memory (27 to 29 MB of script memory). The first change to LOW stopped the picture for 174 to 202 ms; it now takes 35 to 104 ms. The cause was a shader prepared in advance for LOW being drawn too early by materials without lighting, while the picture was still at MEDIUM. The first change to HIGH still takes 0.42 to 0.47 s: most of that is the shaders of the effects themselves, which are compiled the first time they are drawn.
 
 A finer worker figure, rounder at close range on the same seventeen bones, can be tried on one worker (W-01) with `?worker=fine` at the end of the address. It has 10,978 triangles instead of 5,836, the same number of draw calls, and no measurable effect on the frame rate; the other workers keep the shared figure. A rigged GLB can still be used for all workers instead (see `scene/people/asset.ts`).
+
 ## API
 
 Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suitable status code and `{ "error": "message" }`.
