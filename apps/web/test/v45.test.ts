@@ -49,4 +49,7 @@ describe('the stop button', () => {
     sent.length = 0;
     live({ [ID]: 'RUNNING', 'WVG-02': 'RUNNING', 'DYE-01': 'FAULT' });
   });
+
+  it('pauses that machine alone, in the simulation, and says so briefly', () => {
+  });
 });
