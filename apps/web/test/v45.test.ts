@@ -34,6 +34,9 @@ const live = (statuses: Record<string, MachineStatus>, running = true) =>
       speed: 1,
       machines: Object.fromEntries(Object.entries(statuses).map(([id, status]) => [id, { status }])),
       flow: {
+        machines: Object.fromEntries(
+          Object.keys(statuses).map((id) => [id, { state: 'PROCESSING', job: { progress: 0.4 } }]),
+        ),
       },
     } as never,
   } as never);
