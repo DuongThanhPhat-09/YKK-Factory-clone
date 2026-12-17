@@ -112,5 +112,6 @@ describe('a paused machine as drawn', () => {
     // The first frames move a little, as a machine does starting up; nothing is reset.
     advanceDrive(d, ID, 1 / 60);
     expect(d.time).toBeGreaterThan(held.time);
+    expect(d.time - held.time).toBeLessThan(0.01);
   });
 });
