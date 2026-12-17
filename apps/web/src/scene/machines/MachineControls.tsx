@@ -151,6 +151,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       let p = s.press[i]!;
       if (p !== want || !s.shown[i]) {
         p = Math.abs(want - p) < 0.01 ? want : p + (want - p) * Math.min(1, dt * PRESS_RATE);
+        s.press[i] = p;
       }
     }
   });
