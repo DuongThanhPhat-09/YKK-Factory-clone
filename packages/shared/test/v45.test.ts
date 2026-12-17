@@ -136,5 +136,6 @@ describe('pausing one machine', () => {
     const id = working(e, 1)[0]!;
     e.drainEvents();
     e.pauseMachine(id);
+    const events = e.drainEvents();
   });
 });
