@@ -151,5 +151,6 @@ describe('picking', () => {
 
   it('the nearest wins, unless something more specific is just behind it', () => {
     expect(picked([hit(5, PICK.machine), hit(5.3, PICK.person)])!.distance).toBe(5.3);
+    expect(picked([hit(5, PICK.goods), hit(5.5, PICK.control)])!.distance).toBe(5.5);
   });
 });
