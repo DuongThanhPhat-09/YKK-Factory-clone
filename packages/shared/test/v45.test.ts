@@ -68,5 +68,7 @@ describe('pausing one machine', () => {
     expect(after.state).toBe('PAUSED');
     expect(after.progress).toBe(before.progress);
     expect(after.batch).toBe(before.batch);
+    // Its output batch has not moved on.
+    expect(batchOf(e, after.batch)?.machineId ?? a).toBe(a);
   });
 });
