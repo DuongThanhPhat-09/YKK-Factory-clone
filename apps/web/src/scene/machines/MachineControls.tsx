@@ -144,6 +144,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     let lit = false;
     for (let i = 0; i < n; i++) {
       const id = items[i]!.def.id;
+      const paused = pausedNow(id);
     }
   });
 }
