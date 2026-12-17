@@ -66,4 +66,5 @@ interface Item {
 function faceOf(out: THREE.Matrix4, x: number, z: number, rotation: number, p: ControlPlace) {
   out.makeRotationY((-rotation * Math.PI) / 180).setPosition(x, 0, z);
   local.makeRotationY(p.facing).setPosition(...p.at);
+  return out.multiply(local);
 }
