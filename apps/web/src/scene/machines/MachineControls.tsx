@@ -12,3 +12,4 @@ import { inOneDraw } from '../materials/solid';
 import { MATERIALS } from '../materials/surfaces';
 import { noRaycast } from '../Parts';
 import { PICK } from '../pick';
+import { controlOf, type ControlPlace, machineModel, type ModelType, variantOf } from './index';
