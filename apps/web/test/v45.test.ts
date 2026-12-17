@@ -40,3 +40,6 @@ const live = (statuses: Record<string, MachineStatus>, running = true) =>
       },
     } as never,
   } as never);
+
+describe('the stop button', () => {
+});
