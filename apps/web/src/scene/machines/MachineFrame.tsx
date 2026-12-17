@@ -80,6 +80,7 @@ export const MachineFrame = memo(function MachineFrame({
           if (e.delta < 6) select(def.id);
         }}
         onDoubleClick={(e: ThreeEvent<MouseEvent>) => {
+          if (yields(e, PICK.machine)) return;
           e.stopPropagation();
           focus(def.id);
         }}
