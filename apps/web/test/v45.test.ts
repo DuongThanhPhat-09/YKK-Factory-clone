@@ -287,4 +287,6 @@ describe('the finer worker on trial', () => {
 });
 
 describe('daylight through the windows', () => {
+  const compiled = (m: THREE.Material) => {
+  };
 });
