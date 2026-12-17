@@ -192,5 +192,6 @@ describe('camera collision', () => {
   const fresh = (): Arm => ({ shown: 0, free: true });
 
   it('finds where a ray runs through a box', () => {
+    expect(span([-10, 1, 0], [1, 0, 0], wall)).toEqual([9, 11]);
   });
 });
