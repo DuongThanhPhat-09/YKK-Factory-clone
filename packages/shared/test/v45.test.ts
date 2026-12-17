@@ -120,5 +120,6 @@ describe('pausing one machine', () => {
     e.runFor(3);
     e.resumeMachine(id);
     const m = e.live(control, 0).machines[id]!;
+    expect(m.status).toBe('WARNING');
   });
 });
