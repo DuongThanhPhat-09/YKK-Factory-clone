@@ -729,11 +729,13 @@ export class SimulationEngine {
         ? (m.fault?.category ?? 'Mechanical')
         : status === 'MAINTENANCE'
           ? 'Planned maintenance'
-          : status === 'IDLE'
-            ? m.idleKind === 'blocked'
-              ? 'Blocked downstream'
-              : 'Material shortage'
-            : null;
+          : status === 'PAUSED'
+            ? 'Operator pause'
+            : status === 'IDLE'
+              ? m.idleKind === 'blocked'
+                ? 'Blocked downstream'
+                : 'Material shortage'
+              : null;
     if (category) {
       const ev = {
         id: `DT-${s.seq++}`,
