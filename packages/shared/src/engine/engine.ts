@@ -702,6 +702,7 @@ export class SimulationEngine {
     m.status = status;
     m.reason = reason;
     if (status !== 'IDLE') m.idleKind = null;
+    if (status !== 'PAUSED') m.held = null;
     if (!changed) return;
     m.statusSince = s.t;
     this.events.states.push({ machineId: def.id, simMinute: s.t, status, reason });
