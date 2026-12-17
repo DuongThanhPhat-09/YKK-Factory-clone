@@ -80,6 +80,7 @@ export function controlOf(model: MachineModel): ControlPlace {
   if (model.control) return { ...model.control, box: false };
   const box = new THREE.Box3();
   for (const p of model.fixed) {
+    if (!p.geometry.boundingBox) p.geometry.computeBoundingBox();
   }
 }
 /**
