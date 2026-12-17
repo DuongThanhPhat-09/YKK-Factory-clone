@@ -48,6 +48,7 @@ If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **
 ## Scripts
 
 | Command              | Description                                                              |
+| -------------------- | ------------------------------------------------------------------------ |
 
 ## 💻 Chạy trên máy của bạn
 
