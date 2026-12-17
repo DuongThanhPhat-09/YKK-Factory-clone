@@ -163,6 +163,16 @@ function Notice() {
   return (
     <div role="status" aria-live="polite" className="flex justify-center">
       <AnimatePresence>
+        {text && (
+          <motion.div
+            key={seq}
+            className="glass rounded-lg px-3 py-1.5 text-xs font-medium text-ink"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.14 } }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+          >
+          </motion.div>
+        )}
       </AnimatePresence>
     </div>
   );
