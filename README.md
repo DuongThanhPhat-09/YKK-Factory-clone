@@ -9,7 +9,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 > ⚠️ **Đây là dự án demo độc lập, không phải hệ thống chính thức của YKK.**
 > Bố trí nhà xưởng, máy móc, con người và số liệu đều là mô phỏng. Xem thêm [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md).
 
-## Features
+---
 
 - **Three buildings to walk through:** from the whole site down to the inside of a machine
 - **Machines that work:** weaving, dyeing, molding, stamping, assembly, inspection and packing, each with its own mechanism
