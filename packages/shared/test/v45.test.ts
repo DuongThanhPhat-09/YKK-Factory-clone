@@ -199,5 +199,7 @@ describe('doors and the vehicles that pass them', () => {
   });
 
   it('the receiving dock opens only when a supplier truck comes, well after the lanes', () => {
+    // Why a short look (two minutes in a browser) sees five of the six doors open: the sixth has no traffic yet.
+    const lanes = ['F1-E', 'F2-W', 'F2-E', 'F3-W'].map((id) => ways.get(id)!.firstOpen);
   });
 });
