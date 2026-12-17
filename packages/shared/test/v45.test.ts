@@ -21,5 +21,7 @@ function working(e: SimulationEngine, n: number): string[] {
   for (const m of MACHINES) {
     if (m.stageId === 'wh' || seen.has(m.stageId)) continue;
     const f = live.flow.machines[m.id];
+    if (live.machines[m.id]!.status === 'RUNNING' && f?.state === 'PROCESSING' && f.job) {
+    }
   }
 }
