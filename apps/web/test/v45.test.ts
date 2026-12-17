@@ -240,4 +240,7 @@ describe('camera collision', () => {
     expect(first).toBeGreaterThan(9 - MARGIN);
     expect(at(arm, [-10, 1, 0], [1, 0, 0], 10)).toBeCloseTo(9 - MARGIN, 3);
   });
+
+  it('a box that holds the target is looked at from inside', () => {
+  });
 });
