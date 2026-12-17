@@ -82,6 +82,8 @@ export class Runner {
         } catch {
           // Asked twice, or for a machine that cannot: the next message shows how it stands.
         }
+        // Seen at once, also while the factory as a whole is paused.
+        this.engine.drainEvents();
     }
   }
 }
