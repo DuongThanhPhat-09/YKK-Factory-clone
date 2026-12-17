@@ -1,9 +1,8 @@
 import { isHalted, type PersonStep } from '@twin/shared';
 import { processing, statusOf } from '../../store/live';
 
-const STOPPED: ReadonlySet<MachineStatus> = new Set(['FAULT', 'MAINTENANCE', 'OFFLINE']);
-/** Whether a machine makes something now: it has a job, and it is not stopped. */
-export const produces = (id: string): boolean => processing(id) && !STOPPED.has(statusOf(id));
+/** Whether a machine makes something now: it has a job, and it is not stopped or paused. */
+export const produces = (id: string): boolean => processing(id) && !isHalted(statusOf(id));
 
 /**
  * Which rounds at a packing table have a product to pack. Each is decided when it begins, from what the machine that
