@@ -175,6 +175,8 @@ export async function buildApp(
       if (req.body.action === 'fail') e.failMachine(id);
       else if (req.body.action === 'warn') e.warnMachine(id);
       else if (req.body.action === 'recover') e.recoverMachine(id);
+      else if (req.body.action === 'pause') e.pauseMachine(id);
+      else if (req.body.action === 'resume') e.resumeMachine(id);
       else e.setOffline(id);
       await runtime.commit();
       return e.machineLive(id);
