@@ -11,3 +11,4 @@ import {
   MARGIN,
   span,
 } from '../src/scene/camera/collision';
+import { advanceDrive, BRAKE, type Drive, driveOf, EASE, PACE } from '../src/scene/machines/drive';
