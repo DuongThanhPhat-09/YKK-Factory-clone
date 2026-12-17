@@ -297,5 +297,6 @@ describe('daylight through the windows', () => {
   it('falls in from both long walls, and is worked out in the floor shader alone', () => {
     const f = compiled(patch(MATERIALS.paint.clone() as THREE.MeshStandardMaterial, FLOOR_PATCH));
     expect(f).toContain('vec3 windowLight(vec3 w)');
+    expect(f).toMatch(/float sun = /);
   });
 });
