@@ -9,4 +9,5 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 export function say(text: string): void {
   clearTimeout(timer);
   useNotice.setState((s) => ({ text, seq: s.seq + 1 }));
+  timer = setTimeout(() => useNotice.setState({ text: null }), NOTICE_MS);
 }
