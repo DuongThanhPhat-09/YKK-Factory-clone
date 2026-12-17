@@ -9,3 +9,17 @@ import {
   PROFILES,
 } from '@twin/shared';
 import { floorY } from './views';
+
+/*
+ * Keeps the camera out of walls, columns, machines and racks. Everything solid is taken as a box, axis-aligned in the
+ * scene: a few dozen per floor, tested against one ray from the point looked at toward the camera. That is far cheaper
+ * than testing the drawn geometry, and steadier, since the boxes have no small parts to catch on.
+ *
+ * The rule is that the camera does not pass through a box, whichever way it moves. On the side of the point it looks
+ * at, it stops at the box as it backs away or turns around. On the far side, as from outside a building whose near
+ * wall is cut away, it stops at the box as it comes closer. Inside one, as after a move that was not its own, it is
+ * brought out smoothly toward the point it looks at. Views that are set, from the presets, are left as they are.
+ */
+
+export interface Collider {
+}
