@@ -142,3 +142,6 @@ describe('where the stop button is', () => {
     expect(seen.size).toBeGreaterThan(10);
   });
 });
+
+describe('picking', () => {
+});
