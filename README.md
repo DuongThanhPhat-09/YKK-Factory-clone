@@ -21,6 +21,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | 👷 **Công nhân**                  | 14 người (hư cấu) đi tuần, kiểm tra máy, bê hàng, đóng gói, nghỉ giải lao và nhường đường xe |
 | 🚚 **Xe, cửa, thang máy, xe tải** | Chạy chung một đồng hồ, không bao giờ va chạm                                                |
 | 📦 **Kho tự động**                | Cần trục cất và lấy pallet suốt ngày đêm                                                     |
+| 🎬 **Tham quan tự động**          | Chuyến bay 3 phút qua mọi bộ phận, kèm âm thanh nhà máy                                      |
 
 ## Tech stack
 
