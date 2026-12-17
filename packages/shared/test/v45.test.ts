@@ -109,5 +109,6 @@ describe('pausing one machine', () => {
     expect(() => e.pauseMachine(crane.id)).toThrow(/cannot be paused/);
     e.failMachine(id);
     expect(() => e.pauseMachine(id)).toThrow(/while FAULT/);
+    e.recoverMachine(id);
   });
 });
