@@ -16,7 +16,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 - A three-minute guided tour, optional factory sound generated in the browser, and day, night and inspection lighting.
 - Step-by-step process views for coil, Vislon and metal zippers.
 
-## ✨ Có gì bên trong
+## Getting started
 
 |                                   |                                                                                              |
 | --------------------------------- | -------------------------------------------------------------------------------------------- |
