@@ -43,6 +43,7 @@ export function phaseAt(
   busy: boolean,
 ): CyclePhase {
   if (status === 'PAUSED') return 'PAUSED';
+  if (isHalted(status)) return 'STOPPED';
   if (!busy) return 'IDLE';
   let phase: CyclePhase = 'PROCESSING';
   for (const w of windows ?? []) if (p >= w.from) phase = w.phase;
