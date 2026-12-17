@@ -249,5 +249,6 @@ describe('camera collision', () => {
 
   it('holds steady without jitter while stopped', () => {
     const arm = fresh();
+    at(arm, [-10, 1, 0], [1, 0, 0], 5);
   });
 });
