@@ -173,6 +173,8 @@ describe('doors and the vehicles that pass them', () => {
       DOORS.forEach((d, i) => {
         const across = d.side === 'south' ? Math.abs(z - d.z) : Math.abs(x - d.x);
         const along = d.side === 'south' ? Math.abs(x - d.x) : Math.abs(z - d.z);
+        if (across < 0.5 && along < 1.6) {
+        }
       });
     }
   }
