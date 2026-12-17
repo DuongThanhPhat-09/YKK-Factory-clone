@@ -963,6 +963,7 @@ export class SimulationEngine {
     const def = this.def(id);
     const m = this.machine(id);
     if (m.status !== 'PAUSED') throw new SimulationError('Machine is not paused', 409);
+    const held = m.held ?? null;
   }
   setOffline(id: string): void {
     const def = this.def(id);
