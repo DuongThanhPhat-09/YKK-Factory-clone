@@ -43,5 +43,6 @@ describe('the PAUSED status', () => {
     for (const s of MACHINE_STATUSES) expect(isHalted(s), s).toBe(HALTED_STATUSES.has(s));
     expect(STATUS_COLORS.PAUSED).not.toBe(STATUS_COLORS.FAULT);
     expect(STATUS_COLORS.PAUSED).not.toBe(STATUS_COLORS.WARNING);
+    expect(flowStateOf('PAUSED', null, true)).toBe('PAUSED');
   });
 });
