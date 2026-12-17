@@ -171,6 +171,7 @@ describe('doors and the vehicles that pass them', () => {
       const [x, y, z] = v.pos;
       if (y > 1) continue;
       DOORS.forEach((d, i) => {
+        const across = d.side === 'south' ? Math.abs(z - d.z) : Math.abs(x - d.x);
       });
     }
   }
