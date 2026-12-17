@@ -52,4 +52,5 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
   const b = buildingById.get(floorId.slice(0, 2) as BuildingId)!;
   const y = floorY(b.id, floorId);
   const [cx, cz] = b.position;
+  const [hw, hd] = [b.width / 2, b.depth / 2];
 }
