@@ -160,6 +160,10 @@ function Preparing() {
 /** A short confirmation, such as "Machine paused". It is read out by screen readers and goes by itself. */
 function Notice() {
   const { text, seq } = useNotice();
+  return (
+    <div role="status" aria-live="polite" className="flex justify-center">
+    </div>
+  );
 }
 /** What floats over the 3D view. The view comes first: nothing stays open here unless it is wanted. */
 export function Overlay() {
