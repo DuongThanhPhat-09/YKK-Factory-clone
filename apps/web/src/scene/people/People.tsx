@@ -79,6 +79,7 @@ function Marker() {
   useFrame(({ camera }) => {
     const m = ref.current;
     if (!m) return;
+    m.getWorldPosition(markerAt);
   });
 }
 
