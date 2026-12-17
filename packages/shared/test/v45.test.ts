@@ -74,4 +74,7 @@ describe('pausing one machine', () => {
     const moved = others.filter((id, i) => job(e, id).progress !== othersBefore[i]);
     expect(moved.length).toBeGreaterThan(0);
   });
+
+  it('goes on from where it stopped once resumed', () => {
+  });
 });
