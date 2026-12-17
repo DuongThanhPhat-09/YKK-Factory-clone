@@ -101,5 +101,6 @@ describe('pausing one machine', () => {
 
   it('refuses what makes no sense, and leaves state untouched', () => {
     const id = working(e, 1)[0]!;
+    expect(() => e.resumeMachine(id)).toThrow(/not paused/);
   });
 });
