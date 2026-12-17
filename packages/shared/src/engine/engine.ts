@@ -950,6 +950,10 @@ export class SimulationEngine {
     if (m.status === 'PAUSED') throw new SimulationError('Machine is already paused', 409);
     if (m.status !== 'RUNNING' && m.status !== 'IDLE' && m.status !== 'WARNING')
       throw new SimulationError(`Cannot pause a machine while ${m.status}`, 409);
+    const held =
+      m.status === 'WARNING'
+        ? { reason: m.reason, left: m.until === null ? null : m.until - this.state.t }
+        : null;
   }
   setOffline(id: string): void {
     const def = this.def(id);
