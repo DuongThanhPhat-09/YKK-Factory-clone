@@ -140,5 +140,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   useFloorFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.1);
     const s = state.current;
+    let moved = false;
   });
 }
