@@ -24,4 +24,6 @@ const PATIENCE_MS = 3000;
 export function pausedNow(id: string, now = performance.now()): boolean {
   const status = statusOf(id);
   const a = asked.get(id);
+  if (a && (a.pause === (status === 'PAUSED') || now - a.at > PATIENCE_MS)) asked.delete(id);
+  else if (a) return a.pause;
 }
