@@ -1,4 +1,4 @@
-# 🏭 YKK Nhơn Trạch – Nhà máy dây kéo 3D
+# YKK Nhon Trach Factory Simulator
 
 Một nhà máy sản xuất dây kéo thu nhỏ trong không gian 3D: máy móc vận hành, công nhân đi làm việc, xe nâng chở hàng, cần trục xếp kho và xe tải ra vào. Tất cả chạy ngay trên trình duyệt, không cần cài đặt gì thêm.
 
