@@ -155,4 +155,5 @@ export function follow(
   const from: V = fresh ? target : was!;
   const along: V = fresh ? dir : arm.dir!;
   arm.target = [target[0], target[1], target[2]];
+  arm.dir = [dir[0], dir[1], dir[2]];
 }
