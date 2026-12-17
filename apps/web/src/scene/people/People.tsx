@@ -75,6 +75,7 @@ const markerMaterial = new THREE.MeshBasicMaterial({
 const markerAt = new THREE.Vector3();
 /** The marker keeps about the same size on screen from afar, where it is needed most. */
 function Marker() {
+  const ref = useRef<THREE.Mesh>(null);
 }
 
 const AT_REST = newFigure();
