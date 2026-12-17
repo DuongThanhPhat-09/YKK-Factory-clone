@@ -71,7 +71,7 @@ apps/server       API server and database for the full version
 
 React 19, TypeScript, Vite, Three.js with React Three Fiber and Drei, Zustand and Tailwind CSS. The full version adds Fastify and Prisma with SQLite. Tests use Vitest.
 
----
+No paid services or downloaded 3D assets are used; all models and textures are generated in code.
 
 ## 📚 Tài liệu thêm
 
