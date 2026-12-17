@@ -144,6 +144,7 @@ function MachineCard({ id }: { id: string }) {
     <Frame
       id={def.id}
       name={def.name}
+      badge={<StatusBadge status={status} />}
       onClose={clearMachine}
       facts={
         <>
