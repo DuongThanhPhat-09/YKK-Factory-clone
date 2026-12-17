@@ -329,6 +329,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           material={hidden}
           position={[0, 0.95, 0]}
           raycast={catchesPointer}
+          userData={WORKER_PICK}
           onClick={pick}
           onPointerOver={(e) => {
             e.stopPropagation();
