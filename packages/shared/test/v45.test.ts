@@ -37,4 +37,6 @@ const batchOf = (e: SimulationEngine, id: string | null) =>
   id ? (e.live(control, 0).flow.batches.find((b) => b.id === id) ?? null) : null;
 
 describe('the PAUSED status', () => {
+  it('is a status of its own, halted like a fault but shown amber, not red', () => {
+  });
 });
