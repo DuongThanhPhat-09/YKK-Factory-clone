@@ -48,4 +48,5 @@ const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
 const RING = {
   off: new THREE.Color('#2a2f37'),
   hover: new THREE.Color('#fff4d6').multiplyScalar(1.15),
+  paused: new THREE.Color(STATUS_COLORS.PAUSED).multiplyScalar(1.6),
 };
