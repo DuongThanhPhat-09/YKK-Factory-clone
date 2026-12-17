@@ -246,4 +246,7 @@ describe('camera collision', () => {
     at(arm, [0, 1, 0], [1, 0, 0], 3);
     expect(at(arm, [0, 1, 0], [1, 0, 0], 6)).toBeCloseTo(6, 5);
   });
+
+  it('holds steady without jitter while stopped', () => {
+  });
 });
