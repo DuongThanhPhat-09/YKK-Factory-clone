@@ -123,3 +123,6 @@ export interface Arm {
 /** A target that moves this far, or a direction that turns this much (cosine), from one frame to the next has been set. */
 export const JUMP = 0.6;
 export const TURN = Math.cos(0.25);
+
+/** Rates, per second, at which the camera is brought out of something, and goes back to where it is wanted. */
+export const IN_RATE = 10;
