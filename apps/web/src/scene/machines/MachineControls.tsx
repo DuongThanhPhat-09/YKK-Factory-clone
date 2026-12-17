@@ -199,4 +199,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     const v = new THREE.Vector3(0, 0.16, 0.05).applyMatrix4(face);
     return [v.x, v.y, v.z];
   }, [tip, hover]);
+
+  const which = (e: ThreeEvent<PointerEvent | MouseEvent>) =>
+    e.instanceId === undefined ? null : e.instanceId;
 }
