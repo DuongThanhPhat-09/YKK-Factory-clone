@@ -103,5 +103,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     hits.userData['pick'] = PICK.control;
     for (const mesh of [rings, lamps]) for (let i = 0; i < n; i++) mesh.setColorAt(i, c.set('#000000'));
     heads.castShadow = box.castShadow = true;
+    return { heads, rings, lamps, box, hits };
   }, [items, n, boxes]);
 }
