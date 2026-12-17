@@ -6,8 +6,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 
 > This is an independent demonstration and is not affiliated with YKK. Layouts, machines, people and figures are simulated. See [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md) for what is modelled and why.
 
-> ⚠️ **Đây là dự án demo độc lập, không phải hệ thống chính thức của YKK.**
-> Bố trí nhà xưởng, máy móc, con người và số liệu đều là mô phỏng. Xem thêm [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md).
+## Features
 
 ---
 
