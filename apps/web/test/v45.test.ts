@@ -113,5 +113,6 @@ describe('a paused machine as drawn', () => {
     advanceDrive(d, ID, 1 / 60);
     expect(d.time).toBeGreaterThan(held.time);
     expect(d.time - held.time).toBeLessThan(0.01);
+    run(d, 3);
   });
 });
