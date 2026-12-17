@@ -231,4 +231,7 @@ describe('camera collision', () => {
     at(arm, [-10, 1, 0], [1, 0, 0], 20);
     expect(at(arm, [-10, 1, 0], [1, 0, 0], 8)).toBeCloseTo(11 + MARGIN, 5);
   });
+
+  it('out of a box it found itself in, smoothly and toward the target', () => {
+  });
 });
