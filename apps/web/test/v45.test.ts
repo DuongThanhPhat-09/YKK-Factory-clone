@@ -114,5 +114,6 @@ describe('a paused machine as drawn', () => {
     expect(d.time).toBeGreaterThan(held.time);
     expect(d.time - held.time).toBeLessThan(0.01);
     run(d, 3);
+    expect(d.time).toBeGreaterThan(held.time + 1);
   });
 });
