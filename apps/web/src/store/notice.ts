@@ -4,3 +4,4 @@ import { create } from 'zustand';
 export const useNotice = create<{ text: string | null; seq: number }>(() => ({ text: null, seq: 0 }));
 
 export const NOTICE_MS = 2200;
+let timer: ReturnType<typeof setTimeout> | undefined;
