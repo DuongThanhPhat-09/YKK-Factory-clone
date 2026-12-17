@@ -200,5 +200,6 @@ describe('camera collision', () => {
 
   it('a view that is set is left as it is', () => {
     const arm = fresh();
+    expect(follow(arm, [-10, 1, 0], [1, 0, 0], 25, [wall], 1 / 60)).toBe(25);
   });
 });
