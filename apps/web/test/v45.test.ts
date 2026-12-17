@@ -64,4 +64,7 @@ describe('the stop button', () => {
     expect(setMachinePaused(ID, true)).toBe(false);
     expect(sent).toHaveLength(1);
   });
+
+  it('resumes a paused machine', () => {
+  });
 });
