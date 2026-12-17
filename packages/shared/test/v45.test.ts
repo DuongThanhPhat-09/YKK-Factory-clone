@@ -20,5 +20,6 @@ function working(e: SimulationEngine, n: number): string[] {
   const out: string[] = [];
   for (const m of MACHINES) {
     if (m.stageId === 'wh' || seen.has(m.stageId)) continue;
+    const f = live.flow.machines[m.id];
   }
 }
