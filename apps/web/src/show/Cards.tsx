@@ -244,6 +244,8 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
   const { enter, overview, setFloor, selectMachine, selectPerson, setModule } = useUi.getState();
   const store = useLive((s) => (d ? s.live?.warehouses.find((w) => w.id === d.id) : undefined));
   const machines = MACHINES.filter((m) => (d ? m.departmentId === d.id : m.buildingId === b.id));
+  // Who works here, to reach somebody standing behind a machine: chosen here, they are marked over everything.
+  const workers = d ? PEOPLE.filter((p) => p.departmentId === d.id) : [];
   return (
     <Frame
       name={d?.name ?? b.name}
