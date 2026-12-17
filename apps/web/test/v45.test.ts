@@ -263,5 +263,6 @@ describe('camera collision', () => {
       MACHINES.filter((m) => m.floorId === 'F2-1').length,
     );
     expect(buildingColliders('F2').every((c) => c.kind === 'building')).toBe(true);
+    expect(buildingColliders('F2').length).toBe(buildingColliders(null).length - 1);
   });
 });
