@@ -137,6 +137,7 @@ function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
   const part = useUi((s) => s.machinePart);
   const close = useUi((s) => s.closeUp);
+  const status = useLive((s) => s.live?.machines[id]?.status ?? 'OFFLINE');
   const { clearMachine, viewMachinePart, focusMachine } = useUi.getState();
   const crane = def.type === 'asrs';
   return (
