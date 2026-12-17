@@ -109,4 +109,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
 
   /** Where each face is, and how far each head is pressed in. */
   const state = useRef({ faces: [] as THREE.Matrix4[], press: [] as number[], shown: [] as string[] });
+  useLayoutEffect(() => {
+  }, [items, meshes, placements]);
 }
