@@ -53,3 +53,6 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
   say(pause ? `Machine paused · ${id}` : `Machine resumed · ${id}`);
   return true;
 }
+
+/** The button: pauses a machine that runs, resumes one that is paused. */
+export const toggleMachine = (id: string): boolean => setMachinePaused(id, !pausedNow(id));
