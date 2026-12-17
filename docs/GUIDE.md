@@ -345,7 +345,7 @@ The toolbar at the bottom of the 3D view has, from the left: reset camera, top v
 
 Goods are coloured blue (raw), cyan (intermediate), green (finished), orange (waiting or blocked) or red (rejected) while material flow is on; hover over the colours for their meaning. These are views only. They do not change production.
 
-Machine status is always shown as an icon with a word: Running (green), Idle (yellow), Warning (orange), Fault (red), Maintenance (blue), Offline (grey).
+Machine status is always shown as an icon with a word: Running (green), Idle (yellow), Warning (orange), Paused (amber, stopped by an operator), Fault (red), Maintenance (blue), Offline (grey).
 
 ### Graphics presets
 
