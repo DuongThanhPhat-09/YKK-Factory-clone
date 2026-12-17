@@ -168,6 +168,7 @@ describe('doors and the vehicles that pass them', () => {
       w.was = open > 0;
     });
     for (const v of e.state.flow.vehicles) {
+      const [x, y, z] = v.pos;
     }
   }
 });
