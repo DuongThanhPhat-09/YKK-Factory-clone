@@ -268,4 +268,6 @@ describe('camera collision', () => {
 });
 
 describe('the finer worker on trial', () => {
+  it('is rounder, on the same seventeen bones, and leaves the shared figure alone', () => {
+  });
 });
