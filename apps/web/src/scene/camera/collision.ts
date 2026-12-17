@@ -75,5 +75,6 @@ export function buildingColliders(open: BuildingId | null): Collider[] {
   return BUILDINGS.filter((b: BuildingDef) => b.id !== open).map((b) => {
     const [cx, cz] = b.position;
     const h = b.floors.length * b.floorHeight + 1.2;
+    return box('building', cx - b.width / 2, 0, cz - b.depth / 2, cx + b.width / 2, h, cz + b.depth / 2);
   });
 }
