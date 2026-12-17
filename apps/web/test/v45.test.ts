@@ -164,4 +164,7 @@ describe('picking', () => {
     expect(picked([hit(1), hit(5, PICK.door)])!.distance).toBe(5);
     expect(picked([hit(1)])).toBeNull();
   });
+
+  it('a handler leaves the event to a more specific target close behind', () => {
+  });
 });
