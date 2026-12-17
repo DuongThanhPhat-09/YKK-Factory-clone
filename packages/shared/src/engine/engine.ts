@@ -971,6 +971,7 @@ export class SimulationEngine {
       this.setStatus(def, 'WARNING', held.reason);
     } else this.setStatus(def, 'RUNNING', null);
   }
+
   setOffline(id: string): void {
     const def = this.def(id);
     const m = this.machine(id);
