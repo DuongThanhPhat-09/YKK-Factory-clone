@@ -69,7 +69,7 @@ apps/server       API server and database for the full version
 
 ## Tech stack
 
-React · Three.js · React Three Fiber · TypeScript · Zustand · Tailwind CSS · Vite · Vitest
+React 19, TypeScript, Vite, Three.js with React Three Fiber and Drei, Zustand and Tailwind CSS. The full version adds Fastify and Prisma with SQLite. Tests use Vitest.
 
 ---
 
