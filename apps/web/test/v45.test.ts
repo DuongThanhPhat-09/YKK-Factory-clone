@@ -130,6 +130,7 @@ describe('where the stop button is', () => {
     const seen = new Set<string>();
     for (const m of MACHINES) {
       if (m.stageId === 'wh') continue;
+      const key = `${m.type}:${variantOf(m)}`;
     }
   });
 });
