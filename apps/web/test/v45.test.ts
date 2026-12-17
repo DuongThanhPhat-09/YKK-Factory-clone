@@ -190,4 +190,7 @@ describe('camera collision', () => {
     return d;
   };
   const fresh = (): Arm => ({ shown: 0, free: true });
+
+  it('finds where a ray runs through a box', () => {
+  });
 });
