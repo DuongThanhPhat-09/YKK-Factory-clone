@@ -13,6 +13,7 @@ import {
   type MaterialType,
   PEOPLE,
   personById,
+  PROFILES,
   warehouseById,
 } from '@twin/shared';
 import { DoorOpen, Grid3x3, ZoomIn } from 'lucide-react';
