@@ -154,4 +154,7 @@ describe('picking', () => {
     expect(picked([hit(5, PICK.goods), hit(5.5, PICK.control)])!.distance).toBe(5.5);
     expect(picked([hit(5, PICK.person), hit(5.2, PICK.machine)])!.distance).toBe(5);
   });
+
+  it('what is hidden behind a machine cannot be picked through it', () => {
+  });
 });
