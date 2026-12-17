@@ -117,5 +117,6 @@ describe('pausing one machine', () => {
     e.warnMachine(id);
     const reason = e.live(control, 0).machines[id]!.reason;
     e.pauseMachine(id);
+    e.runFor(3);
   });
 });
