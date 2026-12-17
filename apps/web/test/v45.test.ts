@@ -213,5 +213,6 @@ describe('camera collision', () => {
   });
 
   it('turning around the target does not carry it through a wall', () => {
+    const arm = fresh();
   });
 });
