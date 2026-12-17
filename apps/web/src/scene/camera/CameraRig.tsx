@@ -46,6 +46,8 @@ export function CameraRig() {
     if (import.meta.env.DEV) Object.assign(window, { __twinCamera: { arm: arm.current, colliders } });
   }, [colliders]);
   const lastEnd = useRef(0);
+  useFrame((_, rawDt) => {
+  }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
   const covered = details && size.width > 1000 ? DETAILS : 0;
