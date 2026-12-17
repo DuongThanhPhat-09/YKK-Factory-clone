@@ -183,5 +183,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   useEffect(() => {
     if (hover === null || !here) return;
     document.body.style.cursor = 'pointer';
+    return () => {
+    };
   }, [hover, here]);
 }
