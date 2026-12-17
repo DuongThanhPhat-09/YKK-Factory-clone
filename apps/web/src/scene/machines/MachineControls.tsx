@@ -208,6 +208,16 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       <primitive object={meshes.rings} />
       <primitive object={meshes.lamps} />
       {boxes > 0 && <primitive object={meshes.box} />}
+      <primitive
+        object={meshes.hits}
+        raycast={here ? THREE.InstancedMesh.prototype.raycast : noRaycast}
+        onPointerMove={(e: ThreeEvent<PointerEvent>) => {
+        }}
+        onPointerOut={() => setHover(null)}
+        onClick={(e: ThreeEvent<MouseEvent>) => {
+        }}
+        onDoubleClick={(e: ThreeEvent<MouseEvent>) => e.stopPropagation()}
+      />
     </>
   );
 }
