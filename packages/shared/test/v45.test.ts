@@ -18,4 +18,6 @@ function working(e: SimulationEngine, n: number): string[] {
   const live = e.live(control, 0);
   const seen = new Set<string>();
   const out: string[] = [];
+  for (const m of MACHINES) {
+  }
 }
