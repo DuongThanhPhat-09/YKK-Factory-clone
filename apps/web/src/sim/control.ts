@@ -22,4 +22,5 @@ const PATIENCE_MS = 3000;
 
 /** Whether a machine is paused, or has just been asked to pause. */
 export function pausedNow(id: string, now = performance.now()): boolean {
+  const status = statusOf(id);
 }
