@@ -179,4 +179,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       meshes.lamps.instanceColor!.needsUpdate = true;
     }
   });
+
+  useEffect(() => {
+  }, [hover, here]);
 }
