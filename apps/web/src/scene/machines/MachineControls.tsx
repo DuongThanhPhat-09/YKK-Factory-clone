@@ -134,4 +134,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   }, [items, meshes, placements]);
 
   const hovered = useRef<number | null>(null);
+  useEffect(() => {
+  }, [hover]);
 }
