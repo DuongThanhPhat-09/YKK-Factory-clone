@@ -228,6 +228,7 @@ export function Overlay() {
           <span className="hidden lg:block" />
           <div className="flex flex-col items-center gap-2">
             <Preparing />
+            <Notice />
             {showFlow && <Route />}
             <Toolbar />
           </div>
