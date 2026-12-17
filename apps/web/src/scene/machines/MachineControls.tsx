@@ -141,5 +141,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     const dt = Math.min(rawDt, 0.1);
     const s = state.current;
     let moved = false;
+    let lit = false;
   });
 }
