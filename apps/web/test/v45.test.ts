@@ -124,3 +124,6 @@ describe('a paused machine as drawn', () => {
     expect(PHASE_LABEL.PAUSED).toBe('Paused');
   });
 });
+
+describe('where the stop button is', () => {
+});
