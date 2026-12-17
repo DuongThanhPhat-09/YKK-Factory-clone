@@ -252,6 +252,7 @@ describe('changing the quality', () => {
     expect(sun.castShadow).toBe(true);
     // An unlit material would keep the shader just compiled for the look to come: its next draw picks its own again.
     const material = (scene.children[1] as THREE.Mesh).material as THREE.Material;
+    expect(props.get(material)!.__version).toBeUndefined();
     seen.length = 0;
     for (const _ of compile(
       { ...s, effects: true, shadows: undefined },
