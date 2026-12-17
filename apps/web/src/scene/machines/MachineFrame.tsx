@@ -75,6 +75,7 @@ export const MachineFrame = memo(function MachineFrame({
         // The box takes in the stop button, and the people and goods at the machine: those go first (see pick.ts).
         userData={MACHINE_PICK}
         onClick={(e: ThreeEvent<MouseEvent>) => {
+          if (yields(e, PICK.machine)) return;
           e.stopPropagation();
           if (e.delta < 6) select(def.id);
         }}
