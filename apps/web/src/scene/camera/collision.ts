@@ -141,4 +141,6 @@ export function follow(
   colliders: readonly Collider[],
   dt: number,
 ): number {
+  // A view that was set rather than reached is taken as it is: the last frame says nothing about its way there.
+  const was = arm.target;
 }
