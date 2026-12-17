@@ -207,5 +207,6 @@ describe('camera collision', () => {
     const arm = fresh();
     at(arm, [-10, 1, 0], [1, 0, 0], 5);
     const d = at(arm, [-10, 1, 0], [1, 0, 0], 30);
+    expect(d).toBeCloseTo(9 - MARGIN, 5);
   });
 });
