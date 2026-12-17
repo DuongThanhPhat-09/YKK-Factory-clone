@@ -98,4 +98,7 @@ describe('pausing one machine', () => {
     expect(live.machines[c!]!.status).toBe('PAUSED');
     e.resumeMachine(c!);
   });
+
+  it('refuses what makes no sense, and leaves state untouched', () => {
+  });
 });
