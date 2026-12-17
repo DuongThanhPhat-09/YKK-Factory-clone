@@ -157,5 +157,7 @@ describe('doors and the vehicles that pass them', () => {
     e.step();
     e.drainEvents();
     const doors = e.state.flow.doors!;
+    DOORS.forEach((d, i) => {
+    });
   }
 });
