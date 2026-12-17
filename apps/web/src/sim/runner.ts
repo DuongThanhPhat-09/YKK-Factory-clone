@@ -77,6 +77,8 @@ export class Runner {
         return;
       case 'machine':
         try {
+          if (o.pause) this.engine.pauseMachine(o.machineId);
+          else this.engine.resumeMachine(o.machineId);
         } catch {
           // Asked twice, or for a machine that cannot: the next message shows how it stands.
         }
