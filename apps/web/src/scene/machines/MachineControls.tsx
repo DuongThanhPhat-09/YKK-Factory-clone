@@ -122,6 +122,10 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const face = s.faces[i]!;
       meshes.hits.setMatrixAt(i, face);
       meshes.rings.setMatrixAt(i, m.copy(face).multiply(local.makeTranslation(0, 0, 0.002)));
+      meshes.lamps.setMatrixAt(
+        i,
+        m.copy(face).multiply(local.makeTranslation(LAMP_AT.x, LAMP_AT.y, LAMP_AT.z)),
+      );
     });
   }, [items, meshes, placements]);
 }
