@@ -809,7 +809,7 @@ export class FlowLedger {
   updateJobStatus(): void {
     for (const [id, job] of Object.entries(this.f.jobs)) {
       const status = this.s.machines[id]!.status;
-      const stopped = status === 'FAULT' || status === 'MAINTENANCE' || status === 'OFFLINE';
+      const stopped = isHalted(status);
       const out = this.f.batches[job.out]!;
       const want = stopped ? 'BLOCKED' : 'PROCESSING';
       if (out.status !== want) this.move(out, want);
