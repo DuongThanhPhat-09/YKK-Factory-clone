@@ -147,4 +147,8 @@ describe('doors and the vehicles that pass them', () => {
   const e = SimulationEngine.create(undefined, true);
   e.tickMin = CALM_TICK_MIN;
   const t0 = e.state.t;
+  const ways = new Map(
+    DOORS.map((d) => [
+    ]),
+  );
 });
