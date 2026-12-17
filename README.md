@@ -57,7 +57,7 @@ If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **
 | `npm run typecheck`  | Run strict TypeScript checks across all packages                         |
 | `npm run lint`       | Run ESLint                                                               |
 
-## 💻 Chạy trên máy của bạn
+The full version adds production figures, alarms, maintenance planning, batch tracing and what-if scenarios. It needs a local SQLite database; run `npm run setup` once before `npm run dev:server`. See the [guide](docs/GUIDE.md#the-full-version-with-a-server) for details.
 
 Cần **Node.js 20.19** trở lên.
 
