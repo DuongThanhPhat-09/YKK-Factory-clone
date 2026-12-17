@@ -43,7 +43,7 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 | Change lighting                         | **Lighting**: Day, Night or Inspection                                 |
 | Control simulation speed                | Clock in the top bar: pause, 1x, 2x or 5x                              |
 
-## 🌟 Những chỗ nên xem
+If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **Adjust when slow**.
 
 1. **Factory tour** (biểu tượng clapperboard trên thanh công cụ): 3 phút đi qua mọi bộ phận.
 2. **Bên ngoài Nhà xưởng 3**: xe nâng đưa pallet qua cửa lớn, xe tải nâng hàng lên rồi chạy đi.
