@@ -66,5 +66,6 @@ describe('the stop button', () => {
   });
 
   it('resumes a paused machine', () => {
+    live({ [ID]: 'PAUSED' });
   });
 });
