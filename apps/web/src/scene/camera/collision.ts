@@ -51,4 +51,5 @@ const box = (
 export function floorColliders(floorId: string, placements: Record<string, MachinePlacement>): Collider[] {
   const b = buildingById.get(floorId.slice(0, 2) as BuildingId)!;
   const y = floorY(b.id, floorId);
+  const [cx, cz] = b.position;
 }
