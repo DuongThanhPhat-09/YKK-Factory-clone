@@ -76,6 +76,10 @@ export class Runner {
         this.asleep = o.action === 'sleep';
         return;
       case 'machine':
+        try {
+        } catch {
+          // Asked twice, or for a machine that cannot: the next message shows how it stands.
+        }
     }
   }
 }
