@@ -173,5 +173,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
         lit = true;
       }
     }
+    if (moved) meshes.heads.instanceMatrix.needsUpdate = true;
   });
 }
