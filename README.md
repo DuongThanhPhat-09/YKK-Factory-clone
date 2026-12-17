@@ -20,6 +20,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | ⏸️ **Dừng từng máy**              | Bấm nút đỏ trên bảng điều khiển: máy dừng đúng chỗ, phần còn lại vẫn chạy                    |
 | 👷 **Công nhân**                  | 14 người (hư cấu) đi tuần, kiểm tra máy, bê hàng, đóng gói, nghỉ giải lao và nhường đường xe |
 | 🚚 **Xe, cửa, thang máy, xe tải** | Chạy chung một đồng hồ, không bao giờ va chạm                                                |
+| 📦 **Kho tự động**                | Cần trục cất và lấy pallet suốt ngày đêm                                                     |
 
 ## Tech stack
 
