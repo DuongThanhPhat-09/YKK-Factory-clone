@@ -10,3 +10,4 @@ import type { Intersection } from '@react-three/fiber';
  * Something further back is hidden behind what is in front, and cannot be picked through it.
  */
 export const PICK = { machine: 0, door: 1, goods: 2, person: 3, control: 4 } as const;
+export type PickRank = (typeof PICK)[keyof typeof PICK];
