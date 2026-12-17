@@ -45,6 +45,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | Đổi tầng                            | Nút tầng trên thanh vị trí, hoặc **Floor** trên thanh công cụ  |
 | Tìm một bộ phận hoặc máy            | Nút danh sách ở bên trái thanh vị trí                          |
 | Xem máy đang làm gì                 | Chọn máy, rồi bấm **Input**, **Process** hoặc **Output**       |
+| Dừng hoặc chạy tiếp một máy         | Bấm nút đỏ trên máy, hoặc **Pause** / **Resume** trong thẻ máy |
 
 ```bash
 npm install
