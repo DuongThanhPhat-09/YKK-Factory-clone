@@ -8,6 +8,7 @@ export const PACE: Record<MachineStatus, number> = {
   RUNNING: 1,
   WARNING: 0.55,
   IDLE: 0,
+  PAUSED: 0,
   FAULT: 0,
   MAINTENANCE: 0,
   OFFLINE: 0,
