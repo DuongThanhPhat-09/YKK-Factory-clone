@@ -21,6 +21,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 Requires Node.js 20.19 or newer.
 
 ```bash
+npm install
 
 **Thao tác thường dùng**
 
