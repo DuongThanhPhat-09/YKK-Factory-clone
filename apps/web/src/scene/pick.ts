@@ -1,1 +1,12 @@
 import type { Intersection } from '@react-three/fiber';
+
+/*
+ * Which of several things under the pointer a click goes to. Everything that can be clicked is caught by a simple
+ * invisible volume, a little larger than what it stands for: a machine by its whole box, a worker by a column, goods by
+ * a box around them. Where such volumes overlap, the nearest one alone would often be the wrong one: the box of a loom
+ * takes in the operator standing at it, and the goods at an infeed cover the stop button beside them.
+ *
+ * So the nearest hit wins, unless a more specific thing is hit just behind it, within PICK_DEPTH: then that one does.
+ * Something further back is hidden behind what is in front, and cannot be picked through it.
+ */
+export const PICK = { machine: 0, door: 1, goods: 2, person: 3, control: 4 } as const;
