@@ -50,6 +50,7 @@ export function CameraRig() {
     const c = ref.current;
     if (!c) return;
     c.getTarget(aim);
+    const want = camera.position.distanceTo(aim);
   }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
