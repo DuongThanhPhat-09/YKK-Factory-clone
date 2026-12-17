@@ -190,4 +190,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   useEffect(() => {
     if (!here) setHover(null);
   }, [here]);
+
+  const tip = hover !== null && here && items[hover] ? items[hover] : null;
 }
