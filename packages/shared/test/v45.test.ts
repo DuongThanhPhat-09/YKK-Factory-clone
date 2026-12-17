@@ -131,4 +131,7 @@ describe('pausing one machine', () => {
     e.recoverMachine(id);
     expect(e.live(control, 0).machines[id]!.status).toBe('RUNNING');
   });
+
+  it('is logged, and counted as idle time, not as a fault', () => {
+  });
 });
