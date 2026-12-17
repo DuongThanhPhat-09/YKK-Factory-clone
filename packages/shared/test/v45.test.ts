@@ -79,5 +79,6 @@ describe('pausing one machine', () => {
     const { progress: held, batch } = job(e, a!);
     e.resumeMachine(a!);
     expect(e.live(control, 0).machines[a!]!.status).toBe('RUNNING');
+    e.runFor(2);
   });
 });
