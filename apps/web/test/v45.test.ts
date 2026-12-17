@@ -100,5 +100,6 @@ describe('a paused machine as drawn', () => {
     set('RUNNING');
     const d = { ...driveOf(ID) };
     run(d, 5);
+    expect(PACE.PAUSED).toBe(0);
   });
 });
