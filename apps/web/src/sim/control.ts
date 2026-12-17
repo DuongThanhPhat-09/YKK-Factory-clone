@@ -51,4 +51,5 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
       },
     );
   say(pause ? `Machine paused · ${id}` : `Machine resumed · ${id}`);
+  return true;
 }
