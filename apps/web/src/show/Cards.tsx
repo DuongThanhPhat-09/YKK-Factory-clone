@@ -117,6 +117,7 @@ function CraneFacts({ id }: { id: string }) {
 /** Pause or resume, the same as the red button on the machine's panel. */
 function PauseButton({ id }: { id: string }) {
   const status = useLive((s) => s.live?.machines[id]?.status ?? 'OFFLINE');
+  const paused = status === 'PAUSED';
 }
 function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
