@@ -38,5 +38,6 @@ const batchOf = (e: SimulationEngine, id: string | null) =>
 
 describe('the PAUSED status', () => {
   it('is a status of its own, halted like a fault but shown amber, not red', () => {
+    expect(MACHINE_STATUSES).toContain('PAUSED');
   });
 });
