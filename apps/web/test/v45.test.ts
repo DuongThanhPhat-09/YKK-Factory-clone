@@ -46,5 +46,6 @@ describe('the stop button', () => {
   let clock = 0;
   beforeEach(() => {
     vi.spyOn(performance, 'now').mockReturnValue((clock += 10_000));
+    sent.length = 0;
   });
 });
