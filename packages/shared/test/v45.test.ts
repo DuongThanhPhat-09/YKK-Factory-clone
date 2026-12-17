@@ -184,5 +184,6 @@ describe('doors and the vehicles that pass them', () => {
   }
 
   it('every door is used within two hours', () => {
+    for (const [id, w] of ways) expect(w.frames, id).toBeGreaterThan(0);
   });
 });
