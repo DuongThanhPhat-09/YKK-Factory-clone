@@ -78,4 +78,5 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
         .map((def) => ({ def, place: controlOf(machineModel(def.type as ModelType, variantOf(def))) })),
     [machines],
   );
+  const placements = useLive((s) => s.placements);
 }
