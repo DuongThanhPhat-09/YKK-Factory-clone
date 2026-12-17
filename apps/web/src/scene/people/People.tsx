@@ -331,9 +331,9 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
           raycast={catchesPointer}
           userData={WORKER_PICK}
           onClick={pick}
-          onPointerOver={(e) => {
-            e.stopPropagation();
-            document.body.style.cursor = 'pointer';
+          onPointerMove={(e) => {
+          }}
+          onPointerOut={() => {
           }}
           onPointerOut={() => (document.body.style.cursor = '')}
         />
