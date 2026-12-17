@@ -227,5 +227,6 @@ describe('camera collision', () => {
   });
 
   it('from beyond a wall, coming closer stops at it', () => {
+    const arm = fresh();
   });
 });
