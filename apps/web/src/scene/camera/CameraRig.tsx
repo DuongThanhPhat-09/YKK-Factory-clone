@@ -33,6 +33,13 @@ export function CameraRig() {
   const shown = useStage((s) => s.shown);
   const placements = useLive((s) => s.placements);
 
+  // What the camera keeps out of: the walls, machines and racks of the open floor, and the other buildings.
+  const colliders = useMemo(
+    () => [
+    ],
+    [shown, placements],
+  );
+
   // Centre the view on what the panel leaves free rather than on the canvas.
   const covered = details && size.width > 1000 ? DETAILS : 0;
   const shift = useRef({ now: 0, w: 0, h: 0 });
