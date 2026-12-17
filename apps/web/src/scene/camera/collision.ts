@@ -30,3 +30,5 @@ export interface Collider {
 
 /** Room kept between the camera and a surface, in metres. More than the nearest the near plane comes. */
 export const MARGIN = 0.35;
+/** Thickness of a wall as a collider, inward from its outer face: it takes in the columns that stand along it. */
+export const WALL_DEPTH = 1.1;
