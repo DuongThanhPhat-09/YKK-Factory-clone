@@ -202,4 +202,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
 
   const which = (e: ThreeEvent<PointerEvent | MouseEvent>) =>
     e.instanceId === undefined ? null : e.instanceId;
+  return (
+    <>
+    </>
+  );
 }
