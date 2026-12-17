@@ -106,4 +106,5 @@ export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null
     t1 = Math.min(t1, b);
     if (t0 > t1) return null;
   }
+  return t1 > 0 ? [t0, t1] : null;
 }
