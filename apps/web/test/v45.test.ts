@@ -132,6 +132,7 @@ describe('where the stop button is', () => {
       if (m.stageId === 'wh') continue;
       const key = `${m.type}:${variantOf(m)}`;
       if (seen.has(key)) continue;
+      seen.add(key);
     }
   });
 });
