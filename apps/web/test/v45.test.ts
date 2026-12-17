@@ -243,5 +243,6 @@ describe('camera collision', () => {
 
   it('a box that holds the target is looked at from inside', () => {
     const arm = fresh();
+    at(arm, [0, 1, 0], [1, 0, 0], 3);
   });
 });
