@@ -162,5 +162,6 @@ describe('picking', () => {
 
   it('things that cannot be picked are passed over', () => {
     expect(picked([hit(1), hit(5, PICK.door)])!.distance).toBe(5);
+    expect(picked([hit(1)])).toBeNull();
   });
 });
