@@ -61,5 +61,6 @@ describe('pausing one machine', () => {
     const before = job(e, a!);
     const others = working(e, 6).filter((id) => id !== a);
     const othersBefore = others.map((id) => job(e, id).progress);
+    e.pauseMachine(a!);
   });
 });
