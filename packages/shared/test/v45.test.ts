@@ -94,5 +94,6 @@ describe('pausing one machine', () => {
     e.resumeMachine(b!);
     e.runFor(5);
     const live = e.live(control, 0);
+    expect(live.machines[b!]!.status).not.toBe('PAUSED');
   });
 });
