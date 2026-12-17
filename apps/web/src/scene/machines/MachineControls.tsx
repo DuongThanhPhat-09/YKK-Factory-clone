@@ -161,6 +161,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const look = `${status}:${paused ? 1 : 0}:${hovered.current === i ? 1 : 0}`;
       if (look !== s.shown[i]) {
         s.shown[i] = look;
+        const over = hovered.current === i;
       }
     }
   });
