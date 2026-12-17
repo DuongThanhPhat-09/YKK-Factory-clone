@@ -69,3 +69,7 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
   }
   return list;
 }
+
+/** Each building as one block, for the camera outside. The one whose floor is open is left out: it is cut open. */
+export function buildingColliders(open: BuildingId | null): Collider[] {
+}
