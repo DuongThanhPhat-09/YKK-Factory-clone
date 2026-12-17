@@ -137,5 +137,6 @@ describe('pausing one machine', () => {
     e.drainEvents();
     e.pauseMachine(id);
     const events = e.drainEvents();
+    expect(JSON.stringify(events)).toMatch(/Paused by operator/);
   });
 });
