@@ -168,6 +168,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     body.add(...bones, ...meshes);
     for (const m of meshes) m.bind(skeleton, new THREE.Matrix4());
     return { body, bones, meshes, skeleton };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- def follows from i
   }, [i]);
   useEffect(() => {
     drawn.meshes.forEach((m) => takeFigure(m.geometry));
