@@ -223,6 +223,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
         }}
         onDoubleClick={(e: ThreeEvent<MouseEvent>) => e.stopPropagation()}
       />
+      {tip && tipAt && <ControlTip id={tip.def.id} at={tipAt} />}
     </>
   );
 }
