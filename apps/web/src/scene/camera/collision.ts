@@ -168,6 +168,7 @@ export function follow(
     const p = span(from, along, c, MARGIN);
     if (!p || arm.shown <= p[0] + tol) cap = Math.min(cap, Math.max(t0, 0));
     else if (arm.shown >= p[1] - tol) {
+      if (want < t1) floor = Math.max(floor, t1);
     } else out = Math.min(out, Math.max(t0, 0));
   }
 }
