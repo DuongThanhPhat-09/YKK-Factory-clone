@@ -24,6 +24,7 @@ import { playback } from '../flow/FlowGoods';
 import { Builder, type Part, range } from '../kit';
 import { castsShadow, MATERIALS } from '../materials/surfaces';
 import { noRaycast, Parts } from '../Parts';
+import { PICK, pickRank, yields } from '../pick';
 import {
   drumAt,
   rollingHousing,
