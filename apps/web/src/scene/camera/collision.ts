@@ -172,4 +172,5 @@ export function follow(
     } else out = Math.min(out, Math.max(t0, 0));
   }
   const goal = Math.max(Math.min(want, cap, out), Math.min(floor, cap));
+  let next: number;
 }
