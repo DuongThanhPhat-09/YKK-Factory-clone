@@ -10,3 +10,4 @@ import { Builder } from '../kit';
 import { Label } from '../Label';
 import { inOneDraw } from '../materials/solid';
 import { MATERIALS } from '../materials/surfaces';
+import { noRaycast } from '../Parts';
