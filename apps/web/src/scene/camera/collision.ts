@@ -74,5 +74,6 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
 export function buildingColliders(open: BuildingId | null): Collider[] {
   return BUILDINGS.filter((b: BuildingDef) => b.id !== open).map((b) => {
     const [cx, cz] = b.position;
+    const h = b.floors.length * b.floorHeight + 1.2;
   });
 }
