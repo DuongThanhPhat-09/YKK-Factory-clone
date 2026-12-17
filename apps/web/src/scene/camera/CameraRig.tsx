@@ -57,6 +57,7 @@ export function CameraRig() {
     if (touring || move.current || useStage.getState().phase === 'TRANSITIONING' || want < 1e-3) {
       a.shown = want;
       a.free = true;
+      a.target = undefined;
     }
   }, -0.5);
 
