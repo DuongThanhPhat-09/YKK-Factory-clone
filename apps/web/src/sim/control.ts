@@ -28,3 +28,10 @@ export function pausedNow(id: string, now = performance.now()): boolean {
   else if (a) return a.pause;
   return status === 'PAUSED';
 }
+
+/**
+ * Pauses or resumes one machine, in the simulation that runs in this browser or on the optional server. Only that
+ * machine stops: the factory goes on, and the machine keeps its job where it is.
+ */
+export function setMachinePaused(id: string, pause: boolean): boolean {
+}
