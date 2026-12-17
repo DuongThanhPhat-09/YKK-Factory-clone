@@ -282,5 +282,6 @@ describe('the finer worker on trial', () => {
     expect(fine.getAttribute('position')).not.toBe(plain.getAttribute('position'));
     expect(figureGeometry(lookOf(1), true).getAttribute('position')).toBe(plain.getAttribute('position'));
     expect(figureUsers()).toEqual(users);
+    fine.dispose();
   });
 });
