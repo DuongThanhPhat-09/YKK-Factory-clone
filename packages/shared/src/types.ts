@@ -13,6 +13,7 @@ export type MachineStatus = (typeof MACHINE_STATUSES)[number];
 
 /** Statuses in which a machine makes nothing, whatever material it has: it holds its work where it is. */
 export const HALTED_STATUSES: ReadonlySet<MachineStatus> = new Set<MachineStatus>([
+  'PAUSED',
 ]);
 export const STATUS_COLORS: Record<MachineStatus, string> = {
   RUNNING: '#10B981',
