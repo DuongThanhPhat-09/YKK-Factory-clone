@@ -50,6 +50,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | Xem hàng di chuyển giữa các bộ phận | **Material flow**                                              |
 | Đổi ánh sáng                        | **Lighting**: Day, Night hoặc Inspection                       |
 | Tăng tốc thời gian                  | Đồng hồ trên thanh trên cùng: tạm dừng, 1×, 2×, 5×             |
+| Về góc nhìn ban đầu                 | **Reset camera**                                               |
 
 ```bash
 npm install
