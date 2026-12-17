@@ -128,5 +128,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       );
       if (item.place.box) meshes.box.setMatrixAt(k++, face);
     });
+    for (const x of [meshes.hits, meshes.rings, meshes.lamps, meshes.box])
+      x.instanceMatrix.needsUpdate = true;
   }, [items, meshes, placements]);
 }
