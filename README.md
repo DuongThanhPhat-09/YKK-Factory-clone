@@ -43,6 +43,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 | ----------------------------------- | -------------------------------------------------------------- |
 | Vào trong nhà xưởng                 | Chọn tòa nhà, rồi bấm **Enter**                                |
 | Đổi tầng                            | Nút tầng trên thanh vị trí, hoặc **Floor** trên thanh công cụ  |
+| Tìm một bộ phận hoặc máy            | Nút danh sách ở bên trái thanh vị trí                          |
 
 ```bash
 npm install
