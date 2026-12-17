@@ -8,3 +8,4 @@ import {
   MACHINES,
   STATUS_COLORS,
 } from '../src';
+import { SimulationEngine } from '../src/engine/engine';
