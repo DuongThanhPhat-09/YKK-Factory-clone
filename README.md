@@ -51,6 +51,7 @@ If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **
 | -------------------- | ------------------------------------------------------------------------ |
 | `npm run dev`        | Start the browser-only simulation on port 5173                           |
 | `npm run build`      | Type-check and build static files into `apps/web/dist`                   |
+| `npm run preview`    | Serve the production build locally                                       |
 
 ## 💻 Chạy trên máy của bạn
 
