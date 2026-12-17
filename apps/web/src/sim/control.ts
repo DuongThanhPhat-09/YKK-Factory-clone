@@ -34,4 +34,5 @@ export function pausedNow(id: string, now = performance.now()): boolean {
  * machine stops: the factory goes on, and the machine keeps its job where it is.
  */
 export function setMachinePaused(id: string, pause: boolean): boolean {
+  if (!controllable(id) || pausedNow(id) === pause) return false;
 }
