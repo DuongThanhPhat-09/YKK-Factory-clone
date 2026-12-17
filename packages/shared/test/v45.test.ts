@@ -150,6 +150,7 @@ describe('doors and the vehicles that pass them', () => {
   const ways = new Map(
     DOORS.map((d) => [
       d.id,
+      { frames: 0, least: 1, firstOpen: -1, lastIn: -1, closeAfter: [] as number[], was: false },
     ]),
   );
 });
