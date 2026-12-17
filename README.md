@@ -61,9 +61,7 @@ The full version adds production figures, alarms, maintenance planning, batch tr
 
 ## Project structure
 
-```bash
-npm install
-npm run dev
+```
 ```
 
 Sau đó mở **http://127.0.0.1:5173**.
