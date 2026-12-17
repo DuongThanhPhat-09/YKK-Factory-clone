@@ -34,6 +34,7 @@ export function picked<T extends Pick<Intersection, 'object' | 'distance'>>(hits
     const r = rankOf(h);
     if (r !== undefined && r > bestRank) {
       best = h;
+      bestRank = r;
     }
   }
 }
