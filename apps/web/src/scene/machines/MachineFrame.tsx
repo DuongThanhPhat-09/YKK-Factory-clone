@@ -11,6 +11,7 @@ import type { Part } from '../kit';
 import { Label } from '../Label';
 import { noRaycast } from '../Parts';
 import { MODEL_OVERRIDES } from './index';
+import { PICK, pickRank, yields } from '../pick';
 import { BoxOutline, Outline } from './Outline';
 
 const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
