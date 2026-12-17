@@ -62,6 +62,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 2. **Bên ngoài Nhà xưởng 3**: xe nâng đưa pallet qua cửa lớn, xe tải nâng hàng lên rồi chạy đi.
 3. **Một kho bất kỳ**: xem cần trục xếp và lấy hàng.
 4. **Máy nhuộm, máy đúc hoặc khu kiểm tra slider**: chọn máy, rồi bấm **Process**.
+5. **Bật âm thanh** trên thanh công cụ: tiếng nhà máy được tạo ngay trong trình duyệt.
 
 ```bash
 npm install
