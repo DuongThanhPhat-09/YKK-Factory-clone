@@ -52,5 +52,6 @@ describe('the stop button', () => {
 
   it('pauses that machine alone, in the simulation, and says so briefly', () => {
     expect(toggleMachine(ID)).toBe(true);
+    expect(sent).toEqual([{ action: 'machine', machineId: ID, pause: true }]);
   });
 });
