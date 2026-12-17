@@ -281,6 +281,10 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
                   </li>
                 ))}
               </ul>
+              {workers.length > 0 && (
+                <>
+                </>
+              )}
             </div>
           )}
         </>
