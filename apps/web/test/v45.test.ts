@@ -273,5 +273,6 @@ describe('the finer worker on trial', () => {
     const plain = figureGeometry(lookOf(0), true);
     const fine = figureGeometry(lookOf(0), true, true);
     expect(FINE_SEGMENTS).toBeGreaterThan(17);
+    expect(fine.index!.count).toBeGreaterThan(plain.index!.count * 1.5);
   });
 });
