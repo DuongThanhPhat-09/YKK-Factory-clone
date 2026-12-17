@@ -108,3 +108,7 @@ export function span(o: V, d: V, c: Collider, grow = 0): [number, number] | null
   }
   return t1 > 0 ? [t0, t1] : null;
 }
+
+/** The distance the camera is drawn at, kept from one frame to the next. */
+export interface Arm {
+}
