@@ -37,6 +37,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 - **Nhấp đúp vào máy**: bay lại gần máy đó
 - **Esc**: đóng những gì đang mở
 
+**Thao tác thường dùng**
 
 ```bash
 npm install
