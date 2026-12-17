@@ -250,6 +250,8 @@ describe('changing the quality', () => {
     expect(gl.toneMapping).toBe(THREE.NoToneMapping);
     expect(target).toEqual({ left: 'by effects' });
     expect(sun.castShadow).toBe(true);
+    // An unlit material would keep the shader just compiled for the look to come: its next draw picks its own again.
+    const material = (scene.children[1] as THREE.Mesh).material as THREE.Material;
     seen.length = 0;
     for (const _ of compile(
       { ...s, effects: true, shadows: undefined },
