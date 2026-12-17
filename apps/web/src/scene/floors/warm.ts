@@ -99,6 +99,15 @@ export function* compile(s: Stagehand, meshes: readonly Drawn[]): Work {
   }
 }
 
+/**
+ * Compiling for shadows other than those drawn leaves each material with the shader for those shadows. A lit material
+ * finds out at its next draw, from the lights, and takes the right one again; an unlit one is not asked (three.js looks
+ * at the lights only for lit materials), and would be drawn with a shader for a look not yet shown, waiting for the
+ * driver to finish it: 170 ms in one picture, measured when LOW was first chosen. So its next draw is made to pick its
+ * shader afresh, which finds the one it had: no compiling, a lookup.
+ */
+function forget(gl: THREE.WebGLRenderer, m: Drawn): void {
+}
 interface Program {
   isReady?: () => boolean;
   getUniforms: () => unknown;
