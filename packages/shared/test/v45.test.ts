@@ -58,5 +58,6 @@ describe('pausing one machine', () => {
   });
 
   it('holds its job where it is, while the rest of the factory goes on', () => {
+    const before = job(e, a!);
   });
 });
