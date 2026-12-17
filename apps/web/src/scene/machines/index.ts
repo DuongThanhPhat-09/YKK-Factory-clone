@@ -1,6 +1,6 @@
 import { machineById, type MachineDef, type MachineType } from '@twin/shared';
 import * as THREE from 'three';
-import { type Lod, withLod } from '../kit';
+import { type Control, type Lod, withControls, withLod } from '../kit';
 import { dryer, dyeing } from './dyeing';
 import { chainAssembly, coilFormer, type Line, metalElement, molding, pelletFeeder } from './fasteners';
 import { finishing, labeler, packer, sorter, webInspection } from './packing';
