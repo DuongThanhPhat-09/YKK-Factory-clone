@@ -37,6 +37,7 @@ export function CameraRig() {
   const colliders = useMemo(
     () => [
       ...(shown ? floorColliders(shown, placements) : []),
+      ...buildingColliders(shown ? (shown.slice(0, 2) as BuildingId) : null),
     ],
     [shown, placements],
   );
