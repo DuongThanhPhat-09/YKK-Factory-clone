@@ -67,18 +67,7 @@ apps/web          React interface and 3D scene
 apps/server       API server and database for the full version
 ```
 
-Sau đó mở **http://127.0.0.1:5173**.
-
-| Lệnh                 | Tác dụng                                                                 |
-| -------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`        | Chạy bản mô phỏng 3D (chỉ cần trình duyệt)                               |
-| `npm run build`      | Đóng gói thành web tĩnh trong `apps/web/dist`                            |
-| `npm run dev:server` | Chạy bản đầy đủ có server: số liệu sản xuất, cảnh báo, bảo trì, truy vết |
-| `npm test`           | Chạy bộ kiểm thử tự động                                                 |
-
----
-
-## 🛠️ Công nghệ
+## Tech stack
 
 React · Three.js · React Three Fiber · TypeScript · Zustand · Tailwind CSS · Vite · Vitest
 
