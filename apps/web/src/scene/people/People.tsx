@@ -100,6 +100,8 @@ function Marker() {
  * the same seventeen bones and poses, so that what it costs can be measured against the shared figure (see GUIDE).
  */
 export const FINE_WORKER = 'W-01';
+const fineAsked = () =>
+  typeof location !== 'undefined' && new URLSearchParams(location.search).get('worker') === 'fine';
 
 const AT_REST = newFigure();
 packingAtRest(AT_REST);
