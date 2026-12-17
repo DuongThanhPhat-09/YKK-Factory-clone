@@ -41,6 +41,7 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 | Select a worker hidden behind a machine | Choose them under **Workers** in the department card                   |
 | Show material movement                  | **Material flow** in the toolbar                                       |
 | Change lighting                         | **Lighting**: Day, Night or Inspection                                 |
+| Control simulation speed                | Clock in the top bar: pause, 1x, 2x or 5x                              |
 
 ## 🌟 Những chỗ nên xem
 
