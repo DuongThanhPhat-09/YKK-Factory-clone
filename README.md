@@ -62,6 +62,7 @@ The full version adds production figures, alarms, maintenance planning, batch tr
 ## Project structure
 
 ```
+packages/shared   Factory layout, process definitions and the simulation engine
 ```
 
 Sau đó mở **http://127.0.0.1:5173**.
