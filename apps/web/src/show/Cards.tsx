@@ -119,6 +119,16 @@ function PauseButton({ id }: { id: string }) {
   const status = useLive((s) => s.live?.machines[id]?.status ?? 'OFFLINE');
   const paused = status === 'PAUSED';
   if (!controllable(id)) return null;
+  return (
+    <Button
+      className="flex-1"
+      variant={paused ? 'ok' : 'danger'}
+      disabled={!paused && !PAUSABLE.has(status)}
+      title={paused ? 'Resume Machine' : 'Pause Machine'}
+      onClick={() => setMachinePaused(id, !paused)}
+    >
+    </Button>
+  );
 }
 function MachineCard({ id }: { id: string }) {
   const def = machineById.get(id)!;
