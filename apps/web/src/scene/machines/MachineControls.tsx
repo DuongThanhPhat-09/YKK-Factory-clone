@@ -119,6 +119,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     s.shown = items.map(() => '');
     let k = 0;
     items.forEach((item, i) => {
+      const face = s.faces[i]!;
     });
   }, [items, meshes, placements]);
 }
