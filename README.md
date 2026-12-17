@@ -40,6 +40,7 @@ _Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất 
 **Thao tác thường dùng**
 
 | Muốn                                | Làm thế này                                                    |
+| ----------------------------------- | -------------------------------------------------------------- |
 
 ```bash
 npm install
