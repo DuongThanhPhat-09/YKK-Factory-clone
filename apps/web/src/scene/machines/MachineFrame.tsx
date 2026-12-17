@@ -84,9 +84,7 @@ export const MachineFrame = memo(function MachineFrame({
           e.stopPropagation();
           focus(def.id);
         }}
-        onPointerOver={(e: ThreeEvent<PointerEvent>) => {
-          e.stopPropagation();
-          setHover(true);
+        onPointerMove={(e: ThreeEvent<PointerEvent>) => {
         }}
         onPointerOut={() => setHover(false)}
       />
