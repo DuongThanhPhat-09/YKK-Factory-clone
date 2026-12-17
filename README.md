@@ -18,17 +18,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 
 ## Getting started
 
-|                                   |                                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------------- |
-| 🏢 **3 nhà xưởng, 5 tầng**        | Bay từ toàn cảnh khu nhà máy vào tận bên trong từng cỗ máy                                   |
-| ⚙️ **Máy móc thật sự hoạt động**  | Dệt, nhuộm, đúc, dập, lắp ráp, kiểm tra và đóng gói, mỗi loại có cơ cấu riêng                |
-| ⏸️ **Dừng từng máy**              | Bấm nút đỏ trên bảng điều khiển: máy dừng đúng chỗ, phần còn lại vẫn chạy                    |
-| 👷 **Công nhân**                  | 14 người (hư cấu) đi tuần, kiểm tra máy, bê hàng, đóng gói, nghỉ giải lao và nhường đường xe |
-| 🚚 **Xe, cửa, thang máy, xe tải** | Chạy chung một đồng hồ, không bao giờ va chạm                                                |
-| 📦 **Kho tự động**                | Cần trục cất và lấy pallet suốt ngày đêm                                                     |
-| 🎬 **Tham quan tự động**          | Chuyến bay 3 phút qua mọi bộ phận, kèm âm thanh nhà máy                                      |
-| 🌗 **Ánh sáng**                   | Ban ngày có nắng qua cửa sổ, ban đêm có đèn trần, và chế độ kiểm tra sáng đều                |
-| 🧵 **Quy trình từng bước**        | Cách làm ra dây kéo coil, Vislon và kim loại                                                 |
+Requires Node.js 20.19 or newer.
 
 ---
 
