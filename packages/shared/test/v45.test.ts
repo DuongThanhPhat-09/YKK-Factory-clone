@@ -27,4 +27,5 @@ function working(e: SimulationEngine, n: number): string[] {
     }
     if (out.length === n) break;
   }
+  return out;
 }
