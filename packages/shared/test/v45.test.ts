@@ -49,4 +49,5 @@ describe('the PAUSED status', () => {
 });
 
 describe('pausing one machine', () => {
+  const e = SimulationEngine.create(undefined, true);
 });
