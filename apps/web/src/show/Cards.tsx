@@ -16,7 +16,7 @@ import {
   PROFILES,
   warehouseById,
 } from '@twin/shared';
-import { DoorOpen, Grid3x3, ZoomIn } from 'lucide-react';
+import { DoorOpen, Grid3x3, OctagonPause, Play, ZoomIn } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Fact, Facts, Frame, KIND, PARTS, useDrawnDoor } from '../components/Frame';
 import { Button, DoorBadge, Meter, Segments } from '../components/ui';
