@@ -43,6 +43,7 @@ export function CameraRig() {
   );
   const arm = useRef<Arm>({ shown: 0, free: true });
   useEffect(() => {
+    if (import.meta.env.DEV) Object.assign(window, { __twinCamera: { arm: arm.current, colliders } });
   }, [colliders]);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
