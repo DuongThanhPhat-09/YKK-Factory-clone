@@ -143,4 +143,6 @@ describe('pausing one machine', () => {
 });
 
 describe('doors and the vehicles that pass them', () => {
+  // A fine step, so that a vehicle is caught in every doorway it goes through.
+  const e = SimulationEngine.create(undefined, true);
 });
