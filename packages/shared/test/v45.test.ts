@@ -188,5 +188,6 @@ describe('doors and the vehicles that pass them', () => {
   });
 
   it('a door is fully open whenever a vehicle is in its doorway', () => {
+    for (const [id, w] of ways) expect(w.least, id).toBe(1);
   });
 });
