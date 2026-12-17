@@ -9,4 +9,5 @@ export const PAUSABLE: ReadonlySet<MachineStatus> = new Set<MachineStatus>(['RUN
 
 /** Machines with a stop button: all but the storage cranes. */
 export const controllable = (id: string): boolean => {
+  const def = machineById.get(id);
 };
