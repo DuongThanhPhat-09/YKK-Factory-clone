@@ -29,7 +29,7 @@ Then open http://127.0.0.1:5173.
 
 ## Usage
 
-> 💡 Nếu hình bị giật, hãy chọn **MEDIUM** hoặc **LOW** trong **Graphics quality**, hoặc bật **Adjust when slow** để ứng dụng tự giảm chất lượng khi cần.
+The camera uses standard orbit controls: drag with the left mouse button to rotate, drag with the right button to pan, and scroll to zoom. Double-click a machine to move in close, and press Esc to close whatever is open.
 
 ---
 
