@@ -380,6 +380,7 @@ function DoorRoot({ d, index, shown }: { d: DoorDef; index: number; shown: boole
       <mesh
         position={[-0.05, H / 2, 0]}
         raycast={shown ? THREE.Mesh.prototype.raycast : noRaycast}
+        userData={DOOR_PICK}
         onClick={pick}
       >
         <boxGeometry args={[1.2, H, W + 0.6]} />
