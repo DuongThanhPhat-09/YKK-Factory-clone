@@ -139,5 +139,6 @@ describe('where the stop button is', () => {
       expect(c.at[1], key).toBeGreaterThan(0.5);
       expect(c.at[1], key).toBeLessThan(2.2);
     }
+    expect(seen.size).toBeGreaterThan(10);
   });
 });
