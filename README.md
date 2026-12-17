@@ -4,7 +4,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 
 **Live demo:** https://ykk-factory.onrender.com (free hosting; the first request may take about a minute while the service wakes up)
 
-_Bản demo dùng gói miễn phí nên lần mở đầu tiên có thể mất khoảng một phút để khởi động._
+> This is an independent demonstration and is not affiliated with YKK. Layouts, machines, people and figures are simulated. See [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md) for what is modelled and why.
 
 > ⚠️ **Đây là dự án demo độc lập, không phải hệ thống chính thức của YKK.**
 > Bố trí nhà xưởng, máy móc, con người và số liệu đều là mô phỏng. Xem thêm [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md).
