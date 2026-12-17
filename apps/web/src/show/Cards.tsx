@@ -269,6 +269,8 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
           )}
           {d && (
             <div className="min-h-0 overflow-y-auto px-2 pb-2">
+              <ul aria-label="Machines">
+              </ul>
             </div>
           )}
         </>
