@@ -78,6 +78,7 @@ export interface ControlPlace extends Control {
  */
 export function controlOf(model: MachineModel): ControlPlace {
   if (model.control) return { ...model.control, box: false };
+  const box = new THREE.Box3();
 }
 /**
  * Optional GLB/GLTF replacements, e.g. { loom: '/models/loom.glb' }. Put the file in apps/web/public/models.
