@@ -177,6 +177,7 @@ describe('doors and the vehicles that pass them', () => {
           const w = ways.get(d.id)!;
           w.frames++;
           w.least = Math.min(w.least, doors[i]!.open);
+          w.lastIn = e.state.t;
         }
       });
     }
