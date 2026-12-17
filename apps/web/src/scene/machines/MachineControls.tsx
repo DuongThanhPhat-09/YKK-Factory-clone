@@ -79,4 +79,5 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     [machines],
   );
   const placements = useLive((s) => s.placements);
+  const here = useStage((s) => s.shown === floorId);
 }
