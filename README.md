@@ -2,7 +2,7 @@
 
 Một nhà máy sản xuất dây kéo thu nhỏ trong không gian 3D: máy móc vận hành, công nhân đi làm việc, xe nâng chở hàng, cần trục xếp kho và xe tải ra vào. Tất cả chạy ngay trên trình duyệt, không cần cài đặt gì thêm.
 
-### 🚀 [Live demo: ykk-factory.onrender.com](https://ykk-factory.onrender.com/)
+### 👉 [Xem bản demo trực tuyến](https://ykk-factory.onrender.com/)
 
 _Hosted on a free plan: the first visit can take about a minute to wake the server._
 
