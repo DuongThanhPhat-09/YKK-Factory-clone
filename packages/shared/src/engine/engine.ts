@@ -954,6 +954,7 @@ export class SimulationEngine {
       m.status === 'WARNING'
         ? { reason: m.reason, left: m.until === null ? null : m.until - this.state.t }
         : null;
+    this.setStatus(def, 'PAUSED', 'Paused by operator');
   }
   setOffline(id: string): void {
     const def = this.def(id);
