@@ -622,7 +622,7 @@ export function figureGeometry(look: Look, near: boolean, fine = false): THREE.B
       { lying: true, floor: 0 },
     );
   }
-  return shareShape(s.build(), near);
+  return fine ? s.build() : shareShape(s.build(), near);
 }
 
 /** Bones for one figure, all of them directly in its space: the pose says where each of them is. */
