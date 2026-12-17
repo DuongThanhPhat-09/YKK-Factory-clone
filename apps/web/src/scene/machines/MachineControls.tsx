@@ -206,6 +206,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     <>
       <primitive object={meshes.heads} />
       <primitive object={meshes.rings} />
+      <primitive object={meshes.lamps} />
     </>
   );
 }
