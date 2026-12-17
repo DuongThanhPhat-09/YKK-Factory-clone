@@ -159,6 +159,7 @@ describe('doors and the vehicles that pass them', () => {
     const doors = e.state.flow.doors!;
     DOORS.forEach((d, i) => {
       const w = ways.get(d.id)!;
+      const open = doors[i]!.open;
     });
   }
 });
