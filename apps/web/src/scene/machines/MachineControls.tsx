@@ -93,5 +93,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       return mesh;
     };
+    const heads = make(head.geometry, MATERIALS[head.surface], n);
   }, [items, n, boxes]);
 }
