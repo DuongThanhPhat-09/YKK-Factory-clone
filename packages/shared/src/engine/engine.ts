@@ -961,6 +961,7 @@ export class SimulationEngine {
   /** Ends an operator pause: the machine goes on with the job it holds, from where it stopped. */
   resumeMachine(id: string): void {
     const def = this.def(id);
+    const m = this.machine(id);
   }
   setOffline(id: string): void {
     const def = this.def(id);
