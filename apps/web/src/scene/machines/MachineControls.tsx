@@ -101,5 +101,6 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     hits.count = n;
     hits.userData['controls'] = items.map((i) => i.def.id);
     hits.userData['pick'] = PICK.control;
+    for (const mesh of [rings, lamps]) for (let i = 0; i < n; i++) mesh.setColorAt(i, c.set('#000000'));
   }, [items, n, boxes]);
 }
