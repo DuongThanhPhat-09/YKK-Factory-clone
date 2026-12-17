@@ -144,4 +144,6 @@ describe('where the stop button is', () => {
 });
 
 describe('picking', () => {
+  const hit = (distance: number, rank?: number) => ({
+  });
 });
