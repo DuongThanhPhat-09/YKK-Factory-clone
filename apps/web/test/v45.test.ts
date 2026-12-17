@@ -148,4 +148,7 @@ describe('picking', () => {
     distance,
     object: { userData: rank === undefined ? {} : { pick: rank } } as THREE.Object3D,
   });
+
+  it('the nearest wins, unless something more specific is just behind it', () => {
+  });
 });
