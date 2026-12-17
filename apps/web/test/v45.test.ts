@@ -105,5 +105,6 @@ describe('a paused machine as drawn', () => {
     set('PAUSED');
     run(d, 1);
     const held = { time: d.time, work: d.work };
+    expect(run(d, 10)).toBe(0);
   });
 });
