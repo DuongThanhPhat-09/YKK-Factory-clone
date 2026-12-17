@@ -149,6 +149,7 @@ describe('doors and the vehicles that pass them', () => {
   const t0 = e.state.t;
   const ways = new Map(
     DOORS.map((d) => [
+      d.id,
     ]),
   );
 });
