@@ -46,4 +46,5 @@ const lightMaterial = new THREE.MeshBasicMaterial({ toneMapped: false });
 const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
 
 const RING = {
+  off: new THREE.Color('#2a2f37'),
 };
