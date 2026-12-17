@@ -53,6 +53,9 @@ export function CameraRig() {
     const want = camera.position.distanceTo(aim);
     const end = c.getSpherical(sphere, true).radius;
     const a = arm.current;
+    // The tour and the moves between views have paths of their own, planned around what is solid.
+    if (touring || move.current || useStage.getState().phase === 'TRANSITIONING' || want < 1e-3) {
+    }
   }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
