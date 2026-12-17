@@ -35,8 +35,6 @@ export const PHASE_LABEL: Record<CyclePhase, string> = {
   STOPPED: 'Stopped',
 };
 
-const HALTED: ReadonlySet<MachineStatus> = new Set<MachineStatus>(['FAULT', 'MAINTENANCE', 'OFFLINE']);
-
 /** Phase at share `p` (0..1) of the cycle. A stopped machine is stopped in whatever it was doing. */
 export function phaseAt(
   windows: readonly PhaseWindow[] | undefined,
