@@ -61,6 +61,9 @@ export function CameraRig() {
       lastEnd.current = end;
       return;
     }
+    // Zooming in while held back by something: from where the camera is seen, not from where it was wanted.
+    if (!a.free && end < lastEnd.current - 1e-3 && a.shown < want - 0.3)
+      void c.dollyTo(Math.max(c.minDistance, a.shown - (lastEnd.current - end)), true);
   }, -0.5);
 
   // Centre the view on what the panel leaves free rather than on the canvas.
