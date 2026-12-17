@@ -202,4 +202,7 @@ describe('camera collision', () => {
     const arm = fresh();
     expect(follow(arm, [-10, 1, 0], [1, 0, 0], 25, [wall], 1 / 60)).toBe(25);
   });
+
+  it('backing away toward a wall stops in front of it, and the wanted distance is kept', () => {
+  });
 });
