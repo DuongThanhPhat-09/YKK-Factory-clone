@@ -161,5 +161,6 @@ export function follow(
   let floor = 0;
   let out = Infinity;
   for (const c of colliders) {
+    if (inside(target, c, MARGIN * 0.5)) continue;
   }
 }
