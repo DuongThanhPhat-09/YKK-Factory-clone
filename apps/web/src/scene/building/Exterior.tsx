@@ -147,6 +147,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
   const shell = storeyShell(b, level);
   return {
     parts,
+    set,
   };
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
