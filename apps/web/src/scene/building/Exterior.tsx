@@ -51,6 +51,7 @@ export function fadeSet(parts: Part[], extra: THREE.Material[]) {
       parts.forEach((p) => p.geometry.dispose());
     },
   };
+  return set;
 }
 type FadeSet = ReturnType<typeof fadeSet>;
 
