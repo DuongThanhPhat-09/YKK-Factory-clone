@@ -7,6 +7,7 @@ declare module 'n8ao' {
     constructor(scene: Scene, camera: Camera, width?: number, height?: number);
     configuration: {
       aoRadius: number;
+      distanceFalloff: number;
     };
   }
 }
