@@ -402,5 +402,6 @@ describe('the camera along the walls', () => {
   const walls = floorColliders('F2-1', {}).filter((c) => c.kind === 'wall');
 
   it('comes as close to the columns and cabinets as to a machine, and stays clear of the services above', () => {
+    const low = walls.filter((c) => c.max[1] <= y + SERVICES_Y + 1e-6);
   });
 });
