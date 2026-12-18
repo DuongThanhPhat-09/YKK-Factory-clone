@@ -200,6 +200,7 @@ export default function Effects() {
       dropSpare();
       spare = p;
       setTimeout(() => {
+        if (spare === p) dropSpare();
       });
     };
   }, [gl, scene, camera]);
