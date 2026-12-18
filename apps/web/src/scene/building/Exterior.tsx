@@ -32,6 +32,7 @@ export function fadeSet(parts: Part[], extra: THREE.Material[]) {
     surfaces,
     /** As last set. */
     opacity: 1,
+    // Not `this`: the keeper calls it from an object of its own (see FadeParts).
     setOpacity(o: number) {
       all.forEach((m, i) => {
         const b = base[i]!;
