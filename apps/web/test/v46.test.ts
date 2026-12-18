@@ -275,6 +275,7 @@ describe('getting the effects of HIGH ready', () => {
     const gl = {
       shadowMap: { enabled: true },
       toneMapping: THREE.NoToneMapping as THREE.ToneMapping,
+      getRenderTarget: () => null,
     };
   });
 });
