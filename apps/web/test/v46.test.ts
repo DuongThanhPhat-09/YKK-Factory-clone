@@ -282,6 +282,7 @@ describe('getting the effects of HIGH ready', () => {
       properties: { get: () => ({}) },
     };
     const s: Stagehand = {
+      gl: gl as unknown as THREE.WebGLRenderer,
     };
   });
 });
