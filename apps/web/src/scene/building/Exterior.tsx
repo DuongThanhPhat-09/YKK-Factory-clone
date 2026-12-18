@@ -210,6 +210,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
       yield;
       const meshes = [
         ...res.parts.map((p, i) => new THREE.Mesh(p.geometry, res.set.surfaces[i]!)),
+        ...(res.others?.() ?? []),
       ];
     }
   }
