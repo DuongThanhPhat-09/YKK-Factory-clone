@@ -218,4 +218,5 @@ function fakeRenderer() {
     setRenderTarget: (t: unknown) => void (target = t),
     getSize: (v: THREE.Vector2) => v.set(800, 600),
   };
+  return { gl, did, target: () => target };
 }
