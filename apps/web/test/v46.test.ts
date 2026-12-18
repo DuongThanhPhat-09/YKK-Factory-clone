@@ -378,3 +378,6 @@ describe('daylight inside', () => {
     expect(unlit).not.toContain('windowFill(vWorld)');
   });
 });
+
+describe('the finer worker, close by on HIGH', () => {
+});
