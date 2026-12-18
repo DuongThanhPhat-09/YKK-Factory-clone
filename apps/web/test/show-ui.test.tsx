@@ -220,6 +220,8 @@ describe('the visual simulation in the browser', () => {
     const status = [...host.querySelectorAll('[role="status"]')].find((e) =>
       e.textContent?.includes('Preparing graphics'),
     )!;
+    // Nothing to press and nothing in front of the picture: the scene stays usable.
+    expect(status.querySelector('button')).toBeNull();
   });
   it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
     for (const p of PEOPLE) {
