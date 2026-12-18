@@ -265,9 +265,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
             geometry={signPlane}
             material={res.signMat}
             raycast={noRaycast}
-          >
-            <planeGeometry args={[12.8, 2.1]} />
-          </mesh>
+          />
         )}
       </Fade>
     </group>
