@@ -20,3 +20,5 @@ import type { Phase } from '../store/stage';
 export const BUDGET = { floor: 14, quality: 4, background: 4 };
 /** A picture this slow, in milliseconds, means the browser is busy: preparing gets half. */
 export const BUSY_MS = 34;
+/** Shaders the driver may have to compile at one time. */
+export const IN_FLIGHT = 8;
