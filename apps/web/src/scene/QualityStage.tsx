@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { useStage } from '../store/stage';
 import { type Quality, useUi } from '../store/ui';
 import { budgetFor, preparing } from './coordinator';
+import { compile, linked, meshesIn, occasional, type Stagehand } from './floors/warm';
 import type { Work } from './floors/workshop';
 import { LEVELS, useDegraded } from './quality';
 
