@@ -133,6 +133,9 @@ function FadeParts({ parts, set }: { parts: Part[]; set: FadeSet }) {
 const useLod = () => LOD[useDeferredValue(useUi((s) => s.drawnQuality))];
 
 const signPlane = new THREE.PlaneGeometry(12.8, 2.1);
+
+function storeyRes(b: BuildingDef, level: number, lod: Lod) {
+}
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
