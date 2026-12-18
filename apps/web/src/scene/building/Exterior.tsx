@@ -7,7 +7,7 @@ import { simRunning, useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { type Quality, useUi } from '../../store/ui';
 import { fading, LOD } from '../floors/keeper';
-import { type Part, withLod } from '../kit';
+import { compile, type Stagehand } from '../floors/warm';
 import { Label } from '../Label';
 import { castsShadow, cloneSurface } from '../materials/surfaces';
 import { canvasTexture, claddingTexture, signTexture } from '../materials/textures';
