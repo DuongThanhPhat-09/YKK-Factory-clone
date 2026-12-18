@@ -194,6 +194,7 @@ export default function Effects() {
     return () => {
       gl.toneMapping = tone;
       gl.autoClear = clear;
+      pipe.current = null;
     };
   }, [gl, scene, camera]);
 }
