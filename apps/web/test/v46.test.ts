@@ -312,5 +312,6 @@ describe('getting the effects of HIGH ready', () => {
     const material = new THREE.MeshBasicMaterial();
     const set = fadeSet([], [material]);
     const holder = { setOpacity: set.setOpacity, opacity: () => 0.3 };
+    holder.setOpacity(0.5);
   });
 });
