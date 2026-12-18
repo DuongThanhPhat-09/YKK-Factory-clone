@@ -10,5 +10,6 @@ describe('a machine an operator has paused stays paused', () => {
     const e = SimulationEngine.create(undefined, true);
     e.runFor(30);
     const id = MACHINES.find((m) => m.stageId !== 'wh' && status(e, m.id) === 'RUNNING')!.id;
+    e.pauseMachine(id);
   });
 });
