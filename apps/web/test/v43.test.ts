@@ -275,6 +275,7 @@ describe('changing the quality', () => {
     const mod: EffectsModule = {
       *prepareEffects() {
         asked.push('passes');
+        yield;
       },
     };
     const work = prepare(
