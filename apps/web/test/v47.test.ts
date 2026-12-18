@@ -61,4 +61,6 @@ describe('who may prepare between two pictures', () => {
 function renderer(ready: boolean[]) {
   const programs = ready.map((r) => ({ isReady: () => r }));
   const info = { render: { frame: 1 }, programs };
+  const gl = {
+  };
 }
