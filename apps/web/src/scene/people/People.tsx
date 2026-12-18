@@ -246,6 +246,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     const shape = was.fine && fine.current ? fine.current : drawn.near;
     if (drawn.meshes[0].geometry !== shape) {
       drawn.meshes[0].geometry = shape;
+      drawn.meshes[0].boundingSphere = shape.boundingSphere!;
     }
     if (same && !was.asleep && !PERSON_ASSET) return;
     const fresh = was.t < 0 || was.step !== step;
