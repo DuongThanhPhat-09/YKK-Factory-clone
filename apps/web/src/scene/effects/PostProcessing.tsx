@@ -195,6 +195,9 @@ export default function Effects() {
       gl.toneMapping = tone;
       gl.autoClear = clear;
       pipe.current = null;
+      // Kept for a moment: mounted again at once (as React does in development), the passes are taken back as they
+      // are, with their shaders. Otherwise they go.
+      dropSpare();
     };
   }, [gl, scene, camera]);
 }
