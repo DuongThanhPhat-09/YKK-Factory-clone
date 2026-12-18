@@ -247,6 +247,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           setHover(which(e));
         }}
         onPointerOut={() => {
+          setHover(null);
         }}
         onPointerDown={(e: ThreeEvent<PointerEvent>) => {
         }}
