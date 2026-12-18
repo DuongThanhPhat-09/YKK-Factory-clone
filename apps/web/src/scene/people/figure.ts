@@ -186,6 +186,7 @@ interface Shape {
 }
 /** How finely a figure is made: from afar, close by, and closer still on HIGH (see People, FINE_M). */
 export type Detail = 'far' | 'near' | 'fine';
+const shapes = new Map<Detail, Shape>();
 const shapeOf = new WeakMap<THREE.BufferGeometry, Shape>();
 
 const sameArray = (a: ArrayLike<number>, b: ArrayLike<number>) => {
