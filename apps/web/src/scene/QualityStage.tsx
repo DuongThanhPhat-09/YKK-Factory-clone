@@ -130,7 +130,9 @@ export function QualityStage({
         shadows: { map: to.shadowMap, casting },
         toneMapping,
       };
-      job.current = { key: keyOf(wanted), work: prepare(s, scene, to.effects ? loadEffects() : null) };
+      // Passes that are shown already are not made again: only the shaders of the scene change.
+      const passes =
+        to.effects && !settingsOf(drawn).effects ? loadEffects().then((m) => (effects.current = m)) : null;
     }
     const until = performance.now() + BUDGET_MS;
     try {
