@@ -31,6 +31,8 @@ export const STROKE_S = 0.12;
 
 /** Where the head of a button is to be: in while it is held or was just pressed, latched while its machine is paused. */
 export const headDepth = (paused: boolean, pressing: boolean): number => (pressing ? 1 : paused ? LATCH : 0);
+/** Brightness of the head: lit a little when the pointer is on it, darker while pressed in. */
+export const headShade = (over: boolean, pressing: boolean): number => (pressing ? 0.82 : over ? 1.3 : 1);
 /** Radius of the area that takes a click, much larger than the button itself. */
 export const HIT_RADIUS = 0.16;
 
