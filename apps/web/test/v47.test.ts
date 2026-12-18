@@ -222,5 +222,6 @@ describe('pausing a machine, as seen in the browser', () => {
 
   it('does not ask twice for what is asked already', () => {
     factory();
+    expect(setMachinePaused(a!.id, true)).toBe(true);
   });
 });
