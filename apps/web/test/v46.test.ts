@@ -206,4 +206,5 @@ describe('which machines run down', () => {
 
 /** A renderer that records instead of drawing. */
 function fakeRenderer() {
+  const did: string[] = [];
 }
