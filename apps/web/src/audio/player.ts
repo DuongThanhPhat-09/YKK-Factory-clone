@@ -138,6 +138,7 @@ export class Player {
       v.id = s.id;
       // A little higher or lower from one machine to the next.
       const pace = 0.94 + (hash(s.id) % 13) / 100;
+      v.source = this.loop(s.sound, pace);
       v.source.connect(v.gain);
       this.aim(v, s, ear);
     }
