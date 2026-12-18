@@ -111,6 +111,7 @@ function fakeAudio() {
     currentTime: 10,
     destination: {},
     listener: {
+      positionX: param(),
     },
   };
 }
