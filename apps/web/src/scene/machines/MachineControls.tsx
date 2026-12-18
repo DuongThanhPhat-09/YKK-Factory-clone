@@ -125,6 +125,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     shown: [] as string[],
     /** The button held down, and until when each was last pressed, in seconds of the clock below. */
     held: null as number | null,
+    stroke: [] as number[],
   });
   useLayoutEffect(() => {
     const s = state.current;
