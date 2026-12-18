@@ -231,6 +231,7 @@ describe('getting the effects of HIGH ready', () => {
       scene,
       camera,
       composer: {
+        setSize: () => undefined,
       },
     } as unknown as Pipeline;
   };
