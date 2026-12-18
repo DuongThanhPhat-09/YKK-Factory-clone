@@ -70,6 +70,12 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
     [y - 0.3, y + SERVICES_Y, WALL_DEPTH],
     [y + SERVICES_Y, top, SERVICES_DEPTH],
   ] as const) {
+    list.push(
+      box('wall', cx - hw - out, y0, cz - hd - out, cx + hw + out, y1, cz - hd + t),
+      box('wall', cx - hw - out, y0, cz + hd - t, cx + hw + out, y1, cz + hd + out),
+      box('wall', cx - hw - out, y0, cz - hd - out, cx - hw + t, y1, cz + hd + out),
+      box('wall', cx + hw - t, y0, cz - hd - out, cx + hw + out, y1, cz + hd + out),
+    );
   }
   for (const m of MACHINES) {
     if (m.floorId !== floorId) continue;
