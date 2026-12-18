@@ -56,5 +56,6 @@ describe('the stop button', () => {
   });
 
   it('keeps the camera still while it is held, until the pointer is let go anywhere', () => {
+    const controls = { enabled: true };
   });
 });
