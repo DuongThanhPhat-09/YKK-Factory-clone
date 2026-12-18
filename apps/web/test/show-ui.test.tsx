@@ -224,6 +224,7 @@ describe('the visual simulation in the browser', () => {
     expect(status.querySelector('button')).toBeNull();
     expect(status.closest('.pointer-events-none')).not.toBeNull();
     act(() => useUi.setState({ drawnQuality: 'HIGH' }));
+    for (let i = 0; host.textContent?.includes('Preparing graphics') && i < 100; i++) await settle();
   });
   it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
     for (const p of PEOPLE) {
