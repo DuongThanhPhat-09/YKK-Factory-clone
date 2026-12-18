@@ -346,6 +346,7 @@ describe('getting the effects of HIGH ready', () => {
       expect(asked).toEqual(['prepare HIGH']);
     } finally {
       aheadOfQuality.delete('test');
+      aheadOfQuality.set('shells', shells);
     }
   });
 });
