@@ -89,5 +89,6 @@ describe('shaders waiting for the driver', () => {
   });
 
   it('are never more than a few: compiling waits a picture while the driver has its hands full', () => {
+    const { gl, info } = renderer(Array.from({ length: IN_FLIGHT }, () => false));
   });
 });
