@@ -327,6 +327,7 @@ describe('getting the effects of HIGH ready', () => {
         asked.push(`prepare ${q}`);
         yield;
       },
+      settle: () => undefined,
     });
   });
 });
