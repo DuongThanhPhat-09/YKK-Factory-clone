@@ -47,4 +47,7 @@ describe('who may prepare between two pictures', () => {
     expect(BUDGET.quality).toBeGreaterThanOrEqual(2);
     expect(BUDGET.quality).toBeLessThanOrEqual(4);
   });
+
+  it('half as much when the pictures are already slow', () => {
+  });
 });
