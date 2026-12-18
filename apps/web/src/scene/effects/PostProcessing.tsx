@@ -175,4 +175,5 @@ export default function Effects() {
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
   const pipe = useRef<Pipeline | null>(null);
+  const applied = useRef({ w: -1, h: -1, ratio: -1 });
 }
