@@ -229,6 +229,7 @@ describe('getting the effects of HIGH ready', () => {
     const passes = [scene, pass('ao'), pass('ao blur'), pass('bloom'), pass('smaa'), pass('final')];
     return {
       scene,
+      camera,
     } as unknown as Pipeline;
   };
 });
