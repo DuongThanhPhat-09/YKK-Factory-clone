@@ -167,7 +167,7 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
       `varying vec3 vObj; varying vec3 vWorld; uniform float uNight; uniform float uDetail; uniform vec4 uLamps; uniform vec3 uLampsOn;\n${NOISE}\n${POOL}\n${p.fragmentHead ?? ''}\n${s.fragmentShader}`
         .replace(
           '#include <color_fragment>',
-          `#include <color_fragment>\n${p.color ?? ''}\n${p.unlit ? '' : 'diffuseColor.rgb *= lampPool(vWorld);'}`,
+          `#include <color_fragment>\n${p.color ?? ''}\n${p.unlit ? '' : `diffuseColor.rgb *= lampPool(vWorld)${fill ? ' * (1. + windowFill(vWorld))' : ''};`}`,
         )
         .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${p.rough ?? ''}`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${p.emissive ?? ''}`);
