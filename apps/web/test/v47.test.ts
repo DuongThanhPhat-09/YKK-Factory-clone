@@ -231,5 +231,6 @@ describe('pausing a machine, as seen in the browser', () => {
     const machines = factory();
     setMachinePaused(a!.id, true);
     expect(pausedNow(a!.id)).toBe(true);
+    answer(machines, 'snapshot');
   });
 });
