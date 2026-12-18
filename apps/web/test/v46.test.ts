@@ -371,5 +371,7 @@ describe('daylight inside', () => {
     const floor = compiled(patch(MATERIALS.paint.clone() as THREE.MeshStandardMaterial, FLOOR_PATCH));
     expect(floor).not.toContain('windowFill');
     expect(floor).toContain('vec3 windowLight(vec3 w)');
+    // The patches show the bars of the windows, and slant with the sun.
+    expect(floor).toMatch(/float bars = /);
   });
 });
