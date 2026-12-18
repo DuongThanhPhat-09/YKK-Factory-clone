@@ -142,6 +142,7 @@ export class Player {
       v.source.connect(v.gain);
       if (this.wound.delete(s.id)) {
         v.source.playbackRate.value = pace * SPIN;
+        this.glide(v.source.playbackRate, pace, RUN_DOWN);
       }
       this.aim(v, s, ear);
     }
