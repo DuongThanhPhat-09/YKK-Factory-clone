@@ -149,8 +149,9 @@ export const BRAKE = 10;
  */
 export function advanceDrive(d: Drive, id: string, dt: number): boolean {
   const worked = followJob(d, id, dt);
-  // Without a job there is nothing to work on, so nothing moves.
-  const status = statusOf(id);
+  // Without a job there is nothing to work on, so nothing moves. A press of the stop button brakes it at once, with
+  // the button and the sound, not a message later.
+  const status = pausedNow(id) ? 'PAUSED' : statusOf(id);
   const busy = machineById.get(id)?.stageId === 'wh' || processing(id);
   const target = busy ? PACE[status] * visualSpeed() : 0;
   d.pace += (target - d.pace) * Math.min(1, dt * (status === 'PAUSED' ? BRAKE : EASE));
