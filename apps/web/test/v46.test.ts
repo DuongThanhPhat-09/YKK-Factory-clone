@@ -374,5 +374,6 @@ describe('daylight inside', () => {
     // The patches show the bars of the windows, and slant with the sun.
     expect(floor).toMatch(/float bars = /);
     expect(floor).toContain('sun *= .45 + .55 * bars');
+    const unlit = compiled(patch(new THREE.MeshBasicMaterial(), { key: 'v46-unlit', unlit: true }));
   });
 });
