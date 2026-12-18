@@ -15,6 +15,7 @@ describe('a machine an operator has paused stays paused', () => {
       machineId: id,
       title: 'Lubrication',
       type: 'PREVENTIVE',
+      dueMinute: e.live(control, 0).t + 1,
     } as never);
   });
 });
