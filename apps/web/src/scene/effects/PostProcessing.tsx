@@ -210,5 +210,6 @@ export default function Effects() {
     // Taking over the drawing, this has to draw something even in the moment before its passes are there.
     if (!p) return gl.render(scene, camera);
     gl.getSize(size);
+    const ratio = gl.getPixelRatio();
   }, 1);
 }
