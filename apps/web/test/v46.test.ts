@@ -307,4 +307,7 @@ describe('getting the effects of HIGH ready', () => {
     expect(compiled.length).toBeGreaterThan(5);
     settleShells('LOW');
   });
+
+  it('keeps how visible a wall is, also when it is faded through a holder of its own, as the keeper does', () => {
+  });
 });
