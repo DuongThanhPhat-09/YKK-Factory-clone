@@ -221,4 +221,5 @@ export default function Effects() {
     p.composer.render(dt);
     gl.autoClear = clear;
   }, 1);
+  return null;
 }
