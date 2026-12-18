@@ -235,6 +235,8 @@ aheadOfQuality.set('shells', { prepare: prepareShells, settle: settleShells });
 function useShown(key: string, set: FadeSet) {
   useEffect(() => {
     shownSets.set(key, set);
+    return () => {
+    };
   }, [key, set]);
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
