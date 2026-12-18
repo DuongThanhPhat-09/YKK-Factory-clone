@@ -9,10 +9,6 @@ import { budgetFor, preparing } from '../coordinator';
 import { Interior } from '../Interior';
 import { Keeper, type Kept } from './keeper';
 
-/** Milliseconds a picture that may go to preparing floors: while somebody waits for one, and otherwise. */
-const URGENT_MS = 14;
-const SPARE_MS = 4;
-
 /** Set while the scene is there. The camera asks it whether a floor can be shown (see camera/Director). */
 export const keeper: { current: Keeper | null } = { current: null };
 
