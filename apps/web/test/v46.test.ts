@@ -191,6 +191,7 @@ describe('which machines run down', () => {
     useLive.setState({
       connection: 'open',
       source: 'browser',
+      live: { running: true, speed: 1, machines: statuses, flow: { machines: {} } } as never,
     } as never);
   });
 });
