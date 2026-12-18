@@ -197,5 +197,7 @@ describe('which machines run down', () => {
     expect(pausedHere().size).toBe(0);
     setMachinePaused(here[0]!.id, true);
     setMachinePaused(there.id, true);
+    // At once, before the simulation has answered; and only here.
+    expect([...pausedHere()]).toEqual([here[0]!.id]);
   });
 });
