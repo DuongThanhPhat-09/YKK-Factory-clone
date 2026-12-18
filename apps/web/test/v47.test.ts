@@ -77,5 +77,7 @@ describe('shaders waiting for the driver', () => {
     const { gl, info, programs } = renderer([true, false, false]);
     expect(inFlight(gl)).toBe(2);
     programs.push({ isReady: () => false });
+    // The same picture: not counted again, which would cost a look at every shader each time.
+    expect(inFlight(gl)).toBe(2);
   });
 });
