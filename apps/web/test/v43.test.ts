@@ -273,6 +273,8 @@ describe('changing the quality', () => {
     const first = new Promise<EffectsModule>((r) => (done = r));
     const asked: string[] = [];
     const mod: EffectsModule = {
+      *prepareEffects() {
+      },
     };
     const work = prepare(
       {
