@@ -214,6 +214,7 @@ export default function Effects() {
     const a = applied.current;
     if (size.x !== a.w || size.y !== a.h || ratio !== a.ratio) {
       p.composer.setSize(size.x, size.y);
+      applied.current = { w: size.x, h: size.y, ratio };
     }
   }, 1);
 }
