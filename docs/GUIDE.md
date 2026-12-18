@@ -369,6 +369,7 @@ Measured on one computer (Intel integrated graphics, 1600 x 900 window, headless
 
 A finer worker figure, rounder at close range on the same seventeen bones (11,106 triangles instead of 5,836, with a shirt collar on both), is now used on HIGH for any worker within 9 metres of the camera; further away, and on MEDIUM and LOW, the shared figure is used as before. Every worker shares one fine shape, made the first time it is needed, one worker per frame. `?worker=fine` at the end of the address still uses it for every worker close enough for the detailed figure, at any quality. Measured close to a worker on HIGH (production builds, 1600 × 900, simulation paused): 44 to 51 frames per second against 50 to 51 with the previous version, the same within the spread of the runs, and the same number of draw calls. A rigged GLB can still be used for all workers instead (see `scene/people/asset.ts`).
 
+
 ## API
 
 Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suitable status code and `{ "error": "message" }`.
