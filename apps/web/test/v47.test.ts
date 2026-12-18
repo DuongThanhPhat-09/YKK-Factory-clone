@@ -238,6 +238,7 @@ describe('pausing a machine, as seen in the browser', () => {
   it('brakes the machine at once, with the button and the sound, before the simulation answers', () => {
     const machines = factory();
     useLive.setState((s) => ({
+      live: { ...s.live!, flow: { machines: { [a!.id]: { state: 'PROCESSING', job: null } } } } as never,
     }));
   });
 });
