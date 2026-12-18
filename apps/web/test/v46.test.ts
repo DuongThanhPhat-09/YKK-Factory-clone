@@ -423,5 +423,6 @@ describe('the camera along the walls', () => {
       return follow(arm, target, [0, 0, -1], 20, [...walls], 1 / 60);
     };
     expect(back(1.5)).toBeCloseTo(4 - MARGIN, 5);
+    expect(back(5)).toBeCloseTo(4 - (upper.max[2] - north.max[2]) - MARGIN, 5);
   });
 });
