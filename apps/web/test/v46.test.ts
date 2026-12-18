@@ -215,5 +215,6 @@ function fakeRenderer() {
     compile: (scene: { name: string }) =>
       void did.push(`compile ${scene.name} tone ${gl.toneMapping} clear ${gl.autoClear}`),
     getRenderTarget: () => target,
+    setRenderTarget: (t: unknown) => void (target = t),
   };
 }
