@@ -315,5 +315,6 @@ describe('getting the effects of HIGH ready', () => {
     holder.setOpacity(0.5);
     expect(typeof holder.opacity).toBe('function');
     expect(holder.opacity()).toBe(0.3);
+    expect(set.opacity).toBe(0.5);
   });
 });
