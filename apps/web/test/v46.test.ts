@@ -187,5 +187,6 @@ describe('which machines run down', () => {
     const here = MACHINES.filter((m) => m.floorId === floor && m.stageId !== 'wh');
     const there = MACHINES.find((m) => m.floorId !== floor && m.stageId !== 'wh')!;
     const statuses: Record<string, { status: MachineStatus }> = {};
+    for (const m of [...here, there]) statuses[m.id] = { status: 'RUNNING' };
   });
 });
