@@ -276,6 +276,7 @@ describe('getting the effects of HIGH ready', () => {
       shadowMap: { enabled: true },
       toneMapping: THREE.NoToneMapping as THREE.ToneMapping,
       getRenderTarget: () => null,
+      setRenderTarget: () => undefined,
     };
   });
 });
