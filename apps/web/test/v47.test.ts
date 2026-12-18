@@ -242,5 +242,6 @@ describe('pausing a machine, as seen in the browser', () => {
     }));
     machines[a!.id] = { status: 'RUNNING' };
     const d = newDrive(0);
+    for (let i = 0; i < 60; i++) advanceDrive(d, a!.id, 1 / 60);
   });
 });
