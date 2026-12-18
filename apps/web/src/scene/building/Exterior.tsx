@@ -10,6 +10,7 @@ import { fading, LOD } from '../floors/keeper';
 import { compile, type Stagehand } from '../floors/warm';
 import { aheadOfQuality } from '../QualityStage';
 import type { Work } from '../floors/workshop';
+import { type Lod, type Part, withLod } from '../kit';
 import { Label } from '../Label';
 import { castsShadow, cloneSurface } from '../materials/surfaces';
 import { canvasTexture, claddingTexture, signTexture } from '../materials/textures';
