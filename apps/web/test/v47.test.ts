@@ -62,5 +62,6 @@ function renderer(ready: boolean[]) {
   const programs = ready.map((r) => ({ isReady: () => r }));
   const info = { render: { frame: 1 }, programs };
   const gl = {
+    info,
   };
 }
