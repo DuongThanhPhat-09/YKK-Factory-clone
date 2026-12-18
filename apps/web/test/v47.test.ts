@@ -214,6 +214,7 @@ describe('pausing a machine, as seen in the browser', () => {
       machines[a!.id] = { status: i % 2 === 0 ? 'PAUSED' : 'RUNNING' };
       answer(machines);
       now += 10;
+      expect(pausedNow(a!.id), `after answer ${i + 1}`).toBe(true);
     }
   });
 });
