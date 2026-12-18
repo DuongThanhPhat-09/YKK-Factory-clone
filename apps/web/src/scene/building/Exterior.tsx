@@ -183,6 +183,9 @@ interface Shell {
 const ahead = new Map<string, { lod: Lod; res: Shell }>();
 /** The walls and roofs shown now, by building part: how visible they are decides on the shaders. */
 const shownSets = new Map<string, FadeSet>();
+
+function take<T extends Shell>(key: string, lod: Lod, make: () => T): T {
+}
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
