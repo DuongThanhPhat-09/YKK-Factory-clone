@@ -324,6 +324,7 @@ describe('getting the effects of HIGH ready', () => {
     const asked: string[] = [];
     aheadOfQuality.set('test', {
       *prepare(_, q) {
+        asked.push(`prepare ${q}`);
       },
     });
   });
