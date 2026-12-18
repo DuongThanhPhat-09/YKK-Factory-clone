@@ -71,6 +71,7 @@ export function cylinder(r: number, length: number, seg: number, open = false): 
   const key = `${seg}|${open}`;
   let unit = cylinders.get(key);
   if (!unit) cylinders.set(key, (unit = new THREE.CylinderGeometry(1, 1, 1, seg, 1, open)));
+  return unit.clone().scale(r, length, r);
 }
 /** Collects primitives and merges them into one vertex-coloured geometry per surface. */
 export class Builder {
