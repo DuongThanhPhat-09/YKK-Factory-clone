@@ -29,6 +29,7 @@ export interface Stagehand {
  * those of the floors, so that the picture never waits for one when they appear.
  */
 export const occasional = new Set<THREE.Mesh | THREE.LineSegments>();
+
 /** Layer that only this module draws. */
 const LAYER = 31;
 const inFront = new THREE.OrthographicCamera(-400, 400, 400, -400, 0.1, 2000);
