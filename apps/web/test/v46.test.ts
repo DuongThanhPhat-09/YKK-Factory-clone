@@ -17,3 +17,4 @@ import {
 } from '../src/scene/camera/collision';
 import { floorY } from '../src/scene/camera/views';
 import { rehearse, targetsOf, type Pipeline } from '../src/scene/effects/PostProcessing';
+import type { Stagehand } from '../src/scene/floors/warm';
