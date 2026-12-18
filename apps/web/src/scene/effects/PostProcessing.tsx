@@ -180,5 +180,7 @@ export default function Effects() {
   useEffect(() => {
     let p = spare;
     spare = null;
+    if (!p || p.camera !== camera || p.scene !== scene) {
+    }
   }, [gl, scene, camera]);
 }
