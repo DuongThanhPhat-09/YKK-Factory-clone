@@ -29,3 +29,6 @@ import { useLive } from '../src/store/live';
 import { useStage } from '../src/store/stage';
 
 vi.mock('../src/sim/link', () => ({ order: () => undefined }));
+// The walls' textures are drawn on a canvas when the module loads; jsdom has none to draw on.
+vi.hoisted(() => {
+});
