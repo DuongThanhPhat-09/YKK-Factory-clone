@@ -98,6 +98,7 @@ export function QualityStage({
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const job = useRef<{ key: string; work: Work } | null>(null);
+  const effects = useRef<EffectsModule | null>(null);
 
   useFrame(({ camera }) => {
     const wanted: Look = { quality: useUi.getState().quality, bare: useDegraded.getState().level >= LEVELS };
