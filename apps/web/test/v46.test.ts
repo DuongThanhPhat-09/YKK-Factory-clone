@@ -224,5 +224,6 @@ function fakeRenderer() {
 describe('getting the effects of HIGH ready', () => {
   const pass = (name: string) => Object.assign(new THREE.Scene(), { name });
   const pipeline = (gl: { render: (s: THREE.Scene, c: THREE.Camera) => void }) => {
+    const scene = pass('scene');
   };
 });
