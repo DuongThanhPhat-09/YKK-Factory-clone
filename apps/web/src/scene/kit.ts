@@ -168,7 +168,7 @@ export class Builder {
     seg = 24,
     inside = false,
   ): this {
-    const g = new THREE.CylinderGeometry(r, r, length, this.seg(seg), 1, true);
+    const g = cylinder(r, length, this.seg(seg), true);
     if (inside) {
       const normal = g.attributes['normal']!;
       for (let i = 0; i < normal.count; i++)
