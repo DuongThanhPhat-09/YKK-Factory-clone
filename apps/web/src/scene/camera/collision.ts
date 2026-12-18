@@ -65,6 +65,10 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
   const top = y + WALL_HEIGHT;
   const out = 0.4;
   const list: Collider[] = [];
+  // Each wall twice: thin where the columns and cabinets stand, thicker where the services run above them.
+  for (const [y0, y1, t] of [
+  ] as const) {
+  }
   for (const m of MACHINES) {
     if (m.floorId !== floorId) continue;
     const r = footprintRect(placements[m.id] ?? { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation });
