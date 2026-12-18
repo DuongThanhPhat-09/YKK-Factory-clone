@@ -155,6 +155,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   }, [items, meshes, placements]);
 
   useEffect(() => {
+    const up = () => (state.current.held = null);
   }, []);
   const hovered = useRef<number | null>(null);
   useEffect(() => {
