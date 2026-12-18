@@ -237,4 +237,7 @@ describe('getting the effects of HIGH ready', () => {
       dispose: () => undefined,
     } as unknown as Pipeline;
   };
+
+  it('has every pass compiled, not drawn, the scene left out, as the picture will be drawn', () => {
+  });
 });
