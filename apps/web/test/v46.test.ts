@@ -417,6 +417,8 @@ describe('the camera along the walls', () => {
     const north = walls.find((c) => c.max[2] < 0 && c.max[1] <= y + SERVICES_Y + 1e-6)!;
     const upper = walls.find((c) => c.max[2] < 0 && c.min[1] >= y + SERVICES_Y - 1e-6)!;
     const back = (height: number) => {
+      // Close in front of the wall, as after a moment there; then the wheel asks for 20 m.
+      const target = [0, y + height, north.max[2] + 4] as const;
     };
   });
 });
