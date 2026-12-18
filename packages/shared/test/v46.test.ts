@@ -11,5 +11,6 @@ describe('every door, at its first use', () => {
     const e = SimulationEngine.create(undefined, true);
     const first = new Map<string, number>();
     const closedAfter = new Set<string>();
+    const notOpen: string[] = [];
   });
 });
