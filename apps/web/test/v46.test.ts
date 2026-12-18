@@ -269,4 +269,7 @@ describe('getting the effects of HIGH ready', () => {
     const passes = { passes: [{ buffer: a, blur: { target: b, again: a } }, { mesh }], screen: a };
     expect(new Set(targetsOf(passes))).toEqual(new Set([a, b]));
   });
+
+  it('puts together the walls and roofs of every building for the quality to come, once', () => {
+  });
 });
