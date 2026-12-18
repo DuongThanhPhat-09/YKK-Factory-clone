@@ -228,5 +228,6 @@ describe('pausing a machine, as seen in the browser', () => {
   });
 
   it('is forgotten when the simulation starts again: every machine is as it was at the start', () => {
+    const machines = factory();
   });
 });
