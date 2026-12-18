@@ -293,5 +293,7 @@ describe('getting the effects of HIGH ready', () => {
     expect(compiled.length).toBeGreaterThan(5);
     // The sign over each building's door is a material of its own, compiled with the rest.
     expect(compiled).toContain('MeshBasicMaterial');
+    // Ready already: nothing to do the second time.
+    compiled.length = 0;
   });
 });
