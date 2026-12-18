@@ -225,6 +225,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
 export function settleShells(quality: Quality): void {
   for (const [key, { lod, res }] of ahead)
     if (lod !== LOD[quality] || !shownSets.has(key)) {
+      res.dispose();
     }
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
