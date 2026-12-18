@@ -270,5 +270,6 @@ describe('daylight by day, inside', () => {
 
   it('falls on the floor near the windows only, on the storey shown, and reaches further from the shaded wall', () => {
     const floor = compiled(patch(MATERIALS.paint.clone() as THREE.MeshStandardMaterial, FLOOR_PATCH));
+    expect(floor).toContain('smoothstep(2.5, 8., shaded)');
   });
 });
