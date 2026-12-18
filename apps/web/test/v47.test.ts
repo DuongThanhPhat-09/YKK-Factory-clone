@@ -92,6 +92,7 @@ describe('shaders waiting for the driver', () => {
     const { gl, info } = renderer(Array.from({ length: IN_FLIGHT }, () => false));
     info.render.frame = 100;
     const s: Stagehand = {
+      gl,
     };
   });
 });
