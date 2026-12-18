@@ -281,5 +281,7 @@ describe('getting the effects of HIGH ready', () => {
       info: { programs: [] },
       properties: { get: () => ({}) },
     };
+    const s: Stagehand = {
+    };
   });
 });
