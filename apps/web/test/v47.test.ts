@@ -195,5 +195,6 @@ describe('pausing a machine, as seen in the browser', () => {
     expect(setMachinePaused(a!.id, true)).toBe(true);
     expect(pausedNow(a!.id)).toBe(true);
     machines[a!.id] = { status: 'PAUSED' };
+    answer(machines);
   });
 });
