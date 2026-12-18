@@ -236,6 +236,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     if (was.far ? away < limit * (1 - BAND) : away > limit) was.far = !was.far;
     drawn.meshes[0].visible = !was.far;
     drawn.meshes[1].visible = was.far;
+    const closest = useUi.getState().drawnQuality === 'HIGH' && away < FINE_M * (was.fine ? 1 : 1 - BAND);
     if (same && !was.asleep && !PERSON_ASSET) return;
     const fresh = was.t < 0 || was.step !== step;
     // Nobody sees those outside the picture move, nor every step of those who are tiny in it. They are never far from
