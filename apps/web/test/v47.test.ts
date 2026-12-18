@@ -216,5 +216,6 @@ describe('pausing a machine, as seen in the browser', () => {
       now += 10;
       expect(pausedNow(a!.id), `after answer ${i + 1}`).toBe(true);
     }
+    now += 1000;
   });
 });
