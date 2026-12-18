@@ -8,6 +8,7 @@ declare module 'n8ao' {
     configuration: {
       aoRadius: number;
       distanceFalloff: number;
+      intensity: number;
     };
   }
 }
