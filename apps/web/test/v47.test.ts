@@ -71,3 +71,6 @@ function renderer(ready: boolean[]) {
   };
   return { gl: gl as unknown as THREE.WebGLRenderer, info, programs };
 }
+
+describe('shaders waiting for the driver', () => {
+});
