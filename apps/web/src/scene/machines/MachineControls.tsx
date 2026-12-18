@@ -282,6 +282,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
 export function holdCamera(controls: { enabled: boolean } | null): void {
   if (!controls?.enabled) return;
   controls.enabled = false;
+  window.addEventListener('pointerup', () => (controls.enabled = true), { once: true });
 }
 /** "Pause Machine" or "Resume Machine", over the button the pointer is on. */
 function ControlTip({ id, at }: { id: string; at: [number, number, number] }) {
