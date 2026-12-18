@@ -233,10 +233,8 @@ export function releaseFigure(g: THREE.BufferGeometry): void {
   g.dispose();
 }
 
-/** How many figures draw the shared shapes, near and far: for tests. */
-export const figureUsers = (): [number, number] => [
-  shapes.get(true)?.users ?? 0,
-  shapes.get(false)?.users ?? 0,
+/** How many figures draw the shared shapes, near, far and fine: for tests. */
+export const figureUsers = (): [number, number, number] => [
 ];
 
 /** Sides of every round part of the finer figure tried out on one worker (see People, FINE_WORKER). */
