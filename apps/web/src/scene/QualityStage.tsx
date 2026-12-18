@@ -36,9 +36,6 @@ export function needsShaders(from: Look, to: Look): boolean {
   return a.effects !== b.effects || a.shadowMap !== b.shadowMap || a.sunCasts !== b.sunCasts;
 }
 
-/** Milliseconds a picture may give to it. */
-const BUDGET_MS = 5;
-
 /**
  * What else is put together anew for another quality, which can be made ready before it is shown: `prepare` makes
  * it, with its shaders, while the picture is still drawn as before; `settle` lets go of what was made for a quality
