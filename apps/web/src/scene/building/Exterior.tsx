@@ -154,6 +154,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
     others: () => [new THREE.Mesh(shell, wall), new THREE.Mesh(signPlane, signMat)],
     dispose() {
       set.dispose();
+      sign.dispose();
     },
   };
 }
