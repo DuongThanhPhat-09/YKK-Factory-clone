@@ -184,4 +184,6 @@ const answer = (machines: Record<string, { status: MachineStatus }>, type: Serve
 describe('pausing a machine, as seen in the browser', () => {
   const [a, b] = MACHINES.filter((m) => m.stageId !== 'wh');
   let now = 1000;
+  beforeEach(() => {
+  });
 });
