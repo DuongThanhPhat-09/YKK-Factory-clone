@@ -64,4 +64,111 @@ export function createPipeline(gl: THREE.WebGLRenderer, scene: THREE.Scene, came
       new VignetteEffect({ offset: 0.25, darkness: 0.45 }),
     ),
   );
+  gl.getSize(size);
+  composer.setSize(size.x, size.y);
+  return {
+    composer,
+    camera,
+    scene,
+    dispose() {
+      keepsNoAtlas(ao)();
+      composer.dispose();
+    },
+  };
+}
+
+/** Passes put together ahead of time, waiting to be shown. */
+let spare: Pipeline | null = null;
+
+/** Lets go of passes that were prepared but are no longer going to be shown. */
+export function dropSpare(): void {
+  spare?.dispose();
+  spare = null;
+}
+
+/**
+ * Goes through one picture of the passes with every draw turned into a compile (those numbered within `draw` are
+ * drawn), and tells how many draws there were, so that the driver makes all their
+ * shaders, for the render targets and the tone mapping they will be drawn with, without the picture waiting for it.
+ * The render targets are made on the way. The scene itself is not drawn: its shaders are prepared with the floors.
+ */
+export function rehearse(gl: THREE.WebGLRenderer, p: Pipeline, draw?: { from: number; to: number }): number {
+  const render = gl.render;
+  let n = 0;
+  const before = gl.getRenderTarget();
+  const tone = gl.toneMapping;
+  const clear = gl.autoClear;
+  gl.toneMapping = THREE.NoToneMapping;
+  gl.autoClear = true;
+  gl.render = (scene, camera) => {
+    if (scene === p.scene) return;
+    if (draw && n >= draw.from && n < draw.to) render.call(gl, scene, camera);
+    else gl.compile(scene, camera);
+    n++;
+  };
+  try {
+    gl.getSize(size);
+    p.composer.setSize(size.x, size.y);
+    p.composer.render(0);
+  } finally {
+    gl.render = render;
+    gl.toneMapping = tone;
+    gl.autoClear = clear;
+    gl.setRenderTarget(before);
+  }
+  return n;
+}
+
+/** Render targets held by the passes, found by looking through what they hold, a few levels deep. */
+export function targetsOf(root: object): THREE.WebGLRenderTarget[] {
+  const found = new Set<THREE.WebGLRenderTarget>();
+  const seen = new Set<object>();
+  const look = (o: unknown, depth: number) => {
+    if (!o || typeof o !== 'object' || seen.has(o) || depth > 4) return;
+    seen.add(o);
+    if (o instanceof THREE.WebGLRenderTarget) return void found.add(o);
+    // What is drawn, and the renderer, are not the passes' own.
+    if (o instanceof THREE.Object3D || o instanceof THREE.WebGLRenderer || o instanceof THREE.Texture) return;
+    for (const v of Array.isArray(o) ? o : Object.values(o)) look(v, depth + 1);
+  };
+  look(root, 0);
+  return [...found];
+}
+
+/**
+ * Getting HIGH ready, a step at a time: the passes are made, their render targets set up one by one (22 ms all at
+ * once), and the passes rehearsed. They are kept for `Effects` to take.
+ */
+export function* prepareEffects(s: Stagehand): Work {
+  if (spare && (spare.camera !== s.camera || spare.scene !== s.scene)) dropSpare();
+  spare ??= createPipeline(s.gl, s.scene, s.camera);
+  yield;
+  for (const t of targetsOf(spare.composer)) {
+    s.gl.initRenderTarget(t);
+    yield;
+  }
+  rehearse(s.gl, spare);
+  yield;
+}
+
+/**
+ * Draws the passes once, still without the scene, once their shaders are compiled: a shader is only finished by the
+ * driver the first time something is drawn with it. What reaches the screen is drawn over by the picture that
+ * follows in the same frame.
+ */
+export function* drawEffects(s: Stagehand): Work {
+  if (!spare) return;
+  // All at once, the driver took 55 ms over it.
+  const draws = rehearse(s.gl, spare);
+  for (let from = 0; from < draws; from += DRAWS_AT_ONCE) {
+    yield 'wait';
+    if (spare) rehearse(s.gl, spare, { from, to: from + DRAWS_AT_ONCE });
+  }
+}
+
+/** Draws of the passes made in one picture while they are got ready. */
+const DRAWS_AT_ONCE = 4;
+
+/** Draws the picture through the passes, which take over from the renderer's own drawing while they are shown. */
+export default function Effects() {
 }
