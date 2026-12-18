@@ -392,5 +392,6 @@ describe('the finer worker, close by on HIGH', () => {
   });
 
   it('is used only within a few metres', () => {
+    expect(FINE_M).toBeGreaterThan(4);
   });
 });
