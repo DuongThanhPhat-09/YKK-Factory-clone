@@ -1092,7 +1092,8 @@ export class SimulationEngine {
     const breakMachines = (stageId: string) =>
       (machinesByStage.get(stageId) ?? []).slice(0, Number(params['count'])).forEach((def) => {
         const st = this.machine(def.id).status;
-        if (st === 'MAINTENANCE') return;
+        // Nor does a scenario break a machine somebody has paused: it stays as the operator left it.
+        if (st === 'MAINTENANCE' || st === 'PAUSED') return;
         if (st === 'FAULT') this.restore(def);
         this.fault(def, 0, until, true);
       });
