@@ -230,6 +230,8 @@ describe('getting the effects of HIGH ready', () => {
     return {
       scene,
       camera,
+      composer: {
+      },
     } as unknown as Pipeline;
   };
 });
