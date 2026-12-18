@@ -209,5 +209,6 @@ export default function Effects() {
     const p = pipe.current;
     // Taking over the drawing, this has to draw something even in the moment before its passes are there.
     if (!p) return gl.render(scene, camera);
+    gl.getSize(size);
   }, 1);
 }
