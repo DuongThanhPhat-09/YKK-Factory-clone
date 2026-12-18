@@ -75,7 +75,8 @@ export const snapshots = { n: 0 };
 /** Takes in a message of the simulation, wherever it runs. */
 export function receive(message: ServerMessage): void {
   const { data } = message;
-  if (message.type === 'snapshot') known = null;
+  if (message.type === 'snapshot') {
+  }
   announce(data.alarms);
   useLive.setState((s) => {
     let trend = s.trend;
