@@ -9,6 +9,7 @@ import { inOneDraw } from '../materials/solid';
 import { FLOOR_PATCH, patch } from '../materials/surfaces';
 import { canPack, painting, rest } from './painting';
 import { IN_FLIGHT, inFlight } from '../coordinator';
+import { compile, linked, meshesIn, occasional, type Stagehand, upload } from './warm';
 import { type Work, Workshop } from './workshop';
 
 const FLOORS = BUILDINGS.flatMap((b) => b.floors);
