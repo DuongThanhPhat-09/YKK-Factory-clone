@@ -211,14 +211,7 @@ export class Builder {
       vb.clone().sub(va).normalize(),
     );
     const e = new THREE.Euler().setFromQuaternion(q);
-    const g = new THREE.CylinderGeometry(
-      r,
-      r,
-      va.distanceTo(vb),
-      seg <= 4 ? seg : this.seg(seg),
-      1,
-      seg <= 4,
-    );
+    const g = cylinder(r, va.distanceTo(vb), seg <= 4 ? seg : this.seg(seg), seg <= 4);
     const mid = va.add(vb).multiplyScalar(0.5);
     return this.add(surface, color, g, [mid.x, mid.y, mid.z], [e.x, e.y, e.z]);
   }
