@@ -229,6 +229,8 @@ export function settleShells(quality: Quality): void {
       ahead.delete(key);
     }
 }
+
+aheadOfQuality.set('shells', { prepare: prepareShells, settle: settleShells });
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
