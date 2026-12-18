@@ -130,5 +130,6 @@ describe('shaders waiting for the driver', () => {
     await import('../src/scene/building/Exterior');
     const outline = [...occasional].find((o) => o instanceof THREE.LineSegments);
     expect(outline).toBeDefined();
+    expect((outline!.material as THREE.Material).type).toBe('LineBasicMaterial');
   });
 });
