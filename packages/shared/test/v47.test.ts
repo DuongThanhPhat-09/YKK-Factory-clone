@@ -24,5 +24,6 @@ describe('a machine an operator has paused stays paused', () => {
     expect(status(e, id)).toBe('PAUSED');
     e.resumeMachine(id);
     e.runFor(1);
+    expect(status(e, id)).toBe('MAINTENANCE');
   });
 });
