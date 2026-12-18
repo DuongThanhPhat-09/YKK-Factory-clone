@@ -203,3 +203,7 @@ describe('which machines run down', () => {
     expect(pausedHere().size).toBe(0);
   });
 });
+
+/** A renderer that records instead of drawing. */
+function fakeRenderer() {
+}
