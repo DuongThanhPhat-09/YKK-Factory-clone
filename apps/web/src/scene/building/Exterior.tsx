@@ -5,7 +5,7 @@ import { type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState 
 import * as THREE from 'three';
 import { simRunning, useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
-import { useUi } from '../../store/ui';
+import { type Quality, useUi } from '../../store/ui';
 import { fading, LOD } from '../floors/keeper';
 import { type Part, withLod } from '../kit';
 import { Label } from '../Label';
