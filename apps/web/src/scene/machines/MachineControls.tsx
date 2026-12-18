@@ -28,6 +28,9 @@ const PRESS_RATE = 18;
 export const LATCH = 0.6;
 /** A click too quick to see still takes the head to the bottom for this long. */
 export const STROKE_S = 0.12;
+
+/** Where the head of a button is to be: in while it is held or was just pressed, latched while its machine is paused. */
+export const headDepth = (paused: boolean, pressing: boolean): number => (pressing ? 1 : paused ? LATCH : 0);
 /** Radius of the area that takes a click, much larger than the button itself. */
 export const HIT_RADIUS = 0.16;
 
