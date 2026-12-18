@@ -76,7 +76,7 @@ export function* prepare(
     () => (ready = true),
   );
   while (!ready) yield 'wait';
-  yield* compile(s, meshesIn(root));
+  yield* compile(s, [...meshesIn(root), ...(occasional as Set<THREE.Mesh>)]);
   if (quality) for (const a of aheadOfQuality.values()) yield* a.prepare(s, quality);
   if (mod) yield* (mod as EffectsModule).prepareEffects(s);
   yield* linked(s.gl);
