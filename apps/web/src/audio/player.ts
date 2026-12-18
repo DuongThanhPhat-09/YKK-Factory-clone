@@ -113,7 +113,7 @@ export class Player {
     if (!heard) this.resting = setTimeout(() => void this.ctx.suspend(), REST_MS);
   }
 
-  update({ sources, ear, look, inside }: Scene): void {
+  update({ sources, stopped, ear, look, inside }: Scene): void {
     if (!this.playing) return;
     this.listen(ear, look);
     this.glide(this.rooms.air.gain, 0.34 * inside, 1.5);
