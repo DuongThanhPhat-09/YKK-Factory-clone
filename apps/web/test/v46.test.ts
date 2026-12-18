@@ -258,5 +258,6 @@ describe('getting the effects of HIGH ready', () => {
     const { gl, did } = fakeRenderer();
     rehearse(gl as unknown as THREE.WebGLRenderer, pipeline(gl), { from: 2, to: 4 });
     expect(did.filter((d) => d.startsWith('draw'))).toEqual(['draw bloom', 'draw smaa']);
+    expect(did.filter((d) => d.startsWith('compile'))).toHaveLength(3);
   });
 });
