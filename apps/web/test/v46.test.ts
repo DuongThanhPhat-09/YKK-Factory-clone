@@ -19,3 +19,4 @@ import { floorY } from '../src/scene/camera/views';
 import { rehearse, targetsOf, type Pipeline } from '../src/scene/effects/PostProcessing';
 import type { Stagehand } from '../src/scene/floors/warm';
 import { headDepth, headShade, holdCamera, LATCH, STROKE_S } from '../src/scene/machines/MachineControls';
+import { FLOOR_PATCH, MATERIALS, patch } from '../src/scene/materials/surfaces';
