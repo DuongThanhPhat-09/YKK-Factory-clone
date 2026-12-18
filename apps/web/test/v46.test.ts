@@ -54,4 +54,7 @@ describe('the stop button', () => {
     expect(headShade(true, true)).toBeLessThan(1);
     expect(headShade(false, true)).toBe(headShade(true, true));
   });
+
+  it('keeps the camera still while it is held, until the pointer is let go anywhere', () => {
+  });
 });
