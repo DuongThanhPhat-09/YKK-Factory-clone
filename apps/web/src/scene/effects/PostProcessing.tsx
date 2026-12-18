@@ -178,5 +178,6 @@ export default function Effects() {
   const applied = useRef({ w: -1, h: -1, ratio: -1 });
 
   useEffect(() => {
+    let p = spare;
   }, [gl, scene, camera]);
 }
