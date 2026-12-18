@@ -137,6 +137,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     s.press = items.map((i) => headDepth(pausedNow(i.def.id), false));
     s.shown = items.map(() => '');
     s.stroke = items.map(() => 0);
+    s.held = null;
     let k = 0;
     items.forEach((item, i) => {
       const face = s.faces[i]!;
