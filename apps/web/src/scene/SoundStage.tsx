@@ -106,6 +106,7 @@ export function pausedHere(): Set<string> {
   const { shown } = useStage.getState();
   const out = new Set<string>();
   if (shown) for (const m of MACHINES) if (m.floorId === shown && pausedNow(m.id)) out.add(m.id);
+  return out;
 }
 /** Seconds between two looks at what makes a noise. */
 const EVERY_S = 0.25;
