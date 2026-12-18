@@ -72,5 +72,6 @@ describe('the stop button', () => {
     holdCamera(off);
     window.dispatchEvent(new Event('pointerup'));
     expect(off.enabled).toBe(false);
+    expect(() => holdCamera(null)).not.toThrow();
   });
 });
