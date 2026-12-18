@@ -166,6 +166,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   useFloorFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.1);
     const s = state.current;
+    s.clock += dt;
     let moved = false;
     let lit = false;
     for (let i = 0; i < n; i++) {
