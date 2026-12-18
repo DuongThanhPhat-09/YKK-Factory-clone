@@ -361,5 +361,6 @@ describe('daylight inside', () => {
 
   it('lights machines and walls a little from the windows, warmer on the sunny side', () => {
     const f = compiled(patch(MATERIALS.paint.clone() as THREE.MeshStandardMaterial, { key: 'v46-fill' }));
+    expect(f).toContain('vec3 windowFill(vec3 w)');
   });
 });
