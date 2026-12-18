@@ -407,10 +407,12 @@ const WINDOW_LIGHT = /* glsl */ `
     float bars = smoothstep(.03, .1 + from * .03, min(abs(x), abs(abs(x) - pane)))
       * smoothstep(.06, .2 + from * .03, abs(from - 3.6));
     sun *= .45 + .55 * bars;
-    float sky = (1. - smoothstep(bay * .24, bay * .42, abs(fract((w.x - uLamps.x) / bay) - .5) * bay))
-      * smoothstep(.4, 1.4, shaded) * (1. - smoothstep(2., 5.5, shaded));
-    float spill = exp(-min(from, shaded) * .16);
-    return (sun * vec3(.62, .55, .4) + sky * vec3(.32, .37, .45) + spill * vec3(.12, .125, .13)) * storey * uLampsOn.z;
+    // Sky light comes in at a steeper slant than the sun, so it reaches less far, and spreads as it goes.
+    float sky = (1. - smoothstep(bay * (.22 + shaded * .012), bay * (.44 + shaded * .012),
+        abs(fract((w.x - uLamps.x) / bay) - .5) * bay))
+      * smoothstep(.3, 1.2, shaded) * (1. - smoothstep(2.5, 8., shaded));
+    float spill = exp(-min(from, shaded) * .12);
+    return (sun * vec3(1.05, .92, .64) + sky * vec3(.66, .74, .88) + spill * vec3(.3, .31, .32)) * storey * uLampsOn.z;
   }`;
 
 /**
