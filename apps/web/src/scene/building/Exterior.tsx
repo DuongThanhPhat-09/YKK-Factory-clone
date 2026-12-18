@@ -9,6 +9,7 @@ import { type Quality, useUi } from '../../store/ui';
 import { fading, LOD } from '../floors/keeper';
 import { compile, type Stagehand } from '../floors/warm';
 import { aheadOfQuality } from '../QualityStage';
+import type { Work } from '../floors/workshop';
 import { Label } from '../Label';
 import { castsShadow, cloneSurface } from '../materials/surfaces';
 import { canvasTexture, claddingTexture, signTexture } from '../materials/textures';
