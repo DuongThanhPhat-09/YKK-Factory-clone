@@ -217,5 +217,6 @@ export default function Effects() {
       applied.current = { w: size.x, h: size.y, ratio };
     }
     const clear = gl.autoClear;
+    gl.autoClear = true;
   }, 1);
 }
