@@ -216,5 +216,6 @@ export default function Effects() {
       p.composer.setSize(size.x, size.y);
       applied.current = { w: size.x, h: size.y, ratio };
     }
+    const clear = gl.autoClear;
   }, 1);
 }
