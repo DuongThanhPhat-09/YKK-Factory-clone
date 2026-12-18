@@ -419,6 +419,7 @@ const WINDOW_LIGHT = /* glsl */ `
  */
 export const FLOOR_PATCH: Patch = {
   key: 'floor',
+  ownDaylight: true,
   fragmentHead: WINDOW_LIGHT,
   color: `
     float sheen = .5, scuff = 0.;
