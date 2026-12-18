@@ -20,3 +20,4 @@ import { pausedNow, setMachinePaused, toggleMachine } from '../src/sim/control';
 import { receive, useLive } from '../src/store/live';
 
 const orders: unknown[] = [];
+vi.mock('../src/sim/link', () => ({ order: (o: unknown) => void orders.push(o) }));
