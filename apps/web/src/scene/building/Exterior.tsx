@@ -213,6 +213,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
         ...(res.others?.() ?? []),
       ];
       for (const m of meshes) m.receiveShadow = true;
+      yield* compile(s, meshes);
     }
   }
 }
