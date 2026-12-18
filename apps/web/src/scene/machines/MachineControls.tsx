@@ -204,6 +204,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     }
     if (moved) meshes.heads.instanceMatrix.needsUpdate = true;
     if (lit) {
+      meshes.heads.instanceColor!.needsUpdate = true;
       meshes.rings.instanceColor!.needsUpdate = true;
       meshes.lamps.instanceColor!.needsUpdate = true;
     }
