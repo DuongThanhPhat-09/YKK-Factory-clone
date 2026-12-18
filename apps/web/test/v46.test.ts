@@ -133,6 +133,7 @@ function fakeAudio() {
         start: () => undefined,
         stop: (at: number) => {
           stops.push(at);
+          (s as unknown as { onended: () => void }).onended();
         },
       });
     },
