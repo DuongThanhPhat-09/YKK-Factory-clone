@@ -45,6 +45,8 @@ export class Player {
   private resting: ReturnType<typeof setTimeout> | null = null;
   private playing = false;
   private volume = 0;
+  /** Sounds that ran down, which come back up when they are heard again. */
+  private readonly wound = new Set<string>();
 
   constructor(make: () => AudioContext = () => new AudioContext({ latencyHint: 'playback' })) {
     this.ctx = make();
