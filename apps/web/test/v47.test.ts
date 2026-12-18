@@ -142,6 +142,7 @@ describe('a cylinder made from one kept shape', () => {
       [1.5, 0.2, 24, false],
     ] as const) {
       const fresh = new THREE.CylinderGeometry(r, r, h, seg, 1, open);
+      const kept = cylinder(r, h, seg, open);
     }
   });
 });
