@@ -139,6 +139,7 @@ describe('a cylinder made from one kept shape', () => {
     for (const [r, h, seg, open] of [
       [0.04, 1.2, 8, false],
       [0.3, 2, 16, true],
+      [1.5, 0.2, 24, false],
     ] as const) {
     }
   });
