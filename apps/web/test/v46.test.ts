@@ -156,5 +156,6 @@ describe('the sound of a machine that is paused', () => {
     const { ctx, stops, sources } = fakeAudio();
     const p = new Player(() => ctx);
     p.set(0.6, true);
+    p.update({ sources: [loom, press], ear, look, inside: 1 });
   });
 });
