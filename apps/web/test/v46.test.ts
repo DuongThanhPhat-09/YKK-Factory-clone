@@ -251,5 +251,6 @@ describe('getting the effects of HIGH ready', () => {
     expect(gl.toneMapping).toBe(THREE.ACESFilmicToneMapping);
     expect(gl.autoClear).toBe(false);
     expect(target()).toBe('screen');
+    expect(gl.render.name).toBe('render');
   });
 });
