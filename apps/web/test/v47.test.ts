@@ -63,5 +63,6 @@ function renderer(ready: boolean[]) {
   const info = { render: { frame: 1 }, programs };
   const gl = {
     info,
+    shadowMap: { enabled: true },
   };
 }
