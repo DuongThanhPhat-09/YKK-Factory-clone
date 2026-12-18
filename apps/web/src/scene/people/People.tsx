@@ -244,6 +244,8 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       takeFigure(fine.current);
     }
     const shape = was.fine && fine.current ? fine.current : drawn.near;
+    if (drawn.meshes[0].geometry !== shape) {
+    }
     if (same && !was.asleep && !PERSON_ASSET) return;
     const fresh = was.t < 0 || was.step !== step;
     // Nobody sees those outside the picture move, nor every step of those who are tiny in it. They are never far from
