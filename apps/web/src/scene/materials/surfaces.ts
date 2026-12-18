@@ -140,6 +140,7 @@ export interface Patch {
 export function patch<T extends THREE.Material>(m: T, p: Patch): T {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
+    const fill = !p.unlit && !p.ownDaylight && s.fragmentShader.includes('#include <normal_pars_fragment>');
     s.vertexShader = `varying vec3 vObj; varying vec3 vWorld;\n${p.vertexHead ?? ''}\n${s.vertexShader}`
       .replace(
         '#include <begin_vertex>',
