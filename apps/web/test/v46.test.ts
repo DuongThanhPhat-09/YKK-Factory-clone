@@ -227,5 +227,7 @@ describe('getting the effects of HIGH ready', () => {
     const scene = pass('scene');
     const camera = new THREE.PerspectiveCamera();
     const passes = [scene, pass('ao'), pass('ao blur'), pass('bloom'), pass('smaa'), pass('final')];
+    return {
+    } as unknown as Pipeline;
   };
 });
