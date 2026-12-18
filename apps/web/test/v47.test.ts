@@ -108,4 +108,7 @@ describe('shaders waiting for the driver', () => {
     expect(inFlight(gl)).toBe(1);
     expect(work.next().done).toBe(true);
   });
+
+  it('without the queue, the caller has waited itself, and the whole list goes in one go', () => {
+  });
 });
