@@ -24,6 +24,11 @@ export interface Stagehand {
   toneMapping?: THREE.ToneMapping;
 }
 
+/**
+ * Things drawn only now and then, such as the outline of a building that is pointed at: their shaders are made with
+ * those of the floors, so that the picture never waits for one when they appear.
+ */
+export const occasional = new Set<THREE.Mesh | THREE.LineSegments>();
 /** Layer that only this module draws. */
 const LAYER = 31;
 const inFront = new THREE.OrthographicCamera(-400, 400, 400, -400, 0.1, 2000);
