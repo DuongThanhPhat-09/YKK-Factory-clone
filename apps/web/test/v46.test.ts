@@ -297,5 +297,7 @@ describe('getting the effects of HIGH ready', () => {
     compiled.length = 0;
     for (const _ of prepareShells(s, 'HIGH'));
     expect(compiled).toEqual([]);
+    // Once the quality is chosen, nothing is kept that is not drawn (here no building is): it is made again when asked.
+    settleShells('HIGH');
   });
 });
