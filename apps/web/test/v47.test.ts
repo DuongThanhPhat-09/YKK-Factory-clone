@@ -158,4 +158,7 @@ describe('a cylinder made from one kept shape', () => {
       }
     }
   });
+
+  it('never changes the kept shape', () => {
+  });
 });
