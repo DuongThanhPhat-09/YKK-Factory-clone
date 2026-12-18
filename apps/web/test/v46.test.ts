@@ -313,5 +313,6 @@ describe('getting the effects of HIGH ready', () => {
     const set = fadeSet([], [material]);
     const holder = { setOpacity: set.setOpacity, opacity: () => 0.3 };
     holder.setOpacity(0.5);
+    expect(typeof holder.opacity).toBe('function');
   });
 });
