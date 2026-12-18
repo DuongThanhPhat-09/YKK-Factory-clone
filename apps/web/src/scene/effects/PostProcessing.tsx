@@ -173,4 +173,5 @@ const DRAWS_AT_ONCE = 4;
 export default function Effects() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
 }
