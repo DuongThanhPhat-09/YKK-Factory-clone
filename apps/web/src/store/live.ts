@@ -71,6 +71,7 @@ function announce(alarms: AlarmDto[]): void {
 
 /** Whole states taken in so far: one more after each start, or start again, of the simulation. */
 export const snapshots = { n: 0 };
+
 /** Takes in a message of the simulation, wherever it runs. */
 export function receive(message: ServerMessage): void {
   const { data } = message;
