@@ -251,6 +251,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           state.current.held = null;
         }}
         onPointerDown={(e: ThreeEvent<PointerEvent>) => {
+          // Held down on the button, the pointer presses it: it does not select the machine or turn the camera.
+          e.stopPropagation();
         }}
         onPointerUp={() => {
         }}
