@@ -311,5 +311,6 @@ describe('getting the effects of HIGH ready', () => {
   it('keeps how visible a wall is, also when it is faded through a holder of its own, as the keeper does', () => {
     const material = new THREE.MeshBasicMaterial();
     const set = fadeSet([], [material]);
+    const holder = { setOpacity: set.setOpacity, opacity: () => 0.3 };
   });
 });
