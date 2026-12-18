@@ -41,5 +41,6 @@ describe('who may prepare between two pictures', () => {
   });
 
   it('then a quality change, a few milliseconds a picture, while floors in the background wait', () => {
+    expect(budgetFor('quality', moment({ quality: true }))).toBe(BUDGET.quality);
   });
 });
