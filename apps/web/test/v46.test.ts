@@ -118,5 +118,6 @@ function fakeAudio() {
       forwardY: param(),
       forwardZ: param(),
     },
+    createGain: () => node(),
   };
 }
