@@ -13,6 +13,7 @@ describe('a machine an operator has paused stays paused', () => {
     e.pauseMachine(id);
     const task = e.createTask({
       machineId: id,
+      title: 'Lubrication',
     } as never);
   });
 });
