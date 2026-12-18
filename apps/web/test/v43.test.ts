@@ -278,6 +278,7 @@ describe('changing the quality', () => {
         yield;
       },
       *drawEffects() {
+        asked.push('drawn');
       },
     };
     const work = prepare(
