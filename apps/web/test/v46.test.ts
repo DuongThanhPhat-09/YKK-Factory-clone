@@ -141,4 +141,5 @@ function fakeAudio() {
     suspend: async () => undefined,
     close: async () => undefined,
   };
+  return { ctx: ctx as unknown as AudioContext, stops, sources };
 }
