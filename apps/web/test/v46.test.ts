@@ -339,6 +339,7 @@ describe('getting the effects of HIGH ready', () => {
         compile: () => undefined,
         info: { programs: [] },
       };
+      const s = { gl, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), effects: false };
     } finally {
     }
   });
