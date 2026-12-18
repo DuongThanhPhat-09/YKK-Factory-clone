@@ -45,5 +45,6 @@ describe('who may prepare between two pictures', () => {
     expect(budgetFor('floor', moment({ quality: true }))).toBe(0);
     expect(budgetFor('floor', moment())).toBe(BUDGET.background);
     expect(BUDGET.quality).toBeGreaterThanOrEqual(2);
+    expect(BUDGET.quality).toBeLessThanOrEqual(4);
   });
 });
