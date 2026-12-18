@@ -375,5 +375,6 @@ describe('daylight inside', () => {
     expect(floor).toMatch(/float bars = /);
     expect(floor).toContain('sun *= .45 + .55 * bars');
     const unlit = compiled(patch(new THREE.MeshBasicMaterial(), { key: 'v46-unlit', unlit: true }));
+    expect(unlit).not.toContain('windowFill(vWorld)');
   });
 });
