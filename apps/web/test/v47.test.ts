@@ -81,5 +81,6 @@ describe('shaders waiting for the driver', () => {
     expect(inFlight(gl)).toBe(2);
     handed(gl);
     expect(inFlight(gl)).toBe(3);
+    info.render.frame++;
   });
 });
