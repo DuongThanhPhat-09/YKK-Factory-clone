@@ -405,5 +405,6 @@ describe('the camera along the walls', () => {
     const low = walls.filter((c) => c.max[1] <= y + SERVICES_Y + 1e-6);
     const high = walls.filter((c) => c.min[1] >= y + SERVICES_Y - 1e-6);
     expect(low).toHaveLength(4);
+    expect(high).toHaveLength(4);
   });
 });
