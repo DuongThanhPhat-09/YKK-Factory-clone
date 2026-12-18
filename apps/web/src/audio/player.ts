@@ -8,6 +8,7 @@ const FADE = 0.5;
  * its own pace to `SPIN` of it. Started again, it comes back up from there.
  */
 export const RUN_DOWN = 0.9;
+export const SPIN = 0.55;
 /** After this long in silence the sound card is let go. */
 const REST_MS = 1500;
 /** Enough for sounds this dull, and a third of the memory. */
