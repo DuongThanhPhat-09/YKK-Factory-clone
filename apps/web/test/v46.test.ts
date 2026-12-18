@@ -185,5 +185,6 @@ describe('which machines run down', () => {
   it('are those on the floor shown that are paused, as soon as the button is pressed', () => {
     const floor = 'F1-1';
     const here = MACHINES.filter((m) => m.floorId === floor && m.stageId !== 'wh');
+    const there = MACHINES.find((m) => m.floorId !== floor && m.stageId !== 'wh')!;
   });
 });
