@@ -160,5 +160,6 @@ describe('the sound of a machine that is paused', () => {
     expect(p.heard.sort()).toEqual(['P', 'WVG-01']);
     // Paused: it is no longer heard, and slows to SPIN of its pace over RUN_DOWN before it stops. The other goes on.
     p.update({ sources: [press], stopped: new Set(['WVG-01']), ear, look, inside: 1 });
+    expect(p.heard).toEqual(['P']);
   });
 });
