@@ -191,5 +191,7 @@ export default function Effects() {
     const clear = gl.autoClear;
     gl.toneMapping = THREE.NoToneMapping;
     gl.autoClear = false;
+    return () => {
+    };
   }, [gl, scene, camera]);
 }
