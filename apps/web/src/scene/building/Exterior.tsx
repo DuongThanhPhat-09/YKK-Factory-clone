@@ -135,6 +135,7 @@ const useLod = () => LOD[useDeferredValue(useUi((s) => s.drawnQuality))];
 const signPlane = new THREE.PlaneGeometry(12.8, 2.1);
 
 function storeyRes(b: BuildingDef, level: number, lod: Lod) {
+  const map = claddingTexture.clone();
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
