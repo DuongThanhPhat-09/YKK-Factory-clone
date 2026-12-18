@@ -285,6 +285,7 @@ describe('getting the effects of HIGH ready', () => {
       gl: gl as unknown as THREE.WebGLRenderer,
       scene: new THREE.Scene(),
       camera: new THREE.PerspectiveCamera(),
+      effects: true,
     };
   });
 });
