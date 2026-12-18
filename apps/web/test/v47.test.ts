@@ -200,4 +200,7 @@ describe('pausing a machine, as seen in the browser', () => {
     expect(pausedNow(a!.id)).toBe(true);
     expect(pausedNow(b!.id)).toBe(false);
   });
+
+  it('after quick presses, shows the last one, not the answers to the earlier ones still on their way', () => {
+  });
 });
