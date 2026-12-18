@@ -99,7 +99,15 @@ export function QualityStage({
   const job = useRef<{ key: string; work: Work } | null>(null);
   const effects = useRef<EffectsModule | null>(null);
 
-  useFrame(({ camera }) => {
+  /** Gives up the preparation under way, which can no longer be shown. */
+  const drop = () => {
+    job.current?.work.return();
+    job.current = null;
+    preparing.quality = false;
+  };
+  useEffect(() => drop, []);
+
+  useFrame(({ camera }, delta) => {
     const wanted: Look = { quality: useUi.getState().quality, bare: useDegraded.getState().level >= LEVELS };
     const drawn: Look = { quality: useUi.getState().drawnQuality, bare: useDegraded.getState().bare };
     const show = () => {
