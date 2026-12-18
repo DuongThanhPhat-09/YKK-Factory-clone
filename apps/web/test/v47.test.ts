@@ -2,3 +2,12 @@
 import { MACHINES, type MachineStatus, type ServerMessage } from '@twin/shared';
 import * as THREE from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  BUDGET,
+  budgetFor,
+  BUSY_MS,
+  handed,
+  IN_FLIGHT,
+  inFlight,
+  type Moment,
+} from '../src/scene/coordinator';
