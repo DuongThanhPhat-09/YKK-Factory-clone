@@ -145,6 +145,7 @@ export function QualityStage({
         to.effects && !settingsOf(drawn).effects ? loadEffects().then((m) => (effects.current = m)) : null;
       const quality = wanted.quality !== drawn.quality ? wanted.quality : undefined;
       job.current = { key: keyOf(wanted), work: prepare(s, scene, passes, quality) };
+      preparing.quality = true;
     }
     const until = performance.now() + BUDGET_MS;
     try {
