@@ -172,4 +172,5 @@ const DRAWS_AT_ONCE = 4;
 /** Draws the picture through the passes, which take over from the renderer's own drawing while they are shown. */
 export default function Effects() {
   const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
 }
