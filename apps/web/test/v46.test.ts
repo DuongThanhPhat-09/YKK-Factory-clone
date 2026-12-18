@@ -81,5 +81,7 @@ function fakeAudio() {
   const stops: number[] = [];
   const param = () => {
     let now = 0;
+    const p = {
+    };
   };
 }
