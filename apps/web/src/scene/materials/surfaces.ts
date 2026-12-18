@@ -106,8 +106,8 @@ const FILL = /* glsl */ `
     float from = max(uLamps.y + 4. * uLamps.w - w.z, 0.);
     float shaded = max(w.z - uLamps.y, 0.);
     // Light from a side window reaches about twice as far into a hall as the window's head is high.
-    vec3 fill = clamp(wn.z, 0., 1.) * exp(-from * .075) * vec3(.5, .42, .29)
-      + clamp(-wn.z, 0., 1.) * exp(-shaded * .09) * vec3(.22, .26, .32)
+    vec3 fill = clamp(wn.z, 0., 1.) * exp(-from * .075) * vec3(.56, .47, .32)
+      + clamp(-wn.z, 0., 1.) * exp(-shaded * .085) * vec3(.3, .35, .43)
       + clamp(wn.y, 0., 1.) * (exp(-from * .08) * vec3(.1, .09, .07) + exp(-shaded * .1) * vec3(.05, .06, .07));
     return fill * storey * uLampsOn.z;
   }`;
