@@ -151,4 +151,7 @@ describe('the sound of a machine that is paused', () => {
   const look = { x: 0, y: 0, z: -1 };
   const loom: Source = { id: 'WVG-01', sound: 'loom', x: 3, y: 1, z: 0, gain: 0.8 };
   const press: Source = { id: 'P', sound: 'press', x: -3, y: 1, z: 0, gain: 0.8 };
+
+  it('runs down, lower and softer, rather than stopping, and comes back up when it starts again', () => {
+  });
 });
