@@ -103,6 +103,7 @@ export function soundsNow(driven: Odometers): Source[] {
 
 /** Machines on the floor shown that an operator has paused: they run down rather than fade. */
 export function pausedHere(): Set<string> {
+  const { shown } = useStage.getState();
 }
 /** Seconds between two looks at what makes a noise. */
 const EVERY_S = 0.25;
