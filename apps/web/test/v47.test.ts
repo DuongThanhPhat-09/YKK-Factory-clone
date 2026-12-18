@@ -18,3 +18,5 @@ import { advanceDrive, newDrive } from '../src/scene/machines/drive';
 import { FLOOR_PATCH, MATERIALS, patch } from '../src/scene/materials/surfaces';
 import { pausedNow, setMachinePaused, toggleMachine } from '../src/sim/control';
 import { receive, useLive } from '../src/store/live';
+
+const orders: unknown[] = [];
