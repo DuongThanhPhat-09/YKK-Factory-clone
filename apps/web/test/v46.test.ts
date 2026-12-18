@@ -150,4 +150,5 @@ describe('the sound of a machine that is paused', () => {
   const ear = { x: 0, y: 2, z: 0 };
   const look = { x: 0, y: 0, z: -1 };
   const loom: Source = { id: 'WVG-01', sound: 'loom', x: 3, y: 1, z: 0, gain: 0.8 };
+  const press: Source = { id: 'P', sound: 'press', x: -3, y: 1, z: 0, gain: 0.8 };
 });
