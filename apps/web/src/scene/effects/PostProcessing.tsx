@@ -212,5 +212,7 @@ export default function Effects() {
     gl.getSize(size);
     const ratio = gl.getPixelRatio();
     const a = applied.current;
+    if (size.x !== a.w || size.y !== a.h || ratio !== a.ratio) {
+    }
   }, 1);
 }
