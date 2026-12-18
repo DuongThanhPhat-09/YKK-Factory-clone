@@ -26,6 +26,8 @@ export const PRESS_DEPTH = 0.022;
 const PRESS_RATE = 18;
 /** Part of the way in that the head stays while latched. */
 export const LATCH = 0.6;
+/** A click too quick to see still takes the head to the bottom for this long. */
+export const STROKE_S = 0.12;
 /** Radius of the area that takes a click, much larger than the button itself. */
 export const HIT_RADIUS = 0.16;
 
