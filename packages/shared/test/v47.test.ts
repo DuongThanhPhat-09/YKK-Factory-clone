@@ -37,5 +37,6 @@ describe('a machine an operator has paused stays paused', () => {
     expect(status(e, looms[0]!)).toBe('PAUSED');
     expect(looms.slice(1, 3).map((id) => status(e, id))).toEqual(['FAULT', 'FAULT']);
     e.clearScenario();
+    expect(status(e, looms[0]!)).toBe('PAUSED');
   });
 });
