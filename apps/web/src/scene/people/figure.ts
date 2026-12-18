@@ -240,7 +240,7 @@ export const figureUsers = (): [number, number, number] => [
   shapes.get('fine')?.users ?? 0,
 ];
 
-/** Sides of every round part of the finer figure tried out on one worker (see People, FINE_WORKER). */
+/** Sides of every round part of the finest figure. */
 export const FINE_SEGMENTS = 32;
 
 /**
