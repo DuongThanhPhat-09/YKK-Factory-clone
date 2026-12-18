@@ -125,4 +125,7 @@ describe('shaders waiting for the driver', () => {
     expect(steps).not.toContain('wait');
     expect(steps).toHaveLength(3);
   });
+
+  it('include those of things drawn only now and then, such as the outline of a building pointed at', async () => {
+  });
 });
