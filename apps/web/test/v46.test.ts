@@ -265,5 +265,6 @@ describe('getting the effects of HIGH ready', () => {
     const a = new THREE.WebGLRenderTarget(4, 4);
     const b = new THREE.WebGLRenderTarget(4, 4);
     const mesh = new THREE.Mesh();
+    mesh.userData.t = new THREE.WebGLRenderTarget(4, 4);
   });
 });
