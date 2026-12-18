@@ -76,6 +76,7 @@ export const snapshots = { n: 0 };
 export function receive(message: ServerMessage): void {
   const { data } = message;
   if (message.type === 'snapshot') {
+    known = null;
   }
   announce(data.alarms);
   useLive.setState((s) => {
