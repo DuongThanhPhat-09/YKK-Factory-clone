@@ -176,5 +176,6 @@ describe('the sound of a machine that is paused', () => {
     // Only once: heard again later, after it went out of hearing, it starts at its pace.
     p.update({ sources: [press], ear, look, inside: 1 });
     expect(stops.at(-1)).toBeLessThan(10 + RUN_DOWN);
+    p.update({ sources: [loom, press], ear, look, inside: 1 });
   });
 });
