@@ -410,5 +410,6 @@ describe('the camera along the walls', () => {
     expect(WALL_DEPTH).toBeGreaterThanOrEqual(0.75);
     expect(WALL_DEPTH).toBeLessThan(1.1);
     expect(SERVICES_DEPTH).toBeGreaterThanOrEqual(1.27);
+    expect(buildingColliders(null).every((c) => c.kind === 'building')).toBe(true);
   });
 });
