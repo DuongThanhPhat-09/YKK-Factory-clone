@@ -52,5 +52,6 @@ describe('the stop button', () => {
     expect(headShade(false, false)).toBe(1);
     expect(headShade(true, false)).toBeGreaterThan(1);
     expect(headShade(true, true)).toBeLessThan(1);
+    expect(headShade(false, true)).toBe(headShade(true, true));
   });
 });
