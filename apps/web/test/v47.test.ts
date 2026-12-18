@@ -137,6 +137,7 @@ describe('shaders waiting for the driver', () => {
 describe('a cylinder made from one kept shape', () => {
   it('is the same as one built afresh, faster', () => {
     for (const [r, h, seg, open] of [
+      [0.04, 1.2, 8, false],
     ] as const) {
     }
   });
