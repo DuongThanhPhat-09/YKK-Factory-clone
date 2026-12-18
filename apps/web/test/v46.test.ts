@@ -183,5 +183,6 @@ describe('the sound of a machine that is paused', () => {
 
 describe('which machines run down', () => {
   it('are those on the floor shown that are paused, as soon as the button is pressed', () => {
+    const floor = 'F1-1';
   });
 });
