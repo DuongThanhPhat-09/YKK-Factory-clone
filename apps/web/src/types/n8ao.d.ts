@@ -12,5 +12,6 @@ declare module 'n8ao' {
       halfRes: boolean;
       [key: string]: unknown;
     };
+    setQualityMode(mode: 'Performance' | 'Low' | 'Medium' | 'High' | 'Ultra'): void;
   }
 }
