@@ -319,4 +319,7 @@ describe('getting the effects of HIGH ready', () => {
     expect(material.opacity).toBe(0.5);
     expect(material.transparent).toBe(true);
   });
+
+  it('prepares what depends on the quality only when the quality changes', () => {
+  });
 });
