@@ -20,5 +20,6 @@ describe('every door, at its first use', () => {
         if (first.has(d.id) && d.state === 'CLOSED') closedAfter.add(d.id);
       }
     }
+    expect(notOpen).toEqual([]);
   });
 });
