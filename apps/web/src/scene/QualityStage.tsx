@@ -107,6 +107,7 @@ export function QualityStage({
       job.current = null;
       // Passes made for a HIGH that was not chosen after all.
       if (!settingsOf(wanted).effects) effects.current?.dropSpare();
+      for (const a of aheadOfQuality.values()) a.settle(wanted.quality);
       if (drawn.quality !== wanted.quality) useUi.setState({ drawnQuality: wanted.quality });
       if (drawn.bare !== wanted.bare) useDegraded.setState({ bare: wanted.bare });
     };
