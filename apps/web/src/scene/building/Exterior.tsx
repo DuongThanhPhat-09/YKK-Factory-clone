@@ -341,6 +341,10 @@ function Steam({ y }: { y: number }) {
 }
 
 const outlineMaterial = new THREE.LineBasicMaterial({ color: '#22d3ee', toneMapped: false });
+// Shown when a building is pointed at or chosen, as on the way into one: its shader is made beforehand.
+occasional.add(
+  new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), outlineMaterial),
+);
 const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
 
 export function Exterior({ b }: { b: BuildingDef }) {
