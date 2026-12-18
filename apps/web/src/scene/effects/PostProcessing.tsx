@@ -198,6 +198,7 @@ export default function Effects() {
       // Kept for a moment: mounted again at once (as React does in development), the passes are taken back as they
       // are, with their shaders. Otherwise they go.
       dropSpare();
+      spare = p;
     };
   }, [gl, scene, camera]);
 }
