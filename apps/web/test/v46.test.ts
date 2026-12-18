@@ -234,6 +234,7 @@ describe('getting the effects of HIGH ready', () => {
         setSize: () => undefined,
         render: () => passes.forEach((s) => gl.render(s, camera)),
       },
+      dispose: () => undefined,
     } as unknown as Pipeline;
   };
 });
