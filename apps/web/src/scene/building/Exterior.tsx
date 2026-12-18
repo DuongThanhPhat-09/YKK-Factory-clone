@@ -30,6 +30,8 @@ export function fadeSet(parts: Part[], extra: THREE.Material[]) {
   const base = all.map((m) => ({ opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
   const set = {
     surfaces,
+    /** As last set. */
+    opacity: 1,
     setOpacity(o: number) {
       all.forEach((m, i) => {
         const b = base[i]!;
