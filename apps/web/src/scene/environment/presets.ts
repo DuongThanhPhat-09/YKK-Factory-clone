@@ -55,6 +55,7 @@ const INSIDE: Record<LightingPreset, Omit<LightSetup, 'sky'>> = {
     // A little less even light than the lamps alone would give, so that what comes in at the windows shows: the middle
     // of a deep floor is the dimmest part of it by day.
     hemi: ['#d6e2ee', '#5c5a55', 0.48],
+    sun: ['#fff4e4', 1.3],
     fill: ['#b3cdea', 0.35],
     env: 0.5,
     shadow: 0.85,
