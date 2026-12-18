@@ -131,6 +131,8 @@ function fakeAudio() {
       sources.push({ playbackRate: rate });
       return Object.assign(s, {
         start: () => undefined,
+        stop: (at: number) => {
+        },
       });
     },
   };
