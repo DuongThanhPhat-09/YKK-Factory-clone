@@ -163,5 +163,6 @@ describe('a cylinder made from one kept shape', () => {
     const one = cylinder(0.1, 1, 8);
     cylinder(5, 9, 8).translate(3, 0, 0);
     const again = cylinder(0.1, 1, 8);
+    expect([...again.getAttribute('position').array]).toEqual([...one.getAttribute('position').array]);
   });
 });
