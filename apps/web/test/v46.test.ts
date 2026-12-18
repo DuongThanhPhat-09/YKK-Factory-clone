@@ -295,5 +295,6 @@ describe('getting the effects of HIGH ready', () => {
     expect(compiled).toContain('MeshBasicMaterial');
     // Ready already: nothing to do the second time.
     compiled.length = 0;
+    for (const _ of prepareShells(s, 'HIGH'));
   });
 });
