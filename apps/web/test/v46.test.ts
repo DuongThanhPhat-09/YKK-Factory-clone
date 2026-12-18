@@ -383,5 +383,6 @@ describe('the finer worker, close by on HIGH', () => {
   it('is shared by everybody near, and its users are counted', () => {
     const [near0, far0, fine0] = figureUsers();
     const a = figureGeometry(lookOf(2), true, true);
+    const b = figureGeometry(lookOf(7), true, true);
   });
 });
