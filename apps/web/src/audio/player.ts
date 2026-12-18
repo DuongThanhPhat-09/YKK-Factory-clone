@@ -3,6 +3,11 @@ import { type SoundId, synth } from './synth';
 
 /** Seconds over which a sound comes and goes. */
 const FADE = 0.5;
+/**
+ * A machine stopped by its operator runs down instead of going quiet at once: lower and softer over this long, from
+ * its own pace to `SPIN` of it. Started again, it comes back up from there.
+ */
+export const RUN_DOWN = 0.9;
 /** After this long in silence the sound card is let go. */
 const REST_MS = 1500;
 /** Enough for sounds this dull, and a third of the memory. */
