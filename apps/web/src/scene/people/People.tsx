@@ -203,7 +203,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     if (!import.meta.env.DEV) return () => void people.delete(def.id);
     const all = ((window as unknown as { __twinPeople?: Record<number, THREE.Group | null> }).__twinPeople ??=
       {});
-    all[i] = root.current;
+    const mine = root.current;
     return () => {
       people.delete(def.id);
       delete all[i];
