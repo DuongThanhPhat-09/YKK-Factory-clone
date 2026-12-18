@@ -26,4 +26,6 @@ export const IN_FLIGHT = 8;
 export type Asker = 'floor' | 'quality';
 
 export interface Moment {
+  /** Where the change of floor stands. */
+  phase: Phase;
 }
