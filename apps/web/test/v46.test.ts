@@ -289,5 +289,6 @@ describe('getting the effects of HIGH ready', () => {
     };
     let steps = 0;
     for (const _ of prepareShells(s, 'HIGH')) steps++;
+    expect(steps).toBeGreaterThan(10);
   });
 });
