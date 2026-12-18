@@ -119,7 +119,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   useEffect(() => () => Object.values(meshes).forEach((x) => x.dispose()), [meshes]);
 
   /** Where each face is, and how far each head is pressed in. */
-  const state = useRef({ faces: [] as THREE.Matrix4[], press: [] as number[], shown: [] as string[] });
+  const state = useRef({
+  });
   useLayoutEffect(() => {
     const s = state.current;
     s.faces = items.map(({ def, place }) => {
