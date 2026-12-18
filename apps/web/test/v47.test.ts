@@ -59,4 +59,5 @@ describe('who may prepare between two pictures', () => {
 
 /** A renderer with shaders that the driver has or has not finished. */
 function renderer(ready: boolean[]) {
+  const programs = ready.map((r) => ({ isReady: () => r }));
 }
