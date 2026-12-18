@@ -274,11 +274,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
 
 function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
   const lod = useLod();
-  const res = useMemo(() => {
-    const parts = withLod(lod, () => roofParts(b));
-    return { parts, set: fadeSet(parts, []) };
-  }, [b, lod]);
-  useEffect(() => () => res.set.dispose(), [res]);
+  const key = `${b.id}/roof`;
   return (
     <group position={[0, 0.2 + b.floors.length * b.floorHeight, 0]}>
       <Fade key={lod} show={show} set={res.set} lift={16} seconds={1.2}>
