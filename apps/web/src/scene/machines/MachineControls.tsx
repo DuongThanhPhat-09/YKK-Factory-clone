@@ -134,7 +134,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const p = placements[def.id] ?? def;
       return faceOf(new THREE.Matrix4(), p.x, p.z, p.rotation, place);
     });
-    s.press = items.map((i) => (pausedNow(i.def.id) ? 1 : 0));
+    s.press = items.map((i) => headDepth(pausedNow(i.def.id), false));
     s.shown = items.map(() => '');
     let k = 0;
     items.forEach((item, i) => {
