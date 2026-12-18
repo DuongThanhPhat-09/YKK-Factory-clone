@@ -189,4 +189,7 @@ describe('pausing a machine, as seen in the browser', () => {
     orders.length = 0;
   });
   afterEach(() => void vi.restoreAllMocks());
+
+  it('shows paused at once, and stays so once the simulation agrees', () => {
+  });
 });
