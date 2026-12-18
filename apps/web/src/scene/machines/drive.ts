@@ -1,5 +1,6 @@
 import type { MachineStatus } from '@twin/shared';
 import { machineById } from '@twin/shared';
+import { pausedNow } from '../../sim/control';
 import { processing, simRunning, simSpeed, statusOf, useLive } from '../../store/live';
 import { newWatch, type RejectWatch } from './quality';
 
