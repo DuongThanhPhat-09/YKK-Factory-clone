@@ -222,4 +222,5 @@ function fakeRenderer() {
 }
 
 describe('getting the effects of HIGH ready', () => {
+  const pass = (name: string) => Object.assign(new THREE.Scene(), { name });
 });
