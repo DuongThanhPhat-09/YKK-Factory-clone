@@ -182,6 +182,7 @@ export default function Effects() {
     spare = null;
     if (!p || p.camera !== camera || p.scene !== scene) {
       p?.dispose();
+      p = createPipeline(gl, scene, camera);
     }
   }, [gl, scene, camera]);
 }
