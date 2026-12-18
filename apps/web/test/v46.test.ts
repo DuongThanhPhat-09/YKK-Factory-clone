@@ -70,5 +70,6 @@ describe('the stop button', () => {
     // Controls switched off by someone else are left to them.
     const off = { enabled: false };
     holdCamera(off);
+    window.dispatchEvent(new Event('pointerup'));
   });
 });
