@@ -284,6 +284,7 @@ describe('getting the effects of HIGH ready', () => {
     const s: Stagehand = {
       gl: gl as unknown as THREE.WebGLRenderer,
       scene: new THREE.Scene(),
+      camera: new THREE.PerspectiveCamera(),
     };
   });
 });
