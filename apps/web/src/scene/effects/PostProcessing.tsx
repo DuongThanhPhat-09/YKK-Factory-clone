@@ -186,5 +186,7 @@ export default function Effects() {
     }
     pipe.current = p;
     applied.current = { w: -1, h: -1, ratio: -1 };
+    // The passes do the tone mapping and clear for themselves.
+    const tone = gl.toneMapping;
   }, [gl, scene, camera]);
 }
