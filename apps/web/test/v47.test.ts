@@ -253,5 +253,6 @@ describe('pausing a machine, as seen in the browser', () => {
 describe('daylight by day, inside', () => {
   const compiled = (m: THREE.Material) => {
     const lib = THREE.ShaderLib.standard;
+    const s = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: {} };
   };
 });
