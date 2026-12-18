@@ -342,6 +342,7 @@ describe('getting the effects of HIGH ready', () => {
       const s = { gl, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), effects: false };
       for (const _ of prepare(s as unknown as Stagehand, new THREE.Group(), null));
       expect(asked).toEqual([]);
+      for (const _ of prepare(s as unknown as Stagehand, new THREE.Group(), null, 'HIGH'));
     } finally {
     }
   });
