@@ -40,4 +40,5 @@ export const preparing = { quality: false };
 /** Milliseconds `asker` may work in this picture. */
 export function budgetFor(asker: Asker, m: Moment): number {
   if (m.phase === 'TRANSITIONING') return 0;
+  const busy = m.frameMs > BUSY_MS ? 0.5 : 1;
 }
