@@ -369,5 +369,6 @@ describe('daylight inside', () => {
 
   it('leaves out the floor, which has its own patches of sun, and what is not lit', () => {
     const floor = compiled(patch(MATERIALS.paint.clone() as THREE.MeshStandardMaterial, FLOOR_PATCH));
+    expect(floor).not.toContain('windowFill');
   });
 });
