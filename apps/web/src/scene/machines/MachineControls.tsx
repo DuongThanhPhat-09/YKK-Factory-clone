@@ -258,6 +258,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           holdCamera(controls);
         }}
         onPointerUp={() => {
+          state.current.held = null;
         }}
         onClick={(e: ThreeEvent<MouseEvent>) => {
           e.stopPropagation();
