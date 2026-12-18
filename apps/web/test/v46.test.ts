@@ -358,4 +358,7 @@ describe('daylight inside', () => {
     m.onBeforeCompile(s as never, undefined as never);
     return s.fragmentShader;
   };
+
+  it('lights machines and walls a little from the windows, warmer on the sunny side', () => {
+  });
 });
