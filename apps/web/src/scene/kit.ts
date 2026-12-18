@@ -63,6 +63,12 @@ export const arcZ = (z: number, cx: number, cy: number, r: number, a0: number, a
   });
 
 const cylinders = new Map<string, THREE.CylinderGeometry>();
+/**
+ * A cylinder of radius `r` and length `length`, from one of unit size made once for each number of sides: building
+ * a cylinder anew each time was most of the time it took to put a roof together, with its hundreds of ladder rungs.
+ */
+export function cylinder(r: number, length: number, seg: number, open = false): THREE.BufferGeometry {
+}
 /** Collects primitives and merges them into one vertex-coloured geometry per surface. */
 export class Builder {
   private parts = new Map<Surface, THREE.BufferGeometry[]>();
