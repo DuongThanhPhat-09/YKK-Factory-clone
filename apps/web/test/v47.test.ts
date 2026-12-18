@@ -272,5 +272,6 @@ describe('daylight by day, inside', () => {
     const floor = compiled(patch(MATERIALS.paint.clone() as THREE.MeshStandardMaterial, FLOOR_PATCH));
     expect(floor).toContain('smoothstep(2.5, 8., shaded)');
     expect(floor).toMatch(/float storey = 1\. - smoothstep\(\.3, 1\., abs\(w\.y - uLampsOn\.x\)\)/);
+    expect(floor).toMatch(/\* storey \* uLampsOn\.z;/);
   });
 });
