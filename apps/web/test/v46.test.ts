@@ -422,5 +422,6 @@ describe('the camera along the walls', () => {
       const arm: Arm = { shown: 2, free: true, target: [...target], dir: [0, 0, -1] };
       return follow(arm, target, [0, 0, -1], 20, [...walls], 1 / 60);
     };
+    expect(back(1.5)).toBeCloseTo(4 - MARGIN, 5);
   });
 });
