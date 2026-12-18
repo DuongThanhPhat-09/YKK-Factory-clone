@@ -60,5 +60,6 @@ describe('the stop button', () => {
     holdCamera(controls);
     expect(controls.enabled).toBe(false);
     window.dispatchEvent(new Event('pointermove'));
+    expect(controls.enabled).toBe(false);
   });
 });
