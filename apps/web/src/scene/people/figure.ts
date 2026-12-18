@@ -244,8 +244,9 @@ export const figureUsers = (): [number, number, number] => [
 export const FINE_SEGMENTS = 32;
 
 /**
- * The whole figure, standing upright. `near` is the one seen from close by. `fine` is a finer one, on the same bones,
- * that is tried out on one worker: it has a shape of its own, and does not take the place of the shared one.
+ * The whole figure, standing upright. `near` is the one seen from close by. `fine` is a finer one still, on the same
+ * bones, for the few workers close to the camera on HIGH: rounder arms, shoulders, head and helmet. Each of the three
+ * shapes is kept once and shared by every worker.
  */
 export function figureGeometry(look: Look, near: boolean, fine = false): THREE.BufferGeometry {
   const s = new Skin(fine ? FINE_SEGMENTS : near ? 17 : 7);
