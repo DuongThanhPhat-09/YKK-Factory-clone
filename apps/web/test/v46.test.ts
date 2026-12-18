@@ -363,5 +363,7 @@ describe('daylight inside', () => {
     const f = compiled(patch(MATERIALS.paint.clone() as THREE.MeshStandardMaterial, { key: 'v46-fill' }));
     expect(f).toContain('vec3 windowFill(vec3 w)');
     expect(f).toContain('lampPool(vWorld) * (1. + windowFill(vWorld))');
+    // Only by day, inside: it goes with the windows' own switch.
+    expect(f).toMatch(/windowFill[\s\S]*uLampsOn\.z/);
   });
 });
