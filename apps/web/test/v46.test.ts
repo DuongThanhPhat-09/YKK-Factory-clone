@@ -121,5 +121,7 @@ function fakeAudio() {
     createGain: () => node(),
     createPanner: () => node({ panningModel: '', rolloffFactor: 1 }),
     createDynamicsCompressor: () => node({ threshold: param(), ratio: param() }),
+    createBuffer: (_: number, length: number, rate: number) => ({
+    }),
   };
 }
