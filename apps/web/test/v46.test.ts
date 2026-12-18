@@ -20,3 +20,4 @@ import { rehearse, targetsOf, type Pipeline } from '../src/scene/effects/PostPro
 import type { Stagehand } from '../src/scene/floors/warm';
 import { headDepth, headShade, holdCamera, LATCH, STROKE_S } from '../src/scene/machines/MachineControls';
 import { FLOOR_PATCH, MATERIALS, patch } from '../src/scene/materials/surfaces';
+import { figureGeometry, figureUsers, lookOf, newSkeleton, takeFigure } from '../src/scene/people/figure';
