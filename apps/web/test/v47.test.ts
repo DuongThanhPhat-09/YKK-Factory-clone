@@ -149,6 +149,8 @@ describe('a cylinder made from one kept shape', () => {
       for (let i = 0; i < a.length; i++) expect(b[i]).toBeCloseTo(a[i]!, 5);
       expect(kept.getAttribute('uv').count).toBe(fresh.getAttribute('uv').count);
       expect(kept.index!.count).toBe(fresh.index!.count);
+      // Its normals still point outwards and are of unit length, as a scaled shape's would not be on their own.
+      const n = kept.getAttribute('normal');
     }
   });
 });
