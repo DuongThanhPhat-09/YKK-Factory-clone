@@ -14,3 +14,4 @@ import {
 import { interiorLight, setupFor } from '../src/scene/environment/presets';
 import { compile, occasional, type Stagehand } from '../src/scene/floors/warm';
 import { cylinder } from '../src/scene/kit';
+import { advanceDrive, newDrive } from '../src/scene/machines/drive';
