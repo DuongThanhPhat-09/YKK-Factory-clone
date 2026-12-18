@@ -7,4 +7,6 @@ import { SimulationEngine } from '../src/engine/engine';
  * used, and look at it then.
  */
 describe('every door, at its first use', () => {
+  it('opens fully for the vehicle, and closes again once it is through', () => {
+  });
 });
