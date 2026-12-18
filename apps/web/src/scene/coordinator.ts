@@ -1,2 +1,20 @@
 import type * as THREE from 'three';
 import type { Phase } from '../store/stage';
+
+/*
+ * Who may get things ready between two pictures, and for how long. Floors (see floors/Floors) and graphics quality
+ * (see QualityStage) are prepared a little at a time, each by its own workshop. Left to themselves, both could work in
+ * the same picture, and both hand shaders to the graphics driver, which compiles them one after another: a shader the
+ * picture needed at once then waited behind fifty others, for 170 to 250 ms. So they take turns, in this order:
+ *
+ * 1. the picture itself, and the camera while it moves: nothing is prepared then;
+ * 2. a floor somebody is waiting for;
+ * 3. a change of graphics quality;
+ * 4. everything else, in the background.
+ *
+ * When pictures are slow already, each gets less. And whoever compiles waits while the driver still has more than a
+ * few shaders on hand, so that one the picture needs suddenly never queues behind many.
+ */
+
+/** Milliseconds of one picture: for a floor being waited for, a change of quality, and background work. */
+export const BUDGET = { floor: 14, quality: 4, background: 4 };
