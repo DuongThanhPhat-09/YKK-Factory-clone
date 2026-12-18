@@ -260,4 +260,7 @@ describe('getting the effects of HIGH ready', () => {
     expect(did.filter((d) => d.startsWith('draw'))).toEqual(['draw bloom', 'draw smaa']);
     expect(did.filter((d) => d.startsWith('compile'))).toHaveLength(3);
   });
+
+  it('finds the render targets of the passes, and none of the scene', () => {
+  });
 });
