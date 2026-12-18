@@ -333,6 +333,7 @@ describe('getting the effects of HIGH ready', () => {
     aheadOfQuality.delete('shells');
     try {
       const gl = {
+        shadowMap: { enabled: true },
       };
     } finally {
     }
