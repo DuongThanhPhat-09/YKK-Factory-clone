@@ -51,5 +51,6 @@ describe('the stop button', () => {
   it('lights up under the pointer and darkens while pressed, without changing its size', () => {
     expect(headShade(false, false)).toBe(1);
     expect(headShade(true, false)).toBeGreaterThan(1);
+    expect(headShade(true, true)).toBeLessThan(1);
   });
 });
