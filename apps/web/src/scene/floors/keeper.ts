@@ -271,7 +271,7 @@ export class Keeper {
     e.map = key;
   }
 
-  /** Walls and roofs need other shaders while they fade. */
+  /** Walls and roofs need other shaders while they fade; things drawn now and then need theirs. */
   private *fades(): Work {
     // After the buildings have been put up.
     for (let i = 0; i < 3; i++) yield 'wait';
