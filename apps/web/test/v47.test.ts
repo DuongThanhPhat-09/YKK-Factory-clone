@@ -11,3 +11,4 @@ import {
   inFlight,
   type Moment,
 } from '../src/scene/coordinator';
+import { interiorLight, setupFor } from '../src/scene/environment/presets';
