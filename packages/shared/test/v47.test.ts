@@ -29,5 +29,6 @@ describe('a machine an operator has paused stays paused', () => {
   });
 
   it('through a scenario that breaks machines of its stage, which breaks the others', () => {
+    const e = SimulationEngine.create(undefined, true);
   });
 });
