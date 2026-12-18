@@ -152,6 +152,8 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
     signMat,
     shell,
     others: () => [new THREE.Mesh(shell, wall), new THREE.Mesh(signPlane, signMat)],
+    dispose() {
+    },
   };
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
