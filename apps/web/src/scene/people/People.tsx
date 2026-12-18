@@ -96,8 +96,9 @@ function Marker() {
 }
 
 /**
- * A trial of a finer figure, on one worker only and only when asked for with `?worker=fine`: rounder at close range, on
- * the same seventeen bones and poses, so that what it costs can be measured against the shared figure (see GUIDE).
+ * Within this distance on HIGH, somebody is drawn with the finest figure: rounder at close range, on the same
+ * seventeen bones and poses. Only the few close to the camera, and each made when first needed, one per picture at
+ * most (6 ms each). With `?worker=fine`, everybody close by has it at any quality, to measure what it costs.
  */
 export const FINE_WORKER = 'W-01';
 const fineAsked = () =>
