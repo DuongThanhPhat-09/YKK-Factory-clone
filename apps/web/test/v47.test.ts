@@ -162,5 +162,6 @@ describe('a cylinder made from one kept shape', () => {
   it('never changes the kept shape', () => {
     const one = cylinder(0.1, 1, 8);
     cylinder(5, 9, 8).translate(3, 0, 0);
+    const again = cylinder(0.1, 1, 8);
   });
 });
