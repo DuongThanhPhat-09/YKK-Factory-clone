@@ -282,7 +282,7 @@ export class Keeper {
         while (inFlight(this.stagehand!.gl) >= IN_FLIGHT) yield 'wait';
         f.setOpacity(0.5);
         // All in one go: in between, the walls would be seen half transparent.
-        for (const _ of compile(this.stagehand!, meshes.slice(i, i + 4)));
+        for (const _ of compile(this.stagehand!, meshes.slice(i, i + 4), false));
         f.setOpacity(was);
         yield;
       }
