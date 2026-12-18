@@ -7,7 +7,7 @@ import { simRunning, useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { type Quality, useUi } from '../../store/ui';
 import { fading, LOD } from '../floors/keeper';
-import { compile, type Stagehand } from '../floors/warm';
+import { compile, occasional, type Stagehand } from '../floors/warm';
 import { aheadOfQuality } from '../QualityStage';
 import type { Work } from '../floors/workshop';
 import { type Lod, type Part, withLod } from '../kit';
