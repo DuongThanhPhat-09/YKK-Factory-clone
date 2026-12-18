@@ -61,5 +61,6 @@ describe('the stop button', () => {
     expect(controls.enabled).toBe(false);
     window.dispatchEvent(new Event('pointermove'));
     expect(controls.enabled).toBe(false);
+    window.dispatchEvent(new Event('pointerup'));
   });
 });
