@@ -193,5 +193,6 @@ describe('pausing a machine, as seen in the browser', () => {
   it('shows paused at once, and stays so once the simulation agrees', () => {
     const machines = factory();
     expect(setMachinePaused(a!.id, true)).toBe(true);
+    expect(pausedNow(a!.id)).toBe(true);
   });
 });
