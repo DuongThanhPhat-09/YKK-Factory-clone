@@ -174,4 +174,5 @@ export default function Effects() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
+  const pipe = useRef<Pipeline | null>(null);
 }
