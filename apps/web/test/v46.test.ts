@@ -23,3 +23,4 @@ import { FLOOR_PATCH, MATERIALS, patch } from '../src/scene/materials/surfaces';
 import { figureGeometry, figureUsers, lookOf, newSkeleton, takeFigure } from '../src/scene/people/figure';
 import { FINE_M } from '../src/scene/people/People';
 import { aheadOfQuality, prepare } from '../src/scene/QualityStage';
+import { pausedHere } from '../src/scene/SoundStage';
