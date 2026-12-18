@@ -184,5 +184,6 @@ export default function Effects() {
       p?.dispose();
       p = createPipeline(gl, scene, camera);
     }
+    pipe.current = p;
   }, [gl, scene, camera]);
 }
