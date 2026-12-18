@@ -224,5 +224,6 @@ describe('pausing a machine, as seen in the browser', () => {
     factory();
     expect(setMachinePaused(a!.id, true)).toBe(true);
     expect(setMachinePaused(a!.id, true)).toBe(false);
+    expect(orders).toHaveLength(1);
   });
 });
