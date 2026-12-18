@@ -105,5 +105,6 @@ describe('shaders waiting for the driver', () => {
     for (const p of info.programs as { isReady: () => boolean }[]) p.isReady = () => true;
     info.render.frame++;
     expect(work.next().value).toBeUndefined();
+    expect(inFlight(gl)).toBe(1);
   });
 });
