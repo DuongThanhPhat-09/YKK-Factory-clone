@@ -15,6 +15,7 @@ describe('every door, at its first use', () => {
     for (let m = 0; m < 240 && closedAfter.size < 6; m += 0.25) {
       e.runFor(0.25);
       for (const d of e.flow.fleet.doorsLive()) {
+        if (d.sensors.threshold.length && d.open < 0.999) notOpen.push(`${d.id} ${d.open.toFixed(2)}`);
       }
     }
   });
