@@ -36,3 +36,7 @@ export interface Moment {
 
 /** What the change of quality under way says about itself. */
 export const preparing = { quality: false };
+
+/** Milliseconds `asker` may work in this picture. */
+export function budgetFor(asker: Asker, m: Moment): number {
+}
