@@ -90,8 +90,11 @@ const kindOf = (m: Drawn): string => {
   ].join();
 };
 
-/** Has the driver compile what these meshes need. It does so on threads of its own; `linked` tells when it is done. */
-export function* compile(s: Stagehand, meshes: readonly Drawn[]): Work {
+/**
+ * Has the driver compile what these meshes need. It does so on threads of its own; `linked` tells when it is done.
+ * It waits while the driver has enough to do (see coordinator), unless `queue` is false.
+ */
+export function* compile(s: Stagehand, meshes: readonly Drawn[], queue = true): Work {
   const seen = new Set<string>();
   for (const m of meshes) {
     const kind = kindOf(m);
