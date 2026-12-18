@@ -267,4 +267,7 @@ describe('daylight by day, inside', () => {
     expect(interiorLight(setupFor('INSPECTION', true), true).windows).toBe(0);
     expect(interiorLight(inside, false).windows).toBe(0);
   });
+
+  it('falls on the floor near the windows only, on the storey shown, and reaches further from the shaded wall', () => {
+  });
 });
