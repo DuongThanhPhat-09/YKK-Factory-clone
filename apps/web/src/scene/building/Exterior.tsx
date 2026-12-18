@@ -149,6 +149,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
     parts,
     set,
     wall,
+    signMat,
   };
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
