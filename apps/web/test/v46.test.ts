@@ -329,5 +329,6 @@ describe('getting the effects of HIGH ready', () => {
       },
       settle: () => undefined,
     });
+    const shells = aheadOfQuality.get('shells')!;
   });
 });
