@@ -262,5 +262,7 @@ describe('daylight by day, inside', () => {
     const inside = setupFor('DAY', true);
     expect(inside.hemi[2] + inside.sun[1]).toBeLessThan(0.55 + 1.45);
     expect(interiorLight(inside, true).windows).toBe(1);
+    // Not at night, and not under the even inspection light.
+    expect(interiorLight(setupFor('NIGHT', true), true).windows).toBe(0);
   });
 });
