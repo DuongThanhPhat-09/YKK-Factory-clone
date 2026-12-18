@@ -64,12 +64,7 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
   const [hw, hd] = [b.width / 2, b.depth / 2];
   const top = y + WALL_HEIGHT;
   const out = 0.4;
-  const list: Collider[] = [
-    box('wall', cx - hw - out, y - 0.3, cz - hd - out, cx + hw + out, top, cz - hd + WALL_DEPTH),
-    box('wall', cx - hw - out, y - 0.3, cz + hd - WALL_DEPTH, cx + hw + out, top, cz + hd + out),
-    box('wall', cx - hw - out, y - 0.3, cz - hd - out, cx - hw + WALL_DEPTH, top, cz + hd + out),
-    box('wall', cx + hw - WALL_DEPTH, y - 0.3, cz - hd - out, cx + hw + out, top, cz + hd + out),
-  ];
+  const list: Collider[] = [];
   for (const m of MACHINES) {
     if (m.floorId !== floorId) continue;
     const r = footprintRect(placements[m.id] ?? { machineId: m.id, x: m.x, z: m.z, rotation: m.rotation });
