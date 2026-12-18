@@ -22,3 +22,4 @@ import { headDepth, headShade, holdCamera, LATCH, STROKE_S } from '../src/scene/
 import { FLOOR_PATCH, MATERIALS, patch } from '../src/scene/materials/surfaces';
 import { figureGeometry, figureUsers, lookOf, newSkeleton, takeFigure } from '../src/scene/people/figure';
 import { FINE_M } from '../src/scene/people/People';
+import { aheadOfQuality, prepare } from '../src/scene/QualityStage';
