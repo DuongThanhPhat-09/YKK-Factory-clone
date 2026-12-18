@@ -153,6 +153,7 @@ describe('a cylinder made from one kept shape', () => {
       const n = kept.getAttribute('normal');
       const m = fresh.getAttribute('normal');
       for (let i = 0; i < n.count; i++) {
+        expect(Math.hypot(n.getX(i), n.getY(i), n.getZ(i))).toBeCloseTo(1, 4);
       }
     }
   });
