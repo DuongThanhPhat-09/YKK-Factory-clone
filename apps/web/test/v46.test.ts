@@ -106,4 +106,5 @@ function fakeAudio() {
     positionZ: param(),
     ...more,
   });
+  const sources: { playbackRate: ReturnType<typeof param> }[] = [];
 }
