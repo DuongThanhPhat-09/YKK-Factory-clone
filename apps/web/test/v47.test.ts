@@ -191,5 +191,6 @@ describe('pausing a machine, as seen in the browser', () => {
   afterEach(() => void vi.restoreAllMocks());
 
   it('shows paused at once, and stays so once the simulation agrees', () => {
+    const machines = factory();
   });
 });
