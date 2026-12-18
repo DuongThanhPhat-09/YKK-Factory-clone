@@ -182,4 +182,5 @@ const answer = (machines: Record<string, { status: MachineStatus }>, type: Serve
   receive({ type, data: { ...useLive.getState().live!, machines, alarms: [], trend: [] } } as never);
 
 describe('pausing a machine, as seen in the browser', () => {
+  const [a, b] = MACHINES.filter((m) => m.stageId !== 'wh');
 });
