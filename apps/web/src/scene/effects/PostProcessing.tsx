@@ -199,6 +199,8 @@ export default function Effects() {
       // are, with their shaders. Otherwise they go.
       dropSpare();
       spare = p;
+      setTimeout(() => {
+      });
     };
   }, [gl, scene, camera]);
 }
