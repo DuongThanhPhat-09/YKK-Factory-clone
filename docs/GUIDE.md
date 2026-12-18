@@ -340,7 +340,7 @@ The toolbar at the bottom of the 3D view has, from the left: reset camera, top v
 | See what moves between departments | **Material flow**, for all products or one. In the *full version*, *Overview* shows the whole network, *Route* one product, *Live* every batch, with filters. From outside, the buildings open up |
 | Follow a batch (*full version*) | Click it, or find it under **Production > Batches** |
 | Find what holds up production (*full version*) | **Bottlenecks** |
-| Change the light | **Lighting**: Day, Night or Inspection (bright and even, with soft shadows). Inside a building, daylight falls in through the windows by day, as slanting patches of sun crossed by the shadows of the window bars under the sunny wall and softer sky light under the other one, and lights machines and walls a little, warmer from the sunny side; the ceiling lamps leave pools of light at night. Close to a machine, the light comes from over your shoulder |
+| Change the light | **Lighting**: Day, Night or Inspection (bright and even, with soft shadows). Inside a building, daylight falls in through the windows by day, as slanting patches of sun crossed by the shadows of the window bars under the sunny wall and softer sky light under the other one, and lights machines and walls a little, warmer from the sunny side, so that the middle of a deep floor is its dimmest part; the ceiling lamps leave pools of light at night. Close to a machine, the light comes from over your shoulder |
 | Close what is open | **Esc** |
 
 Goods are coloured blue (raw), cyan (intermediate), green (finished), orange (waiting or blocked) or red (rejected) while material flow is on; hover over the colours for their meaning. These are views only. They do not change production.
