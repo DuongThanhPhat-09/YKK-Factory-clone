@@ -203,6 +203,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
     ];
     for (const [key, make] of jobs) {
       if (ahead.get(key)?.lod === lod) continue;
+      ahead.get(key)?.res.dispose();
     }
   }
 }
