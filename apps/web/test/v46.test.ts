@@ -126,6 +126,7 @@ function fakeAudio() {
       copyToChannel: () => undefined,
     }),
     createBufferSource: () => {
+      const rate = param();
     },
   };
 }
