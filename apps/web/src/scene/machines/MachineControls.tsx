@@ -175,6 +175,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const status = statusOf(id);
       // It moves the way a button does: quickly, but not in one jump, and only along its own axis.
       const pressing = s.held === i || s.clock < s.stroke[i]!;
+      const want = headDepth(paused, pressing);
       let p = s.press[i]!;
       if (p !== want || !s.shown[i]) {
         p = Math.abs(want - p) < 0.01 ? want : p + (want - p) * Math.min(1, dt * PRESS_RATE);
