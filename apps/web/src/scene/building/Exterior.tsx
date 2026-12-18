@@ -170,6 +170,8 @@ function roofRes(b: BuildingDef, lod: Lod) {
 interface Shell {
   parts: Part[];
   set: FadeSet;
+  /** Drawn beside the parts, with materials of its own. */
+  others?: () => THREE.Mesh[];
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
