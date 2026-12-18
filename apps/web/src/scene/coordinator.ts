@@ -51,3 +51,9 @@ interface Linking {
 }
 
 const counted = { frame: -1, gl: null as THREE.WebGLRenderer | null, n: 0 };
+/**
+ * Shaders the driver has been given and not finished. Asking the driver is not free, so it is asked once a picture
+ * (`frame` counts them); what is asked for meanwhile is counted with it.
+ */
+export function inFlight(gl: THREE.WebGLRenderer, frame = gl.info?.render?.frame): number {
+}
