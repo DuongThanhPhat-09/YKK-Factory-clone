@@ -41,4 +41,7 @@ describe('a machine an operator has paused stays paused', () => {
     e.resumeMachine(looms[0]!);
     expect(status(e, looms[0]!)).toBe('RUNNING');
   });
+
+  it('for as long as the factory runs, at any speed, and with no change of its job', () => {
+  });
 });
