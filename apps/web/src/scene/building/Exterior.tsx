@@ -197,6 +197,8 @@ function take<T extends Shell>(key: string, lod: Lod, make: () => T): T {
 export function* prepareShells(s: Stagehand, quality: Quality): Work {
   const lod = LOD[quality];
   for (const b of BUILDINGS) {
+    const jobs: [string, () => Shell][] = [
+    ];
   }
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
