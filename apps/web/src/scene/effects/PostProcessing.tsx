@@ -11,6 +11,7 @@ import {
   VignetteEffect,
 } from 'postprocessing';
 import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
 
 /**
  * The ambient occlusion pass keeps an atlas of depth images in a helper of its own, which its library does not give
