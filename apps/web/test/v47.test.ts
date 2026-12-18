@@ -205,6 +205,7 @@ describe('pausing a machine, as seen in the browser', () => {
     const machines = factory();
     for (let i = 0; i < 5; i++) {
       toggleMachine(a!.id);
+      now += 40;
     }
   });
 });
