@@ -168,7 +168,11 @@ export class Player {
       source.disconnect();
       if (v.source === source) v.source = null;
     };
-    source.stop(this.ctx.currentTime + FADE);
+    source.stop(this.ctx.currentTime + Math.max(FADE, seconds));
+  }
+
+  /** A machine stopped on purpose: lower and softer until it is quiet. */
+  private runDown(v: Voice): void {
   }
 
   private listen(ear: Ear, look: Ear): void {
