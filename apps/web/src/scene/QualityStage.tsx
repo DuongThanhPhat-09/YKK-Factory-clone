@@ -147,7 +147,8 @@ export function QualityStage({
       job.current = { key: keyOf(wanted), work: prepare(s, scene, passes, quality) };
       preparing.quality = true;
     }
-    const until = performance.now() + BUDGET_MS;
+    const budget = budgetFor('quality', {
+    });
     try {
       while (performance.now() < until) {
         const step = job.current.work.next();
