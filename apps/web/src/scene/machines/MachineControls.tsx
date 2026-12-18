@@ -255,6 +255,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           e.stopPropagation();
           if (e.button !== 0) return;
           state.current.held = which(e);
+          holdCamera(controls);
         }}
         onPointerUp={() => {
         }}
