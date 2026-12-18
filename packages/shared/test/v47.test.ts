@@ -49,5 +49,6 @@ describe('a machine an operator has paused stays paused', () => {
     const before = e.live(control, 0).flow.machines[id]?.job?.progress ?? null;
     e.pauseMachine(id);
     for (let i = 0; i < 5; i++) e.runFor(60);
+    expect(status(e, id)).toBe('PAUSED');
   });
 });
