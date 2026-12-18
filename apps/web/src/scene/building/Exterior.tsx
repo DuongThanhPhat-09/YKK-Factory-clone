@@ -231,6 +231,9 @@ export function settleShells(quality: Quality): void {
 }
 
 aheadOfQuality.set('shells', { prepare: prepareShells, settle: settleShells });
+
+function useShown(key: string, set: FadeSet) {
+}
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
