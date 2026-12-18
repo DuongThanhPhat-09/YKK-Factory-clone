@@ -22,5 +22,8 @@ describe('every door, at its first use', () => {
     }
     expect(notOpen).toEqual([]);
     expect([...closedAfter].sort()).toEqual(['F1-E', 'F1-S', 'F2-E', 'F2-W', 'F3-S', 'F3-W']);
+    // The doors between floors and the yard are in use from the start; the receiving door only when the first delivery
+    // comes, at about 52 simulated minutes: a window shorter than that cannot see it open.
+    for (const id of ['F1-E', 'F2-E', 'F2-W', 'F3-S', 'F3-W']) expect(first.get(id)).toBeLessThan(5);
   });
 });
