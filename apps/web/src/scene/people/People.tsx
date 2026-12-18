@@ -239,6 +239,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     const closest = useUi.getState().drawnQuality === 'HIGH' && away < FINE_M * (was.fine ? 1 : 1 - BAND);
     was.fine = !was.far && (closest || fineAsked());
     if (was.fine && !fine.current && fineMade !== pictures) {
+      fineMade = pictures;
     }
     if (same && !was.asleep && !PERSON_ASSET) return;
     const fresh = was.t < 0 || was.step !== step;
