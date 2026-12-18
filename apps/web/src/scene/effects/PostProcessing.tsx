@@ -185,5 +185,6 @@ export default function Effects() {
       p = createPipeline(gl, scene, camera);
     }
     pipe.current = p;
+    applied.current = { w: -1, h: -1, ratio: -1 };
   }, [gl, scene, camera]);
 }
