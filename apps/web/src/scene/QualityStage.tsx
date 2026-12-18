@@ -119,9 +119,8 @@ export function QualityStage({
       if (drawn.quality !== wanted.quality) useUi.setState({ drawnQuality: wanted.quality });
       if (drawn.bare !== wanted.bare) useDegraded.setState({ bare: wanted.bare });
     };
-    if (keyOf(wanted) === keyOf(drawn)) {
-      job.current = null;
-      return;
+    if (keyOf(wanted) === keyOf(drawn)) return drop();
+    if (!needsShaders(drawn, wanted)) {
     }
     if (!needsShaders(drawn, wanted)) return show();
     if (job.current?.key !== keyOf(wanted)) {
