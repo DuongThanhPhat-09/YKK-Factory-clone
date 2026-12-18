@@ -186,5 +186,6 @@ describe('pausing a machine, as seen in the browser', () => {
   let now = 1000;
   beforeEach(() => {
     vi.spyOn(performance, 'now').mockImplementation(() => now);
+    orders.length = 0;
   });
 });
