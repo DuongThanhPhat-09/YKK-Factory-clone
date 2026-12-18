@@ -266,6 +266,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           if (i === null || e.delta >= 6) return;
           const s = state.current;
           s.stroke[i] = s.clock + STROKE_S;
+          toggleMachine(items[i]!.def.id);
         }}
         onDoubleClick={(e: ThreeEvent<MouseEvent>) => e.stopPropagation()}
       />
