@@ -165,5 +165,6 @@ describe('the sound of a machine that is paused', () => {
     expect(slowed).toHaveLength(1);
     const rate = slowed[0]!.playbackRate;
     const pace = rate.history[0]!;
+    expect(pace).toBeGreaterThan(0.9);
   });
 });
