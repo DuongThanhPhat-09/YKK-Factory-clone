@@ -42,4 +42,5 @@ export function budgetFor(asker: Asker, m: Moment): number {
   if (m.phase === 'TRANSITIONING') return 0;
   const busy = m.frameMs > BUSY_MS ? 0.5 : 1;
   if (m.phase === 'PREPARING') return asker === 'floor' ? BUDGET.floor : 0;
+  if (asker === 'quality') return BUDGET.quality * busy;
 }
