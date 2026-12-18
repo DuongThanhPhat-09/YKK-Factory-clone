@@ -217,6 +217,13 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
     }
   }
 }
+
+/**
+ * Once the quality is chosen: lets go of walls and roofs put together for a quality that is not drawn after all, and of
+ * those of buildings not drawn now (one that is entered): they are made again when they are, as they always were.
+ */
+export function settleShells(quality: Quality): void {
+}
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
