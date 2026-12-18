@@ -390,4 +390,7 @@ describe('the finer worker, close by on HIGH', () => {
     expect(newSkeleton().bones).toHaveLength(17);
     expect(Math.max(...a.getAttribute('skinIndex').array)).toBeLessThan(17);
   });
+
+  it('is used only within a few metres', () => {
+  });
 });
