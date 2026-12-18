@@ -24,3 +24,4 @@ import { figureGeometry, figureUsers, lookOf, newSkeleton, takeFigure } from '..
 import { FINE_M } from '../src/scene/people/People';
 import { aheadOfQuality, prepare } from '../src/scene/QualityStage';
 import { pausedHere } from '../src/scene/SoundStage';
+import { setMachinePaused } from '../src/sim/control';
