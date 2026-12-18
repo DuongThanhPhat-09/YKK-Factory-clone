@@ -34,3 +34,6 @@ vi.hoisted(() => {
   const anything: object = new Proxy(() => anything, { get: () => anything, set: () => true });
   HTMLCanvasElement.prototype.getContext = (() => anything) as never;
 });
+
+describe('the stop button', () => {
+});
