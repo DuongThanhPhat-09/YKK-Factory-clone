@@ -3,3 +3,4 @@ import { MACHINES, type MachineStatus } from '@twin/shared';
 import * as THREE from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Player, RUN_DOWN, SPIN } from '../src/audio/player';
+import type { Source } from '../src/audio/mix';
