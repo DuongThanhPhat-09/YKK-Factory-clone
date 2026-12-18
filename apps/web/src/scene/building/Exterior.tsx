@@ -201,6 +201,8 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
       ...b.floors.map((f): [string, () => Shell] => [`${b.id}/${f.level}`, () => storeyRes(b, f.level, lod)]),
       [`${b.id}/roof`, () => roofRes(b, lod)],
     ];
+    for (const [key, make] of jobs) {
+    }
   }
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
