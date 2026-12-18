@@ -133,6 +133,7 @@ export function QualityStage({
       // Passes that are shown already are not made again: only the shaders of the scene change.
       const passes =
         to.effects && !settingsOf(drawn).effects ? loadEffects().then((m) => (effects.current = m)) : null;
+      const quality = wanted.quality !== drawn.quality ? wanted.quality : undefined;
     }
     const until = performance.now() + BUDGET_MS;
     try {
