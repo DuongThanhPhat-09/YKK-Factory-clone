@@ -36,5 +36,6 @@ describe('who may prepare between two pictures', () => {
   });
 
   it('first the floor somebody waits for; a quality change waits for it', () => {
+    expect(budgetFor('floor', moment({ phase: 'PREPARING' }))).toBe(BUDGET.floor);
   });
 });
