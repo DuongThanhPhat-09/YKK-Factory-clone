@@ -161,5 +161,6 @@ describe('the sound of a machine that is paused', () => {
     // Paused: it is no longer heard, and slows to SPIN of its pace over RUN_DOWN before it stops. The other goes on.
     p.update({ sources: [press], stopped: new Set(['WVG-01']), ear, look, inside: 1 });
     expect(p.heard).toEqual(['P']);
+    const slowed = sources.filter((x) => x.playbackRate.history.length > 1);
   });
 });
