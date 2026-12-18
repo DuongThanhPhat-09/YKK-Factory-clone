@@ -122,6 +122,7 @@ export function QualityStage({
     if (keyOf(wanted) === keyOf(drawn)) return drop();
     if (!needsShaders(drawn, wanted)) {
       drop();
+      return show();
     }
     if (!needsShaders(drawn, wanted)) return show();
     if (job.current?.key !== keyOf(wanted)) {
