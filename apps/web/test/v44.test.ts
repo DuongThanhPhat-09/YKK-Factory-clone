@@ -104,7 +104,7 @@ describe('industrial material library', () => {
       expect(uniforms, s).toHaveProperty('uLamps');
       expect(uniforms, s).toHaveProperty('uLampsOn');
       // Glazing is never darkened by the lamps: it shows its own light.
-      expect(fragment.includes('diffuseColor.rgb *= lampPool(vWorld);'), s).toBe(
+      expect(fragment.includes('diffuseColor.rgb *= lampPool(vWorld)'), s).toBe(
         !['window', 'daylight'].includes(s),
       );
       if (SOLIDS.includes(s as never) || s === 'solid') {
