@@ -289,6 +289,7 @@ export function figureGeometry(look: Look, near: boolean, fine = false): THREE.B
       [
         body(1.512, -0.01, 0.058, 0.062, look.shirt, 1),
         body(1.49, -0.012, 0.064, 0.078, look.shirt, 1),
+        body(1.472, -0.013, 0.07, 0.094, look.shirt, 1),
       ],
       { caps: false },
     );
