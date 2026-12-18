@@ -140,6 +140,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
   map.repeat.set(1, 1);
   map.needsUpdate = true;
   const wall = new THREE.MeshStandardMaterial({ color: '#c6cdd3', map, roughness: 0.55, metalness: 0.2 });
+  const sign = signTexture(b.name.toUpperCase(), b.focus);
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
