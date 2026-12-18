@@ -88,6 +88,7 @@ function fakeAudio() {
         return now;
       },
       set value(v: number) {
+        now = v;
       },
     };
   };
