@@ -82,6 +82,8 @@ function fakeAudio() {
   const param = () => {
     let now = 0;
     const p = {
+      /** Every value it was set to or told to go to, in order. */
+      history: [] as number[],
     };
   };
 }
