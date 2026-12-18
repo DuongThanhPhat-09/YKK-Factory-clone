@@ -415,5 +415,6 @@ describe('the camera along the walls', () => {
 
   it('backing away from a point near the wall, stops at the wall, lower than under the services', () => {
     const north = walls.find((c) => c.max[2] < 0 && c.max[1] <= y + SERVICES_Y + 1e-6)!;
+    const upper = walls.find((c) => c.max[2] < 0 && c.min[1] >= y + SERVICES_Y - 1e-6)!;
   });
 });
