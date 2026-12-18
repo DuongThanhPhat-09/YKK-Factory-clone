@@ -125,6 +125,8 @@ export function QualityStage({
       return show();
     }
     if (job.current?.key !== keyOf(wanted)) {
+      // Asked for something else before it was ready: that goes on where the two agree (see aheadOfQuality).
+      drop();
       const to = settingsOf(wanted);
       const casting = new Map<THREE.Light, boolean>();
       scene.traverse((o) => {
