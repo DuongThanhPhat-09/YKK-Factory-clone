@@ -108,5 +108,6 @@ function fakeAudio() {
   });
   const sources: { playbackRate: ReturnType<typeof param> }[] = [];
   const ctx = {
+    currentTime: 10,
   };
 }
