@@ -18,3 +18,5 @@ import type { Phase } from '../store/stage';
 
 /** Milliseconds of one picture: for a floor being waited for, a change of quality, and background work. */
 export const BUDGET = { floor: 14, quality: 4, background: 4 };
+/** A picture this slow, in milliseconds, means the browser is busy: preparing gets half. */
+export const BUSY_MS = 34;
