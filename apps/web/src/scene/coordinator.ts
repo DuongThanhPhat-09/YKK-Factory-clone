@@ -47,4 +47,5 @@ export function budgetFor(asker: Asker, m: Moment): number {
 }
 
 interface Linking {
+  isReady?: () => boolean;
 }
