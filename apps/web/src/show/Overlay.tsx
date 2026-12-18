@@ -155,7 +155,7 @@ function Preparing() {
           animate={{ opacity: 1, transition: { delay: 0.25, duration: 0.15 } }}
           exit={{ opacity: 0, transition: { duration: 0.1 } }}
         >
-          Preparing {floor.label}…
+          {text}
         </motion.div>
       )}
     </AnimatePresence>
