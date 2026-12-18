@@ -104,6 +104,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       return mesh;
     };
     const heads = make(head.geometry, MATERIALS[head.surface], n);
+    for (let i = 0; i < n; i++) heads.setColorAt(i, c.setScalar(1));
     const rings = make(ringGeometry, lightMaterial, n);
     const lamps = make(lampGeometry, lightMaterial, n);
     const box = make(housing.geometry, MATERIALS[housing.surface], boxes);
