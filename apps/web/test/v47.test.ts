@@ -249,3 +249,6 @@ describe('pausing a machine, as seen in the browser', () => {
     expect(d.pace).toBeLessThan(pace * 0.05);
   });
 });
+
+describe('daylight by day, inside', () => {
+});
