@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import type { Source } from '../audio/mix';
 import { Player } from '../audio/player';
 import { SOUND_OF, type SoundId } from '../audio/synth';
+import { pausedNow } from '../sim/control';
 import { useAudio } from '../store/audio';
 import { processing, simRunning, statusOf, useLive } from '../store/live';
 import { useStage } from '../store/stage';
