@@ -24,4 +24,5 @@ vi.mock('../src/sim/link', () => ({ order: (o: unknown) => void orders.push(o) }
 // The walls' textures are drawn on a canvas when the module loads; jsdom has none to draw on.
 vi.hoisted(() => {
   const anything: object = new Proxy(() => anything, { get: () => anything, set: () => true });
+  HTMLCanvasElement.prototype.getContext = (() => anything) as never;
 });
