@@ -173,5 +173,7 @@ describe('the sound of a machine that is paused', () => {
     const again = sources.at(-1)!.playbackRate.history;
     expect(again.at(-2)).toBeCloseTo(pace * SPIN);
     expect(again.at(-1)).toBeCloseTo(pace);
+    // Only once: heard again later, after it went out of hearing, it starts at its pace.
+    p.update({ sources: [press], ear, look, inside: 1 });
   });
 });
