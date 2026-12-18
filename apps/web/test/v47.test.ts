@@ -178,3 +178,5 @@ function factory(statuses: Record<string, MachineStatus> = {}) {
   } as never);
   return machines;
 }
+const answer = (machines: Record<string, { status: MachineStatus }>, type: ServerMessage['type'] = 'tick') =>
+  receive({ type, data: { ...useLive.getState().live!, machines, alarms: [], trend: [] } } as never);
