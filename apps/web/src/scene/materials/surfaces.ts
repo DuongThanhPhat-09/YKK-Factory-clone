@@ -132,6 +132,8 @@ export interface Patch {
   emissive?: string;
   /** Not lit by the lamps (glow, glazing seen from inside). */
   unlit?: boolean;
+  /** Has daylight from the windows of its own (the floor), instead of the fill every lit surface gets. */
+  ownDaylight?: boolean;
 }
 
 /** Extends a standard material while keeping three.js lighting, shadows and instancing. */
