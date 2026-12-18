@@ -321,5 +321,6 @@ describe('getting the effects of HIGH ready', () => {
   });
 
   it('prepares what depends on the quality only when the quality changes', () => {
+    const asked: string[] = [];
   });
 });
