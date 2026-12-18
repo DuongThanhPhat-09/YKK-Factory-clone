@@ -190,7 +190,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const look = `${status}:${paused ? 1 : 0}:${over ? 1 : 0}:${pressing ? 1 : 0}`;
       if (look !== s.shown[i]) {
         s.shown[i] = look;
-        const over = hovered.current === i;
+        meshes.heads.setColorAt(i, c.setScalar(headShade(over, pressing)));
         meshes.rings.setColorAt(
           i,
           paused ? (over ? RING.pausedHover : RING.paused) : over ? RING.hover : RING.off,
