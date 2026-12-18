@@ -30,4 +30,6 @@ export interface Moment {
   phase: Phase;
   /** Whether a change of graphics quality is being prepared. */
   quality: boolean;
+  /** How long the last picture took, in milliseconds. */
+  frameMs: number;
 }
