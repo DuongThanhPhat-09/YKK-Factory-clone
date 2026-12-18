@@ -255,5 +255,6 @@ describe('getting the effects of HIGH ready', () => {
   });
 
   it('then draws them a few at a time', () => {
+    const { gl, did } = fakeRenderer();
   });
 });
