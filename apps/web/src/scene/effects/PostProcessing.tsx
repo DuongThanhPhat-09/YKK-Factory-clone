@@ -1,5 +1,15 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { N8AOPostPass } from 'n8ao';
+import {
+  BloomEffect,
+  EffectComposer,
+  EffectPass,
+  RenderPass,
+  SMAAEffect,
+  ToneMappingEffect,
+  ToneMappingMode,
+  VignetteEffect,
+} from 'postprocessing';
 
 /**
  * The ambient occlusion pass keeps an atlas of depth images in a helper of its own, which its library does not give
