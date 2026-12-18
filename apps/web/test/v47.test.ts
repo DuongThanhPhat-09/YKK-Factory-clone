@@ -121,5 +121,6 @@ describe('shaders waiting for the driver', () => {
     const meshes = [1, 2, 3].map(
       () => new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()),
     );
+    const steps = [...compile(s, meshes, false)];
   });
 });
