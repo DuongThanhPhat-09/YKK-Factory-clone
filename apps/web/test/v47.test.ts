@@ -254,5 +254,6 @@ describe('daylight by day, inside', () => {
   const compiled = (m: THREE.Material) => {
     const lib = THREE.ShaderLib.standard;
     const s = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: {} };
+    m.onBeforeCompile(s as never, undefined as never);
   };
 });
