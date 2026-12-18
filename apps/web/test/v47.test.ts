@@ -128,5 +128,6 @@ describe('shaders waiting for the driver', () => {
 
   it('include those of things drawn only now and then, such as the outline of a building pointed at', async () => {
     await import('../src/scene/building/Exterior');
+    const outline = [...occasional].find((o) => o instanceof THREE.LineSegments);
   });
 });
