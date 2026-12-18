@@ -154,6 +154,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     meshes.hits.computeBoundingSphere();
   }, [items, meshes, placements]);
 
+  useEffect(() => {
+  }, []);
   const hovered = useRef<number | null>(null);
   useEffect(() => {
     hovered.current = hover;
