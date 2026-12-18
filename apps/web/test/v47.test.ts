@@ -85,5 +85,6 @@ describe('shaders waiting for the driver', () => {
     expect(inFlight(gl)).toBe(3);
     programs.forEach((p) => (p.isReady = () => true));
     info.render.frame++;
+    expect(inFlight(gl)).toBe(0);
   });
 });
