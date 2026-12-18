@@ -152,6 +152,8 @@ describe('a cylinder made from one kept shape', () => {
       // Its normals still point outwards and are of unit length, as a scaled shape's would not be on their own.
       const n = kept.getAttribute('normal');
       const m = fresh.getAttribute('normal');
+      for (let i = 0; i < n.count; i++) {
+      }
     }
   });
 });
