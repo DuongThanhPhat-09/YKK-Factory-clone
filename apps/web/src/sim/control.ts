@@ -15,7 +15,7 @@ export const controllable = (id: string): boolean => {
 
 /**
  * What was asked of a machine and is not yet seen in the simulation, with when it was asked. The button moves at once;
- * the simulation follows within a message.
+ * the simulation follows within a message. A simulation started again forgets it: every machine is as at the start.
  */
 const asked = new Map<string, { pause: boolean; at: number }>();
 const PATIENCE_MS = 3000;
