@@ -67,5 +67,7 @@ describe('the stop button', () => {
     holdCamera(controls);
     window.dispatchEvent(new Event('pointercancel'));
     expect(controls.enabled).toBe(true);
+    // Controls switched off by someone else are left to them.
+    const off = { enabled: false };
   });
 });
