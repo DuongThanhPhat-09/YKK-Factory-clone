@@ -241,6 +241,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     if (was.fine && !fine.current && fineMade !== pictures) {
       fineMade = pictures;
       fine.current = figureGeometry(lookOf(i), true, true);
+      takeFigure(fine.current);
     }
     if (same && !was.asleep && !PERSON_ASSET) return;
     const fresh = was.t < 0 || was.step !== step;
