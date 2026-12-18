@@ -100,6 +100,9 @@ export function* compile(s: Stagehand, meshes: readonly Drawn[], queue = true): 
     const kind = kindOf(m);
     if (seen.has(kind)) continue;
     seen.add(kind);
+    // The driver compiles one after another: a shader the picture needs at once must not queue behind many. Without
+    // `queue`, the caller has waited for room itself, and goes through it in one go.
+    while (queue && inFlight(s.gl) >= IN_FLIGHT) yield 'wait';
     const { children } = m;
     m.children = [];
     aside(s, () => s.gl.compile(m, s.camera, s.scene));
