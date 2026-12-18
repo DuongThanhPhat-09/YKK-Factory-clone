@@ -216,6 +216,7 @@ describe('the visual simulation in the browser', () => {
   it('says so, without getting in the way, while another graphics quality is made ready', async () => {
     expect(host.textContent).not.toContain('Preparing graphics');
     act(() => useUi.setState({ quality: 'HIGH', drawnQuality: 'MEDIUM' }));
+    await waitFor('Preparing graphics…');
   });
   it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
     for (const p of PEOPLE) {
