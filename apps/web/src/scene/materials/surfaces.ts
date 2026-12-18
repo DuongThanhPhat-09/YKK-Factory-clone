@@ -396,9 +396,11 @@ const WINDOW_LIGHT = /* glsl */ `
     float sunny = uLamps.y + 4. * uLamps.w;
     float from = sunny - w.z;
     float shaded = w.z - uLamps.y;
-    // in the bay, under its window: the window is two thirds of the bay wide
-    float across = abs(fract((w.x - uLamps.x) / uLamps.z) - .5) * uLamps.z;
-    float sun = (1. - smoothstep(uLamps.z * .28, uLamps.z * .36, across))
+    // The sun shines in from the sunny side and a little from -x (see Lighting): the further a patch falls from the
+    // wall, the further along +x it is, so the patches slant. Their edges blur with the distance light travels.
+    float x = (fract((w.x - from * .69 - uLamps.x) / bay) - .5) * bay;
+    float soft = .03 * bay + from * .06;
+    float sun = (1. - smoothstep(bay * .33 - soft, bay * .33 + soft, abs(x)))
       * smoothstep(.8, 2.2, from) * (1. - smoothstep(4.5, 7.5, from));
     float sky = (1. - smoothstep(uLamps.z * .24, uLamps.z * .42, across))
       * smoothstep(.4, 1.4, shaded) * (1. - smoothstep(2., 5.5, shaded));
