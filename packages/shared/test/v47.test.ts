@@ -20,5 +20,6 @@ describe('a machine an operator has paused stays paused', () => {
       autoStart: true,
       notes: null,
     } as never);
+    e.runFor(5);
   });
 });
