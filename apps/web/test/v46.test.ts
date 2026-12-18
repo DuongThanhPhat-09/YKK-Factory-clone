@@ -385,5 +385,6 @@ describe('the finer worker, close by on HIGH', () => {
     const a = figureGeometry(lookOf(2), true, true);
     const b = figureGeometry(lookOf(7), true, true);
     expect(a.getAttribute('position')).toBe(b.getAttribute('position'));
+    takeFigure(a);
   });
 });
