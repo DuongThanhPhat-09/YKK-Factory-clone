@@ -115,6 +115,7 @@ describe('shaders waiting for the driver', () => {
     const s: Stagehand = {
       gl,
       scene: new THREE.Scene(),
+      camera: new THREE.PerspectiveCamera(),
     };
   });
 });
