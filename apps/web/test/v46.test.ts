@@ -220,3 +220,6 @@ function fakeRenderer() {
   };
   return { gl, did, target: () => target };
 }
+
+describe('getting the effects of HIGH ready', () => {
+});
