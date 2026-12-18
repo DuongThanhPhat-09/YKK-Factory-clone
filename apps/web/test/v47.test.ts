@@ -51,5 +51,6 @@ describe('who may prepare between two pictures', () => {
   it('half as much when the pictures are already slow', () => {
     const slow = BUSY_MS + 10;
     expect(budgetFor('quality', moment({ quality: true, frameMs: slow }))).toBe(BUDGET.quality / 2);
+    expect(budgetFor('floor', moment({ frameMs: slow }))).toBe(BUDGET.background / 2);
   });
 });
