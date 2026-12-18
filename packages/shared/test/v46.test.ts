@@ -1,2 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { SimulationEngine } from '../src/engine/engine';
+
+/**
+ * The doors, by event rather than by time: the receiving door of F1 sees its first vehicle a while into the day (the
+ * first delivery), so a check of all doors over a fixed short window tells nothing of it. Run until each door has been
+ * used, and look at it then.
+ */
+describe('every door, at its first use', () => {
+});
