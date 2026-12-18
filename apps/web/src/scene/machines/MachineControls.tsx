@@ -246,7 +246,12 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
           e.stopPropagation();
           setHover(which(e));
         }}
-        onPointerOut={() => setHover(null)}
+        onPointerOut={() => {
+        }}
+        onPointerDown={(e: ThreeEvent<PointerEvent>) => {
+        }}
+        onPointerUp={() => {
+        }}
         onClick={(e: ThreeEvent<MouseEvent>) => {
           e.stopPropagation();
           const i = which(e);
