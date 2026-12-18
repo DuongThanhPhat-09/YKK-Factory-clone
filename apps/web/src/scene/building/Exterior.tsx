@@ -166,6 +166,9 @@ function roofRes(b: BuildingDef, lod: Lod) {
   const set = fadeSet(parts, []);
   return { parts, set, dispose: () => set.dispose() };
 }
+
+interface Shell {
+}
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
