@@ -209,5 +209,6 @@ function fakeRenderer() {
   const did: string[] = [];
   let target: unknown = 'screen';
   const gl = {
+    toneMapping: THREE.ACESFilmicToneMapping as THREE.ToneMapping,
   };
 }
