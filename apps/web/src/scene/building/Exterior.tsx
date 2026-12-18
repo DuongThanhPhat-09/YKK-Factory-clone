@@ -143,6 +143,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
   const sign = signTexture(b.name.toUpperCase(), b.focus);
   const signMat = new THREE.MeshBasicMaterial({ map: sign, transparent: true, toneMapped: false });
   const parts = withLod(lod, () => storeyParts(b, level));
+  const set = fadeSet(parts, [wall, signMat]);
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
