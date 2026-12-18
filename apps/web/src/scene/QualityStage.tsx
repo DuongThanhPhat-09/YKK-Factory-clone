@@ -78,6 +78,7 @@ export function* prepare(
   );
   while (!ready) yield 'wait';
   yield* compile(s, meshesIn(root));
+  if (quality) for (const a of aheadOfQuality.values()) yield* a.prepare(s, quality);
   yield* linked(s.gl);
 }
 
