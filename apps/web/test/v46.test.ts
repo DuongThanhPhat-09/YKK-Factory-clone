@@ -85,6 +85,7 @@ function fakeAudio() {
       /** Every value it was set to or told to go to, in order. */
       history: [] as number[],
       get value() {
+        return now;
       },
     };
   };
