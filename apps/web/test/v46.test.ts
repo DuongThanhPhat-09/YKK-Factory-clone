@@ -264,5 +264,6 @@ describe('getting the effects of HIGH ready', () => {
   it('finds the render targets of the passes, and none of the scene', () => {
     const a = new THREE.WebGLRenderTarget(4, 4);
     const b = new THREE.WebGLRenderTarget(4, 4);
+    const mesh = new THREE.Mesh();
   });
 });
