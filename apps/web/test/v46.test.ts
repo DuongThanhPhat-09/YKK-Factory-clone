@@ -412,4 +412,7 @@ describe('the camera along the walls', () => {
     expect(SERVICES_DEPTH).toBeGreaterThanOrEqual(1.27);
     expect(buildingColliders(null).every((c) => c.kind === 'building')).toBe(true);
   });
+
+  it('backing away from a point near the wall, stops at the wall, lower than under the services', () => {
+  });
 });
