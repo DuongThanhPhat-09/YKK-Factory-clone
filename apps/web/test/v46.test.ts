@@ -291,5 +291,7 @@ describe('getting the effects of HIGH ready', () => {
     for (const _ of prepareShells(s, 'HIGH')) steps++;
     expect(steps).toBeGreaterThan(10);
     expect(compiled.length).toBeGreaterThan(5);
+    // The sign over each building's door is a material of its own, compiled with the rest.
+    expect(compiled).toContain('MeshBasicMaterial');
   });
 });
