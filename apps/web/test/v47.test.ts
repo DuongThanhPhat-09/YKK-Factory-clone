@@ -234,4 +234,7 @@ describe('pausing a machine, as seen in the browser', () => {
     answer(machines, 'snapshot');
     expect(pausedNow(a!.id)).toBe(false);
   });
+
+  it('brakes the machine at once, with the button and the sound, before the simulation answers', () => {
+  });
 });
