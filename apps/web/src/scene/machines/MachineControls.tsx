@@ -280,6 +280,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
  * the canvas itself, after the scene has had the press, so it finds itself switched off and does not start turning.
  */
 export function holdCamera(controls: { enabled: boolean } | null): void {
+  if (!controls?.enabled) return;
 }
 /** "Pause Machine" or "Resume Machine", over the button the pointer is on. */
 function ControlTip({ id, at }: { id: string; at: [number, number, number] }) {
