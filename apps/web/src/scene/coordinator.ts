@@ -33,3 +33,6 @@ export interface Moment {
   /** How long the last picture took, in milliseconds. */
   frameMs: number;
 }
+
+/** What the change of quality under way says about itself. */
+export const preparing = { quality: false };
