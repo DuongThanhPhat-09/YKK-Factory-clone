@@ -22,3 +22,5 @@ export const BUDGET = { floor: 14, quality: 4, background: 4 };
 export const BUSY_MS = 34;
 /** Shaders the driver may have to compile at one time. */
 export const IN_FLIGHT = 8;
+
+export type Asker = 'floor' | 'quality';
