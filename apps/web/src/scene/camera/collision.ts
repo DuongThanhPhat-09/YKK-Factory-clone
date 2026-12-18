@@ -68,6 +68,7 @@ export function floorColliders(floorId: string, placements: Record<string, Machi
   // Each wall twice: thin where the columns and cabinets stand, thicker where the services run above them.
   for (const [y0, y1, t] of [
     [y - 0.3, y + SERVICES_Y, WALL_DEPTH],
+    [y + SERVICES_Y, top, SERVICES_DEPTH],
   ] as const) {
   }
   for (const m of MACHINES) {
