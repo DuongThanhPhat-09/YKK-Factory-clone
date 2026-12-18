@@ -337,6 +337,7 @@ describe('getting the effects of HIGH ready', () => {
         getRenderTarget: () => null,
         setRenderTarget: () => undefined,
         compile: () => undefined,
+        info: { programs: [] },
       };
     } finally {
     }
