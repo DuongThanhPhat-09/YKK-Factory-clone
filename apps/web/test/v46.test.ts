@@ -287,5 +287,6 @@ describe('getting the effects of HIGH ready', () => {
       camera: new THREE.PerspectiveCamera(),
       effects: true,
     };
+    let steps = 0;
   });
 });
