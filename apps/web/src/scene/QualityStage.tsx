@@ -148,6 +148,7 @@ export function QualityStage({
       preparing.quality = true;
     }
     const budget = budgetFor('quality', {
+      phase: useStage.getState().phase,
     });
     try {
       while (performance.now() < until) {
