@@ -210,5 +210,6 @@ function fakeRenderer() {
   let target: unknown = 'screen';
   const gl = {
     toneMapping: THREE.ACESFilmicToneMapping as THREE.ToneMapping,
+    autoClear: false,
   };
 }
