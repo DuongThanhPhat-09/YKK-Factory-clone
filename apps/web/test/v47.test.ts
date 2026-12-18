@@ -265,5 +265,6 @@ describe('daylight by day, inside', () => {
     // Not at night, and not under the even inspection light.
     expect(interiorLight(setupFor('NIGHT', true), true).windows).toBe(0);
     expect(interiorLight(setupFor('INSPECTION', true), true).windows).toBe(0);
+    expect(interiorLight(inside, false).windows).toBe(0);
   });
 });
