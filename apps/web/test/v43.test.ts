@@ -270,6 +270,7 @@ describe('changing the quality', () => {
       info: { programs: [] },
     };
     let done!: (m: EffectsModule) => void;
+    const first = new Promise<EffectsModule>((r) => (done = r));
     const work = prepare(
       {
         gl: gl as unknown as THREE.WebGLRenderer,
