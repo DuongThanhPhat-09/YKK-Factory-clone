@@ -52,5 +52,7 @@ describe('who may prepare between two pictures', () => {
     const slow = BUSY_MS + 10;
     expect(budgetFor('quality', moment({ quality: true, frameMs: slow }))).toBe(BUDGET.quality / 2);
     expect(budgetFor('floor', moment({ frameMs: slow }))).toBe(BUDGET.background / 2);
+    // A floor somebody waits for is not held back.
+    expect(budgetFor('floor', moment({ phase: 'PREPARING', frameMs: slow }))).toBe(BUDGET.floor);
   });
 });
