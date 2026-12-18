@@ -278,6 +278,7 @@ describe('getting the effects of HIGH ready', () => {
       getRenderTarget: () => null,
       setRenderTarget: () => undefined,
       compile: (m: THREE.Mesh) => void compiled.push([m.material].flat()[0]!.type),
+      info: { programs: [] },
     };
   });
 });
