@@ -8,5 +8,6 @@ const status = (e: SimulationEngine, id: string) => e.live(control, 0).machines[
 describe('a machine an operator has paused stays paused', () => {
   it('through maintenance that falls due: the maintenance waits until it is started again', () => {
     const e = SimulationEngine.create(undefined, true);
+    e.runFor(30);
   });
 });
