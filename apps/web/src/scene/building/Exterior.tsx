@@ -212,6 +212,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
         ...res.parts.map((p, i) => new THREE.Mesh(p.geometry, res.set.surfaces[i]!)),
         ...(res.others?.() ?? []),
       ];
+      for (const m of meshes) m.receiveShadow = true;
     }
   }
 }
