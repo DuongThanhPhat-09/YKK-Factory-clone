@@ -92,6 +92,7 @@ function fakeAudio() {
         p.history.push(v);
       },
       setTargetAtTime(v: number) {
+        p.value = v;
       },
     };
   };
