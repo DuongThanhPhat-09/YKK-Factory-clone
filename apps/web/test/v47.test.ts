@@ -103,5 +103,6 @@ describe('shaders waiting for the driver', () => {
     expect(work.next().value).toBe('wait');
     // The driver is done with them: the next picture, there is room.
     for (const p of info.programs as { isReady: () => boolean }[]) p.isReady = () => true;
+    info.render.frame++;
   });
 });
