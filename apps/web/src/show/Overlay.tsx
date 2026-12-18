@@ -144,6 +144,7 @@ function Preparing() {
   const target = useStage((s) => (s.phase === 'PREPARING' ? s.target : null));
   const graphics = useUi((s) => s.quality !== s.drawnQuality);
   const floor = FLOORS.find((f) => f.id === target);
+  const text = floor ? `Preparing ${floor.label}…` : graphics ? 'Preparing graphics…' : null;
   return (
     <AnimatePresence>
       {floor && (
