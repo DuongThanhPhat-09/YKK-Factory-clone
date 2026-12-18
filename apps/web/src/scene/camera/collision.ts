@@ -35,6 +35,11 @@ export const MARGIN = 0.35;
  * stand along it, and no more, so that the camera can come as close to them as to a machine.
  */
 export const WALL_DEPTH = 0.8;
+/**
+ * Higher up, the services run along the walls further out: cable trays to 1.27 m, pipes to 0.9 m, from SERVICES_Y up,
+ * and the knee braces of the columns under the eaves. Above that height the wall is this thick.
+ */
+export const SERVICES_DEPTH = 1.3;
 /** Height of the inner walls of a floor (see building/Shell). */
 export const WALL_HEIGHT = 6.6;
 
