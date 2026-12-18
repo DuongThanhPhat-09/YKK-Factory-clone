@@ -126,7 +126,8 @@ export class Player {
       if (s) {
         this.aim(v, s, ear);
         chosen.delete(s.id);
-      } else if (v.id) this.release(v);
+      } else if (v.id) {
+      }
     }
     for (const v of this.voices) {
       if (v.source || chosen.size === 0) continue;
