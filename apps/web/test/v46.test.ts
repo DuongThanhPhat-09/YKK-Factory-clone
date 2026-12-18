@@ -137,5 +137,6 @@ function fakeAudio() {
         },
       });
     },
+    resume: async () => undefined,
   };
 }
