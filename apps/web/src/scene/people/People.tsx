@@ -159,7 +159,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     const look = lookOf(i);
     const { bones, skeleton } = newSkeleton();
     const meshes = [true, false].map((near) => {
-      const geometry = figureGeometry(look, near, near && def.id === FINE_WORKER && fineAsked());
+      const geometry = figureGeometry(look, near);
       const mesh = new THREE.SkinnedMesh(geometry, MATERIALS.solid);
       mesh.boundingSphere = geometry.boundingSphere!;
       mesh.boundingBox = geometry.boundingBox!;
