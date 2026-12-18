@@ -147,6 +147,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   const root = useRef<THREE.Group>(null);
   const box = useRef<THREE.Group>(null);
   const figure = useRef<Figure>(null);
+  const fine = useRef<THREE.BufferGeometry | null>(null);
   figure.current ??= newFigure();
   const height = heightOf(i);
   const boxed = def.round.some((t) => t.do === 'PICK');
