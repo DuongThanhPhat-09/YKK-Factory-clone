@@ -123,5 +123,6 @@ describe('shaders waiting for the driver', () => {
     );
     const steps = [...compile(s, meshes, false)];
     expect(steps).not.toContain('wait');
+    expect(steps).toHaveLength(3);
   });
 });
