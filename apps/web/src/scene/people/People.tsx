@@ -176,7 +176,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
   useEffect(() => {
     drawn.meshes.forEach((m) => takeFigure(m.geometry));
     return () => {
-      drawn.meshes.forEach((m) => releaseFigure(m.geometry));
+      releaseFigure(drawn.near);
       drawn.skeleton.dispose();
     };
   }, [drawn]);
