@@ -28,3 +28,6 @@ vi.hoisted(() => {
 });
 
 const moment = (m: Partial<Moment> = {}): Moment => ({ phase: 'IDLE', quality: false, frameMs: 16, ...m });
+
+describe('who may prepare between two pictures', () => {
+});
