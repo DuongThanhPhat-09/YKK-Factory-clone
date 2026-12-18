@@ -195,8 +195,7 @@ const sameArray = (a: ArrayLike<number>, b: ArrayLike<number>) => {
   return true;
 };
 
-function shareShape(g: THREE.BufferGeometry, near: boolean): THREE.BufferGeometry {
-  let shape = shapes.get(near);
+function shareShape(g: THREE.BufferGeometry, detail: Detail): THREE.BufferGeometry {
   if (!shape) {
     const attributes = Object.fromEntries(SHARED.map((n) => [n, g.attributes[n]])) as Shape['attributes'];
     shapes.set(near, (shape = { attributes, index: g.index!, users: 0 }));
