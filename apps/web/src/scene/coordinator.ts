@@ -45,3 +45,6 @@ export function budgetFor(asker: Asker, m: Moment): number {
   if (asker === 'quality') return BUDGET.quality * busy;
   return m.quality ? 0 : BUDGET.background * busy;
 }
+
+interface Linking {
+}
