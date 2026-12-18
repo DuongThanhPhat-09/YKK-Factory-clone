@@ -156,6 +156,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
       set.dispose();
       sign.dispose();
       map.dispose();
+      shell.dispose();
     },
   };
 }
