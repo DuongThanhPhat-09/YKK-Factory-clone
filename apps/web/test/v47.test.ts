@@ -69,4 +69,5 @@ function renderer(ready: boolean[]) {
     properties: { get: () => ({}) },
     compile: () => void programs.push({ isReady: () => false }),
   };
+  return { gl: gl as unknown as THREE.WebGLRenderer, info, programs };
 }
