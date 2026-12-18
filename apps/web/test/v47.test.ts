@@ -180,3 +180,6 @@ function factory(statuses: Record<string, MachineStatus> = {}) {
 }
 const answer = (machines: Record<string, { status: MachineStatus }>, type: ServerMessage['type'] = 'tick') =>
   receive({ type, data: { ...useLive.getState().live!, machines, alarms: [], trend: [] } } as never);
+
+describe('pausing a machine, as seen in the browser', () => {
+});
