@@ -100,7 +100,7 @@ function Marker() {
  * seventeen bones and poses. Only the few close to the camera, and each made when first needed, one per picture at
  * most (6 ms each). With `?worker=fine`, everybody close by has it at any quality, to measure what it costs.
  */
-export const FINE_WORKER = 'W-01';
+export const FINE_M = 9;
 const fineAsked = () =>
   typeof location !== 'undefined' && new URLSearchParams(location.search).get('worker') === 'fine';
 
