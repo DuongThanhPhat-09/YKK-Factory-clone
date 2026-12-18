@@ -69,5 +69,6 @@ describe('the stop button', () => {
     expect(controls.enabled).toBe(true);
     // Controls switched off by someone else are left to them.
     const off = { enabled: false };
+    holdCamera(off);
   });
 });
