@@ -208,6 +208,8 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
       ahead.set(key, { lod, res });
       res.set.setOpacity(shownSets.get(key)?.opacity ?? 1);
       yield;
+      const meshes = [
+      ];
     }
   }
 }
