@@ -297,7 +297,8 @@ describe('changing the quality', () => {
     expect(work.next().value).toBe('wait');
     done(mod);
     await first;
-    expect(work.next().done).toBe(true);
+    // Then the passes of the effects are put together, and drawn once their shaders are compiled.
+    while (!work.next().done);
   });
 });
 
