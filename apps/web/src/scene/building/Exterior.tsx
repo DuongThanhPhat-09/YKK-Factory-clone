@@ -172,6 +172,7 @@ interface Shell {
   set: FadeSet;
   /** Drawn beside the parts, with materials of its own. */
   others?: () => THREE.Mesh[];
+  dispose(): void;
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
