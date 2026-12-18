@@ -23,6 +23,8 @@ interface Voice {
 
 export interface Scene {
   sources: readonly Source[];
+  /** What has just been stopped on purpose (a paused machine): it runs down rather than fades. */
+  stopped?: ReadonlySet<string>;
   ear: Ear;
   /** Where the listener looks. */
   look: Ear;
