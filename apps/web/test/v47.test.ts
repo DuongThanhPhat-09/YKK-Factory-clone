@@ -207,5 +207,7 @@ describe('pausing a machine, as seen in the browser', () => {
       toggleMachine(a!.id);
       now += 40;
     }
+    // Five presses: paused. The answers to each of them come in after the last: paused, running, paused...
+    expect(orders).toHaveLength(5);
   });
 });
