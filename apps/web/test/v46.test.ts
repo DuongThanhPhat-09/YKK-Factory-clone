@@ -154,5 +154,6 @@ describe('the sound of a machine that is paused', () => {
 
   it('runs down, lower and softer, rather than stopping, and comes back up when it starts again', () => {
     const { ctx, stops, sources } = fakeAudio();
+    const p = new Player(() => ctx);
   });
 });
