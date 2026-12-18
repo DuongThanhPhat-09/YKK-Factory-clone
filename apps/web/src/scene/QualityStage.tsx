@@ -37,11 +37,41 @@ export function needsShaders(from: Look, to: Look): boolean {
 /** Milliseconds a picture may give to it. */
 const BUDGET_MS = 5;
 
-/** Has everything under `root` compiled for `to`, after loading what has to be there first. */
-export function* prepare(s: Stagehand, root: THREE.Object3D, first: Promise<unknown> | null): Work {
-  let ready = first === null;
-  first?.then(
-    () => (ready = true),
+/**
+ * What else is put together anew for another quality, which can be made ready before it is shown: `prepare` makes
+ * it, with its shaders, while the picture is still drawn as before; `settle` lets go of what was made for a quality
+ * that was not drawn after all. By name, so that loading a module again replaces its entry.
+ */
+export const aheadOfQuality = new Map<
+  string,
+  {
+    prepare: (s: Stagehand, quality: Quality) => Work;
+    settle: (quality: Quality) => void;
+  }
+>();
+
+/** What the effects module gives for getting its passes ready before they are shown. */
+export interface EffectsModule {
+  prepareEffects: (s: Stagehand) => Work;
+  drawEffects: (s: Stagehand) => Work;
+  dropSpare: () => void;
+}
+
+/**
+ * Has everything under `root` compiled for `to`, after loading what has to be there first. With `effects`, the passes
+ * of the effects are put together and their shaders compiled too.
+ */
+export function* prepare(
+  s: Stagehand,
+  root: THREE.Object3D,
+  effects: Promise<EffectsModule> | null,
+  quality?: Quality,
+): Work {
+  let mod: EffectsModule | null = null;
+  let ready = effects === null;
+  effects?.then(
+    (m) => {
+    },
     () => (ready = true),
   );
   while (!ready) yield 'wait';
