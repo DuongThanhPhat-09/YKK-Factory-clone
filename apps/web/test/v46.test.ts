@@ -208,4 +208,6 @@ describe('which machines run down', () => {
 function fakeRenderer() {
   const did: string[] = [];
   let target: unknown = 'screen';
+  const gl = {
+  };
 }
