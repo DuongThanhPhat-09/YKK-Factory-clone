@@ -283,6 +283,13 @@ export function figureGeometry(look: Look, near: boolean, fine = false): THREE.B
     body(0.85, -0.008, 0.095, 0.145, look.trousers, 0),
     body(0.82, -0.004, 0.055, 0.09, look.trousers, 0),
   ]);
+  // The collar of the shirt, standing a little off the neck, seen close by.
+  if (near)
+    s.loft(
+      [
+      ],
+      { caps: false },
+    );
   // Vest, a little looser than the shirt, with two reflective bands.
   const vest = (y: number, x: number, rx: number, rz: number, color: string, k = 1) =>
     body(y, x, rx, rz, color, k);
