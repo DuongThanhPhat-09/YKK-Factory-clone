@@ -179,6 +179,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
       releaseFigure(drawn.near);
       releaseFigure(drawn.meshes[1].geometry);
       drawn.meshes[0].geometry = drawn.near;
+      if (fine.current) releaseFigure(fine.current);
       drawn.skeleton.dispose();
     };
   }, [drawn]);
