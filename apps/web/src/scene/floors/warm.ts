@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { handed, IN_FLIGHT, inFlight } from '../coordinator';
 import type { Work } from './workshop';
 
 /**
