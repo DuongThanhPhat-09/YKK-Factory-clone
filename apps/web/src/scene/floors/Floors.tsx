@@ -32,8 +32,8 @@ export function Floors() {
     const { phase, target, shown, leaving } = useStage.getState();
     const { drawnQuality: quality } = useUi.getState();
     const { live, placements } = useLive.getState();
-    // Nothing is prepared while the camera moves: the picture comes first.
-    const budget = phase === 'PREPARING' ? URGENT_MS : phase === 'IDLE' ? SPARE_MS : 0;
+    // Nothing is prepared while the camera moves, and a change of quality goes before work in the background.
+    const budget = budgetFor('floor', { phase, quality: preparing.quality, frameMs: delta * 1000 });
     if (!live) return;
     mine.work(
       { gl, scene, camera: camera as THREE.Camera, effects: quality === 'HIGH' },
