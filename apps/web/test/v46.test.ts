@@ -211,5 +211,6 @@ function fakeRenderer() {
   const gl = {
     toneMapping: THREE.ACESFilmicToneMapping as THREE.ToneMapping,
     autoClear: false,
+    render: (scene: { name: string }) => void did.push(`draw ${scene.name}`),
   };
 }
