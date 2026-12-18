@@ -173,5 +173,6 @@ function factory(statuses: Record<string, MachineStatus> = {}) {
   for (const m of MACHINES) machines[m.id] = { status: statuses[m.id] ?? 'RUNNING' };
   useLive.setState({
     connection: 'open',
+    source: 'browser',
   } as never);
 }
