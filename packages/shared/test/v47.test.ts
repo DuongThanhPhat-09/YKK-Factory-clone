@@ -17,6 +17,7 @@ describe('a machine an operator has paused stays paused', () => {
       type: 'PREVENTIVE',
       dueMinute: e.live(control, 0).t + 1,
       durationMin: 10,
+      autoStart: true,
     } as never);
   });
 });
