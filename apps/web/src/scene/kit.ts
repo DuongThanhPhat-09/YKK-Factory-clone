@@ -70,6 +70,7 @@ const cylinders = new Map<string, THREE.CylinderGeometry>();
 export function cylinder(r: number, length: number, seg: number, open = false): THREE.BufferGeometry {
   const key = `${seg}|${open}`;
   let unit = cylinders.get(key);
+  if (!unit) cylinders.set(key, (unit = new THREE.CylinderGeometry(1, 1, 1, seg, 1, open)));
 }
 /** Collects primitives and merges them into one vertex-coloured geometry per surface. */
 export class Builder {
