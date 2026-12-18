@@ -28,7 +28,7 @@ export function Floors() {
     };
   }, [mine]);
 
-  useFrame(({ camera }) => {
+  useFrame(({ camera }, delta) => {
     const { phase, target, shown, leaving } = useStage.getState();
     const { drawnQuality: quality } = useUi.getState();
     const { live, placements } = useLive.getState();
