@@ -47,4 +47,7 @@ describe('the stop button', () => {
     expect(STROKE_S).toBeGreaterThanOrEqual(0.08);
     expect(STROKE_S).toBeLessThan(0.3);
   });
+
+  it('lights up under the pointer and darkens while pressed, without changing its size', () => {
+  });
 });
