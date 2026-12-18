@@ -100,5 +100,6 @@ describe('shaders waiting for the driver', () => {
     const meshes = [new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial())];
     const work = compile(s, meshes);
     expect(work.next().value).toBe('wait');
+    expect(work.next().value).toBe('wait');
   });
 });
