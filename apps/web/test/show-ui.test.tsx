@@ -223,6 +223,7 @@ describe('the visual simulation in the browser', () => {
     // Nothing to press and nothing in front of the picture: the scene stays usable.
     expect(status.querySelector('button')).toBeNull();
     expect(status.closest('.pointer-events-none')).not.toBeNull();
+    act(() => useUi.setState({ drawnQuality: 'HIGH' }));
   });
   it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
     for (const p of PEOPLE) {
