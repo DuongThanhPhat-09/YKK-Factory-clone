@@ -97,5 +97,6 @@ describe('shaders waiting for the driver', () => {
       camera: new THREE.PerspectiveCamera(),
       effects: false,
     };
+    const meshes = [new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial())];
   });
 });
