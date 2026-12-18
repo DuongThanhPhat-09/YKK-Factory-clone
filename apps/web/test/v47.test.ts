@@ -34,4 +34,7 @@ describe('who may prepare between two pictures', () => {
     for (const asker of ['floor', 'quality'] as const)
       expect(budgetFor(asker, moment({ phase: 'TRANSITIONING' }))).toBe(0);
   });
+
+  it('first the floor somebody waits for; a quality change waits for it', () => {
+  });
 });
