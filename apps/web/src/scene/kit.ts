@@ -68,6 +68,7 @@ const cylinders = new Map<string, THREE.CylinderGeometry>();
  * a cylinder anew each time was most of the time it took to put a roof together, with its hundreds of ladder rungs.
  */
 export function cylinder(r: number, length: number, seg: number, open = false): THREE.BufferGeometry {
+  const key = `${seg}|${open}`;
 }
 /** Collects primitives and merges them into one vertex-coloured geometry per surface. */
 export class Builder {
