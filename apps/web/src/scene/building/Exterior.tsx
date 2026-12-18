@@ -190,6 +190,7 @@ function take<T extends Shell>(key: string, lod: Lod, make: () => T): T {
     ahead.delete(key);
     return got.res as T;
   }
+  return make();
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
