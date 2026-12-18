@@ -247,5 +247,7 @@ describe('getting the effects of HIGH ready', () => {
         (n) => `compile ${n} tone ${THREE.NoToneMapping} clear true`,
       ),
     );
+    // The renderer as it was.
+    expect(gl.toneMapping).toBe(THREE.ACESFilmicToneMapping);
   });
 });
