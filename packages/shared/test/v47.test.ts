@@ -39,5 +39,6 @@ describe('a machine an operator has paused stays paused', () => {
     e.clearScenario();
     expect(status(e, looms[0]!)).toBe('PAUSED');
     e.resumeMachine(looms[0]!);
+    expect(status(e, looms[0]!)).toBe('RUNNING');
   });
 });
