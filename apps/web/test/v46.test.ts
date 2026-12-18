@@ -147,4 +147,5 @@ function fakeAudio() {
 describe('the sound of a machine that is paused', () => {
   beforeEach(() => void vi.useFakeTimers());
   afterEach(() => void vi.useRealTimers());
+  const ear = { x: 0, y: 2, z: 0 };
 });
