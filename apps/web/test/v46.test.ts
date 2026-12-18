@@ -336,6 +336,7 @@ describe('getting the effects of HIGH ready', () => {
         shadowMap: { enabled: true },
         getRenderTarget: () => null,
         setRenderTarget: () => undefined,
+        compile: () => undefined,
       };
     } finally {
     }
