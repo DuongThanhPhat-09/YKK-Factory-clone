@@ -67,5 +67,6 @@ function renderer(ready: boolean[]) {
     getRenderTarget: () => null,
     setRenderTarget: () => undefined,
     properties: { get: () => ({}) },
+    compile: () => void programs.push({ isReady: () => false }),
   };
 }
