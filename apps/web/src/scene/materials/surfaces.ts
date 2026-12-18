@@ -111,6 +111,7 @@ const FILL = /* glsl */ `
       + clamp(wn.y, 0., 1.) * (exp(-from * .08) * vec3(.1, .09, .07) + exp(-shaded * .1) * vec3(.05, .06, .07));
     return fill * storey * uLampsOn.z;
   }`;
+
 const NOISE = /* glsl */ `
   float tHash(vec3 p){ p = fract(p*.3183099+.1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
   float tNoise(vec3 x){
