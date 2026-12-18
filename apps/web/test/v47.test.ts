@@ -79,5 +79,6 @@ describe('shaders waiting for the driver', () => {
     programs.push({ isReady: () => false });
     // The same picture: not counted again, which would cost a look at every shader each time.
     expect(inFlight(gl)).toBe(2);
+    handed(gl);
   });
 });
