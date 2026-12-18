@@ -287,6 +287,7 @@ export function figureGeometry(look: Look, near: boolean, fine = false): THREE.B
   if (near)
     s.loft(
       [
+        body(1.512, -0.01, 0.058, 0.062, look.shirt, 1),
       ],
       { caps: false },
     );
