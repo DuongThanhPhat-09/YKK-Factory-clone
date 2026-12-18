@@ -216,5 +216,6 @@ function fakeRenderer() {
       void did.push(`compile ${scene.name} tone ${gl.toneMapping} clear ${gl.autoClear}`),
     getRenderTarget: () => target,
     setRenderTarget: (t: unknown) => void (target = t),
+    getSize: (v: THREE.Vector2) => v.set(800, 600),
   };
 }
