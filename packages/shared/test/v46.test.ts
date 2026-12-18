@@ -12,5 +12,7 @@ describe('every door, at its first use', () => {
     const first = new Map<string, number>();
     const closedAfter = new Set<string>();
     const notOpen: string[] = [];
+    for (let m = 0; m < 240 && closedAfter.size < 6; m += 0.25) {
+    }
   });
 });
