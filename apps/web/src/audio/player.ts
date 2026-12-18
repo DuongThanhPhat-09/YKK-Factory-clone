@@ -140,6 +140,8 @@ export class Player {
       const pace = 0.94 + (hash(s.id) % 13) / 100;
       v.source = this.loop(s.sound, pace);
       v.source.connect(v.gain);
+      if (this.wound.delete(s.id)) {
+      }
       this.aim(v, s, ear);
     }
   }
