@@ -236,6 +236,7 @@ function useShown(key: string, set: FadeSet) {
   useEffect(() => {
     shownSets.set(key, set);
     return () => {
+      if (shownSets.get(key) === set) shownSets.delete(key);
     };
   }, [key, set]);
 }
