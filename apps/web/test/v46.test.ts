@@ -195,5 +195,6 @@ describe('which machines run down', () => {
     } as never);
     useStage.setState({ shown: floor } as never);
     expect(pausedHere().size).toBe(0);
+    setMachinePaused(here[0]!.id, true);
   });
 });
