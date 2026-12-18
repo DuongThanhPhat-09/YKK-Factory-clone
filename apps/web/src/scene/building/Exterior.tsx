@@ -174,6 +174,13 @@ interface Shell {
   others?: () => THREE.Mesh[];
   dispose(): void;
 }
+
+/**
+ * Walls and roofs put together for another quality while the picture still shows the one before, with their shaders
+ * compiled (see `prepareShells`), by building part and level of detail. Made when that quality was first drawn, they
+ * cost one picture 104 ms: 41 ms of it putting them together, and the rest waiting for three shaders.
+ */
+const ahead = new Map<string, { lod: Lod; res: Shell }>();
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
