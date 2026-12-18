@@ -21,7 +21,7 @@ import { controlOf, type ControlPlace, machineModel, type ModelType, variantOf }
  * machine is shown by the pilot lamp beside it and by its stack light.
  */
 
-/** How far the head goes in when it is latched, and how fast it moves, per second. */
+/** How far the head goes in, along its own axis, at the bottom of a press, and how fast it moves, per second. */
 export const PRESS_DEPTH = 0.022;
 const PRESS_RATE = 14;
 /** Radius of the area that takes a click, much larger than the button itself. */
