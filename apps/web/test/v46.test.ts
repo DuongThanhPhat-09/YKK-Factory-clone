@@ -404,5 +404,6 @@ describe('the camera along the walls', () => {
   it('comes as close to the columns and cabinets as to a machine, and stays clear of the services above', () => {
     const low = walls.filter((c) => c.max[1] <= y + SERVICES_Y + 1e-6);
     const high = walls.filter((c) => c.min[1] >= y + SERVICES_Y - 1e-6);
+    expect(low).toHaveLength(4);
   });
 });
