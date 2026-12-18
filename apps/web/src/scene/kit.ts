@@ -152,13 +152,7 @@ export class Builder {
     return this.add(surface, color, new RoundedBoxGeometry(...size, this.lod === 0 ? 1 : 2, r), pos, rot);
   }
   cyl(surface: Surface, color: string, r: number, length: number, pos: V3, axis: Axis = 'y', seg = 24): this {
-    return this.add(
-      surface,
-      color,
-      new THREE.CylinderGeometry(r, r, length, this.seg(seg)),
-      pos,
-      AXIS_ROTATION[axis],
-    );
+    return this.add(surface, color, cylinder(r, length, this.seg(seg)), pos, AXIS_ROTATION[axis]);
   }
   /**
    * Open-ended tube: something can be seen through it, or put in it. Surfaces are only drawn from the front, so the
