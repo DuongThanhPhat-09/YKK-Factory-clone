@@ -152,6 +152,7 @@ export function QualityStage({
       quality: true,
       frameMs: delta * 1000,
     });
+    const until = performance.now() + budget;
     try {
       while (performance.now() < until) {
         const step = job.current.work.next();
