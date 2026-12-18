@@ -230,6 +230,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     return [v.x, v.y, v.z];
   }, [tip, hover]);
 
+  const controls = useThree((s) => s.controls) as { enabled: boolean } | null;
   const which = (e: ThreeEvent<PointerEvent | MouseEvent>) =>
     e.instanceId === undefined ? null : e.instanceId;
   return (
