@@ -205,6 +205,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
       if (ahead.get(key)?.lod === lod) continue;
       ahead.get(key)?.res.dispose();
       const res = make();
+      ahead.set(key, { lod, res });
     }
   }
 }
