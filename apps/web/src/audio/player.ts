@@ -173,6 +173,7 @@ export class Player {
 
   /** A machine stopped on purpose: lower and softer until it is quiet. */
   private runDown(v: Voice): void {
+    if (v.id) this.wound.add(v.id);
   }
 
   private listen(ear: Ear, look: Ear): void {
