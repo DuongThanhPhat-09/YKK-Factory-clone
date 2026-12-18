@@ -246,6 +246,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
   const key = `${b.id}/${level}`;
   const res = useMemo(() => take(key, lod, () => storeyRes(b, level, lod)), [b, level, lod, key]);
   useEffect(() => () => res.dispose(), [res]);
+  useShown(key, res.set);
   const h = b.floorHeight;
   return (
     <group position={[0, STOREY_BASE + (level - 1) * h, 0]}>
