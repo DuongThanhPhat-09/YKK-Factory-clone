@@ -81,6 +81,7 @@ export function* prepare(
   if (quality) for (const a of aheadOfQuality.values()) yield* a.prepare(s, quality);
   if (mod) yield* (mod as EffectsModule).prepareEffects(s);
   yield* linked(s.gl);
+  if (mod) yield* (mod as EffectsModule).drawEffects(s);
 }
 
 const keyOf = (l: Look) => `${l.quality}${l.bare ? ' bare' : ''}`;
