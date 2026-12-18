@@ -98,5 +98,6 @@ describe('shaders waiting for the driver', () => {
       effects: false,
     };
     const meshes = [new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial())];
+    const work = compile(s, meshes);
   });
 });
