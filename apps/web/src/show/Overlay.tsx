@@ -136,7 +136,10 @@ function Route() {
   );
 }
 
-/** Says so when a floor is not ready at once. Usually it is, and nothing is seen of this. */
+/**
+ * Says so when a floor, or another graphics quality, is not ready at once. A floor usually is, and nothing is seen of
+ * this; another quality takes a second or two, while the picture goes on as it was and can be moved about.
+ */
 function Preparing() {
   const target = useStage((s) => (s.phase === 'PREPARING' ? s.target : null));
   const floor = FLOORS.find((f) => f.id === target);
