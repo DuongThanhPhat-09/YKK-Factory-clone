@@ -10,5 +10,6 @@ describe('every door, at its first use', () => {
   it('opens fully for the vehicle, and closes again once it is through', () => {
     const e = SimulationEngine.create(undefined, true);
     const first = new Map<string, number>();
+    const closedAfter = new Set<string>();
   });
 });
