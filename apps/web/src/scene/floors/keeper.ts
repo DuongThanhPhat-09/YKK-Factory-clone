@@ -287,6 +287,7 @@ export class Keeper {
         yield;
       }
     }
+    yield* compile(this.stagehand!, [...occasional] as THREE.Mesh[]);
     yield* linked(this.stagehand!.gl);
   }
 
