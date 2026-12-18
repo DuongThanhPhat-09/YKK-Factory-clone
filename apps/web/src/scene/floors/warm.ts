@@ -107,6 +107,7 @@ export function* compile(s: Stagehand, meshes: readonly Drawn[], queue = true): 
     m.children = [];
     const before = s.gl.info?.programs?.length ?? 0;
     aside(s, () => s.gl.compile(m, s.camera, s.scene));
+    for (let n = s.gl.info?.programs?.length ?? 0; n > before; n--) handed(s.gl);
     m.children = children;
     if (s.shadows) forget(s.gl, m);
     yield;
