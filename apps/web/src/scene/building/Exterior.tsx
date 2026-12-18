@@ -148,6 +148,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
   return {
     parts,
     set,
+    wall,
   };
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
