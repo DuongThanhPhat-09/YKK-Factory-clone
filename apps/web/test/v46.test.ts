@@ -399,4 +399,5 @@ describe('the finer worker, close by on HIGH', () => {
 
 describe('the camera along the walls', () => {
   const y = floorY('F2', 'F2-1');
+  const walls = floorColliders('F2-1', {}).filter((c) => c.kind === 'wall');
 });
