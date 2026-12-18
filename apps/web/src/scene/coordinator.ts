@@ -24,3 +24,6 @@ export const BUSY_MS = 34;
 export const IN_FLIGHT = 8;
 
 export type Asker = 'floor' | 'quality';
+
+export interface Moment {
+}
