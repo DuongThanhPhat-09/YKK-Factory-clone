@@ -112,5 +112,7 @@ describe('shaders waiting for the driver', () => {
   it('without the queue, the caller has waited itself, and the whole list goes in one go', () => {
     const { gl, info } = renderer(Array.from({ length: IN_FLIGHT + 2 }, () => false));
     info.render.frame = 200;
+    const s: Stagehand = {
+    };
   });
 });
