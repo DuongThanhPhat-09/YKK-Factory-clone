@@ -266,5 +266,6 @@ describe('getting the effects of HIGH ready', () => {
     const b = new THREE.WebGLRenderTarget(4, 4);
     const mesh = new THREE.Mesh();
     mesh.userData.t = new THREE.WebGLRenderTarget(4, 4);
+    const passes = { passes: [{ buffer: a, blur: { target: b, again: a } }, { mesh }], screen: a };
   });
 });
