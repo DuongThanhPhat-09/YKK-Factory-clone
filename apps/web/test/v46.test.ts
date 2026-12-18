@@ -296,5 +296,6 @@ describe('getting the effects of HIGH ready', () => {
     // Ready already: nothing to do the second time.
     compiled.length = 0;
     for (const _ of prepareShells(s, 'HIGH'));
+    expect(compiled).toEqual([]);
   });
 });
