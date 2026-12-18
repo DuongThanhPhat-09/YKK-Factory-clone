@@ -240,6 +240,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     was.fine = !was.far && (closest || fineAsked());
     if (was.fine && !fine.current && fineMade !== pictures) {
       fineMade = pictures;
+      fine.current = figureGeometry(lookOf(i), true, true);
     }
     if (same && !was.asleep && !PERSON_ASSET) return;
     const fresh = was.t < 0 || was.step !== step;
