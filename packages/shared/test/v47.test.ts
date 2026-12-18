@@ -11,5 +11,7 @@ describe('a machine an operator has paused stays paused', () => {
     e.runFor(30);
     const id = MACHINES.find((m) => m.stageId !== 'wh' && status(e, m.id) === 'RUNNING')!.id;
     e.pauseMachine(id);
+    const task = e.createTask({
+    } as never);
   });
 });
