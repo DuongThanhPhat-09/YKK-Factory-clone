@@ -128,6 +128,7 @@ function fakeAudio() {
     createBufferSource: () => {
       const rate = param();
       const s = node({ buffer: null, loop: false, playbackRate: rate, onended: null as null | (() => void) });
+      sources.push({ playbackRate: rate });
     },
   };
 }
