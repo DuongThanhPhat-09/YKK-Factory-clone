@@ -133,3 +133,6 @@ describe('shaders waiting for the driver', () => {
     expect((outline!.material as THREE.Material).type).toBe('LineBasicMaterial');
   });
 });
+
+describe('a cylinder made from one kept shape', () => {
+});
