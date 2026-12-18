@@ -98,5 +98,6 @@ function fakeAudio() {
     return p;
   };
   const node = (more: object = {}) => ({
+    connect: (to: unknown) => to,
   });
 }
