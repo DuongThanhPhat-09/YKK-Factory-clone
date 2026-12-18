@@ -1074,7 +1074,9 @@ export class SimulationEngine {
         task.status === 'SCHEDULED' &&
         task.autoStart &&
         task.dueMinute <= this.state.t &&
-        st !== 'MAINTENANCE'
+        st !== 'MAINTENANCE' &&
+        // A machine an operator has stopped stays stopped: its maintenance waits until it is started again.
+        st !== 'PAUSED'
       ) {
         this.startTask(task.id);
       }
