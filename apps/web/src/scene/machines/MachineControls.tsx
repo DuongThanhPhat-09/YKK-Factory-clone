@@ -24,6 +24,8 @@ import { controlOf, type ControlPlace, machineModel, type ModelType, variantOf }
 /** How far the head goes in, along its own axis, at the bottom of a press, and how fast it moves, per second. */
 export const PRESS_DEPTH = 0.022;
 const PRESS_RATE = 18;
+/** Part of the way in that the head stays while latched. */
+export const LATCH = 0.6;
 /** Radius of the area that takes a click, much larger than the button itself. */
 export const HIT_RADIUS = 0.16;
 
