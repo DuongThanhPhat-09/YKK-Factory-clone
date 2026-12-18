@@ -219,5 +219,6 @@ export default function Effects() {
     const clear = gl.autoClear;
     gl.autoClear = true;
     p.composer.render(dt);
+    gl.autoClear = clear;
   }, 1);
 }
