@@ -26,5 +26,6 @@ describe('every door, at its first use', () => {
     // comes, at about 52 simulated minutes: a window shorter than that cannot see it open.
     for (const id of ['F1-E', 'F2-E', 'F2-W', 'F3-S', 'F3-W']) expect(first.get(id)).toBeLessThan(5);
     expect(first.get('F1-S')).toBeGreaterThan(30);
+    expect(first.get('F1-S')).toBeLessThan(90);
   });
 });
