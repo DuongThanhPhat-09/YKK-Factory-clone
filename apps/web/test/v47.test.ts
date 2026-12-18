@@ -246,5 +246,6 @@ describe('pausing a machine, as seen in the browser', () => {
     const pace = d.pace;
     setMachinePaused(a!.id, true);
     for (let i = 0; i < 30; i++) advanceDrive(d, a!.id, 1 / 60);
+    expect(d.pace).toBeLessThan(pace * 0.05);
   });
 });
