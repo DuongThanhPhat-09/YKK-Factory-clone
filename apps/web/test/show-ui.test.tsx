@@ -217,6 +217,9 @@ describe('the visual simulation in the browser', () => {
     expect(host.textContent).not.toContain('Preparing graphics');
     act(() => useUi.setState({ quality: 'HIGH', drawnQuality: 'MEDIUM' }));
     await waitFor('Preparing graphics…');
+    const status = [...host.querySelectorAll('[role="status"]')].find((e) =>
+      e.textContent?.includes('Preparing graphics'),
+    )!;
   });
   it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
     for (const p of PEOPLE) {
