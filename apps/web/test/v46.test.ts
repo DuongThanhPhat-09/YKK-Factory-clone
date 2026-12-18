@@ -75,3 +75,7 @@ describe('the stop button', () => {
     expect(() => holdCamera(null)).not.toThrow();
   });
 });
+
+/** As much of the sound of a browser as the player uses, with when each sound was told to stop and how fast it ran. */
+function fakeAudio() {
+}
