@@ -281,6 +281,9 @@ describe('the finer worker', () => {
     // Not the near shape, which stays as it is; but one fine shape for all, as near and far are.
     expect(fine.getAttribute('position')).not.toBe(plain.getAttribute('position'));
     expect(figureGeometry(lookOf(1), true).getAttribute('position')).toBe(plain.getAttribute('position'));
+    expect(figureGeometry(lookOf(5), true, true).getAttribute('position')).toBe(
+      fine.getAttribute('position'),
+    );
     expect(figureUsers()).toEqual(users);
     fine.dispose();
   });
