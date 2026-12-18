@@ -190,6 +190,7 @@ describe('which machines run down', () => {
     for (const m of [...here, there]) statuses[m.id] = { status: 'RUNNING' };
     useLive.setState({
       connection: 'open',
+      source: 'browser',
     } as never);
   });
 });
