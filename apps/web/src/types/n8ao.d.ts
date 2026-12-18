@@ -10,6 +10,7 @@ declare module 'n8ao' {
       distanceFalloff: number;
       intensity: number;
       halfRes: boolean;
+      [key: string]: unknown;
     };
   }
 }
