@@ -177,5 +177,6 @@ describe('the sound of a machine that is paused', () => {
     p.update({ sources: [press], ear, look, inside: 1 });
     expect(stops.at(-1)).toBeLessThan(10 + RUN_DOWN);
     p.update({ sources: [loom, press], ear, look, inside: 1 });
+    expect(sources.at(-1)!.playbackRate.history).toEqual([pace]);
   });
 });
