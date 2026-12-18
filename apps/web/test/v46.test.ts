@@ -288,5 +288,6 @@ describe('getting the effects of HIGH ready', () => {
       effects: true,
     };
     let steps = 0;
+    for (const _ of prepareShells(s, 'HIGH')) steps++;
   });
 });
