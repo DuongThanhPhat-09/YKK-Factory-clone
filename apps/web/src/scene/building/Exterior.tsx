@@ -275,6 +275,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
 function Roof({ b, show }: { b: BuildingDef; show: boolean }) {
   const lod = useLod();
   const key = `${b.id}/roof`;
+  const res = useMemo(() => take(key, lod, () => roofRes(b, lod)), [b, lod, key]);
   return (
     <group position={[0, 0.2 + b.floors.length * b.floorHeight, 0]}>
       <Fade key={lod} show={show} set={res.set} lift={16} seconds={1.2}>
