@@ -45,5 +45,6 @@ describe('the stop button', () => {
     expect(LATCH).toBeLessThan(1);
     // A click is too quick to see: the stroke lasts long enough for a few pictures.
     expect(STROKE_S).toBeGreaterThanOrEqual(0.08);
+    expect(STROKE_S).toBeLessThan(0.3);
   });
 });
