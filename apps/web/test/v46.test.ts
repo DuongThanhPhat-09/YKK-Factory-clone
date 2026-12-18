@@ -200,5 +200,6 @@ describe('which machines run down', () => {
     // At once, before the simulation has answered; and only here.
     expect([...pausedHere()]).toEqual([here[0]!.id]);
     useStage.setState({ shown: null } as never);
+    expect(pausedHere().size).toBe(0);
   });
 });
