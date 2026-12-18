@@ -232,5 +232,6 @@ describe('pausing a machine, as seen in the browser', () => {
     setMachinePaused(a!.id, true);
     expect(pausedNow(a!.id)).toBe(true);
     answer(machines, 'snapshot');
+    expect(pausedNow(a!.id)).toBe(false);
   });
 });
