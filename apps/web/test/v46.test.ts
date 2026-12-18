@@ -408,5 +408,6 @@ describe('the camera along the walls', () => {
     expect(high).toHaveLength(4);
     // Columns stand out 0.62 m, cabinets 0.73 m; cable trays 1.27 m.
     expect(WALL_DEPTH).toBeGreaterThanOrEqual(0.75);
+    expect(WALL_DEPTH).toBeLessThan(1.1);
   });
 });
