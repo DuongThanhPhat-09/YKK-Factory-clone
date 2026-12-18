@@ -80,5 +80,6 @@ describe('the stop button', () => {
 function fakeAudio() {
   const stops: number[] = [];
   const param = () => {
+    let now = 0;
   };
 }
