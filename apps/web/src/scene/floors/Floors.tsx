@@ -5,6 +5,7 @@ import type * as THREE from 'three';
 import { useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
+import { budgetFor, preparing } from '../coordinator';
 import { Interior } from '../Interior';
 import { Keeper, type Kept } from './keeper';
 
