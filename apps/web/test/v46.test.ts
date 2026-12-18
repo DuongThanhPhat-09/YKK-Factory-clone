@@ -27,3 +27,5 @@ import { pausedHere } from '../src/scene/SoundStage';
 import { setMachinePaused } from '../src/sim/control';
 import { useLive } from '../src/store/live';
 import { useStage } from '../src/store/stage';
+
+vi.mock('../src/sim/link', () => ({ order: () => undefined }));
