@@ -174,5 +174,6 @@ function factory(statuses: Record<string, MachineStatus> = {}) {
   useLive.setState({
     connection: 'open',
     source: 'browser',
+    live: { running: true, speed: 1, machines, flow: { machines: {} } } as never,
   } as never);
 }
