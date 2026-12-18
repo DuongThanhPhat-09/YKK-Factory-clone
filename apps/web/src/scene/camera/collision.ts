@@ -40,6 +40,7 @@ export const WALL_DEPTH = 0.8;
  * and the knee braces of the columns under the eaves. Above that height the wall is this thick.
  */
 export const SERVICES_DEPTH = 1.3;
+export const SERVICES_Y = 4.2;
 /** Height of the inner walls of a floor (see building/Shell). */
 export const WALL_HEIGHT = 6.6;
 
