@@ -154,6 +154,7 @@ describe('a cylinder made from one kept shape', () => {
       const m = fresh.getAttribute('normal');
       for (let i = 0; i < n.count; i++) {
         expect(Math.hypot(n.getX(i), n.getY(i), n.getZ(i))).toBeCloseTo(1, 4);
+        expect(n.getX(i) * m.getX(i) + n.getY(i) * m.getY(i) + n.getZ(i) * m.getZ(i)).toBeGreaterThan(0.99);
       }
     }
   });
