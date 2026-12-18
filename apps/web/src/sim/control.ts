@@ -19,6 +19,11 @@ export const controllable = (id: string): boolean => {
  */
 const asked = new Map<string, { pause: boolean; at: number; run: number }>();
 const PATIENCE_MS = 3000;
+/**
+ * How long the last thing asked counts over what the simulation says, even where they agree: after quick presses the
+ * answers to the earlier ones are still on their way, and would turn the button back and forth.
+ */
+const HOLD_MS = 300;
 
 /** Whether a machine is paused, or has just been asked to pause. */
 export function pausedNow(id: string, now = performance.now()): boolean {
