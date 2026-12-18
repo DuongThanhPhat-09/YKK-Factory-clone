@@ -116,6 +116,7 @@ describe('shaders waiting for the driver', () => {
       gl,
       scene: new THREE.Scene(),
       camera: new THREE.PerspectiveCamera(),
+      effects: false,
     };
   });
 });
