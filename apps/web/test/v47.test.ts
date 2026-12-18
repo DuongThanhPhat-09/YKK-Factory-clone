@@ -12,3 +12,4 @@ import {
   type Moment,
 } from '../src/scene/coordinator';
 import { interiorLight, setupFor } from '../src/scene/environment/presets';
+import { compile, occasional, type Stagehand } from '../src/scene/floors/warm';
