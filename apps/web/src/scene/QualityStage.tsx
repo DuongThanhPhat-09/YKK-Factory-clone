@@ -150,6 +150,7 @@ export function QualityStage({
     const budget = budgetFor('quality', {
       phase: useStage.getState().phase,
       quality: true,
+      frameMs: delta * 1000,
     });
     try {
       while (performance.now() < until) {
