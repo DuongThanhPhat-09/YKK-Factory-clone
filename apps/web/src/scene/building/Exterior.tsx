@@ -145,6 +145,8 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
   const parts = withLod(lod, () => storeyParts(b, level));
   const set = fadeSet(parts, [wall, signMat]);
   const shell = storeyShell(b, level);
+  return {
+  };
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
