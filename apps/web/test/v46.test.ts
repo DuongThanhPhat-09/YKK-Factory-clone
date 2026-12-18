@@ -146,4 +146,5 @@ function fakeAudio() {
 
 describe('the sound of a machine that is paused', () => {
   beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
 });
