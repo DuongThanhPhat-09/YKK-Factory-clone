@@ -166,3 +166,7 @@ describe('a cylinder made from one kept shape', () => {
     expect([...again.getAttribute('position').array]).toEqual([...one.getAttribute('position').array]);
   });
 });
+
+/** Machines on one floor, all at work. */
+function factory(statuses: Record<string, MachineStatus> = {}) {
+}
