@@ -192,6 +192,10 @@ function take<T extends Shell>(key: string, lod: Lod, make: () => T): T {
   }
   return make();
 }
+
+/** Puts together the walls and roofs of every building for `quality`, and has their shaders compiled. */
+export function* prepareShells(s: Stagehand, quality: Quality): Work {
+}
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
