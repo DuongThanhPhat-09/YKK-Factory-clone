@@ -78,4 +78,5 @@ describe('the stop button', () => {
 
 /** As much of the sound of a browser as the player uses, with when each sound was told to stop and how fast it ran. */
 function fakeAudio() {
+  const stops: number[] = [];
 }
