@@ -110,5 +110,7 @@ function fakeAudio() {
   const ctx = {
     currentTime: 10,
     destination: {},
+    listener: {
+    },
   };
 }
