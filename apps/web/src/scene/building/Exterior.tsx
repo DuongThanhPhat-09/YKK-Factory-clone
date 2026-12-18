@@ -202,6 +202,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
       [`${b.id}/roof`, () => roofRes(b, lod)],
     ];
     for (const [key, make] of jobs) {
+      if (ahead.get(key)?.lod === lod) continue;
     }
   }
 }
