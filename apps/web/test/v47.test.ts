@@ -56,3 +56,7 @@ describe('who may prepare between two pictures', () => {
     expect(budgetFor('floor', moment({ phase: 'PREPARING', frameMs: slow }))).toBe(BUDGET.floor);
   });
 });
+
+/** A renderer with shaders that the driver has or has not finished. */
+function renderer(ready: boolean[]) {
+}
