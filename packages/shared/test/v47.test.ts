@@ -35,5 +35,6 @@ describe('a machine an operator has paused stays paused', () => {
     e.pauseMachine(looms[0]!);
     e.applyScenario('weaving-failure', 'Weaving failure', { durationMin: 30, count: 3 });
     expect(status(e, looms[0]!)).toBe('PAUSED');
+    expect(looms.slice(1, 3).map((id) => status(e, id))).toEqual(['FAULT', 'FAULT']);
   });
 });
