@@ -186,6 +186,8 @@ const shownSets = new Map<string, FadeSet>();
 
 function take<T extends Shell>(key: string, lod: Lod, make: () => T): T {
   const got = ahead.get(key);
+  if (got?.lod === lod) {
+  }
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
