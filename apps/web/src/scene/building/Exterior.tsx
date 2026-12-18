@@ -209,6 +209,7 @@ export function* prepareShells(s: Stagehand, quality: Quality): Work {
       res.set.setOpacity(shownSets.get(key)?.opacity ?? 1);
       yield;
       const meshes = [
+        ...res.parts.map((p, i) => new THREE.Mesh(p.geometry, res.set.surfaces[i]!)),
       ];
     }
   }
