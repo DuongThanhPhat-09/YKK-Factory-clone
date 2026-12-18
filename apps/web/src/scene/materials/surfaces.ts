@@ -169,6 +169,8 @@ export function patch<T extends THREE.Material>(m: T, p: Patch): T {
           '#include <color_fragment>',
           `#include <color_fragment>\n${p.color ?? ''}\n${p.unlit ? '' : `diffuseColor.rgb *= lampPool(vWorld)${fill ? ' * (1. + windowFill(vWorld))' : ''};`}`,
         )
+        // After the normal's declaration, which the fill reads.
+        .replace('#include <normal_pars_fragment>', `#include <normal_pars_fragment>\n${fill ? FILL : ''}`)
         .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${p.rough ?? ''}`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${p.emissive ?? ''}`);
   };
