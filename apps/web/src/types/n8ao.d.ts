@@ -5,5 +5,7 @@ declare module 'n8ao' {
 
   export class N8AOPostPass extends Pass {
     constructor(scene: Scene, camera: Camera, width?: number, height?: number);
+    configuration: {
+    };
   }
 }
