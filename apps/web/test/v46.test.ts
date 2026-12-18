@@ -356,5 +356,6 @@ describe('daylight inside', () => {
     const lib = THREE.ShaderLib.standard;
     const s = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: {} };
     m.onBeforeCompile(s as never, undefined as never);
+    return s.fragmentShader;
   };
 });
