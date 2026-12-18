@@ -242,5 +242,10 @@ describe('getting the effects of HIGH ready', () => {
     const { gl, did, target } = fakeRenderer();
     const draws = rehearse(gl as unknown as THREE.WebGLRenderer, pipeline(gl));
     expect(draws).toBe(5);
+    expect(did).toEqual(
+      ['ao', 'ao blur', 'bloom', 'smaa', 'final'].map(
+        (n) => `compile ${n} tone ${THREE.NoToneMapping} clear true`,
+      ),
+    );
   });
 });
