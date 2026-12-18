@@ -31,5 +31,7 @@ const moment = (m: Partial<Moment> = {}): Moment => ({ phase: 'IDLE', quality: f
 
 describe('who may prepare between two pictures', () => {
   it('nobody while a floor is being shown, so that the move is smooth', () => {
+    for (const asker of ['floor', 'quality'] as const)
+      expect(budgetFor(asker, moment({ phase: 'TRANSITIONING' }))).toBe(0);
   });
 });
