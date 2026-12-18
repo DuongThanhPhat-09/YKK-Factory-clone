@@ -259,5 +259,6 @@ describe('daylight by day, inside', () => {
   };
 
   it('comes more from the windows and less from all round, so the middle of a deep floor is its dimmest part', () => {
+    const inside = setupFor('DAY', true);
   });
 });
