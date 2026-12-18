@@ -157,6 +157,7 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   useEffect(() => {
     const up = () => (state.current.held = null);
     window.addEventListener('pointerup', up);
+    return () => window.removeEventListener('pointerup', up);
   }, []);
   const hovered = useRef<number | null>(null);
   useEffect(() => {
