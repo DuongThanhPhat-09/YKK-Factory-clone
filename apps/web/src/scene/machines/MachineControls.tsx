@@ -123,6 +123,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
     faces: [] as THREE.Matrix4[],
     press: [] as number[],
     shown: [] as string[],
+    /** The button held down, and until when each was last pressed, in seconds of the clock below. */
+    held: null as number | null,
   });
   useLayoutEffect(() => {
     const s = state.current;
