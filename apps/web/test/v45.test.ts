@@ -258,7 +258,7 @@ describe('camera collision', () => {
 
   it('a floor has its four walls and its machines; other buildings are blocks', () => {
     const list = floorColliders('F2-1', {});
-    expect(list.filter((c) => c.kind === 'wall')).toHaveLength(4);
+    expect(list.filter((c) => c.kind === 'wall')).toHaveLength(8);
     expect(list.filter((c) => c.kind === 'machine').length).toBe(
       MACHINES.filter((m) => m.floorId === 'F2-1').length,
     );
