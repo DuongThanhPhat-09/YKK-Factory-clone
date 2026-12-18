@@ -240,5 +240,6 @@ describe('getting the effects of HIGH ready', () => {
 
   it('has every pass compiled, not drawn, the scene left out, as the picture will be drawn', () => {
     const { gl, did, target } = fakeRenderer();
+    const draws = rehearse(gl as unknown as THREE.WebGLRenderer, pipeline(gl));
   });
 });
