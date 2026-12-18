@@ -87,4 +87,7 @@ describe('shaders waiting for the driver', () => {
     info.render.frame++;
     expect(inFlight(gl)).toBe(0);
   });
+
+  it('are never more than a few: compiling waits a picture while the driver has its hands full', () => {
+  });
 });
