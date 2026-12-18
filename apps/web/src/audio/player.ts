@@ -159,7 +159,7 @@ export class Player {
   }
 
   /** Lets a sound fade, and the voice go to another afterwards. */
-  private release(v: Voice): void {
+  private release(v: Voice, seconds = FADE / 2): void {
     const { source } = v;
     v.id = null;
     this.glide(v.gain.gain, 0, FADE / 2);
