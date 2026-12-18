@@ -189,5 +189,6 @@ export default function Effects() {
     // The passes do the tone mapping and clear for themselves.
     const tone = gl.toneMapping;
     const clear = gl.autoClear;
+    gl.toneMapping = THREE.NoToneMapping;
   }, [gl, scene, camera]);
 }
