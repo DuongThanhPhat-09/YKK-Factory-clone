@@ -179,5 +179,6 @@ export default function Effects() {
 
   useEffect(() => {
     let p = spare;
+    spare = null;
   }, [gl, scene, camera]);
 }
