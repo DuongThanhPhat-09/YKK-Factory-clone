@@ -93,6 +93,7 @@ describe('shaders waiting for the driver', () => {
     info.render.frame = 100;
     const s: Stagehand = {
       gl,
+      scene: new THREE.Scene(),
     };
   });
 });
