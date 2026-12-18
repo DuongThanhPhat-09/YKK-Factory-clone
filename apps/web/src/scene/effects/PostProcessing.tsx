@@ -192,6 +192,7 @@ export default function Effects() {
     gl.toneMapping = THREE.NoToneMapping;
     gl.autoClear = false;
     return () => {
+      gl.toneMapping = tone;
     };
   }, [gl, scene, camera]);
 }
