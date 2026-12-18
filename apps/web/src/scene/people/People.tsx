@@ -103,6 +103,8 @@ function Marker() {
 export const FINE_M = 9;
 const fineAsked = () =>
   typeof location !== 'undefined' && new URLSearchParams(location.search).get('worker') === 'fine';
+/** The picture in which a fine figure was last made. */
+let fineMade = -1;
 
 const AT_REST = newFigure();
 packingAtRest(AT_REST);
