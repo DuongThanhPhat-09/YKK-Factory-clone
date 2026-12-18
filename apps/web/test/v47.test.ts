@@ -64,5 +64,6 @@ function renderer(ready: boolean[]) {
   const gl = {
     info,
     shadowMap: { enabled: true },
+    getRenderTarget: () => null,
   };
 }
