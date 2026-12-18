@@ -87,6 +87,30 @@ const POOL = /* glsl */ `
     return mix(1., .55 + under * .9, uLampsOn.y * storey);
   }`;
 
+/**
+ * Daylight on everything else indoors, by day, on the floor being looked at: what faces the sunny wall is lit warm, what
+ * faces the shaded one cool, the more the nearer it is to it, and what faces up a little from both. A share of its own
+ * colour, as the light from the windows comes back off the floor and walls. No light and no texture.
+ */
+const FILL = /* glsl */ `
+  vec3 windowFill(vec3 w){
+    if (uLampsOn.z < .01) return vec3(0.);
+    float h = w.y - uLampsOn.x;
+    float storey = smoothstep(-.6, -.1, h) * (1. - smoothstep(6.5, 7.5, h));
+    if (storey <= 0.) return vec3(0.);
+    #ifdef FLAT_SHADED
+      vec3 wn = normalize(cross(dFdx(w), dFdy(w)));
+    #else
+      vec3 wn = normalize((vec4(vNormal, 0.) * viewMatrix).xyz);
+    #endif
+    float from = max(uLamps.y + 4. * uLamps.w - w.z, 0.);
+    float shaded = max(w.z - uLamps.y, 0.);
+    // Light from a side window reaches about twice as far into a hall as the window's head is high.
+    vec3 fill = clamp(wn.z, 0., 1.) * exp(-from * .075) * vec3(.5, .42, .29)
+      + clamp(-wn.z, 0., 1.) * exp(-shaded * .09) * vec3(.22, .26, .32)
+      + clamp(wn.y, 0., 1.) * (exp(-from * .08) * vec3(.1, .09, .07) + exp(-shaded * .1) * vec3(.05, .06, .07));
+    return fill * storey * uLampsOn.z;
+  }`;
 const NOISE = /* glsl */ `
   float tHash(vec3 p){ p = fract(p*.3183099+.1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
   float tNoise(vec3 x){
