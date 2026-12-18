@@ -241,5 +241,6 @@ describe('pausing a machine, as seen in the browser', () => {
       live: { ...s.live!, flow: { machines: { [a!.id]: { state: 'PROCESSING', job: null } } } } as never,
     }));
     machines[a!.id] = { status: 'RUNNING' };
+    const d = newDrive(0);
   });
 });
