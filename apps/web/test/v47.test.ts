@@ -145,6 +145,7 @@ describe('a cylinder made from one kept shape', () => {
       const kept = cylinder(r, h, seg, open);
       const a = fresh.getAttribute('position').array;
       const b = kept.getAttribute('position').array;
+      expect(b.length).toBe(a.length);
     }
   });
 });
