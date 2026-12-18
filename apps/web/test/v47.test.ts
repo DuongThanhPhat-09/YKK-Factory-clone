@@ -188,4 +188,5 @@ describe('pausing a machine, as seen in the browser', () => {
     vi.spyOn(performance, 'now').mockImplementation(() => now);
     orders.length = 0;
   });
+  afterEach(() => void vi.restoreAllMocks());
 });
