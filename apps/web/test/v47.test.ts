@@ -170,4 +170,5 @@ describe('a cylinder made from one kept shape', () => {
 /** Machines on one floor, all at work. */
 function factory(statuses: Record<string, MachineStatus> = {}) {
   const machines: Record<string, { status: MachineStatus }> = {};
+  for (const m of MACHINES) machines[m.id] = { status: statuses[m.id] ?? 'RUNNING' };
 }
