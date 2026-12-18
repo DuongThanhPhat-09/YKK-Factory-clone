@@ -95,5 +95,6 @@ function fakeAudio() {
         p.value = v;
       },
     };
+    return p;
   };
 }
