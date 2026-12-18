@@ -116,6 +116,7 @@ function fakeAudio() {
       positionZ: param(),
       forwardX: param(),
       forwardY: param(),
+      forwardZ: param(),
     },
   };
 }
