@@ -380,4 +380,6 @@ describe('daylight inside', () => {
 });
 
 describe('the finer worker, close by on HIGH', () => {
+  it('is shared by everybody near, and its users are counted', () => {
+  });
 });
