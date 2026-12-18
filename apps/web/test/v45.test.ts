@@ -285,7 +285,6 @@ describe('the finer worker', () => {
       fine.getAttribute('position'),
     );
     expect(figureUsers()).toEqual(users);
-    fine.dispose();
   });
 });
 
