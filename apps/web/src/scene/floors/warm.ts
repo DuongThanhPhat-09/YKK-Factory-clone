@@ -105,6 +105,7 @@ export function* compile(s: Stagehand, meshes: readonly Drawn[], queue = true): 
     while (queue && inFlight(s.gl) >= IN_FLIGHT) yield 'wait';
     const { children } = m;
     m.children = [];
+    const before = s.gl.info?.programs?.length ?? 0;
     aside(s, () => s.gl.compile(m, s.camera, s.scene));
     m.children = children;
     if (s.shadows) forget(s.gl, m);
