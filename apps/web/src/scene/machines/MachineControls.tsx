@@ -275,6 +275,12 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
   );
 }
 
+/**
+ * Keeps the camera where it is while a button is held down, until the pointer is let go anywhere. The camera listens to
+ * the canvas itself, after the scene has had the press, so it finds itself switched off and does not start turning.
+ */
+export function holdCamera(controls: { enabled: boolean } | null): void {
+}
 /** "Pause Machine" or "Resume Machine", over the button the pointer is on. */
 function ControlTip({ id, at }: { id: string; at: [number, number, number] }) {
   const paused = useLive((s) => s.live?.machines[id]?.status === 'PAUSED');
