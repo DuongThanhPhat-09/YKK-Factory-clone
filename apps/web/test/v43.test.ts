@@ -9,7 +9,7 @@ import { bytesOf, compact, kinds } from '../src/scene/materials/compact';
 import { inOneDraw } from '../src/scene/materials/solid';
 import { produces, Supply } from '../src/scene/people/supply';
 import { useLive } from '../src/store/live';
-import { needsShaders, prepare, settingsOf } from '../src/scene/QualityStage';
+import { type EffectsModule, needsShaders, prepare, settingsOf } from '../src/scene/QualityStage';
 import { figureGeometry, figureUsers, lookOf, releaseFigure, takeFigure } from '../src/scene/people/figure';
 
 /** The triangles of a geometry as plain corners, whatever its form, for comparing two forms of the same thing. */
