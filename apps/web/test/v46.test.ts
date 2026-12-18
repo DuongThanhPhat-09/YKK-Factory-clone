@@ -352,4 +352,6 @@ describe('getting the effects of HIGH ready', () => {
 });
 
 describe('daylight inside', () => {
+  const compiled = (m: THREE.Material) => {
+  };
 });
