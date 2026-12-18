@@ -240,6 +240,7 @@ function useShown(key: string, set: FadeSet) {
     };
   }, [key, set]);
 }
+
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const res = useMemo(() => {
