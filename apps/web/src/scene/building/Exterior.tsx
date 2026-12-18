@@ -244,6 +244,7 @@ function useShown(key: string, set: FadeSet) {
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
   const key = `${b.id}/${level}`;
+  const res = useMemo(() => take(key, lod, () => storeyRes(b, level, lod)), [b, level, lod, key]);
   const h = b.floorHeight;
   return (
     <group position={[0, STOREY_BASE + (level - 1) * h, 0]}>
