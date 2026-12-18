@@ -396,3 +396,6 @@ describe('the finer worker, close by on HIGH', () => {
     expect(FINE_M).toBeLessThan(15);
   });
 });
+
+describe('the camera along the walls', () => {
+});
