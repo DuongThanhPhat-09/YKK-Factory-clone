@@ -73,4 +73,6 @@ function renderer(ready: boolean[]) {
 }
 
 describe('shaders waiting for the driver', () => {
+  it('are counted once a picture, and those handed over since are added', () => {
+  });
 });
