@@ -148,6 +148,7 @@ describe('a cylinder made from one kept shape', () => {
       expect(b.length).toBe(a.length);
       for (let i = 0; i < a.length; i++) expect(b[i]).toBeCloseTo(a[i]!, 5);
       expect(kept.getAttribute('uv').count).toBe(fresh.getAttribute('uv').count);
+      expect(kept.index!.count).toBe(fresh.index!.count);
     }
   });
 });
