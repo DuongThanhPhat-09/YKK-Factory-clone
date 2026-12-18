@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useStage } from '../store/stage';
 import { type Quality, useUi } from '../store/ui';
-import { compile, linked, meshesIn, type Stagehand } from './floors/warm';
+import { budgetFor, preparing } from './coordinator';
 import type { Work } from './floors/workshop';
 import { LEVELS, useDegraded } from './quality';
 
