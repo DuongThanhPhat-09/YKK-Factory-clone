@@ -325,6 +325,7 @@ describe('getting the effects of HIGH ready', () => {
     aheadOfQuality.set('test', {
       *prepare(_, q) {
         asked.push(`prepare ${q}`);
+        yield;
       },
     });
   });
