@@ -139,5 +139,6 @@ function fakeAudio() {
     },
     resume: async () => undefined,
     suspend: async () => undefined,
+    close: async () => undefined,
   };
 }
