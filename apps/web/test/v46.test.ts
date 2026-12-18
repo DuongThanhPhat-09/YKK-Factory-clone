@@ -387,5 +387,6 @@ describe('the finer worker, close by on HIGH', () => {
     expect(a.getAttribute('position')).toBe(b.getAttribute('position'));
     takeFigure(a);
     expect(figureUsers()).toEqual([near0, far0, fine0 + 1]);
+    expect(newSkeleton().bones).toHaveLength(17);
   });
 });
