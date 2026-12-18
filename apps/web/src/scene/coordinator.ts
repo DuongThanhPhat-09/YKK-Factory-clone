@@ -49,3 +49,5 @@ export function budgetFor(asker: Asker, m: Moment): number {
 interface Linking {
   isReady?: () => boolean;
 }
+
+const counted = { frame: -1, gl: null as THREE.WebGLRenderer | null, n: 0 };
