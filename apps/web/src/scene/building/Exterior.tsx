@@ -262,6 +262,7 @@ function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show
         {level === b.floors.length && (
           <mesh
             position={[-b.width / 2 + 8.6, h - 2.05, b.depth / 2 + 0.39]}
+            geometry={signPlane}
             material={res.signMat}
             raycast={noRaycast}
           >
