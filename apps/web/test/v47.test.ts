@@ -202,5 +202,6 @@ describe('pausing a machine, as seen in the browser', () => {
   });
 
   it('after quick presses, shows the last one, not the answers to the earlier ones still on their way', () => {
+    const machines = factory();
   });
 });
