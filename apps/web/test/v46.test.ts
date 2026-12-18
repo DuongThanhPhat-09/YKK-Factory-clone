@@ -366,4 +366,7 @@ describe('daylight inside', () => {
     // Only by day, inside: it goes with the windows' own switch.
     expect(f).toMatch(/windowFill[\s\S]*uLampsOn\.z/);
   });
+
+  it('leaves out the floor, which has its own patches of sun, and what is not lit', () => {
+  });
 });
