@@ -253,4 +253,7 @@ describe('getting the effects of HIGH ready', () => {
     expect(target()).toBe('screen');
     expect(gl.render.name).toBe('render');
   });
+
+  it('then draws them a few at a time', () => {
+  });
 });
