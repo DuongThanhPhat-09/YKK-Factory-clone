@@ -271,5 +271,6 @@ describe('getting the effects of HIGH ready', () => {
   });
 
   it('puts together the walls and roofs of every building for the quality to come, once', () => {
+    const compiled: string[] = [];
   });
 });
