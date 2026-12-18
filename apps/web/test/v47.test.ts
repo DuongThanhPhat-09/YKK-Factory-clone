@@ -76,5 +76,6 @@ describe('shaders waiting for the driver', () => {
   it('are counted once a picture, and those handed over since are added', () => {
     const { gl, info, programs } = renderer([true, false, false]);
     expect(inFlight(gl)).toBe(2);
+    programs.push({ isReady: () => false });
   });
 });
