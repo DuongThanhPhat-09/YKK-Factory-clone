@@ -62,6 +62,7 @@ export const arcZ = (z: number, cx: number, cy: number, r: number, a0: number, a
     return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, z];
   });
 
+const cylinders = new Map<string, THREE.CylinderGeometry>();
 /** Collects primitives and merges them into one vertex-coloured geometry per surface. */
 export class Builder {
   private parts = new Map<Surface, THREE.BufferGeometry[]>();
