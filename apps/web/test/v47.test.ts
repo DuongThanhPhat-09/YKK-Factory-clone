@@ -26,3 +26,5 @@ vi.hoisted(() => {
   const anything: object = new Proxy(() => anything, { get: () => anything, set: () => true });
   HTMLCanvasElement.prototype.getContext = (() => anything) as never;
 });
+
+const moment = (m: Partial<Moment> = {}): Moment => ({ phase: 'IDLE', quality: false, frameMs: 16, ...m });
