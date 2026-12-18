@@ -138,6 +138,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
   const map = claddingTexture.clone();
   // The walls repeat it every 8 m along themselves (see storeyFaces).
   map.repeat.set(1, 1);
+  map.needsUpdate = true;
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
