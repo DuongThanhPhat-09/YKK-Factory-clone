@@ -89,6 +89,7 @@ function fakeAudio() {
       },
       set value(v: number) {
         now = v;
+        p.history.push(v);
       },
     };
   };
