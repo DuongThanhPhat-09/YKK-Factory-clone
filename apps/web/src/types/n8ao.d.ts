@@ -9,6 +9,7 @@ declare module 'n8ao' {
       aoRadius: number;
       distanceFalloff: number;
       intensity: number;
+      halfRes: boolean;
     };
   }
 }
