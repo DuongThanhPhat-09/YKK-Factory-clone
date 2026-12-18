@@ -59,5 +59,6 @@ export function inFlight(gl: THREE.WebGLRenderer, frame = gl.info?.render?.frame
   if (frame === undefined || counted.gl !== gl || counted.frame !== frame) {
     let n = 0;
     for (const p of (gl.info?.programs ?? []) as unknown as Linking[]) if (p.isReady && !p.isReady()) n++;
+    Object.assign(counted, { frame: frame ?? -1, gl, n });
   }
 }
