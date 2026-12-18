@@ -301,5 +301,6 @@ describe('getting the effects of HIGH ready', () => {
     settleShells('HIGH');
     for (const _ of prepareShells(s, 'HIGH'));
     expect(compiled.length).toBeGreaterThan(5);
+    compiled.length = 0;
   });
 });
