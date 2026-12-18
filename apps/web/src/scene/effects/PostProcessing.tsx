@@ -206,5 +206,6 @@ export default function Effects() {
   }, [gl, scene, camera]);
 
   useFrame((_, dt) => {
+    const p = pipe.current;
   }, 1);
 }
