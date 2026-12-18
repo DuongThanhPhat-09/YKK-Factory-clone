@@ -281,6 +281,7 @@ describe('changing the quality', () => {
         asked.push('drawn');
         yield;
       },
+      dropSpare: () => asked.push('drop'),
     };
     const work = prepare(
       {
