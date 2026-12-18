@@ -3,3 +3,4 @@ import { MACHINES } from '../src';
 import { SimulationEngine } from '../src/engine/engine';
 
 const control = { running: true, speed: 1 };
+const status = (e: SimulationEngine, id: string) => e.live(control, 0).machines[id]!.status;
