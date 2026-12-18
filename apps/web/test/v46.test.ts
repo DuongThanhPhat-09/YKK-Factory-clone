@@ -277,6 +277,7 @@ describe('getting the effects of HIGH ready', () => {
       toneMapping: THREE.NoToneMapping as THREE.ToneMapping,
       getRenderTarget: () => null,
       setRenderTarget: () => undefined,
+      compile: (m: THREE.Mesh) => void compiled.push([m.material].flat()[0]!.type),
     };
   });
 });
