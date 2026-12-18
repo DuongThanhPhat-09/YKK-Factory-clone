@@ -402,7 +402,12 @@ const WINDOW_LIGHT = /* glsl */ `
     float soft = .03 * bay + from * .06;
     float sun = (1. - smoothstep(bay * .33 - soft, bay * .33 + soft, abs(x)))
       * smoothstep(.8, 2.2, from) * (1. - smoothstep(4.5, 7.5, from));
-    float sky = (1. - smoothstep(uLamps.z * .24, uLamps.z * .42, across))
+    // Four panes to a row and two rows (see Shell): the bars between them leave softer lines of shade in the patch.
+    float pane = bay * .66 / 4.;
+    float bars = smoothstep(.03, .1 + from * .03, min(abs(x), abs(abs(x) - pane)))
+      * smoothstep(.06, .2 + from * .03, abs(from - 3.6));
+    sun *= .45 + .55 * bars;
+    float sky = (1. - smoothstep(bay * .24, bay * .42, abs(fract((w.x - uLamps.x) / bay) - .5) * bay))
       * smoothstep(.4, 1.4, shaded) * (1. - smoothstep(2., 5.5, shaded));
     float spill = exp(-min(from, shaded) * .16);
     return (sun * vec3(.62, .55, .4) + sky * vec3(.32, .37, .45) + spill * vec3(.12, .125, .13)) * storey * uLampsOn.z;
