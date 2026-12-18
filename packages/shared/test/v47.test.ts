@@ -33,5 +33,6 @@ describe('a machine an operator has paused stays paused', () => {
     e.runFor(30);
     const looms = MACHINES.filter((m) => m.stageId === 'wvg-weave').map((m) => m.id);
     e.pauseMachine(looms[0]!);
+    e.applyScenario('weaving-failure', 'Weaving failure', { durationMin: 30, count: 3 });
   });
 });
