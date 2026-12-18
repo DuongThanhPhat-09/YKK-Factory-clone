@@ -185,5 +185,6 @@ describe('pausing a machine, as seen in the browser', () => {
   const [a, b] = MACHINES.filter((m) => m.stageId !== 'wh');
   let now = 1000;
   beforeEach(() => {
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
   });
 });
