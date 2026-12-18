@@ -141,6 +141,7 @@ export class Player {
       v.source = this.loop(s.sound, pace);
       v.source.connect(v.gain);
       if (this.wound.delete(s.id)) {
+        v.source.playbackRate.value = pace * SPIN;
       }
       this.aim(v, s, ear);
     }
