@@ -212,5 +212,7 @@ function fakeRenderer() {
     toneMapping: THREE.ACESFilmicToneMapping as THREE.ToneMapping,
     autoClear: false,
     render: (scene: { name: string }) => void did.push(`draw ${scene.name}`),
+    compile: (scene: { name: string }) =>
+      void did.push(`compile ${scene.name} tone ${gl.toneMapping} clear ${gl.autoClear}`),
   };
 }
