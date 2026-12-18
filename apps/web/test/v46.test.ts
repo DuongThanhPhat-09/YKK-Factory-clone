@@ -180,3 +180,6 @@ describe('the sound of a machine that is paused', () => {
     expect(sources.at(-1)!.playbackRate.history).toEqual([pace]);
   });
 });
+
+describe('which machines run down', () => {
+});
