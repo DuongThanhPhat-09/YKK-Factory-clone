@@ -173,8 +173,8 @@ export function MachineControls({ floorId, machines }: { floorId: string; machin
       const id = items[i]!.def.id;
       const paused = pausedNow(id);
       const status = statusOf(id);
-      // The head is latched in while paused. It moves the way a button does: quickly, but not in one jump.
-      const want = paused ? 1 : 0;
+      // It moves the way a button does: quickly, but not in one jump, and only along its own axis.
+      const pressing = s.held === i || s.clock < s.stroke[i]!;
       let p = s.press[i]!;
       if (p !== want || !s.shown[i]) {
         p = Math.abs(want - p) < 0.01 ? want : p + (want - p) * Math.min(1, dt * PRESS_RATE);
