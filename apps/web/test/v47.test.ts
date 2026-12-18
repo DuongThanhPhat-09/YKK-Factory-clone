@@ -65,5 +65,6 @@ function renderer(ready: boolean[]) {
     info,
     shadowMap: { enabled: true },
     getRenderTarget: () => null,
+    setRenderTarget: () => undefined,
   };
 }
