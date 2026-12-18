@@ -132,6 +132,7 @@ function fakeAudio() {
       return Object.assign(s, {
         start: () => undefined,
         stop: (at: number) => {
+          stops.push(at);
         },
       });
     },
