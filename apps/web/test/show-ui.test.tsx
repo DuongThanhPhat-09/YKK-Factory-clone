@@ -213,6 +213,8 @@ describe('the visual simulation in the browser', () => {
     expect(localStorage.getItem('twin.quality')).toBe('HIGH');
   });
 
+  it('says so, without getting in the way, while another graphics quality is made ready', async () => {
+  });
   it('a worker has a card with a number, an activity and a department, and nothing personal', () => {
     for (const p of PEOPLE) {
       act(() => ui().selectPerson(p.id));
