@@ -277,6 +277,8 @@ describe('changing the quality', () => {
         asked.push('passes');
         yield;
       },
+      *drawEffects() {
+      },
     };
     const work = prepare(
       {
