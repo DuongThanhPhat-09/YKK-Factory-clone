@@ -59,5 +59,6 @@ describe('the stop button', () => {
     const controls = { enabled: true };
     holdCamera(controls);
     expect(controls.enabled).toBe(false);
+    window.dispatchEvent(new Event('pointermove'));
   });
 });
