@@ -47,7 +47,7 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
     say(`${id} is stopped already`);
     return false;
   }
-  asked.set(id, { pause, at: performance.now() });
+  asked.set(id, { pause, at: performance.now(), run: snapshots.n });
   if (useLive.getState().source === 'browser') order({ action: 'machine', machineId: id, pause });
   else
     api(`/machines/${id}/actions`, { method: 'POST', body: { action: pause ? 'pause' : 'resume' } }).catch(
