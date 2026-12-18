@@ -119,5 +119,6 @@ function fakeAudio() {
       forwardZ: param(),
     },
     createGain: () => node(),
+    createPanner: () => node({ panningModel: '', rolloffFactor: 1 }),
   };
 }
