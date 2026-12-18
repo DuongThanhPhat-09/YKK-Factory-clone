@@ -211,5 +211,6 @@ export default function Effects() {
     if (!p) return gl.render(scene, camera);
     gl.getSize(size);
     const ratio = gl.getPixelRatio();
+    const a = applied.current;
   }, 1);
 }
