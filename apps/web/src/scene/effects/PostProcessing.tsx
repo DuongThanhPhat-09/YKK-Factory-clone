@@ -1,4 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber';
+import { N8AOPostPass } from 'n8ao';
 
 /**
  * The ambient occlusion pass keeps an atlas of depth images in a helper of its own, which its library does not give
