@@ -72,6 +72,7 @@ export function* prepare(
   effects?.then(
     (m) => {
       mod = m;
+      ready = true;
     },
     () => (ready = true),
   );
