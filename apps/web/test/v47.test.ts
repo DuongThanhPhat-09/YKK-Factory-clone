@@ -106,5 +106,6 @@ describe('shaders waiting for the driver', () => {
     info.render.frame++;
     expect(work.next().value).toBeUndefined();
     expect(inFlight(gl)).toBe(1);
+    expect(work.next().done).toBe(true);
   });
 });
