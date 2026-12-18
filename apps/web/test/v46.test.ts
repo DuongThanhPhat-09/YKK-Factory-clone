@@ -66,5 +66,6 @@ describe('the stop button', () => {
     // Once: a later release does nothing more, and a cancelled press lets go too.
     holdCamera(controls);
     window.dispatchEvent(new Event('pointercancel'));
+    expect(controls.enabled).toBe(true);
   });
 });
