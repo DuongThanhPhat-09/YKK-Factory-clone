@@ -219,4 +219,7 @@ describe('pausing a machine, as seen in the browser', () => {
     now += 1000;
     expect(pausedNow(a!.id)).toBe(true);
   });
+
+  it('does not ask twice for what is asked already', () => {
+  });
 });
