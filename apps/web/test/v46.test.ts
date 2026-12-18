@@ -15,3 +15,4 @@ import {
   WALL_DEPTH,
   type Arm,
 } from '../src/scene/camera/collision';
+import { floorY } from '../src/scene/camera/views';
