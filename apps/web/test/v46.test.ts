@@ -143,3 +143,6 @@ function fakeAudio() {
   };
   return { ctx: ctx as unknown as AudioContext, stops, sources };
 }
+
+describe('the sound of a machine that is paused', () => {
+});
