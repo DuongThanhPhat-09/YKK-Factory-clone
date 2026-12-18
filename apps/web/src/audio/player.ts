@@ -162,7 +162,7 @@ export class Player {
   private release(v: Voice, seconds = FADE / 2): void {
     const { source } = v;
     v.id = null;
-    this.glide(v.gain.gain, 0, FADE / 2);
+    this.glide(v.gain.gain, 0, seconds);
     if (!source) return;
     source.onended = () => {
       source.disconnect();
