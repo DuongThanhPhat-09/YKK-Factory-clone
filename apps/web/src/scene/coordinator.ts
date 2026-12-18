@@ -57,5 +57,6 @@ const counted = { frame: -1, gl: null as THREE.WebGLRenderer | null, n: 0 };
  */
 export function inFlight(gl: THREE.WebGLRenderer, frame = gl.info?.render?.frame): number {
   if (frame === undefined || counted.gl !== gl || counted.frame !== frame) {
+    let n = 0;
   }
 }
