@@ -175,6 +175,7 @@ export class Player {
   private runDown(v: Voice): void {
     if (v.id) this.wound.add(v.id);
     if (v.source) this.glide(v.source.playbackRate, v.source.playbackRate.value * SPIN, RUN_DOWN);
+    this.release(v, RUN_DOWN);
   }
 
   private listen(ear: Ear, look: Ear): void {
