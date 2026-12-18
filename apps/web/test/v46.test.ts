@@ -332,6 +332,8 @@ describe('getting the effects of HIGH ready', () => {
     const shells = aheadOfQuality.get('shells')!;
     aheadOfQuality.delete('shells');
     try {
+      const gl = {
+      };
     } finally {
     }
   });
