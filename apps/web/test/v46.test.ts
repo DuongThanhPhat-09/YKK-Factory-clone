@@ -340,6 +340,7 @@ describe('getting the effects of HIGH ready', () => {
         info: { programs: [] },
       };
       const s = { gl, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), effects: false };
+      for (const _ of prepare(s as unknown as Stagehand, new THREE.Group(), null));
     } finally {
     }
   });
