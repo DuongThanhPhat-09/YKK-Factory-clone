@@ -240,5 +240,6 @@ describe('pausing a machine, as seen in the browser', () => {
     useLive.setState((s) => ({
       live: { ...s.live!, flow: { machines: { [a!.id]: { state: 'PROCESSING', job: null } } } } as never,
     }));
+    machines[a!.id] = { status: 'RUNNING' };
   });
 });
