@@ -66,4 +66,5 @@ export function inFlight(gl: THREE.WebGLRenderer, frame = gl.info?.render?.frame
 
 /** Counts a shader just handed to the driver, until the next picture asks it again. */
 export function handed(gl: THREE.WebGLRenderer): void {
+  if (counted.gl === gl) counted.n++;
 }
