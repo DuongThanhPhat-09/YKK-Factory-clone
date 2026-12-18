@@ -373,5 +373,6 @@ describe('daylight inside', () => {
     expect(floor).toContain('vec3 windowLight(vec3 w)');
     // The patches show the bars of the windows, and slant with the sun.
     expect(floor).toMatch(/float bars = /);
+    expect(floor).toContain('sun *= .45 + .55 * bars');
   });
 });
