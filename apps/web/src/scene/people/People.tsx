@@ -207,7 +207,8 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
     all[i] = mine;
     return () => {
       people.delete(def.id);
-      delete all[i];
+      // A floor built again (at another quality) has its people there before the old ones are gone.
+      if (all[i] === mine) delete all[i];
     };
   }, [i, def]);
   const last = useRef({ t: -1, step: null as PersonStep | null, far: true, asleep: false });
