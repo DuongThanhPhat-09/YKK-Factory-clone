@@ -345,6 +345,7 @@ describe('getting the effects of HIGH ready', () => {
       for (const _ of prepare(s as unknown as Stagehand, new THREE.Group(), null, 'HIGH'));
       expect(asked).toEqual(['prepare HIGH']);
     } finally {
+      aheadOfQuality.delete('test');
     }
   });
 });
