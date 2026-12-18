@@ -39,5 +39,6 @@ describe('the stop button', () => {
   it('goes in under the finger, stays a little in while the machine is paused, and is let out again', () => {
     expect(headDepth(false, false)).toBe(0);
     expect(headDepth(true, false)).toBe(LATCH);
+    expect(headDepth(false, true)).toBe(1);
   });
 });
