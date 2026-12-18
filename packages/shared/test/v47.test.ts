@@ -43,5 +43,6 @@ describe('a machine an operator has paused stays paused', () => {
   });
 
   it('for as long as the factory runs, at any speed, and with no change of its job', () => {
+    const e = SimulationEngine.create(undefined, true);
   });
 });
