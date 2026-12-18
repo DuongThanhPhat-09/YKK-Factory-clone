@@ -162,6 +162,7 @@ function storeyRes(b: BuildingDef, level: number, lod: Lod) {
 }
 
 function roofRes(b: BuildingDef, lod: Lod) {
+  const parts = withLod(lod, () => roofParts(b));
 }
 function Storey({ b, level, show, ghost }: { b: BuildingDef; level: number; show: boolean; ghost: number }) {
   const lod = useLod();
