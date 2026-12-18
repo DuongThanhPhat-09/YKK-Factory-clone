@@ -147,7 +147,7 @@ function Preparing() {
   const text = floor ? `Preparing ${floor.label}…` : graphics ? 'Preparing graphics…' : null;
   return (
     <AnimatePresence>
-      {floor && (
+      {text && (
         <motion.div
           role="status"
           className="glass rounded-lg px-3 py-1.5 text-xs text-ink-2"
