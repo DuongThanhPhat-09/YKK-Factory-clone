@@ -392,6 +392,7 @@ const WINDOW_LIGHT = /* glsl */ `
     if (uLampsOn.z < .01) return vec3(0.);
     float storey = 1. - smoothstep(.3, 1., abs(w.y - uLampsOn.x));
     if (storey <= 0.) return vec3(0.);
+    float bay = uLamps.z;
     float sunny = uLamps.y + 4. * uLamps.w;
     float from = sunny - w.z;
     float shaded = w.z - uLamps.y;
