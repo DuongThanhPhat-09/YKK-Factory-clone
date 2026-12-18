@@ -204,4 +204,7 @@ export default function Effects() {
       });
     };
   }, [gl, scene, camera]);
+
+  useFrame((_, dt) => {
+  }, 1);
 }
