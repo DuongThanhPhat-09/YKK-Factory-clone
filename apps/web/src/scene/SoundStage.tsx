@@ -153,6 +153,7 @@ export function SoundStage() {
     camera.getWorldDirection(look);
     player.current.update({
       sources: soundsNow(driven.current),
+      stopped: pausedHere(),
       ear: camera.position,
       look,
       inside: useStage.getState().shown ? 1 : 0,
