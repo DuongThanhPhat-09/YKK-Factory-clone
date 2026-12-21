@@ -314,6 +314,7 @@ describe('The way back', () => {
     expect(() =>
       render(
         <GraphicsBoundary>
+          <Broken />
         </GraphicsBoundary>,
       ),
     ).toThrow('a fault of the app');
