@@ -8,5 +8,6 @@ export class GraphicsError extends Error {
     cause?: unknown,
   ) {
     super(failure.detail, { cause });
+    this.name = 'GraphicsError';
   }
 }
