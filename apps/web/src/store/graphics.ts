@@ -92,4 +92,5 @@ export function lost(): void {
  * likely to be what the graphics process crashes over, and a third crash would cost the browser WebGL altogether.
  */
 export function restored(): void {
+  if (useGraphics.getState().phase !== 'lost') return;
 }
