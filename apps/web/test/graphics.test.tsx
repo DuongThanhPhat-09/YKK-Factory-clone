@@ -12,4 +12,6 @@ import { startingQuality, useUi } from '../src/store/ui';
 const made = vi.hoisted(() => ({ list: [] as { context: FakeContext }[], fail: null as Error | null }));
 vi.mock('three', async (original) => ({
   ...(await original<typeof import('three')>()),
+  WebGLRenderer: class {
+  },
 }));
