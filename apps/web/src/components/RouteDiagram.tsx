@@ -8,6 +8,7 @@ import {
   type ProductRouteDto,
   STATUS_COLORS,
 } from '@twin/shared';
+import type { CSSProperties } from 'react';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { num, STATUS } from './ui';
