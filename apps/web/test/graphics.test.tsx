@@ -13,5 +13,6 @@ const made = vi.hoisted(() => ({ list: [] as { context: FakeContext }[], fail: n
 vi.mock('three', async (original) => ({
   ...(await original<typeof import('three')>()),
   WebGLRenderer: class {
+    debug = {};
   },
 }));
