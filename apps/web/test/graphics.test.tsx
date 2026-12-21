@@ -210,5 +210,6 @@ describe('Losing the picture', () => {
     const gl = tryIt() as THREE.WebGLRenderer;
     const c = given[0]!;
     c.lose();
+    vi.advanceTimersByTime(G.RESTORE_MS);
   });
 });
