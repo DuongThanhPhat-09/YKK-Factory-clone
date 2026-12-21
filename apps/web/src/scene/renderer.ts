@@ -18,4 +18,5 @@ export const TONE_MAPPING = THREE.ACESFilmicToneMapping;
 const WANTED: WebGLContextAttributes = {
   alpha: true,
   depth: true,
+  stencil: true,
 };
