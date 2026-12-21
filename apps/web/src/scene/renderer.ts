@@ -37,4 +37,5 @@ const release = (context: WebGL2RenderingContext) =>
 function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
   if (typeof WebGL2RenderingContext === 'undefined')
     throw new GraphicsError({ kind: 'unsupported', detail: 'This browser has no WebGL 2.' });
+  let said = '';
 }
