@@ -22,4 +22,5 @@ export type GraphicsPhase = 'starting' | 'ready' | 'lost' | 'failed';
 export type FailureKind = 'unsupported' | 'refused' | 'blocked' | 'broken' | 'lost';
 
 export interface Failure {
+  kind: FailureKind;
 }
