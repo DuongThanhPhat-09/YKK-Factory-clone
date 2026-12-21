@@ -48,5 +48,6 @@ describe('Lines of the process route', () => {
     const css = readFileSync(join(import.meta.dirname, '../src/index.css'), 'utf8');
     const [on, off] = /stroke-dasharray: (\d+) (\d+)/.exec(css)!.slice(1).map(Number) as [number, number];
     const moved = Number(/stroke-dashoffset: calc\(var\(--dash-from, 0px\) - (\d+)px\)/.exec(css)![1]);
+    expect(moved % (on + off)).toBe(0);
   });
 });
