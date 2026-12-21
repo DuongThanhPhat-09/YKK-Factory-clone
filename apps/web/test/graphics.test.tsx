@@ -67,6 +67,7 @@ function canvas(): HTMLCanvasElement {
 const state = () => G.useGraphics.getState();
 const tryIt = () => {
   try {
+    return createRenderer({ canvas: canvas() });
   } catch (e) {
   }
 };
