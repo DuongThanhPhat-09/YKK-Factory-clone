@@ -72,8 +72,7 @@ export default function Scene({ active }: { active: boolean }) {
   const quality = useUi((s) => s.drawnQuality);
   const walked = useLive((s) => s.live?.flow.people !== undefined);
   const post = quality === 'HIGH';
-  const [generation, setGeneration] = useState(0);
-  const restart = useCallback(() => setGeneration((n) => n + 1), []);
+  const phase = useGraphics((s) => s.phase);
   return (
     <>
       <Canvas
