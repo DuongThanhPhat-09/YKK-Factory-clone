@@ -115,4 +115,5 @@ export function retry(): void {
 export function resetGraphics(): void {
   clearTimeout(timer);
   restartedAt = -Infinity;
+  useGraphics.setState({ phase: 'starting', canvas: 0, failure: null, failures: 0 });
 }
