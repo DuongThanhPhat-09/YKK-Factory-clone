@@ -143,5 +143,6 @@ describe('Getting a renderer', () => {
     expect(given).toHaveLength(1);
     expect(alive()).toBe(0);
     expect(state().failure).toEqual({ kind: 'broken', detail: 'no such precision' });
+    expect(e.cause).toBe(made.fail);
   });
 });
