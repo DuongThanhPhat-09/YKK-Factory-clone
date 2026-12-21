@@ -79,4 +79,5 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   given = [];
   asked = [];
+  refusals = 0;
 });
