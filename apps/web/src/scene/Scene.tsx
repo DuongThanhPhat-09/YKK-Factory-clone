@@ -59,6 +59,8 @@ const PROOF = 3;
 /** Says when the first pictures have been drawn. What asks more of the graphics card waits for that. */
 function FirstPictures() {
   const n = useRef(0);
+  useFrame(({ gl }) => {
+  });
   return null;
 }
 
