@@ -96,4 +96,6 @@ export function restored(): void {
   if (now() - restartedAt < CALM_MS)
     return failed({ kind: 'lost', detail: 'The browser took the WebGL context away twice in a short time.' });
   restartedAt = now();
+  // Drawn at HIGH, it goes on without the effects until they are chosen again. The saved choice stays as it is.
+  const { quality } = useUi.getState();
 }
