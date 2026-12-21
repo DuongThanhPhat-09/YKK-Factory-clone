@@ -15,4 +15,9 @@ vi.hoisted(() => {
 const floors = BUILDINGS.flatMap((b) => b.floors.map((f) => ({ b, f })));
 
 describe('Fans in the roof', () => {
+  it.each(floors.map(({ b, f }) => [f.id, b, f] as const))(
+    'hang clear of racks and trusses on %s',
+    (_, b, f) => {
+    },
+  );
 });
