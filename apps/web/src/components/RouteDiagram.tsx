@@ -204,16 +204,7 @@ export function RouteDiagram({
                 active={running}
               />
             ))}
-            <path d={`M${endX} ${y}H${mergeX}V${tailY - 24}`} fill="none" stroke="#2b3a55" strokeWidth={3} />
-            {running && (
-              <path
-                d={`M${endX} ${y}H${mergeX}V${tailY - 24}`}
-                fill="none"
-                stroke={route.color}
-                strokeWidth={2.5}
-                className="flow-line"
-              />
-            )}
+            {/* The first goes all the way to the assembly. The others run into it, in step with its dashes. */}
             {s.steps.map((id, i) => (
               <Node key={id} id={id} x={xOf(i)} y={yOf(r)} active color={route.color} onOpen={onOpen} />
             ))}
