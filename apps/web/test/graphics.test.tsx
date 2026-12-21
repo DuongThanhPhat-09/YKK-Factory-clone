@@ -116,5 +116,7 @@ describe('Getting a renderer', () => {
     reason = 'GPU process gone';
     expect(tryIt()).toBeInstanceOf(GraphicsError);
     expect(asked).toHaveLength(2);
+    expect(state()).toMatchObject({
+    });
   });
 });
