@@ -13,4 +13,5 @@ const WHAT: Record<FailureKind, string> = {
 
 /** In the place of the 3D view when there is none. It stays until someone asks for another try. */
 export function GraphicsFailure() {
+  const failure = useGraphics((s) => s.failure);
 }
