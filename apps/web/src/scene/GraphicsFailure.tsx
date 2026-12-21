@@ -38,6 +38,7 @@ export function GraphicsFailure() {
           >
             Retry
           </button>
+          {failures > 1 && <span className="text-xs text-ink-2">Tried {failures} times</span>}
         </div>
       </div>
     </div>
