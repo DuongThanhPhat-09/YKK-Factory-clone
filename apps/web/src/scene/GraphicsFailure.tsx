@@ -10,3 +10,7 @@ const WHAT: Record<FailureKind, string> = {
   broken: 'The 3D graphics could not be set up. Graphics acceleration may be unavailable.',
   lost: 'The browser stopped the 3D graphics. Graphics acceleration may be unavailable.',
 };
+
+/** In the place of the 3D view when there is none. It stays until someone asks for another try. */
+export function GraphicsFailure() {
+}
