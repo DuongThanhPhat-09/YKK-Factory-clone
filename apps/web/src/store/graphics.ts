@@ -47,3 +47,5 @@ export const useGraphics = create<Graphics>(() => ({
   failure: null,
   failures: 0,
 }));
+
+const now = () => performance.now();
