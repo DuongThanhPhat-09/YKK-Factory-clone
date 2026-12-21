@@ -15,5 +15,7 @@ vi.mock('three', async (original) => ({
   WebGLRenderer: class {
     debug = {};
     context: FakeContext;
+    constructor(p: { context: FakeContext }) {
+    }
   },
 }));
