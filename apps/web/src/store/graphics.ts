@@ -64,3 +64,7 @@ export function drawn(): void {
   if (useGraphics.getState().phase === 'starting')
     useGraphics.setState({ phase: 'ready', failure: null, failures: 0 });
 }
+
+/** There is no picture, and there will be none until someone asks for it. */
+export function failed(failure: Failure): void {
+}
