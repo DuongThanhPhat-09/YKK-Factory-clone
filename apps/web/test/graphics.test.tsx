@@ -23,3 +23,6 @@ vi.mock('three', async (original) => ({
     forceContextLoss = () => this.context.lose();
   },
 }));
+
+class FakeContext {
+}
