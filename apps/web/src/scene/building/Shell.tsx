@@ -169,6 +169,7 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
  * racks of a store reach higher than the blades, so none hangs where they would sweep through its zone.
  */
 export function ceilingFans(w: number, floorId: string): number[] {
+  const bays = Math.max(3, Math.round(w / 8));
 }
 /** Roof structure and lights, seen when the camera is down among the machines. */
 function overheadParts(
