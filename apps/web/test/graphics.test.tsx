@@ -156,5 +156,6 @@ describe('Losing the picture', () => {
 
   it('starts afresh on another canvas once the browser has brought it back', () => {
     const c = shown();
+    c.lose();
   });
 });
