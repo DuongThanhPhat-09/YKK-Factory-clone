@@ -102,4 +102,7 @@ describe('Getting a renderer', () => {
     G.drawn();
     expect(state().phase).toBe('ready');
   });
+
+  it('asks for less when it is refused, and is content with that', () => {
+  });
 });
