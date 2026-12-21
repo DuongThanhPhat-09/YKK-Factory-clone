@@ -31,4 +31,5 @@ interface Graphics {
   phase: GraphicsPhase;
   /** Number of the canvas. Another one is another canvas. */
   canvas: number;
+  failure: Failure | null;
 }
