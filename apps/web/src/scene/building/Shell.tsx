@@ -164,6 +164,12 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
   return b.build();
 }
 
+/**
+ * Where across a floor (x from its middle) the large fans hang: halfway between two trusses, and over the workshop. The
+ * racks of a store reach higher than the blades, so none hangs where they would sweep through its zone.
+ */
+export function ceilingFans(w: number, floorId: string): number[] {
+}
 /** Roof structure and lights, seen when the camera is down among the machines. */
 function overheadParts(
   w: number,
