@@ -268,5 +268,6 @@ describe('The way back', () => {
     const text = host.textContent!;
     for (const part of ['acceleration may be unavailable', 'open it again', 'edge://gpu', 'another browser'])
       expect(text).toContain(part);
+    expect(host.querySelector('details')!.textContent).toContain('GL_RENDERER = Disabled');
   });
 });
