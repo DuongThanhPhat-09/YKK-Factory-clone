@@ -85,3 +85,11 @@ export function lost(): void {
   };
   timer = setTimeout(giveUp, RESTORE_MS);
 }
+
+/**
+ * The browser has brought the picture back. Three.js uploads models again by itself, but not images it had drawn, such
+ * as reflections, so the scene starts afresh. That happens by itself once: a picture that is taken away again soon is
+ * likely to be what the graphics process crashes over, and a third crash would cost the browser WebGL altogether.
+ */
+export function restored(): void {
+}
