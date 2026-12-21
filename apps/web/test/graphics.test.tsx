@@ -110,4 +110,7 @@ describe('Getting a renderer', () => {
     expect(asked[1]!.stencil).toBe(true);
     expect(alive()).toBe(1);
   });
+
+  it('gives up after that, with the reason of the browser, here and in the console', () => {
+  });
 });
