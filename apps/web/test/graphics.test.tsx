@@ -288,4 +288,7 @@ describe('The way back', () => {
     });
     expect(state()).toMatchObject({ phase: 'starting', canvas: 1 });
   });
+
+  it('counts the tries, until one works', () => {
+  });
 });
