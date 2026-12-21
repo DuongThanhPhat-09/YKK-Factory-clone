@@ -118,7 +118,15 @@ function Node({
   );
 }
 
-function FlowPath({ d, color, active }: { d: string; color: string; active: boolean }) {
+/** `phase` is how far along its dashes a line begins, for one that runs into another. */
+function FlowPath({
+  d,
+  color,
+  active,
+  arrow = true,
+  phase = 0,
+}: {
+}) {
   return (
     <>
       <path d={d} fill="none" stroke="#2b3a55" strokeWidth={3} />
