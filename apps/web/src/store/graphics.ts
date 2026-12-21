@@ -68,4 +68,5 @@ export function drawn(): void {
 /** There is no picture, and there will be none until someone asks for it. */
 export function failed(failure: Failure): void {
   clearTimeout(timer);
+  if (useGraphics.getState().phase === 'failed') return;
 }
