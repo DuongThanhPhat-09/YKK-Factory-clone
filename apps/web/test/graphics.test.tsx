@@ -233,5 +233,6 @@ describe('Losing the picture', () => {
     c.back();
     expect(useUi.getState()).toMatchObject({ quality: 'MEDIUM', drawnQuality: 'MEDIUM' });
     expect(localStorage.getItem('twin.quality')).toBe('HIGH');
+    localStorage.clear();
   });
 });
