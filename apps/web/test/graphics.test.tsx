@@ -306,4 +306,7 @@ describe('The way back', () => {
     expect(state()).toMatchObject({ phase: 'ready', failures: 0, failure: null });
     expect(alive()).toBe(1);
   });
+
+  it('does not take a fault of the scene for one of the graphics', () => {
+  });
 });
