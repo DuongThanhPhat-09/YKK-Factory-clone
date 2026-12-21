@@ -172,6 +172,11 @@ export function ceilingFans(w: number, floorId: string): number[] {
   const bays = Math.max(3, Math.round(w / 8));
   const step = (w - 0.8) / bays;
   const stores = DEPARTMENTS.filter((x) => x.floorId === floorId && x.id.startsWith('WH'));
+  const free = range(bays)
+    .map((i) => -w / 2 + 0.4 + (i + 0.5) * step)
+    .filter((x) =>
+      stores.every(({ zone }) => x + CEILING_FAN + 0.5 < zone.x0 || x - CEILING_FAN - 0.5 > zone.x1),
+    );
 }
 /** Roof structure and lights, seen when the camera is down among the machines. */
 function overheadParts(
