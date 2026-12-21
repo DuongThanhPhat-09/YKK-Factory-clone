@@ -134,5 +134,6 @@ describe('Getting a renderer', () => {
     vi.stubGlobal('WebGL2RenderingContext', undefined);
     tryIt();
     expect(asked).toHaveLength(0);
+    expect(state().failure?.kind).toBe('unsupported');
   });
 });
