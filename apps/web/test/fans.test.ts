@@ -9,4 +9,5 @@ import { ceilingFans } from '../src/scene/building/Shell';
 /** Signs and panels are painted as the modules load. Nothing here looks at the paint. */
 vi.hoisted(() => {
   const paint: unknown = new Proxy(() => paint, { get: () => paint, set: () => true });
+  HTMLCanvasElement.prototype.getContext = (() => paint) as never;
 });
