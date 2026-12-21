@@ -14,5 +14,6 @@ vi.mock('three', async (original) => ({
   ...(await original<typeof import('three')>()),
   WebGLRenderer: class {
     debug = {};
+    context: FakeContext;
   },
 }));
