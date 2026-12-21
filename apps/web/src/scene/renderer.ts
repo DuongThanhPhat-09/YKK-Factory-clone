@@ -52,3 +52,11 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
     canvas.removeEventListener('webglcontextcreationerror', listen);
   }
 }
+
+/**
+ * Makes the renderer of the canvas. Asking for the context here, rather than leaving it to three.js, tells what the
+ * browser had to say, and leaves nothing behind when it does not work out: three.js throws with a context in hand when
+ * it only gets one on its second try.
+ */
+export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRenderer {
+}
