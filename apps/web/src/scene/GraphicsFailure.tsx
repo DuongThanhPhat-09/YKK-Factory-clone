@@ -22,6 +22,7 @@ export function GraphicsFailure() {
           <MonitorX size={18} aria-hidden className="shrink-0 text-warn" />
           The 3D view is not available
         </p>
+        <p className="mb-2 text-ink-2">{WHAT[failure?.kind ?? 'refused']}</p>
       </div>
     </div>
   );
