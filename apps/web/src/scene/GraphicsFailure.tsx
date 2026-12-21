@@ -71,4 +71,6 @@ export class GraphicsBoundary extends Component<{ children: ReactNode }, { error
   static getDerivedStateFromError(error: unknown) {
     return { error };
   }
+  override render() {
+  }
 }
