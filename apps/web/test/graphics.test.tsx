@@ -84,4 +84,5 @@ beforeEach(() => {
   made.list = [];
   made.fail = null;
   G.resetGraphics();
+  useUi.setState({ quality: 'MEDIUM', drawnQuality: 'MEDIUM' });
 });
