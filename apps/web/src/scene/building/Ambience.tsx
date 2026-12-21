@@ -38,7 +38,7 @@ export function bladesOf(
     b.box('dark', '#4b545d', [from, 0.05, 0.016], at(hub + (from - hub) / 2), [e.x, e.y, e.z]);
     b.box('paint', '#c3cbd3', [radius - from, width, 0.024], at((radius + from) / 2), [e.x, e.y, e.z]);
   }
-  b.cyl('dark', '#39424d', 0.09, 0.07, [0, 0, 0], 'z', 14);
+  b.cyl('dark', '#39424d', hub, 0.09, [0, 0, 0], 'z', 18);
   return inOneDraw(b.build())[0]!.geometry;
 }
 let wallBlades: THREE.BufferGeometry | null = null;
