@@ -60,6 +60,8 @@ const PROOF = 3;
 function FirstPictures() {
   const n = useRef(0);
   useFrame(({ gl }) => {
+    // Counted before each is drawn.
+    if (n.current <= PROOF && !gl.getContext().isContextLost() && ++n.current > PROOF) drawn();
   });
   return null;
 }
