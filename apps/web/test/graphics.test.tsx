@@ -290,5 +290,6 @@ describe('The way back', () => {
   });
 
   it('counts the tries, until one works', () => {
+    render(<GraphicsFailure />);
   });
 });
