@@ -129,4 +129,7 @@ describe('Getting a renderer', () => {
     tryIt();
     expect(state().failure?.kind).toBe('blocked');
   });
+
+  it('asks for nothing where there is no WebGL 2', () => {
+  });
 });
