@@ -26,3 +26,6 @@ const WANTED: WebGLContextAttributes = {
 };
 /** What every WebGL 2 has. The outline still works, edges are not rounded, and the card is the browser's choice. */
 const MODEST: WebGLContextAttributes = { ...WANTED, antialias: false, powerPreference: 'default' };
+
+/** The canvas that is shown. What happens to others, which have been left, does not matter any more. */
+let current: EventTarget | null = null;
