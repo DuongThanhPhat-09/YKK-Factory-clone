@@ -78,5 +78,9 @@ export function lost(): void {
   if (phase === 'failed' || phase === 'lost') return;
   useGraphics.setState({ phase: 'lost' });
   const giveUp = () => {
+    // Nothing is brought back while the page is not looked at.
+    if (document.hidden) timer = setTimeout(giveUp, RESTORE_MS);
+    else
+      failed({ kind: 'lost', detail: 'The browser took the WebGL context away and did not bring it back.' });
   };
 }
