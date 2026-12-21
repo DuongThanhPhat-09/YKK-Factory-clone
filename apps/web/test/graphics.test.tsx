@@ -37,4 +37,5 @@ class FakeContext {
     this.gone = false;
     this.canvas.dispatchEvent(new Event('webglcontextrestored'));
   };
+  getExtension = () => ({ loseContext: this.lose });
 }
