@@ -170,5 +170,6 @@ describe('Losing the picture', () => {
   });
 
   it('says so when it is not brought back, and does not try by itself', () => {
+    shown().lose();
   });
 });
