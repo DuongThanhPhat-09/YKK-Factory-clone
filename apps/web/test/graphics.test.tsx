@@ -277,5 +277,6 @@ describe('The way back', () => {
     render(<GraphicsFailure />);
     expect(host.querySelector('li')!.textContent).toBe('Reload this page.');
     act(() => G.useGraphics.setState({ failure: { kind: 'refused', detail: '' } }));
+    expect(host.textContent).not.toContain('Reload');
   });
 });
