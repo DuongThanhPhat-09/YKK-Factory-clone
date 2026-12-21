@@ -86,4 +86,6 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
 /** Follows what the browser does to the context, for as long as the canvas is the one that is shown. */
 function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebGL2RenderingContext): void {
   current = canvas;
+  canvas.addEventListener('webglcontextlost', () => {
+  });
 }
