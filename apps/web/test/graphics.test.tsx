@@ -222,5 +222,6 @@ describe('Losing the picture', () => {
     const gl = tryIt() as THREE.WebGLRenderer;
     G.drawn();
     gl.forceContextLoss();
+    expect(alive()).toBe(0);
   });
 });
