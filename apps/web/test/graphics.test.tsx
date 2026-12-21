@@ -87,4 +87,5 @@ beforeEach(() => {
   useUi.setState({ quality: 'MEDIUM', drawnQuality: 'MEDIUM' });
 });
 afterEach(() => {
+  vi.useRealTimers();
 });
