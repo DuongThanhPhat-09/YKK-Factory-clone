@@ -146,3 +146,6 @@ describe('Getting a renderer', () => {
     expect(e.cause).toBe(made.fail);
   });
 });
+
+describe('Losing the picture', () => {
+});
