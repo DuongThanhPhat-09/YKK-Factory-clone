@@ -102,4 +102,5 @@ export function restored(): void {
     useUi.setState({ quality: startingQuality(quality) });
     say('3D view restarted at medium quality');
   }
+  start();
 }
