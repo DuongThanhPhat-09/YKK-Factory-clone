@@ -253,5 +253,6 @@ describe('The way back', () => {
   const render = (e: React.ReactNode) => act(() => root.render(e));
   const button = () => host.querySelector('button')!;
   beforeEach(() => {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   });
 });
