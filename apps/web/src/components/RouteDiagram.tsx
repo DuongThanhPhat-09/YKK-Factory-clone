@@ -142,7 +142,8 @@ function FlowPath({
           stroke={color}
           strokeWidth={2.5}
           className="flow-line"
-          markerEnd="url(#arrow)"
+          style={{ '--dash-from': `${phase}px` } as CSSProperties}
+          markerEnd={arrow ? 'url(#arrow)' : undefined}
         />
       )}
     </>
