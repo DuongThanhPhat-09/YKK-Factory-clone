@@ -82,4 +82,5 @@ beforeEach(() => {
   refusals = 0;
   reason = '';
   made.list = [];
+  made.fail = null;
 });
