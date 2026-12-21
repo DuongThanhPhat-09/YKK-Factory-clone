@@ -75,5 +75,6 @@ export class GraphicsBoundary extends Component<{ children: ReactNode }, { error
     const { error } = this.state;
     if (error instanceof GraphicsError) return <GraphicsFailure />;
     if (error) throw error;
+    return this.props.children;
   }
 }
