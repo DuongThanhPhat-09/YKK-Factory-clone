@@ -243,5 +243,6 @@ describe('Starting', () => {
     useUi.setState({ quality: 'HIGH', drawnQuality: 'HIGH' });
     G.failed({ kind: 'refused', detail: '' });
     G.retry();
+    expect(useUi.getState()).toMatchObject({ quality: 'HIGH', drawnQuality: 'MEDIUM' });
   });
 });
