@@ -83,4 +83,5 @@ export function lost(): void {
     else
       failed({ kind: 'lost', detail: 'The browser took the WebGL context away and did not bring it back.' });
   };
+  timer = setTimeout(giveUp, RESTORE_MS);
 }
