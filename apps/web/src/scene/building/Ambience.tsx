@@ -32,13 +32,7 @@ export function bladesOf(
   const from = hub + 0.08;
   for (const k of range(blades)) {
     const a = (k * 2 * Math.PI) / blades;
-    b.box(
-      'metal',
-      '#8e99a6',
-      [radius - 0.06, width, 0.02],
-      [(Math.cos(a) * (radius + 0.06)) / 2, (Math.sin(a) * (radius + 0.06)) / 2, 0],
-      [pitch, 0, a],
-    );
+    const at = (r: number): [number, number, number] => [Math.cos(a) * r, Math.sin(a) * r, 0];
   }
   b.cyl('dark', '#39424d', 0.09, 0.07, [0, 0, 0], 'z', 14);
   return inOneDraw(b.build())[0]!.geometry;
