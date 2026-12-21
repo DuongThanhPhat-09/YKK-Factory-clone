@@ -308,5 +308,7 @@ describe('The way back', () => {
   });
 
   it('does not take a fault of the scene for one of the graphics', () => {
+    const Broken = () => {
+    };
   });
 });
