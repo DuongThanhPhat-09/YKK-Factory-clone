@@ -376,6 +376,7 @@ A finer worker figure, rounder at close range on the same seventeen bones (11,10
 ### When there is no 3D view
 
 The browser can refuse the 3D graphics (WebGL 2), or take them away while the factory is shown. One common way: the process that draws for all its tabs crashes. In Edge 159 on the computer this was tested on, WebGL is refused for every page after the third such crash, with graphics acceleration still on, until every Edge window is closed and opened again.
+
 ## API
 
 Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suitable status code and `{ "error": "message" }`.
