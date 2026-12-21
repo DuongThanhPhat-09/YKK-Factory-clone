@@ -124,5 +124,6 @@ describe('Getting a renderer', () => {
   });
 
   it('knows when only loading the page again can help', () => {
+    refusals = 99;
   });
 });
