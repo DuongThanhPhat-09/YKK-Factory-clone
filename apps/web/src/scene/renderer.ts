@@ -41,6 +41,7 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
   const listen = (e: Event) => (said = (e as WebGLContextEvent).statusMessage || said);
   canvas.addEventListener('webglcontextcreationerror', listen);
   try {
+    const context = canvas.getContext('webgl2', WANTED) ?? canvas.getContext('webgl2', MODEST);
   } finally {
   }
 }
