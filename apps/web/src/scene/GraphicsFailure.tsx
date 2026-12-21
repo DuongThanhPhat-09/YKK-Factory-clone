@@ -7,4 +7,5 @@ const WHAT: Record<FailureKind, string> = {
   unsupported: 'This browser cannot show 3D graphics (WebGL 2).',
   refused: 'The browser did not start the 3D graphics. Graphics acceleration may be unavailable.',
   blocked: 'The browser blocks 3D graphics on this page since they stopped working.',
+  broken: 'The 3D graphics could not be set up. Graphics acceleration may be unavailable.',
 };
