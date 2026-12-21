@@ -23,4 +23,6 @@ export type FailureKind = 'unsupported' | 'refused' | 'blocked' | 'broken' | 'lo
 
 export interface Failure {
   kind: FailureKind;
+  /** What the browser or the renderer said, as it was said. */
+  detail: string;
 }
