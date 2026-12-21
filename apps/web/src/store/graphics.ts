@@ -76,4 +76,5 @@ export function failed(failure: Failure): void {
 export function lost(): void {
   const { phase } = useGraphics.getState();
   if (phase === 'failed' || phase === 'lost') return;
+  useGraphics.setState({ phase: 'lost' });
 }
