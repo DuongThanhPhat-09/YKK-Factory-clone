@@ -318,5 +318,6 @@ describe('The way back', () => {
         </GraphicsBoundary>,
       ),
     ).toThrow('a fault of the app');
+    expect(host.textContent).not.toContain('not available');
   });
 });
