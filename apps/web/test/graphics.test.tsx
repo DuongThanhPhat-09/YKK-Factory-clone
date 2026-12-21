@@ -115,5 +115,6 @@ describe('Getting a renderer', () => {
     refusals = 99;
     reason = 'GPU process gone';
     expect(tryIt()).toBeInstanceOf(GraphicsError);
+    expect(asked).toHaveLength(2);
   });
 });
