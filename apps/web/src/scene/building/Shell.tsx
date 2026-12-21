@@ -177,6 +177,7 @@ export function ceilingFans(w: number, floorId: string): number[] {
     .filter((x) =>
       stores.every(({ zone }) => x + CEILING_FAN + 0.5 < zone.x0 || x - CEILING_FAN - 0.5 > zone.x1),
     );
+  return [0.25, 0.75].map((k) => free[Math.floor(free.length * k)]!);
 }
 /** Roof structure and lights, seen when the camera is down among the machines. */
 function overheadParts(
