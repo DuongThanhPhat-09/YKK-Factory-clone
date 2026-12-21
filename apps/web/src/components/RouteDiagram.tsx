@@ -222,11 +222,6 @@ export function RouteDiagram({
           </g>
         );
       })}
-      <FlowPath
-        d={`M${mergeX} ${tailY - 24}H${xOf(0) + W / 2}V${tailY - 2}`}
-        color={route.color}
-        active={running}
-      />
       <text x={xOf(0) + W + 16} y={tailY - 32} fill="#7486a2" fontSize={11}>
         Assembly
       </text>
