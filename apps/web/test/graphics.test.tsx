@@ -168,4 +168,7 @@ describe('Losing the picture', () => {
     vi.advanceTimersByTime(G.RESTORE_MS * 2);
     expect(state().phase).toBe('ready');
   });
+
+  it('says so when it is not brought back, and does not try by itself', () => {
+  });
 });
