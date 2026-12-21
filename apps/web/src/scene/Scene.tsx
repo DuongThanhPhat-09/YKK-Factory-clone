@@ -20,6 +20,7 @@ import { dissolve } from './floors/dissolve';
 import { Floors } from './floors/Floors';
 import { FlowFocus } from './flow/FlowFocus';
 import { Goods, motions, playback } from './flow/FlowGoods';
+import { GraphicsBoundary, GraphicsFailure, Restoring } from './GraphicsFailure';
 import { LabelLayer } from './Label';
 import { driveOf } from './machines/drive';
 import { People } from './people/People';
