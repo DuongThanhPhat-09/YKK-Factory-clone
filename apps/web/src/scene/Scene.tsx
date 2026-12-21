@@ -73,6 +73,7 @@ export default function Scene({ active }: { active: boolean }) {
   const walked = useLive((s) => s.live?.flow.people !== undefined);
   const post = quality === 'HIGH';
   const phase = useGraphics((s) => s.phase);
+  const canvas = useGraphics((s) => s.canvas);
   return (
     <>
       <Canvas
