@@ -89,4 +89,6 @@ function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebG
   canvas.addEventListener('webglcontextlost', () => {
     if (current === canvas) lost();
   });
+  canvas.addEventListener('webglcontextrestored', () => {
+  });
 }
