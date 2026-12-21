@@ -90,5 +90,7 @@ function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebG
     if (current === canvas) lost();
   });
   canvas.addEventListener('webglcontextrestored', () => {
+    // Brought back for a canvas that has been left in the meantime: nobody would ever let go of it.
+    if (current !== canvas) return release(context);
   });
 }
