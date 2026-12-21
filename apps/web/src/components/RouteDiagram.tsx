@@ -163,6 +163,7 @@ export function RouteDiagram({
   const xOf = (i: number) => 92 + i * (W + GAP_X);
   const yOf = (r: number) => 24 + r * (H + GAP_Y);
   const tailY = yOf(route.streams.length) + 34;
+  const endOf = (r: number) => xOf(route.streams[r]!.steps.length - 1) + W;
   const mergeX = xOf(longest - 1) + W + 34;
   const width = Math.max(mergeX + 60, xOf(route.tail.length - 1) + W + 40);
   const height = tailY + H + 24;
