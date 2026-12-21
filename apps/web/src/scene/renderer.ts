@@ -32,3 +32,7 @@ let current: EventTarget | null = null;
 
 const release = (context: WebGL2RenderingContext) =>
   context.getExtension('WEBGL_lose_context')?.loseContext();
+
+/** Asks the browser for a context: as it is wanted, and once more with less. */
+function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
+}
