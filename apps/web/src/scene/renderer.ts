@@ -72,5 +72,9 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
     return gl;
   } catch (e) {
     if (context) release(context);
+    const error =
+      e instanceof GraphicsError
+        ? e
+        : new GraphicsError({ kind: 'broken', detail: e instanceof Error ? e.message : String(e) }, e);
   }
 }
