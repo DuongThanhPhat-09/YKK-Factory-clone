@@ -100,5 +100,6 @@ function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebG
   const lose = gl.forceContextLoss;
   gl.forceContextLoss = () => {
     if (current === canvas) current = null;
+    if (!context.isContextLost()) lose.call(gl);
   };
 }
