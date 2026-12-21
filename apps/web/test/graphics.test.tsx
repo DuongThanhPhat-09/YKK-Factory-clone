@@ -96,5 +96,6 @@ describe('Getting a renderer', () => {
   it('asks once when the browser agrees', () => {
     const gl = tryIt() as THREE.WebGLRenderer;
     expect(asked).toHaveLength(1);
+    expect(alive()).toBe(1);
   });
 });
