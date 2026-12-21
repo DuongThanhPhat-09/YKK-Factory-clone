@@ -77,23 +77,12 @@ export default function Scene({ active }: { active: boolean }) {
   // Without a canvas, nothing of the one before is kept on the graphics card.
   if (phase === 'failed') return <GraphicsFailure />;
   return (
-    <>
+    <GraphicsBoundary key={canvas}>
       <Canvas
-        key={generation}
-        frameloop={active ? 'always' : 'never'}
+        frameloop={active && phase !== 'lost' ? 'always' : 'never'}
         shadows={quality === 'LOW' ? false : 'soft'}
         dpr={DPR[quality]!}
-        gl={{
-          antialias: true,
-          stencil: true,
-          powerPreference: 'high-performance',
-          toneMapping: TONE_MAPPING,
-          toneMappingExposure: 1.05,
-        }}
-        // Asking for compiler messages makes the browser wait for the graphics driver.
-        onCreated={({ gl }) => {
-          gl.debug.checkShaderErrors = import.meta.env.DEV;
-        }}
+        gl={createRenderer}
         camera={{ fov: 38, near: 0.5, far: 900, position: [-94, 144, 258] }}
       >
         <PerformanceMonitor>
@@ -105,7 +94,7 @@ export default function Scene({ active }: { active: boolean }) {
         <AdaptiveQuality />
         <QualityStage loadEffects={loadEffects} toneMapping={TONE_MAPPING} />
         <RendererProbe />
-        <ContextGuard onRestored={restart} />
+        <FirstPictures />
         <Suspense fallback={null}>
           <Site />
           {BUILDINGS.map((b) => (
@@ -132,6 +121,6 @@ export default function Scene({ active }: { active: boolean }) {
         style={{ opacity: 0 }}
       />
       <LabelLayer />
-    </>
+    </GraphicsBoundary>
   );
 }
