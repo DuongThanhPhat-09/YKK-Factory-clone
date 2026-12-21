@@ -144,6 +144,7 @@ function Route() {
 function Preparing() {
   const target = useStage((s) => (s.phase === 'PREPARING' ? s.target : null));
   const changing = useUi((s) => s.quality !== s.drawnQuality);
+  const graphics = useGraphics((s) => s.phase === 'ready' || s.phase === 'starting') && changing;
   const floor = FLOORS.find((f) => f.id === target);
   const text = floor ? `Preparing ${floor.label}…` : graphics ? 'Preparing graphics…' : null;
   return (
