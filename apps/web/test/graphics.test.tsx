@@ -203,5 +203,6 @@ describe('Losing the picture', () => {
     vi.advanceTimersByTime(G.CALM_MS);
     c.lose();
     c.back();
+    expect(state().phase).toBe('starting');
   });
 });
