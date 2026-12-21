@@ -258,5 +258,6 @@ describe('The way back', () => {
     root = createRoot(host);
   });
   afterEach(() => {
+    act(() => root.unmount());
   });
 });
