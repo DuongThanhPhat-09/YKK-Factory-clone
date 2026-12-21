@@ -20,3 +20,6 @@ export type GraphicsPhase = 'starting' | 'ready' | 'lost' | 'failed';
  * - lost: it took it away while the picture was shown
  */
 export type FailureKind = 'unsupported' | 'refused' | 'blocked' | 'broken' | 'lost';
+
+export interface Failure {
+}
