@@ -53,16 +53,11 @@ function RendererProbe() {
   return null;
 }
 
-/**
- * The graphics driver can drop everything the scene has uploaded, for example under heavy load. Three.js reloads
- * models by itself, but not images it rendered, such as reflections. Starting the scene afresh restores both.
- */
-function ContextGuard({ onRestored }: { onRestored: () => void }) {
-  const canvas = useThree((s) => s.gl.domElement);
-  useEffect(() => {
-    canvas.addEventListener('webglcontextrestored', onRestored);
-    return () => canvas.removeEventListener('webglcontextrestored', onRestored);
-  }, [canvas, onRestored]);
+/** Pictures that have to come out before the renderer is taken to work. */
+const PROOF = 3;
+
+/** Says when the first pictures have been drawn. What asks more of the graphics card waits for that. */
+function FirstPictures() {
   return null;
 }
 
