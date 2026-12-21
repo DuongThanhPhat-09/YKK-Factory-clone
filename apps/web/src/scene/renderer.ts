@@ -35,4 +35,6 @@ const release = (context: WebGL2RenderingContext) =>
 
 /** Asks the browser for a context: as it is wanted, and once more with less. */
 function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
+  if (typeof WebGL2RenderingContext === 'undefined')
+    throw new GraphicsError({ kind: 'unsupported', detail: 'This browser has no WebGL 2.' });
 }
