@@ -55,6 +55,9 @@ export function GraphicsFailure() {
 export function Restoring() {
   return (
     <div className="pointer-events-none absolute inset-0 grid place-items-center">
+      <span role="status" className="glass flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-ink-2">
+        <LoaderCircle size={14} aria-hidden className="animate-spin text-accent" /> Restoring the 3D view…
+      </span>
     </div>
   );
 }
