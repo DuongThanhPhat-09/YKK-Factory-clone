@@ -294,6 +294,7 @@ describe('The way back', () => {
     refusals = 6;
     act(() => {
       for (let i = 0; i < 3; i++) {
+        tryIt();
       }
     });
   });
