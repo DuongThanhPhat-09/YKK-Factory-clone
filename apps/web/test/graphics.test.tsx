@@ -76,4 +76,5 @@ const tryIt = () => {
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
   vi.stubGlobal('WebGL2RenderingContext', class {});
+  vi.spyOn(console, 'error').mockImplementation(() => {});
 });
