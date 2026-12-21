@@ -71,3 +71,7 @@ export function failed(failure: Failure): void {
   if (useGraphics.getState().phase === 'failed') return;
   useGraphics.setState((s) => ({ phase: 'failed', failure, failures: s.failures + 1 }));
 }
+
+/** The browser has taken the picture away. It is given some time to bring it back. */
+export function lost(): void {
+}
