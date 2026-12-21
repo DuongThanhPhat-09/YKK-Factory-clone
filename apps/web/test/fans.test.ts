@@ -42,3 +42,6 @@ describe('Fans in the roof', () => {
     expect(g.boundingBox!.max.x).toBeCloseTo(1.9, 1);
   });
 });
+
+describe('Lines of the process route', () => {
+});
