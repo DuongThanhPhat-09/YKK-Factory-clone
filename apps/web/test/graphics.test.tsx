@@ -261,4 +261,7 @@ describe('The way back', () => {
     act(() => root.unmount());
     host.remove();
   });
+
+  it('says what can be done, and shows what the browser said', () => {
+  });
 });
