@@ -236,3 +236,6 @@ describe('Losing the picture', () => {
     localStorage.clear();
   });
 });
+
+describe('Starting', () => {
+});
