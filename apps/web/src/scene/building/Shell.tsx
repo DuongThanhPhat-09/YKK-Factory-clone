@@ -1,5 +1,6 @@
 import {
   type BuildingDef,
+  DEPARTMENTS,
   DOOR_HOLE_HALF,
   DOOR_HOLE_TOP,
   DOOR_WIDTH,
