@@ -19,6 +19,7 @@ describe('Fans in the roof', () => {
     'hang clear of racks and trusses on %s',
     (_, b, f) => {
       const fans = ceilingFans(b.width, f.id);
+      expect(new Set(fans).size).toBe(2);
     },
   );
 });
