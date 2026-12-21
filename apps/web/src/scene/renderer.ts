@@ -21,4 +21,5 @@ const WANTED: WebGLContextAttributes = {
   stencil: true,
   antialias: true,
   premultipliedAlpha: true,
+  preserveDrawingBuffer: false,
 };
