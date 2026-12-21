@@ -302,5 +302,6 @@ describe('The way back', () => {
     expect(given).toHaveLength(0);
     G.retry();
     tryIt();
+    G.drawn();
   });
 });
