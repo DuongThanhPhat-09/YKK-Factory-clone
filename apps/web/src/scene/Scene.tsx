@@ -1,8 +1,7 @@
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { BUILDINGS, YARD } from '@twin/shared';
-import { useCallback, useState, lazy, Suspense, useEffect } from 'react';
-import * as THREE from 'three';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { QualityStage } from './QualityStage';
