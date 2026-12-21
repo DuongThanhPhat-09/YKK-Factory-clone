@@ -178,4 +178,7 @@ describe('Losing the picture', () => {
     vi.advanceTimersByTime(3_600_000);
     expect(state()).toMatchObject({ phase: 'failed', canvas: 0 });
   });
+
+  it('waits for a page that is not looked at', () => {
+  });
 });
