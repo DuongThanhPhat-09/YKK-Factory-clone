@@ -24,6 +24,7 @@ export function GraphicsFailure() {
         </p>
         <p className="mb-2 text-ink-2">{WHAT[failure?.kind ?? 'refused']}</p>
         <ul className="mb-3 list-disc space-y-0.5 pl-5 text-ink-2">
+          {(failure?.kind === 'blocked' || failure?.kind === 'lost') && <li>Reload this page.</li>}
         </ul>
       </div>
     </div>
