@@ -298,5 +298,6 @@ describe('The way back', () => {
         if (i < 2) G.retry();
       }
     });
+    expect(host.textContent).toContain('Tried 3 times');
   });
 });
