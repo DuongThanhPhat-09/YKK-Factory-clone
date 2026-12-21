@@ -202,5 +202,6 @@ describe('Losing the picture', () => {
     const c = shown();
     vi.advanceTimersByTime(G.CALM_MS);
     c.lose();
+    c.back();
   });
 });
