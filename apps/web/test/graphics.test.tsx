@@ -28,4 +28,6 @@ class FakeContext {
   gone = false;
   constructor(readonly canvas: HTMLCanvasElement) {}
   isContextLost = () => this.gone;
+  lose = () => {
+  };
 }
