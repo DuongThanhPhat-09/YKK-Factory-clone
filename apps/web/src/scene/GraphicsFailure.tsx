@@ -40,6 +40,10 @@ export function GraphicsFailure() {
           </button>
           {failures > 1 && <span className="text-xs text-ink-2">Tried {failures} times</span>}
         </div>
+        {failure && (
+          <details className="mt-3 text-xs text-ink-2">
+          </details>
+        )}
       </div>
     </div>
   );
