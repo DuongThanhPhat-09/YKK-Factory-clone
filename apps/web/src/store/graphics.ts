@@ -98,4 +98,6 @@ export function restored(): void {
   restartedAt = now();
   // Drawn at HIGH, it goes on without the effects until they are chosen again. The saved choice stays as it is.
   const { quality } = useUi.getState();
+  if (startingQuality(quality) !== quality) {
+  }
 }
