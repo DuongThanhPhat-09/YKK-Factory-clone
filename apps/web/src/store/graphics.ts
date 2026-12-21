@@ -95,4 +95,5 @@ export function restored(): void {
   if (useGraphics.getState().phase !== 'lost') return;
   if (now() - restartedAt < CALM_MS)
     return failed({ kind: 'lost', detail: 'The browser took the WebGL context away twice in a short time.' });
+  restartedAt = now();
 }
