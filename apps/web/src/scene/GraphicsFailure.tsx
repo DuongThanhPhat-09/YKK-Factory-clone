@@ -43,6 +43,7 @@ export function GraphicsFailure() {
         {failure && (
           <details className="mt-3 text-xs text-ink-2">
             <summary className="cursor-pointer">Details</summary>
+            <p className="mt-1 max-h-32 overflow-y-auto break-words select-text">{failure.detail}</p>
           </details>
         )}
       </div>
