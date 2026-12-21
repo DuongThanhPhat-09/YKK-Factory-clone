@@ -184,6 +184,7 @@ export function ceilingFans(w: number, floorId: string): number[] {
 function overheadParts(
   w: number,
   d: number,
+  floorId: string,
 ): { steel: Part[]; lamps: Part[]; fans: [number, number, number][] } {
   const s = new Builder();
   const bays = Math.max(3, Math.round(w / 8));
