@@ -31,5 +31,6 @@ class FakeContext {
   lose = () => {
     if (this.gone) throw new Error('INVALID_OPERATION: loseContext: context already lost');
     this.gone = true;
+    this.canvas.dispatchEvent(new Event('webglcontextlost'));
   };
 }
