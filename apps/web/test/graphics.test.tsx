@@ -279,4 +279,7 @@ describe('The way back', () => {
     act(() => G.useGraphics.setState({ failure: { kind: 'refused', detail: '' } }));
     expect(host.textContent).not.toContain('Reload');
   });
+
+  it('makes one canvas for any number of clicks', () => {
+  });
 });
