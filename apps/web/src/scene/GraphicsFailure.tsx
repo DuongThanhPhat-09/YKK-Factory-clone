@@ -15,4 +15,8 @@ const WHAT: Record<FailureKind, string> = {
 export function GraphicsFailure() {
   const failure = useGraphics((s) => s.failure);
   const failures = useGraphics((s) => s.failures);
+  return (
+    <div className="grid h-full place-items-center p-6">
+    </div>
+  );
 }
