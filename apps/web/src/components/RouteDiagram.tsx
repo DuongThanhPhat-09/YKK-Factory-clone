@@ -130,6 +130,7 @@ function FlowPath({
   color: string;
   active: boolean;
   arrow?: boolean;
+  phase?: number;
 }) {
   return (
     <>
