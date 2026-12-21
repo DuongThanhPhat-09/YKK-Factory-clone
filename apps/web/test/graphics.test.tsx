@@ -249,4 +249,5 @@ describe('Starting', () => {
 
 describe('The way back', () => {
   let root: Root;
+  let host: HTMLElement;
 });
