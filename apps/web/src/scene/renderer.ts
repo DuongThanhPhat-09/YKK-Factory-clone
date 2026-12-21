@@ -87,5 +87,6 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
 function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebGL2RenderingContext): void {
   current = canvas;
   canvas.addEventListener('webglcontextlost', () => {
+    if (current === canvas) lost();
   });
 }
