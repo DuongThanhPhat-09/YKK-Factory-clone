@@ -223,5 +223,6 @@ describe('Losing the picture', () => {
     G.drawn();
     gl.forceContextLoss();
     expect(alive()).toBe(0);
+    expect(state().phase).toBe('ready');
   });
 });
