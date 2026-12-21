@@ -213,5 +213,6 @@ describe('Losing the picture', () => {
     vi.advanceTimersByTime(G.RESTORE_MS);
     // As fiber does when the canvas goes: it must not complain about a context that is lost already.
     expect(() => gl.forceContextLoss()).not.toThrow();
+    c.back();
   });
 });
