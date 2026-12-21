@@ -24,6 +24,7 @@ import { GraphicsBoundary, GraphicsFailure, Restoring } from './GraphicsFailure'
 import { LabelLayer } from './Label';
 import { driveOf } from './machines/drive';
 import { People } from './people/People';
+import { createRenderer, TONE_MAPPING } from './renderer';
 import { SoundStage } from './SoundStage';
 
 const loadEffects = () => import('./effects/PostProcessing');
