@@ -7,5 +7,6 @@ export class GraphicsError extends Error {
     readonly failure: Failure,
     cause?: unknown,
   ) {
+    super(failure.detail, { cause });
   }
 }
