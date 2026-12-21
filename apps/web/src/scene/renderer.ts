@@ -79,5 +79,6 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
     // The canvas goes at once, and with it whoever would have reported this.
     console.error('The 3D graphics could not be started:', error);
     failed(error.failure);
+    throw error;
   }
 }
