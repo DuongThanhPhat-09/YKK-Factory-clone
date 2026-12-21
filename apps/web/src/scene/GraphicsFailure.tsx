@@ -29,6 +29,7 @@ export function GraphicsFailure() {
           <li>
             Check WebGL2 on <code className="text-ink select-all">edge://gpu</code>.
           </li>
+          <li>Try another browser.</li>
         </ul>
       </div>
     </div>
