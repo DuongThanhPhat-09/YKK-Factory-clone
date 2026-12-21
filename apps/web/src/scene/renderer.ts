@@ -22,4 +22,5 @@ const WANTED: WebGLContextAttributes = {
   antialias: true,
   premultipliedAlpha: true,
   preserveDrawingBuffer: false,
+  powerPreference: 'high-performance',
 };
