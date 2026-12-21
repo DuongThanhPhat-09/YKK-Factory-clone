@@ -1,5 +1,5 @@
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { BUILDINGS, YARD } from '@twin/shared';
 import { useCallback, useState, lazy, Suspense, useEffect } from 'react';
 import * as THREE from 'three';
