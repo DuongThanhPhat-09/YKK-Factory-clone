@@ -34,5 +34,6 @@ describe('Fans in the roof', () => {
   );
 
   it('have blades that lean about their own length, all alike', () => {
+    const g = bladesOf(1.9, 5, 0.2, 0.2, 0.15);
   });
 });
