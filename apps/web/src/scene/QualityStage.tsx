@@ -1,6 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { useGraphics } from '../store/graphics';
 import { useStage } from '../store/stage';
 import { type Quality, useUi } from '../store/ui';
 import { budgetFor, preparing } from './coordinator';
