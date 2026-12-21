@@ -26,3 +26,6 @@ export interface Failure {
   /** What the browser or the renderer said, as it was said. */
   detail: string;
 }
+
+interface Graphics {
+}
