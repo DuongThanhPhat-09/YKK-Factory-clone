@@ -151,5 +151,6 @@ describe('Losing the picture', () => {
   const shown = () => {
     tryIt();
     G.drawn();
+    return given.at(-1)!;
   };
 });
