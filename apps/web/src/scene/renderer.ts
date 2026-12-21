@@ -60,4 +60,5 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
  */
 export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRenderer {
   const el = canvas as HTMLCanvasElement;
+  let context: WebGL2RenderingContext | null = null;
 }
