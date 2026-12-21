@@ -92,5 +92,7 @@ function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebG
   canvas.addEventListener('webglcontextrestored', () => {
     // Brought back for a canvas that has been left in the meantime: nobody would ever let go of it.
     if (current !== canvas) return release(context);
+    // What three.js still holds belongs to the context before. Let go of with this one lost, it makes no complaints.
+    gl.forceContextLoss();
   });
 }
