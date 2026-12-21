@@ -205,6 +205,17 @@ export function RouteDiagram({
               />
             ))}
             {/* The first goes all the way to the assembly. The others run into it, in step with its dashes. */}
+            <FlowPath
+              d={
+                r === 0
+                  ? `M${endX} ${y}H${mergeX}V${tailY - 24}H${xOf(0) + W / 2}V${tailY - 2}`
+                  : `M${endX} ${y}H${mergeX - 1.5}`
+              }
+              color={route.color}
+              active={running}
+              arrow={r === 0}
+              phase={r === 0 ? 0 : endX - endOf(0) + (y - yOf(0) - H / 2)}
+            />
             {s.steps.map((id, i) => (
               <Node key={id} id={id} x={xOf(i)} y={yOf(r)} active color={route.color} onOpen={onOpen} />
             ))}
