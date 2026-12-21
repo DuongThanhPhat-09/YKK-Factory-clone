@@ -185,5 +185,6 @@ describe('Losing the picture', () => {
     c.lose();
     vi.advanceTimersByTime(G.RESTORE_MS * 5);
     expect(state().phase).toBe('lost');
+    hidden.mockReturnValue(false);
   });
 });
