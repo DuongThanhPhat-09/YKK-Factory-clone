@@ -11,3 +11,5 @@ export class GraphicsError extends Error {
     this.name = 'GraphicsError';
   }
 }
+
+export const TONE_MAPPING = THREE.ACESFilmicToneMapping;
