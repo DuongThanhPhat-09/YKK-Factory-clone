@@ -5,4 +5,5 @@ import { GraphicsError } from './renderer';
 
 const WHAT: Record<FailureKind, string> = {
   unsupported: 'This browser cannot show 3D graphics (WebGL 2).',
+  refused: 'The browser did not start the 3D graphics. Graphics acceleration may be unavailable.',
 };
