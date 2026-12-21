@@ -380,6 +380,7 @@ The browser can refuse the 3D graphics (WebGL 2), or take them away while the fa
 - **It cannot start.** A panel says so, with what to try and a **Retry** button. *Details* shows the reason the browser gave, which is also written to the console. Nothing is tried again by itself, and each press of Retry makes one canvas. After two crashes Edge blocks the page itself (*Web page caused context loss and was blocked*): Retry cannot help then, reloading the page does, and the panel says so.
 - **It is taken away.** The view says *Restoring the 3D view…* for up to five seconds. If the browser brings it back, the scene starts afresh, by itself once in two minutes, and without the effects of HIGH until they are chosen again. Otherwise the same panel appears. The simulation goes on meanwhile.
 - **It starts.** The first pictures are always drawn without the effects of HIGH, which follow once those have come out.
+
 ## API
 
 Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suitable status code and `{ "error": "message" }`.
