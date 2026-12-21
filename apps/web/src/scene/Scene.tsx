@@ -74,6 +74,8 @@ export default function Scene({ active }: { active: boolean }) {
   const post = quality === 'HIGH';
   const phase = useGraphics((s) => s.phase);
   const canvas = useGraphics((s) => s.canvas);
+  // Without a canvas, nothing of the one before is kept on the graphics card.
+  if (phase === 'failed') return <GraphicsFailure />;
   return (
     <>
       <Canvas
