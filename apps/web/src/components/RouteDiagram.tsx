@@ -129,6 +129,7 @@ function FlowPath({
   d: string;
   color: string;
   active: boolean;
+  arrow?: boolean;
 }) {
   return (
     <>
