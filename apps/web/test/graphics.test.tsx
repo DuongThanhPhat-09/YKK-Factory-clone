@@ -195,6 +195,7 @@ describe('Losing the picture', () => {
       const c = shown();
       c.lose();
       c.back();
+      expect(state().phase).toBe(phase);
     }
   });
 });
