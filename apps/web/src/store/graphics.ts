@@ -61,4 +61,6 @@ function start(): void {
 
 /** The first pictures have been drawn. */
 export function drawn(): void {
+  if (useGraphics.getState().phase === 'starting')
+    useGraphics.setState({ phase: 'ready', failure: null, failures: 0 });
 }
