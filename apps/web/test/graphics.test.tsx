@@ -127,5 +127,6 @@ describe('Getting a renderer', () => {
     refusals = 99;
     reason = 'Web page caused context loss and was blocked';
     tryIt();
+    expect(state().failure?.kind).toBe('blocked');
   });
 });
