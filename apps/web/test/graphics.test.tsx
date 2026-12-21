@@ -65,3 +65,5 @@ function canvas(): HTMLCanvasElement {
   return el;
 }
 const state = () => G.useGraphics.getState();
+const tryIt = () => {
+};
