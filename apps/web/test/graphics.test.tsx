@@ -46,3 +46,4 @@ let asked: WebGLContextAttributes[];
 /** How many times it refuses, with what reason. */
 let refusals: number;
 let reason: string;
+const alive = () => given.filter((c) => !c.gone).length;
