@@ -69,5 +69,6 @@ export function Restoring() {
 export class GraphicsBoundary extends Component<{ children: ReactNode }, { error: unknown }> {
   override state = { error: null as unknown };
   static getDerivedStateFromError(error: unknown) {
+    return { error };
   }
 }
