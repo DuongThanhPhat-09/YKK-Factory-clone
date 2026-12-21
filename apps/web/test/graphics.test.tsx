@@ -221,5 +221,6 @@ describe('Losing the picture', () => {
   it('does not take the canvas going for the browser taking it away', () => {
     const gl = tryIt() as THREE.WebGLRenderer;
     G.drawn();
+    gl.forceContextLoss();
   });
 });
