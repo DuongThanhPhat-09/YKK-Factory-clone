@@ -11,3 +11,5 @@ vi.hoisted(() => {
   const paint: unknown = new Proxy(() => paint, { get: () => paint, set: () => true });
   HTMLCanvasElement.prototype.getContext = (() => paint) as never;
 });
+
+const floors = BUILDINGS.flatMap((b) => b.floors.map((f) => ({ b, f })));
