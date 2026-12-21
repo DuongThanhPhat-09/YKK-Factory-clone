@@ -158,5 +158,6 @@ describe('Losing the picture', () => {
     const c = shown();
     c.lose();
     expect(state()).toMatchObject({ phase: 'lost', canvas: 0 });
+    vi.advanceTimersByTime(1000);
   });
 });
