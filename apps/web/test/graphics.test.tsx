@@ -183,5 +183,6 @@ describe('Losing the picture', () => {
     const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
     const c = shown();
     c.lose();
+    vi.advanceTimersByTime(G.RESTORE_MS * 5);
   });
 });
