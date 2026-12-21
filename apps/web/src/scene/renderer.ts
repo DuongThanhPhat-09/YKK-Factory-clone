@@ -99,5 +99,6 @@ function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebG
   // Fiber ends with this when the canvas goes, which is not the browser taking anything away.
   const lose = gl.forceContextLoss;
   gl.forceContextLoss = () => {
+    if (current === canvas) current = null;
   };
 }
