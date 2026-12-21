@@ -126,6 +126,7 @@ function FlowPath({
   arrow = true,
   phase = 0,
 }: {
+  d: string;
 }) {
   return (
     <>
