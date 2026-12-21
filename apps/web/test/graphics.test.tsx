@@ -231,5 +231,6 @@ describe('Losing the picture', () => {
     const c = shown();
     c.lose();
     c.back();
+    expect(useUi.getState()).toMatchObject({ quality: 'MEDIUM', drawnQuality: 'MEDIUM' });
   });
 });
