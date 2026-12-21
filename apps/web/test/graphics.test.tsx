@@ -217,4 +217,7 @@ describe('Losing the picture', () => {
     expect(alive()).toBe(0);
     expect(state().phase).toBe('failed');
   });
+
+  it('does not take the canvas going for the browser taking it away', () => {
+  });
 });
