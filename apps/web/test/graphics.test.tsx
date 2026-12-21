@@ -229,5 +229,6 @@ describe('Losing the picture', () => {
   it('goes on without the effects, and leaves the saved choice alone', () => {
     useUi.getState().setQuality('HIGH');
     const c = shown();
+    c.lose();
   });
 });
