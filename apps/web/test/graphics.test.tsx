@@ -62,4 +62,5 @@ function canvas(): HTMLCanvasElement {
     given.push(c);
     return c;
   }) as never;
+  return el;
 }
