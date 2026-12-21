@@ -259,5 +259,6 @@ describe('The way back', () => {
   });
   afterEach(() => {
     act(() => root.unmount());
+    host.remove();
   });
 });
