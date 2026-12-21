@@ -166,5 +166,6 @@ describe('Losing the picture', () => {
     shown();
     expect(alive()).toBe(1);
     vi.advanceTimersByTime(G.RESTORE_MS * 2);
+    expect(state().phase).toBe('ready');
   });
 });
