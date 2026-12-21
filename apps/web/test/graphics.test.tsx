@@ -311,5 +311,11 @@ describe('The way back', () => {
     const Broken = () => {
       throw new Error('a fault of the app');
     };
+    expect(() =>
+      render(
+        <GraphicsBoundary>
+        </GraphicsBoundary>,
+      ),
+    ).toThrow('a fault of the app');
   });
 });
