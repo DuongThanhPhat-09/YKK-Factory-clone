@@ -33,6 +33,8 @@ export function bladesOf(
   for (const k of range(blades)) {
     const a = (k * 2 * Math.PI) / blades;
     const at = (r: number): [number, number, number] => [Math.cos(a) * r, Math.sin(a) * r, 0];
+    // Each blade leans about its own length: first the lean, then the turn to its place.
+    const e = new THREE.Euler(pitch, 0, a, 'ZYX').reorder('XYZ');
   }
   b.cyl('dark', '#39424d', 0.09, 0.07, [0, 0, 0], 'z', 14);
   return inOneDraw(b.build())[0]!.geometry;
