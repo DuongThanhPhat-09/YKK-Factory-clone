@@ -246,3 +246,6 @@ describe('Starting', () => {
     expect(useUi.getState()).toMatchObject({ quality: 'HIGH', drawnQuality: 'MEDIUM' });
   });
 });
+
+describe('The way back', () => {
+});
