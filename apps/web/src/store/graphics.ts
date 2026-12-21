@@ -28,4 +28,5 @@ export interface Failure {
 }
 
 interface Graphics {
+  phase: GraphicsPhase;
 }
