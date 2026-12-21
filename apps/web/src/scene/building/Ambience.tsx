@@ -61,7 +61,8 @@ export function Fans({
     : (wallBlades ??= bladesOf(0.46, 5, 0.15, 0.5, 0.08));
   useFloorFrame((_, raw) => {
     const mesh = ref.current;
-    if (!mesh || still(degraded.level)) return;
+    // Standing still to spare the graphics card, they still have to be put in their places once.
+    if (!mesh || (still(degraded.level) && drawn.current >= 0)) return;
     const dt = Math.min(raw, 0.1);
     // They take a moment to get going, and to stop.
     speed.current += ((simRunning() ? 1 : 0) - speed.current) * Math.min(1, dt * 1.5);
