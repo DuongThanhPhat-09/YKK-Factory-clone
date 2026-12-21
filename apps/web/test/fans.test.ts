@@ -45,5 +45,6 @@ describe('Fans in the roof', () => {
 
 describe('Lines of the process route', () => {
   it('move on by whole dashes, so that nothing jumps when they start again', () => {
+    const css = readFileSync(join(import.meta.dirname, '../src/index.css'), 'utf8');
   });
 });
