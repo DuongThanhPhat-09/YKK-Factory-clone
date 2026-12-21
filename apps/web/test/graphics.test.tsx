@@ -283,5 +283,7 @@ describe('The way back', () => {
   it('makes one canvas for any number of clicks', () => {
     G.failed({ kind: 'refused', detail: '' });
     render(<GraphicsFailure />);
+    act(() => {
+    });
   });
 });
