@@ -175,5 +175,6 @@ describe('Losing the picture', () => {
     expect(state().phase).toBe('lost');
     vi.advanceTimersByTime(1);
     expect(state()).toMatchObject({ phase: 'failed', failure: { kind: 'lost' } });
+    vi.advanceTimersByTime(3_600_000);
   });
 });
