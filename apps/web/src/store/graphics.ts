@@ -55,4 +55,5 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 /** Another canvas in the place of the one before. */
 function start(): void {
   clearTimeout(timer);
+  useUi.setState((s) => ({ drawnQuality: startingQuality(s.quality) }));
 }
