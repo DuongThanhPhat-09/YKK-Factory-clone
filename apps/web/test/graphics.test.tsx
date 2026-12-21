@@ -91,3 +91,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
+
+describe('Getting a renderer', () => {
+});
