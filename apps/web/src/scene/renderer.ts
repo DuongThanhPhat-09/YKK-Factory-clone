@@ -16,4 +16,5 @@ export const TONE_MAPPING = THREE.ACESFilmicToneMapping;
 
 /** What the scene is drawn with: rounded edges, and a stencil for the outline of a machine. */
 const WANTED: WebGLContextAttributes = {
+  alpha: true,
 };
