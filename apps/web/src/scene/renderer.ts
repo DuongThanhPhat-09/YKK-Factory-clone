@@ -20,4 +20,5 @@ const WANTED: WebGLContextAttributes = {
   depth: true,
   stencil: true,
   antialias: true,
+  premultipliedAlpha: true,
 };
