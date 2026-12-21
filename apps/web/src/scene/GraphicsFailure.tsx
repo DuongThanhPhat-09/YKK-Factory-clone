@@ -31,6 +31,8 @@ export function GraphicsFailure() {
           </li>
           <li>Try another browser.</li>
         </ul>
+        <div className="flex items-center gap-3">
+        </div>
       </div>
     </div>
   );
