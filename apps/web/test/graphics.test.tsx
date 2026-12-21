@@ -106,5 +106,6 @@ describe('Getting a renderer', () => {
   it('asks for less when it is refused, and is content with that', () => {
     refusals = 1;
     expect(tryIt()).not.toBeInstanceOf(Error);
+    expect(asked.map((a) => a.antialias)).toEqual([true, false]);
   });
 });
