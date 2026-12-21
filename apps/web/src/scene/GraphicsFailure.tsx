@@ -18,6 +18,9 @@ export function GraphicsFailure() {
   return (
     <div className="grid h-full place-items-center p-6">
       <div role="alert" className="glass relative z-10 w-full max-w-sm rounded-xl p-4 text-sm">
+        <p className="mb-1 flex items-center gap-2 font-semibold">
+          The 3D view is not available
+        </p>
       </div>
     </div>
   );
