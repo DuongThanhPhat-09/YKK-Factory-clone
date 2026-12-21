@@ -20,6 +20,7 @@ describe('Fans in the roof', () => {
     (_, b, f) => {
       const fans = ceilingFans(b.width, f.id);
       expect(new Set(fans).size).toBe(2);
+      const bays = Math.max(3, Math.round(b.width / 8));
     },
   );
 });
