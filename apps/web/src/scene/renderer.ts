@@ -46,6 +46,7 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
     throw new GraphicsError({
       // Chromium: "Web page caused context loss and was blocked".
       kind: /was blocked/i.test(said) ? 'blocked' : 'refused',
+      detail: said || 'The browser gave out no WebGL 2 context, and no reason.',
     });
   } finally {
   }
