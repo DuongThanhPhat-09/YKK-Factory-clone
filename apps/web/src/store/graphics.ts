@@ -56,4 +56,5 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 function start(): void {
   clearTimeout(timer);
   useUi.setState((s) => ({ drawnQuality: startingQuality(s.quality) }));
+  useGraphics.setState((s) => ({ phase: 'starting', canvas: s.canvas + 1 }));
 }
