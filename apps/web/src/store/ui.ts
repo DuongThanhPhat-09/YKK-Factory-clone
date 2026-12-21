@@ -123,6 +123,7 @@ const savedQuality = (): Quality => {
  * change of quality, once the first pictures have been drawn (see store/graphics).
  */
 export const startingQuality = (chosen: Quality): Quality => (chosen === 'HIGH' ? 'MEDIUM' : chosen);
+
 const ADAPTIVE_KEY = 'twin.adaptive';
 
 const LIGHTING_KEY = 'twin.lighting';
