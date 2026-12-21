@@ -20,5 +20,6 @@ vi.mock('three', async (original) => ({
       this.context = p.context;
       made.list.push(this);
     }
+    forceContextLoss = () => this.context.lose();
   },
 }));
