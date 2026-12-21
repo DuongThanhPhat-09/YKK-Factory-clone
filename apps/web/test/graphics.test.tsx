@@ -39,3 +39,6 @@ class FakeContext {
   };
   getExtension = () => ({ loseContext: this.lose });
 }
+
+/** Contexts the browser gave out, and what it was asked for. */
+let given: FakeContext[];
