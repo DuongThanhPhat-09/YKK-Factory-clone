@@ -38,3 +38,5 @@ interface Graphics {
 
 /** How long the browser is given to bring the picture back. After a crash it takes about a second. */
 export const RESTORE_MS = 5000;
+/** Taken away again within this time, the picture is not started by itself another time. */
+export const CALM_MS = 120_000;
