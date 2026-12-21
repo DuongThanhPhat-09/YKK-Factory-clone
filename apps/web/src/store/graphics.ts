@@ -50,3 +50,4 @@ export const useGraphics = create<Graphics>(() => ({
 
 const now = () => performance.now();
 let restartedAt = -Infinity;
+let timer: ReturnType<typeof setTimeout> | undefined;
