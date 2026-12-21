@@ -198,5 +198,6 @@ describe('Losing the picture', () => {
       expect(state().phase).toBe(phase);
       expect(alive()).toBe(0);
     }
+    G.retry();
   });
 });
