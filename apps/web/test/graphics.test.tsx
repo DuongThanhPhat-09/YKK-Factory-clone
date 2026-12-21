@@ -104,5 +104,6 @@ describe('Getting a renderer', () => {
   });
 
   it('asks for less when it is refused, and is content with that', () => {
+    refusals = 1;
   });
 });
