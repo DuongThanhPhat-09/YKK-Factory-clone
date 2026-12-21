@@ -136,4 +136,7 @@ describe('Getting a renderer', () => {
     expect(asked).toHaveLength(0);
     expect(state().failure?.kind).toBe('unsupported');
   });
+
+  it('lets go of the context when the renderer cannot be set up with it', () => {
+  });
 });
