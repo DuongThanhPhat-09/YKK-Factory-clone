@@ -64,3 +64,4 @@ function canvas(): HTMLCanvasElement {
   }) as never;
   return el;
 }
+const state = () => G.useGraphics.getState();
