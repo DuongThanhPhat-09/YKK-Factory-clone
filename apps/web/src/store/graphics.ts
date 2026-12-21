@@ -69,4 +69,5 @@ export function drawn(): void {
 export function failed(failure: Failure): void {
   clearTimeout(timer);
   if (useGraphics.getState().phase === 'failed') return;
+  useGraphics.setState((s) => ({ phase: 'failed', failure, failures: s.failures + 1 }));
 }
