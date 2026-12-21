@@ -56,6 +56,7 @@ function canvas(): HTMLCanvasElement {
       refusals--;
       const e = Object.assign(new Event('webglcontextcreationerror'), { statusMessage: reason });
       el.dispatchEvent(e);
+      return null;
     }
   }) as never;
 }
