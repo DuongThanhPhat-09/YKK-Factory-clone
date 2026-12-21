@@ -17,8 +17,17 @@ const o = new THREE.Object3D();
 
 // ------------------------------------------------------------------ fans
 
-/** Blades around the origin, turning about z. */
-function bladesOf(radius: number, blades: number, width: number, pitch: number): THREE.BufferGeometry {
+/** How far the blades of a fan in the roof reach. */
+export const CEILING_FAN = 1.9;
+
+/** Blades around the origin, turning about z, on short arms from a hub of radius `hub`. */
+export function bladesOf(
+  radius: number,
+  blades: number,
+  width: number,
+  pitch: number,
+  hub: number,
+): THREE.BufferGeometry {
   const b = new Builder();
   for (const k of range(blades)) {
     const a = (k * 2 * Math.PI) / blades;
