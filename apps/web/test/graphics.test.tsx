@@ -164,5 +164,6 @@ describe('Losing the picture', () => {
     // The one before is not kept beside the new one.
     expect(alive()).toBe(0);
     shown();
+    expect(alive()).toBe(1);
   });
 });
