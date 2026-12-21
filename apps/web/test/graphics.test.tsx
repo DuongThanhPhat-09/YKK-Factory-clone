@@ -257,4 +257,6 @@ describe('The way back', () => {
     host = document.body.appendChild(document.createElement('div'));
     root = createRoot(host);
   });
+  afterEach(() => {
+  });
 });
