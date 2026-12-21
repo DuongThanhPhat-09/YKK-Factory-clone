@@ -13,3 +13,6 @@ vi.hoisted(() => {
 });
 
 const floors = BUILDINGS.flatMap((b) => b.floors.map((f) => ({ b, f })));
+
+describe('Fans in the roof', () => {
+});
