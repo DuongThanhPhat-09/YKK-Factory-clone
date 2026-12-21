@@ -57,8 +57,8 @@ export function Fans({
   const speed = useRef(0);
   const drawn = useRef(-1);
   const geometry = flat
-    ? (ceilingBlades ??= bladesOf(1.9, 5, 0.2, 0.2))
-    : (wallBlades ??= bladesOf(0.46, 5, 0.15, 0.5));
+    ? (ceilingBlades ??= bladesOf(CEILING_FAN, 5, 0.2, 0.2, 0.15))
+    : (wallBlades ??= bladesOf(0.46, 5, 0.15, 0.5, 0.08));
   useFloorFrame((_, raw) => {
     const mesh = ref.current;
     if (!mesh || still(degraded.level)) return;
