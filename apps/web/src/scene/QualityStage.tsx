@@ -109,6 +109,8 @@ export function QualityStage({
   useEffect(() => drop, []);
 
   useFrame(({ camera }, delta) => {
+    // Effects come after there is a picture to add them to.
+    if (useGraphics.getState().phase !== 'ready') return;
     const wanted: Look = { quality: useUi.getState().quality, bare: useDegraded.getState().level >= LEVELS };
     const drawn: Look = { quality: useUi.getState().drawnQuality, bare: useDegraded.getState().bare };
     const show = () => {
