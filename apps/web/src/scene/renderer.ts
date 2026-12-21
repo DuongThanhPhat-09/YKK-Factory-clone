@@ -94,5 +94,6 @@ function watch(canvas: HTMLCanvasElement, gl: THREE.WebGLRenderer, context: WebG
     if (current !== canvas) return release(context);
     // What three.js still holds belongs to the context before. Let go of with this one lost, it makes no complaints.
     gl.forceContextLoss();
+    restored();
   });
 }
