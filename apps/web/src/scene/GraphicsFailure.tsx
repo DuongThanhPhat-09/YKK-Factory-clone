@@ -61,3 +61,10 @@ export function Restoring() {
     </div>
   );
 }
+
+/**
+ * There being no renderer is a state of the graphics, which is shown above. Anything else that goes wrong in the scene
+ * is a fault of the app, and goes on to whoever shows those.
+ */
+export class GraphicsBoundary extends Component<{ children: ReactNode }, { error: unknown }> {
+}
