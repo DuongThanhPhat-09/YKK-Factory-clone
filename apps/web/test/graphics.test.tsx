@@ -42,3 +42,4 @@ class FakeContext {
 
 /** Contexts the browser gave out, and what it was asked for. */
 let given: FakeContext[];
+let asked: WebGLContextAttributes[];
