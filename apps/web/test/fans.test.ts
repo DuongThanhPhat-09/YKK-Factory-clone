@@ -18,6 +18,7 @@ describe('Fans in the roof', () => {
   it.each(floors.map(({ b, f }) => [f.id, b, f] as const))(
     'hang clear of racks and trusses on %s',
     (_, b, f) => {
+      const fans = ceilingFans(b.width, f.id);
     },
   );
 });
