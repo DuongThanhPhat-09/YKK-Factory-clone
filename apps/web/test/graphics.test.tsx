@@ -187,5 +187,6 @@ describe('Losing the picture', () => {
     expect(state().phase).toBe('lost');
     hidden.mockReturnValue(false);
     c.back();
+    expect(state().phase).toBe('starting');
   });
 });
