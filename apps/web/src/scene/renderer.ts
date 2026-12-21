@@ -69,6 +69,7 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
     // Asking for compiler messages makes the browser wait for the graphics driver.
     gl.debug.checkShaderErrors = import.meta.env.DEV;
     watch(el, gl, context);
+    return gl;
   } catch (e) {
   }
 }
