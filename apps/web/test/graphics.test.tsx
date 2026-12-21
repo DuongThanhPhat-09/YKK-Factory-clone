@@ -141,5 +141,6 @@ describe('Getting a renderer', () => {
     made.fail = new Error('no such precision');
     const e = tryIt() as GraphicsError;
     expect(given).toHaveLength(1);
+    expect(alive()).toBe(0);
   });
 });
