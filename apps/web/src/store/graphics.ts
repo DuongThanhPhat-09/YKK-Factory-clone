@@ -58,3 +58,7 @@ function start(): void {
   useUi.setState((s) => ({ drawnQuality: startingQuality(s.quality) }));
   useGraphics.setState((s) => ({ phase: 'starting', canvas: s.canvas + 1 }));
 }
+
+/** The first pictures have been drawn. */
+export function drawn(): void {
+}
