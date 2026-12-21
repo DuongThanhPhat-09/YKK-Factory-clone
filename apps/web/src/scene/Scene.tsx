@@ -2,6 +2,7 @@ import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { BUILDINGS, YARD } from '@twin/shared';
 import { lazy, Suspense, useEffect, useRef } from 'react';
+import { drawn, useGraphics } from '../store/graphics';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { QualityStage } from './QualityStage';
