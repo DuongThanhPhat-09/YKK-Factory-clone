@@ -215,5 +215,6 @@ describe('Losing the picture', () => {
     expect(() => gl.forceContextLoss()).not.toThrow();
     c.back();
     expect(alive()).toBe(0);
+    expect(state().phase).toBe('failed');
   });
 });
