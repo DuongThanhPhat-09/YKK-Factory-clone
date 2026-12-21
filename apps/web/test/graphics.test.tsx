@@ -47,3 +47,6 @@ let asked: WebGLContextAttributes[];
 let refusals: number;
 let reason: string;
 const alive = () => given.filter((c) => !c.gone).length;
+
+function canvas(): HTMLCanvasElement {
+}
