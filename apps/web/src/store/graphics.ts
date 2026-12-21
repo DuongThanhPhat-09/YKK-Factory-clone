@@ -110,3 +110,7 @@ export function retry(): void {
   if (useGraphics.getState().phase !== 'failed') return;
   start();
 }
+
+/** As when the page is opened. For tests. */
+export function resetGraphics(): void {
+}
