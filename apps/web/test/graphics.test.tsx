@@ -50,4 +50,6 @@ const alive = () => given.filter((c) => !c.gone).length;
 
 function canvas(): HTMLCanvasElement {
   const el = document.createElement('canvas');
+  el.getContext = ((_: string, attributes: WebGLContextAttributes) => {
+  }) as never;
 }
