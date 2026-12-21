@@ -173,5 +173,6 @@ describe('Losing the picture', () => {
     shown().lose();
     vi.advanceTimersByTime(G.RESTORE_MS - 1);
     expect(state().phase).toBe('lost');
+    vi.advanceTimersByTime(1);
   });
 });
