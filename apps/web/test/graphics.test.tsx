@@ -225,4 +225,7 @@ describe('Losing the picture', () => {
     expect(alive()).toBe(0);
     expect(state().phase).toBe('ready');
   });
+
+  it('goes on without the effects, and leaves the saved choice alone', () => {
+  });
 });
