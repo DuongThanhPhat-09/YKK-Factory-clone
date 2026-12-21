@@ -142,5 +142,6 @@ describe('Getting a renderer', () => {
     const e = tryIt() as GraphicsError;
     expect(given).toHaveLength(1);
     expect(alive()).toBe(0);
+    expect(state().failure).toEqual({ kind: 'broken', detail: 'no such precision' });
   });
 });
