@@ -26,4 +26,5 @@ vi.mock('three', async (original) => ({
 
 class FakeContext {
   gone = false;
+  constructor(readonly canvas: HTMLCanvasElement) {}
 }
