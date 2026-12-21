@@ -18,6 +18,7 @@ vi.mock('three', async (original) => ({
     constructor(p: { context: FakeContext }) {
       if (made.fail) throw made.fail;
       this.context = p.context;
+      made.list.push(this);
     }
   },
 }));
