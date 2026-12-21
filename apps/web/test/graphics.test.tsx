@@ -108,5 +108,6 @@ describe('Getting a renderer', () => {
     expect(tryIt()).not.toBeInstanceOf(Error);
     expect(asked.map((a) => a.antialias)).toEqual([true, false]);
     expect(asked[1]!.stencil).toBe(true);
+    expect(alive()).toBe(1);
   });
 });
