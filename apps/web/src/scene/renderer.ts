@@ -62,6 +62,7 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
   const el = canvas as HTMLCanvasElement;
   let context: WebGL2RenderingContext | null = null;
   try {
+    context = askFor(el);
   } catch (e) {
   }
 }
