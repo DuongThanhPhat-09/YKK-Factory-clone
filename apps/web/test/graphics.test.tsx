@@ -25,4 +25,5 @@ vi.mock('three', async (original) => ({
 }));
 
 class FakeContext {
+  gone = false;
 }
