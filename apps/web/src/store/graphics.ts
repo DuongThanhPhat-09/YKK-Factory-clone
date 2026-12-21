@@ -77,4 +77,6 @@ export function lost(): void {
   const { phase } = useGraphics.getState();
   if (phase === 'failed' || phase === 'lost') return;
   useGraphics.setState({ phase: 'lost' });
+  const giveUp = () => {
+  };
 }
