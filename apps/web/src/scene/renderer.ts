@@ -65,6 +65,7 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
     context = askFor(el);
     const gl = new THREE.WebGLRenderer({ ...WANTED, canvas: el, context });
     gl.toneMapping = TONE_MAPPING;
+    gl.toneMappingExposure = 1.05;
   } catch (e) {
   }
 }
