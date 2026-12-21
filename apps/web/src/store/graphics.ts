@@ -49,3 +49,4 @@ export const useGraphics = create<Graphics>(() => ({
 }));
 
 const now = () => performance.now();
+let restartedAt = -Infinity;
