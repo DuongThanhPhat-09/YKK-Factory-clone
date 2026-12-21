@@ -114,4 +114,5 @@ export function retry(): void {
 /** As when the page is opened. For tests. */
 export function resetGraphics(): void {
   clearTimeout(timer);
+  restartedAt = -Infinity;
 }
