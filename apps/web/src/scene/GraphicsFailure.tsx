@@ -23,6 +23,8 @@ export function GraphicsFailure() {
           The 3D view is not available
         </p>
         <p className="mb-2 text-ink-2">{WHAT[failure?.kind ?? 'refused']}</p>
+        <ul className="mb-3 list-disc space-y-0.5 pl-5 text-ink-2">
+        </ul>
       </div>
     </div>
   );
