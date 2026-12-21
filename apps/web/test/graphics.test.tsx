@@ -182,5 +182,6 @@ describe('Losing the picture', () => {
   it('waits for a page that is not looked at', () => {
     const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
     const c = shown();
+    c.lose();
   });
 });
