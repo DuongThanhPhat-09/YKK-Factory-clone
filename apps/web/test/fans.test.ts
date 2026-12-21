@@ -27,6 +27,8 @@ describe('Fans in the roof', () => {
         const along = (x + b.width / 2 - 0.4) / step;
         expect(along % 1).toBeCloseTo(0.5);
         expect(CEILING_FAN).toBeLessThan(step / 2 - 0.1);
+        for (const { zone, id } of DEPARTMENTS.filter((d) => d.floorId === f.id && d.id.startsWith('WH')))
+          expect(x + CEILING_FAN < zone.x0 || x - CEILING_FAN > zone.x1, id).toBe(true);
       }
     },
   );
