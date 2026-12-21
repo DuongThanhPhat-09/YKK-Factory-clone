@@ -100,5 +100,6 @@ export function restored(): void {
   const { quality } = useUi.getState();
   if (startingQuality(quality) !== quality) {
     useUi.setState({ quality: startingQuality(quality) });
+    say('3D view restarted at medium quality');
   }
 }
