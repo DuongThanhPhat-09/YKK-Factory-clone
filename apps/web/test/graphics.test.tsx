@@ -266,5 +266,7 @@ describe('The way back', () => {
     G.failed({ kind: 'refused', detail: 'GL_RENDERER = Disabled' });
     render(<GraphicsFailure />);
     const text = host.textContent!;
+    for (const part of ['acceleration may be unavailable', 'open it again', 'edge://gpu', 'another browser'])
+      expect(text).toContain(part);
   });
 });
