@@ -199,5 +199,6 @@ describe('Losing the picture', () => {
       expect(alive()).toBe(0);
     }
     G.retry();
+    const c = shown();
   });
 });
