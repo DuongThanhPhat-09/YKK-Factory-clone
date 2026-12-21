@@ -80,4 +80,5 @@ beforeEach(() => {
   given = [];
   asked = [];
   refusals = 0;
+  reason = '';
 });
