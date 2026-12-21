@@ -10,3 +10,5 @@ import { startingQuality, useUi } from '../src/store/ui';
 
 /** Stands in for three's renderer, of which only what the app does with it matters here. */
 const made = vi.hoisted(() => ({ list: [] as { context: FakeContext }[], fail: null as Error | null }));
+vi.mock('three', async (original) => ({
+}));
