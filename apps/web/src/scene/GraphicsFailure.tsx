@@ -50,3 +50,7 @@ export function GraphicsFailure() {
     </div>
   );
 }
+
+/** While the browser is given time to bring the picture back. */
+export function Restoring() {
+}
