@@ -194,6 +194,7 @@ describe('Losing the picture', () => {
     for (const phase of ['starting', 'failed']) {
       const c = shown();
       c.lose();
+      c.back();
     }
   });
 });
