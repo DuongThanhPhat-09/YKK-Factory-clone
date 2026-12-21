@@ -211,11 +211,7 @@ function overheadParts(
       l.cyl('glow', '#fff4dd', 0.33, 0.03, [x, TRUSS_Y + 0.02, z], 'y', 18);
     }
   // Large slow fans between the trusses.
-  const fans = [0.25, 0.75].map((k): [number, number, number] => [
-    -w / 2 + 0.4 + (Math.floor(bays * k) + 0.5) * step,
-    TRUSS_Y + 0.35,
-    0,
-  ]);
+  const fans = ceilingFans(w, floorId).map((x): [number, number, number] => [x, TRUSS_Y + 0.35, 0]);
   for (const [x, y, z] of fans) {
     s.cyl('paint', '#59636f', 0.04, 1.25, [x, y + 0.65, z], 'y', 10);
     s.cyl('paint', '#e8ecef', 0.16, 0.2, [x, y + 0.12, z], 'y', 18);
