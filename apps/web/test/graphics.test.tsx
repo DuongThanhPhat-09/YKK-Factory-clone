@@ -150,5 +150,6 @@ describe('Getting a renderer', () => {
 describe('Losing the picture', () => {
   const shown = () => {
     tryIt();
+    G.drawn();
   };
 });
