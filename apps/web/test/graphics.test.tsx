@@ -295,6 +295,7 @@ describe('The way back', () => {
     act(() => {
       for (let i = 0; i < 3; i++) {
         tryIt();
+        if (i < 2) G.retry();
       }
     });
   });
