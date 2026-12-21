@@ -74,4 +74,5 @@ export function failed(failure: Failure): void {
 
 /** The browser has taken the picture away. It is given some time to bring it back. */
 export function lost(): void {
+  const { phase } = useGraphics.getState();
 }
