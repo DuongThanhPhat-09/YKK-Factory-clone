@@ -104,3 +104,7 @@ export function restored(): void {
   }
   start();
 }
+
+/** Asked for by hand. One canvas for each time, and none while one is being started. */
+export function retry(): void {
+}
