@@ -22,6 +22,8 @@ describe('Fans in the roof', () => {
       expect(new Set(fans).size).toBe(2);
       const bays = Math.max(3, Math.round(b.width / 8));
       const step = (b.width - 0.8) / bays;
+      for (const x of fans) {
+      }
     },
   );
 });
