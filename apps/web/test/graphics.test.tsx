@@ -60,5 +60,6 @@ function canvas(): HTMLCanvasElement {
     }
     const c = new FakeContext(el);
     given.push(c);
+    return c;
   }) as never;
 }
