@@ -377,6 +377,7 @@ A finer worker figure, rounder at close range on the same seventeen bones (11,10
 
 The browser can refuse the 3D graphics (WebGL 2), or take them away while the factory is shown. One common way: the process that draws for all its tabs crashes. In Edge 159 on the computer this was tested on, WebGL is refused for every page after the third such crash, with graphics acceleration still on, until every Edge window is closed and opened again.
 
+- **It cannot start.** A panel says so, with what to try and a **Retry** button. *Details* shows the reason the browser gave, which is also written to the console. Nothing is tried again by itself, and each press of Retry makes one canvas. After two crashes Edge blocks the page itself (*Web page caused context loss and was blocked*): Retry cannot help then, reloading the page does, and the panel says so.
 ## API
 
 Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suitable status code and `{ "error": "message" }`.
