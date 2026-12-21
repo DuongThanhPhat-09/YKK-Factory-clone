@@ -30,5 +30,6 @@ class FakeContext {
   isContextLost = () => this.gone;
   lose = () => {
     if (this.gone) throw new Error('INVALID_OPERATION: loseContext: context already lost');
+    this.gone = true;
   };
 }
