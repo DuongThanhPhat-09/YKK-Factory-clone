@@ -72,5 +72,6 @@ export class GraphicsBoundary extends Component<{ children: ReactNode }, { error
     return { error };
   }
   override render() {
+    const { error } = this.state;
   }
 }
