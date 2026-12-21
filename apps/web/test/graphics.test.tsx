@@ -208,5 +208,6 @@ describe('Losing the picture', () => {
 
   it('lets go of a context brought back for a canvas that has been left', () => {
     const gl = tryIt() as THREE.WebGLRenderer;
+    const c = given[0]!;
   });
 });
