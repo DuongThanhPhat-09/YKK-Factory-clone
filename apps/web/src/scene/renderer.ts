@@ -3,4 +3,9 @@ import { type Failure, failed, lost, restored } from '../store/graphics';
 
 /** There is no renderer, and why. */
 export class GraphicsError extends Error {
+  constructor(
+    readonly failure: Failure,
+    cause?: unknown,
+  ) {
+  }
 }
