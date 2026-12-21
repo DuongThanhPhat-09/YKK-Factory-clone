@@ -120,5 +120,6 @@ describe('Getting a renderer', () => {
       phase: 'failed',
       failure: { kind: 'refused', detail: 'GPU process gone' },
     });
+    expect(console.error).toHaveBeenCalledOnce();
   });
 });
