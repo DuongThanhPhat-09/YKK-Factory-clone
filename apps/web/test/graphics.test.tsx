@@ -303,5 +303,6 @@ describe('The way back', () => {
     G.retry();
     tryIt();
     G.drawn();
+    expect(state()).toMatchObject({ phase: 'ready', failures: 0, failure: null });
   });
 });
