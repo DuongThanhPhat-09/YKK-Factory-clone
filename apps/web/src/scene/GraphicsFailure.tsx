@@ -32,6 +32,12 @@ export function GraphicsFailure() {
           <li>Try another browser.</li>
         </ul>
         <div className="flex items-center gap-3">
+          <button
+            className="rounded-md bg-accent px-3 py-1.5 font-medium text-bg hover:brightness-110"
+            onClick={retry}
+          >
+            Retry
+          </button>
         </div>
       </div>
     </div>
