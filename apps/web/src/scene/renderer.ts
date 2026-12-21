@@ -59,4 +59,5 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
  * it only gets one on its second try.
  */
 export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRenderer {
+  const el = canvas as HTMLCanvasElement;
 }
