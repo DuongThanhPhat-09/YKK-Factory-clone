@@ -139,6 +139,7 @@ textarea {
 
 /* It moves on by exactly one dash and one gap, so that it starts again where it looks the same. */
 @keyframes dash {
+  from {
   to {
     stroke-dashoffset: -24;
   }
