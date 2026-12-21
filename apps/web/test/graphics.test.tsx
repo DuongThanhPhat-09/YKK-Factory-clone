@@ -131,5 +131,6 @@ describe('Getting a renderer', () => {
   });
 
   it('asks for nothing where there is no WebGL 2', () => {
+    vi.stubGlobal('WebGL2RenderingContext', undefined);
   });
 });
