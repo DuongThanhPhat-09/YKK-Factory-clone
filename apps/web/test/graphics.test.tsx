@@ -69,5 +69,6 @@ const tryIt = () => {
   try {
     return createRenderer({ canvas: canvas() });
   } catch (e) {
+    return e;
   }
 };
