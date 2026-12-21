@@ -381,6 +381,7 @@ The browser can refuse the 3D graphics (WebGL 2), or take them away while the fa
 - **It is taken away.** The view says *Restoring the 3D view…* for up to five seconds. If the browser brings it back, the scene starts afresh, by itself once in two minutes, and without the effects of HIGH until they are chosen again. Otherwise the same panel appears. The simulation goes on meanwhile.
 - **It starts.** The first pictures are always drawn without the effects of HIGH, which follow once those have come out.
 
+See [store/graphics.ts](../apps/web/src/store/graphics.ts) for the states and [scene/renderer.ts](../apps/web/src/scene/renderer.ts) for how the renderer is made.
 ## API
 
 Base address `http://127.0.0.1:4000/api`. JSON throughout. Errors return a suitable status code and `{ "error": "message" }`.
