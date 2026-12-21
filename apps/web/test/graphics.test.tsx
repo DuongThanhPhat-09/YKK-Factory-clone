@@ -241,5 +241,6 @@ describe('Starting', () => {
   it('leaves the effects of HIGH for after the first pictures', () => {
     expect((['LOW', 'MEDIUM', 'HIGH'] as const).map(startingQuality)).toEqual(['LOW', 'MEDIUM', 'MEDIUM']);
     useUi.setState({ quality: 'HIGH', drawnQuality: 'HIGH' });
+    G.failed({ kind: 'refused', detail: '' });
   });
 });
