@@ -97,5 +97,6 @@ describe('Getting a renderer', () => {
     const gl = tryIt() as THREE.WebGLRenderer;
     expect(asked).toHaveLength(1);
     expect(alive()).toBe(1);
+    expect(gl.toneMapping).toBe(THREE.ACESFilmicToneMapping);
   });
 });
