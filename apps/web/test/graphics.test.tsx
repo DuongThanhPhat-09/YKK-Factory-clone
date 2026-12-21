@@ -300,5 +300,6 @@ describe('The way back', () => {
     });
     expect(host.textContent).toContain('Tried 3 times');
     expect(given).toHaveLength(0);
+    G.retry();
   });
 });
