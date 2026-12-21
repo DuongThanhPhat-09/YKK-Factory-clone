@@ -141,6 +141,7 @@ textarea {
 @keyframes dash {
   from {
     stroke-dashoffset: var(--dash-from, 0px);
+  }
   to {
     stroke-dashoffset: -24;
   }
