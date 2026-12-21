@@ -171,6 +171,7 @@ function wallParts(len: number, seed: number, solid: boolean, doorway: Doorway |
 export function ceilingFans(w: number, floorId: string): number[] {
   const bays = Math.max(3, Math.round(w / 8));
   const step = (w - 0.8) / bays;
+  const stores = DEPARTMENTS.filter((x) => x.floorId === floorId && x.id.startsWith('WH'));
 }
 /** Roof structure and lights, seen when the camera is down among the machines. */
 function overheadParts(
