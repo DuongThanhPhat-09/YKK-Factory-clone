@@ -126,5 +126,6 @@ describe('Getting a renderer', () => {
   it('knows when only loading the page again can help', () => {
     refusals = 99;
     reason = 'Web page caused context loss and was blocked';
+    tryIt();
   });
 });
