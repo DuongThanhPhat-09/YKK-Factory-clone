@@ -29,6 +29,7 @@ export function bladesOf(
   hub: number,
 ): THREE.BufferGeometry {
   const b = new Builder();
+  const from = hub + 0.08;
   for (const k of range(blades)) {
     const a = (k * 2 * Math.PI) / blades;
     b.box(
