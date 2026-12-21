@@ -52,5 +52,7 @@ function canvas(): HTMLCanvasElement {
   const el = document.createElement('canvas');
   el.getContext = ((_: string, attributes: WebGLContextAttributes) => {
     asked.push(attributes);
+    if (refusals > 0) {
+    }
   }) as never;
 }
