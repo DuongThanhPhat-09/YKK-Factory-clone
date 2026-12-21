@@ -32,4 +32,6 @@ interface Graphics {
   /** Number of the canvas. Another one is another canvas. */
   canvas: number;
   failure: Failure | null;
+  /** Tries in a row that came to nothing. */
+  failures: number;
 }
