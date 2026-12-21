@@ -35,3 +35,6 @@ interface Graphics {
   /** Tries in a row that came to nothing. */
   failures: number;
 }
+
+/** How long the browser is given to bring the picture back. After a crash it takes about a second. */
+export const RESTORE_MS = 5000;
