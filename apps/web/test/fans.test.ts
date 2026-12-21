@@ -23,6 +23,8 @@ describe('Fans in the roof', () => {
       const bays = Math.max(3, Math.round(b.width / 8));
       const step = (b.width - 0.8) / bays;
       for (const x of fans) {
+        // Halfway between two trusses, with room for the blades.
+        const along = (x + b.width / 2 - 0.4) / step;
       }
     },
   );
