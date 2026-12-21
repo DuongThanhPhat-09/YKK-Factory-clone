@@ -193,6 +193,7 @@ describe('Losing the picture', () => {
   it('starts by itself once, not time after time', () => {
     for (const phase of ['starting', 'failed']) {
       const c = shown();
+      c.lose();
     }
   });
 });
