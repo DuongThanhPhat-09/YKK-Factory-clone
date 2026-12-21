@@ -43,3 +43,5 @@ class FakeContext {
 /** Contexts the browser gave out, and what it was asked for. */
 let given: FakeContext[];
 let asked: WebGLContextAttributes[];
+/** How many times it refuses, with what reason. */
+let refusals: number;
