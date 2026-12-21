@@ -114,5 +114,6 @@ describe('Getting a renderer', () => {
   it('gives up after that, with the reason of the browser, here and in the console', () => {
     refusals = 99;
     reason = 'GPU process gone';
+    expect(tryIt()).toBeInstanceOf(GraphicsError);
   });
 });
