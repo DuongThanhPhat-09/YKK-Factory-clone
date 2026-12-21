@@ -122,4 +122,7 @@ describe('Getting a renderer', () => {
     });
     expect(console.error).toHaveBeenCalledOnce();
   });
+
+  it('knows when only loading the page again can help', () => {
+  });
 });
