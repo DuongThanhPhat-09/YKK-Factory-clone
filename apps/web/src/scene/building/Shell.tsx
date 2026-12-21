@@ -179,6 +179,7 @@ export function ceilingFans(w: number, floorId: string): number[] {
     );
   return [0.25, 0.75].map((k) => free[Math.floor(free.length * k)]!);
 }
+
 /** Roof structure and lights, seen when the camera is down among the machines. */
 function overheadParts(
   w: number,
