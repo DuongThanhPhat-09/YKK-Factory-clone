@@ -200,5 +200,6 @@ describe('Losing the picture', () => {
     }
     G.retry();
     const c = shown();
+    vi.advanceTimersByTime(G.CALM_MS);
   });
 });
