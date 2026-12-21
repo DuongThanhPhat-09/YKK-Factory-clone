@@ -118,6 +118,7 @@ describe('Getting a renderer', () => {
     expect(asked).toHaveLength(2);
     expect(state()).toMatchObject({
       phase: 'failed',
+      failure: { kind: 'refused', detail: 'GPU process gone' },
     });
   });
 });
