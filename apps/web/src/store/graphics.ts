@@ -11,3 +11,12 @@ import { startingQuality, useUi } from './ui';
  * someone has to ask for.
  */
 export type GraphicsPhase = 'starting' | 'ready' | 'lost' | 'failed';
+
+/**
+ * - unsupported: the browser has no WebGL 2 at all
+ * - refused: it has, but gave none out
+ * - blocked: it gives none to this page any more, until the page is loaded again, having taken them away from it before
+ * - broken: it gave one out, with which the renderer could not be set up
+ * - lost: it took it away while the picture was shown
+ */
+export type FailureKind = 'unsupported' | 'refused' | 'blocked' | 'broken' | 'lost';
