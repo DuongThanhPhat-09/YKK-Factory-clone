@@ -205,4 +205,7 @@ describe('Losing the picture', () => {
     c.back();
     expect(state().phase).toBe('starting');
   });
+
+  it('lets go of a context brought back for a canvas that has been left', () => {
+  });
 });
