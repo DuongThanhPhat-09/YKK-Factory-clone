@@ -286,5 +286,6 @@ describe('The way back', () => {
     act(() => {
       for (let i = 0; i < 10; i++) button().click();
     });
+    expect(state()).toMatchObject({ phase: 'starting', canvas: 1 });
   });
 });
