@@ -29,3 +29,6 @@ const MODEST: WebGLContextAttributes = { ...WANTED, antialias: false, powerPrefe
 
 /** The canvas that is shown. What happens to others, which have been left, does not matter any more. */
 let current: EventTarget | null = null;
+
+const release = (context: WebGL2RenderingContext) =>
+  context.getExtension('WEBGL_lose_context')?.loseContext();
