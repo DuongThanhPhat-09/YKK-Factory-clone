@@ -67,4 +67,5 @@ export function Restoring() {
  * is a fault of the app, and goes on to whoever shows those.
  */
 export class GraphicsBoundary extends Component<{ children: ReactNode }, { error: unknown }> {
+  override state = { error: null as unknown };
 }
