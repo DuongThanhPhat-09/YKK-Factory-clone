@@ -45,4 +45,5 @@ export const useGraphics = create<Graphics>(() => ({
   phase: 'starting',
   canvas: 0,
   failure: null,
+  failures: 0,
 }));
