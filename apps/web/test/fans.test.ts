@@ -32,4 +32,7 @@ describe('Fans in the roof', () => {
       }
     },
   );
+
+  it('have blades that lean about their own length, all alike', () => {
+  });
 });
