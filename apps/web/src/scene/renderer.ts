@@ -68,6 +68,7 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
     gl.toneMappingExposure = 1.05;
     // Asking for compiler messages makes the browser wait for the graphics driver.
     gl.debug.checkShaderErrors = import.meta.env.DEV;
+    watch(el, gl, context);
   } catch (e) {
   }
 }
