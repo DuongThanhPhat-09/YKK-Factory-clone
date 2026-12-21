@@ -42,4 +42,5 @@ export const RESTORE_MS = 5000;
 export const CALM_MS = 120_000;
 
 export const useGraphics = create<Graphics>(() => ({
+  phase: 'starting',
 }));
