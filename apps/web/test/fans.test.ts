@@ -5,3 +5,7 @@ import { BUILDINGS, DEPARTMENTS } from '@twin/shared';
 import { describe, expect, it, vi } from 'vitest';
 import { bladesOf, CEILING_FAN } from '../src/scene/building/Ambience';
 import { ceilingFans } from '../src/scene/building/Shell';
+
+/** Signs and panels are painted as the modules load. Nothing here looks at the paint. */
+vi.hoisted(() => {
+});
