@@ -39,4 +39,5 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
     throw new GraphicsError({ kind: 'unsupported', detail: 'This browser has no WebGL 2.' });
   let said = '';
   const listen = (e: Event) => (said = (e as WebGLContextEvent).statusMessage || said);
+  canvas.addEventListener('webglcontextcreationerror', listen);
 }
