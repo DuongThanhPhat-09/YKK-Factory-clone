@@ -190,7 +190,7 @@ export function RouteDiagram({
       </defs>
       {route.streams.map((s, r) => {
         const y = yOf(r) + H / 2;
-        const endX = xOf(s.steps.length - 1) + W;
+        const endX = endOf(r);
         return (
           <g key={s.name}>
             <text x={80} y={y + 4} textAnchor="end" fill="#9fb0c8" fontSize={12} fontWeight={600}>
