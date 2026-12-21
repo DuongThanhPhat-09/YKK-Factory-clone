@@ -26,6 +26,7 @@ describe('Fans in the roof', () => {
         // Halfway between two trusses, with room for the blades.
         const along = (x + b.width / 2 - 0.4) / step;
         expect(along % 1).toBeCloseTo(0.5);
+        expect(CEILING_FAN).toBeLessThan(step / 2 - 0.1);
       }
     },
   );
