@@ -159,5 +159,6 @@ describe('Losing the picture', () => {
     c.lose();
     expect(state()).toMatchObject({ phase: 'lost', canvas: 0 });
     vi.advanceTimersByTime(1000);
+    c.back();
   });
 });
