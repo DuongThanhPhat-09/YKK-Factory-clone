@@ -263,5 +263,6 @@ describe('The way back', () => {
   });
 
   it('says what can be done, and shows what the browser said', () => {
+    G.failed({ kind: 'refused', detail: 'GL_RENDERER = Disabled' });
   });
 });
