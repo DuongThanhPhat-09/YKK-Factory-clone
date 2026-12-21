@@ -33,4 +33,6 @@ class FakeContext {
     this.gone = true;
     this.canvas.dispatchEvent(new Event('webglcontextlost'));
   };
+  back = () => {
+  };
 }
