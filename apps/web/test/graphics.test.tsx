@@ -273,5 +273,6 @@ describe('The way back', () => {
   });
 
   it('says to reload the page only when that can help', () => {
+    G.failed({ kind: 'blocked', detail: '' });
   });
 });
