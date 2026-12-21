@@ -7,3 +7,6 @@ import { GraphicsBoundary, GraphicsFailure } from '../src/scene/GraphicsFailure'
 import { createRenderer, GraphicsError } from '../src/scene/renderer';
 import * as G from '../src/store/graphics';
 import { startingQuality, useUi } from '../src/store/ui';
+
+/** Stands in for three's renderer, of which only what the app does with it matters here. */
+const made = vi.hoisted(() => ({ list: [] as { context: FakeContext }[], fail: null as Error | null }));
