@@ -284,6 +284,7 @@ describe('The way back', () => {
     G.failed({ kind: 'refused', detail: '' });
     render(<GraphicsFailure />);
     act(() => {
+      for (let i = 0; i < 10; i++) button().click();
     });
   });
 });
