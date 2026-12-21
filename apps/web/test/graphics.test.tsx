@@ -117,6 +117,7 @@ describe('Getting a renderer', () => {
     expect(tryIt()).toBeInstanceOf(GraphicsError);
     expect(asked).toHaveLength(2);
     expect(state()).toMatchObject({
+      phase: 'failed',
     });
   });
 });
