@@ -83,4 +83,5 @@ beforeEach(() => {
   reason = '';
   made.list = [];
   made.fail = null;
+  G.resetGraphics();
 });
