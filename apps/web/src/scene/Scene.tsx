@@ -121,6 +121,7 @@ export default function Scene({ active }: { active: boolean }) {
         style={{ opacity: 0 }}
       />
       <LabelLayer />
+      {phase === 'lost' && <Restoring />}
     </GraphicsBoundary>
   );
 }
