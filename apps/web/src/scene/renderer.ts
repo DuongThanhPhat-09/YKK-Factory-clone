@@ -44,6 +44,8 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
     const context = canvas.getContext('webgl2', WANTED) ?? canvas.getContext('webgl2', MODEST);
     if (context && !context.isContextLost()) return context;
     throw new GraphicsError({
+      // Chromium: "Web page caused context loss and was blocked".
+      kind: /was blocked/i.test(said) ? 'blocked' : 'refused',
     });
   } finally {
   }
