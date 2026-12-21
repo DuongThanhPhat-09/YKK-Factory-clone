@@ -38,5 +38,6 @@ describe('Fans in the roof', () => {
     g.computeBoundingBox();
     // Leant about anything else, some stood out of the plane they turn in by 19 cm.
     expect(g.boundingBox!.max.z).toBeLessThan(0.05);
+    expect(g.boundingBox!.min.z).toBeGreaterThan(-0.05);
   });
 });
