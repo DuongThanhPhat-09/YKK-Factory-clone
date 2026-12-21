@@ -44,4 +44,5 @@ export const CALM_MS = 120_000;
 export const useGraphics = create<Graphics>(() => ({
   phase: 'starting',
   canvas: 0,
+  failure: null,
 }));
