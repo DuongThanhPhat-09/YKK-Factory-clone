@@ -71,5 +71,6 @@ export function createRenderer({ canvas }: { canvas: unknown }): THREE.WebGLRend
     watch(el, gl, context);
     return gl;
   } catch (e) {
+    if (context) release(context);
   }
 }
