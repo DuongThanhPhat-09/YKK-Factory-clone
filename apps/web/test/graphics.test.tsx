@@ -78,4 +78,5 @@ beforeEach(() => {
   vi.stubGlobal('WebGL2RenderingContext', class {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
   given = [];
+  asked = [];
 });
