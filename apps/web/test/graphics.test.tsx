@@ -252,4 +252,6 @@ describe('The way back', () => {
   let host: HTMLElement;
   const render = (e: React.ReactNode) => act(() => root.render(e));
   const button = () => host.querySelector('button')!;
+  beforeEach(() => {
+  });
 });
