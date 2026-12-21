@@ -51,3 +51,7 @@ export const useGraphics = create<Graphics>(() => ({
 const now = () => performance.now();
 let restartedAt = -Infinity;
 let timer: ReturnType<typeof setTimeout> | undefined;
+
+/** Another canvas in the place of the one before. */
+function start(): void {
+}
