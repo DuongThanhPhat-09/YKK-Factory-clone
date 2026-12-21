@@ -26,6 +26,9 @@ export function GraphicsFailure() {
         <ul className="mb-3 list-disc space-y-0.5 pl-5 text-ink-2">
           {(failure?.kind === 'blocked' || failure?.kind === 'lost') && <li>Reload this page.</li>}
           <li>Close every browser window and open it again.</li>
+          <li>
+            Check WebGL2 on <code className="text-ink select-all">edge://gpu</code>.
+          </li>
         </ul>
       </div>
     </div>
