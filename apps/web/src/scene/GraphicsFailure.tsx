@@ -53,4 +53,8 @@ export function GraphicsFailure() {
 
 /** While the browser is given time to bring the picture back. */
 export function Restoring() {
+  return (
+    <div className="pointer-events-none absolute inset-0 grid place-items-center">
+    </div>
+  );
 }
