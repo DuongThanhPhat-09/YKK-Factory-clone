@@ -139,5 +139,6 @@ describe('Getting a renderer', () => {
 
   it('lets go of the context when the renderer cannot be set up with it', () => {
     made.fail = new Error('no such precision');
+    const e = tryIt() as GraphicsError;
   });
 });
