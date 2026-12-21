@@ -86,3 +86,5 @@ beforeEach(() => {
   G.resetGraphics();
   useUi.setState({ quality: 'MEDIUM', drawnQuality: 'MEDIUM' });
 });
+afterEach(() => {
+});
