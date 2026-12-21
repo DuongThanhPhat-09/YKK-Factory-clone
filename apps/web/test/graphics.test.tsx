@@ -293,6 +293,8 @@ describe('The way back', () => {
     render(<GraphicsFailure />);
     refusals = 6;
     act(() => {
+      for (let i = 0; i < 3; i++) {
+      }
     });
   });
 });
