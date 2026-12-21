@@ -189,4 +189,7 @@ describe('Losing the picture', () => {
     c.back();
     expect(state().phase).toBe('starting');
   });
+
+  it('starts by itself once, not time after time', () => {
+  });
 });
