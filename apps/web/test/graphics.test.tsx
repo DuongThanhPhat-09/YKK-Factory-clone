@@ -93,4 +93,6 @@ afterEach(() => {
 });
 
 describe('Getting a renderer', () => {
+  it('asks once when the browser agrees', () => {
+  });
 });
