@@ -49,5 +49,6 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
       detail: said || 'The browser gave out no WebGL 2 context, and no reason.',
     });
   } finally {
+    canvas.removeEventListener('webglcontextcreationerror', listen);
   }
 }
