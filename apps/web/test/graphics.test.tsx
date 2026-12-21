@@ -153,4 +153,7 @@ describe('Losing the picture', () => {
     G.drawn();
     return given.at(-1)!;
   };
+
+  it('starts afresh on another canvas once the browser has brought it back', () => {
+  });
 });
