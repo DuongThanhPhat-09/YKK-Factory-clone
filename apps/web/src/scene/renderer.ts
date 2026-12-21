@@ -24,3 +24,5 @@ const WANTED: WebGLContextAttributes = {
   preserveDrawingBuffer: false,
   powerPreference: 'high-performance',
 };
+/** What every WebGL 2 has. The outline still works, edges are not rounded, and the card is the browser's choice. */
+const MODEST: WebGLContextAttributes = { ...WANTED, antialias: false, powerPreference: 'default' };
