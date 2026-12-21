@@ -99,5 +99,6 @@ describe('Getting a renderer', () => {
     expect(alive()).toBe(1);
     expect(gl.toneMapping).toBe(THREE.ACESFilmicToneMapping);
     expect(state().phase).toBe('starting');
+    G.drawn();
   });
 });
