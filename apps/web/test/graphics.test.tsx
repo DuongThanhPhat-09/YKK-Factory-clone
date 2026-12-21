@@ -230,5 +230,6 @@ describe('Losing the picture', () => {
     useUi.getState().setQuality('HIGH');
     const c = shown();
     c.lose();
+    c.back();
   });
 });
