@@ -161,5 +161,7 @@ describe('Losing the picture', () => {
     vi.advanceTimersByTime(1000);
     c.back();
     expect(state()).toMatchObject({ phase: 'starting', canvas: 1 });
+    // The one before is not kept beside the new one.
+    expect(alive()).toBe(0);
   });
 });
