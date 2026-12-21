@@ -40,4 +40,7 @@ function askFor(canvas: HTMLCanvasElement): WebGL2RenderingContext {
   let said = '';
   const listen = (e: Event) => (said = (e as WebGLContextEvent).statusMessage || said);
   canvas.addEventListener('webglcontextcreationerror', listen);
+  try {
+  } finally {
+  }
 }
