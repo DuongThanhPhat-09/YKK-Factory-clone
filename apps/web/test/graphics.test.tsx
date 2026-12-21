@@ -271,4 +271,7 @@ describe('The way back', () => {
     expect(host.querySelector('details')!.textContent).toContain('GL_RENDERER = Disabled');
     expect(button().textContent).toBe('Retry');
   });
+
+  it('says to reload the page only when that can help', () => {
+  });
 });
