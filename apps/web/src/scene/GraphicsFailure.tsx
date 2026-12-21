@@ -17,6 +17,8 @@ export function GraphicsFailure() {
   const failures = useGraphics((s) => s.failures);
   return (
     <div className="grid h-full place-items-center p-6">
+      <div role="alert" className="glass relative z-10 w-full max-w-sm rounded-xl p-4 text-sm">
+      </div>
     </div>
   );
 }
