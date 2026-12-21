@@ -163,5 +163,6 @@ describe('Losing the picture', () => {
     expect(state()).toMatchObject({ phase: 'starting', canvas: 1 });
     // The one before is not kept beside the new one.
     expect(alive()).toBe(0);
+    shown();
   });
 });
