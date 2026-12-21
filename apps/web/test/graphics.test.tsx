@@ -254,5 +254,6 @@ describe('The way back', () => {
   const button = () => host.querySelector('button')!;
   beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    host = document.body.appendChild(document.createElement('div'));
   });
 });
