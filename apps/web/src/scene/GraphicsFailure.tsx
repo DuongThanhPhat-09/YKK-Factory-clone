@@ -8,4 +8,5 @@ const WHAT: Record<FailureKind, string> = {
   refused: 'The browser did not start the 3D graphics. Graphics acceleration may be unavailable.',
   blocked: 'The browser blocks 3D graphics on this page since they stopped working.',
   broken: 'The 3D graphics could not be set up. Graphics acceleration may be unavailable.',
+  lost: 'The browser stopped the 3D graphics. Graphics acceleration may be unavailable.',
 };
