@@ -29,6 +29,10 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
     <td width="50%"><img src="docs/images/dyeing.jpg" alt="Dyeing machines, dryers and tanks"><br>Dyeing department</td>
     <td width="50%"><img src="docs/images/warehouse.jpg" alt="Racks of the automated warehouse"><br>Automated warehouse</td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/night.jpg" alt="The factory site at night"><br>Night lighting</td>
+    <td width="50%"><img src="docs/images/processes.jpg" alt="Process diagram from yarn to shipping"><br>Process route of a coil zipper</td>
+  </tr>
 </table>
 
 ## Getting started
