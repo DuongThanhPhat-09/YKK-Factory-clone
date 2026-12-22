@@ -21,6 +21,10 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 ## Screenshots
 
 <table>
+  <tr>
+    <td width="50%"><img src="docs/images/floor.jpg" alt="Factory 3 floor seen from above"><br>Factory 3, floor 1: fasteners, packing and warehouse</td>
+    <td width="50%"><img src="docs/images/weaving.jpg" alt="Weaving machine with its status card"><br>A weaving machine up close</td>
+  </tr>
 </table>
 
 ## Getting started
