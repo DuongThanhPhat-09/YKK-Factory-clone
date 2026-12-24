@@ -53,7 +53,6 @@ interface UiStore {
   route: ProductId | null;
   flowMode: FlowMode;
   flowFilter: FlowFilter;
-  showBottlenecks: boolean;
   /** Everything about the selection is shown, rather than the essentials. */
   details: boolean;
   /** Selected batch. */
@@ -81,7 +80,7 @@ interface UiStore {
   setQuality: (q: Quality) => void;
   setAdaptive: (on: boolean) => void;
   setLighting: (l: LightingPreset) => void;
-  toggle: (key: 'showLabels' | 'showFlow' | 'showShell' | 'showBottlenecks') => void;
+  toggle: (key: 'showLabels' | 'showFlow' | 'showShell') => void;
   setFlowMode: (m: FlowMode) => void;
   setFlowFilter: (f: Partial<FlowFilter>) => void;
   setDetails: (on: boolean) => void;
@@ -155,7 +154,6 @@ export const useUi = create<UiStore>((set) => {
     route: null,
     flowMode: 'overview',
     flowFilter: NO_FILTER,
-    showBottlenecks: false,
     details: false,
     batchId: null,
     focusId: null,
