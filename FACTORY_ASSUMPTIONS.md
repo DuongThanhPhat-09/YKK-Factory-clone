@@ -2,7 +2,7 @@
 
 **Conceptual 3D Simulation - Not an Actual Plant Layout**
 
-This is an independent demonstration and simulation. It is not an official YKK system. Nothing in it should be read as a statement about how any YKK site is built or run.
+This is an independent demonstration and simulation. The factory is fictional. Nothing in it should be read as a statement about how the site of any company is built or run.
 
 **In short:** which departments sit in which building (section 1) was supplied in the project brief. Everything else was invented.
 
@@ -12,13 +12,12 @@ Supplied in the project brief. It has **not** been checked against any other sou
 
 | Information | As supplied |
 |---|---|
-| Location | Nhon Trach, Dong Nai, Vietnam |
 | Buildings | Three main factory buildings |
 | Factory 1 | Slider manufacturing, automated warehouse |
 | Factory 2, floor 1 | Dyeing, tape and chain storage |
 | Factory 2, floor 2 | Weaving |
 | Factory 3, floor 1 | Coil fasteners, metal fasteners, packing, shipping warehouse |
-| Factory 3, floor 2 | Coil fasteners, Vislon fasteners |
+| Factory 3, floor 2 | Coil fasteners, Plastic fasteners |
 
 ## 2. Conceptual assumptions
 
@@ -40,7 +39,7 @@ Invented so that the factory could be drawn and simulated.
 **Process**
 
 - The order of process steps, and which step feeds which.
-- A product mix of 50% coil, 28% Vislon and 22% metal, and a base demand of 280 zippers per simulated minute.
+- A product mix of 50% coil, 28% plastic and 22% metal, and a base demand of 280 zippers per simulated minute.
 - That all three products share the same woven and dyed tape, sliders, final assembly and packing line.
 
 **Material flow**
@@ -59,7 +58,7 @@ Invented so that the factory could be drawn and simulated.
 
 The version that runs in the browser is made to be looked at. These are choices for a lively picture, not statements about any factory:
 
-- How full the stores are: 50 to 70 % in Factory 1, 55 to 75 % in Factory 2 and 60 to 80 % in Factory 3. They are not inventory levels of YKK or anybody else.
+- How full the stores are: 50 to 70 % in Factory 1, 55 to 75 % in Factory 2 and 60 to 80 % in Factory 3. They are not the inventory levels of any company.
 - That every stage keeps step with the others at about 235 zippers a minute, and speeds up or slows down by itself when the stock it fills is low or high.
 - The fourteen workers: their number, their work, their rounds, how long they take and how they look. They are made up, known by a number only, and stand for nobody. Their clothes are plain work clothes, not the uniform of any company. Nobody is tracked: they are drawn figures that follow a timetable.
 - The walkways, crossings, flashing floor lights, tables, benches, shelves and fans, and the rule that people wait at the kerb until vehicles make way. They are not a safety concept.
@@ -112,7 +111,7 @@ These simplify real manufacturing, and someone with process knowledge should ass
 - **Routes.** Real sequences vary by product, colour, size and finish. Each category here has one route.
 - **Dyeing.** No dye recipe, chemical, temperature curve or dosing is represented. "Illustrative batch progress" is a visual aid only. Dyeing is modelled as a step with a speed.
 - **Surface processing.** A generic finishing step: barrels of parts are lifted from tank to tank. The colours of the tanks mean nothing. No plating or coating chemistry is represented.
-- **Element forming.** Coil, Vislon and metal elements are modelled by speed and material use alone.
+- **Element forming.** Coil, plastic and metal elements are modelled by speed and material use alone.
 - **Material use.** Figures such as 0.25 m of chain per zipper are placeholders.
 - **Mixing.** Stock of the same kind is interchangeable. Real dye lots, shades and sizes must be kept apart.
 - **Inspection.** Modelled as a chance of rejection that grows with machine wear and warnings. No real quality standard or defect type is represented. Seven stages inspect and set rejects aside as batches of their own; losses elsewhere count as scrap.
