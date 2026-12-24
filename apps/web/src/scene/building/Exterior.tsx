@@ -1,6 +1,6 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import { type BuildingDef, BUILDINGS, MACHINES } from '@twin/shared';
-import { Bell, DoorOpen } from 'lucide-react';
+import { DoorOpen } from 'lucide-react';
 import { type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { simRunning, useLive } from '../../store/live';
@@ -360,9 +360,6 @@ export function Exterior({ b }: { b: BuildingDef }) {
   const showLabels = useUi((s) => s.showLabels);
   // Seen from outside, material flow needs the buildings opened up.
   const xray = useUi((s) => s.showFlow) && !insideAny;
-  const server = useLive((s) => s.source === 'server');
-  const oee = useLive((s) => Math.round((s.live?.kpis.buildings[b.id]?.oee ?? 0) * 100));
-  const alarms = useLive((s) => s.live?.kpis.buildings[b.id]?.activeAlarms ?? 0);
   const [hover, setHover] = useState(false);
   const height = b.floors.length * b.floorHeight + 1.4;
   const edges = useMemo(
@@ -432,22 +429,8 @@ export function Exterior({ b }: { b: BuildingDef }) {
               }}
             >
               <button className="block text-left" onClick={() => select(b.id)}>
-                <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  {b.name}
-                  {alarms > 0 && (
-                    <span
-                      className="tnum flex items-center gap-1 rounded bg-crit/20 px-1.5 text-[11px] text-red-300"
-                      aria-label={`${alarms} active alarm${alarms > 1 ? 's' : ''}`}
-                    >
-                      <Bell size={11} aria-hidden /> {alarms}
-                    </span>
-                  )}
-                </span>
-                {!xray && (
-                  <span className="tnum block text-[11px] text-ink-2">
-                    {server ? `OEE ${oee}%` : b.focus}
-                  </span>
-                )}
+                <span className="flex items-center gap-2 text-sm font-semibold text-ink">{b.name}</span>
+                {!xray && <span className="block text-[11px] text-ink-2">{b.focus}</span>}
               </button>
               {selected && (
                 <button
