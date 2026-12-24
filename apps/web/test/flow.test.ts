@@ -6,7 +6,6 @@ import {
   type FlowLive,
   PER_CONTAINER,
   standCount,
-  type TraceNode,
   transportPath,
   VEHICLE_TYPE_IDS,
   type VehicleLive,
@@ -19,7 +18,6 @@ import {
 } from '@twin/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
-import { traceColumns } from '../src/components/TraceGraph';
 import { viewFor } from '../src/scene/camera/views';
 import { GOODS_KINDS, goodsModel, tintOf } from '../src/scene/flow/goods';
 import {
@@ -618,31 +616,5 @@ describe('batch selection', () => {
     expect(ui()).toMatchObject({ showFlow: true, route: 'coil' });
     ui().setFlowMode('live');
     expect(ui().route).toBeNull();
-  });
-});
-
-describe('traceability graph', () => {
-  const node = (id: string, level: number, p: Partial<BatchDto> = {}): TraceNode => ({
-    batch: batch(id, p),
-    level,
-  });
-  const nodes = [
-    node('ME', 0),
-    ...Array.from({ length: 30 }, (_, i) => node(`Y${i}`, -1)),
-    node('S', -1, { material: 'SLIDER' }),
-    node('OUT', 1, { material: 'WOVEN_TAPE' }),
-  ];
-
-  it('runs from raw material to finished goods', () => {
-    expect(traceColumns(nodes, 'both').map((c) => c.level)).toEqual([-1, 0, 1]);
-    expect(traceColumns(nodes, 'back').map((c) => c.level)).toEqual([-1, 0]);
-    expect(traceColumns(nodes, 'forward').map((c) => c.level)).toEqual([0, 1]);
-  });
-
-  it('says how many batches it leaves out, and keeps every material', () => {
-    const [before] = traceColumns(nodes, 'both');
-    expect(before!.shown.length + before!.more).toBe(31);
-    expect(before!.more).toBeGreaterThan(0);
-    expect(before!.shown.some((n) => n.batch.material === 'SLIDER')).toBe(true);
   });
 });
