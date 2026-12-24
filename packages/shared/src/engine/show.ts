@@ -35,10 +35,10 @@ export const SHOW_LEVELS: Readonly<Record<string, Level>> = {
   slider: level(12, 0.12, 340, 0.7),
   tape: level(18, 0.14, 360, 0.4),
   'chain-coil': level(14, 0.14, 300, 1.9),
-  'chain-vislon': level(10, 0.14, 410, 3.3),
+  'chain-plastic': level(10, 0.14, 410, 3.3),
   'chain-metal': level(10, 0.14, 350, 4.8),
   'fg-coil': level(36, 0.12, 400, 0.2),
-  'fg-vislon': level(25, 0.12, 330, 2.3),
+  'fg-plastic': level(25, 0.12, 330, 2.3),
   'fg-metal': level(23, 0.12, 460, 4.3),
 };
 /** A store takes in no more of an item than this many times its aim. */
@@ -69,7 +69,7 @@ const FEEDS: readonly (readonly [prefix: string, itemId: string])[] = [
   ['wvg-', 'tape'],
   ['dye-', 'tape'],
   ['col-', 'chain-coil'],
-  ['vis-', 'chain-vislon'],
+  ['vis-', 'chain-plastic'],
   ['met-', 'chain-metal'],
   ['sld-', 'slider'],
 ];

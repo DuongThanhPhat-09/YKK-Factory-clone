@@ -115,11 +115,11 @@ describe('finished goods against orders', () => {
 
   it('names the goods that are missing while others are still in store', () => {
     const e = start();
-    e.state.owed['vislon'] = 200_000;
+    e.state.owed['plastic'] = 200_000;
     e.runFor(240);
     const s = stores(e).find((x) => x.id === 'WH3')!;
     expect(s.occupied).toBeGreaterThan(2);
-    expect(noteOf(e, 'WH3')).toMatch(/^No [^:]*Vislon[^:]* held: /);
+    expect(noteOf(e, 'WH3')).toMatch(/^No [^:]*Plastic[^:]* held: /);
     expect(noteOf(e, 'WH3')).not.toMatch(/Metal|Coil/);
   });
 

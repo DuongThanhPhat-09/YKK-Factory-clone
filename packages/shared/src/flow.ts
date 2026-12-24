@@ -26,7 +26,7 @@ export const MATERIAL_TYPES = [
   'DYED_TAPE',
   'PLASTIC_MATERIAL',
   'COIL_ELEMENTS',
-  'VISLON_ELEMENTS',
+  'PLASTIC_ELEMENTS',
   'METAL_MATERIAL',
   'METAL_ELEMENTS',
   'SLIDER_COMPONENTS',
@@ -59,7 +59,7 @@ export const MATERIALS: MaterialDef[] = [
   mat('DYED_TAPE', 'Dyed tape', 'm', 'intermediate'),
   mat('PLASTIC_MATERIAL', 'Plastic material', 'kg', 'raw'),
   mat('COIL_ELEMENTS', 'Coil elements', 'm', 'intermediate'),
-  mat('VISLON_ELEMENTS', 'Vislon elements', 'm', 'intermediate'),
+  mat('PLASTIC_ELEMENTS', 'Plastic elements', 'm', 'intermediate'),
   mat('METAL_MATERIAL', 'Metal material', 'kg', 'raw'),
   mat('METAL_ELEMENTS', 'Metal elements', 'm', 'intermediate'),
   mat('SLIDER_COMPONENTS', 'Slider components', 'pcs', 'intermediate'),
@@ -87,7 +87,7 @@ const BUFFER_MATERIAL: [prefix: string, MaterialType][] = [
   ['sld-surfaced', 'SLIDER_COMPONENTS'],
   ['sld-', 'SLIDER'],
   ['col-elem', 'COIL_ELEMENTS'],
-  ['vis-wip1', 'VISLON_ELEMENTS'],
+  ['vis-wip1', 'PLASTIC_ELEMENTS'],
   ['met-elem', 'METAL_ELEMENTS'],
   ['col-', 'ZIPPER_CHAIN'],
   ['vis-', 'ZIPPER_CHAIN'],
@@ -112,7 +112,7 @@ export function bufferProduct(id: string): ProductId | null {
   const own = PRODUCTS.find((p) => id.endsWith(`-${p.id}`));
   if (own) return own.id;
   if (id.startsWith('col-') || id === 'mono-line') return 'coil';
-  if (id.startsWith('vis-') || id.startsWith('pom-')) return 'vislon';
+  if (id.startsWith('vis-') || id.startsWith('pom-')) return 'plastic';
   if (id.startsWith('met-') || id === 'wire-line') return 'metal';
   return null;
 }

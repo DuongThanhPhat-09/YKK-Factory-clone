@@ -4,10 +4,10 @@
  */
 import type { ProductRouteDto } from './types';
 
-export type ProductId = 'coil' | 'vislon' | 'metal';
+export type ProductId = 'coil' | 'plastic' | 'metal';
 export const PRODUCTS: { id: ProductId; name: string; color: string; mix: number }[] = [
   { id: 'coil', name: 'Coil Zipper', color: '#338ced', mix: 0.5 },
-  { id: 'vislon', name: 'Vislon Zipper', color: '#00a888', mix: 0.28 },
+  { id: 'plastic', name: 'Plastic Zipper', color: '#00a888', mix: 0.28 },
   { id: 'metal', name: 'Metal Zipper', color: '#e76624', mix: 0.22 },
 ];
 
@@ -65,12 +65,12 @@ export const BUFFERS: BufferDef[] = [
   buf('col-wip', 'Coil chain (uninspected)', 'm', 640),
   buf('col-out', 'Coil chain (to storage)', 'm', 900, 150),
   buf('col-line', 'Coil chain (line side)', 'm', 1100, 800),
-  // vislon
+  // plastic
   buf('pom-ready', 'Dried pellets', 'kg', 12),
   buf('vis-wip1', 'Molded stringer', 'm', 420),
-  buf('vis-wip2', 'Vislon chain (uninspected)', 'm', 420),
-  buf('vis-out', 'Vislon chain (to storage)', 'm', 600, 100),
-  buf('vis-line', 'Vislon chain (line side)', 'm', 700, 500),
+  buf('vis-wip2', 'Plastic chain (uninspected)', 'm', 420),
+  buf('vis-out', 'Plastic chain (to storage)', 'm', 600, 100),
+  buf('vis-line', 'Plastic chain (line side)', 'm', 700, 500),
   // metal
   buf('met-elem', 'Metal elements', 'm', 360),
   buf('met-wip', 'Metal chain (uninspected)', 'm', 360),
@@ -116,7 +116,7 @@ const perProduct = (
   recipes: PRODUCTS.map((p) => ({ productId: p.id, weight: p.mix, ...make(p.id) })),
 });
 
-const CHAIN_BUFFER: Record<ProductId, string> = { coil: 'col-line', vislon: 'vis-line', metal: 'met-line' };
+const CHAIN_BUFFER: Record<ProductId, string> = { coil: 'col-line', plastic: 'vis-line', metal: 'met-line' };
 /** Metres of chain per zipper (illustrative). */
 export const CHAIN_PER_ZIPPER = 0.25;
 
@@ -142,9 +142,9 @@ export const STAGES: StageDef[] = [
     output: `zip-${p}`,
   })),
   one('col-insp', 'Coil Chain Inspection', [['col-wip', 1]], 'col-out'),
-  one('vis-insp', 'Vislon Chain Inspection', [['vis-wip2', 1]], 'vis-out'),
+  one('vis-insp', 'Plastic Chain Inspection', [['vis-wip2', 1]], 'vis-out'),
   one('met-insp', 'Metal Chain Inspection', [['met-wip', 1]], 'met-out'),
-  one('vis-chain', 'Vislon Chain Processing', [['vis-wip1', 1]], 'vis-wip2'),
+  one('vis-chain', 'Plastic Chain Processing', [['vis-wip1', 1]], 'vis-wip2'),
   one(
     'col-chain',
     'Coil Chain Assembly',
@@ -313,7 +313,7 @@ export const WAREHOUSES: WarehouseDef[] = [
     items: [
       wip('tape', 'Finished tape', 'm', '#e24d8b', 'tape-out', 'tape-line', 1200, 5400, 18, 10),
       wip('chain-coil', 'Coil chain', 'm', '#338ced', 'col-out', 'col-line', 300, 750, 14, 8),
-      wip('chain-vislon', 'Vislon chain', 'm', '#00a888', 'vis-out', 'vis-line', 200, 420, 11, 6),
+      wip('chain-plastic', 'Plastic chain', 'm', '#00a888', 'vis-out', 'vis-line', 200, 420, 11, 6),
       wip('chain-metal', 'Metal chain', 'm', '#e76624', 'met-out', 'met-line', 200, 420, 11, 6),
     ],
   },
@@ -324,7 +324,7 @@ export const WAREHOUSES: WarehouseDef[] = [
     bays: 12,
     levels: 5,
     cycleMin: 1,
-    items: [fg('coil', 1200, 40, 18), fg('vislon', 800, 32, 15), fg('metal', 800, 32, 15)],
+    items: [fg('coil', 1200, 40, 18), fg('plastic', 800, 32, 15), fg('metal', 800, 32, 15)],
   },
 ];
 
@@ -353,7 +353,7 @@ export const PROCESS_NODES: ProcessNode[] = [
   { id: 'pellets', label: 'Plastic Pellets', departmentId: 'WH1', bufferId: 'pom-line' },
   { id: 'vis-feed', label: 'Pellet Feeding', departmentId: 'VIS', stageId: 'vis-feed' },
   { id: 'vis-mold', label: 'Element Molding', departmentId: 'VIS', stageId: 'vis-mold' },
-  { id: 'vis-chain', label: 'Vislon Chain', departmentId: 'VIS', stageId: 'vis-chain' },
+  { id: 'vis-chain', label: 'Plastic Chain', departmentId: 'VIS', stageId: 'vis-chain' },
   { id: 'wire', label: 'Metal Wire', departmentId: 'WH1', bufferId: 'wire-line' },
   { id: 'met-elem', label: 'Metal Elements', departmentId: 'MET', stageId: 'met-elem' },
   { id: 'met-chain', label: 'Metal Chain', departmentId: 'MET', stageId: 'met-chain' },
@@ -394,6 +394,6 @@ const route = (p: ProductId, chain: string[]): ProductRouteDto => {
 
 export const DEFAULT_ROUTES: ProductRouteDto[] = [
   route('coil', ['mono', 'coil-form', 'coil-chain']),
-  route('vislon', ['pellets', 'vis-feed', 'vis-mold', 'vis-chain']),
+  route('plastic', ['pellets', 'vis-feed', 'vis-mold', 'vis-chain']),
   route('metal', ['wire', 'met-elem', 'met-chain']),
 ];
