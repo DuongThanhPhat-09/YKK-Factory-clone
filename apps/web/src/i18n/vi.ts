@@ -404,4 +404,5 @@ export const VI: Readonly<Record<string, string>> = {
   // Units
   pcs: 'cái',
   m: 'm',
+  loc: 'vị trí',
 };
