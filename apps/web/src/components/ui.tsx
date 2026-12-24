@@ -16,6 +16,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { useT } from '../i18n';
 
 // ---- formatting
 
@@ -60,12 +61,13 @@ export const STATUS: Record<MachineStatus, { label: string; icon: LucideIcon }> 
 };
 
 export function StatusIcon({ status, size = 14 }: { status: MachineStatus; size?: number }) {
+  const t = useT();
   const { label, icon: Icon } = STATUS[status];
   return (
     <Icon
       size={size}
       role="img"
-      aria-label={label}
+      aria-label={t(label)}
       className="shrink-0 transition-colors duration-300"
       style={{ color: STATUS_COLORS[status] }}
     />
@@ -73,6 +75,7 @@ export function StatusIcon({ status, size = 14 }: { status: MachineStatus; size?
 }
 
 export function StatusBadge({ status }: { status: MachineStatus }) {
+  const t = useT();
   const { label, icon: Icon } = STATUS[status];
   const c = STATUS_COLORS[status];
   return (
@@ -81,7 +84,7 @@ export function StatusBadge({ status }: { status: MachineStatus }) {
       style={{ background: `${c}26` }}
     >
       <Icon size={12} aria-hidden style={{ color: c }} />
-      {label}
+      {t(label)}
     </span>
   );
 }
@@ -97,6 +100,7 @@ export const DOOR_STATUS: Record<DoorState, { label: string; icon: LucideIcon; c
 };
 
 export function DoorBadge({ state }: { state: DoorState }) {
+  const t = useT();
   const { label, icon: Icon, color } = DOOR_STATUS[state];
   return (
     <span
@@ -104,7 +108,7 @@ export function DoorBadge({ state }: { state: DoorState }) {
       style={{ background: `${color}26` }}
     >
       <Icon size={12} aria-hidden style={{ color }} />
-      {label}
+      {t(label)}
     </span>
   );
 }
@@ -240,7 +244,7 @@ export function Choices<T extends string>({
           key={o.id}
           aria-pressed={value === o.id}
           onClick={() => onPick(o.id)}
-          className={`rounded-lg px-3 py-1.5 text-left text-xs whitespace-nowrap ${value === o.id ? 'bg-accent/15 font-semibold text-accent' : 'text-ink-2 hover:bg-white/8 hover:text-ink'}`}
+          className={`rounded-lg px-3 py-1.5 text-left text-xs whitespace-nowrap pointer-coarse:py-2.5 ${value === o.id ? 'bg-accent/15 font-semibold text-accent' : 'text-ink-2 hover:bg-white/8 hover:text-ink'}`}
         >
           {o.label}
         </button>
@@ -274,7 +278,7 @@ export function Segments<T extends string | number>({
           disabled={disabled}
           aria-pressed={value === o.id}
           onClick={() => onPick(o.id)}
-          className={`tnum flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs whitespace-nowrap transition-colors duration-150 disabled:opacity-40 ${value === o.id ? 'bg-accent font-semibold text-slate-950' : 'text-ink-2 hover:text-ink'}`}
+          className={`tnum flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs whitespace-nowrap transition-colors duration-150 pointer-coarse:min-h-9 disabled:opacity-40 ${value === o.id ? 'bg-accent font-semibold text-slate-950' : 'text-ink-2 hover:text-ink'}`}
         >
           {Icon && <Icon size={14} aria-hidden />}
           {o.color && (

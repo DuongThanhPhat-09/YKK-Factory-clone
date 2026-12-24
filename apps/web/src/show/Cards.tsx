@@ -26,6 +26,7 @@ import { machineCycles } from '../scene/machines/MachineBatch';
 import { phaseOf } from '../scene/machines/motion';
 import { PHASE_LABEL, phaseAt, phasesOf } from '../scene/machines/phases';
 import { personNow } from '../scene/people/now';
+import { t as say, useT } from '../i18n';
 import { controllable, PAUSABLE, setMachinePaused } from '../sim/control';
 import { processing, statusOf, useLive } from '../store/live';
 import { useUi } from '../store/ui';
@@ -36,7 +37,7 @@ const Text = ({ children }: { children: ReactNode }) => (
 );
 
 const names = (list: MaterialType[]) =>
-  [...new Set(list)].map((m) => materialById.get(m)!.name).join(', ') || '–';
+  [...new Set(list)].map((m) => say(materialById.get(m)!.name)).join(', ') || '–';
 
 /** What the machine is doing at this moment, read from the machine as it is drawn. */
 function usePhase(id: string): { label: string; work: number } {
@@ -68,16 +69,17 @@ function usePhase(id: string): { label: string; work: number } {
 }
 
 function Doing({ id }: { id: string }) {
+  const t = useT();
   const { label, work } = usePhase(id);
   const job = useLive((s) => s.live?.flow.machines[id]?.job ?? null);
   return (
     <>
       <div className="px-3 pb-2">
         <div className="mb-1 flex justify-between text-xs">
-          <span className="font-semibold">{label}</span>
+          <span className="font-semibold">{t(label)}</span>
           <span className="tnum text-ink-3">{work}%</span>
         </div>
-        <Meter value={work / 100} label="This batch" />
+        <Meter value={work / 100} label={t('This batch')} />
       </div>
       <dl className="space-y-1 px-3 pb-2.5 text-xs">
         {(
@@ -87,7 +89,7 @@ function Doing({ id }: { id: string }) {
           ] as const
         ).map(([label, value]) => (
           <div key={label} className="flex gap-3">
-            <dt className="w-6 shrink-0 text-ink-3">{label}</dt>
+            <dt className="w-6 shrink-0 text-ink-3">{t(label)}</dt>
             <dd className="min-w-0 font-medium">{value}</dd>
           </div>
         ))}
@@ -97,18 +99,21 @@ function Doing({ id }: { id: string }) {
 }
 
 function CraneFacts({ id }: { id: string }) {
+  const t = useT();
   const store = useLive((s) => s.live?.warehouses.find((w) => w.machineId === id));
   if (!store) return null;
   const item = warehouseById.get(store.id)!.items.find((i) => i.id === store.crane.itemId);
   const doing =
     store.crane.busy && item
-      ? `${store.crane.direction === 'INBOUND' ? 'Storing' : 'Fetching'} ${item.name.toLowerCase()}`
-      : 'Waiting';
+      ? t(store.crane.direction === 'INBOUND' ? 'Storing {what}' : 'Fetching {what}', {
+          what: t(item.name).toLowerCase(),
+        })
+      : t('Waiting');
   return (
     <Facts>
-      <Fact label="Full" value={`${Math.round((store.occupied / store.total) * 100)}%`} />
+      <Fact label={t('Full')} value={`${Math.round((store.occupied / store.total) * 100)}%`} />
       <div className="col-span-2">
-        <Fact label="Crane" value={<span title={doing}>{doing}</span>} />
+        <Fact label={t('Crane')} value={<span title={doing}>{doing}</span>} />
       </div>
     </Facts>
   );
@@ -116,6 +121,7 @@ function CraneFacts({ id }: { id: string }) {
 
 /** Pause or resume, the same as the red button on the machine's panel. */
 function PauseButton({ id }: { id: string }) {
+  const t = useT();
   const status = useLive((s) => s.live?.machines[id]?.status ?? 'OFFLINE');
   const paused = status === 'PAUSED';
   if (!controllable(id)) return null;
@@ -124,16 +130,17 @@ function PauseButton({ id }: { id: string }) {
       className="flex-1"
       variant={paused ? 'ok' : 'danger'}
       disabled={!paused && !PAUSABLE.has(status)}
-      title={paused ? 'Resume Machine' : 'Pause Machine'}
+      title={t(paused ? 'Resume Machine' : 'Pause Machine')}
       onClick={() => setMachinePaused(id, !paused)}
     >
       {paused ? <Play size={14} aria-hidden /> : <OctagonPause size={14} aria-hidden />}
-      {paused ? 'Resume' : 'Pause'}
+      {t(paused ? 'Resume' : 'Pause')}
     </Button>
   );
 }
 
 function MachineCard({ id }: { id: string }) {
+  const t = useT();
   const def = machineById.get(id)!;
   const part = useUi((s) => s.machinePart);
   const close = useUi((s) => s.closeUp);
@@ -143,17 +150,22 @@ function MachineCard({ id }: { id: string }) {
   return (
     <Frame
       id={def.id}
-      name={def.name}
+      name={t(def.name)}
       badge={<StatusBadge status={status} />}
       onClose={clearMachine}
       facts={
         <>
-          <p className="px-3 pb-1.5 text-[11px] text-ink-3">{PROFILES[def.type].label}</p>
-          <Text>{WHAT[def.stageId]}</Text>
+          <p className="px-3 pb-1.5 text-[11px] text-ink-3">{t(PROFILES[def.type].label)}</p>
+          <Text>{t(WHAT[def.stageId]!)}</Text>
           {crane ? <CraneFacts id={id} /> : <Doing key={id} id={id} />}
           {!crane && (
             <div className="px-3 pb-1">
-              <Segments label="Look at" value={part} options={PARTS} onPick={viewMachinePart} />
+              <Segments
+                label={t('Look at')}
+                value={part}
+                options={PARTS.map((x) => ({ ...x, label: t(x.label) }))}
+                onPick={viewMachinePart}
+              />
             </div>
           )}
         </>
@@ -163,7 +175,7 @@ function MachineCard({ id }: { id: string }) {
           <PauseButton id={id} />
           {!close && (
             <Button className="flex-1" onClick={() => focusMachine(id)}>
-              <ZoomIn size={14} aria-hidden /> Close-up
+              <ZoomIn size={14} aria-hidden /> {t('Close-up')}
             </Button>
           )}
         </>
@@ -173,6 +185,7 @@ function MachineCard({ id }: { id: string }) {
 }
 
 function DoorCard({ id }: { id: string }) {
+  const t = useT();
   const def = doorById.get(id)!;
   const i = DOORS.indexOf(def);
   const live = useLive((s) => s.live?.flow.doors[i]);
@@ -180,14 +193,14 @@ function DoorCard({ id }: { id: string }) {
   const select = useUi((s) => s.selectDoor);
   return (
     <Frame
-      name={def.name}
+      name={t(def.name)}
       badge={<DoorBadge state={drawn.state} />}
       onClose={() => select(null)}
       facts={
         <Facts>
-          <Fact label="Open" value={`${Math.round(drawn.open * 100)}%`} />
+          <Fact label={t('Open')} value={`${Math.round(drawn.open * 100)}%`} />
           <div className="col-span-2">
-            <Fact label={KIND[def.kind]} value={<span title={def.connects}>{def.connects}</span>} />
+            <Fact label={t(KIND[def.kind])} value={<span title={t(def.connects)}>{t(def.connects)}</span>} />
           </div>
         </Facts>
       }
@@ -197,6 +210,7 @@ function DoorCard({ id }: { id: string }) {
 
 /** Somebody at work. All of them are made up: there is a number, and nothing else to know about them. */
 function PersonCard({ id }: { id: string }) {
+  const t = useT();
   const def = personById.get(id)!;
   const select = useUi((s) => s.selectPerson);
   const read = () => {
@@ -213,24 +227,24 @@ function PersonCard({ id }: { id: string }) {
   }, [id]);
   return (
     <Frame
-      name={`Worker ${id}`}
+      name={t('Worker {id}', { id })}
       onClose={() => select(null)}
       facts={
         <>
           <dl className="space-y-1 px-3 pb-2 text-xs">
             {(
               [
-                ['Activity', doing],
-                ['Department', departmentById.get(def.departmentId)!.name],
+                ['Activity', t(doing)],
+                ['Department', t(departmentById.get(def.departmentId)!.name)],
               ] as const
             ).map(([label, value]) => (
               <div key={label} className="flex gap-3">
-                <dt className="w-18 shrink-0 text-ink-3">{label}</dt>
+                <dt className="w-18 shrink-0 text-ink-3">{t(label)}</dt>
                 <dd className="min-w-0 font-medium">{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="px-3 pb-2.5 text-[11px] text-ink-3">Fictional, for the simulation only.</p>
+          <p className="px-3 pb-2.5 text-[11px] text-ink-3">{t('Fictional, for the simulation only.')}</p>
         </>
       }
     />
@@ -238,6 +252,7 @@ function PersonCard({ id }: { id: string }) {
 }
 
 function PlaceCard({ building, departmentId }: { building: BuildingId; departmentId: string | null }) {
+  const t = useT();
   const b = buildingById.get(building)!;
   const d = departmentId ? departmentById.get(departmentId)! : null;
   const entered = useUi((s) => s.entered);
@@ -248,50 +263,61 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
   const workers = d ? PEOPLE.filter((p) => p.departmentId === d.id) : [];
   return (
     <Frame
-      name={d?.name ?? b.name}
+      name={t(d?.name ?? b.name)}
       onClose={() => (d ? setFloor(d.floorId) : overview())}
       facts={
         <>
           {!d && (
             <Text>
-              {b.focus}. {machines.length} machines in{' '}
-              {b.floors.flatMap((f) => departmentsOnFloor(f.id)).length} departments
-              {b.floors.length > 1 ? ` on ${b.floors.length} floors` : ''}.
+              {t(
+                b.floors.length > 1
+                  ? '{focus}. {machines} machines in {departments} departments on {floors} floors.'
+                  : '{focus}. {machines} machines in {departments} departments.',
+                {
+                  focus: t(b.focus),
+                  machines: machines.length,
+                  departments: b.floors.flatMap((f) => departmentsOnFloor(f.id)).length,
+                  floors: b.floors.length,
+                },
+              )}
             </Text>
           )}
           {store && (
             <Facts>
-              <Fact label="Full" value={`${Math.round((store.occupied / store.total) * 100)}%`} />
+              <Fact label={t('Full')} value={`${Math.round((store.occupied / store.total) * 100)}%`} />
               <div className="col-span-2">
-                <Fact label="Pallets" value={`${store.occupied} of ${store.total}`} />
+                <Fact
+                  label={t('Pallets')}
+                  value={t('{n} of {total}', { n: store.occupied, total: store.total })}
+                />
               </div>
             </Facts>
           )}
           {d && (
             <div className="min-h-0 overflow-y-auto px-2 pb-2">
-              <ul aria-label="Machines">
+              <ul aria-label={t('Machines')}>
                 {machines.map((m) => (
                   <li key={m.id}>
                     <button
                       onClick={() => selectMachine(m.id)}
                       className="w-full truncate rounded-md px-1.5 py-1 text-left text-xs text-ink-2 hover:bg-white/8 hover:text-ink"
                     >
-                      {m.name}
+                      {t(m.name)}
                     </button>
                   </li>
                 ))}
               </ul>
               {workers.length > 0 && (
                 <>
-                  <h3 className="px-1.5 pt-2 pb-0.5 text-[10px] font-semibold tracking-wide text-ink-3 uppercase">
-                    Workers
+                  <h3 className="px-1.5 pt-2 pb-0.5 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">
+                    {t('Workers')}
                   </h3>
-                  <ul aria-label="Workers" className="flex flex-wrap gap-1 px-1">
+                  <ul aria-label={t('Workers')} className="flex flex-wrap gap-1 px-1">
                     {workers.map((p) => (
                       <li key={p.id}>
                         <button
                           onClick={() => selectPerson(p.id)}
-                          title={`Find worker ${p.id}`}
+                          title={t('Find worker {id}', { id: p.id })}
                           className="rounded-md border border-line px-1.5 py-0.5 text-[11px] text-ink-2 hover:bg-white/8 hover:text-ink"
                         >
                           {p.id}
@@ -308,12 +334,12 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
       actions={
         !entered ? (
           <Button variant="primary" className="flex-1" onClick={() => enter(b.id)}>
-            <DoorOpen size={14} aria-hidden /> Enter
+            <DoorOpen size={14} aria-hidden /> {t('Enter')}
           </Button>
         ) : (
           store && (
             <Button className="flex-1" onClick={() => setModule('warehouse')}>
-              <Grid3x3 size={14} aria-hidden /> Rack map
+              <Grid3x3 size={14} aria-hidden /> {t('Rack map')}
             </Button>
           )
         )
@@ -323,33 +349,34 @@ function PlaceCard({ building, departmentId }: { building: BuildingId; departmen
 }
 
 const DOCK_NAMES: Record<string, string> = { DOCK: 'Shipping dock', RECV: 'Receiving dock' };
-const placeName = (id: string | null) => (id && (DOCK_NAMES[id] ?? machineById.get(id)?.name)) || '–';
+const placeName = (id: string | null) => say((id && (DOCK_NAMES[id] ?? machineById.get(id)?.name)) || '–');
 
 /** The goods that were clicked: what they are, and where they are going. */
 function GoodsCard({ id }: { id: string }) {
+  const t = useT();
   const b = useLive((s) => s.live?.flow.batches.find((x) => x.id === id) ?? null);
   const select = useUi((s) => s.selectBatch);
   const [from, to] = [placeName(b?.machineId ?? null), placeName(b?.destination ?? null)];
   return (
     <Frame
-      name={b ? materialById.get(b.material)!.name : 'Goods'}
+      name={t(b ? materialById.get(b.material)!.name : 'Goods')}
       onClose={() => select(null)}
       facts={
         b ? (
           <dl className="space-y-1 px-3 pb-2 text-xs">
             <div className="flex gap-3">
-              <dt className="w-8 shrink-0 text-ink-3">{b.destination ? 'From' : 'At'}</dt>
+              <dt className="w-8 shrink-0 text-ink-3">{t(b.destination ? 'From' : 'At')}</dt>
               <dd className="min-w-0 font-medium">{from}</dd>
             </div>
             {b.destination && (
               <div className="flex gap-3">
-                <dt className="w-8 shrink-0 text-ink-3">To</dt>
+                <dt className="w-8 shrink-0 text-ink-3">{t('To')}</dt>
                 <dd className="min-w-0 font-medium">{to}</dd>
               </div>
             )}
           </dl>
         ) : (
-          <Text>No longer on the floor: stored, shipped or made into the next product.</Text>
+          <Text>{t('No longer on the floor: stored, shipped or made into the next product.')}</Text>
         )
       }
     />

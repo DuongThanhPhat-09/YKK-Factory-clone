@@ -2,6 +2,7 @@ import { type DoorLive } from '@twin/shared';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
+import { useT } from '../i18n';
 import { playback } from '../scene/flow/FlowGoods';
 import { type MachinePart, useUi } from '../store/ui';
 import { Button } from './ui';
@@ -19,7 +20,7 @@ export function Fact({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] text-ink-3">{label}</dt>
+      <dt className="text-[11px] text-ink-3">{label}</dt>
       <dd className={`tnum truncate text-sm font-semibold ${tone ? TONE[tone] : ''}`}>{value}</dd>
     </div>
   );
@@ -48,13 +49,14 @@ export function Frame({
   details?: ReactNode;
   onClose: () => void;
 }) {
+  const t = useT();
   const open = useUi((s) => s.details) && details !== undefined;
   const setDetails = useUi((s) => s.setDetails);
   const icon =
-    'grid size-7 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-white/8 hover:text-ink';
+    'grid size-7 shrink-0 place-items-center pointer-coarse:size-9 rounded-lg text-ink-3 hover:bg-white/8 hover:text-ink';
   return (
     <motion.aside
-      aria-label="Selection"
+      aria-label={t('Selection')}
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0, width: open ? 360 : 264 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
@@ -70,11 +72,11 @@ export function Frame({
         </div>
         {badge}
         {open && (
-          <button className={icon} aria-label="Less" title="Less" onClick={() => setDetails(false)}>
+          <button className={icon} aria-label={t('Less')} title={t('Less')} onClick={() => setDetails(false)}>
             <ChevronRight size={16} aria-hidden />
           </button>
         )}
-        <button className={icon} aria-label="Close" title="Close" onClick={onClose}>
+        <button className={icon} aria-label={t('Close')} title={t('Close')} onClick={onClose}>
           <X size={16} aria-hidden />
         </button>
       </header>
@@ -86,7 +88,7 @@ export function Frame({
           {actions}
           {details && (
             <Button className="flex-1" onClick={() => setDetails(true)}>
-              <ChevronLeft size={14} aria-hidden /> Details
+              <ChevronLeft size={14} aria-hidden /> {t('Details')}
             </Button>
           )}
         </footer>
