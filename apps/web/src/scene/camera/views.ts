@@ -145,6 +145,14 @@ export interface ViewState {
   closeUp: boolean;
 }
 
+/** The whole site on a picture taller than wide, such as a phone's: along the row of buildings instead of across it. */
+export const TALL_OVERVIEW: View = [-250, 235, 60, -2, 0, 4];
+/** Width by height below which a picture counts as tall. */
+export const TALL = 0.8;
+/** Whether nothing but the whole site is looked at. */
+export const isOverview = (s: ViewState): boolean =>
+  !s.machineId && !s.focusId && !s.entered && s.preset === 'overview';
+
 /** Camera pose for the current selection, in scene coordinates. `null` leaves the camera alone. */
 export function viewFor(
   s: ViewState,

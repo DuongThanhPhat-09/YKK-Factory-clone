@@ -10,7 +10,7 @@ import { hold, letGo } from '../floors/dissolve';
 import { keeper } from '../floors/Floors';
 import { machinePorts } from '../machines';
 import { type Glide, glideAt, planGlide, revealAt, solidsBetween } from './glide';
-import { type View, viewFor } from './views';
+import { isOverview, TALL, TALL_OVERVIEW, type View, viewFor } from './views';
 
 /** A picture that took longer than this does not make the camera jump: the move takes that much longer instead. */
 const LONGEST_FRAME = 1 / 30;
@@ -123,16 +123,21 @@ export function Director({ covered }: { covered: number }) {
     const ui = useUi.getState();
     const { placements } = useLive.getState();
     const { ticket, shown } = s;
-    const to = free.current ? null : viewFor(ui, placements, machinePorts);
+    const aspect = (size.width - covered) / size.height;
+    const tall = aspect < TALL && isOverview(ui);
+    const to: View | null = free.current
+      ? null
+      : tall
+        ? [...TALL_OVERVIEW]
+        : viewFor(ui, placements, machinePorts);
     const next = advance((x) => begin(x, ticket));
     if (!to || useTour.getState().state !== 'off') {
       move.current = null;
       return advance((x) => arrive(x, ticket));
     }
     // Views are composed for a wide picture; step back when the panels leave less room.
-    const near = ui.machineId && ui.machinePart !== 'overview';
-    const aspect = (size.width - covered) / size.height;
-    const k = near ? 1 : THREE.MathUtils.clamp((ui.machineId || ui.focusId ? 1.25 : 1.6) / aspect, 1, 1.8);
+    const asIs = tall || (ui.machineId && ui.machinePart !== 'overview');
+    const k = asIs ? 1 : THREE.MathUtils.clamp((ui.machineId || ui.focusId ? 1.25 : 1.6) / aspect, 1, 1.8);
     for (let i = 0; i < 3; i++) to[i] = to[i + 3]! + (to[i]! - to[i + 3]!) * k;
 
     const first = opening.current;
