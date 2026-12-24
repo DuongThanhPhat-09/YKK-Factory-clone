@@ -181,7 +181,7 @@ The version with the API and the database needs a server. Its blueprint is [rend
 Know before you share the address:
 
 - **There is no sign-in.** Anyone with the address can stop machines, change the layout and reset the simulation.
-- **The free plan forgets.** It sleeps after 15 minutes without visitors, and starts again from the data made during the build. [render.yaml](../render.yaml) says how to keep the data on a paid plan.
+- **The free plan forgets.** It sleeps after 15 minutes without visitors, and starts again from the data made during the build. [render.server.yaml](../render.server.yaml) says how to keep the data on a paid plan.
 - **The free plan is slow.** With a tenth of a processor the simulation can fall behind real time, and the Simulation Lab or a reset can hold up the app for minutes. A plan with a whole processor should not have this problem.
 - **The live feed uses data:** about 70 kB a second for each open browser tab, compressed.
 
