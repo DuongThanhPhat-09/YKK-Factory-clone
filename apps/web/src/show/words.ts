@@ -12,7 +12,7 @@ export const WHAT: Readonly<Record<string, string>> = {
   'col-insp': 'Looks for faults in the coil chain.',
   'vis-feed': 'Feeds plastic pellets to the molding machines.',
   'vis-mold': 'Closes a mold around the edge of the tape and forms the plastic teeth on it.',
-  'vis-chain': 'Joins two molded tapes into one Vislon chain.',
+  'vis-chain': 'Joins two molded tapes into one plastic chain.',
   'vis-insp': 'Looks for faults in the molded teeth.',
   'met-elem': 'Stamps metal teeth from wire, stroke by stroke.',
   'met-chain': 'Fastens the metal teeth to the tape and closes the chain.',
