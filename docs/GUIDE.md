@@ -174,6 +174,16 @@ The interface works from 1366 x 768 up. On narrower screens the navigation moves
 
 The blueprint makes a **static site**: Render builds the page once and hands out the files. The simulation runs in the visitor's browser, so there is no server that could go to sleep, and the first visit is as quick as any other.
 
+If the demo still runs as a web service made from an earlier blueprint, see [Moving from the web service](#moving-from-the-web-service).
+
+### Moving from the web service
+
+Up to V4.7 the demo was a web service on the free plan. It slept after 15 minutes without visitors, and visitors could then get "502 Bad Gateway". Render cannot turn a web service into a static site, so the static site is a new service with an address of its own:
+
+1. Sync the blueprint: open it in the Render dashboard and press **Manual Sync**, unless it has synced by itself after the push. This creates `ykk-factory-3d`.
+2. Open the address of the new site and check that the factory appears.
+3. Share the new address. The old service keeps running until you delete it under **Settings > Delete Web Service**. It is no longer in the blueprint, so Render does not make it again.
+
 ### The full version
 
 The version with the API and the database needs a server. Its blueprint is [render.server.yaml](../render.server.yaml): enter that name as the **Blueprint Path** when you create the blueprint. The rest of this section is about the full version.
