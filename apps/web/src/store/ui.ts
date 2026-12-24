@@ -3,25 +3,8 @@ import { create } from 'zustand';
 import { type FlowFilter, NO_FILTER } from '../scene/flow/where';
 import { readSaved, save } from './saved';
 
-export type ModuleId =
-  | 'twin'
-  | 'process'
-  | 'machines'
-  | 'batches'
-  | 'stock'
-  | 'events'
-  | 'logistics'
-  | 'warehouse'
-  | 'dashboard'
-  | 'flowstats'
-  | 'bottlenecks'
-  | 'alarms'
-  | 'maintenance'
-  | 'insights'
-  | 'lab'
-  | 'layout'
-  | 'settings'
-  | 'about';
+/** The pages. */
+export type ModuleId = 'twin' | 'process' | 'warehouse' | 'settings';
 export type CameraPreset = 'overview' | 'iso' | 'top' | 'F1' | 'F2' | 'F3' | 'free';
 export type Quality = 'LOW' | 'MEDIUM' | 'HIGH';
 /** Where to look at a machine: all of it, where material goes in, where it is worked on, where it comes out. */
@@ -77,7 +60,6 @@ interface UiStore {
   batchId: string | null;
   /** Machine the camera looks at without opening its details. */
   focusId: string | null;
-  dashboardScope: { type: string; id: string };
 
   setModule: (m: ModuleId) => void;
   setPreset: (p: CameraPreset) => void;
@@ -110,7 +92,6 @@ interface UiStore {
   /** Also moves the camera: to the machine the batch is at, or out to the whole complex. */
   showBatch: (id: string, at: string | null) => void;
   setRoute: (r: ProductId | null) => void;
-  openDashboard: (type: string, id: string) => void;
 }
 
 const QUALITY_KEY = 'twin.quality';
@@ -178,7 +159,6 @@ export const useUi = create<UiStore>((set) => {
     details: false,
     batchId: null,
     focusId: null,
-    dashboardScope: { type: 'site', id: 'site' },
 
     setModule: (module) => set({ module }),
     setPreset: (preset) => {
@@ -350,6 +330,5 @@ export const useUi = create<UiStore>((set) => {
         set({ showFlow: true, flowMode: 'live', route: null, flowFilter: NO_FILTER });
       }
     },
-    openDashboard: (type, id) => set({ module: 'dashboard', dashboardScope: { type, id } }),
   };
 });
