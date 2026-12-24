@@ -1,6 +1,7 @@
 import { buildingById, departmentById, departmentsOnFloor, type FloorDef } from '@twin/shared';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { useT } from '../i18n';
 import { useLive } from '../store/live';
 import { isDrawn, isNamed, useStage } from '../store/stage';
 import { type Quality, useUi } from '../store/ui';
@@ -20,6 +21,7 @@ import { People } from './people/People';
 import { useRelease } from './useRelease';
 
 function DepartmentLabel({ id }: { id: string }) {
+  const t = useT();
   const d = departmentById.get(id)!;
   const selected = useUi((s) => s.departmentId === id);
   const select = useUi((s) => s.selectDepartment);
@@ -31,7 +33,7 @@ function DepartmentLabel({ id }: { id: string }) {
         style={{ background: 'rgba(9,15,26,.88)', borderColor: selected ? '#00d4ff' : 'rgba(90,112,150,.5)' }}
       >
         <i className="h-3 w-1 rounded-full" style={{ background: d.color }} />
-        {d.name}
+        {t(d.name)}
       </button>
     </Label>
   );

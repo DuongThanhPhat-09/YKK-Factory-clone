@@ -3,6 +3,7 @@ import { type BuildingDef, BUILDINGS, MACHINES } from '@twin/shared';
 import { DoorOpen } from 'lucide-react';
 import { type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { useT } from '../../i18n';
 import { simRunning, useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { type Quality, useUi } from '../../store/ui';
@@ -348,6 +349,7 @@ occasional.add(
 const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
 
 export function Exterior({ b }: { b: BuildingDef }) {
+  const t = useT();
   const selected = useUi((s) => s.building === b.id);
   const entered = useStage((s) => s.open?.startsWith(b.id) ?? false);
   const insideAny = useStage((s) => s.open !== null);
@@ -429,15 +431,15 @@ export function Exterior({ b }: { b: BuildingDef }) {
               }}
             >
               <button className="block text-left" onClick={() => select(b.id)}>
-                <span className="flex items-center gap-2 text-sm font-semibold text-ink">{b.name}</span>
-                {!xray && <span className="block text-[11px] text-ink-2">{b.focus}</span>}
+                <span className="flex items-center gap-2 text-sm font-semibold text-ink">{t(b.name)}</span>
+                {!xray && <span className="block text-[11px] text-ink-2">{t(b.focus)}</span>}
               </button>
               {selected && (
                 <button
                   onClick={() => enter(b.id)}
                   className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-md bg-accent px-2 py-1.5 text-xs font-semibold text-slate-950 hover:brightness-110"
                 >
-                  <DoorOpen size={14} aria-hidden /> Enter
+                  <DoorOpen size={14} aria-hidden /> {t('Enter')}
                 </button>
               )}
             </div>

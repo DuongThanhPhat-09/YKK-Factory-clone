@@ -13,6 +13,7 @@ import {
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { useT } from '../../i18n';
 import { statusOf, useLive } from '../../store/live';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
@@ -230,6 +231,7 @@ function DepartmentLabel({
   /** What goes on to another department of the same building. The lanes label the rest. */
   sends: NetworkHop[];
 }) {
+  const t = useT();
   const select = useUi((s) => s.selectDepartment);
   const [x, y, z] = departmentPoint(id);
   const d = departmentById.get(id)!;
@@ -238,11 +240,11 @@ function DepartmentLabel({
       <button onClick={() => select(id)} className={`${BOX} text-left`} style={boxStyle(border)}>
         <span className="flex items-center gap-1.5">
           {n !== null && <b className="tnum">{n}</b>}
-          {d.short}
+          {t(d.short)}
         </span>
         {sends.map((h) => (
           <span key={h.key} className="flex items-center gap-1 text-[10px] text-ink-2">
-            {h.material} <ArrowRight size={10} /> {departmentById.get(h.to)!.short}
+            {t(h.material)} <ArrowRight size={10} /> {t(departmentById.get(h.to)!.short)}
           </span>
         ))}
       </button>
@@ -260,6 +262,7 @@ function LaneLabel({
   lane: (typeof LANES)[number];
   chosen: ProductId | null;
 }) {
+  const t = useT();
   const rows = new Map<string, { to: string[]; products: Set<ProductId> }>();
   for (const h of hopsOnLane(hops, lane)) {
     // With every product shown, the materials only one of them uses are listed together.
@@ -279,9 +282,9 @@ function LaneLabel({
           {[...rows].map(([material, r]) => (
             <div key={material} className="flex items-center gap-1.5">
               <i className="size-2 rounded-full" style={{ background: colorFor([...r.products], chosen) }} />
-              {material}
+              {t(material)}
               <ArrowRight size={11} className="text-ink-3" />
-              <span className="text-ink-2">{r.to.join(', ')}</span>
+              <span className="text-ink-2">{r.to.map((x) => t(x)).join(', ')}</span>
             </div>
           ))}
         </div>

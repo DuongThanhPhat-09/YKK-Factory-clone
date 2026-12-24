@@ -17,6 +17,7 @@ import {
 import { memo, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { clone as cloneRigged } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { useT } from '../../i18n';
 import { useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
@@ -141,6 +142,7 @@ export const people = new Map<
 
 /** Somebody at work: the figure, the box they carry about, and what can be clicked. */
 const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
+  const t = useT();
   const floor = useContext(FloorContext);
   const selected = useUi((s) => s.personId === def.id);
   const [hovered, setHovered] = useState(false);
@@ -342,7 +344,7 @@ const Person = memo(function Person({ def, i }: { def: PersonDef; i: number }) {
               role="tooltip"
               className="rounded-md border border-line bg-[rgba(9,15,26,.94)] px-2 py-1 text-[11px] font-medium whitespace-nowrap text-ink shadow-lg"
             >
-              Worker <span className="text-ink-3">{def.id}</span>
+              {t('Worker {id}', { id: def.id })}
             </div>
           </Label>
         )}

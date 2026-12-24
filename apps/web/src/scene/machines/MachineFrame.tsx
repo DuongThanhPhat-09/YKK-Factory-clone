@@ -4,6 +4,7 @@ import { type MachineDef, PROFILES, STATUS_COLORS } from '@twin/shared';
 import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { STATUS, StatusIcon } from '../../components/ui';
+import { useT } from '../../i18n';
 import { useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
@@ -36,6 +37,7 @@ export const MachineFrame = memo(function MachineFrame({
   outline?: Part[];
   children?: ReactNode;
 }) {
+  const t = useT();
   const status = useLive((s) => s.live?.machines[def.id]?.status ?? 'OFFLINE');
   const place = useLive((s) => s.placements[def.id]);
   // The machines of other floors are in the scene too, but out of sight and out of reach.
@@ -105,8 +107,8 @@ export const MachineFrame = memo(function MachineFrame({
             <span className="flex items-center gap-1.5 text-ink">
               <StatusIcon status={status} size={12} />
               {/* Names are long: spell them out only for the machine in question. */}
-              {hover || selected ? def.name : def.id}
-              <span className="text-ink-2">{STATUS[status].label}</span>
+              {hover || selected ? t(def.name) : def.id}
+              <span className="text-ink-2">{t(STATUS[status].label)}</span>
             </span>
           </div>
         </Label>

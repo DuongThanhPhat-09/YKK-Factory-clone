@@ -3,6 +3,7 @@ import { type MachineDef, STATUS_COLORS } from '@twin/shared';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { controllable, pausedNow, toggleMachine } from '../../sim/control';
+import { useT } from '../../i18n';
 import { statusOf, useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { useFloorFrame } from '../floors/context';
@@ -288,6 +289,7 @@ export function holdCamera(controls: { enabled: boolean } | null): void {
 
 /** "Pause Machine" or "Resume Machine", over the button the pointer is on. */
 function ControlTip({ id, at }: { id: string; at: [number, number, number] }) {
+  const t = useT();
   const paused = useLive((s) => s.live?.machines[id]?.status === 'PAUSED');
   return (
     <Label position={at} z={40} interactive={false}>
@@ -295,7 +297,7 @@ function ControlTip({ id, at }: { id: string; at: [number, number, number] }) {
         role="tooltip"
         className="rounded-md border border-line bg-[rgba(9,15,26,.94)] px-2 py-1 text-[11px] font-medium whitespace-nowrap text-ink shadow-lg"
       >
-        {paused ? 'Resume Machine' : 'Pause Machine'} <span className="text-ink-3">{id}</span>
+        {t(paused ? 'Resume Machine' : 'Pause Machine')} <span className="text-ink-3">{id}</span>
       </div>
     </Label>
   );
