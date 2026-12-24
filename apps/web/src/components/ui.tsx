@@ -1,4 +1,4 @@
-import { type DoorState, type MachineStatus, type Severity, STATUS_COLORS } from '@twin/shared';
+import { type DoorState, type MachineStatus, STATUS_COLORS } from '@twin/shared';
 import {
   ArrowDownToLine,
   ArrowUpFromLine,
@@ -7,7 +7,6 @@ import {
   DoorClosed,
   DoorOpen,
   Hand,
-  Info as InfoIcon,
   type LucideIcon,
   OctagonAlert,
   OctagonPause,
@@ -17,25 +16,13 @@ import {
   Wrench,
 } from 'lucide-react';
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { sectionOf } from '../nav';
-import { useUi } from '../store/ui';
 
 // ---- formatting
 
 export const title = (word: string) => word[0] + word.slice(1).toLowerCase();
-export const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`;
 export function num(v: number, digits = 0): string {
   return v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
-export function compact(v: number): string {
-  return Math.abs(v) >= 10_000 ? `${(v / 1000).toFixed(1)}K` : num(v);
-}
-export const rate = (v: number, unit: string) => `${num(v, v < 10 ? 2 : v < 100 ? 1 : 0)} ${unit}/min`;
-export function duration(min: number): string {
-  if (min < 60) return `${num(min, min < 10 ? 1 : 0)} min`;
-  return `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`;
-}
-
 // ---- building blocks
 
 const VARIANT = {
@@ -328,48 +315,13 @@ export function Switch({
   );
 }
 
-/** An explanation for those who want one. */
-export function Hint({ children, side = 'bottom' }: { children: string; side?: Side }) {
-  return (
-    <span className="has-tip relative inline-flex">
-      <button type="button" aria-label={children} className="rounded-full p-0.5 text-ink-3 hover:text-ink">
-        <InfoIcon size={14} aria-hidden />
-      </button>
-      <span aria-hidden className={`tip tip-wide tip-${side}`}>
-        {children}
-      </span>
-    </span>
-  );
-}
-
-export const SEVERITY_COLOR: Record<Severity, string> = {
-  CRITICAL: '#ef4444',
-  WARNING: '#f59e0b',
-  INFO: '#338ced',
-};
-
-export function SeverityBadge({ severity }: { severity: Severity }) {
-  const c = SEVERITY_COLOR[severity];
-  return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-[11px] font-semibold text-ink"
-      style={{ background: `${c}26` }}
-    >
-      <i className="size-2 rotate-45" style={{ background: c }} />
-      {severity[0] + severity.slice(1).toLowerCase()}
-    </span>
-  );
-}
-
 export function Card({
   title,
-  hint,
   right,
   children,
   className = '',
 }: {
   title?: ReactNode;
-  hint?: string | undefined;
   right?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -378,43 +330,12 @@ export function Card({
     <section className={`min-w-0 rounded-xl border border-line bg-panel p-4 ${className}`}>
       {(title || right) && (
         <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-1 text-sm font-semibold">
-            {title}
-            {hint && <Hint>{hint}</Hint>}
-          </h3>
+          <h3 className="flex items-center gap-1 text-sm font-semibold">{title}</h3>
           {right}
         </header>
       )}
       {children}
     </section>
-  );
-}
-
-export function Stat({
-  label,
-  value,
-  sub,
-  tone,
-}: {
-  label: string;
-  value: ReactNode;
-  sub?: ReactNode;
-  tone?: 'ok' | 'warn' | 'crit' | undefined;
-}) {
-  const color =
-    tone === 'ok'
-      ? 'text-emerald-400'
-      : tone === 'warn'
-        ? 'text-amber-400'
-        : tone === 'crit'
-          ? 'text-red-400'
-          : 'text-ink';
-  return (
-    <div className="rounded-lg border border-line bg-panel-2/60 px-3 py-2">
-      <div className="text-[11px] text-ink-3">{label}</div>
-      <div className={`tnum text-lg leading-tight font-semibold ${color}`}>{value}</div>
-      {sub && <div className="tnum text-[11px] text-ink-3">{sub}</div>}
-    </div>
   );
 }
 
@@ -440,47 +361,6 @@ export function Meter({
         className="h-full rounded-full transition-[width] duration-500"
         style={{ width: `${Math.min(100, Math.max(0, value * 100))}%`, background: color }}
       />
-    </div>
-  );
-}
-
-export function Empty({ children }: { children: ReactNode }) {
-  return <p className="py-6 text-center text-xs text-ink-3">{children}</p>;
-}
-
-export const oeeTone = (v: number): 'ok' | 'warn' | 'crit' => (v >= 0.8 ? 'ok' : v >= 0.6 ? 'warn' : 'crit');
-
-/** Shared frame for the full-page modules, with the other pages of the section. */
-export function Page({
-  title,
-  hint,
-  right,
-  children,
-}: {
-  title: string;
-  hint?: string;
-  right?: ReactNode;
-  children?: ReactNode;
-}) {
-  const module = useUi((s) => s.module);
-  const setModule = useUi((s) => s.setModule);
-  const section = sectionOf(module);
-  const tabs = section.id !== 'more' && section.pages.length > 1;
-  return (
-    <div className="h-full overflow-y-auto px-5 py-4">
-      <div className="mx-auto max-w-[1500px]">
-        <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex max-w-full flex-wrap items-center gap-3">
-            <h2 className={tabs ? 'sr-only' : 'text-lg font-semibold'}>{title}</h2>
-            {tabs && (
-              <Segments label={section.label} value={module} options={section.pages} onPick={setModule} />
-            )}
-            {hint && <Hint>{hint}</Hint>}
-          </div>
-          {right && <div className="flex max-w-full flex-wrap items-center gap-2">{right}</div>}
-        </header>
-        {children}
-      </div>
     </div>
   );
 }

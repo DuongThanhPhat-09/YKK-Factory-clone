@@ -132,11 +132,6 @@ textarea {
   color: var(--color-ink);
 }
 
-.recharts-surface:focus,
-.recharts-sector:focus {
-  outline: none;
-}
-
 /* It moves on by exactly one dash and one gap, so that it starts again where it looks the same. */
 @keyframes dash {
   from {
