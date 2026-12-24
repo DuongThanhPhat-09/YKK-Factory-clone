@@ -111,7 +111,7 @@ Run `npm install` after each of the two, because the packages differ.
 
 [.github/workflows/ci.yml](../.github/workflows/ci.yml) checks every push and pull request on GitHub: format, lint, types, build, known weaknesses in packages, and all tests, in four parts at the same time.
 
-[render.yaml](../render.yaml) describes the live site. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint**, connect the repository and press **Deploy Blueprint**. From then on Render puts a push to `main` online once its checks have passed (`autoDeployTrigger: checksPass`). If one fails, the site stays as it was.
+[render.yaml](../render.yaml) describes the live site. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint**, connect the repository and press **Deploy Blueprint**. From then on Render builds every push to `main` and puts it online. If the type check or the build fails there, the site stays as it was. It does not wait for the tests on GitHub, so run `npm test` before pushing. [render.yaml](../render.yaml) says why, and what to change so that it does wait.
 
 It is a **static site**: Render builds the page once and hands out the files. The simulation runs in the visitor's browser, so there is no server that could go to sleep. A tab that was open during a deployment asks for files that no longer exist; it then loads the page again by itself, once ([reload.ts](../apps/web/src/reload.ts)).
 
