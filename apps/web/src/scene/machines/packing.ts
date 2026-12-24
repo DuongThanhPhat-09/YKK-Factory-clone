@@ -184,7 +184,7 @@ export const markPath = (): V3[] => {
   ];
 };
 /**
- * Web inspection: tape or chain crosses a lit table under a scanning camera. When the server has counted rejects, a
+ * Web inspection: tape or chain crosses a lit table under a scanning camera. When the simulation has counted rejects, a
  * head marks the place on the web: tape gets a flag from a roll of labels, plastic chain is marked by a pen, metal
  * chain gets a clip.
  */
@@ -337,7 +337,7 @@ export const SORT = {
 /**
  * Sorting conveyor: a feeder above the belt sets three items down under its scanner, the belt takes them on, and a
  * pusher at each bin sends its own item down the chute while the belt stands still. Nothing passes the last bin.
- * Bags are inspected as well: when the server has counted rejects, an arm hung over the belt sweeps the one below it
+ * Bags are inspected as well: when the simulation has counted rejects, an arm hung over the belt sweeps the one below it
  * into a red bin, and the last pusher finds nothing to push later on.
  */
 export function sorter(load: 'slider' | 'bag'): MachineModel {

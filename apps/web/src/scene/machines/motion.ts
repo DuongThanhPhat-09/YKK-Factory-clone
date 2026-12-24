@@ -4,7 +4,7 @@ import type { Keyframe } from './types';
 /*
  * Reusable machine movements. Every one is a pure function of how far a cycle has got (0..1), measured from a fixed
  * rest pose. Nothing accumulates from frame to frame, so a part cannot drift, whatever the frame rate, the simulation
- * speed or the number of pauses and faults. Where the cycle stands comes from the job progress the server reports.
+ * speed or the number of pauses and faults. Where the cycle stands comes from the job progress the simulation reports.
  */
 
 export const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));

@@ -161,7 +161,7 @@ const bladeParts = () => {
 
 const eye = new THREE.Vector3();
 
-/** Pallets and stacker crane, straight from what the server says is in the slots and what the crane is doing. */
+/** Pallets and stacker crane, straight from what the simulation says is in the slots and what the crane is doing. */
 function Storage({ w, lod }: { w: WarehouseDef; lod: Lod }) {
   const h = BASE + w.levels * LEVEL;
   const parts = useMemo(

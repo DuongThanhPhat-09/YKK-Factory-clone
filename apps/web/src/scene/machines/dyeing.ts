@@ -30,7 +30,7 @@ const GREIGE = '#e6dfcc';
  * comes back; the lid closes, the liquor is circulated, the lid opens. The shuttle brings the dyed beam out, the
  * trolley sets it down on the rack and runs back to the store empty. The dyed beam stays on the rack while the next
  * one is fetched, then rolls on and is lowered into the wet-beam box, whose flaps shut over it. So a beam never appears
- * or disappears in view: it comes out of the store and ends in the box. Every step is a share of the job the server
+ * or disappears in view: it comes out of the store and ends in the box. Every step is a share of the job the simulation
  * reports, so the machine stops wherever the job stops.
  */
 export const DYE = {

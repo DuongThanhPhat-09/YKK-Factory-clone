@@ -49,7 +49,7 @@ class Pile {
 }
 
 /**
- * What stands in the racks: one pallet for every place the server says is taken, and none besides. An empty place
+ * What stands in the racks: one pallet for every place the simulation says is taken, and none besides. An empty place
  * stays empty, however many there are.
  */
 export class RackStock {

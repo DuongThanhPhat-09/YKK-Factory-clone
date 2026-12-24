@@ -42,7 +42,7 @@ export interface Drive {
   /** Elapsed machine time. It eases toward the target pace, so stops and starts look mechanical. */
   time: number;
   pace: number;
-  /** Share of the present job that is shown as done, 0..1. Follows what the server reports. */
+  /** Share of the present job that is shown as done, 0..1. Follows what the simulation reports. */
   work: number;
   job: string | null;
   /** The job `work` belongs to: the one before `job` until that has been drawn to its end. */
@@ -55,7 +55,7 @@ export interface Drive {
   at: number;
   /** Jobs drawn to the end, so that machine cycles count on from one job to the next. */
   jobs: number;
-  /** Batch that is being made as drawn, the one made before it, and the one the server has moved on to. */
+  /** Batch that is being made as drawn, the one made before it, and the one the simulation has moved on to. */
   batch: string | null;
   last: string | null;
   next: string | null;
@@ -81,7 +81,7 @@ export const newDrive = (time = 0): Drive => ({
 
 /** Seconds between live messages: a step of the job is drawn over this long. */
 const STEP = 0.55;
-/** Out of view or disconnected for longer than this: start again from what the server says. */
+/** Out of view or disconnected for longer than this: start again from what the simulation says. */
 const STALE_MS = 2000;
 
 const drives = new Map<string, Drive>();
@@ -97,7 +97,7 @@ export function driveOf(id: string): Drive {
 }
 
 /**
- * Moves `work` toward the progress of the job on the server. It only fills in between two messages: it never runs
+ * Moves `work` toward the progress of the job on the simulation. It only fills in between two messages: it never runs
  * ahead, and it holds while the simulation is paused or the machine is stopped. Returns false when nothing moved.
  */
 export function followJob(d: Drive, id: string, dt: number, now = performance.now()): boolean {

@@ -43,7 +43,7 @@ import {
 const DOOR_PICK = pickRank(PICK.door);
 
 /**
- * Automatic doors. How far each is open comes from the server, for the moment the vehicles are shown at, so a door is
+ * Automatic doors. How far each is open comes from the simulation, for the moment the vehicles are shown at, so a door is
  * always open before a vehicle drives through it. Conceptual designs: a bi-parting sliding door, a rolling shutter
  * and a sectional loading door.
  *
@@ -57,7 +57,7 @@ const DOOR_PICK = pickRank(PICK.door);
  *     MotorHousing    drive, drum housing        }
  *     SafetySensors   photo eyes, radars, lines  }
  *     MovingPanels    leaves, slats or sections, moved by their travel only
- *     StatusIndicators beacons, lit by the state from the server
+ *     StatusIndicators beacons, lit by the state from the simulation
  */
 const W = DOOR_WIDTH;
 /** Jambs and lintel stand in front of the leaves, from just outside the leaf plane to outside the wall. */
@@ -273,7 +273,7 @@ const beaconGeometry = (H: number) =>
     false,
   )!;
 
-/** How far a door is open as drawn: from the server, unless held for inspection in the debug view (development). */
+/** How far a door is open as drawn: from the simulation, unless held for inspection in the debug view (development). */
 export function openOf(index: number, id: string): number {
   const held = useDebug.getState().doorHold;
   if (import.meta.env.DEV && held && held.id === id) return held.open;
@@ -335,7 +335,7 @@ function MovingPanels({ d, index }: { d: DoorDef; index: number }) {
   );
 }
 
-/** Beacons inside and out, lit and blinking with the state the server gives. */
+/** Beacons inside and out, lit and blinking with the state the simulation gives. */
 function StatusIndicators({ d, index }: { d: DoorDef; index: number }) {
   const geometry = useMemo(() => beaconGeometry(d.height), [d]);
   const lamp = useMemo(() => new THREE.MeshStandardMaterial({ color: '#2a3139', emissive: '#000000' }), []);

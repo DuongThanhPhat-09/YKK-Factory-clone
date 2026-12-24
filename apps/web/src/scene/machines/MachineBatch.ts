@@ -287,7 +287,7 @@ export class MachineBatch {
     if (this.gauge && (changed || this.gaugeTimer <= 0)) this.updateGauge();
   }
 
-  /** Follows the server's count of rejects, and the goods that come past the reject station. */
+  /** Follows the simulation's count of rejects, and the goods that come past the reject station. */
   private watchRejects(i: number): void {
     const def = this.defs[i]!;
     const drive = this.drives[i]!;

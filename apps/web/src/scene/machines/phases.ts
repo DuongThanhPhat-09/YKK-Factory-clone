@@ -3,7 +3,7 @@ import { PRESS } from './motion';
 import type { MachineModel } from './types';
 
 /*
- * What a machine is doing, as it is seen. This is a reading of the job progress and the status the server reports, not
+ * What a machine is doing, as it is seen. This is a reading of the job progress and the status the simulation reports, not
  * a state of its own: nothing here decides when a job starts or ends.
  */
 export type CyclePhase =

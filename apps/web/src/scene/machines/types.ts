@@ -5,7 +5,7 @@ import type { Gate } from './quality';
 
 /**
  * Motion of a part around or along its pivot. Spinning and swinging parts run while the machine runs; frequencies are
- * in Hz at normal pace. The others follow the cycle of the machine, which follows the job on the server.
+ * in Hz at normal pace. The others follow the cycle of the machine, which follows the job on the simulation.
  */
 export type Motion =
   | { kind: 'spin'; axis: 'x' | 'y' | 'z'; speed: number }
@@ -131,7 +131,7 @@ export interface MachineModel {
   belt?: number;
   /** Share of the cycle in which stepped material, webs and belts move, if not that of a press. */
   feed?: [number, number];
-  /** Inspects: what the server rejects is picked out. See quality.ts. */
+  /** Inspects: what the simulation rejects is picked out. See quality.ts. */
   rejects?: boolean;
   /** Machine seconds per place of the reject station, for machines that run continuously; else a machine cycle. */
   slot?: number;

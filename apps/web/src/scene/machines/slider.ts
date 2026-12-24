@@ -899,7 +899,7 @@ export function rotaryAssembly(): MachineModel {
 
 /**
  * Vision inspection of loose sliders. A feeder sets one on each place of a glass dial, which turns one place per
- * cycle under three cameras. After the last camera comes the reject station: when the server has counted rejects, a
+ * cycle under three cameras. After the last camera comes the reject station: when the simulation has counted rejects, a
  * pusher sends the slider that stands there down the red chute. The others ride on, and a second pusher sends them
  * down the accept chute; it stays at rest when the place in front of it is empty.
  */

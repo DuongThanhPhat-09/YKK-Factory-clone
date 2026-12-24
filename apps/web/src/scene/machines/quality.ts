@@ -1,7 +1,7 @@
 import type { MachineLive } from '@twin/shared';
 
 /*
- * Rejects as they are drawn. The server decides what is rejected: it counts the units made and the good ones. Here that
+ * Rejects as they are drawn. The simulation decides what is rejected: it counts the units made and the good ones. Here that
  * count is only turned into mechanisms that act. One drawn reject stands for a number of rejected units, because what
  * is seen in a machine is a sample of what goes through it.
  */
@@ -23,7 +23,7 @@ const MOST_DUE = 3;
 const PLACES = 24;
 
 export interface RejectWatch {
-  /** Drawn rejects the server's count stands for so far; null until it has been seen. */
+  /** Drawn rejects the simulation's count stands for so far; null until it has been seen. */
   counted: number | null;
   /** How many of them have not been drawn yet. */
   due: number;
@@ -38,7 +38,7 @@ export const newWatch = (): RejectWatch => ({ counted: null, due: 0, bits: 0, sl
 export const rejectedToday = (m: Pick<MachineLive, 'goodToday' | 'totalToday'>): number =>
   Math.max(0, m.totalToday - m.goodToday);
 
-/** Takes a new count from the server into account. */
+/** Takes a new count from the simulation into account. */
 export function countRejects(w: RejectWatch, rejected: number, unit: number): void {
   const n = Math.floor(rejected / unit + 1e-9);
   // First sight, or a new day: start from here, there is nothing to catch up with.
