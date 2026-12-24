@@ -6,9 +6,9 @@ services:
     name: ykk-factory-3d
     runtime: static
     branch: main
-    # Not "checksPass": with it a push did not go online although all of our own checks had passed. Three Vercel projects
-    # connected to this repository report a failure for every commit. Try it again once they are disconnected.
-    autoDeployTrigger: commit
+    # Only what has passed the checks in .github/workflows/ci.yml goes online. If a push does not, look at the commit on
+    # GitHub: a failure reported by any other service connected to the repository may hold it up as well.
+    autoDeployTrigger: checksPass
     buildCommand: npm ci --include=dev && npm run typecheck -w @twin/web && npm run build -w @twin/web
     staticPublishPath: ./apps/web/dist
     envVars:
