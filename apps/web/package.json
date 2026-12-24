@@ -5,9 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:server": "vite --mode server",
     "build": "vite build",
-    "build:server": "vite build --mode server",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p ."
   },
@@ -24,7 +22,6 @@
     "postprocessing": "6.39.6",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "recharts": "3.11.3",
     "three": "0.180.0",
     "zustand": "5.1.0"
   },
