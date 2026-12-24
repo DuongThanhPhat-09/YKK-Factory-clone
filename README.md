@@ -2,7 +2,7 @@
 
 A browser-based 3D simulation of a zipper factory. Machines run their production cycles, workers follow their rounds, forklifts and carts move material between departments, and stacker cranes serve the automated warehouses. Everything is driven by a single deterministic simulation engine and runs entirely in the browser.
 
-**Live demo:** https://ykk-factory-3d.onrender.com (free hosting; the first request may take about a minute while the service wakes up)
+**Live demo:** https://ykk-factory-3d.onrender.com
 
 ![The three factory buildings by day](docs/images/overview.jpg)
 
