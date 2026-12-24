@@ -268,7 +268,7 @@ export function Overlay() {
           </div>
           <div className="flex justify-center lg:justify-end">
             <span className="rounded-md bg-black/60 px-2 py-0.5 text-center text-[10px] text-white/80">
-              {t('Independent demo, not affiliated with YKK')} · {t(DISCLAIMER)}
+              {t('Fictional factory, made as a demonstration')} · {t(DISCLAIMER)}
             </span>
           </div>
         </div>

@@ -223,8 +223,8 @@ describe('the visual simulation in the browser', () => {
     expect(localStorage.getItem('twin.quality')).toBe('HIGH');
   });
 
-  it('says on the first screen that it has nothing to do with YKK', () => {
-    expect(host.textContent).toContain('Independent demo, not affiliated with YKK');
+  it('says on the first screen that the factory is made up', () => {
+    expect(host.textContent).toContain('Fictional factory, made as a demonstration');
   });
 
   it('counts what was made today, and leads to who made it', async () => {
