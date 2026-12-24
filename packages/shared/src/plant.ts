@@ -11,7 +11,7 @@ import type {
 
 export const DISCLAIMER = 'Conceptual 3D Simulation - Not an Actual Plant Layout';
 export const INDEPENDENCE_NOTICE =
-  'Independent demonstration. Not an official YKK system. All layouts, machines and metrics are simulated.';
+  'Independent demonstration of a fictional factory. All layouts, machines and metrics are simulated.';
 
 /** Simulated clock origin. Fixed, so runs are reproducible. */
 export const SIM_EPOCH_MS = Date.UTC(2026, 0, 5, 6, 0, 0);
@@ -202,8 +202,8 @@ export const DEPARTMENTS: DepartmentDef[] = [
   },
   {
     id: 'VIS',
-    name: 'Vislon Fasteners',
-    short: 'Vislon',
+    name: 'Plastic Fasteners',
+    short: 'Plastic',
     buildingId: 'F3',
     floorId: 'F3-2',
     color: '#0aac23',
@@ -229,7 +229,7 @@ export const LINES: LineDef[] = [
   { id: 'L-PCK-1', name: 'Packing Line 1', departmentId: 'PCK' },
   { id: 'L-WH3', name: 'ASRS 3', departmentId: 'WH3' },
   { id: 'L-COL-2', name: 'Coil Line 2', departmentId: 'COL2' },
-  { id: 'L-VIS-1', name: 'Vislon Line 1', departmentId: 'VIS' },
+  { id: 'L-VIS-1', name: 'Plastic Line 1', departmentId: 'VIS' },
 ];
 
 const f = (code: string, category: FaultCategory, text: string): FaultMode => ({ code, category, text });
@@ -441,7 +441,7 @@ const ROWS: Row[] = [
   ['PCK-02', 'Packing Machine 02', 'packer', 'pck-pack', 'PCK', 'L-PCK-1', 172, 'pcs', 11, 0],
   ['LBL-01', 'Labeling Station 01', 'labeler', 'pck-label', 'PCK', 'L-PCK-1', 342, 'pcs', 11, 6],
   ['ASRS-03', 'Shipping Warehouse Crane', 'asrs', 'wh', 'WH3', 'L-WH3', 1, 'mov', 23.8, -3.5],
-  // Factory 3, floor 2: coil, Vislon
+  // Factory 3, floor 2: coil, plastic
   ['CFM-03', 'Coil Forming 03', 'coilFormer', 'col-form', 'COL2', 'L-COL-2', 11, 'm', -24, -10],
   ['CFM-04', 'Coil Forming 04', 'coilFormer', 'col-form', 'COL2', 'L-COL-2', 11, 'm', -24, -3],
   ['CCH-02', 'Coil Chain Assembly 02', 'chainAssembly', 'col-chain', 'COL2', 'L-COL-2', 22, 'm', -15, -6.5],
@@ -449,8 +449,8 @@ const ROWS: Row[] = [
   ['PEL-01', 'Pellet Feeding 01', 'pelletFeeder', 'vis-feed', 'VIS', 'L-VIS-1', 0.56, 'kg', 4, -6.5],
   ['VMD-01', 'Element Molding 01', 'molding', 'vis-mold', 'VIS', 'L-VIS-1', 12.2, 'm', 12.5, -10],
   ['VMD-02', 'Element Molding 02', 'molding', 'vis-mold', 'VIS', 'L-VIS-1', 12.2, 'm', 12.5, -3],
-  ['VCH-01', 'Vislon Chain Processing 01', 'chainAssembly', 'vis-chain', 'VIS', 'L-VIS-1', 24.6, 'm', 22.5, -6.5],
-  ['VIN-01', 'Vislon Chain Inspection 01', 'inspection', 'vis-insp', 'VIS', 'L-VIS-1', 25, 'm', 22.5, 2],
+  ['VCH-01', 'Plastic Chain Processing 01', 'chainAssembly', 'vis-chain', 'VIS', 'L-VIS-1', 24.6, 'm', 22.5, -6.5],
+  ['VIN-01', 'Plastic Chain Inspection 01', 'inspection', 'vis-insp', 'VIS', 'L-VIS-1', 25, 'm', 22.5, 2],
 ];
 
 /** Share of ideal rate planned as the production target. */
