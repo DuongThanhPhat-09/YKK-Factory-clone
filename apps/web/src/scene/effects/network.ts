@@ -59,7 +59,7 @@ const OUTPUT: Record<string, string> = {
   SLD: 'Sliders',
   COL1: 'Coil chain',
   COL2: 'Coil chain',
-  VIS: 'Vislon chain',
+  VIS: 'Plastic chain',
   MET: 'Metal chain',
   PCK: 'Packed zippers',
 };

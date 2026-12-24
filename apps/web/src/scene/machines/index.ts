@@ -18,7 +18,7 @@ export function variantOf(def: Pick<MachineDef, 'type' | 'departmentId'>): strin
   return def.departmentId.replace(/\d+$/, '');
 }
 
-const LINE_OF: Record<string, Line> = { COL: 'coil', MET: 'metal', VIS: 'vislon' };
+const LINE_OF: Record<string, Line> = { COL: 'coil', MET: 'metal', VIS: 'plastic' };
 
 function inspection(v: string): MachineModel {
   if (v === 'SLD') return sliderInspection();

@@ -201,7 +201,7 @@ describe('material flow', () => {
   const hop = (from: string, to: string) => net.hops.filter((h) => h.from === from && h.to === to);
 
   it('lists a movement shared by several products once', () => {
-    expect(hop('WH1', 'WVG').map((h) => h.products)).toEqual([['coil', 'vislon', 'metal']]);
+    expect(hop('WH1', 'WVG').map((h) => h.products)).toEqual([['coil', 'plastic', 'metal']]);
     expect(hop('COL1', 'PCK').map((h) => h.products)).toEqual([['coil']]);
     expect(new Set(net.hops.map((h) => h.key)).size).toBe(net.hops.length);
   });
@@ -210,7 +210,7 @@ describe('material flow', () => {
     expect(hop('DYE', 'PCK')).toEqual([]);
     for (const [to, product] of [
       ['COL1', 'coil'],
-      ['VIS', 'vislon'],
+      ['VIS', 'plastic'],
       ['MET', 'metal'],
     ] as const)
       expect(hop('DYE', to).map((h) => h.products)).toEqual([[product]]);

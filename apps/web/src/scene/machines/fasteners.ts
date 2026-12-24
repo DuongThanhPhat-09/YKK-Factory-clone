@@ -34,7 +34,7 @@ export const METAL_FEED = { step: 0.1, wire: 0.03 } as const;
 const LINE = {
   coil: { accent: PAINT.cream, trim: '#b07a12', tape: '#8a4168', surface: 'chain' as Surface },
   metal: { accent: '#6b7683', trim: PAINT.orange, tape: '#2d3f5c', surface: 'chainMetal' as Surface },
-  vislon: { accent: PAINT.white, trim: '#2f8f4a', tape: '#2c6e57', surface: 'chain' as Surface },
+  plastic: { accent: PAINT.white, trim: '#2f8f4a', tape: '#2c6e57', surface: 'chain' as Surface },
 };
 export type Line = keyof typeof LINE;
 
@@ -244,16 +244,16 @@ function metalCalibrator(): MachineModel {
   };
 }
 
-/** Vislon line: rotary cutters trim the runner, then the two sides are zipped together. */
-function vislonTrimmer(): MachineModel {
+/** Plastic line: rotary cutters trim the runner, then the two sides are zipped together. */
+function plasticTrimmer(): MachineModel {
   const z = 0.25;
   const cutters = [-0.8, 0.1];
   return {
     beacon: [1.5, 2.6, -0.95],
     ports: chainPorts(z, cutters[1]!),
     fixed: build((b) => {
-      chainBench(b, 'vislon', z);
-      b.ribbon('chain', LINE.vislon.tape, webPath(z), 0.46, 'z');
+      chainBench(b, 'plastic', z);
+      b.ribbon('chain', LINE.plastic.tape, webPath(z), 0.46, 'z');
       for (const x of cutters) {
         b.body(PAINT.white, [0.6, 1.25, 0.4], [x, 1.6, -0.6], 0.06);
         b.body('#2f8f4a', [0.5, 0.2, 0.8], [x, 2.1, -0.15], 0.05);
@@ -271,7 +271,7 @@ function vislonTrimmer(): MachineModel {
       b.panel(0.45, 1.22, 0.05);
     }),
     moving: [
-      reels(z, LINE.vislon.tape, 0.5),
+      reels(z, LINE.plastic.tape, 0.5),
       guideRollers(z, 0.7),
       moving(
         // blades just above the web, on the shaft of the motor over it
@@ -299,7 +299,7 @@ function vislonTrimmer(): MachineModel {
 }
 
 export const chainAssembly = (line: Line): MachineModel =>
-  ({ coil: coilStitcher, metal: metalCalibrator, vislon: vislonTrimmer })[line]();
+  ({ coil: coilStitcher, metal: metalCalibrator, plastic: plasticTrimmer })[line]();
 
 // ------------------------------------------------------------------ element forming
 
@@ -770,7 +770,7 @@ export function molding(): MachineModel {
       for (const dz of [-0.3, 0.1]) {
         b.ribbon(
           'tape',
-          LINE.vislon.tape,
+          LINE.plastic.tape,
           [
             [-0.72, 2.6, dz],
             [-0.5, 2.3, dz],
@@ -782,7 +782,7 @@ export function molding(): MachineModel {
         );
         b.ribbon(
           'chain',
-          LINE.vislon.tape,
+          LINE.plastic.tape,
           [
             [face, 1.55, dz],
             [face, 0.95, dz],
@@ -797,7 +797,7 @@ export function molding(): MachineModel {
       for (const dx of [-0.2, 0.2])
         b.ribbon(
           'chain',
-          LINE.vislon.tape,
+          LINE.plastic.tape,
           [
             [face + dx, 0.825, 0.84],
             ...arcX(face + dx, 0.775, 0.95, 0.05, PI / 2, 0.15, 4),
@@ -854,12 +854,12 @@ export function molding(): MachineModel {
       }),
       // tape reel: lets out one step of tape while the mould is open
       turning([-0.95, 2.6, -0.1], 'z', -MOLD_STEP / (2 * PI * 0.22), [PRESS.feed, 1], (b) => {
-        b.reel(LINE.vislon.tape, 0.22, 0.8, [0, 0, 0], 'z', '#7d8996');
+        b.reel(LINE.plastic.tape, 0.22, 0.8, [0, 0, 0], 'z', '#7d8996');
         b.cyl('metal', IRON, 0.04, 1.1, [0, 0, 0], 'z', 10);
       }),
       // the moulded chain is wound up by the same length
       turning([face, take.y, take.z], 'x', MOLD_STEP / (2 * PI * take.r), [PRESS.feed, 1], (b) => {
-        b.reel(LINE.vislon.tape, take.r, 0.8, [0, 0, 0], 'x', '#7d8996');
+        b.reel(LINE.plastic.tape, take.r, 0.8, [0, 0, 0], 'x', '#7d8996');
         b.cyl('metal', IRON, 0.035, 1.02, [0, 0, 0], 'x', 10);
       }),
       turning([face, 0.775, 0.95], 'x', MOLD_STEP / (2 * PI * 0.05), [PRESS.feed, 1], (b) => {

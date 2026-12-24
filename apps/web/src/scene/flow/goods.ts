@@ -66,7 +66,7 @@ const MODELS: Record<GoodsKind, (b: Builder) => void> = {
     b.box('fabric', '#e4eef5', [L - 0.05, 0.03, W - 0.05], [0, H - 0.05, 0]);
   },
   COIL_ELEMENTS: (b) => rolls(b, '#39424d', '#cfe6ef', '#aab4bf'),
-  VISLON_ELEMENTS: (b) => rolls(b, '#3f7f73', '#e9f5f0', '#aab4bf'),
+  PLASTIC_ELEMENTS: (b) => rolls(b, '#3f7f73', '#e9f5f0', '#aab4bf'),
   METAL_MATERIAL: (b) => {
     crate(b, '#8a6a44', 0.14);
     for (const i of range(3))
@@ -143,7 +143,7 @@ function hash(id: string): number {
   return Math.abs(h);
 }
 
-const PRODUCT_TINT: Record<string, string> = { coil: '#5aa2ee', vislon: '#38bd9f', metal: '#e58a52' };
+const PRODUCT_TINT: Record<string, string> = { coil: '#5aa2ee', plastic: '#38bd9f', metal: '#e58a52' };
 
 /** Colour of the fabric parts of a batch. */
 export function tintOf(
