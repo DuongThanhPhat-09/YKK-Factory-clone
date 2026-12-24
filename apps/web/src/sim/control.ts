@@ -1,6 +1,5 @@
 import { machineById, type MachineStatus } from '@twin/shared';
-import { api } from '../api';
-import { snapshots, statusOf, useLive } from '../store/live';
+import { snapshots, statusOf } from '../store/live';
 import { say } from '../store/notice';
 import { order } from './link';
 
@@ -36,8 +35,8 @@ export function pausedNow(id: string, now = performance.now()): boolean {
 }
 
 /**
- * Pauses or resumes one machine, in the simulation that runs in this browser or on the optional server. Only that
- * machine stops: the factory goes on, and the machine keeps its job where it is.
+ * Pauses or resumes one machine. Only that machine stops: the factory goes on, and the machine keeps its job where it
+ * is.
  */
 export function setMachinePaused(id: string, pause: boolean): boolean {
   if (!controllable(id) || pausedNow(id) === pause) return false;
@@ -48,14 +47,7 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
     return false;
   }
   asked.set(id, { pause, at: performance.now(), run: snapshots.n });
-  if (useLive.getState().source === 'browser') order({ action: 'machine', machineId: id, pause });
-  else
-    api(`/machines/${id}/actions`, { method: 'POST', body: { action: pause ? 'pause' : 'resume' } }).catch(
-      () => {
-        asked.delete(id);
-        say(`${id} could not be ${pause ? 'paused' : 'resumed'}`);
-      },
-    );
+  order({ action: 'machine', machineId: id, pause });
   say(pause ? `Machine paused · ${id}` : `Machine resumed · ${id}`);
   return true;
 }
