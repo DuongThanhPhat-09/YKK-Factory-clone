@@ -4,7 +4,7 @@ import { type FlowFilter, NO_FILTER } from '../scene/flow/where';
 import { readSaved, save } from './saved';
 
 /** The pages. */
-export type ModuleId = 'twin' | 'process' | 'warehouse' | 'settings';
+export type ModuleId = 'twin' | 'process' | 'warehouse' | 'today' | 'settings';
 export type CameraPreset = 'overview' | 'iso' | 'top' | 'F1' | 'F2' | 'F3' | 'free';
 export type Quality = 'LOW' | 'MEDIUM' | 'HIGH';
 /** Where to look at a machine: all of it, where material goes in, where it is worked on, where it comes out. */
