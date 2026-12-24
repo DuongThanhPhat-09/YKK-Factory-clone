@@ -28,7 +28,7 @@ import {
 } from '../index';
 import { balance } from './balance';
 import type { SimulationEngine } from './engine';
-import { SUBSTEPS } from './fleet';
+import { SUBSTEPS } from './fleet-parts';
 import { departmentAt, TRUCK_MIN, TRUCK_PALLETS } from './flow';
 import { type BatchRt, BUCKET_MIN, type Io } from './state';
 

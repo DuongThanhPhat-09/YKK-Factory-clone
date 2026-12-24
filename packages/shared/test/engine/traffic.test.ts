@@ -17,7 +17,7 @@ import {
 } from '@twin/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { SimulationEngine } from '@twin/shared/engine/engine';
-import { AGE_M, URGENT_M } from '@twin/shared/engine/fleet';
+import { AGE_M, URGENT_M } from '@twin/shared/engine/fleet-parts';
 import { flowLive } from '@twin/shared/engine/flow-view';
 import {
   type EngineState,

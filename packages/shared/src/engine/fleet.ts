@@ -1,6 +1,4 @@
 import {
-  capacityOf,
-  containersFor,
   doorById,
   FLEET,
   fleetById,
@@ -8,7 +6,6 @@ import {
   HANDLING_MIN,
   LIFT_MIN,
   LIFT_TOTAL_MIN,
-  LIFTS,
   liftPhases,
   liftRide,
   type LogisticsLive,
@@ -22,9 +19,7 @@ import {
   AXLE,
   slicePath,
   type Point3,
-  type RouteOptions,
   RouteError,
-  splitLoad,
   type StationLive,
   stopPlace,
   toWorld,
@@ -34,7 +29,6 @@ import {
   YARD,
   checkPath,
   DOOR_SENSE_M,
-  DOOR_WIDTH,
   type DoorLive,
   type DoorSensors,
   type DoorZone,
@@ -43,7 +37,6 @@ import {
   clears,
   DOOR_FAULTS,
   type DoorFault,
-  DOORWAY_R,
 } from '../index';
 import type { FlowLedger } from './flow';
 import type { DoorRt, EngineState, Goal, LiftRt, StepRt, TransportRt, TripRt, VehicleRt } from './state';
@@ -67,181 +60,54 @@ import {
   thin,
   Timetable,
   timesAt,
-  touches,
 } from './traffic';
-
-/** Positions are sampled this many times per engine step. */
-export const SUBSTEPS = 8;
-/** Radians per minute when turning on the spot. */
-const PIVOT = 16;
-/** Minutes between one vehicle leaving a place and the next one getting there, at least twice this. */
-const GAP = 0.02;
-/** Air on either side of a vehicle. */
-const PAD = 0.05;
-/** Air in front and behind, beyond that. */
-const LONG = 0;
-/** Radians up to which a turn on the spot is looked at as a small one. */
-const SMALL_TURN = 0.35;
-/** Minutes a vehicle stays where it unloaded, in case there is something else to do. */
-const DWELL_MIN = 0.05;
-/** Minutes it stays at a time when its destination is full. */
-const STAY_MIN = 0.5;
-/** Places further on, before a door that went out of service, where a vehicle tries to stop. */
-const LATER_TRIES = 8;
-/** Vehicles that get free within so many minutes are given the next load already. */
-const SOON_MIN = 2;
-/** Metres of empty driving worth a minute that a load has been waiting, and worth a machine that stands still for it. */
-export const AGE_M = 2.5;
-export const URGENT_M = 40;
-/** Minutes of waiting after which a better timetable is looked for. */
-const HURRY_MIN = 0.25;
-const HURRY_TRIES = 1;
-/** Minutes stuck before a vehicle moves a little way straight on, and how far it tries. */
-const NUDGE_MIN = 3;
-const NUDGE_M = [3.5, 2.5, 1.5];
-/** Minutes before a vehicle that has no time to collect something is asked again. */
-const RETRY_MIN = 1;
-/** Minutes of delay for which another way is looked for, and of standing after which that is reported. */
-const DETOUR_MIN = 1.5;
-const JAM_MIN = 10;
-/** Vehicles that make way for one person at a time, and minutes that this may hold up each. */
-const WAY_FOR = 3;
-const WAY_MIN = 1;
-/** Minutes over which lift use and congestion are averaged. */
-const WINDOW_MIN = 20;
-
-/** Doorways, as areas of the ground floor: the opening in the wall. Whoever holds one is passing through it. */
-const DOORWAYS: Area[] = DOORS.map((d) =>
-  d.side === 'south'
-    ? { level: 1, x0: d.x - DOOR_WIDTH / 2, z0: d.z, x1: d.x + DOOR_WIDTH / 2, z1: d.z, r: DOORWAY_R }
-    : { level: 1, x0: d.x, z0: d.z - DOOR_WIDTH / 2, x1: d.x, z1: d.z + DOOR_WIDTH / 2, r: DOORWAY_R },
-);
-/** The doorways an area of the floor reaches into, as bits. */
-function doorsIn(a: Area): number {
-  if (a.level !== 1) return 0;
-  let bits = 0;
-  for (let i = 0; i < DOORWAYS.length; i++) {
-    const w = DOORWAYS[i]!;
-    const r = w.r + a.r;
-    if (Math.max(a.x0, a.x1) < w.x0 - r || Math.min(a.x0, a.x1) > w.x1 + r) continue;
-    if (Math.max(a.z0, a.z1) < w.z0 - r || Math.min(a.z0, a.z1) > w.z1 + r) continue;
-    if (touches(w, a)) bits |= 1 << i;
-  }
-  return bits;
-}
-
-export const newDoors = (): DoorRt[] =>
-  DOORS.map((d) => ({ id: d.id, open: 0, state: 'CLOSED', fault: null, vehicle: null, passes: [] }));
-
-/** A vehicle going through a door, according to its timetable. */
-interface Crossing {
-  door: number;
-  /** When it is detected and the door asked to open, when it reaches the doorway and when it has left it. */
-  sense: number;
-  enter: number;
-  leave: number;
-  /** When it is DOOR_SENSE_M past the doorway, out of reach of the sensors on the other side. */
-  gone: number;
-  /** Metres along its way of the last point before the doorway. */
-  clear: number;
-}
-
-const round3 = (n: number) => Math.round(n * 1000) / 1000;
-const zoneOf = (c: Crossing, v: string): DoorZone => ({
-  v,
-  sense: round4(c.sense),
-  enter: round4(c.enter),
-  leave: round4(c.leave),
-  gone: round4(c.gone),
-});
-const round4 = (n: number) => Math.round(n * 10000) / 10000;
-const round2 = (n: number) => Math.round(n * 100) / 100;
-const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-const ease = (u: number) => u * u * (3 - 2 * u);
-const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
-const placeNow = (v: VehicleRt) => placeAt(v.pos);
-const levelOf = (y: number) => (y > 4 ? 2 : 1);
-const bay = (id: string): Place => {
-  const { floorId, x, z } = fleetById.get(id)!;
-  return { floorId, x, z };
-};
-
-export const newFleet = (): VehicleRt[] =>
-  FLEET.map((f) => ({
-    id: f.id,
-    pos: toWorld(f),
-    heading: -Math.PI / 2,
-    speed: 0,
-    steps: [],
-    trip: null,
-    status: 'IDLE',
-    note: null,
-    waited: 0,
-  }));
-
-export const newLifts = (): LiftRt[] =>
-  LIFTS.map((l) => ({
-    buildingId: l.buildingId,
-    y: floorHeightOf(`${l.buildingId}-1`),
-    vehicle: null,
-    phase: 'IDLE',
-    use: 0,
-  }));
-
-/** Splits a batch into loads that fit the vehicle. */
-export const newTrips = (
-  tr: Pick<TransportRt, 'mode'>,
-  mat: Parameters<typeof containersFor>[0],
-  qty: number,
-) =>
-  splitLoad(Math.max(1, containersFor(mat, qty)), capacityOf(vehicleFor(tr.mode))).map((n): TripRt => ({
-    n,
-    vehicle: null,
-    state: 'WAITING',
-  }));
-
-/** What the timetable needs to know about a vehicle. */
-interface Body {
-  i: number;
-  half: number;
-  axle: number;
-  /** Half the width, with some air. */
-  r: number;
-  /** Radius it needs to turn on the spot. */
-  turn: number;
-  top: number;
-  ramp: number;
-}
-
-/** Where a vehicle can start something new: what it does until then, and when and where it is then. */
-interface Start {
-  steps: StepRt[];
-  time: number;
-  at: Point3;
-  heading: number;
-  /** It need not stop there. */
-  rolling?: boolean;
-}
-
-type Task =
-  | { kind: 'go'; to: Place; goal: Goal }
-  | { kind: 'work'; what: 'LOAD' | 'UNLOAD'; tr: string; goal: Goal }
-  | { kind: 'stay'; min: number; goal: Goal };
-
-/** A vehicle that could take a load, and from where. */
-interface Candidate {
-  v: VehicleRt;
-  start: Start;
-  floorId: string;
-}
-
-type Round = NonNullable<RouteOptions['avoid']>[number];
-type WorkRt = Extract<StepRt, { kind: 'work' }>;
-
-interface Ride {
-  v: VehicleRt;
-  step: Extract<StepRt, { kind: 'lift' }>;
-}
+import {
+  SUBSTEPS,
+  PIVOT,
+  GAP,
+  PAD,
+  LONG,
+  SMALL_TURN,
+  DWELL_MIN,
+  STAY_MIN,
+  LATER_TRIES,
+  SOON_MIN,
+  AGE_M,
+  URGENT_M,
+  HURRY_MIN,
+  HURRY_TRIES,
+  NUDGE_MIN,
+  NUDGE_M,
+  RETRY_MIN,
+  DETOUR_MIN,
+  JAM_MIN,
+  WAY_FOR,
+  WAY_MIN,
+  WINDOW_MIN,
+  DOORWAYS,
+  doorsIn,
+  newDoors,
+  type Crossing,
+  round3,
+  zoneOf,
+  round4,
+  round2,
+  wrap,
+  ease,
+  clamp01,
+  placeNow,
+  levelOf,
+  bay,
+  newFleet,
+  newLifts,
+  type Body,
+  type Start,
+  type Task,
+  type Candidate,
+  type Round,
+  type WorkRt,
+  type Ride,
+} from './fleet-parts';
 
 /**
  * The vehicles that carry batches. Each follows a timetable that takes it to the load, on to the destination and back

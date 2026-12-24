@@ -18,7 +18,7 @@ import {
 } from '@twin/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { SimulationEngine } from '@twin/shared/engine/engine';
-import { SUBSTEPS } from '@twin/shared/engine/fleet';
+import { SUBSTEPS } from '@twin/shared/engine/fleet-parts';
 import { flowLive } from '@twin/shared/engine/flow-view';
 import { type EngineState, TICK_MIN, type VehicleRt } from '@twin/shared/engine/state';
 

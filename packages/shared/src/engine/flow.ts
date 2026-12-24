@@ -25,7 +25,8 @@ import {
   type WarehouseItemDef,
 } from '../index';
 import { hashString, nextRandom } from './rng';
-import { Fleet, newFleet, newDoors, newLifts, newTrips } from './fleet';
+import { Fleet } from './fleet';
+import { newDoors, newFleet, newLifts, newTrips } from './fleet-parts';
 import { materialOf, suppliedItem, Yard } from './yard';
 import { Crew } from './crew';
 import {
