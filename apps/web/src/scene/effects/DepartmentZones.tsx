@@ -1,7 +1,6 @@
-import { departmentsOnFloor, type FloorDef } from '@twin/shared';
+import { DEFAULT_ROUTES, departmentsOnFloor, type FloorDef } from '@twin/shared';
 import { useContext, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
 import { FloorContext, useFloorFrame } from '../floors/context';
 import { noRaycast } from '../Parts';
@@ -13,8 +12,7 @@ export function DepartmentZones({ floor }: { floor: FloorDef }) {
   const selected = useUi((s) => (s.machineId ? null : s.departmentId));
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
-  const { data } = useRoutes();
-  const route = showFlow && product ? data?.find((r) => r.id === product) : undefined;
+  const route = showFlow && product ? DEFAULT_ROUTES.find((r) => r.id === product) : undefined;
   const marked = useMemo(() => new Set(route ? routeDepartments(route) : []), [route]);
   const materials = useMemo(
     () =>

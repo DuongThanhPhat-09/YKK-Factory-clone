@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import {
   BUILDINGS,
+  DEFAULT_ROUTES,
   DEPARTMENTS,
   departmentById,
   machineById,
@@ -8,13 +9,11 @@ import {
   type ProductId,
   PRODUCTS,
   PROFILES,
-  type ProductRouteDto,
 } from '@twin/shared';
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { statusOf, useLive } from '../../store/live';
-import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
 import { Label } from '../Label';
@@ -292,26 +291,22 @@ function LaneLabel({
   );
 }
 
+const NET = buildNetwork(DEFAULT_ROUTES);
+
 /** How goods travel between departments, seen from outside. A view only: it never affects the simulation. */
 export function ProductRoutes() {
   const chosen = useUi((s) => s.route);
-  const { data } = useRoutes();
-  const net = useMemo(() => (data ? buildNetwork(data) : null), [data]);
-  const lit = useMemo(
-    () => net?.hops.filter((h) => !chosen || h.products.includes(chosen)) ?? [],
-    [net, chosen],
-  );
+  const lit = useMemo(() => NET.hops.filter((h) => !chosen || h.products.includes(chosen)), [chosen]);
   const order = useMemo(() => {
     const ids = chosen ? [chosen] : PRODUCT_IDS;
-    return [...new Set(ids.flatMap((id) => routeDepartments(data?.find((r) => r.id === id) ?? EMPTY)))];
-  }, [data, chosen]);
+    return [...new Set(ids.flatMap((id) => routeDepartments(DEFAULT_ROUTES.find((r) => r.id === id)!)))];
+  }, [chosen]);
   const marked = useMemo(() => (chosen ? new Set(order) : null), [chosen, order]);
-  if (!net) return null;
   const border = chosen ? colorFor([chosen], chosen) : 'rgba(90,112,150,.6)';
   return (
     <>
       <Plan marked={marked} />
-      {net.segments.length > 0 && <Lines net={net} chosen={chosen} />}
+      {NET.segments.length > 0 && <Lines net={NET} chosen={chosen} />}
       {order.map((id, i) => (
         <DepartmentLabel
           key={id}
@@ -329,4 +324,3 @@ export function ProductRoutes() {
 }
 
 const buildingOf = (departmentId: string) => departmentById.get(departmentId)!.buildingId;
-const EMPTY = { streams: [], tail: [] } as unknown as ProductRouteDto;

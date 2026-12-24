@@ -1,8 +1,7 @@
-import { type FloorDef, PRODUCTS } from '@twin/shared';
+import { DEFAULT_ROUTES, type FloorDef, PRODUCTS } from '@twin/shared';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useLive } from '../../store/live';
-import { useRoutes } from '../../store/routes';
 import { useUi } from '../../store/ui';
 import { visualSpeed } from '../machines/drive';
 import { useFloorFrame } from '../floors/context';
@@ -113,17 +112,16 @@ export function FloorFlow({ floor }: { floor: FloorDef }) {
   const placements = useLive((s) => s.placements);
   const showFlow = useUi((s) => s.showFlow);
   const product = useUi((s) => s.route);
-  const { data } = useRoutes();
   const links = useMemo(
     () => buildLinks(floor.id, placements).filter((l) => l.path.length > 1 && l.length > 0.2),
     [floor.id, placements],
   );
   const shown = useMemo(() => {
-    const r = data?.find((x) => x.id === product);
+    const r = DEFAULT_ROUTES.find((x) => x.id === product);
     if (!r) return links;
     const depts = new Set(routeDepartments(r));
     return links.filter((l) => onRoute(depts, l.from.departmentId) && onRoute(depts, l.to.departmentId));
-  }, [links, data, product]);
+  }, [links, product]);
   const color = PRODUCTS.find((p) => p.id === product)?.color ?? null;
   return <>{showFlow && shown.length > 0 && <Ribbons links={shown} color={color} />}</>;
 }
