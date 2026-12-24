@@ -107,10 +107,17 @@ afterEach(() => {
 });
 
 describe('the visual simulation in the browser', () => {
-  it('has four pages, and no server behind any of them', async () => {
-    expect(buttons(region('Main')).map(nameOf)).toEqual(['Factory', 'Processes', 'Warehouse', 'Settings']);
+  it('has five pages, and no server behind any of them', async () => {
+    expect(buttons(region('Main')).map(nameOf)).toEqual([
+      'Factory',
+      'Processes',
+      'Warehouse',
+      'Today',
+      'Settings',
+    ]);
     await open('Processes', 'Conceptual route');
     await open('Warehouse', 'places taken');
+    await open('Today', 'Zippers packed');
     await open('Settings', 'About');
     await open('Factory', DISCLAIMER);
     act(() => void runner.tick());
@@ -211,6 +218,41 @@ describe('the visual simulation in the browser', () => {
     click(button('Night', region('Lighting')));
     expect([ui().quality, ui().lighting]).toEqual(['HIGH', 'NIGHT']);
     expect(localStorage.getItem('twin.quality')).toBe('HIGH');
+  });
+
+  it('says on the first screen that it has nothing to do with YKK', () => {
+    expect(host.textContent).toContain('Independent demo, not affiliated with YKK');
+  });
+
+  it('counts what was made today, and leads to who made it', async () => {
+    await open('Today', 'Zippers packed');
+    const { live: state } = useLive.getState();
+    const packed = MACHINES.filter((m) => m.stageId === 'pck-label').reduce(
+      (n, m) => n + state!.machines[m.id]!.goodToday,
+      0,
+    );
+    expect(packed).toBeGreaterThan(0);
+    const figure = [...host.querySelectorAll('dt')].find((e) => e.textContent === 'Zippers packed')!;
+    expect(figure.nextElementSibling!.textContent).toBe(Math.round(packed).toLocaleString('en-US'));
+    expect(host.textContent).toContain('Invented figures');
+    click(button('Weaving'));
+    expect([ui().module, ui().departmentId]).toEqual(['twin', 'WVG']);
+  });
+
+  it('changes its language at once and remembers it', async () => {
+    await open('Settings', 'About');
+    click(button('Tiếng Việt'));
+    expect(buttons(host.querySelector('nav')!).map(nameOf)).toEqual([
+      'Nhà máy',
+      'Quy trình',
+      'Kho',
+      'Hôm nay',
+      'Cài đặt',
+    ]);
+    expect(document.documentElement.lang).toBe('vi');
+    expect(localStorage.getItem('twin.language')).toBe('vi');
+    click(button('English'));
+    expect(nameOf(buttons(region('Main'))[0]!)).toBe('Factory');
   });
 
   it('says so, without getting in the way, while another graphics quality is made ready', async () => {
