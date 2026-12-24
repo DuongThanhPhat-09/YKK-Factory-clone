@@ -19,13 +19,11 @@ import {
   floorHeightOf,
   MACHINES,
   obstaclesOn,
-  type Point3,
   PROFILES,
   VEHICLES,
 } from '@twin/shared';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { api } from '../../api';
 import { useLive } from '../../store/live';
 import { useStage } from '../../store/stage';
 import { openOf } from '../building/Doors';
@@ -73,31 +71,11 @@ class Lines {
   }
 }
 
-function useRoutes(active: boolean): { id: string; path: Point3[] }[] {
-  const [routes, setRoutes] = useState<{ id: string; path: Point3[] }[]>([]);
-  useEffect(() => {
-    if (!active) return;
-    let live = true;
-    const load = () =>
-      api<{ routes: { id: string; path: Point3[] }[] }>('/vehicles')
-        .then((r) => live && setRoutes(r.routes))
-        .catch(() => undefined);
-    void load();
-    const timer = setInterval(() => void load(), 1000);
-    return () => {
-      live = false;
-      clearInterval(timer);
-    };
-  }, [active]);
-  return active ? routes : [];
-}
-
 /** Everything that stands still between two changes of the layout. */
 function Still() {
   const on = useDebug((s) => s.on);
   const floorId = useStage((s) => s.shown);
   const placements = useLive((s) => s.placements);
-  const routes = useRoutes(on.paths || on.waypoints);
 
   const geometry = useMemo(() => {
     const l = new Lines();
@@ -152,16 +130,8 @@ function Still() {
           l.box([rect.x0, 0.02, rect.z0], [rect.x1, 0.3, rect.z1], m, '#ff6b6b');
       }
     }
-    for (const { path } of routes)
-      path.forEach((p, i) => {
-        if (on.waypoints) l.cross([p[0], p[1] + 0.05, p[2]], 0.12, LAYERS.waypoints.color);
-        if (on.paths && i > 0) {
-          const q = path[i - 1]!;
-          l.seg([q[0], q[1] + 0.05, q[2]], [p[0], p[1] + 0.05, p[2]], LAYERS.paths.color);
-        }
-      });
     return l.geometry();
-  }, [on, floorId, placements, routes]);
+  }, [on, floorId, placements]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   return <lineSegments geometry={geometry} material={material} frustumCulled={false} renderOrder={99} />;
 }
