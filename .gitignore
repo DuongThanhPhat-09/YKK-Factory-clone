@@ -6,3 +6,4 @@ dist
 .env.local
 backups
 .env
+browser-pictures
