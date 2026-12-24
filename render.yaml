@@ -1,13 +1,13 @@
 # Render Blueprint: the visual simulation as a static site. It runs in the visitor's browser, so there is no server that
 # could sleep, run out of memory or answer with "502 Bad Gateway".
 # Dashboard > New > Blueprint > choose this repository. See "Deploying to Render" in docs/GUIDE.md.
-# The full version, with the API and the database, has its own Blueprint: render.server.yaml.
 services:
   - type: web
     name: ykk-factory-3d
     runtime: static
     branch: main
-    # Only the web app is built. It needs neither the database nor the server.
+    # Only what has passed the checks in .github/workflows/ci.yml goes online.
+    autoDeployTrigger: checksPass
     buildCommand: npm ci --include=dev && npm run typecheck -w @twin/web && npm run build -w @twin/web
     staticPublishPath: ./apps/web/dist
     envVars:
