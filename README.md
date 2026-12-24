@@ -1,4 +1,4 @@
-# YKK Nhon Trach Factory Simulator
+# Zipper Factory Simulator
 
 A browser-based 3D simulation of a zipper factory. Machines run their production cycles, workers follow their rounds, forklifts and carts move material between departments, and stacker cranes serve the automated warehouses. Everything is driven by a single deterministic simulation engine and runs entirely in the browser.
 
@@ -6,7 +6,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 
 ![The three factory buildings by day](docs/images/overview.jpg)
 
-> This is an independent demonstration and is not affiliated with YKK. Layouts, machines, people and figures are simulated. See [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md) for what is modelled and why.
+> This is an independent demonstration of a fictional factory. Layouts, machines, people and figures are simulated. See [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md) for what is modelled and why.
 
 ## Features
 
@@ -16,7 +16,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 - Fourteen fictional workers who inspect machines, carry goods, pack, take breaks and wait for traffic at crossings.
 - Vehicles, doors, lifts, trucks and warehouse cranes that share one clock and never collide.
 - A three-minute guided tour, optional factory sound generated in the browser, and day, night and inspection lighting.
-- Step-by-step process views for coil, Vislon and metal zippers, and a page with what was made today.
+- Step-by-step process views for coil, plastic and metal zippers, and a page with what was made today.
 - English and Vietnamese.
 - A link to every building, floor, department and machine, such as [a weaving machine](https://ykk-factory-3d.onrender.com/#WVG-03).
 - Works on phones as well as on large screens.
@@ -71,17 +71,18 @@ If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **
 
 ## Scripts
 
-| Command             | Description                                            |
-| ------------------- | ------------------------------------------------------ |
-| `npm run dev`       | Start the browser-only simulation on port 5173         |
-| `npm run build`     | Type-check and build static files into `apps/web/dist` |
-| `npm run preview`   | Serve the production build locally                     |
-| `npm test`          | Run the test suite once                                |
-| `npm run typecheck` | Run strict TypeScript checks across all packages       |
-| `npm run lint`      | Run ESLint                                             |
-| `npm run format`    | Format the code with Prettier                          |
+| Command                | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run dev`          | Start the browser-only simulation on port 5173         |
+| `npm run build`        | Type-check and build static files into `apps/web/dist` |
+| `npm run preview`      | Serve the production build locally                     |
+| `npm test`             | Run the test suite once                                |
+| `npm run test:browser` | Check the 3D view of the production build in a browser |
+| `npm run typecheck`    | Run strict TypeScript checks across all packages       |
+| `npm run lint`         | Run ESLint                                             |
+| `npm run format`       | Format the code with Prettier                          |
 
-Every push is checked on GitHub, and goes online only if the format, lint, types, build and tests all pass.
+Every push is checked on GitHub, and goes online only if the format, lint, types, build, tests and a check of the 3D view in a browser all pass.
 
 ## Project structure
 
