@@ -18,10 +18,7 @@ const H = 64;
 const GAP_X = 34;
 const GAP_Y = 44;
 
-/** Worst status first: one bad machine should colour the node. */
-const RANK: MachineStatus[] = ['FAULT', 'WARNING', 'PAUSED', 'IDLE', 'MAINTENANCE', 'OFFLINE', 'RUNNING'];
-
-/** Like `nodeState`, for the visual simulation: how full and how busy, without production figures. */
+/** How full and how busy a step is: a picture of the work, not a report on it. */
 function shown(n: ProcessNode, live: LiveState): string {
   if (n.stageId) {
     const ms = MACHINES.filter((m) => m.stageId === n.stageId);
@@ -38,32 +35,10 @@ function shown(n: ProcessNode, live: LiveState): string {
   return `RUNNING|${num((w.occupied / w.total) * 100)}% full|`;
 }
 
-function nodeState(id: string): (s: ReturnType<typeof useLive.getState>) => string {
-  return (s) => {
-    const n = processNodeById.get(id)!;
-    const live = s.live;
-    if (!live) return 'OFFLINE|';
-    // Without a server it is a picture of the work, not a report on it.
-    if (s.source === 'browser') return shown(n, live);
-    if (n.stageId) {
-      const ms = MACHINES.filter((m) => m.stageId === n.stageId);
-      const states = ms.map((m) => live.machines[m.id]!.status);
-      const worst = RANK.find((r) => states.includes(r))!;
-      const total = ms.reduce((q, m) => q + live.machines[m.id]!.rate, 0);
-      const running = states.filter((x) => x === 'RUNNING' || x === 'WARNING').length;
-      return `${worst}|${num(total, total < 10 ? 1 : 0)} ${ms[0]!.unit}/min|${running}/${ms.length} running`;
-    }
-    if (n.bufferId) {
-      const b = bufferById.get(n.bufferId)!;
-      const v = live.buffers[n.bufferId]!;
-      const low = v / b.capacity < 0.08;
-      return `${low ? 'WARNING' : 'RUNNING'}|${num(v)} ${b.unit}|${num((v / b.capacity) * 100)}% full`;
-    }
-    const w = live.warehouses.find((x) => x.id === 'WH3')!;
-    if (id === 'shipping') return `RUNNING|${num(live.demand.shippedToday)} pcs|shipped today`;
-    return `${live.machines[w.machineId]!.status}|${w.occupied}/${w.total}|stored`;
-  };
-}
+const nodeState =
+  (id: string) =>
+  ({ live }: ReturnType<typeof useLive.getState>): string =>
+    live ? shown(processNodeById.get(id)!, live) : 'OFFLINE|';
 
 function Node({
   id,
