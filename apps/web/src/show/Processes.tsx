@@ -3,6 +3,7 @@ import { Box } from 'lucide-react';
 import { useState } from 'react';
 import { RouteDiagram } from '../components/RouteDiagram';
 import { Button, Card, Segments } from '../components/ui';
+import { useT } from '../i18n';
 import { useUi } from '../store/ui';
 import { PRODUCT_OPTIONS } from './products';
 import { Sheet } from './Sheet';
@@ -17,6 +18,7 @@ function visit(n: ProcessNode): void {
 }
 
 export default function Processes() {
+  const t = useT();
   const [id, setId] = useState<ProductId>('coil');
   const { setRoute, overview } = useUi.getState();
   const route = DEFAULT_ROUTES.find((r) => r.id === id)!;
@@ -25,34 +27,42 @@ export default function Processes() {
     .filter((n) => n.stageId && WHAT[n.stageId]);
   return (
     <Sheet
-      title="Processes"
+      title={t('Processes')}
       right={
         <>
-          <Segments label="Product" value={id} options={PRODUCT_OPTIONS} onPick={setId} />
+          <Segments
+            label={t('Product')}
+            value={id}
+            options={PRODUCT_OPTIONS.map((p) => ({ ...p, label: t(p.label) }))}
+            onPick={setId}
+          />
           <Button
             onClick={() => {
               overview();
               setRoute(id);
             }}
           >
-            <Box size={14} aria-hidden /> Show route in 3D
+            <Box size={14} aria-hidden /> {t('Show route in 3D')}
           </Button>
         </>
       }
     >
       <Card>
-        <RouteDiagram route={route} onOpen={visit} />
-        <p className="mt-2 text-[10px] text-ink-3">{route.disclaimer}</p>
+        {/* On a phone it is wider than the screen, so that it can be read. */}
+        <div className="overflow-x-auto" tabIndex={-1}>
+          <RouteDiagram route={route} onOpen={visit} />
+        </div>
+        <p className="mt-2 text-[11px] text-ink-3">{t(route.disclaimer)}</p>
       </Card>
-      <ol aria-label="Steps" className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <ol aria-label={t('Steps')} className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {steps.map((n) => (
           <li key={n.id}>
             <button
               onClick={() => visit(n)}
               className="h-full w-full rounded-xl border border-line bg-panel px-3 py-2.5 text-left transition-colors hover:border-accent"
             >
-              <span className="block text-sm font-semibold">{n.label}</span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-ink-2">{WHAT[n.stageId!]}</span>
+              <span className="block text-sm font-semibold">{t(n.label)}</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-ink-2">{t(WHAT[n.stageId!]!)}</span>
             </button>
           </li>
         ))}

@@ -9,6 +9,7 @@ import {
   STATUS_COLORS,
 } from '@twin/shared';
 import type { CSSProperties } from 'react';
+import { t as say, useT } from '../i18n';
 import { useLive } from '../store/live';
 import { useUi } from '../store/ui';
 import { num, STATUS } from './ui';
@@ -23,16 +24,16 @@ function shown(n: ProcessNode, live: LiveState): string {
   if (n.stageId) {
     const ms = MACHINES.filter((m) => m.stageId === n.stageId);
     const busy = ms.filter((m) => live.flow.machines[m.id]?.job).length;
-    return `${busy ? 'RUNNING' : 'IDLE'}|${busy} of ${ms.length} working|`;
+    return `${busy ? 'RUNNING' : 'IDLE'}|${say('{busy} of {total} working', { busy, total: ms.length })}|`;
   }
   if (n.bufferId) {
     const full = live.buffers[n.bufferId]! / bufferById.get(n.bufferId)!.capacity;
-    return `RUNNING|${num(full * 100)}% full|`;
+    return `RUNNING|${say('{n}% full', { n: num(full * 100) })}|`;
   }
   if (n.id === 'shipping')
-    return `RUNNING|${live.flow.trucks?.filter((k) => k.dock === 'DOCK').length ?? 0} trucks|`;
+    return `RUNNING|${say('{n} trucks', { n: live.flow.trucks?.filter((k) => k.dock === 'DOCK').length ?? 0 })}|`;
   const w = live.warehouses.find((x) => x.id === 'WH3')!;
-  return `RUNNING|${num((w.occupied / w.total) * 100)}% full|`;
+  return `RUNNING|${say('{n}% full', { n: num((w.occupied / w.total) * 100) })}|`;
 }
 
 const nodeState =
@@ -55,6 +56,7 @@ function Node({
   color: string;
   onOpen?: ((n: ProcessNode) => void) | undefined;
 }) {
+  const t = useT();
   const [status, l1, l2] = useLive(nodeState(id)).split('|') as [MachineStatus, string, string];
   const n = processNodeById.get(id)!;
   const select = useUi((s) => s.selectDepartment);
@@ -65,12 +67,15 @@ function Node({
       opacity={active ? 1 : 0.35}
       role="button"
       tabIndex={0}
-      aria-label={`${n.label}: ${STATUS[status].label}. Open in 3D`}
+      aria-label={t('{step}: {status}. Open in 3D', {
+        step: t(n.label),
+        status: t(STATUS[status].label),
+      })}
       className="outline-none [&:focus-visible>rect]:stroke-[#00d4ff]"
       onClick={open}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && open()}
     >
-      <title>{`${n.label}: ${STATUS[status].label}`}</title>
+      <title>{`${t(n.label)}: ${t(STATUS[status].label)}`}</title>
       <rect
         width={W}
         height={H}
@@ -81,13 +86,13 @@ function Node({
       />
       <rect width={4} height={H - 16} y={8} x={6} rx={2} fill={STATUS_COLORS[status]} />
       <text x={18} y={21} fill="#e6edf7" fontSize={12.5} fontWeight={600}>
-        {n.label}
+        {t(n.label)}
       </text>
       <text x={18} y={38} fill="#9fb0c8" fontSize={11}>
         {l1}
       </text>
       <text x={18} y={53} fill="#7486a2" fontSize={10.5}>
-        {status === 'RUNNING' ? l2 : STATUS[status].label}
+        {status === 'RUNNING' ? l2 : t(STATUS[status].label)}
       </text>
     </g>
   );
@@ -133,6 +138,7 @@ export function RouteDiagram({
   route: ProductRouteDto;
   onOpen?: (n: ProcessNode) => void;
 }) {
+  const t = useT();
   const running = useLive((s) => s.live?.running ?? false);
   const longest = Math.max(...route.streams.map((s) => s.steps.length));
   const xOf = (i: number) => 92 + i * (W + GAP_X);
@@ -145,10 +151,9 @@ export function RouteDiagram({
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="w-full"
-      style={{ maxHeight: '62vh' }}
+      className="w-full max-md:h-[27rem] max-md:w-auto max-md:max-w-none md:max-h-[62vh]"
       role="img"
-      aria-label={`${route.name} conceptual process route`}
+      aria-label={t('{name} conceptual process route', { name: t(route.name) })}
     >
       <defs>
         <marker
@@ -169,7 +174,7 @@ export function RouteDiagram({
         return (
           <g key={s.name}>
             <text x={80} y={y + 4} textAnchor="end" fill="#9fb0c8" fontSize={12} fontWeight={600}>
-              {s.name}
+              {t(s.name)}
             </text>
             {s.steps.slice(1).map((_, i) => (
               <FlowPath
@@ -198,7 +203,7 @@ export function RouteDiagram({
         );
       })}
       <text x={xOf(0) + W + 16} y={tailY - 32} fill="#7486a2" fontSize={11}>
-        Assembly
+        {t('Assembly')}
       </text>
       {route.tail.slice(1).map((_, i) => (
         <FlowPath
