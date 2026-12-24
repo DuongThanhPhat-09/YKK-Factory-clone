@@ -16,7 +16,10 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 - Fourteen fictional workers who inspect machines, carry goods, pack, take breaks and wait for traffic at crossings.
 - Vehicles, doors, lifts, trucks and warehouse cranes that share one clock and never collide.
 - A three-minute guided tour, optional factory sound generated in the browser, and day, night and inspection lighting.
-- Step-by-step process views for coil, Vislon and metal zippers.
+- Step-by-step process views for coil, Vislon and metal zippers, and a page with what was made today.
+- English and Vietnamese.
+- A link to every building, floor, department and machine, such as [a weaving machine](https://ykk-factory-3d.onrender.com/#WVG-03).
+- Works on phones as well as on large screens.
 
 ## Screenshots
 
@@ -37,7 +40,7 @@ A browser-based 3D simulation of a zipper factory. Machines run their production
 
 ## Getting started
 
-Requires Node.js 20.19 or newer.
+Requires Node.js 22.12 or newer.
 
 ```bash
 npm install
@@ -60,39 +63,42 @@ The camera uses standard orbit controls: drag with the left mouse button to rota
 | Select a worker hidden behind a machine | Choose them under **Workers** in the department card                   |
 | Show material movement                  | **Material flow** in the toolbar                                       |
 | Change lighting                         | **Lighting**: Day, Night or Inspection                                 |
+| Share what you are looking at           | Link button in the top bar                                             |
+| Change the language                     | **Settings**                                                           |
 | Control simulation speed                | Clock in the top bar: pause, 1x, 2x or 5x                              |
 
 If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **Adjust when slow**.
 
 ## Scripts
 
-| Command              | Description                                                              |
-| -------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`        | Start the browser-only simulation on port 5173                           |
-| `npm run build`      | Type-check and build static files into `apps/web/dist`                   |
-| `npm run preview`    | Serve the production build locally                                       |
-| `npm run dev:server` | Start the full version: API server on port 4000 and web app on port 5173 |
-| `npm test`           | Run the test suite once                                                  |
-| `npm run typecheck`  | Run strict TypeScript checks across all packages                         |
-| `npm run lint`       | Run ESLint                                                               |
+| Command             | Description                                            |
+| ------------------- | ------------------------------------------------------ |
+| `npm run dev`       | Start the browser-only simulation on port 5173         |
+| `npm run build`     | Type-check and build static files into `apps/web/dist` |
+| `npm run preview`   | Serve the production build locally                     |
+| `npm test`          | Run the test suite once                                |
+| `npm run typecheck` | Run strict TypeScript checks across all packages       |
+| `npm run lint`      | Run ESLint                                             |
+| `npm run format`    | Format the code with Prettier                          |
 
-The full version adds production figures, alarms, maintenance planning, batch tracing and what-if scenarios. It needs a local SQLite database; run `npm run setup` once before `npm run dev:server`. See the [guide](docs/GUIDE.md#the-full-version-with-a-server) for details.
+Every push is checked on GitHub, and goes online only if the format, lint, types, build and tests all pass.
 
 ## Project structure
 
 ```
 packages/shared   Factory layout, process definitions and the simulation engine
 apps/web          React interface and 3D scene
-apps/server       API server and database for the full version
 ```
 
 ## Tech stack
 
-React 19, TypeScript, Vite, Three.js with React Three Fiber and Drei, Zustand and Tailwind CSS. The full version adds Fastify and Prisma with SQLite. Tests use Vitest.
+React 19, TypeScript, Vite, Three.js with React Three Fiber and Drei, Zustand and Tailwind CSS. Tests use Vitest.
 
 No paid services or downloaded 3D assets are used; all models and textures are generated in code.
 
 ## Documentation
 
-- [docs/GUIDE.md](docs/GUIDE.md): architecture, simulation details, the full version, API, deployment and performance measurements.
+- [docs/GUIDE.md](docs/GUIDE.md): architecture, simulation details, deployment and performance measurements.
 - [FACTORY_ASSUMPTIONS.md](FACTORY_ASSUMPTIONS.md): assumptions behind the simulated factory.
+
+An earlier version with a server, a database and management pages is kept under the tag [`full-version`](https://github.com/DuongThanhPhat-09/YKK-Factory-clone/tree/full-version).
