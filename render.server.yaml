@@ -9,7 +9,7 @@ services:
     region: singapore
     branch: main
     # The database and its day of history are made here, where there is more computing power than at run time.
-    buildCommand: npm ci --include=dev && npm run setup && npm run build
+    buildCommand: npm ci --include=dev && npm run setup && npm run build:server
     # The heap limit keeps the Simulation Lab within the 512 MB of the small plans.
     startCommand: node --max-old-space-size=256 --import tsx apps/server/src/index.ts
     # No healthCheckPath on purpose. The Simulation Lab and a reset keep the server busy for longer than Render waits for
