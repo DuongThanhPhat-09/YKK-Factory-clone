@@ -17,7 +17,6 @@ export const order = (o: Order): void => worker?.postMessage(o);
 export function startSimulation(): () => void {
   const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'factory' });
   worker = w;
-  useLive.setState({ source: 'browser' });
   useLink.setState({ error: null });
   w.onmessage = (e: MessageEvent<ServerMessage>) => {
     if (worker === w) receive(e.data);
