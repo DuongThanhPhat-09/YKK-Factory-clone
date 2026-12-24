@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { readSaved, save } from './saved';
 
 interface AudioStore {
   /** Always off at first: sound is only made when somebody asks for it. */
@@ -12,7 +13,7 @@ interface AudioStore {
 const VOLUME_KEY = 'twin.volume';
 export const DEFAULT_VOLUME = 0.5;
 const savedVolume = (): number => {
-  const v = Number.parseFloat(localStorage.getItem(VOLUME_KEY) ?? '');
+  const v = Number.parseFloat(readSaved(VOLUME_KEY) ?? '');
   return v >= 0 && v <= 1 ? v : DEFAULT_VOLUME;
 };
 
@@ -22,7 +23,7 @@ export const useAudio = create<AudioStore>((set) => ({
   setOn: (on) => set({ on }),
   setVolume: (v) => {
     const volume = Math.min(1, Math.max(0, v));
-    localStorage.setItem(VOLUME_KEY, String(volume));
+    save(VOLUME_KEY, String(volume));
     set({ volume });
   },
 }));
