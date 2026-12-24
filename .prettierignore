@@ -1,4 +1,6 @@
 node_modules
 dist
 package-lock.json
-*.db
+# Written with long lines and wide tables on purpose.
+docs/GUIDE.md
+FACTORY_ASSUMPTIONS.md
