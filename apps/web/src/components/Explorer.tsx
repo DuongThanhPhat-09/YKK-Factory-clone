@@ -24,7 +24,6 @@ function DepartmentRow({ id }: { id: string }) {
   const d = DEPARTMENTS.find((x) => x.id === id)!;
   const selected = useUi((s) => s.departmentId === id);
   const select = useUi((s) => s.selectDepartment);
-  const alarms = useLive((s) => s.live?.kpis.departments[id]?.activeAlarms ?? 0);
   return (
     <li>
       <button
@@ -34,9 +33,6 @@ function DepartmentRow({ id }: { id: string }) {
       >
         <i className="h-3 w-1 shrink-0 rounded-full" style={{ background: d.color }} />
         <span className="truncate">{d.name}</span>
-        {alarms > 0 && (
-          <span className="tnum ml-auto rounded bg-crit/20 px-1 text-[10px] text-red-300">{alarms}</span>
-        )}
       </button>
       {selected && (
         <div className="my-1 ml-3 border-l border-line pl-1">
