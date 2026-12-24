@@ -1,6 +1,7 @@
 import { buildingById, type BuildingId, departmentById, machineById, type ProductId } from '@twin/shared';
 import { create } from 'zustand';
 import { type FlowFilter, NO_FILTER } from '../scene/flow/where';
+import { readSaved, save } from './saved';
 
 export type ModuleId =
   | 'twin'
@@ -114,7 +115,7 @@ interface UiStore {
 
 const QUALITY_KEY = 'twin.quality';
 const savedQuality = (): Quality => {
-  const q = localStorage.getItem(QUALITY_KEY);
+  const q = readSaved(QUALITY_KEY);
   return q === 'LOW' || q === 'HIGH' ? q : 'MEDIUM';
 };
 
@@ -128,7 +129,7 @@ const ADAPTIVE_KEY = 'twin.adaptive';
 
 const LIGHTING_KEY = 'twin.lighting';
 const savedLighting = (): LightingPreset =>
-  LIGHTING_PRESETS.find((l) => l === localStorage.getItem(LIGHTING_KEY)) ?? 'DAY';
+  LIGHTING_PRESETS.find((l) => l === readSaved(LIGHTING_KEY)) ?? 'DAY';
 
 export const useUi = create<UiStore>((set) => {
   /** Applies a navigation change and moves the camera. */
@@ -163,7 +164,7 @@ export const useUi = create<UiStore>((set) => {
     cameraTick: 0,
     quality: savedQuality(),
     drawnQuality: startingQuality(savedQuality()),
-    adaptive: localStorage.getItem(ADAPTIVE_KEY) !== 'off',
+    adaptive: readSaved(ADAPTIVE_KEY) !== 'off',
     showLabels: true,
     showFlow: false,
     showShell: false,
@@ -284,15 +285,15 @@ export const useUi = create<UiStore>((set) => {
         machineId: null,
       }),
     setQuality: (quality) => {
-      localStorage.setItem(QUALITY_KEY, quality);
+      save(QUALITY_KEY, quality);
       set({ quality });
     },
     setAdaptive: (adaptive) => {
-      localStorage.setItem(ADAPTIVE_KEY, adaptive ? 'on' : 'off');
+      save(ADAPTIVE_KEY, adaptive ? 'on' : 'off');
       set({ adaptive });
     },
     setLighting: (lighting) => {
-      localStorage.setItem(LIGHTING_KEY, lighting);
+      save(LIGHTING_KEY, lighting);
       set({ lighting });
     },
     toggle: (key) => set((s) => ({ ...s, [key]: !s[key] })),
