@@ -52,8 +52,8 @@ export function TopBar() {
     <header className="relative z-40 flex h-12 shrink-0 items-center gap-2 border-b border-line bg-[#0b1220] px-2 sm:gap-3 sm:px-3">
       <Logo />
       <h1 className="truncate text-xs font-bold tracking-wide">
-        YKK NHON TRACH{' '}
-        <span className="hidden font-medium text-ink-2 sm:inline">{t('3D factory simulation')}</span>
+        {t('ZIPPER FACTORY')}{' '}
+        <span className="hidden font-medium text-ink-2 sm:inline">{t('3D simulation')}</span>
       </h1>
       <span className="flex-1" />
       <CopyLink />
