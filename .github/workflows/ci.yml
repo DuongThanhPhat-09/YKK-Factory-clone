@@ -1,4 +1,4 @@
-# Checks every push and pull request. Render does not wait for them: see autoDeployTrigger in render.yaml.
+# Checks every push and pull request. Render waits for them: see autoDeployTrigger in render.yaml.
 name: CI
 
 on:
