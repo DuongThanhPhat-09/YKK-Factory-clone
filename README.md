@@ -81,7 +81,7 @@ If rendering is slow, switch **Graphics quality** to MEDIUM or LOW, or enable **
 | `npm run lint`      | Run ESLint                                             |
 | `npm run format`    | Format the code with Prettier                          |
 
-Every push is checked on GitHub: format, lint, types, build and tests.
+Every push is checked on GitHub, and goes online only if the format, lint, types, build and tests all pass.
 
 ## Project structure
 
