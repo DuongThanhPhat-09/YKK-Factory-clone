@@ -92,7 +92,7 @@ Nothing of the earlier version was removed, so there are two ways back.
 - **The full version beside the new one:** `npm run dev:server`, or `npm run build:server` and `npm start`. Same pages and same database as before.
 - **The code as it was:** `git checkout fdac2312` (V3.6).
 
-What the move to the browser still leaves to be done, once the full version is no longer wanted: delete `apps/server`, the pages in `apps/web/src/modules` with `App.tsx`, `api.ts` and the components only they use, and the packages Fastify, Prisma and Recharts; then turn the service in `render.yaml` into a static site. Until then they are only used by the full version. The page that visitors load contains none of them.
+What the move to the browser still leaves to be done, once the full version is no longer wanted: delete `apps/server`, the pages in `apps/web/src/modules` with `App.tsx`, `api.ts` and the components only they use, the packages Fastify, Prisma and Recharts, and `render.server.yaml`. Until then they are only used by the full version. The page that visitors load contains none of them.
 
 ---
 
