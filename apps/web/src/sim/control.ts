@@ -1,4 +1,5 @@
 import { machineById, type MachineStatus } from '@twin/shared';
+import { t } from '../i18n';
 import { snapshots, statusOf } from '../store/live';
 import { say } from '../store/notice';
 import { order } from './link';
@@ -43,12 +44,12 @@ export function setMachinePaused(id: string, pause: boolean): boolean {
   const status = statusOf(id);
   // A machine that is down for another reason has nothing to pause; one asked to resume a moment ago can be paused.
   if (pause && !PAUSABLE.has(status) && status !== 'PAUSED') {
-    say(`${id} is stopped already`);
+    say(t('{id} is stopped already', { id }));
     return false;
   }
   asked.set(id, { pause, at: performance.now(), run: snapshots.n });
   order({ action: 'machine', machineId: id, pause });
-  say(pause ? `Machine paused · ${id}` : `Machine resumed · ${id}`);
+  say(t(pause ? 'Machine paused · {id}' : 'Machine resumed · {id}', { id }));
   return true;
 }
 

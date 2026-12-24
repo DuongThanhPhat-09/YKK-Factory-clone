@@ -1,5 +1,6 @@
 import { LoaderCircle, TriangleAlert } from 'lucide-react';
 import { Component, type ReactNode } from 'react';
+import { t } from '../i18n';
 import { isMissingPart } from '../reload';
 
 export class ErrorBoundary extends Component<
@@ -19,13 +20,13 @@ export class ErrorBoundary extends Component<
       <div className="grid h-full place-items-center p-8 text-center">
         <div>
           <TriangleAlert className="mx-auto mb-2 text-amber-400" />
-          <p className="font-semibold">{this.props.label} failed to load</p>
+          <p className="font-semibold">{t('{what} failed to load', { what: t(this.props.label) })}</p>
           <p className="mb-3 max-w-md text-sm text-ink-2">{error.message}</p>
           <button
             className="rounded-md bg-panel-2 px-3 py-1.5 text-sm"
             onClick={() => (gone ? location.reload() : this.setState({ error: null }))}
           >
-            {gone ? 'Reload page' : 'Try again'}
+            {t(gone ? 'Reload page' : 'Try again')}
           </button>
         </div>
       </div>

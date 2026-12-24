@@ -1,6 +1,7 @@
 import { LoaderCircle, MonitorX } from 'lucide-react';
 import { Component, type ReactNode } from 'react';
 import { type FailureKind, retry, useGraphics } from '../store/graphics';
+import { useT } from '../i18n';
 import { GraphicsError } from './renderer';
 
 const WHAT: Record<FailureKind, string> = {
@@ -13,6 +14,7 @@ const WHAT: Record<FailureKind, string> = {
 
 /** In the place of the 3D view when there is none. It stays until someone asks for another try. */
 export function GraphicsFailure() {
+  const t = useT();
   const failure = useGraphics((s) => s.failure);
   const failures = useGraphics((s) => s.failures);
   return (
@@ -20,29 +22,31 @@ export function GraphicsFailure() {
       <div role="alert" className="glass relative z-10 w-full max-w-sm rounded-xl p-4 text-sm">
         <p className="mb-1 flex items-center gap-2 font-semibold">
           <MonitorX size={18} aria-hidden className="shrink-0 text-warn" />
-          The 3D view is not available
+          {t('The 3D view is not available')}
         </p>
-        <p className="mb-2 text-ink-2">{WHAT[failure?.kind ?? 'refused']}</p>
+        <p className="mb-2 text-ink-2">{t(WHAT[failure?.kind ?? 'refused'])}</p>
         <ul className="mb-3 list-disc space-y-0.5 pl-5 text-ink-2">
-          {(failure?.kind === 'blocked' || failure?.kind === 'lost') && <li>Reload this page.</li>}
-          <li>Close every browser window and open it again.</li>
+          {(failure?.kind === 'blocked' || failure?.kind === 'lost') && <li>{t('Reload this page.')}</li>}
+          <li>{t('Close every browser window and open it again.')}</li>
           <li>
-            Check WebGL2 on <code className="text-ink select-all">edge://gpu</code>.
+            {t('Check WebGL2 on')} <code className="text-ink select-all">edge://gpu</code>.
           </li>
-          <li>Try another browser.</li>
+          <li>{t('Try another browser.')}</li>
         </ul>
         <div className="flex items-center gap-3">
           <button
             className="rounded-md bg-accent px-3 py-1.5 font-medium text-bg hover:brightness-110"
             onClick={retry}
           >
-            Retry
+            {t('Retry')}
           </button>
-          {failures > 1 && <span className="text-xs text-ink-2">Tried {failures} times</span>}
+          {failures > 1 && (
+            <span className="text-xs text-ink-2">{t('Tried {n} times', { n: failures })}</span>
+          )}
         </div>
         {failure && (
           <details className="mt-3 text-xs text-ink-2">
-            <summary className="cursor-pointer">Details</summary>
+            <summary className="cursor-pointer">{t('Details')}</summary>
             <p className="mt-1 max-h-32 overflow-y-auto break-words select-text">{failure.detail}</p>
           </details>
         )}
@@ -53,10 +57,12 @@ export function GraphicsFailure() {
 
 /** While the browser is given time to bring the picture back. */
 export function Restoring() {
+  const t = useT();
   return (
     <div className="pointer-events-none absolute inset-0 grid place-items-center">
       <span role="status" className="glass flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-ink-2">
-        <LoaderCircle size={14} aria-hidden className="animate-spin text-accent" /> Restoring the 3D view…
+        <LoaderCircle size={14} aria-hidden className="animate-spin text-accent" />{' '}
+        {t('Restoring the 3D view…')}
       </span>
     </div>
   );
