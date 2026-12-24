@@ -37,6 +37,7 @@ const net = vi.hoisted(() => {
 });
 vi.mock('../src/scene/Scene', () => ({ default: () => <div data-testid="scene" /> }));
 
+const { useLanguage } = await import('../src/i18n');
 const { App } = await import('../src/show/App');
 const { Runner } = await import('../src/sim/runner');
 const { useLive } = await import('../src/store/live');
@@ -94,6 +95,8 @@ const open = async (page: string, text: string) => {
 beforeEach(async () => {
   net.calls.length = 0;
   localStorage.clear();
+  history.replaceState(null, '', '/');
+  useLanguage.setState({ language: 'en' });
   useUi.setState(pristine, true);
   host = document.body.appendChild(document.createElement('div'));
   root = createRoot(host);
