@@ -1,5 +1,5 @@
 /**
- * How the automatic doors are built and how far they let a vehicle through. The server decides who may pass with these
+ * How the automatic doors are built and how far they let a vehicle through. The engine decides who may pass with these
  * numbers and the web app draws the leaves with them, so that what is drawn is the opening the simulation allows.
  * Conceptual doors: no particular product, no real equipment.
  *

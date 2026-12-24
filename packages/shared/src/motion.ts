@@ -1,5 +1,5 @@
 /**
- * Where a vehicle is at a time, given what it is doing. The server plans with these functions and the web app draws
+ * Where a vehicle is at a time, given what it is doing. The engine plans with these functions and the web app draws
  * with them, so that what is drawn is exactly where the vehicle is: on its way, never across a corner.
  */
 import type { Point3 } from './nav';
