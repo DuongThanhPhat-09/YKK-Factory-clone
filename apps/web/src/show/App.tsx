@@ -1,9 +1,11 @@
 import { MotionConfig } from 'framer-motion';
 import { lazy, Suspense, useEffect } from 'react';
 import { ErrorBoundary, Loading } from '../components/Boundary';
+import { useT } from '../i18n';
 import { DEBUG } from '../scene/debug/store';
 import { startSimulation, useLink } from '../sim/link';
 import { useLive } from '../store/live';
+import { followPlace } from '../store/place';
 import { type ModuleId, useUi } from '../store/ui';
 import { Nav } from './Nav';
 import { Overlay } from './Overlay';
@@ -14,6 +16,7 @@ const DebugPanel = import.meta.env.DEV ? lazy(() => import('../scene/debug/Debug
 const SHEETS: Partial<Record<ModuleId, React.LazyExoticComponent<() => React.JSX.Element>>> = {
   process: lazy(() => import('./Processes')),
   warehouse: lazy(() => import('./Warehouse')),
+  today: lazy(() => import('./Today')),
   settings: lazy(() => import('./Settings')),
 };
 
@@ -22,10 +25,12 @@ const SHEETS: Partial<Record<ModuleId, React.LazyExoticComponent<() => React.JSX
  * reach and no database to set up.
  */
 export function App() {
+  const t = useT();
   const module = useUi((s) => s.module);
   const ready = useLive((s) => s.live !== null);
   const error = useLink((s) => s.error);
   useEffect(() => startSimulation(), []);
+  useEffect(() => followPlace(), []);
   const Page = SHEETS[module];
   const twin = !Page;
 
@@ -39,7 +44,7 @@ export function App() {
             {/* The 3D scene stays mounted, so returning to it is instant. It stops rendering while hidden. */}
             <div className="absolute inset-0" style={{ visibility: twin ? 'visible' : 'hidden' }}>
               <ErrorBoundary label="The 3D view">
-                <Suspense fallback={<Loading text="Building the factory…" />}>
+                <Suspense fallback={<Loading text={t('Building the factory…')} />}>
                   <Scene active={twin} />
                 </Suspense>
               </ErrorBoundary>
@@ -53,15 +58,15 @@ export function App() {
             {Page && (
               <div className="absolute inset-0 bg-bg">
                 <ErrorBoundary key={module} label="This page">
-                  <Suspense fallback={<Loading text="Loading…" />}>
-                    {ready ? <Page /> : <Loading text="Starting the machines…" />}
+                  <Suspense fallback={<Loading text={t('Loading…')} />}>
+                    {ready ? <Page /> : <Loading text={t('Starting the machines…')} />}
                   </Suspense>
                 </ErrorBoundary>
               </div>
             )}
             {!ready && !error && twin && (
               <div className="glass absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full px-4 py-1.5 text-xs text-ink-2">
-                Starting the machines…
+                {t('Starting the machines…')}
               </div>
             )}
             {error && (
@@ -69,7 +74,7 @@ export function App() {
                 className="absolute top-3 left-1/2 z-40 max-w-[90%] -translate-x-1/2 rounded-full border border-warn/50 bg-[#1b1608] px-4 py-1.5 text-xs text-amber-300"
                 role="alert"
               >
-                The simulation has stopped. Reload the page to start it again.
+                {t('The simulation has stopped. Reload the page to start it again.')}
               </div>
             )}
           </main>
