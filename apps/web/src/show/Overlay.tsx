@@ -18,6 +18,7 @@ import { useEffect, useState } from 'react';
 import { Explorer } from '../components/Explorer';
 import { FLOORS, Location } from '../components/Location';
 import { Choices, IconButton, Popover, Segments, title } from '../components/ui';
+import { useT } from '../i18n';
 import { useAudio } from '../store/audio';
 import { useGraphics } from '../store/graphics';
 import { useNotice } from '../store/notice';
@@ -32,6 +33,7 @@ import { TourBar, TourShade } from './Tour';
 const rule = <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />;
 
 function Toolbar() {
+  const t = useT();
   const { preset, entered, building, floorId, showShell, showFlow, showLabels, lighting, quality } = useUi();
   const sound = useAudio((s) => s.on);
   const touring = useTour((s) => s.state !== 'off');
@@ -39,26 +41,36 @@ function Toolbar() {
   return (
     <div
       role="toolbar"
-      aria-label="3D view"
+      aria-label={t('3D view')}
       data-occluder
       className="glass pointer-events-auto flex items-center rounded-xl p-1"
     >
-      <IconButton label="Reset camera" icon={RotateCcw} onClick={resetView} />
-      <IconButton label="Top view" icon={Grid2x2} on={preset === 'top'} onClick={() => setPreset('top')} />
-      <IconButton label="Isometric view" icon={Box} on={preset === 'iso'} onClick={() => setPreset('iso')} />
+      <IconButton label={t('Reset camera')} icon={RotateCcw} onClick={resetView} />
       <IconButton
-        label={touring ? 'Stop tour' : 'Factory tour'}
+        label={t('Top view')}
+        icon={Grid2x2}
+        on={preset === 'top'}
+        onClick={() => setPreset('top')}
+      />
+      <IconButton
+        label={t('Isometric view')}
+        icon={Box}
+        on={preset === 'iso'}
+        onClick={() => setPreset('iso')}
+      />
+      <IconButton
+        label={t(touring ? 'Stop tour' : 'Factory tour')}
         icon={Clapperboard}
         on={touring}
         onClick={() => (touring ? useTour.getState().end() : useTour.getState().start())}
       />
       {rule}
-      <Popover label="Floor" icon={Layers} on={entered !== null}>
+      <Popover label={t('Floor')} icon={Layers} on={entered !== null}>
         {(close) => (
           <Choices
-            label="Floor"
+            label={t('Floor')}
             value={floorId}
-            options={FLOORS}
+            options={FLOORS.map((f) => ({ ...f, label: t(f.label) }))}
             onPick={(id) => {
               enter(id.slice(0, 2) as 'F1', id);
               close();
@@ -67,22 +79,27 @@ function Toolbar() {
         )}
       </Popover>
       <IconButton
-        label="Building cutaway"
+        label={t('Building cutaway')}
         icon={SquareDashed}
         on={entered !== null && showShell}
         disabled={!building}
         onClick={() => (entered ? toggle('showShell') : building && enter(building))}
       />
       {rule}
-      <IconButton label="Material flow" icon={Workflow} on={showFlow} onClick={() => toggle('showFlow')} />
-      <IconButton label="Labels" icon={Tag} on={showLabels} onClick={() => toggle('showLabels')} />
+      <IconButton
+        label={t('Material flow')}
+        icon={Workflow}
+        on={showFlow}
+        onClick={() => toggle('showFlow')}
+      />
+      <IconButton label={t('Labels')} icon={Tag} on={showLabels} onClick={() => toggle('showLabels')} />
       {rule}
-      <Popover label="Lighting" icon={Sun}>
+      <Popover label={t('Lighting')} icon={Sun}>
         {(close) => (
           <Choices<LightingPreset>
-            label="Lighting"
+            label={t('Lighting')}
             value={lighting}
-            options={LIGHTING_PRESETS.map((id) => ({ id, label: title(id) }))}
+            options={LIGHTING_PRESETS.map((id) => ({ id, label: t(title(id)) }))}
             onPick={(id) => {
               setLighting(id);
               close();
@@ -90,26 +107,26 @@ function Toolbar() {
           />
         )}
       </Popover>
-      <Popover label="Graphics quality" icon={Gauge}>
+      <Popover label={t('Graphics quality')} icon={Gauge}>
         {(close) => (
           <div className="flex flex-col gap-2">
             <Choices<Quality>
-              label="Graphics quality"
+              label={t('Graphics quality')}
               value={quality}
-              options={QUALITIES.map((id) => ({ id, label: title(id) }))}
+              options={QUALITIES.map((id) => ({ id, label: t(title(id)) }))}
               onPick={(id) => {
                 setQuality(id);
                 close();
               }}
             />
             <div className="border-t border-line px-1 pt-2">
-              <p className="mb-1 text-[11px] whitespace-nowrap text-ink-2">Adjust when slow</p>
+              <p className="mb-1 text-[11px] whitespace-nowrap text-ink-2">{t('Adjust when slow')}</p>
               <AdaptiveSwitch />
             </div>
           </div>
         )}
       </Popover>
-      <Popover label="Sound" icon={sound ? Volume2 : VolumeX} on={sound}>
+      <Popover label={t('Sound')} icon={sound ? Volume2 : VolumeX} on={sound}>
         {() => (
           <div className="flex flex-col gap-2 p-1">
             <SoundSwitch />
@@ -123,14 +140,18 @@ function Toolbar() {
 
 /** Which product's way through the factory is lit up. */
 function Route() {
+  const t = useT();
   const route = useUi((s) => s.route);
   const { setRoute, setFlowMode } = useUi.getState();
   return (
     <div data-occluder className="glass pointer-events-auto rounded-xl p-1.5">
       <Segments
-        label="Product"
+        label={t('Product')}
         value={route ?? 'all'}
-        options={[{ id: 'all' as const, label: 'All products' }, ...PRODUCT_OPTIONS]}
+        options={[
+          { id: 'all' as const, label: t('All products') },
+          ...PRODUCT_OPTIONS.map((p) => ({ ...p, label: t(p.label) })),
+        ]}
         onPick={(id) => (id === 'all' ? setFlowMode('overview') : setRoute(id))}
       />
     </div>
@@ -142,11 +163,16 @@ function Route() {
  * this; another quality takes a second or two, while the picture goes on as it was and can be moved about.
  */
 function Preparing() {
+  const t = useT();
   const target = useStage((s) => (s.phase === 'PREPARING' ? s.target : null));
   const changing = useUi((s) => s.quality !== s.drawnQuality);
   const graphics = useGraphics((s) => s.phase === 'ready' || s.phase === 'starting') && changing;
   const floor = FLOORS.find((f) => f.id === target);
-  const text = floor ? `Preparing ${floor.label}…` : graphics ? 'Preparing graphics…' : null;
+  const text = floor
+    ? t('Preparing {what}…', { what: t(floor.label) })
+    : graphics
+      ? t('Preparing graphics…')
+      : null;
   return (
     <AnimatePresence>
       {text && (
@@ -188,6 +214,7 @@ function Notice() {
 
 /** What floats over the 3D view. The view comes first: nothing stays open here unless it is wanted. */
 export function Overlay() {
+  const t = useT();
   const [explorer, setExplorer] = useState(false);
   const showFlow = useUi((s) => s.showFlow);
 
@@ -240,8 +267,8 @@ export function Overlay() {
             <Toolbar />
           </div>
           <div className="flex justify-center lg:justify-end">
-            <span className="rounded-md bg-black/45 px-2 py-0.5 text-center text-[10px] text-white/80">
-              {DISCLAIMER}
+            <span className="rounded-md bg-black/60 px-2 py-0.5 text-center text-[10px] text-white/80">
+              {t('Independent demo, not affiliated with YKK')} · {t(DISCLAIMER)}
             </span>
           </div>
         </div>
