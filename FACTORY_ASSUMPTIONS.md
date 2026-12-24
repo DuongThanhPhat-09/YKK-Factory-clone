@@ -52,7 +52,7 @@ Invented so that the factory could be drawn and simulated.
 - Every transport route, carrier and speed. Goods go by cart on a floor, by shuttle and goods lift between floors and along covered lanes at ground level between buildings, by forklift to the shipping dock, and by truck from there.
 - The fleet of 62 vehicles: their number, size, capacity, parking places and speed. Speeds were chosen so that movements can be followed on screen. How long loading takes, how much room a vehicle keeps around it, and the order in which loads are given out are invented.
 - The standard container, and how much of each material it holds.
-- A truck that leaves with four pallets and is back eight minutes later (full version only).
+- A truck that leaves with four pallets and is back eight minutes later (only with the engine's *show* mode off).
 - The receiving dock of Factory 1 with its door, and the two bays for trucks at each dock.
 
 **The visual simulation**
@@ -82,7 +82,7 @@ The values are in [plant.ts](packages/shared/src/plant.ts). They were adjusted u
 
 ## 4. Simulated metrics
 
-Every number on screen is calculated by the simulation. None is measured.
+Every number on screen is calculated by the simulation. None is measured. The site shows what was made, moved and shipped, which machines are at work and how full the stores are. The other figures below are worked out by the engine, or were shown by the earlier version kept under the tag `full-version`.
 
 | Metric | Where it comes from |
 |---|---|
@@ -105,8 +105,6 @@ Every number on screen is calculated by the simulation. None is measured.
 
 Some values were chosen to make a better demonstration. Failures occur 1.4 times, and defects 1.7 times, as often as the machine settings alone would give. Production targets are 85% of ideal capacity.
 
-The 24 hours of history created during setup are simulated as well.
-
 ## 5. Unverified process details
 
 These simplify real manufacturing, and someone with process knowledge should assume they are wrong in detail.
@@ -119,7 +117,7 @@ These simplify real manufacturing, and someone with process knowledge should ass
 - **Mixing.** Stock of the same kind is interchangeable. Real dye lots, shades and sizes must be kept apart.
 - **Inspection.** Modelled as a chance of rejection that grows with machine wear and warnings. No real quality standard or defect type is represented. Seven stages inspect and set rejects aside as batches of their own; losses elsewhere count as scrap.
 - **Storage.** Rack sizes, crane speeds, reorder points and delivery times are placeholders.
-- **The warehouses of Factory 2 and Factory 3 run empty in a long run of the full version.** This does not happen in the visual simulation. It follows from the invented figures. It is not an accounting error, and not a fault of the 3D view, which draws one pallet for every place that is taken.
+- **The warehouses of Factory 2 and Factory 3 run empty in a long run with the engine's *show* mode off.** This does not happen in what the site shows. It follows from the invented figures. It is not an accounting error, and not a fault of the 3D view, which draws one pallet for every place that is taken.
   - *Tape and chain (WH2)* is down to a few pallets after about two days. The plant can dye about 144 m of tape a minute, and the chain lines could use about 150 (2 m per metre of chain), so the first stock is used up and from then on each pallet goes to the line as soon as it is stored. Packing is hardly held up by it: most of the tape and chain is beside the machines and on the way to them.
   - *Finished goods (WH3)* are about half full on the first days and run down within a few weeks (22 of 120 places after 7 simulated days and 1 after 25, in the run that was looked at). Customers order 280 zippers a minute and the plant packs about 270 to 275 in the long run, so orders that have not been shipped add up. While any wait, a pallet leaves as soon as it is stored. Orders never lapse, so the store stays empty until output is above demand for long enough.
   - Machines that are never serviced wear down, which lowers output further. Servicing them is up to the user.
@@ -145,10 +143,6 @@ The simulation leaves out:
 - Lift timing. A ride takes the same 41 simulated seconds as before. Within it the platform travels 8 m in 12 seconds (about 0.67 m/s), and the time the gates and the turn leave is shared between driving on and off, so that no vehicle is drawn faster than it drives (at most 24 m/min, measured, for some 5.6 m on and 2.7 m off; a cart drives 26). Measured over 12 simulated hours, output is within 0.1 % of V3.3.
 - Parked trucks and cars, which are scenery. The trucks that use the docks are the exception: the simulation moves them.
 
-Three features may appear to do more, or less, than they do:
-
-- **Moving a machine in the layout editor changes transport, but not the machine.** Vehicles plan new routes, which may take longer or be blocked. How fast the machine works stays the same.
-- **Showing material flow changes only the picture.** The rates beside it come from the simulation.
-- **Editing a product route changes only the diagram and the 3D overlay.** The simulation keeps its own process.
+Showing material flow changes only the picture, never what is made.
 
 There is no connection to production systems, and no facility for controlling equipment.
