@@ -14,17 +14,13 @@ import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useShallow } from 'zustand/react/shallow';
 import { useLive } from '../../store/live';
-import { useTrace } from '../../store/trace';
 import { useStage } from '../../store/stage';
 import { useUi } from '../../store/ui';
 import { floorY } from '../camera/views';
 import { Label } from '../Label';
 import { noRaycast } from '../Parts';
 import { drawnAt } from './FlowGoods';
-import { CAUSE, CATEGORY, categoryColor, matches, onFloor, pathOf } from './where';
-
-const PAST = CATEGORY.intermediate;
-const NEXT = CATEGORY.finished;
+import { CAUSE, categoryColor, matches, onFloor, pathOf } from './where';
 
 interface Stroke {
   path: readonly Point3[];
@@ -116,38 +112,22 @@ const ringMaterial = new THREE.MeshBasicMaterial({
 const ringGeometry = new THREE.RingGeometry(0.85, 0.95, 48).rotateX(-Math.PI / 2);
 const beamGeometry = new THREE.CylinderGeometry(0.018, 0.018, 2.6, 8).translate(0, 1.3, 0);
 
-/** Marks the selected batch, its past journey, and where what was made from it went. */
+/** Marks the selected batch, and the way it is on. */
 function BatchFocus({ id }: { id: string }) {
-  const detail = useTrace((s) => (s.detail?.batch.id === id ? s.detail : null));
   const placements = useLive((s) => s.placements);
-  const live = useLive((s) => s.live?.flow.batches.find((b) => b.id === id) ?? null);
+  const batch = useLive((s) => s.live?.flow.batches.find((b) => b.id === id) ?? null);
   const trip = useLive(
     useShallow((s) => {
       const t = s.live?.flow.transports.find((x) => x.batchId === id);
       return t ? { from: t.from, to: t.to } : null;
     }),
   );
-  const batch = live ?? detail?.batch ?? null;
   const group = useRef<THREE.Group>(null);
 
-  const strokes = useMemo(() => {
-    const out: Stroke[] = [];
-    const seen = new Set<string>();
-    const byId = new Map(detail?.nodes.map((n) => [n.batch.id, n]));
-    for (const l of detail?.links ?? []) {
-      const a = byId.get(l.parentId);
-      const b = byId.get(l.childId);
-      const from = a?.batch.machineId;
-      const to = b?.batch.machineId;
-      if (!a || !b || !from || !to || from === to || !machineById.has(from) || !machineById.has(to)) continue;
-      const key = `${from}>${to}`;
-      if (seen.has(key) || seen.size > 60) continue;
-      seen.add(key);
-      out.push({ path: pathOf({ from, to }, placements).path, color: b.level > 0 ? NEXT : PAST });
-    }
-    if (trip) out.push({ path: pathOf(trip, placements).path, color: '#ffffff' });
-    return out;
-  }, [detail, trip, placements]);
+  const strokes = useMemo(
+    (): Stroke[] => (trip ? [{ path: pathOf(trip, placements).path, color: '#ffffff' }] : []),
+    [trip, placements],
+  );
 
   useFrame(() => {
     const g = group.current;
