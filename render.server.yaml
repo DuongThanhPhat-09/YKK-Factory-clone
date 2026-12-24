@@ -2,7 +2,7 @@
 # Dashboard > New > Blueprint > choose this repository. See "Deploying to Render" in docs/GUIDE.md.
 services:
   - type: web
-    name: ykk-factory
+    name: ykk-factory-server
     runtime: node
     # Leaving this out would pick a paid plan.
     plan: free
