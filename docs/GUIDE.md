@@ -172,7 +172,11 @@ The interface works from 1366 x 768 up. On narrower screens the navigation moves
 
 [render.yaml](../render.yaml) describes the service. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint**, connect this repository and press **Deploy Blueprint**. Every push to `main` deploys again.
 
-As the blueprint stands, it builds the visual simulation and starts the server, which then only hands out the page. For the full version, change `npm run build` to `npm run build:server` in `buildCommand`. What follows is about the full version.
+The blueprint makes a **static site**: Render builds the page once and hands out the files. The simulation runs in the visitor's browser, so there is no server that could go to sleep, and the first visit is as quick as any other.
+
+### The full version
+
+The version with the API and the database needs a server. Its blueprint is [render.server.yaml](../render.server.yaml): enter that name as the **Blueprint Path** when you create the blueprint. The rest of this section is about the full version.
 
 Know before you share the address:
 
