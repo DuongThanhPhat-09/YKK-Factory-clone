@@ -1,5 +1,4 @@
-# Checks every push and pull request. Render puts a push to main online only after all of these have passed
-# (autoDeployTrigger in render.yaml).
+# Checks every push and pull request. Render does not wait for them: see autoDeployTrigger in render.yaml.
 name: CI
 
 on:
