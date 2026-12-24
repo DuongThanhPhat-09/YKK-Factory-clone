@@ -47,3 +47,24 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test -- --shard=${{ matrix.shard }}/4
+
+  browser:
+    name: 3D view in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @twin/web
+      # With the Chrome that comes with the machine.
+      - run: npm run test:browser
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-pictures
+          path: apps/web/browser-pictures
+          if-no-files-found: ignore
