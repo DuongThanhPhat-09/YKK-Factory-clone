@@ -23,7 +23,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { SimulationEngine } from '@twin/shared/engine/engine';
 import { bottlenecks, dependencies, flowLive } from '@twin/shared/engine/flow-view';
 import type { EngineState } from '@twin/shared/engine/state';
-import { createWarmEngine } from '../src/runtime';
+import { createWarmEngine } from './warm';
 
 let warm: SimulationEngine;
 beforeAll(() => {
